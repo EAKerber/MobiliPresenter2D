@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
@@ -126,5 +127,48 @@ test("Public composition and localization slices name real consumers and asserti
         assert.ok(source.includes(assertion.anchor), slice.id + ": " + assertion.anchor);
       }
     }
+  }
+});
+
+test("MD-001 reference snapshot preserves exact identities and separates classification from acceptance", () => {
+  const snapshot = JSON.parse(readFileSync(
+    new URL("../docs/architecture/inventories/md-001-reference-2026-12-27.json", import.meta.url), "utf8"
+  ));
+  assert.equal(snapshot.schema, "M2DReferenceInventory/1");
+  const sha = value => assert.match(value, /^[a-f0-9]{40}$/);
+  for (const repo of [snapshot.product, snapshot.designSystem]) {
+    sha(repo.main.sha);
+    sha(repo.main.tree);
+    assert.equal(new Set(repo.branches.map(branch => branch.name)).size, repo.branches.length);
+    assert.equal(repo.branches.find(branch => branch.name === "main")?.sha, repo.main.sha);
+    for (const branch of repo.branches) {
+      sha(branch.sha);
+      if (branch.name !== "main" && branch.name !== "development") {
+        assert.ok(branch.kind && branch.disposition, branch.name);
+      }
+    }
+    assert.equal(new Set(repo.openIssues.map(issue => issue.number)).size, repo.openIssues.length);
+    for (const pr of repo.openPullRequests) {
+      sha(pr.headRefOid);
+      assert.ok(pr.baseRefName && pr.headRefName);
+    }
+  }
+  sha(snapshot.product.development.sha);
+  sha(snapshot.product.development.tree);
+  sha(snapshot.product.mergeBase);
+  assert.equal(snapshot.product.branches.find(branch => branch.name === "development")?.sha,
+    snapshot.product.development.sha);
+  for (const branch of snapshot.product.branches.filter(branch => branch.mergeBaseWithDevelopment)) {
+    sha(branch.mergeBaseWithDevelopment);
+    assert.match(branch.changedPathListSha256, /^[a-f0-9]{64}$/);
+    assert.ok(Number.isInteger(branch.changedPathCount) && branch.changedPathCount > 0);
+  }
+  for (const issue of snapshot.product.openIssues) {
+    const source = readFileSync(new URL("../" + issue.historicalSourceMap, import.meta.url), "utf8");
+    const row = source.split(/\r?\n/).find(line => line.startsWith("| #" + issue.number + " "));
+    assert.ok(row, "source map for issue " + issue.number);
+    assert.equal(createHash("sha256").update(row).digest("hex"), issue.sourceMapRowSha256);
+    assert.ok(issue.kind && issue.destination);
+    assert.equal(issue.acceptance, "not-inferred");
   }
 });

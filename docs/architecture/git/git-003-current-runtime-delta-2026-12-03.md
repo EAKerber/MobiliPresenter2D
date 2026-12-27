@@ -71,3 +71,20 @@ As diferenças restantes de workflows, testes, ferramentas, documentação e art
 O grafo existente em `tools/m2d_ops/pilot-v5-notes.json` declara GIT-003 após GIT-001/002, GIT-004 após GIT-001, GIT-005 após GIT-003/004 e GIT-006 após GIT-005. O caminho crítico para concluir a reconciliação da divergência passa pela classificação das diferenças materiais e pelas intenções das PRs, seguido da definição da unidade mínima. As arestas não bloqueiam a revisão e integração seletiva de recortes independentes com origem e gate próprios.
 
 As PRs #1448 e #1449 demonstram recortes independentes de rastreabilidade e do fallback de preços. A #1450 reuniu a classificação de divergência e os contratos de governança. A #1451 corrigiu o filtro de um gate sem alterar o runtime. A pendência de classificação integral em GIT-003 continua explícita. O M2D validou 125 IDs, pin do plano, ausência de arestas inválidas e de ciclos no snapshot de development `31ea80befc5dc0924652ec32ee3c5d967edfd36c`. O grafo é consultivo e não autoriza merge de árvore.
+
+
+## Readback seletivo de 2026-12-27
+
+Refs observadas: Produto main@02d2c42dedd28ee751de48a87d12a7ecf8da018b e development@23c600f0a119123dc4fb771737a02dac2a8988ec. A comparação recursiva completa encontrou 9 caminhos exclusivos de main, 582 exclusivos de development, 107 compartilhados diferentes e 830 idênticos. A base comum permanece 221b54b2a41ecc8c338d1bf2cf67280cf165ce95. As contagens descrevem árvores, sem equivalência funcional.
+
+O novo workflow exclusivo de main, .github/workflows/private-navigation-main.yml, protege a publicação em main. Preservar a distinção de destino. A implementação app/core/private-navigation.js é idêntica nos dois refs; os testes do buffer incluem cenários adicionais. A PR #1475 publicou o rótulo de ambiente e a recuperação de logout. O recibo de higiene da #1475 e o da #1476 confirmam exclusão das respectivas refs após prova da árvore integrada.
+
+| Caminhos compartilhados diferentes | Disposição seletiva |
+|---|---|
+| app/about/index.html, app/access/index.html, app/access/manage.html, app/how-it-works/index.html, app/index.html, app/viewer/index.html | Revisar versões de recursos e estrutura por destino. Preservar os consumidores e a geração próprios de development. |
+| app/admin.html, app/config/index.html, app/tools/test-core.js | O buffer conserva revisões de configuração e cena e seus contratos de teste. Não substituir pelo HTML de main. |
+| app/access/manage.js, app/ui-theme.css | A diferença observada no diff sem espaços ao fim é uma linha vazia final. Nenhuma mudança funcional demonstrada. |
+| app/app.js, app/core/ui-copy.js | O rótulo de contagem tem organização distinta e o catálogo reorganiza chaves. Preservar contratos e validar consumidores em cada árvore. |
+| app/viewer/INTEGRATION.md | Documentação de ownership distinta. Preservar os registros dos destinos. |
+
+Os demais caminhos divergentes de testes, ferramentas, workflows e documentação ainda exigem classificação por contrato. Os caminhos exclusivos de higiene e seus manifests são específicos de main. Os testes exclusivos de main de cobertura ARC-13 e concorrência têm correspondentes no buffer descritos acima. O manifesto MD-001 de 27/12 registra as refs observadas sem autorizar exclusões.

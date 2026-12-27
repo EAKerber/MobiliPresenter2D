@@ -1,0 +1,444 @@
+{
+  "schema": "M2DReferenceInventory/1",
+  "capturedAt": "2026-12-27T13:05:43+00:00",
+  "method": "GitHub API open PRs/issues/branches; full local Git tree and merge-base readback; issue classification references historical source map, acceptance remains separate. Branch kind describes observed intent, target only confirmed by associated PR.",
+  "product": {
+    "repository": "EAKerber/MobiliPresenter2D",
+    "main": {
+      "sha": "02d2c42dedd28ee751de48a87d12a7ecf8da018b",
+      "tree": "a887534775ec6dc65b91934ee4bf96c13ce94472"
+    },
+    "development": {
+      "sha": "23c600f0a119123dc4fb771737a02dac2a8988ec",
+      "tree": "2e79889b8cbb6c773842dde1e38c0b9161642a7b"
+    },
+    "mergeBase": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+    "branches": [
+      {
+        "name": "codex/access-outcome-readback-batch-20261226",
+        "sha": "0f8b146ebd8a85a4763502c59572ffea8724495f",
+        "protectedApi": false,
+        "message": "fix: verify access management outcomes and stale lists [skip netlify]",
+        "changedFiles": [
+          "app/access/manage.html",
+          "app/access/manage.js",
+          "app/core/ui-copy.js",
+          "architecture/arc13/ui-text-candidates.json",
+          "architecture/generated/primary-pages.manifest.json",
+          "tests/access-session-browser.cjs",
+          "tests/ci/access-manager-session.test.mjs"
+        ],
+        "associatedPullRequests": [],
+        "kind": "implementation-and-tests",
+        "target": "unconfirmed",
+        "mergeBaseWithDevelopment": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+        "changedPathCount": 269,
+        "changedPathListSha256": "b2d31b7f96da6ed9103d004447b0b229440a3ecc75d46f9ad3c47818d4801118",
+        "disposition": "preserve-until-content-review"
+      },
+      {
+        "name": "codex/buyer-contract-main-candidate-20261221",
+        "sha": "ef987e14805c3f1305cd28b41000a54ffbc6570f",
+        "protectedApi": false,
+        "message": "Revert \"test(preview): isolate synthetic V5 for hosted Buyer verification\"",
+        "changedFiles": [
+          "netlify.toml",
+          "netlify/plugins/dom010-preview-v5-fixture/index.js",
+          "netlify/plugins/dom010-preview-v5-fixture/manifest.yml",
+          "netlify/plugins/dom010-preview-v5-fixture/package.json",
+          "scripts/ci/dom010-preview-v5-fixture-attest.mjs",
+          "scripts/ci/dom010-preview-v5-fixture.mjs",
+          "tests/ci/dom010-preview-v5-fixture.test.mjs"
+        ],
+        "associatedPullRequests": [],
+        "kind": "test-revert",
+        "target": "unconfirmed",
+        "mergeBaseWithDevelopment": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+        "changedPathCount": 245,
+        "changedPathListSha256": "84bb0811c8623d17e358658bef6659f57ea36a9dc0b2d2a05438bbcb170024e9",
+        "disposition": "preserve-until-content-review"
+      },
+      {
+        "name": "codex/loc007-viewer-failure-consumers-20261227",
+        "sha": "117569e2968ed7e4fd4b7af1ab2a9a5a9cac2718",
+        "protectedApi": false,
+        "message": "test(md002): pin relocated Viewer contract tests [skip netlify]",
+        "changedFiles": [
+          "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json"
+        ],
+        "associatedPullRequests": [
+          {
+            "number": 1417,
+            "state": "closed",
+            "mergedAt": "2026-12-27T03:11:15Z",
+            "base": "development",
+            "headSha": "117569e2968ed7e4fd4b7af1ab2a9a5a9cac2718"
+          }
+        ],
+        "kind": "test",
+        "target": "development",
+        "mergeBaseWithDevelopment": "b8d8d35e6481198aeb988629cae963bb76cf5589",
+        "changedPathCount": 6,
+        "changedPathListSha256": "356f3cf682b07b5bfe289a9024bd6606fd7d5f33a3371d3168d87cc02084b68d",
+        "disposition": "preserve-until-content-review"
+      },
+      {
+        "name": "codex/tst008-isolated-drift-20261208",
+        "sha": "bcff62c733a1ae3a69455911d0704ebfbe699483",
+        "protectedApi": false,
+        "message": "test(TST-008): isolate concurrent source drift and reconcile evidence",
+        "changedFiles": [
+          ".github/workflows/evidence-cleanup-review.yml",
+          ".github/workflows/evidence-maintenance.yml",
+          "app/tools/test-v5-endpoint-safety.js",
+          "app/viewer/INTEGRATION.md",
+          "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+          "docs/architecture/plan-v0.9-execution-register.json",
+          "docs/runbooks/evidence-maintenance.md",
+          "tests/ci/public-navigation-semantic-browser.mjs",
+          "tests/ui-theme-browser.cjs",
+          "tests/ui-theme-contract.cjs",
+          "tests/viewer-base-price-browser-gate.mjs",
+          "tools/evidence_maintenance/cleanup_review.py",
+          "tools/evidence_maintenance/m2d_evidence_migrate.py",
+          "tools/evidence_maintenance/runner.py",
+          "tools/evidence_maintenance/test_cleanup_review.py",
+          "tools/evidence_maintenance/test_m2d_evidence_migrate.py",
+          "tools/evidence_maintenance/test_runner.py",
+          "tools/evidence_maintenance/test_v02.py",
+          "tools/evidence_maintenance/test_v03.py"
+        ],
+        "associatedPullRequests": [],
+        "kind": "test",
+        "target": "unconfirmed",
+        "mergeBaseWithDevelopment": "21de9683d9d35033e8a041393c3e3cf8401a630b",
+        "changedPathCount": 3,
+        "changedPathListSha256": "a8d7094805fab8bd395abf36471ad78e54189ee29ec53306d79a73e850bd4299",
+        "disposition": "preserve-until-content-review"
+      },
+      {
+        "name": "codex/v09-access-outcome-main-20261226",
+        "sha": "c10508f437c738879f60cd084ef2ae22dcf6e410",
+        "protectedApi": false,
+        "message": "fix(access): require confirmed redemption before issuing sessions [skip netlify]",
+        "changedFiles": [
+          "app/access/access.js",
+          "app/access/index.html",
+          "architecture/arc13/ui-text-candidates.json",
+          "netlify/functions/access-redeem.mjs",
+          "tests/access-buyer-grant-lifecycle.test.mjs",
+          "tests/ci/access-confirmation-copy.test.mjs",
+          "tests/ci/access-surface-boundaries.test.mjs"
+        ],
+        "associatedPullRequests": [],
+        "kind": "implementation-and-tests",
+        "target": "unconfirmed",
+        "mergeBaseWithDevelopment": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+        "changedPathCount": 270,
+        "changedPathListSha256": "cf81db43f748430fa6653f57890eddde7abec6809bc94723f6bafbe4981c6b81",
+        "disposition": "preserve-until-content-review"
+      },
+      {
+        "name": "codex/v09-main-current-selective-20261223",
+        "sha": "f6715e180e2fe6e782f37b8b20178aaea6a7dded",
+        "protectedApi": false,
+        "message": "Prepare latest scene and Admin safeguards for selective main promotion",
+        "changedFiles": [
+          "app/admin/admin.js",
+          "app/core/scene-component.js",
+          "app/viewer/scene-adapters.test.mjs",
+          "architecture/arc13/ui-text-candidates.json",
+          "tests/admin-publication-feedback.test.cjs",
+          "tests/configurator-copy-contract.test.cjs"
+        ],
+        "associatedPullRequests": [],
+        "kind": "implementation-and-tests",
+        "target": "unconfirmed",
+        "mergeBaseWithDevelopment": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+        "changedPathCount": 266,
+        "changedPathListSha256": "4a679bb37a698db15decb6e5e61a9faa6303597f9b41d4932ca8e791c1a4c7ee",
+        "disposition": "preserve-until-content-review"
+      },
+      {
+        "name": "codex/v09-main-hygiene-replay-20261223",
+        "sha": "82a75e6b366261d84f01e714f77da8390bddf967",
+        "protectedApi": false,
+        "message": "fix(hygiene): verify overlapping squash contributions by exact replay [skip netlify]",
+        "changedFiles": [
+          "tests/test_branch_hygiene_squash.py",
+          "tests/test_branch_hygiene_squash_delta.py",
+          "tools/branch_hygiene_apply.py"
+        ],
+        "associatedPullRequests": [],
+        "kind": "infrastructure-and-tests",
+        "target": "unconfirmed",
+        "mergeBaseWithDevelopment": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+        "changedPathCount": 265,
+        "changedPathListSha256": "b807f1d7ce806f8a65f6ef5644871d9accaec14e78a2b54ed3961386d6cce64f",
+        "disposition": "preserve-until-content-review"
+      },
+      {
+        "name": "codex/v09-public-menu-lifecycle-20261221",
+        "sha": "202a6a56a0223ef4c7bf506e2e375a68ce9fa138",
+        "protectedApi": false,
+        "message": "docs: record editorial browser readback [skip netlify]",
+        "changedFiles": [
+          "docs/architecture/plan-v0.9-execution-register.json"
+        ],
+        "associatedPullRequests": [],
+        "kind": "documentation",
+        "target": "unconfirmed",
+        "mergeBaseWithDevelopment": "14226bb0bf8712f6d67d7333f0a4519b39031dd1",
+        "changedPathCount": 16,
+        "changedPathListSha256": "ba59c04a44df1d8d144ba182f261fc67a434ef62c9d2f9df27f7e500340cefc4",
+        "disposition": "preserve-until-content-review"
+      },
+      {
+        "name": "codex/v09-scene-readback-20261217",
+        "sha": "030a56d1334eea6504d8beab79983da854f2c989",
+        "protectedApi": false,
+        "message": "[skip netlify] docs: record scene production readback",
+        "changedFiles": [
+          "docs/architecture/plan-v0.9-execution-register.json"
+        ],
+        "associatedPullRequests": [],
+        "kind": "documentation",
+        "target": "unconfirmed",
+        "mergeBaseWithDevelopment": "d872b3d118ce4baee92f5f0e967cf9c2926c652e",
+        "changedPathCount": 1,
+        "changedPathListSha256": "69b8c4cab715a73b9698b7168d73f8c96c6bee1c129edc3d9a783bf476734541",
+        "disposition": "preserve-until-content-review"
+      },
+      {
+        "name": "codex/zip-index-survey-20261218",
+        "sha": "80e8fc37264467b03625f44bd5eafde3e50ac17d",
+        "protectedApi": false,
+        "message": "test: survey remote ZIP indexes without full downloads",
+        "changedFiles": [
+          ".github/workflows/zip-index-survey.yml",
+          "tools/evidence_maintenance/test_zip_index_survey.py",
+          "tools/evidence_maintenance/zip_index_survey.py"
+        ],
+        "associatedPullRequests": [],
+        "kind": "test-infrastructure",
+        "target": "unconfirmed",
+        "mergeBaseWithDevelopment": "3c8883bf36964380fd5bbddf74b0fee4c5340212",
+        "changedPathCount": 3,
+        "changedPathListSha256": "96294a11a394d4b21b9133a78b8c2a311a3970f3dd8dd3055046e27b91b1626f",
+        "disposition": "preserve-until-content-review"
+      },
+      {
+        "name": "development",
+        "sha": "23c600f0a119123dc4fb771737a02dac2a8988ec",
+        "role": "control",
+        "protectedApi": false
+      },
+      {
+        "name": "main",
+        "sha": "02d2c42dedd28ee751de48a87d12a7ecf8da018b",
+        "role": "control",
+        "protectedApi": false
+      }
+    ],
+    "openPullRequests": [],
+    "openIssues": [
+      {
+        "number": 232,
+        "title": "[CI-BASELINE-01][P1][Browser] Gates do Configurador falham antes do bootstrap, inclusive na main",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/232",
+        "kind": "ci",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "16156c12bd6183490360164f650577137cdbd87b45bb452b71e7b57908ded914",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 229,
+        "title": "[ROADMAP][Prioridade] Execução sequencial dos ajustes de 21/10 — login, Viewer e Como funciona",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/229",
+        "kind": "roadmap",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "d08915c1b66380d29ca97e1a73606dc64e1b6fd30b25a656a17637b0d38a3e46",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 228,
+        "title": "[P2][Admin→Viewer][Decisão aprovada] Publicar preços base com controle global desligado por padrão",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/228",
+        "kind": "implementation",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "a5e1cca285226d696318333e26f0412eb6996c811c431332ad85c3eb8cdaae76",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 227,
+        "title": "[P2][Viewer][Editorial] Valorizar benefícios e fixar dimensões no rodapé do resumo",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/227",
+        "kind": "editorial",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "7a6bba5a032cef0d588397af53f270091c54076f947d6bc387f69fe482de8c03",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 225,
+        "title": "[P1][Viewer][NAV-005] Implementar cabeçalho homologado de profundidade 2 (navegação contextual)",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/225",
+        "kind": "navigation",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "1ec011aa7496a4e524a37eb786ceb008358319d66446911de4710fe1089843bb",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 222,
+        "title": "[Bug][Acesso] Endpoint da sessão temporária retorna 404 em produção",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/222",
+        "kind": "access",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "3c49cf1706b0d4f2e0b333f4b9c7d54b81b804f26be389bdc6238563af856ddc",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 218,
+        "title": "[NAV-005] Alinhar cabeçalho público compacto ao padrão homologado",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/218",
+        "kind": "navigation",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "0664214b327ae9661a556f9f0a9fb43043c3104575a6974555769fa9515966b2",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 216,
+        "title": "[A11y][Visual] Aplicar pares claros homologados nos textos informativos públicos",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/216",
+        "kind": "visual-accessibility",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "a28706f7f19c4f18920d7c87131ff06b6ec3ec655911dd7f0587075d20d0bdf9",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 215,
+        "title": "[Bug][Landing] Primeiro clique no menu pode ser interceptado pela abertura da página",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/215",
+        "kind": "navigation",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "d39ccf9e455a9feb446772b0f16576b9f8571957f877aeee6062365d6f5e7f73",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 213,
+        "title": "[P0] [Bug][Navegação] Menu pode exibir estado de sessão desatualizado após login",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/213",
+        "kind": "access",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "681963761e2a845a489c84e5320a5b4cd99d66cdccdc4b4d2660d616fc033cad",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 212,
+        "title": "[P0] [Bug][Admin] Falha intermitente ao carregar dados após login",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/212",
+        "kind": "access",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "21ad8177e01c3c3da303da2fb277c5b48fd5b41d6c623b2e0a6c7e1092d40d53",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 208,
+        "title": "[DS-04][Auditoria] Lacunas estáticas de cobertura light/dark no DOM e CSS",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/208",
+        "kind": "audit",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "4e8e0152cc2f716026acf839253ec50e3e6958de93736e5a406356b2a637f2ab",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 207,
+        "title": "[Backlog][DS-03] Landing — comunicar 'Em breve' nos ambientes sem viewer",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/207",
+        "kind": "editorial",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "edc4e515d960616be6803e6c71a09998c879a70a6e95fb1f598002ab31d31de1",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 206,
+        "title": "[Backlog][DS-01] Vistas técnicas — variante SVG dark com fundo escuro e cotas claras",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/206",
+        "kind": "visual",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "d439b75e4beeae96bbc1d81cb44c569c5b38f291d8e77b665c4db57c200aef64",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 205,
+        "title": "[Backlog][DS-01] Viewer — cards de detalhes devem aderir ao dark mode",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/205",
+        "kind": "visual",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "48a25167bebb6cd177d065c7f1ef1240fed7e09e500a498d834ea7b5bac0e5ca",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 192,
+        "title": "FOCO ATUAL — CP-PUBLIC: Identity Netlify e acesso temporário",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/192",
+        "kind": "roadmap",
+        "historicalSourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "sourceMapRowSha256": "b058502f8045b4c85f66fa76e122db372ae2d55a1f8abfb5645b1da11b1b0bc8",
+        "destination": "review-by-contract",
+        "acceptance": "not-inferred"
+      }
+    ]
+  },
+  "designSystem": {
+    "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+    "main": {
+      "sha": "ed658c7735becabd66c7da2ebc934e2f78fdbeb9",
+      "tree": "836ed458ce1dd1446e1ed8b0114700c840997a86"
+    },
+    "branches": [
+      {
+        "name": "hygiene/recover-blocked-postmerge-20261206",
+        "sha": "1eccbb98bdfdc3a5ecfa0bccf842cfa810051988",
+        "protectedApi": false,
+        "kind": "infrastructure",
+        "message": "chore(hygiene): audit exact post-merge recovery batch",
+        "associatedPullRequests": [
+          {
+            "number": 151,
+            "state": "closed",
+            "mergedAt": "2026-12-07T00:26:08Z",
+            "base": "main"
+          }
+        ],
+        "disposition": "preserve-until-content-review"
+      },
+      {
+        "name": "main",
+        "sha": "ed658c7735becabd66c7da2ebc934e2f78fdbeb9",
+        "protectedApi": false
+      }
+    ],
+    "openPullRequests": [],
+    "openIssues": []
+  },
+  "limits": [
+    "GitHub branch protected flag does not establish ruleset eligibility.",
+    "Historical issue source-map references are not current runtime or acceptance proof.",
+    "Unassociated branch targets remain unconfirmed. No deletion authorized."
+  ]
+}
