@@ -75,7 +75,10 @@ async function capture(page) {
       if (!text || !visible(el)) continue;
       const ancestors = chain(el);
       if (!ancestors.some(a => a.backdropFilter !== "none")) continue;
-      candidates.push({ path: selector(el), text, bounds: bounds(el), ancestors });
+      const surface = el.closest(".flow-nav") ? "navigation" : el.closest(".flow-actions") ? "dock" : "unclassified";
+      const composition = ancestors.find(a => a.backdropFilter !== "none");
+      candidates.push({ path: selector(el), text, bounds: bounds(el), surface,
+        cause: "backdrop-filter", compositionAncestor: composition.path, ancestors });
     }
     const dock = document.querySelector(".flow-actions");
     return {
@@ -138,12 +141,21 @@ async function main() {
     assert.equal(states.length, 72);
     assert.deepEqual(new Set(states.map(s => s.profile)), new Set(["compact", "stacked", "side-rail"]));
     assert.ok(states.some(s => s.candidates.length));
+    const groups = new Map();
+    for (const state of states) for (const candidate of state.candidates) {
+      assert.ok(["navigation", "dock"].includes(candidate.surface), "Every candidate needs a consumer surface");
+      assert.ok(candidate.compositionAncestor, "Every candidate needs its compositing ancestor");
+      const key = [candidate.surface, candidate.cause, state.fixturePolicy].join("/");
+      groups.set(key, (groups.get(key) || 0) + 1);
+    }
+    assert.ok([...groups.keys()].some(k => k.startsWith("navigation/")), "Navigation coverage is required");
+    assert.ok([...groups.keys()].some(k => k.startsWith("dock/")), "Dock coverage is required");
     const report = { schema: "M2DConfigRuntimeCSSOM/1", source,
       scope: "Local Chromium and synthetic V5 fixture; dock-disabled is a local policy variation. Computed candidates only. No painted contrast, hosted authentication or production approval.",
       states };
     fs.writeFileSync(output, gzipSync(Buffer.from(JSON.stringify(report) + "\n")));
     console.log(JSON.stringify({ states: states.length, candidateOccurrences: states.reduce((n,s) => n+s.candidates.length,0),
-      profiles: [...new Set(states.map(s => s.profile))], output }));
+      profiles: [...new Set(states.map(s => s.profile))], groups: Object.fromEntries(groups), output }));
   } finally { if (browser) await browser.close(); server.kill(); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
