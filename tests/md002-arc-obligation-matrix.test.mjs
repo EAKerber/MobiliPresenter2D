@@ -105,3 +105,26 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
   assert.equal(actualBlob, item.blobSha, `${item.path} changed; refresh the MD-002 validation pin`);
 
 });
+
+test("Public composition and localization slices name real consumers and assertions", () => {
+  const expected = { "ARC-03": 4, "ARC-10": 4, "ARC-13": 9 };
+  for (const [id, count] of Object.entries(expected)) {
+    const entry = matrix.entries.find(item => item.id === id);
+    const slices = entry.obligationSlices;
+    assert.equal(slices.length, count, id);
+    assert.equal(new Set(slices.map(slice => slice.id)).size, count);
+    const pins = new Map([...entry.sources, ...entry.consumers, ...entry.tests]
+      .filter(item => item.path).map(item => [item.path, item.blobSha]));
+    for (const slice of slices) {
+      assert.equal(slice.canonicalDenominator, false, slice.id);
+      assert.ok(slice.route && slice.criterion && slice.limitations, slice.id);
+      assert.equal(pins.get(slice.consumer.path), slice.consumer.blobSha, slice.id);
+      assert.ok(slice.assertions.length, slice.id);
+      for (const assertion of slice.assertions) {
+        assert.equal(pins.get(assertion.path), assertion.blobSha, slice.id);
+        const source = readFileSync(new URL("../" + assertion.path, import.meta.url), "utf8");
+        assert.ok(source.includes(assertion.anchor), slice.id + ": " + assertion.anchor);
+      }
+    }
+  }
+});
