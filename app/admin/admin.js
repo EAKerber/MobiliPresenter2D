@@ -146,11 +146,11 @@ const pricingRoles = [
 const pricingTypeLabels = pricingEditorCopy.typeLabels;
 const pricingBasisLabels = pricingEditorCopy.basisLabels;
 
-function setMessage(element, message, kind = "") {
+function setMessage(element, message, kind = "", blocking = false) {
+  syncAdminFeedbackPriority(element, blocking);
   element.textContent = message;
-  repeatAdminMessage(element, message, kind);
+  repeatAdminMessage(element, message, kind, blocking);
 }
-
 function syncPasswordReveal(button) {
   const input = byId(button.dataset.passwordReveal);
   if (!input) return;
@@ -228,7 +228,7 @@ function commitHierarchy(candidate, successMessage = "") {
   if (candidate === model) return false;
   const errors = hierarchyErrors(hierarchyStructureValidationCandidate(candidate));
   if (errors.length) {
-    setMessage(saveMessage, publicationCopy.compatiblePayloadRejected, "error");
+    setMessage(saveMessage, publicationCopy.compatiblePayloadRejected, "error", true);
     return false;
   }
   const restoreControl = rememberHierarchyControl(); model = candidate;
@@ -1026,7 +1026,7 @@ function setMaterialTarget(materialId, targetId, enabled) {
     return;
   }
   const group = model.materialGroups.find((item) => item.id === targetId); if (!group) return;
-  if (!enabled && group.materialIds.length === 1) return setMessage(saveMessage, materialAvailabilityCopy.lastMaterialValidation, "error");
+  if (!enabled && group.materialIds.length === 1) return setMessage(saveMessage, materialAvailabilityCopy.lastMaterialValidation, "error", true);
   group.materialIds = enabled ? [...new Set([...group.materialIds, materialId])] : group.materialIds.filter((id) => id !== materialId);
   material.groupIds = model.materialGroups.filter((item) => ["fronts-all", "stone-all"].includes(item.id) && item.materialIds.includes(materialId)).map((item) => item.id);
   if (targetId === "fronts-all") {
@@ -1368,7 +1368,7 @@ function renderPricing() {
         capabilities.types.forEach((type) => {
           const option = document.createElement("option");
           option.value = type;
-          option.textContent = pricingTypeLabels[type] || type;
+          option.textContent = Object.hasOwn(pricingTypeLabels, type) ? pricingTypeLabels[type] : type;
           option.selected = type === rule.type;
           select.append(option);
         });
@@ -1402,7 +1402,7 @@ function renderPricing() {
       if (percentage && rule.basis) {
         const basis = document.createElement("small");
         basis.className = "pricing-basis";
-        basis.textContent = pricingBasisLabels[rule.basis] || `Base: ${rule.basis}`;
+        basis.textContent = Object.hasOwn(pricingBasisLabels, rule.basis) ? pricingBasisLabels[rule.basis] : formatAdminCopy(pricingEditorCopy.basisFallback, { basis: rule.basis });
         row.append(basis);
       }
       card.append(row);
@@ -1608,7 +1608,7 @@ materialGroupsList.addEventListener("change", (event) => { const restoreControl 
   if (event.target.matches("[data-target-material]")) setMaterialTarget(event.target.dataset.materialId, event.target.dataset.targetMaterial, event.target.checked);
   if (event.target.matches("[data-handle-availability]")) {
     const handles = model.materialGroups.find((item) => item.id === "handles-all"); const id = event.target.dataset.handleAvailability;
-    if (!event.target.checked && handles.materialIds.length === 1) { event.target.checked = true; return setMessage(saveMessage, materialAvailabilityCopy.lastHandleAvailabilityValidation, "error"); }
+    if (!event.target.checked && handles.materialIds.length === 1) { event.target.checked = true; return setMessage(saveMessage, materialAvailabilityCopy.lastHandleAvailabilityValidation, "error", true); }
     handles.materialIds = event.target.checked ? [...new Set([...handles.materialIds, id])] : handles.materialIds.filter((item) => item !== id);
     reconcileInitialMaterials();
   }
@@ -1648,7 +1648,7 @@ function newRuleId(prefix, records) {
   let index = 1; while (records.some((item) => item.id === `${prefix}-${index}`)) index += 1; return `${prefix}-${index}`;
 }
 byId("addStageButton").addEventListener("click", () => {
-  if (model.stages.length >= 12) return setMessage(saveMessage, hierarchyEditorCopy.stageLimitValidation.replace("{limit}", "12"), "error");
+  if (model.stages.length >= 12) return setMessage(saveMessage, hierarchyEditorCopy.stageLimitValidation.replace("{limit}", "12"), "error", true);
   const kind = byId("stageKindInput").value;
   if (kind !== "custom" && model.stages.some((stage) => (stage.kind || stage.id) === kind)) return;
   const defaultLabel = hierarchyEditorCopy.newStageDefaults[kind === "finishes" || kind === "services" ? kind : "custom"];
@@ -1954,7 +1954,7 @@ stagesList.addEventListener("change", (event) => {
     const value = Number(nominalDimension.value);
     if (!Number.isFinite(value) || Math.abs(value * 10 - Math.round(value * 10)) > 1e-6 || value < 1 || value > 5000) {
       nominalDimension.value = String(model.moduleDimensions[itemId]?.[axis] || "");
-      setMessage(saveMessage, nominalDimensionsCopy.invalidValueMessage, "error");
+      setMessage(saveMessage, nominalDimensionsCopy.invalidValueMessage, "error", true);
       return;
     }
     if (model.moduleDimensions[itemId] && ["width", "height", "depth"].includes(axis)) {
@@ -2264,7 +2264,7 @@ saveButton.addEventListener("click", async () => {
         setMessage(
           saveMessage,
           publicationCopy.hierarchyDraftBlocked,
-          "error"
+          "error", true
         );
         return;
       }
@@ -2272,7 +2272,7 @@ saveButton.addEventListener("click", async () => {
         setMessage(
           saveMessage,
           publicationCopy.pricePublicationBlocked,
-          "error"
+          "error", true
         );
         return;
       }
@@ -2628,13 +2628,16 @@ function materialCountLabel(count, forms) {
   return `${count} ${count === 1 ? forms.one : forms.other}`;
 }
 
-function repeatAdminMessage(element, message, kind) {
+function repeatAdminMessage(element, message, kind, blocking = false) {
   element.dataset.kind = kind;
   const updates = repeatAdminMessage.updates ||= new WeakMap();
   const previous = updates.get(element);
   const update = { message, announcer: previous?.announcer };
   updates.set(element, update);
-  if (update.announcer) update.announcer.textContent = "";
+  if (update.announcer) {
+    update.announcer.setAttribute("role", element.getAttribute?.("role") === "alert" ? "alert" : "status");
+    update.announcer.textContent = "";
+  }
   if (message && previous?.message === message) {
     if (!update.announcer) {
       update.announcer = element.ownerDocument.createElement("span");
@@ -2646,5 +2649,18 @@ function repeatAdminMessage(element, message, kind) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (updates.get(element) === update) update.announcer.textContent = message;
     }));
+  }
+}
+
+function syncAdminFeedbackPriority(element, blocking) {
+  if (!element.setAttribute) return;
+  if (blocking) {
+    element.setAttribute("role", "alert");
+    element.setAttribute("aria-live", "assertive");
+    element.dataset.feedbackBlocking = "true";
+  } else if (element.dataset.feedbackBlocking === "true") {
+    element.setAttribute("role", "status");
+    element.setAttribute("aria-live", "polite");
+    delete element.dataset.feedbackBlocking;
   }
 }
