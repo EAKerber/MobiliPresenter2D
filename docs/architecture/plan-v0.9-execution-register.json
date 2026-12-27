@@ -930,7 +930,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "done",
+      "main": "not_present",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
@@ -959,8 +959,13 @@
           "sha": "ea793e613dee23007e545ef4a4a88a2c9a81760e",
           "detail": "The exact current code refs main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@ea793e613dee23007e545ef4a4a88a2c9a81760e were reviewed by behavior family. The map assigns destination (development), precedence, and existing integrated-state gates for public pages, Admin/V5/Buyer, Viewer/scene, Netlify context, workflows/tests, and docs/ops. It records development's scene-aware objectAsset normalization, dimension allowlist and authorization-before-store behavior, plus Viewer fallback handling; no runtime file exists only on main and no direct cherry-pick candidate is proven. This satisfies MD-008's policy DoD, not GIT-003's individual commit classification or any code integration."
         }
-      ],
-      "nextAction": "MD-008 policy is established. Continue with GIT-003 to classify the exact main-only commit set and decide which behaviors are absent from development; select a family only when its exact consumer and integrated-state gate are identified. Keep main stable and development as the buffer."
+      ,
+    {
+      "source": "docs/architecture/git/md-008-family-reconciliation-map-2026-12-02.md; app/tools/test-core.js",
+      "sha": "b4572f7d89be7b4e71e8dfcd6c1c85c7f25b4946",
+      "detail": "Mapa atualizado das 16 diferenças de runtime e teste, com destino, precedência e gates por família. Core passou em cópias isoladas de main ebeecf1 e development b4572f7 com os recursos versionados. A ordem de scripts agora exige a presença de ambos. O mapa não autoriza promoção integral."
+    }],
+      "nextAction": "Revalidar as famílias contra os dois refs antes de cada promoção. O mapa é mantido no buffer de desenvolvimento; mudanças de runtime exigem testes no estado integrado."
     },
     {
       "order": 12,
