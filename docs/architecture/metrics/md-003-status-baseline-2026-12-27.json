@@ -226,5 +226,41 @@
     ["TST-024", "P1", "done", "done", "done", "done", "done", "not_applicable"],
     ["TST-025", "P0", "done", "done", "done", "done", "done", "partial"],
     ["TST-026", "P0", "done", "done", "done", "done", "done", "not_applicable"]
-  ]
+  ],
+  "contractCalibration": {
+    "scope": "Provisional planning calibration for the 19 bounded MD-002 contract/consumer slices only. Not a canonical plan denominator or completion score.",
+    "matrix": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+    "rules": {
+      "effort": "Relative marginal planning estimate: 1 static route contract, 2 runtime or independent shell, 4 cross-boundary persistence/publication. Not observed time; shared work must not be summed as a schedule.",
+      "criticality": "1 static copy provenance, 2 navigation/compiler or runtime copy, 3 price/persistence authority. Risk priority is separate from effort.",
+      "status": "Implementation, validation, integration and release remain separate in the objective baseline. Candidate slices have no independent completion disposition; do not compute weighted completion from these weights.",
+      "coverage": "One candidate per distinct contract and primary consumer. Other contracts and consumers remain uncalibrated."
+    },
+    "totals": {
+      "candidates": 19,
+      "effort": 29,
+      "criticality": 35
+    },
+    "rows": [
+      {"id": "ARC-03-01", "contract": "ARC-03", "consumer": "app/index.html", "effort": 1, "criticality": 2},
+      {"id": "ARC-03-02", "contract": "ARC-03", "consumer": "app/about/index.html", "effort": 1, "criticality": 2},
+      {"id": "ARC-03-03", "contract": "ARC-03", "consumer": "app/how-it-works/index.html", "effort": 1, "criticality": 2},
+      {"id": "ARC-03-04", "contract": "ARC-03", "consumer": "app/viewer/index.html", "effort": 1, "criticality": 2},
+      {"id": "ARC-10-01", "contract": "ARC-10", "consumer": "app/index.html", "effort": 1, "criticality": 2},
+      {"id": "ARC-10-02", "contract": "ARC-10", "consumer": "app/about/index.html", "effort": 1, "criticality": 2},
+      {"id": "ARC-10-03", "contract": "ARC-10", "consumer": "app/how-it-works/index.html", "effort": 1, "criticality": 2},
+      {"id": "ARC-10-04", "contract": "ARC-10", "consumer": "app/viewer/index.html", "effort": 2, "criticality": 2},
+      {"id": "ARC-11-admin-v5-viewer-price", "contract": "ARC-11", "consumer": "app/viewer/viewer.js", "effort": 4, "criticality": 3},
+      {"id": "ARC-12-admin-v5-save-readback", "contract": "ARC-12", "consumer": "app/admin/admin.js", "effort": 4, "criticality": 3},
+      {"id": "ARC-13-01", "contract": "ARC-13", "consumer": "app/index.html", "effort": 1, "criticality": 1},
+      {"id": "ARC-13-02", "contract": "ARC-13", "consumer": "app/about/index.html", "effort": 1, "criticality": 1},
+      {"id": "ARC-13-03", "contract": "ARC-13", "consumer": "app/how-it-works/index.html", "effort": 1, "criticality": 1},
+      {"id": "ARC-13-04", "contract": "ARC-13", "consumer": "app/viewer/index.html", "effort": 1, "criticality": 1},
+      {"id": "ARC-13-05", "contract": "ARC-13", "consumer": "app/viewer/viewer.js", "effort": 2, "criticality": 2},
+      {"id": "ARC-13-06", "contract": "ARC-13", "consumer": "app/admin.html", "effort": 1, "criticality": 1},
+      {"id": "ARC-13-07", "contract": "ARC-13", "consumer": "app/admin/admin.js", "effort": 2, "criticality": 3},
+      {"id": "ARC-13-08", "contract": "ARC-13", "consumer": "app/config/index.html", "effort": 1, "criticality": 1},
+      {"id": "ARC-13-09", "contract": "ARC-13", "consumer": "app/app.js", "effort": 2, "criticality": 2}
+    ]
+  }
 }
