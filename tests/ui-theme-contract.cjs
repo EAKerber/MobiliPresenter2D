@@ -52,7 +52,7 @@ for (const file of shells) {
   const themeScript = html.match(themeScriptPattern);
   const themeStylesheet = html.match(themeStylesheetPattern);
   assert(themeScript, file + " theme bootstrap");
-  const copyRevision = file === "app/admin.html" ? "object-selector-copy-1" :
+  const copyRevision = file === "app/admin.html" ? "admin-price-label-keys-v1" :
     file === "app/access/index.html" ? "loc006-access-confirmation-1" :
     file === "app/access/manage.html" ? "loc006-access-management-3" :
     file === "app/config/index.html" ? "dimension-handle-copy-1" :
