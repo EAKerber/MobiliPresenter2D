@@ -304,3 +304,25 @@ test("ARC-06 lifecycle slices link real consumers and assertions to their execut
     }
   }
 });
+
+
+test("ARC-05 shared scene responsibilities retain consumer-owned state and executable proof", () => {
+  const entry = matrix.entries.find(item => item.id === "ARC-05");
+  const rows = entry.responsibilitySlices;
+  assert.deepEqual(rows.map(row => row.id).sort(), ["ARC-05-finish", "ARC-05-interaction", "ARC-05-layers"]);
+  const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  for (const row of rows) {
+    assert.equal(row.canonicalDenominator, false);
+    assert.ok(row.owner.trim());
+    for (const [group, pins] of [["sources", [row.source]], ["consumers", row.consumers],
+      ["tests", [row.assertion]], ["workflows", [row.workflow]]]) {
+      for (const pin of pins) {
+        assert.equal(entry[group].find(item => item.path === pin.path)?.blobSha, pin.blobSha);
+      }
+    }
+    for (const method of row.methods) assert.ok(read(row.source.path).includes(method), method);
+    assert.ok(read(row.assertion.path).includes(row.assertion.anchor));
+    assert.ok(read(row.workflow.path).split(String.fromCharCode(10)).some(line =>
+      line.trim().startsWith("node --test ") && line.includes(row.assertion.path)));
+  }
+});

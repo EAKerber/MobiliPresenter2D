@@ -1191,7 +1191,106 @@
       "gap": "Shared geometry/render primitives and contextual adapters are visible; the matrix does not yet state which interaction/render responsibilities remain consumer-owned.",
       "next": "Map one scene family as shared primitives plus separate Configurator and Viewer adapters; add an assertion only for a boundary still unproven.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "responsibilitySlices": [
+        {
+          "id": "ARC-05-layers",
+          "methods": [
+            "renderLayers"
+          ],
+          "owner": "Shared component renders supplied layers and validates prepared masks; consumers provide scene and assets.",
+          "source": {
+            "path": "app/core/scene-component.js",
+            "blobSha": "f607a8bd5bd5391319be9e705b9adc0adb076480"
+          },
+          "consumers": [
+            {
+              "path": "app/config/index.html",
+              "blobSha": "06dec1a0dd0b916e4a6c7e9e2ceb95dcba516ed6"
+            },
+            {
+              "path": "app/viewer/index.html",
+              "blobSha": "7cfc302df66442403e1ef5d6d2db3407b2bc4539"
+            }
+          ],
+          "assertion": {
+            "path": "app/viewer/scene-adapters.test.mjs",
+            "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f",
+            "anchor": "missing prepared structure masks leave the previous scene intact"
+          },
+          "workflow": {
+            "path": ".github/workflows/development-ci-baseline-cluster.yml",
+            "blobSha": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+          },
+          "canonicalDenominator": false
+        },
+        {
+          "id": "ARC-05-interaction",
+          "methods": [
+            "renderHotspots",
+            "updateHotspots",
+            "renderSelectionFrame",
+            "bindKeyboard"
+          ],
+          "owner": "Shared component renders and binds supplied interaction; each consumer owns selection state and lifecycle.",
+          "source": {
+            "path": "app/core/scene-component.js",
+            "blobSha": "f607a8bd5bd5391319be9e705b9adc0adb076480"
+          },
+          "consumers": [
+            {
+              "path": "app/config/index.html",
+              "blobSha": "06dec1a0dd0b916e4a6c7e9e2ceb95dcba516ed6"
+            },
+            {
+              "path": "app/viewer/index.html",
+              "blobSha": "7cfc302df66442403e1ef5d6d2db3407b2bc4539"
+            }
+          ],
+          "assertion": {
+            "path": "app/viewer/scene-adapters.test.mjs",
+            "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f",
+            "anchor": "repeated unmount is safe"
+          },
+          "workflow": {
+            "path": ".github/workflows/development-ci-baseline-cluster.yml",
+            "blobSha": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+          },
+          "canonicalDenominator": false
+        },
+        {
+          "id": "ARC-05-finish",
+          "methods": [
+            "applyFinishLayerStyle",
+            "applyFinishAppearance"
+          ],
+          "owner": "Shared component applies resolved appearance; consumers own finish selection and commercial eligibility.",
+          "source": {
+            "path": "app/core/scene-component.js",
+            "blobSha": "f607a8bd5bd5391319be9e705b9adc0adb076480"
+          },
+          "consumers": [
+            {
+              "path": "app/config/index.html",
+              "blobSha": "06dec1a0dd0b916e4a6c7e9e2ceb95dcba516ed6"
+            },
+            {
+              "path": "app/viewer/index.html",
+              "blobSha": "7cfc302df66442403e1ef5d6d2db3407b2bc4539"
+            }
+          ],
+          "assertion": {
+            "path": "app/viewer/scene-adapters.test.mjs",
+            "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f",
+            "anchor": "a later missing finish mask cannot partially change earlier layers"
+          },
+          "workflow": {
+            "path": ".github/workflows/development-ci-baseline-cluster.yml",
+            "blobSha": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+          },
+          "canonicalDenominator": false
+        }
+      ]
     },
     {
       "id": "ARC-06",
