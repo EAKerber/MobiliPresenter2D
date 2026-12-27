@@ -98,7 +98,12 @@
           "branches": [
             "development"
           ],
-          "types": null,
+          "types": [
+            "opened",
+            "synchronize",
+            "reopened",
+            "ready_for_review"
+          ],
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
             "app/tools/test-public-video-fullscreen.cjs",
@@ -288,13 +293,18 @@
       "command": "node tests/ci/public-navigation-semantic-browser.mjs",
       "jobCondition": "github.event_name == 'pull_request' && github.event.pull_request.draft == false",
       "stepCondition": null,
-      "scope": "ready pull_request on development; 62 WebKit scenarios against the immutable Netlify Deploy Preview for the exact PR head",
+      "scope": "Ready pull requests on development; 62 WebKit scenarios against the immutable Netlify Deploy Preview for the exact PR head",
       "routes": {
         "pull_request": {
           "branches": [
             "development"
           ],
-          "types": null,
+          "types": [
+            "opened",
+            "synchronize",
+            "reopened",
+            "ready_for_review"
+          ],
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
             "app/tools/test-public-video-fullscreen.cjs",

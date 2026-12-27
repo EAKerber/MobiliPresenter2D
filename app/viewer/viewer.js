@@ -177,21 +177,47 @@
   renderers.get("overview")(initial); renderers.get("scene")(initial); renderers.get("views")(initial); renderers.get("details")(initial);
   integration.onSelectionChange?.(adapter.getSelection());
   }
-  {
-    root.textContent = viewerCopy("loading", "Carregando informações publicadas…");
+  function loadViewer(restoreFocus = false) {
+    const loading = document.createElement("p");
+    loading.className = "viewer-public-feedback";
+    loading.setAttribute("role", "status");
+    loading.textContent = viewerCopy("loading", "Carregando informações publicadas…");
+    loading.tabIndex = -1;
+    root.replaceChildren(loading);
+    if (restoreFocus) loading.focus({ preventScroll: true });
     window.CASA_PUBLIC_VIEWER_DATA.load()
-      .then((projection) => { if (!suspended) start(projection); })
-      .catch(() => { if (suspended) return;
+      .then((projection) => {
+        if (suspended) return;
+        const keepFocus = document.activeElement === loading;
+        start(projection);
+        if (keepFocus) {
+          const target = root.querySelector("h2") || root;
+          target.tabIndex = -1;
+          target.focus({ preventScroll: true });
+        }
+      })
+      .catch(() => {
+        if (suspended) return;
+        const keepFocus = document.activeElement === loading;
         disposeViewer();
-        // Never substitute static data or show raw API errors.
-        root.replaceChildren();
+        // Retry the published endpoint only. Never substitute static data.
+        const feedback = document.createElement("div");
+        feedback.className = "viewer-public-feedback";
         const message = document.createElement("p");
         message.className = "viewer-public-error";
         message.setAttribute("role", "alert");
         message.textContent = viewerCopy("unavailable", "Informações temporariamente indisponíveis. Tente novamente mais tarde.");
-        root.append(message);
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "viewer-retry";
+        retry.textContent = viewerCopy("retry", "Tentar novamente");
+        retry.addEventListener("click", () => loadViewer(true));
+        feedback.append(message, retry);
+        root.replaceChildren(feedback);
+        if (keepFocus) retry.focus({ preventScroll: true });
       });
   }
+  loadViewer();
 
   function viewerCopy(key, fallback) {
     const theme = window.CASA_UI_THEME;
