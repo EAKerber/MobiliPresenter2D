@@ -269,7 +269,7 @@ async function main() {
         if (!profileByWidth.has(width)) profileByWidth.set(width, observation.layoutProfile);
         else assert.equal(profileByWidth.get(width), observation.layoutProfile, `theme must not change layout profile at ${width}`);
 
-        if (process.env.M2D_CSS03_SKIP_CROPS !== "1" && (width === 1050 || width === 1051)) {
+        if (process.env.M2D_CAPTURE_REVIEW === "1" && process.env.M2D_CSS03_SKIP_CROPS !== "1" && (width === 1050 || width === 1051)) {
           const file = path.join(outputDir, `module-number-${width}-${theme}.png`);
           await page.locator("#moduleList .module-card").first().screenshot({ path: file });
           observation.crop = path.basename(file);

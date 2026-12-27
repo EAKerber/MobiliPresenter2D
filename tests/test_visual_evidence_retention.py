@@ -41,6 +41,19 @@ class VisualEvidenceRetention(unittest.TestCase):
         self.assertIn("baselineSha:process.env.BASELINE_SHA", source)
         self.assertIn("ref: 026f04aa88beae41d1242288421b658670d048d4", workflow)
 
+    def test_mobile_glass_and_css_crops_require_explicit_review(self):
+        glass = (ROOT / "tests/exposed-sides-glass.cjs").read_text(encoding="utf8")
+        css = (ROOT / "tests/css-03-module-number-browser.cjs").read_text(encoding="utf8")
+        mobile = (ROOT / ".github/workflows/mobile-browser.yml").read_text(encoding="utf8")
+        css_workflow = (ROOT / ".github/workflows/development-css00-readback.yml").read_text(encoding="utf8")
+        self.assertIn("createVisualReview(browser,output,process.env.M2D_CAPTURE_REVIEW===", glass)
+        self.assertIn("await review(page,name+'.png'", glass)
+        self.assertIn('process.env.M2D_CAPTURE_REVIEW === "1"', css)
+        for workflow in [mobile, css_workflow]:
+            self.assertRegex(workflow, r"M2D_CAPTURE_REVIEW:.*workflow_dispatch.*inputs.publish_review")
+        review = mobile.split("- name: Save mobile review")[1].split("- name:")[0]
+        self.assertIn("retention-days: 3", review)
+
     def test_browser_images_are_only_written_for_requested_review(self):
         for name in ["how-accordion-grid-browser-gate.mjs", "viewer-secondary-header-browser-gate.mjs"]:
             source = (ROOT / "tests" / name).read_text(encoding="utf8")
