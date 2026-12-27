@@ -2632,12 +2632,18 @@ function repeatAdminMessage(element, message, kind) {
   element.dataset.kind = kind;
   const updates = repeatAdminMessage.updates ||= new WeakMap();
   const previous = updates.get(element);
-  const update = { message };
+  const update = { message, announcer: previous?.announcer };
   updates.set(element, update);
+  if (update.announcer) update.announcer.textContent = "";
   if (message && previous?.message === message) {
-    element.textContent = "";
+    if (!update.announcer) {
+      update.announcer = element.ownerDocument.createElement("span");
+      update.announcer.setAttribute("role", "status");
+      update.announcer.style.cssText = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0";
+      element.ownerDocument.body.append(update.announcer);
+    }
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (updates.get(element) === update) element.textContent = message;
+      if (updates.get(element) === update) update.announcer.textContent = message;
     }));
   }
 }

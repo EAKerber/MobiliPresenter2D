@@ -2,8 +2,8 @@
   "schema": "ARC13BoundedSourceReview/1",
   "scope": "Admin repeated status reannouncement",
   "source": "app/admin/admin.js",
-  "sourceBlob": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9",
-  "sourceSha256": "aef761315aed08c42ce099c02c8f4900e4b5cd6165301aab2605e149755addef",
+  "sourceBlob": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
+  "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
   "review": "The restored message is the same caller-provided Admin status text, not a new fixed translation. The callback only runs when its revision is current.",
   "limits": "DOM mutation and local tests do not establish screen-reader approval."
 }
