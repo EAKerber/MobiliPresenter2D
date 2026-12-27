@@ -1112,21 +1112,21 @@
     const dimensions = product.dimensions.nominalMm;
     if (product.drawingSpec?.kind === "panel") {
       return [
-        ["Altura", product.drawingSpec.faceHeightMm],
-        ["Profundidade", product.drawingSpec.faceWidthMm],
-        ["Espessura", product.drawingSpec.thicknessMm]
+        [uiCopy("configurator.moduleDetail.axisHeight", "Altura"), product.drawingSpec.faceHeightMm],
+        [uiCopy("configurator.moduleDetail.axisDepth", "Profundidade"), product.drawingSpec.faceWidthMm],
+        [uiCopy("configurator.moduleDetail.axisThickness", "Espessura"), product.drawingSpec.thicknessMm]
       ];
     }
     return [
-      ["Largura", dimensions.width],
-      ["Altura", dimensions.height],
-      ["Profundidade", dimensions.depth]
+      [uiCopy("configurator.moduleDetail.axisWidth", "Largura"), dimensions.width],
+      [uiCopy("configurator.moduleDetail.axisHeight", "Altura"), dimensions.height],
+      [uiCopy("configurator.moduleDetail.axisDepth", "Profundidade"), dimensions.depth]
     ];
   }
 
   function dimensionSummary(product) {
     const axes = product.dimensions.displayAxes ? ` (${product.dimensions.displayAxes})` : "";
-    return `Medidas nominais: ${product.dimensions.display}${axes}`;
+    return formatDetailCopy(uiCopy("configurator.moduleDetail.dimensionSummary", "Medidas nominais: {measures}{axes}"), { measures: product.dimensions.display, axes });
   }
 
   function createProportionalView(product, type) {

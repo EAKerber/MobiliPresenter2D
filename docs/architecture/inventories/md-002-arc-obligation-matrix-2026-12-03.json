@@ -697,7 +697,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "019fe24b10e271b3af51ceff20b6b9dbd15d4b81"
+          "blobSha": "ee328428730267b0304e2d0bcd4a953353ee8504"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -723,7 +723,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
+          "blobSha": "23c47cd0817182b963f52f1300c11ddbf55549e7"
         },
         {
           "path": "app/viewer/index.html",
@@ -769,12 +769,12 @@
           "id": "ARC-01-configurator",
           "consumer": {
             "path": "app/config/index.html",
-            "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
+            "blobSha": "23c47cd0817182b963f52f1300c11ddbf55549e7"
           },
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
             "path": "app/app.js",
-            "blobSha": "019fe24b10e271b3af51ceff20b6b9dbd15d4b81",
+            "blobSha": "ee328428730267b0304e2d0bcd4a953353ee8504",
             "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
           },
           "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
@@ -1075,7 +1075,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "019fe24b10e271b3af51ceff20b6b9dbd15d4b81"
+          "blobSha": "ee328428730267b0304e2d0bcd4a953353ee8504"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -1085,7 +1085,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
+          "blobSha": "23c47cd0817182b963f52f1300c11ddbf55549e7"
         },
         {
           "path": "app/viewer/index.html",
@@ -1213,11 +1213,11 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
+          "blobSha": "23c47cd0817182b963f52f1300c11ddbf55549e7"
         },
         {
           "path": "app/app.js",
-          "blobSha": "019fe24b10e271b3af51ceff20b6b9dbd15d4b81"
+          "blobSha": "ee328428730267b0304e2d0bcd4a953353ee8504"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -1243,7 +1243,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
+          "blobSha": "23c47cd0817182b963f52f1300c11ddbf55549e7"
         }
       ],
       "tests": [
@@ -1312,7 +1312,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
+          "blobSha": "23c47cd0817182b963f52f1300c11ddbf55549e7"
         },
         {
           "path": "app/admin.html",
@@ -1355,7 +1355,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "1fa4f47d96fc52d831c72d679c4538f61005c9e9"
+          "blobSha": "668ab3c4a8ad6961efd3961bc31dd381fb7d4e59"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -1389,7 +1389,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
+          "blobSha": "23c47cd0817182b963f52f1300c11ddbf55549e7"
         }
       ],
       "tests": [
@@ -1424,7 +1424,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "a714b840c0e4ecb10e7b9404889824b9a697a1b0"
+          "blobSha": "6811d8a8707186bd6a773e21490da3d1c5536ef5"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1440,7 +1440,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
+          "blobSha": "23c47cd0817182b963f52f1300c11ddbf55549e7"
         }
       ],
       "consumers": [
@@ -1462,7 +1462,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
+          "blobSha": "23c47cd0817182b963f52f1300c11ddbf55549e7"
         }
       ],
       "tests": [
@@ -1521,7 +1521,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "019fe24b10e271b3af51ceff20b6b9dbd15d4b81"
+          "blobSha": "ee328428730267b0304e2d0bcd4a953353ee8504"
         },
         {
           "path": "app/viewer/public-data.js",
@@ -1551,7 +1551,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
+          "blobSha": "23c47cd0817182b963f52f1300c11ddbf55549e7"
         },
         {
           "path": "app/viewer/index.html",
@@ -1735,7 +1735,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
+          "blobSha": "23c47cd0817182b963f52f1300c11ddbf55549e7"
         }
       ],
       "tests": [
@@ -1820,7 +1820,7 @@
             {
               "role": "Buyer initial-state controls",
               "path": "app/app.js",
-              "blobSha": "019fe24b10e271b3af51ceff20b6b9dbd15d4b81"
+              "blobSha": "ee328428730267b0304e2d0bcd4a953353ee8504"
             }
           ],
           "assertions": [
@@ -1849,7 +1849,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "1fa4f47d96fc52d831c72d679c4538f61005c9e9"
+          "blobSha": "668ab3c4a8ad6961efd3961bc31dd381fb7d4e59"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -1895,7 +1895,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
+          "blobSha": "23c47cd0817182b963f52f1300c11ddbf55549e7"
         },
         {
           "path": "app/admin.html",
@@ -2033,7 +2033,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "1fa4f47d96fc52d831c72d679c4538f61005c9e9"
+          "blobSha": "668ab3c4a8ad6961efd3961bc31dd381fb7d4e59"
         },
         {
           "path": "app/core/scene-component.js",
@@ -2724,6 +2724,7 @@
       "validation": "All affected reviewed overlays passed locally."
     },
     {"scope": "Keep visible Admin validation synchronous while repeating announcements in a separate live region.", "previousPins": {"app/admin/admin.js": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9", "tests/admin-publication-feedback.test.cjs": "673b63919125754a2cb79a51d862261eb2d7304c", "architecture/arc13/ui-text-candidates.json": "7f9f457e9f163ae223170fc035ce2426433b1bad"}, "currentPins": {"app/admin/admin.js": "820d24db4eff222c6cf2e83b94a4c39a4f1f2a3b", "tests/admin-publication-feedback.test.cjs": "f944a4651f18d957912d871b816eb5c00f38afeb", "architecture/arc13/ui-text-candidates.json": "53bf681a66b68248c4b685472f6fc2cf4cf7fa79"}, "sourceCommit": "7e5b5ba08d2a8b0d51a892840b6a1eba9c28ea22", "validation": "Local publication feedback tests and affected ARC-13 overlay checks passed. Browser gates verify the complete flows."},
-    {"scope": "Cancel superseded Configurator live announcements including explicit clears.", "previousPins": {"app/app.js": "e0e00c8f1a37b9be8b679cf1b4cf6d7f0331296b", "tests/configurator-copy-contract.test.cjs": "75b45099cb0132ac0b482a3cbae0d4c205b48ca0", "architecture/arc13/ui-text-candidates.json": "53bf681a66b68248c4b685472f6fc2cf4cf7fa79", "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json": "89cc7144adab0ab3b4b61ca62cc829fadade8dcc"}, "currentPins": {"app/app.js": "019fe24b10e271b3af51ceff20b6b9dbd15d4b81", "tests/configurator-copy-contract.test.cjs": "343feee5cfd3ecec839e215f120e27df90fd4a03", "architecture/arc13/ui-text-candidates.json": "aa8a2cee7ad67cd3dd763e9e54c640adea4eb347", "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json": "dfad758911a30c31250f36fbd0f1b841d6ad9227"}, "sourceCommit": "b62f767696b8a4c31ee3ca88d5b995b6c96f4ea1", "validation": "Thirteen local Configurator copy contracts and the affected ARC-13 overlay passed. Assistive approval remains separate."}
+    {"scope": "Cancel superseded Configurator live announcements including explicit clears.", "previousPins": {"app/app.js": "e0e00c8f1a37b9be8b679cf1b4cf6d7f0331296b", "tests/configurator-copy-contract.test.cjs": "75b45099cb0132ac0b482a3cbae0d4c205b48ca0", "architecture/arc13/ui-text-candidates.json": "53bf681a66b68248c4b685472f6fc2cf4cf7fa79", "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json": "89cc7144adab0ab3b4b61ca62cc829fadade8dcc"}, "currentPins": {"app/app.js": "019fe24b10e271b3af51ceff20b6b9dbd15d4b81", "tests/configurator-copy-contract.test.cjs": "343feee5cfd3ecec839e215f120e27df90fd4a03", "architecture/arc13/ui-text-candidates.json": "aa8a2cee7ad67cd3dd763e9e54c640adea4eb347", "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json": "dfad758911a30c31250f36fbd0f1b841d6ad9227"}, "sourceCommit": "b62f767696b8a4c31ee3ca88d5b995b6c96f4ea1", "validation": "Thirteen local Configurator copy contracts and the affected ARC-13 overlay passed. Assistive approval remains separate."},
+    {"scope":"Preserve exact Configurator dimension-copy and source-review pins.","previousPins":{"app/app.js":"019fe24b10e271b3af51ceff20b6b9dbd15d4b81","app/config/index.html":"4b986fe8938ee14cf1e213f014df48903e4d4dbb","app/core/ui-copy.js":"1fa4f47d96fc52d831c72d679c4538f61005c9e9","architecture/arc13/ui-text-candidates.json":"1c3b489ed3fe35ebc9a715c0f9ef24125314d68e","architecture/generated/primary-pages.manifest.json":"a714b840c0e4ecb10e7b9404889824b9a697a1b0","docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json":"dfad758911a30c31250f36fbd0f1b841d6ad9227","docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json":"088f48e76eeae5ea3fc7097dcab2189ec221bc8c","tests/configurator-copy-contract.test.cjs":"343feee5cfd3ecec839e215f120e27df90fd4a03"},"currentPins":{"app/app.js":"ee328428730267b0304e2d0bcd4a953353ee8504","app/config/index.html":"23c47cd0817182b963f52f1300c11ddbf55549e7","app/core/ui-copy.js":"668ab3c4a8ad6961efd3961bc31dd381fb7d4e59","architecture/arc13/ui-text-candidates.json":"11611067b3697ac6bd62aef4dbc35ec34aa3aede","architecture/generated/primary-pages.manifest.json":"6811d8a8707186bd6a773e21490da3d1c5536ef5","docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json":"5afbc2310355379e847e18279bc9387abf128ccd","docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json":"c033e0052924d391da660316988cca0698314764","tests/configurator-copy-contract.test.cjs":"3dfc38da299f2755707d1de0d9189a7c86c47761"},"sourceCommit":"a20ebe8553a25595d6190a4989fe04621d32f6a8","validation":"Candidate local dimension contracts and ARC-13 source occurrence review; hosted and assistive approval remain separate."}
   ]
 }

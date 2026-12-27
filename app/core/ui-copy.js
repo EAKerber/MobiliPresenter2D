@@ -577,6 +577,8 @@
         cabinetry: "Caixaria",
         finishUnavailable: "Acabamento não informado",
         nominalDimensions: "Medidas nominais",
+        axisWidth: "Largura", axisHeight: "Altura", axisDepth: "Profundidade", axisThickness: "Espessura",
+        dimensionSummary: "Medidas nominais: {measures}{axes}",
         dimensionWidth: "largura",
         dimensionHeight: "altura",
         dimensionDepth: "profundidade",
