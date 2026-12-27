@@ -13,6 +13,7 @@ on:
       - 'docs/architecture/css-00-current-baseline-2026-12-02.json'
       - 'docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json'
       - '.github/workflows/development-css00-readback.yml'
+      - 'tests/test_visual_evidence_retention.py'
       - 'app/index.html'
       - 'app/about/index.html'
       - 'app/how-it-works/index.html'
@@ -51,6 +52,7 @@ on:
       - 'docs/architecture/css-00-current-baseline-2026-12-02.json'
       - 'docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json'
       - '.github/workflows/development-css00-readback.yml'
+      - 'tests/test_visual_evidence_retention.py'
       - 'app/index.html'
       - 'app/about/index.html'
       - 'app/how-it-works/index.html'
@@ -78,6 +80,11 @@ on:
       - 'app/landing/landing.js'
       - 'app/viewer/viewer.js'
   workflow_dispatch:
+    inputs:
+      publish_review:
+        description: 'Upload visual review images (optional)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -100,6 +107,8 @@ jobs:
           ref: main
           path: snapshots/main
           fetch-depth: 1
+      - name: Check visual evidence retention policy
+        run: python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -154,8 +163,17 @@ jobs:
         with:
           name: css-readback-${{ github.run_id }}
           path: |
-            artifacts/css-00/
-            artifacts/css-03/
-          retention-days: 30
+            artifacts/css-00/*.json
+            artifacts/css-00/main/*.json
+            artifacts/css-00/candidate/*.json
+            artifacts/css-03/**/*.json
+          retention-days: 7
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.publish_review
+        with:
+          name: css-visual-review-${{ github.run_id }}
+          path: artifacts/css-03/**/*.png
+          retention-days: 3
           if-no-files-found: warn
 

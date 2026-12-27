@@ -4955,6 +4955,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source": "tests/test_visual_evidence_retention.py", "sha": "710fb4eef2520b3a5e320a6527bdbe4f768d6237", "detail": "Scoped CSS and accordion workflows retain structured reports for 7 days; image uploads require explicit manual visual review and expire after 3 days. Browser assertions remain unchanged. Global visual approval remains open."},
         {
           "source": "tests/home-hero-phone-geometry-browser.cjs; app/landing/landing.js; .github/workflows/mobile-browser.yml",
           "sha": "4a4f2c0119f3f5be508e30801735c9c8acccc830",
