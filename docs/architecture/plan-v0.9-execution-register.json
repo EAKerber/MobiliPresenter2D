@@ -2684,12 +2684,12 @@
       "title": "Criar contrato operacional para PRs",
       "chapter": "VII",
       "priority": "P0",
-      "planState": "done",
-      "reconciliation": "done",
+      "planState": "in_progress",
+      "reconciliation": "partial",
       "local": "done",
       "development": "done",
       "main": "done",
-      "technicalValidation": "done",
+      "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
@@ -2703,7 +2703,7 @@
           "detail": "O modelo existente registra base/head, origem, escopo, testes, decisão GO/HOLD e readback no destino. Publicação permanece separada por ambiente e versão. Dois testes locais verificam os campos. A matriz MD-002 preserva a proveniência da alteração. A cobertura de todas as integrações históricas e futuras permanece parcial."
         }
       ],
-      "nextAction": "Apply the shared contract in normal PR review; record destination readback and publication separately when applicable."
+      "nextAction": "Record a complete, actual preflight and contract in the PR before integration. Retain historical gaps without inventing prior approval."
     },
     {
       "order": 32,
@@ -2711,12 +2711,12 @@
       "title": "Formalizar o preflight de merge",
       "chapter": "VII",
       "priority": "P0",
-      "planState": "done",
-      "reconciliation": "done",
+      "planState": "in_progress",
+      "reconciliation": "partial",
       "local": "done",
       "development": "done",
       "main": "done",
-      "technicalValidation": "done",
+      "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
@@ -2731,7 +2731,7 @@
         },
           {"source": "GitHub REST effective branch rules and branch protection readback, 2026-12-26", "sha": "7644a81cf00603f28efa8822ebd9d55288e5b1ab", "detail": "Authenticated GET rules/branches for main and development returned empty arrays; GET branches/{branch}/protection returned 404 Branch not protected for both. This is a point-in-time observation under the available account. Exact-head gates and authorization are checked per merge; no branch rules were changed."}
         ],
-      "nextAction": "Apply the shared contract in normal PR review; record destination readback and publication separately when applicable."
+      "nextAction": "Record a complete, actual preflight and contract in the PR before integration. Retain historical gaps without inventing prior approval."
     },
     {
       "order": 33,
@@ -7895,6 +7895,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+      {
+        "source": "app/admin/admin.js; app/core/ui-copy.js; tests/ci/admin-static-copy.test.cjs",
+        "sha": "b5f3537dfa0fc1a0c170518ea3d6e8484ed5f1cf",
+        "detail": "Admin pricing basis now resolves the defensive fixed caption through the existing pt-BR catalog. Known basis labels and raw unknown values are preserved. The focused test covers known and unknown values including replacement metacharacters. All 14 active ARC-13 reviewed overlays were revalidated against the regenerated inventory; the changed occurrence was remapped explicitly. Remaining domain coverage stays open."
+      },
         {"source":"app/app.js; app/core/ui-copy.js; tests/configurator-copy-contract.test.cjs","sha":"3c4cce8a7752943ddf364d0befb195fbbcbfcec0","detail":"Handle allocation guidance now uses the published eligible-front count instead of a fixed kitchen count. Synthetic alternate counts and missing data are tested; source mapping and exact pins are refreshed."},
         {"source":"app/app.js; app/core/ui-copy.js; tests/configurator-copy-contract.test.cjs","sha":"ee328428730267b0304e2d0bcd4a953353ee8504","detail":"Configurator module and structural panel dimension labels and nominal summaries now resolve through contextual UI copy. Local tests preserve measured values and optional axis labels. Exact source-review pins and primary-page provenance refreshed; hosted approval remains separate."},
         {"source":"Product PRs #1430/#1431; Netlify production 6b309b693a9680813a699e21","sha":"3311e2f2de29ead44342218089eefc64d093a8e5","detail":"Contextual Admin handle and stone selector prefixes were integrated into development and selectively promoted to main. All applicable exact-head gates passed; production is READY on this merge SHA. Other consumers remain open."},
