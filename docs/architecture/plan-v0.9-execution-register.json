@@ -3956,6 +3956,11 @@
       "source": "app/styles.css; tests/mobile-pip-main-browser.cjs",
       "sha": "2e2bbc70f333e890f6b6b24340a867a9a41ffbf1",
       "detail": "O Configurador removia a duração das transições, mas ainda deslocava botões, amostras e setas no hover com movimento reduzido. A regra contextual agora preserva a posição nesses controles; o Chromium local verificou a seta com e sem a preferência, mantendo o comportamento normal. As demais famílias continuam abertas."
+    },
+    {
+      "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1504",
+      "sha": "7719b8a4f65b7dbb4b7cf97e1ff3bbbac3729169",
+      "detail": "A promoção seletiva levou à main a correção de movimento reduzido dos controles do Configurador, com o teste de navegador correspondente. Os gates do head b84d8911 passaram. O merge usou skip netlify; a publicação permanece separada e a validação assistiva humana continua pendente."
     }],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
@@ -5414,6 +5419,11 @@
       "source": "app/styles.css; tests/mobile-pip-main-browser.cjs",
       "sha": "2e2bbc70f333e890f6b6b24340a867a9a41ffbf1",
       "detail": "O Configurador removia a duração das transições, mas ainda deslocava botões, amostras e setas no hover com movimento reduzido. A regra contextual agora preserva a posição nesses controles; o Chromium local verificou a seta com e sem a preferência, mantendo o comportamento normal. As demais famílias continuam abertas."
+    },
+    {
+      "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1504",
+      "sha": "7719b8a4f65b7dbb4b7cf97e1ff3bbbac3729169",
+      "detail": "A promoção seletiva levou à main a correção de movimento reduzido dos controles do Configurador, com o teste de navegador correspondente. Os gates do head b84d8911 passaram. O merge usou skip netlify; a publicação permanece separada e a validação assistiva humana continua pendente."
     }],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },
