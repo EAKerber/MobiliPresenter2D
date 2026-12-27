@@ -146,3 +146,31 @@ test("handle repair failures use bounded UI copy and never write", async () => {
     assert.equal(writes, 0);
   }
 });
+
+test("repeated status is re-announced without restoring superseded messages", () => {
+  const start = source.indexOf("function setMessage(");
+  const end = source.indexOf("function syncPasswordReveal(", start);
+  assert.ok(start >= 0 && end > start);
+  const frames = [];
+  const context = { requestAnimationFrame: callback => frames.push(callback) };
+  const helper = source.slice(source.indexOf("function repeatAdminMessage("));
+  vm.runInNewContext(source.slice(start, end) + helper + "; globalThis.set = setMessage;", context);
+  const element = { textContent: "", dataset: {} };
+  const flush = () => { while (frames.length) frames.shift()(); };
+  context.set(element, "Invalid", "error");
+  context.set(element, "Invalid", "error");
+  assert.equal(element.textContent, "");
+  flush();
+  assert.equal(element.textContent, "Invalid");
+  assert.equal(element.dataset.kind, "error");
+  context.set(element, "Invalid", "error");
+  context.set(element, "Ready", "success");
+  flush();
+  assert.equal(element.textContent, "Ready");
+  assert.equal(element.dataset.kind, "success");
+  context.set(element, "Ready", "success");
+  context.set(element, "");
+  flush();
+  assert.equal(element.textContent, "");
+  assert.equal(element.dataset.kind, "");
+});

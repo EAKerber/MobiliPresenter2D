@@ -1,0 +1,56 @@
+{
+  "schema": "ARC13ReviewedDispositionOverlay/1",
+  "purpose": "Bounded review of the repeated Admin status callback.",
+  "status": "bounded-reviewed",
+  "reviewedAt": "2026-12-27",
+  "sourceReview": "docs/architecture/arc13/loc006-admin-repeat-feedback-review-2026-12-27.json",
+  "sourceReviewBlob": "9eb7a880035b3e3216db4deb8436e4bf9563048c",
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "baselineBlob": "7f9f457e9f163ae223170fc035ce2426433b1bad",
+    "schemaVersion": 4,
+    "generator": "tools/arc13/scan-ui-inventory.py",
+    "validationPolicy": "Exact occurrence and source pin."
+  },
+  "pinnedSources": {
+    "app/admin/admin.js": {
+      "gitBlob": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9",
+      "sha256": "aef761315aed08c42ce099c02c8f4900e4b5cd6165301aab2605e149755addef"
+    }
+  },
+  "taxonomy": [
+    "ui-visible",
+    "v5-authorable-content",
+    "unknown",
+    "system-message"
+  ],
+  "expectedItemCount": 1,
+  "expectedCounts": {
+    "ui-visible": 0,
+    "v5-authorable-content": 0,
+    "unknown": 0,
+    "system-message": 1
+  },
+  "items": [
+    {
+      "id": "ae2927e496ff50c1",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "aef761315aed08c42ce099c02c8f4900e4b5cd6165301aab2605e149755addef",
+        "line": 2640,
+        "column": 44,
+        "sink": "property:textContent",
+        "expression": "message",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "The callback restores the same caller-owned Admin status message after clearing the live region. No authored commercial data is translated."
+      }
+    }
+  ]
+}

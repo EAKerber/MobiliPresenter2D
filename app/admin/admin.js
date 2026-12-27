@@ -148,7 +148,7 @@ const pricingBasisLabels = pricingEditorCopy.basisLabels;
 
 function setMessage(element, message, kind = "") {
   element.textContent = message;
-  element.dataset.kind = kind;
+  repeatAdminMessage(element, message, kind);
 }
 
 function syncPasswordReveal(button) {
@@ -2626,4 +2626,18 @@ function adminLoadErrorMessage(error) {
 
 function materialCountLabel(count, forms) {
   return `${count} ${count === 1 ? forms.one : forms.other}`;
+}
+
+function repeatAdminMessage(element, message, kind) {
+  element.dataset.kind = kind;
+  const updates = repeatAdminMessage.updates ||= new WeakMap();
+  const previous = updates.get(element);
+  const update = { message };
+  updates.set(element, update);
+  if (message && previous?.message === message) {
+    element.textContent = "";
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (updates.get(element) === update) element.textContent = message;
+    }));
+  }
 }
