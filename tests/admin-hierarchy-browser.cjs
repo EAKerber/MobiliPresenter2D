@@ -429,6 +429,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
       rules: "Dependências e eventos",
       pricing: "Preços"
     },
+    objectSelectorPrefixes: { handle: "Puxador", stone: "Pedra" },
     objectPager: { previous: "← Anterior", label: "Objeto", next: "Próximo →" },
     objectTablistLabel: "Dados do objeto",
     objectTabs: { content: "Conteúdo", assets: "Imagens e máscaras" }
