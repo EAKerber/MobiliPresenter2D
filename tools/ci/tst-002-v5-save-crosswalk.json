@@ -1,0 +1,178 @@
+{
+  "schema": "M2DAssertionContractCrosswalk/1",
+  "workItem": "TST-002",
+  "status": "partial",
+  "slice": "v5-normal-save-concurrency",
+  "sourcePin": {
+    "repository": "EAKerber/MobiliPresenter2D",
+    "developmentSha": "e7d9e9a23994ef4d439ad9b003883bb516363c01"
+  },
+  "scopeLimit": "V5 normal save only; does not claim full TST-002 coverage or hosted Blob verification.",
+  "execution": {
+    "workflow": ".github/workflows/buyer-configuration-boundary.yml",
+    "job": "configuration-boundaries",
+    "command": "node app/tools/test-v5-normal-save.js",
+    "events": [
+      "pull_request",
+      "push"
+    ],
+    "branches": [
+      "main",
+      "development"
+    ],
+    "pathFilter": "app/tools/test-v5-normal-save.js"
+  },
+  "assertions": [
+    {
+      "assertionId": "CAS.ONE_WINNER",
+      "source": {
+        "file": "app/tools/test-v5-normal-save.js",
+        "scope": "concurrentEditRace",
+        "end": "async function main()",
+        "anchors": [
+          "assert.equal(winners.length, 1,",
+          "assert.equal(losers.length, 1,",
+          "assert.equal(losers[0].result.code, \"source_etag_conflict\");",
+          "assert.equal(store.successfulWrites, 1,"
+        ]
+      },
+      "contract": [
+        "DOM-004",
+        "TST-009"
+      ],
+      "risk": "A concurrent editor overwrites the winning revision.",
+      "consumer": "Admin V5 normal save and configuration publication",
+      "state": "Synthetic versioned store with controlled conflict and readback failures.",
+      "fixture": "In-memory conditional store and validated V5 model.",
+      "evidence": {
+        "level": "E2",
+        "kind": "local integration contract"
+      }
+    },
+    {
+      "assertionId": "CAS.NO_RETRY",
+      "source": {
+        "file": "app/tools/test-v5-normal-save.js",
+        "scope": "concurrentEditRace",
+        "end": "async function main()",
+        "anchors": [
+          "assert.equal(store.writes, 2,",
+          "\"the losing editor never replaces the winner's document\""
+        ]
+      },
+      "contract": [
+        "DOM-004",
+        "TST-009"
+      ],
+      "risk": "A failed compare-and-set is retried or replaces the winner.",
+      "consumer": "Admin V5 normal save and configuration publication",
+      "state": "Synthetic versioned store with controlled conflict and readback failures.",
+      "fixture": "In-memory conditional store and validated V5 model.",
+      "evidence": {
+        "level": "E2",
+        "kind": "local integration contract"
+      }
+    },
+    {
+      "assertionId": "SAVE.VERIFIED",
+      "source": {
+        "file": "app/tools/test-v5-normal-save.js",
+        "scope": "async function main()",
+        "end": "main().catch",
+        "anchors": [
+          "assert.equal(saved.code, \"saved_v5_verified\");",
+          "\"verified readback returned\"",
+          "\"revision_conflict\""
+        ]
+      },
+      "contract": [
+        "DOM-004",
+        "TST-009"
+      ],
+      "risk": "A stale or unverified write is reported as saved.",
+      "consumer": "Admin V5 normal save and configuration publication",
+      "state": "Synthetic versioned store with controlled conflict and readback failures.",
+      "fixture": "In-memory conditional store and validated V5 model.",
+      "evidence": {
+        "level": "E2",
+        "kind": "local integration contract"
+      }
+    },
+    {
+      "assertionId": "SAVE.SCHEMA",
+      "source": {
+        "file": "app/tools/test-v5-normal-save.js",
+        "scope": "async function main()",
+        "end": "main().catch",
+        "anchors": [
+          "\"hierarchy_publication_required\"",
+          "\"schema_downgrade_forbidden\"",
+          "\"invalid_v5_configuration\""
+        ]
+      },
+      "contract": [
+        "DOM-004",
+        "TST-009"
+      ],
+      "risk": "Normal editing creates or downgrades the published schema.",
+      "consumer": "Admin V5 normal save and configuration publication",
+      "state": "Synthetic versioned store with controlled conflict and readback failures.",
+      "fixture": "In-memory conditional store and validated V5 model.",
+      "evidence": {
+        "level": "E2",
+        "kind": "local integration contract"
+      }
+    },
+    {
+      "assertionId": "SAVE.READBACK",
+      "source": {
+        "file": "app/tools/test-v5-normal-save.js",
+        "scope": "async function main()",
+        "end": "main().catch",
+        "anchors": [
+          "\"readback_missing_or_invalid\"",
+          "\"write_etag_missing\"",
+          "\"readback_etag_mismatch\"",
+          "\"readback_digest_mismatch\""
+        ]
+      },
+      "contract": [
+        "DOM-004",
+        "TST-009"
+      ],
+      "risk": "A missing, phantom or altered write is accepted.",
+      "consumer": "Admin V5 normal save and configuration publication",
+      "state": "Synthetic versioned store with controlled conflict and readback failures.",
+      "fixture": "In-memory conditional store and validated V5 model.",
+      "evidence": {
+        "level": "E2",
+        "kind": "local integration contract"
+      }
+    },
+    {
+      "assertionId": "SAVE.AUTH",
+      "source": {
+        "file": "app/tools/test-v5-normal-save.js",
+        "scope": "async function main()",
+        "end": "main().catch",
+        "anchors": [
+          "\"identity check precedes normal v5 save\"",
+          "\"admin role check precedes normal v5 save\"",
+          "\"payload size guard precedes normal v5 save\""
+        ]
+      },
+      "contract": [
+        "DOM-004",
+        "TST-009"
+      ],
+      "risk": "A normal save bypasses identity, role or request size guards.",
+      "consumer": "Admin V5 normal save and configuration publication",
+      "state": "Synthetic versioned store with controlled conflict and readback failures.",
+      "fixture": "In-memory conditional store and validated V5 model.",
+      "evidence": {
+        "level": "E2",
+        "kind": "local integration contract"
+      }
+    }
+  ]
+}

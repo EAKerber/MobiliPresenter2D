@@ -1,0 +1,9 @@
+{
+  "schema": "M2DScopedCopyReview/1",
+  "scope": "Configurator document title only",
+  "decision": "editorial-seo",
+  "source": "app/config/static-copy.js",
+  "catalogKey": "configurator.shell.documentTitle",
+  "fallback": "Casa em Módulos — Configurador",
+  "rationale": "The title uses fixed interface copy and retains the original HTML fallback. Commercial data is unchanged."
+}

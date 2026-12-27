@@ -3,6 +3,8 @@
   "purpose": "Review the Configurator document title binding.",
   "status": "reviewed",
   "reviewedAt": "2026-12-27",
+  "sourceReview": "docs/architecture/arc13/loc006-config-title-review-2026-12-27.json",
+  "sourceReviewBlob": "512aaf7a3acd55a551944f9784b70fd5467a4784",
   "inventory": {
     "path": "architecture/arc13/ui-text-candidates.json",
     "baselineBlob": "9de1355de96bc257370841fcaf2bf51f03537328",
@@ -10,6 +12,13 @@
     "generator": "tools/arc13/scan-ui-inventory.py",
     "validationPolicy": "Exact occurrence identity and pinned source."
   },
+  "taxonomy": [
+    "editorial-seo"
+  ],
+  "expectedCounts": {
+    "editorial-seo": 1
+  },
+  "expectedItemCount": 1,
   "pinnedSources": {
     "app/config/static-copy.js": {
       "gitBlob": "4828bf8c9b0ae068ad9c5e98093872ab937f3bb2",
@@ -34,7 +43,7 @@
       "disposition": {
         "classification": "editorial-seo",
         "state": "reviewed",
-        "rationale": "The document title binds the fixed Configurator catalog string with the original HTML title as fallback. No commercial content is changed."
+        "rationale": "The fixed Configurator document title uses the catalog and preserves the original HTML fallback."
       }
     }
   ]
