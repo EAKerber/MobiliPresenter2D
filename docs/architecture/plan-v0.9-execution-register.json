@@ -1402,6 +1402,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source": "tests/ci/public-video-fullscreen-transition.test.cjs", "sha": "4a4f6706f746433049d65a15e95e2c4cac2aa607", "detail": "A deterministic deferred-promise regression reproduces rapid fullscreen transitions and verifies that a changed browser state permits the next action while older promises settle. The shared controller now ignores stale completions. Browser gate remains independently required."},
         {"source":"tests/access-buyer-grant-lifecycle.test.mjs; netlify/functions/access-grants.mjs","sha":"444e599cee2a2eeb812d2389bb232b24bca31ef7","detail":"Local synthetic handler matrix exercises list, issue and revoke with the real role policy for Admin, Staff, anonymous, missing identity id and Buyer. Denied requests do not access storage or mail. Seven lifecycle tests pass; provider-backed hosted identity and persistence remain unverified."},
         {
           "source": "app/core/administration-v5.js; app/tools/test-administration-v5.js; app/tools/test-v5-normal-save.js",
