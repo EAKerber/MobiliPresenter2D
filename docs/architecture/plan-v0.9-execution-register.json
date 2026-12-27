@@ -1170,12 +1170,12 @@
       "chapter": "VI",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
       "development": "done",
       "main": "not_applicable",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
           {"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52089070033; artifact 17966949219; docs/architecture/ci/tst-001-tst-004-current-workflow-readback-2026-12-02.md","sha":"deaea3cc6c349cff87469974c4367f4e2a875c71","detail":"Baseline integrado verificado em memória por digest do ZIP. 36 workflows main, 76 development, 97 definições, 503 comandos declarados, zero avisos e nenhuma PR aberta no readback. O inventário passou; o plano de PR foi ignorado no push por desenho."},
         {
@@ -1385,8 +1385,13 @@
           "sha": "e2602338adfca0ac9c9bf5c9dddb3f80457cfe04",
           "detail": "The plan and inventory jobs passed. The artifact pins main@279622acb090c53f86e8263d6ce90d7bc5e92492 (tree 286045e14060794b7da1ba9e814cfb72b6928a9a), development@0d077dc2b19595236b76a569cb1860ac2eb54093 (tree 3b5f229793b942ef2cb93d0d4fbd14ec9acf4144), and candidate PR #521 at e2602338 (tree cd89ac7a67585884489e2c7008ac67ac1d98962a). Inventory: 28 main workflows, 67 development workflows, 26 shared, 2 main-only, 41 development-only, 69 names, 88 distinct definitions across refs, 0 parser warnings, 6 write-signal paths. The later c5ab776 commit changed only the inventory and execution register; it has no separate run receipt. Preserve this as exact event evidence, not as a gate on c5ab776. The snapshot is historical and not the current inventory; it is retained byte-for-byte at blob efa19240784f5ec866d0dd7ca8864247b69bd636. All 45 added functional blocks from the residual workflow, generator and tests occur in the current files; no old code is reinstated. No status change."
         }
-      ],
-      "nextAction": "Preservar o baseline reproduzível e atualizá-lo quando workflows mudarem. A prova de assertions e de alcance segue em TST-002 e TST-004."
+      ,
+    {
+      "source": "docs/architecture/ci/tst-001-workflow-readback-2026-12-27.json; tools/ci/build-workflow-inventory.mjs; tests/ci/workflow-inventory.test.mjs",
+      "sha": "7d9d227b60fa74247ba2885c462431bf87d65afb",
+      "detail": "Duas regenerações locais idênticas sobre main b2553e89 e development 7d9d227b, com 36 e 76 workflows e zero avisos de parsing. O recibo inclui digest e árvores exatas. Os 12 testes do inventário passaram. Os gatilhos e a execução efetiva permanecem contratos separados."
+    }],
+      "nextAction": "Preservar o snapshot por SHA e regenerar o baseline quando os workflows mudarem. Assertions e alcançabilidade seguem em TST-002 e TST-004."
     },
     {
       "order": 20,
@@ -2066,7 +2071,12 @@
         },
           {"source":".github/workflows/development-access-dto-boundary.yml; .github/workflows/viewer-base-price-contract-gate.yml; tests/ci/access-dto-boundary.test.mjs; tests/ci/viewer-base-price-trigger-contract.test.cjs","sha":"3930dba63c38f968c4cc9d961c021eca447f4325","detail":"Os gatilhos de push e PR passam a incluir depend\u00eancias compartilhadas de V5 usadas pelos controles de autoriza\u00e7\u00e3o e pre\u00e7o do Viewer. Os testes de contrato verificam os dois eventos e a execu\u00e7\u00e3o dos comandos. Quatro testes locais, incluindo a matriz de pins, passaram. A auditoria dos demais workflows continua parcial."},
         {"source":".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs","sha":"896eeab5a4bca472b841b3d12af99f17399362b1","detail":"Paridade dos caminhos locais do gate de roteamento público para PR e push em main, incluindo a verificação sintática do smoke. Dois testes de contrato locais passaram. O browser continua restrito ao PR pronto para main; a auditoria de todos os workflows permanece parcial."},{ "source": "tests/ci/app-build-trigger-contract.test.cjs", "sha": "a77eb4f8d2eb715fe1c31a9f9423cdc0c1ff0ac0", "detail": "The existing app build gate now watches primary page authoring, fragments, compiler, manifest and contract tests on PR and push. It executes source-authority tests and pages:check on the checked-out source. Local trigger and compiler contracts passed; exact-head CI remains required." }
-      ],
+      ,
+    {
+      "source": "tests/ci/workflow-inventory.test.mjs; .github/workflows/arc13-inventory-integrity.yml",
+      "sha": "7d9d227b60fa74247ba2885c462431bf87d65afb",
+      "detail": "O contrato de autoridade de fontes ARC-13 foi verificado no parser do workflow, com caminhos de pull_request e push e comando node --test executável. Os 13 testes do inventário passam localmente. Outros contratos críticos continuam sujeitos à auditoria de alcançabilidade."
+    }],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
     },
     {
@@ -7411,7 +7421,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
@@ -7560,8 +7570,13 @@
       "source": "tests/arc13-source-authority.test.cjs; tests/arc13-residual-consumers.test.cjs",
       "sha": "91960019f28e4285a2bdd2e783861a4b9ca2e4f8",
       "detail": "As duas branches contêm 1.092 ocorrências com owner, destinos e disposição efetiva revisada, sem unknown. O contrato local adicional verifica a autoridade das famílias de sourceEntries separadas dos sinks, incluindo vínculos revisados e fontes diagnósticas. A integração desse novo contrato depende dos gates deste pacote. A classificação não comprova extração ou tradução integral."
+    },
+    {
+      "source": "Product PR #1472 development; PR #1473 main; tests/arc13-source-authority.test.cjs",
+      "sha": "b2553e89d3750562d9241bf2b34d7a21b1218e56",
+      "detail": "O contrato de fontes passou nas duas árvores e os gates aplicáveis passaram nos heads exatos. As 1.092 ocorrências de cada inventário possuem owner, destinos e disposição efetiva revisada. A classificação não comprova tradução integral nem homologação assistiva."
     }],
-      "nextAction": "Promover seletivamente o contrato de autoridade para main e verificar os gates. A extração e tradução integral continuam em LOC-006 e LOC-008."
+      "nextAction": "Classificação de autoridade integrada em ambas as branches. Continuar extração e cobertura por consumidor em LOC-005, LOC-006 e LOC-008."
     },
     {
       "order": 102,
