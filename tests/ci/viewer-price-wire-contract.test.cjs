@@ -49,7 +49,13 @@ test("failed published Viewer startup releases a partially mounted scene", async
     replaceChildren(...children) { this.children = children; },
     append(child) { this.children.push(child); }
   };
-  const element = () => ({ append() {}, setAttribute() {} });
+  const element = (tag) => ({
+    tag, children: [], attributes: {}, handlers: {},
+    append(...children) { this.children.push(...children); },
+    setAttribute(name, value) { this.attributes[name] = value; },
+    addEventListener(name, handler) { this.handlers[name] = handler; },
+    focus() { document.activeElement = this; }
+  });
   const window = {
     CASA_PUBLIC_VIEWER: { layout: ["scene"] },
     CASA_PUBLIC_VIEWER_DATA: { load: async () => ({}) },
@@ -69,7 +75,15 @@ test("failed published Viewer startup releases a partially mounted scene", async
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(events, ["mount", "unmount"]);
   assert.equal(root.children.length, 1);
-  assert.equal(root.children[0].className, "viewer-public-error");
+  const feedback = root.children[0];
+  assert.equal(feedback.className, "viewer-public-feedback");
+  assert.equal(feedback.children[0].className, "viewer-public-error");
+  assert.equal(feedback.children[0].attributes.role, "alert");
+  assert.equal(feedback.children[1].textContent, "Tentar novamente");
+  feedback.children[1].handlers.click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(events, ["mount", "unmount", "mount", "unmount"]);
+  assert.equal(document.activeElement, root.children[0].children[1]);
 });
 async function invoke(payload, { status = 200, reject = false } = {}) {
   const calls = [];
@@ -219,7 +233,12 @@ test("every public-data validation failure reaches the localized Viewer alert", 
     const root = { children: [], replaceChildren(...children) { this.children = children; }, append(child) { this.children.push(child); } };
     const document = {
       getElementById: () => root,
-      createElement: () => ({ attributes: {}, setAttribute(key, value) { this.attributes[key] = value; } })
+      createElement: () => ({
+        attributes: {}, children: [],
+        setAttribute(key, value) { this.attributes[key] = value; },
+        append(...children) { this.children.push(...children); },
+        addEventListener() {}
+      })
     };
     const window = {
       fetch: async () => ({ ok: status === 200, json: async () => payload }),
@@ -231,9 +250,11 @@ test("every public-data validation failure reaches the localized Viewer alert", 
     runInNewContext(viewerSource, context);
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(root.children.length, 1, expectedError);
-    assert.equal(root.children[0].attributes.role, "alert");
-    assert.equal(root.children[0].textContent, "localized:viewer.state.unavailable");
-    assert.ok(!root.children[0].textContent.includes(expectedError));
+    const [message, retry] = root.children[0].children;
+    assert.equal(message.attributes.role, "alert");
+    assert.equal(message.textContent, "localized:viewer.state.unavailable");
+    assert.equal(retry.textContent, "localized:viewer.state.retry");
+    assert.ok(!message.textContent.includes(expectedError));
   }
 });
 
