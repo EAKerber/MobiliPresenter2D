@@ -9,6 +9,9 @@ const root = path.resolve(__dirname, "..");
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 const code = read("app/core/ui-theme.js");
 const copy = require("../app/core/ui-copy.js");
+for (const [visible, accessible] of [["entityVisibility", "entityVisibilityAriaLabel"], ["viewerVisibility", "viewerVisibilityAriaLabel"], ["serviceActive", "serviceActiveAriaLabel"]]) {
+  assert.ok(copy.admin.initialState[accessible].startsWith(copy.admin.initialState[visible] + ": "), "accessible name includes visible label");
+}
 const privateMenuVersions = new Set();
 for (const file of ["app/access/index.html", "app/access/manage.html", "app/admin.html", "app/config/index.html"]) {
   const version = read(file).match(/private-navigation\.bundle\.js\?v=([a-zA-Z0-9_-]+)/);
@@ -52,7 +55,7 @@ for (const file of shells) {
   const themeScript = html.match(themeScriptPattern);
   const themeStylesheet = html.match(themeStylesheetPattern);
   assert(themeScript, file + " theme bootstrap");
-  const copyRevision = file === "app/admin.html" ? "admin-price-label-keys-v1" :
+  const copyRevision = file === "app/admin.html" ? "admin-initial-label-name-v1" :
     file === "app/access/index.html" ? "loc006-access-confirmation-1" :
     file === "app/access/manage.html" ? "loc006-access-management-3" :
     file === "app/config/index.html" ? "dimension-handle-copy-1" :

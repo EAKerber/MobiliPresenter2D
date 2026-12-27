@@ -1,4 +1,5 @@
 {
+  "sourceRefreshHistory": [{"path":"app/admin.html","previousGitBlob":"337f67724a2f3c4862c499e07e4c8b14fb9be3b6","previousSha256":"7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594","currentGitBlob":"b1ce1039839473f2bef894403b48a7008d33f8a7","currentSha256":"bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d","reason":"Selective accessible-name and Viewer announcement correction; HTML script cache keys updated. Generated occurrence fields remain unchanged except source and manifest hashes."},{"path":"app/viewer/viewer.js","previousGitBlob":"45fedc0b53af33dc3166fd1fe4682bccb47c4499","previousSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","currentGitBlob":"77c0ef92387daf7f16b8431ae18ef06342108ad2","currentSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","reason":"Selective accessible-name and Viewer announcement correction; HTML script cache keys updated. Generated occurrence fields remain unchanged except source and manifest hashes."}],
   "promotion": {"sourceRef": "b8d8d35e6481198aeb988629cae963bb76cf5589", "sourceOverlayBlob": "75e73c2832496d461a0d44f714437c4f346ff3f3", "method": "Exact source, sink, expression, owner and route match. Relocated occurrences matched in source order. The single count-label helper is equivalent to the inline configured-count check."},
   "schema": "ARC13ReviewedDispositionOverlay/1",
   "purpose": "Classify remaining ARC-13 consumer families with explicit held flows.",
@@ -31,8 +32,8 @@
       "sha256": "6e553eac86a234b9d76c9e701b6279fe7b6b3a0be48d2a1d30ebbbd8692e2981"
     },
     "app/admin.html": {
-      "gitBlob": "337f67724a2f3c4862c499e07e4c8b14fb9be3b6",
-      "sha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594"
+      "gitBlob": "b1ce1039839473f2bef894403b48a7008d33f8a7",
+      "sha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d"
     },
     "app/admin/admin.js": {
       "gitBlob": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58",
@@ -83,8 +84,8 @@
       "sha256": "e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050"
     },
     "app/viewer/viewer.js": {
-      "gitBlob": "45fedc0b53af33dc3166fd1fe4682bccb47c4499",
-      "sha256": "25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337"
+      "gitBlob": "77c0ef92387daf7f16b8431ae18ef06342108ad2",
+      "sha256": "f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14"
     },
     "app/config/static-copy.js": {
       "gitBlob": "4828bf8c9b0ae068ad9c5e98093872ab937f3bb2",
@@ -892,7 +893,7 @@
       "id": "7b0753494b736d68",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 19,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -912,7 +913,7 @@
       "id": "bbf5c710a80c36d6",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 19,
         "column": 146,
         "sink": "attribute:alt",
@@ -932,7 +933,7 @@
       "id": "05dcbdcc4dfd5bd7",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 19,
         "column": 475,
         "sink": "text:strong",
@@ -952,7 +953,7 @@
       "id": "c394a3374f73fd61",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 19,
         "column": 580,
         "sink": "text:small",
@@ -972,7 +973,7 @@
       "id": "34b357f4b8b82539",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 21,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -992,7 +993,7 @@
       "id": "42744b3303a51cf3",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 22,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -1012,7 +1013,7 @@
       "id": "51446131d3e37d56",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 26,
         "column": 89,
         "sink": "text:button",
@@ -1032,7 +1033,7 @@
       "id": "80de0da5a8521d07",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 88,
         "column": 112,
         "sink": "text:h2",
@@ -1052,7 +1053,7 @@
       "id": "2e2482d5b0686127",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 88,
         "column": 206,
         "sink": "text:p",
@@ -1072,7 +1073,7 @@
       "id": "24535a736a4cab10",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 88,
         "column": 405,
         "sink": "text:button",
@@ -1092,7 +1093,7 @@
       "id": "4cf6c2327e81548e",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 89,
         "column": 124,
         "sink": "text:h2",
@@ -1112,7 +1113,7 @@
       "id": "ea3897ccde9d69d2",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 89,
         "column": 239,
         "sink": "text:p",
@@ -1132,7 +1133,7 @@
       "id": "19d6a232ead1df24",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 90,
         "column": 130,
         "sink": "text:h2",
@@ -1152,7 +1153,7 @@
       "id": "35f0c4b0a3e0819a",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 90,
         "column": 244,
         "sink": "text:p",
@@ -1172,7 +1173,7 @@
       "id": "c9e2f1afa8cd3521",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 94,
         "column": 307,
         "sink": "text:button",
@@ -1192,7 +1193,7 @@
       "id": "5b1a1a6eac86ec46",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 94,
         "column": 469,
         "sink": "text:button",
@@ -1212,7 +1213,7 @@
       "id": "9dc8f556201c4fcc",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "7b7f85446be34b458abe8323d6523fc480d141c8b7eeb0375c91ed1c4029f594",
+        "sourceSha256": "bcbd7c6206b95ca514df5f9dfcc853871e59c161e7b7a132822bf8faa2eaf36d",
         "line": 96,
         "column": 96,
         "sink": "text:p",
@@ -2587,36 +2588,36 @@
     {"id":"e6c3519ba657d158","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":50,"column":66,"sink":"property:textContent","expression":"copy(\"focusUnavailable\", \"Recorte do módulo indisponível.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/technical-views.js."}},
     {"id":"dabffc6d1ad30c99","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":56,"column":5,"sink":"call:setAttribute","expression":"copy(\"focusAria\", \"Recorte isolado de {title}\").replace(\"{title}\", () => String(module.title))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/technical-views.js."}},
     {"id":"5b1b404bdf1caf69","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":60,"column":69,"sink":"property:textContent","expression":"copy(\"focusDescription\", \"Recorte do módulo selecionado na cena.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/technical-views.js."}},
-    {"id":"262fa820a5dc0e98","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":27,"column":7,"sink":"property:textContent","expression":"viewerCopy(\"empty\", \"Nenhum módulo está visível no viewer neste momento.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
-    {"id":"796d23d4969e6b8e","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":36,"column":29,"sink":"property:textContent","expression":"text","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The Viewer element helper assigns textContent only. Section headings and interface labels come from the copy catalog, while module titles, descriptions, dimensions and lists remain authored public data and prices are formatted public values. Overview and detail consumer tests exercise literal text without HTML interpretation."}},
-    {"id":"36372fbe23cff212","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":43,"column":48,"sink":"helper:element","expression":"title","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"All section headings are supplied by viewerSceneCopy or viewerText, with no title on the overview shell."}},
-    {"id":"2de9b53960a1c75f","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":44,"column":33,"sink":"helper:element","expression":"subtitle","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"All section descriptions are supplied by viewerSceneCopy or viewerText, with no subtitle on the overview shell."}},
-    {"id":"82462608776cd0dd","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":53,"column":19,"sink":"helper:element","expression":"viewerText(\"overview.kicker\", \"{category} · Módulo {number}\")\n      .replace(/\\{(category|number)\\}/g, (_, key) => String(module[key]))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"88f871aff14e6465","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":55,"column":19,"sink":"helper:element","expression":"module.title","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
-    {"id":"4c6c576002ccb958","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":58,"column":59,"sink":"helper:element","expression":"item","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
-    {"id":"54d722dc2f7ca9fc","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":61,"column":43,"sink":"helper:element","expression":"module.description","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
-    {"id":"b1edbcab52f1be88","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":69,"column":48,"sink":"helper:element","expression":"module.dimensionLabel","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
-    {"id":"0a3afbe3828fce3d","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":72,"column":23,"sink":"helper:element","expression":"viewerText(\"overview.basePrice\", \"Valor base do módulo\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"627048fe0818a544","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":73,"column":23,"sink":"helper:element","expression":"new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(basePriceCents / 100)","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
-    {"id":"e2827a60d4439c55","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":94,"column":59,"sink":"call:setAttribute","expression":"viewerViewCopy(\"show\", \"Mostrar vista {index}\").replace(\"{index}\", String(index + 1))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."}},
-    {"id":"ead866bf70235930","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":97,"column":5,"sink":"property:textContent","expression":"viewerCounter(currentView, keys.length)","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"203698a28363258e","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":104,"column":7,"sink":"property:textContent","expression":"viewerCounter(currentView, count)","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"1ba0ae72001ceaf6","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":125,"column":20,"sink":"helper:element","expression":"detailHeadingsCopy[descriptor.id]","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"d4caf5e93c881cbb","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":130,"column":26,"sink":"helper:element","expression":"item","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
-    {"id":"ed44247442e4f9c1","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":138,"column":5,"sink":"property:textContent","expression":"viewerSceneCopy(\"selected\", \"Selecionado: {number} · {title}\")\n      .replace(/\\{(number|title)\\}/g,\n        (_, key) => String(module[key]))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"232589159ba23d75","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":149,"column":21,"sink":"helper:section","expression":"viewerSceneCopy(\"heading\", \"Cena interativa\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"d089679db39f985c","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":149,"column":21,"sink":"helper:section","expression":"viewerSceneCopy(\"instruction\", \"Clique em um módulo ou use ←/→ e as teclas 1–7.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"da29c430bff1ac5c","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":156,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.viewsDescription\", \"Desenhos orientativos a partir das dimensões disponíveis.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"0e2b9a4d5a6a0d0c","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":156,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.viewsTitle\", \"Vistas técnicas\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"5a02d73fc72185be","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":158,"column":24,"sink":"helper:element","expression":"\"←\"","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Consumer in app/viewer/viewer.js."}},
-    {"id":"01731c74a0ef4be1","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":158,"column":114,"sink":"call:setAttribute","expression":"viewerViewCopy(\"previous\", \"Vista anterior\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."}},
-    {"id":"5f0dc7db8fecf823","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":159,"column":23,"sink":"helper:element","expression":"\"1 / 1\"","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"2812383cacfd1c29","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":160,"column":20,"sink":"helper:element","expression":"\"→\"","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Consumer in app/viewer/viewer.js."}},
-    {"id":"267cb31bf5cb6d61","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":160,"column":98,"sink":"call:setAttribute","expression":"viewerViewCopy(\"next\", \"Próxima vista\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."}},
-    {"id":"6a078c74794f3023","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":164,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.detailsDescription\", \"Informações organizadas para consulta rápida.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"332786076da5bc43","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":164,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.detailsTitle\", \"Detalhes do módulo\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"d16b1ee51f4d8f37","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":181,"column":5,"sink":"property:textContent","expression":"viewerCopy(\"loading\", \"Carregando informações publicadas…\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
-    {"id":"5ab2e3465f18f5a0","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":191,"column":9,"sink":"property:textContent","expression":"viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
+    {"id":"262fa820a5dc0e98","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":27,"column":7,"sink":"property:textContent","expression":"viewerCopy(\"empty\", \"Nenhum módulo está visível no viewer neste momento.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
+    {"id":"796d23d4969e6b8e","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":36,"column":29,"sink":"property:textContent","expression":"text","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The Viewer element helper assigns textContent only. Section headings and interface labels come from the copy catalog, while module titles, descriptions, dimensions and lists remain authored public data and prices are formatted public values. Overview and detail consumer tests exercise literal text without HTML interpretation."}},
+    {"id":"36372fbe23cff212","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":43,"column":48,"sink":"helper:element","expression":"title","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"All section headings are supplied by viewerSceneCopy or viewerText, with no title on the overview shell."}},
+    {"id":"2de9b53960a1c75f","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":44,"column":33,"sink":"helper:element","expression":"subtitle","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"All section descriptions are supplied by viewerSceneCopy or viewerText, with no subtitle on the overview shell."}},
+    {"id":"82462608776cd0dd","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":53,"column":19,"sink":"helper:element","expression":"viewerText(\"overview.kicker\", \"{category} · Módulo {number}\")\n      .replace(/\\{(category|number)\\}/g, (_, key) => String(module[key]))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"88f871aff14e6465","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":55,"column":19,"sink":"helper:element","expression":"module.title","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
+    {"id":"4c6c576002ccb958","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":58,"column":59,"sink":"helper:element","expression":"item","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
+    {"id":"54d722dc2f7ca9fc","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":61,"column":43,"sink":"helper:element","expression":"module.description","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
+    {"id":"b1edbcab52f1be88","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":69,"column":48,"sink":"helper:element","expression":"module.dimensionLabel","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
+    {"id":"0a3afbe3828fce3d","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":72,"column":23,"sink":"helper:element","expression":"viewerText(\"overview.basePrice\", \"Valor base do módulo\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"627048fe0818a544","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":73,"column":23,"sink":"helper:element","expression":"new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(basePriceCents / 100)","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
+    {"id":"e2827a60d4439c55","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":94,"column":59,"sink":"call:setAttribute","expression":"viewerViewCopy(\"show\", \"Mostrar vista {index}\").replace(\"{index}\", String(index + 1))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."}},
+    {"id":"ead866bf70235930","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":97,"column":5,"sink":"property:textContent","expression":"viewerCounter(currentView, keys.length)","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"203698a28363258e","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":104,"column":7,"sink":"property:textContent","expression":"viewerCounter(currentView, count)","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"1ba0ae72001ceaf6","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":125,"column":20,"sink":"helper:element","expression":"detailHeadingsCopy[descriptor.id]","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"d4caf5e93c881cbb","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":130,"column":26,"sink":"helper:element","expression":"item","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
+    {"id":"ed44247442e4f9c1","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":138,"column":5,"sink":"property:textContent","expression":"viewerSceneCopy(\"selected\", \"Selecionado: {number} · {title}\")\n      .replace(/\\{(number|title)\\}/g,\n        (_, key) => String(module[key]))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"232589159ba23d75","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":149,"column":21,"sink":"helper:section","expression":"viewerSceneCopy(\"heading\", \"Cena interativa\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"d089679db39f985c","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":149,"column":21,"sink":"helper:section","expression":"viewerSceneCopy(\"instruction\", \"Clique em um módulo ou use ←/→ e as teclas 1–7.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"da29c430bff1ac5c","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":156,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.viewsDescription\", \"Desenhos orientativos a partir das dimensões disponíveis.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"0e2b9a4d5a6a0d0c","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":156,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.viewsTitle\", \"Vistas técnicas\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"5a02d73fc72185be","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":158,"column":24,"sink":"helper:element","expression":"\"←\"","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Consumer in app/viewer/viewer.js."}},
+    {"id":"01731c74a0ef4be1","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":158,"column":114,"sink":"call:setAttribute","expression":"viewerViewCopy(\"previous\", \"Vista anterior\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."}},
+    {"id":"5f0dc7db8fecf823","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":159,"column":23,"sink":"helper:element","expression":"\"1 / 1\"","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"2812383cacfd1c29","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":160,"column":20,"sink":"helper:element","expression":"\"→\"","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Consumer in app/viewer/viewer.js."}},
+    {"id":"267cb31bf5cb6d61","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":160,"column":98,"sink":"call:setAttribute","expression":"viewerViewCopy(\"next\", \"Próxima vista\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."}},
+    {"id":"6a078c74794f3023","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":164,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.detailsDescription\", \"Informações organizadas para consulta rápida.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"332786076da5bc43","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":164,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.detailsTitle\", \"Detalhes do módulo\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"d16b1ee51f4d8f37","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":181,"column":5,"sink":"property:textContent","expression":"viewerCopy(\"loading\", \"Carregando informações publicadas…\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
+    {"id":"5ab2e3465f18f5a0","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":191,"column":9,"sink":"property:textContent","expression":"viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
     {"id":"3bb57899b5974e4d","expected":{"source":"app/config/static-copy.js","sourceSha256":"83656fd56675cc51a799f5d9d7cb4aee2958ce13b535c044335e753de90c2640","line":27,"column":5,"sink":"property:textContent","expression":"theme.getCopy(element.dataset.configCopy, element.textContent)","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The Configurator binds a declared static text key to a leaf element using textContent."}},
     {"id":"3803884eb6784e3f","expected":{"source":"app/config/static-copy.js","sourceSha256":"83656fd56675cc51a799f5d9d7cb4aee2958ce13b535c044335e753de90c2640","line":35,"column":7,"sink":"call:setAttribute:dynamic-attribute","expression":"theme.getCopy(element.dataset[key], element.getAttribute(attribute))","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Declared catalog keys supply accessible names, tooltips and alternative text, with markup fallbacks."}},
     {"id":"b81e23fbc9d3dd23","expected":{"source":"app/access/manage.js","sourceSha256":"6e553eac86a234b9d76c9e701b6279fe7b6b3a0be48d2a1d30ebbbd8692e2981","line":147,"column":13,"sink":"property:textContent","expression":"accessCopy(\"revoked\", \"Revogado\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"The successful revocation announces the fixed catalog status to replace a prior failure. Consumer in app/access/manage.js."}},

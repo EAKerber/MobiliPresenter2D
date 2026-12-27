@@ -406,6 +406,7 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     assert.equal(await nextHotspot.getAttribute("aria-pressed"),"true","keyboard activation updates hotspot selection state");
     await page.waitForFunction(title=>document.querySelector("#sceneSelection")?.textContent.includes(title),nextPublished.title);
     assert.equal(await page.locator(".overview-title").innerText(),nextPublished.title,"scene selection must update the overview from the same public DTO");
+    assert.equal(await page.locator(".block-overview[aria-live], .block-overview[role=status]").count(),0,"the full overview must not be announced");
     assert.equal(await page.locator(".dimension-pill").innerText(),nextPublished.dimensionLabel,"scene selection must update public dimensions");
     assert.deepEqual(
      await page.locator(".detail-panel--components .detail-row span").allTextContents(),
