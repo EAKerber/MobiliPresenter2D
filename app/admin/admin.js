@@ -148,7 +148,7 @@ const pricingBasisLabels = pricingEditorCopy.basisLabels;
 
 function setMessage(element, message, kind = "") {
   element.textContent = message;
-  element.dataset.kind = kind;
+  repeatAdminMessage(element, message, kind);
 }
 
 function syncPasswordReveal(button) {
@@ -2626,4 +2626,24 @@ function adminLoadErrorMessage(error) {
 
 function materialCountLabel(count, forms) {
   return `${count} ${count === 1 ? forms.one : forms.other}`;
+}
+
+function repeatAdminMessage(element, message, kind) {
+  element.dataset.kind = kind;
+  const updates = repeatAdminMessage.updates ||= new WeakMap();
+  const previous = updates.get(element);
+  const update = { message, announcer: previous?.announcer };
+  updates.set(element, update);
+  if (update.announcer) update.announcer.textContent = "";
+  if (message && previous?.message === message) {
+    if (!update.announcer) {
+      update.announcer = element.ownerDocument.createElement("span");
+      update.announcer.setAttribute("role", "status");
+      update.announcer.style.cssText = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0";
+      element.ownerDocument.body.append(update.announcer);
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (updates.get(element) === update) update.announcer.textContent = message;
+    }));
+  }
 }
