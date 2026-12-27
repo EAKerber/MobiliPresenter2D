@@ -313,7 +313,7 @@ async function verifyPageLogoutOwnership(browser, origin) {
     await page.goto(origin + route + "?ownership=1", { waitUntil: "networkidle" });
     await page.locator("[data-private-menu-toggle]").click();
     const button = page.locator("#logoutButton");
-    const status = page.locator("[data-private-account] [role=status]");
+    const status = page.locator("[data-private-account] [role=alert]");
     await button.waitFor({ state: "visible" });
     await button.click();
     await status.waitFor({ state: "visible" });
@@ -348,7 +348,7 @@ async function main() {
     const button = page.locator("#logoutButton");
     await button.waitFor({ state: "visible" });
     await button.click();
-    await page.getByRole("status").waitFor({ state: "visible" });
+    await page.getByRole("alert").waitFor({ state: "visible" });
     assert.equal(new URL(page.url()).pathname, "/access/", "gateway failure does not redirect");
     assert.equal((await context.cookies()).some((cookie) => cookie.name === "synthetic_session"), true,
       "a gateway failure leaves the temporary cookie present");
@@ -369,10 +369,10 @@ async function main() {
     await identityPage.locator("[data-private-menu-toggle]").click();
     const identityButton = identityPage.locator("#logoutButton");
     await identityButton.click();
-    await identityPage.getByRole("status").waitFor({ state: "visible" });
+    await identityPage.getByRole("alert").waitFor({ state: "visible" });
     assert.equal(new URL(identityPage.url()).pathname, "/access/", "Identity failure does not redirect");
     assert.equal(await identityButton.isEnabled(), true, "Identity failure can be retried");
-    assert.equal(await identityPage.getByRole("status").textContent(), "Não foi possível encerrar o acesso. Verifique a conexão e tente novamente.");
+    assert.equal(await identityPage.getByRole("alert").textContent(), "Não foi possível encerrar o acesso. Verifique a conexão e tente novamente.");
     await identityButton.click();
     await identityPage.waitForURL(origin + "/");
     assert.deepEqual(identityErrors, [], "provider failure is handled");
