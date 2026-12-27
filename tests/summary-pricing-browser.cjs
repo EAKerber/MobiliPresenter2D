@@ -95,7 +95,7 @@ function parseBrl(text) {
   await go('finishes');
   if (['127.0.0.1', 'localhost'].includes(new URL(targetUrl).hostname)) {
     const handleHelp = await page.locator('#handleHelp').textContent() || '';
-    const frontCount = Number(handleHelp.match(/(\d+)\s+frentes/)?.[1]);
+    const frontCount = Number(handleHelp.match(/frentes elegíveis:\s*(\d+)/)?.[1]);
     assert.ok(Number.isSafeInteger(frontCount) && frontCount > 0, 'handle help exposes the applicable front count');
     const publishedFrontCount = await page.evaluate(async () => {
       const response = await fetch('/api/buyer-configuration', { credentials: 'same-origin', cache: 'no-store' });
