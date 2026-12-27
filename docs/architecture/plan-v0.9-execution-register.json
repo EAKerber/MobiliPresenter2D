@@ -281,9 +281,10 @@
           "source": "Post-#884 live refresh, exact refs, complete tree comparison, source-pin delta and READY development branch deployment",
           "sha": "f432833f6e52c88a6121ef1e29f43cda24d1ae89",
           "detail": "Readback 2026-12-03T18:11:25Z is recorded in docs/architecture/inventories/md-001-post-884-readback-2026-12-03.json. Product GitHub API lists 9 remote branches (main, development and 7 work branches), 0 open PRs and the same 16 open issues. Exact development f432833 / tree eaf80e45; main 03245cd / tree 205aa245; merge base 221b54b2; complete recursive tree comparison (not truncated): 833 main files, 1,383 development files, 6 main-only, 556 development-only, 99 shared paths with different blobs, 728 identical; commit ancestry is dev +1,002/main +68. Netlify development deploy 6b11aaeb is READY on exact f432833. Since prior snapshot d18cdaa, 17 commits were added; two of the 24 issue-map pin expressions changed again: tests/admin-hierarchy-browser.cjs to 41f1372 (#879), tests/admin-v5-save-browser.cjs to 4447b24 (#881); the other six refreshed development pins and all 24 main pins still match. PR #879 and #881 are merged but their source trees differ from squash trees; their one-file intent is documented and their branches remain pending disposition. This updates operational readback only; MD-001 remains partial. Separate local observation: this shared clone has 87 local branch refs, 18 cached origin branch refs plus origin/HEAD and 54 registered worktrees while the focused checkout is clean detached at bc2c53b; those numbers are not GitHub remote branches, and no local cleanup was performed. No main or Production write/deploy."
-        }
+        },
+        {"source": "docs/architecture/inventories/md-001-reference-2026-12-27.json; tests/md002-arc-obligation-matrix.test.mjs","sha": "23c600f0a119123dc4fb771737a02dac2a8988ec","detail": "Leitura GitHub de Produto e Design System, árvores e bases Git completas. O manifesto registra 12 refs do Produto, 0 PRs e 16 issues, além de 2 refs do Design System. Classificação por intenção, vínculos históricos e limites explícitos. O teste local do snapshot passou. Destinos sem PR permanecem desconhecidos."}
       ],
-      "nextAction": "Continue the issue→source→consumer/ARC links and contract-specific runtime/visual proofs. The post-#884 readback pins the current development tree; reconcile the two merged source branches and any newly changed source pins before using historical branch counts. Keep the five unmerged/provenance refs until exact content-level disposition."
+      "nextAction": "O snapshot de 27/12 fixa refs, PRs e issues atuais. Confirmar os destinos das refs sem PR associado e revalidar os vínculos de fontes/consumidores das issues antes de encerrar."
     },
     {
       "order": 5,
@@ -2077,7 +2078,8 @@
       "sha": "7d9d227b60fa74247ba2885c462431bf87d65afb",
       "detail": "O contrato de autoridade de fontes ARC-13 foi verificado no parser do workflow, com caminhos de pull_request e push e comando node --test executável. Os 13 testes do inventário passam localmente. Outros contratos críticos continuam sujeitos à auditoria de alcançabilidade."
     },
-        {"source": "tests/ci/workflow-inventory.test.mjs; .github/workflows/development-access-dto-boundary.yml; .github/workflows/development-test-impact-plan.yml","sha": "80ceb1555b5651542d7935f11921bdb6d3aba1ce","detail": "A auditoria local verifica os filtros push e pull_request para as fontes de navegação privada, os testes de fronteira e o navegador de recuperação de logout, além da execução dos comandos. Os 14 testes de inventário passaram. O SHA identifica a base; o novo contrato ainda depende dos gates do candidato."}
+        {"source": "tests/ci/workflow-inventory.test.mjs; .github/workflows/development-access-dto-boundary.yml; .github/workflows/development-test-impact-plan.yml","sha": "80ceb1555b5651542d7935f11921bdb6d3aba1ce","detail": "A auditoria local verifica os filtros push e pull_request para as fontes de navegação privada, os testes de fronteira e o navegador de recuperação de logout, além da execução dos comandos. Os 14 testes de inventário passaram. O SHA identifica a base; o novo contrato ainda depende dos gates do candidato."},
+        {"source": "Product PR #1476; tests/ci/workflow-inventory.test.mjs","sha": "23c600f0a119123dc4fb771737a02dac2a8988ec","detail": "Gates plan e inventory passaram no head d8db1b20 e a PR foi integrada em development. A auditoria de navegação privada cobre filtros e comandos; outros contratos ainda precisam de revisão."}
       ],
       "nextAction": "Preservar a auditoria executável de fontes e navegação privada. Prosseguir com os demais gatilhos críticos, sem ativar workflows históricos apenas por constarem do inventário."
     },
@@ -2579,9 +2581,10 @@
           "sha": "e557a3a5151a7e15391375f5dc6db53d8bc9366d",
           "detail": "Contratos seletivos da main recuperados para alcance dos recursos e fixtures de navegador e estabilidade do runner de preco. Onze testes locais passaram; a reconciliacao das demais diferencas permanece parcial."
         },
-        {"source":"Main/development hygiene reconciliation","sha":"290243b00e9faa4b8d033283a8fd815939187b9a","detail":"The six main-only paths comprise two main-triggered hygiene workflows, three consumed authorization manifests and a historical inventory. Preserve those destination-specific records. Port the trusted replay and exact-alias guards to development with their regression tests; no whole-tree merge."}
+        {"source":"Main/development hygiene reconciliation","sha":"290243b00e9faa4b8d033283a8fd815939187b9a","detail":"The six main-only paths comprise two main-triggered hygiene workflows, three consumed authorization manifests and a historical inventory. Preserve those destination-specific records. Port the trusted replay and exact-alias guards to development with their regression tests; no whole-tree merge."},
+        {"source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md; docs/architecture/inventories/md-001-reference-2026-12-27.json","sha": "23c600f0a119123dc4fb771737a02dac2a8988ec","detail": "Comparação integral das árvores com main 02d2c42d: 9 caminhos exclusivos de main, 582 exclusivos de development e 107 compartilhados diferentes. A navegação privada já está no buffer. Testes e workflows mantêm diferenças de destino; sem merge integral."}
       ],
-      "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
+      "nextAction": "Continuar a classificação de testes e workflows divergentes por contrato e risco. As diferenças de aplicação e os caminhos exclusivos de main foram relidos nos SHAs de 27/12; preservar os controles específicos de destino."
     },
     {
       "order": 27,
@@ -9733,7 +9736,8 @@
           "sha": "240602fec7ddb734839faac6644bc01c5f1c2110",
           "detail": "Handover \u00fanico vincula o registro de 125 IDs, protocolo, refs verificadas, PRs integradas, candidatos locais n\u00e3o publicados e a\u00e7\u00f5es pendentes. As refs s\u00e3o hist\u00f3ricas e exigem nova leitura antes de a\u00e7\u00f5es. Publica\u00e7\u00e3o e revis\u00e3o humana permanecem separadas."
         },
-        {"source":"Product PR #1380; cleanup run 52002473478","sha":"fd7677d86efe80663d84d05bda81062d7fba87ba","detail":"The hygiene parity package passed its gates and was integrated at 410df86e. Automatic cleanup returned DELETED with exact tree identity and readback PASS for its own head. PR #1381 adds the scoped mobile browser proof on main."}
+        {"source":"Product PR #1380; cleanup run 52002473478","sha":"fd7677d86efe80663d84d05bda81062d7fba87ba","detail":"The hygiene parity package passed its gates and was integrated at 410df86e. Automatic cleanup returned DELETED with exact tree identity and readback PASS for its own head. PR #1381 adds the scoped mobile browser proof on main."},
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52111973024; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52110523325","sha": "23c600f0a119123dc4fb771737a02dac2a8988ec","detail": "Os recibos pós-merge de #1476 e #1475 registram DELETED e readback PASS após SQUASH_TREE_IDENTICAL, sem drift de outras refs. A inicialização funcionou nesses dois eventos; não implica elegibilidade das demais branches."}
       ],
       "nextAction": "Retomar pelo handover v0.9 e pelo registro canônico, atualizando refs e verificações antes de cada integração. Publicação permanece uma decisão e prova separadas."
     },
