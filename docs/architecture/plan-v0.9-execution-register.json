@@ -8361,6 +8361,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tests/ci/viewer-price-wire-contract.test.cjs; app/viewer/scene-adapters.test.mjs; tests/arc13-residual-consumers.test.cjs","sha":"bd3016e01c5184a31536e8d97db293ac1680979c","detail":"Os testes locais exercitam dez falhas do DTO no Viewer e verificam papel alert, cópia localizada e ausência do erro bruto; cobrem também os contratos de rejeição do adaptador e os vínculos do inventário. Não substituem validação assistiva ou hospedada."},
         {"source":"Product PR #1344; production deploy 6b2b72ba87faf7c375515469","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Summary copy contract, local synthetic browser gate, generated page provenance and ARC-13 inventory passed on exact head and destination. Production SHA confirmed. Full per-consumer localization coverage remains partial."},
       {
         "source": "tools/arc13/ui-copy-contract.test.mjs; app/landing/data.js; app/core/ui-copy.js",
@@ -8519,6 +8520,7 @@
       "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tools/arc13/scan-js-sinks.mjs; app/viewer/public-data.js; app/viewer/scene-adapters.js; tests/ci/viewer-price-wire-contract.test.cjs","sha":"bd3016e01c5184a31536e8d97db293ac1680979c","detail":"O pacote local corrige vínculos de erros do Viewer às linhas atuais do alerta localizado. Dez falhas de dados passam pelo carregador e pelo alerta real em VM; doze contratos do adaptador são rejeitados antes da montagem. Os dois invariantes sem fallback universal permanecem diagnósticos. A cobertura global e a homologação continuam parciais."},
         {"source":"Admin hierarchy prompt defaults and ARC13 reviewed overlays","sha":"2f6af24f888d1a73285c6a7bea494ffd11733b95","detail":"Stage and group prompt defaults now use the UI catalog; authored section labels remain unchanged. Local regressions cover known and fallback stage kinds and group labels. All 13 reviewed overlays and the exact-tree matrix pass. Scope remains partial."},
         {
           "source": "Product tests/arc03c-source-authority.test.mjs and #605/#606 exact-head ARC-13 gates",
@@ -8613,6 +8615,7 @@
       "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"Product PR #1416; tools/arc13/validate-reviewed-dispositions.py; architecture/arc13/ui-text-candidates.json","sha":"a847dba47e95b014f9fd43906740b68a601ef73e","detail":"A classificação revisada foi promovida seletivamente à main pela #1416, com pins da origem atual e validação dos 14 overlays. A árvore integrada coincide com o head validado; não houve mudança no runtime. O pacote seguinte corrige vínculos de falhas do Viewer em desenvolvimento. A cobertura de todos os textos localizáveis ainda requer revisão."},
         {"source":"Admin hierarchy prompt defaults and ARC13 reviewed overlays","sha":"2f6af24f888d1a73285c6a7bea494ffd11733b95","detail":"Stage and group prompt defaults now use the UI catalog; authored section labels remain unchanged. Local regressions cover known and fallback stage kinds and group labels. All 13 reviewed overlays and the exact-tree matrix pass. Scope remains partial."},
         {
           "source": "app/core/ui-copy.js; scripts/compile-primary-pages.mjs; tests/arc03c-source-authority.test.mjs",

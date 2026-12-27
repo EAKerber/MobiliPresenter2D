@@ -338,3 +338,43 @@ test("Hierarchy success feedback is optional and caller owned", () => {
   assert.deepEqual(messages, [["Caller message", "success"]]);
   assert.deepEqual(calls, ["render", "restore", "render", "restore"]);
 });
+
+
+test("Viewer data errors link to the fixed localized startup alert", () => {
+  const inventory = JSON.parse(fs.readFileSync(path.join(root, "architecture/arc13/ui-text-candidates.json"), "utf8"));
+  const sources = inventory.sourceEntries.filter(item => item.source === "app/viewer/public-data.js"
+    && item.sourceRole === "error-message-source");
+  assert.deepEqual(sources.map(item => item.line).sort((a, b) => a - b), [24, 32, 35, 39, 45, 52, 63, 73, 80, 85]);
+  const sinks = new Map(inventory.entries.map(item => [item.id, item]));
+  for (const item of sources) {
+    assert.equal(item.consumerLinkStatus, "fixed-fallback-only");
+    assert.equal(item.failureFallbackRefs.length, 1);
+    const ref = item.failureFallbackRefs[0], sink = sinks.get(ref.sinkId);
+    assert.ok(sink, item.id);
+    assert.equal(ref.source, "app/viewer/viewer.js");
+    assert.equal(ref.line, 191);
+    assert.match(ref.expression, /viewerCopy\("unavailable"/);
+    assert.equal(sink.source, ref.source);
+    assert.equal(sink.line, ref.line);
+  }
+});
+
+test("Viewer startup adapter errors link to the startup alert only where proven", () => {
+  const inventory = JSON.parse(fs.readFileSync(path.join(root, "architecture/arc13/ui-text-candidates.json"), "utf8"));
+  const sources = inventory.sourceEntries.filter(item => item.source === "app/viewer/scene-adapters.js"
+    && item.sourceRole === "error-message-source");
+  const linked = sources.filter(item => item.consumerLinkStatus === "fixed-fallback-only");
+  assert.deepEqual(linked.map(item => item.line).sort((a, b) => a - b),
+    [248, 254, 257, 267, 283, 285, 303, 309, 315, 324, 335, 346]);
+  for (const item of linked) {
+    assert.equal(item.failureFallbackRefs.length, 1);
+    assert.equal(item.failureFallbackRefs[0].source, "app/viewer/viewer.js");
+    assert.equal(item.failureFallbackRefs[0].line, 191);
+    assert.ok(inventory.entries.some(sink => sink.id === item.failureFallbackRefs[0].sinkId));
+  }
+  for (const line of [109, 197]) {
+    const item = sources.find(source => source.line === line);
+    assert.equal(item.classification, "diagnostic");
+    assert.notEqual(item.consumerLinkStatus, "fixed-fallback-only");
+  }
+});
