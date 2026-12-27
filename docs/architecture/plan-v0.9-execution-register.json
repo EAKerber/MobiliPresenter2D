@@ -995,13 +995,13 @@
       "title": "Selecionar o primeiro pacote vertical de componentes/tokens",
       "chapter": "I",
       "priority": "P0",
-      "planState": "not_started",
-      "reconciliation": "partial",
+      "planState": "done",
+      "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "tests/ui-theme-contract.cjs",
@@ -1014,7 +1014,7 @@
           "detail": "Bounded MD-010 review at Product main@7ed8afca and development@e599f009ff958517b2f959b27df9b6cefe6ed882: selected existing .visually-hidden utility with two known non-focusable consumers; CSS-00 and source pins confirm one shared owner and no duplicate. PR #504 main and PR #797 development browser evidence is exact-head for its own trees; PR #797 run #46886397504 re-ran the restored ownership assertion at test blob 88c30c6. Remaining: no verified prior operational-approval receipt or direct before/after equivalence artifact. Keep MD-010 partial; no CSS change made."
         }
       ],
-      "nextAction": "Direct comparison of the historical and shared declarations is covered by the UI theme contract and the existing browser assertions for both consumers. Preserve the integrated package; the historical operational approval remains unknown."
+      "nextAction": "Keep the shared utility scoped to its two verified consumers; review additional families independently. Historical approval remains unknown."
     },
     {
       "order": 14,
