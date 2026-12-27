@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "820d24db4eff222c6cf2e83b94a4c39a4f1f2a3b",
-      "sha256": "a2cffa46b30974b5f7ab004c2c0bd2832640ae4433c61e364a3453913f232cc2"
+      "gitBlob": "28cde41f66f4ace1334ddc17b4e9abb22ddaad1f",
+      "sha256": "f2fcf3bf75486f177aeaca9390bd0d0f2e571f8c09885e115ab18eec12126ed7"
     }
   },
   "taxonomy": [
@@ -33,11 +33,11 @@
   },
   "items": [
     {
-      "id": "6860df671f6ab86f",
+      "id": "d158537831ec95bb",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "a2cffa46b30974b5f7ab004c2c0bd2832640ae4433c61e364a3453913f232cc2",
-        "line": 2646,
+        "sourceSha256": "f2fcf3bf75486f177aeaca9390bd0d0f2e571f8c09885e115ab18eec12126ed7",
+        "line": 2647,
         "column": 44,
         "sink": "property:textContent",
         "expression": "message",
