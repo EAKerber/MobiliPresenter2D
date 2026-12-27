@@ -1082,3 +1082,27 @@ test('scene fallback regression selects the existing summary browser gate', () =
     assert(event?.paths.includes('tests/configurator-scene-fallback.test.cjs'));
   }
 });
+
+
+test('TST-018 keeps current asset validation separate from immutable historical replay', () => {
+  const workflowPath = '.github/workflows/candidate-assets.yml';
+  const source = readFileSync(path.join(root, workflowPath), 'utf8');
+  const workflow = definition(source, workflowPath, 'current-workflow-blob');
+  const current = workflow.commands.filter(entry => entry.jobId === 'current-asset-gates');
+  const replay = workflow.commands.filter(entry => entry.jobId === 'historical-stone-replay');
+  assert(current.some(entry => entry.command.includes('tests/test_candidate_authoring_provenance.py')));
+  assert(current.some(entry => entry.command.includes('python -m unittest tests.test_mask_semantics')
+    && entry.command.includes('python tests/validate-exposed-side-pixels.py')));
+  assert(replay.some(entry => entry.command.includes('python -m unittest tests.test_mask_semantics tests.test_stone_backing tests.test_stone_cleanplate tests.test_stone_surface_masks')));
+  assert(source.includes('ref: d324eb0bdcf56be343712946189d3007e896f901'), 'historical source is immutable');
+  assert(source.includes('ref: ${{ github.event.pull_request.head.sha || github.sha }}'), 'replay uses the candidate head');
+  assert(replay.some(entry => entry.command.includes('historicalSourceSha') && entry.command.includes('overlays')));
+  assert(!current.some(entry => entry.command.includes('historicalSourceSha')), 'historical receipts do not certify current assets');
+  for (const eventName of ['pull_request', 'push']) {
+    const event = workflow.events.find(entry => entry.name === eventName);
+    for (const file of ['tools/build_stone_backing.py', 'tests/test_stone_backing.py',
+      'tests/test_stone_cleanplate.py', 'tests/test_stone_surface_masks.py']) {
+      assert(event?.paths.includes(file), eventName + ' must reach replay for ' + file);
+    }
+  }
+});

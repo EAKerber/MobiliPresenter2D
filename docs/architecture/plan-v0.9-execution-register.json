@@ -8873,9 +8873,9 @@
       "planState": "in_progress",
       "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
@@ -8892,9 +8892,9 @@
           "source": "Product PR #914 exact-head gates and development integration",
           "sha": "f103f2edf538a67f635bc40d99c10084f5e8e95c",
           "detail": "PR #914 exact head ae322f26d4e75ed1e56016078339ab1a6a689a89 has the same tree as development integration f103f2edf538a67f635bc40d99c10084f5e8e95c, whose parent was exact development base 5fa10efdd756d5e611473327cf59142782adf007. Current asset gates and pinned historical replay passed in run 47907699359; test-impact plan and generated inventory passed in run 47907699310. Replay passed 10/10 with immutable source d324eb0 and candidate-only builder/test overlays. The package is integrated into development; no Deploy Preview or main/Production mutation. Candidate assets remain REVIEW/PENDING; report/config provenance mismatch unresolved; semanticApproval=PENDING; runtimeInstalled=false. No asset approval or publication."
-        }
+        },{"source":"Product PR #1470; current-asset-gates and historical-stone-replay, run 52106349762","sha":"b46987aa89a4975ea515e0a9b0674b436d2a5f5f","detail":"The merged main tree equals exact PR head 6a7ef67f315165251244cc5fcbde3e937993422d (tree 39c2925d56e480fcf98a59f2791dbef9d269238d). Current asset gates and immutable d324eb0 historical replay passed independently. Observed job elapsed times 45 s current and 17 s replay; no comparable baseline or savings claim. Runtime assets unchanged; semanticReview remains PENDING and runtimeInstalled=false for review candidates."},{"source":"Product PR #1469; current-asset-gates and historical-stone-replay, run 52105216247","sha":"72898da77cc9531956875fea7ce9215e498b383e","detail":"Development integration tree matches exact head c732dd4d57d18c0169396a1f982b899410553780 (tree abd185cc7c0f628c64fc34a74dbbe10200638fa3). Current asset and historical replay gates passed; observed job elapsed 47 s and 22 s respectively. Historical report/config provenance mismatch remains a review concern and is not visual approval."}
       ],
-      "nextAction": "Keep partial. The exact-head 10/10 historical-input replay and development integration are recorded. Preserve the unresolved report/config provenance mismatch and fail-closed source-drift evidence. Recalibrate REVIEW masks against current assets only with visual review; never infer semantic approval or install candidates."
+      "nextAction": "DoD met for current-asset protection and immutable historical replay in development and main. Keep review candidates pending; semantic approval and runtime installation remain outside this closure."
     },
     {
       "order": 112,
