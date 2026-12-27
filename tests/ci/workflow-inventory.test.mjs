@@ -380,3 +380,24 @@ test('private access boundaries and logout recovery reach their owning gates', (
     target + ' must execute in the access gate');
   }
 });
+
+test('consumer copy fallback and its sources reach the ARC-13 gate', () => {
+  const file = '.github/workflows/arc13-inventory-integrity.yml';
+  const target = 'tests/ui-copy-consumer-contract.test.cjs';
+  const workflow = definition(readFileSync(path.join(root, file), 'utf8'), file, 'blob-sha');
+  const sources = [
+    'app/core/ui-copy.js', 'app/access/access.js', 'app/access/manage.js',
+    'app/viewer/scene-adapters.js', 'app/viewer/technical-views.js',
+    'app/viewer/viewer.js', 'app/core/technical-drawings.js'
+  ];
+  for (const name of ['pull_request', 'push']) {
+    const event = workflow.events.find(item => item.name === name);
+    assert(event && event.branches.includes('development') && event.branches.includes('main'), name);
+    for (const source of [target, ...sources]) {
+      assert(pathFilterIncludesFile(event.paths, source), name + ' misses ' + source);
+    }
+  }
+  assert(workflow.commands.some(({ command }) =>
+    /^node\s+--test\s/.test(command) && command.split(/\s+/).includes(target)),
+    'consumer fallback test must execute');
+});

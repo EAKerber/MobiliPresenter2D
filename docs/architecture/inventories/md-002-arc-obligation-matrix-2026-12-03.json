@@ -676,7 +676,8 @@
       },
       "negative": false,
       "owner": "Technical drawings"
-    }
+    },
+    {"id": "COPY-FALLBACK","source": {"path": "tests/ui-copy-consumer-contract.test.cjs","blobSha": "35d9fa44ab5f9e76d23a45512ab398b39c767aa8"},"assertion": "assert.equal(value, JSON.parse(fallbackLiteral)","contract": "Literal consumer fallback equals canonical pt-BR text","risk": "A missing or stale key silently changes visible or accessible text","consumer": "Access, Viewer and technical drawings","state": "Literal copy lookup without or with catalog","fixture": "Checked-in source and canonical catalog","evidenceLevel": "E1","trigger": {"workflow": {"path": ".github/workflows/arc13-inventory-integrity.yml","blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"},"commandToken": "tests/ui-copy-consumer-contract.test.cjs"},"negative": false,"owner": "Product UI copy"}
   ],
   "denominatorDisposition": {
     "canonicalPlanIdsChanged": false,
@@ -2459,7 +2460,7 @@
         },
         {
           "path": "tests/ci/workflow-inventory.test.mjs",
-          "blobSha": "9b03f9e9987f7dacf882045d8c586c8f4e9793f6"
+          "blobSha": "71d0af9295ca4dee1b2c4c99cbff4e8fde0ed129"
         }
       ],
       "workflows": [
@@ -2476,6 +2477,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Copy consumer assertion, contract, risk and workflow reachability.","previousPins":{"tests/ci/workflow-inventory.test.mjs":"9b03f9e9987f7dacf882045d8c586c8f4e9793f6"},"currentPins":{"tests/ci/workflow-inventory.test.mjs":"71d0af9295ca4dee1b2c4c99cbff4e8fde0ed129"},"validation":"Consumer copy and workflow reachability tests pass locally; exact-head gates required."},
     {"scope":"Cross-consumer literal copy fallback validation and ARC-13 workflow wiring.","previousPins":{".github/workflows/arc13-inventory-integrity.yml":"afb3912cd516daa3d5af5c786f88cac397e30bd8"},"currentPins":{".github/workflows/arc13-inventory-integrity.yml":"221d5d72d3c045b769f1a4425cdaf6001d8e330d"},"validation":"Consumer copy and drawing/configurator behavior tests pass locally; exact-head gates required."},
     {"scope":"Core script ordering checks require both script references; revalidate the pinned test source.","previousPins":{"app/tools/test-core.js":"24a19abc49e9dc5549fae95f83cb4a15d3a2b153"},"currentPins":{"app/tools/test-core.js":"285eb9fa9345f6e65bcf430fc537e7139641dc69"},"validation":"Core suite passes with versioned assets in an isolated copy; exact-head gates required."},
     {"scope":"V5 conditional-write crosswalk and Configurator title review validation; revalidate affected workflows.","previousPins":{".github/workflows/arc13-inventory-integrity.yml":"b7877833ad56a2d95115247beae53cded2651e8e",".github/workflows/development-test-impact-plan.yml":"50312be70f94e2642f99a1010464d81f8aa7dda0"},"currentPins":{".github/workflows/arc13-inventory-integrity.yml":"afb3912cd516daa3d5af5c786f88cac397e30bd8",".github/workflows/development-test-impact-plan.yml":"29fb2df3701983f6b41985b225448be5d3dc00d2"},"validation":"V5 CAS, selector and all 15 reviewed overlay validations pass locally; exact-head gates required."},
