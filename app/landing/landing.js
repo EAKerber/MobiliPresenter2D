@@ -396,4 +396,5 @@
   });
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (typeof motionPreference.addEventListener === "function") motionPreference.addEventListener("change", () => { if (motionPreference.matches) stopHint(); });
+  featureTitle.setAttribute("aria-live", "polite");
 })();
