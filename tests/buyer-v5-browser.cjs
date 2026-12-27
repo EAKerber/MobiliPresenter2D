@@ -204,8 +204,10 @@ async function main() {
       await selection.focus();
       await selection.press("Space");
       assert.equal(await selection.isChecked(), !initiallySelected);
+      assert.equal(await selection.evaluate(node => node === document.activeElement), true, "detail selection retains keyboard focus after rebuilding");
       await selection.press("Space");
       assert.equal(await selection.isChecked(), initiallySelected);
+      assert.equal(await selection.evaluate(node => node === document.activeElement), true, "repeated detail selection retains keyboard focus");
       const next = detail.locator('[data-navigate-module="1"]');
       assert.ok((await next.getAttribute("aria-label")).startsWith(copy.openNext.split("{title}")[0]));
       const views = await page.evaluate(() => window.CASA_UI_COPY.configurator.moduleViews);
