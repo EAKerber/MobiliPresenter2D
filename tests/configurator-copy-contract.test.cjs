@@ -328,3 +328,28 @@ test("finish labels follow commercial catalog data and never invent a missing fi
   assert.equal(context.resolve("custom"), "Acabamento comercial");
   assert.equal(context.resolve("missing"), "Acabamento não informado");
 });
+
+test("Repeated configurator announcements are re-emitted without replacing newer feedback", () => {
+  const vm = require("node:vm");
+  const start = source.indexOf("  function announce(");
+  const end = source.indexOf("  function shouldReduceMotion(", start);
+  assert.ok(start >= 0 && end > start);
+  const frames = [];
+  const context = {
+    configurationAnnouncement: { textContent: "" },
+    requestAnimationFrame: callback => frames.push(callback)
+  };
+  vm.runInNewContext(source.slice(start, end) + "; globalThis.announce = announce;", context);
+  context.announce("Acabamento aplicado.");
+  assert.equal(context.configurationAnnouncement.textContent, "Acabamento aplicado.");
+  context.announce("Acabamento aplicado.");
+  assert.equal(context.configurationAnnouncement.textContent, "");
+  frames.shift()();
+  assert.equal(context.configurationAnnouncement.textContent, "");
+  frames.shift()();
+  assert.equal(context.configurationAnnouncement.textContent, "Acabamento aplicado.");
+  context.announce("Acabamento aplicado.");
+  context.announce("Detalhes abertos.");
+  while (frames.length) frames.shift()();
+  assert.equal(context.configurationAnnouncement.textContent, "Detalhes abertos.");
+});

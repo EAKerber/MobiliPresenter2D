@@ -1956,6 +1956,13 @@
   }
 
   function announce(message) {
+    if (configurationAnnouncement && message && configurationAnnouncement.textContent === message) {
+      configurationAnnouncement.textContent = "";
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!configurationAnnouncement.textContent) announce(message);
+      }));
+      return;
+    }
     if (configurationAnnouncement) configurationAnnouncement.textContent = message;
   }
 
