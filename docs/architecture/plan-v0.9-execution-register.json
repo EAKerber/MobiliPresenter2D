@@ -8527,6 +8527,7 @@
       "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tests/ci/admin-static-copy.test.cjs; .github/workflows/arc13-inventory-integrity.yml","sha":"f0d30cadc2e2c03f00a11341756ff482e54a7427","detail":"Local candidate exercises all declared Admin static bindings through the real handlers, checks catalog resolution and nonempty markup fallbacks, and verifies accessible attributes. The existing ARC-13 gate now runs and triggers on this test. Forty related local tests passed with exact tracked assets; main promotion and CI remain separate."},
         {"source":"tools/arc13/ui-copy-contract.test.mjs","sha":"eb4e73bfdbb457cf4233f143450117f6ed64d8a7","detail":"O teste existente exige revisão das 18 chamadas dinâmicas de cópia, incluindo resolvers, atributos estáticos e escolhas finitas. As opções de menu público e privado resolvem as mesmas chaves. O catálogo e seus 75 contratos parametrizados continuam validados. Não comprova ausência de toda chave sem uso."},
         {"source":"tools/arc13/scan-js-sinks.mjs; tests/arc13-residual-consumers.test.cjs","sha":"c0e62a194516c8fbf0c050dc53684cbe6dc82316","detail":"Os vínculos de erro do Configurador, acesso, navegação, tela cheia, Admin e projeção Buyer foram reconciliados com os consumidores reais. Os erros do servidor e os estados sem fallback garantido permanecem distintos. A cobertura global segue parcial."},
         {"source":"tools/arc13/scan-js-sinks.mjs; app/viewer/public-data.js; app/viewer/scene-adapters.js; tests/ci/viewer-price-wire-contract.test.cjs","sha":"bd3016e01c5184a31536e8d97db293ac1680979c","detail":"O pacote local corrige vínculos de erros do Viewer às linhas atuais do alerta localizado. Dez falhas de dados passam pelo carregador e pelo alerta real em VM; doze contratos do adaptador são rejeitados antes da montagem. Os dois invariantes sem fallback universal permanecem diagnósticos. A cobertura global e a homologação continuam parciais."},
@@ -8608,7 +8609,7 @@
         },
         {"source":"Product PRs #1378 and #1379","sha":"290243b00e9faa4b8d033283a8fd815939187b9a","detail":"Main integrated drawing attribute checks (4 tests) and compatible Configurator copy and price-summary checks (9 tests). Both exact-head gates passed. Runtime unchanged; hosted and remaining consumer coverage remain separate."}
       ],
-      "nextAction": "Preservar os testes de chaves e consumidores do resumo e revisar os demais recortes antes da homologação."
+      "nextAction": "Integrar o contrato de bindings estáticos do Admin em development; promover seletivamente o teste e seu gate para main, verificar o CI e fechar somente a automação comprovada."
     },
     {
       "order": 109,
