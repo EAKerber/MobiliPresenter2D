@@ -542,6 +542,11 @@
       "source": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json; tests/md002-arc-obligation-matrix.test.mjs; app/viewer/scene-adapters.test.mjs",
       "sha": "3eb6f9e34a24a180e1b998ddc823152aa6d7a7f9",
       "detail": "ARC-05 distingue camadas, interação e acabamento no componente compartilhado, com estado e elegibilidade pertencentes aos consumidores. Vínculos e 23 testes do adaptador passaram localmente. Cobertura integral e gates no SHA exato permanecem pendentes."
+    },
+    {
+      "source": "tools/ci/tst-002-shared-scene-crosswalk.json; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+      "sha": "e84f75ab0b66735c84d943c795339f7940830494",
+      "detail": "Quatro asserções da cena foram ligadas ao comando e aos filtros reais do gate Viewer. Contratos locais de ligação passaram. A matriz permanece parcial e a execução hospedada exige evidência no SHA exato."
     }],
       "nextAction": "Preservar os pins e a validação dos consumidores reais. Continuar apenas os vínculos e provas hospedadas ainda pendentes."
     },
@@ -1852,6 +1857,11 @@
       "source": "tests/ci/workflow-inventory.test.mjs; .github/workflows/arc13-inventory-integrity.yml",
       "sha": "e36c68ac3f57b85bff358e15c2f91b396f02bd58",
       "detail": "O contrato de alcance inclui agora o Configurador, a navegação privada e o tema, além dos consumidores anteriores. Verifica gatilhos de push e PR e execução do teste de fallback. Os 15 testes de inventário de workflows passaram localmente."
+    },
+    {
+      "source": "tools/ci/tst-002-shared-scene-crosswalk.json; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+      "sha": "e84f75ab0b66735c84d943c795339f7940830494",
+      "detail": "Quatro asserções da cena foram ligadas ao comando e aos filtros reais do gate Viewer. Contratos locais de ligação passaram. A matriz permanece parcial e a execução hospedada exige evidência no SHA exato."
     }],
       "nextAction": "Preservar os mapas executáveis por contrato e consumidor. Continuar apenas os gatilhos críticos ainda sem vínculo explícito; manter a cobertura por workflow e a execução separadas."
     },
@@ -2149,6 +2159,11 @@
       "source": "tests/ci/workflow-inventory.test.mjs; .github/workflows/arc13-inventory-integrity.yml",
       "sha": "e36c68ac3f57b85bff358e15c2f91b396f02bd58",
       "detail": "O contrato de alcance inclui agora o Configurador, a navegação privada e o tema, além dos consumidores anteriores. Verifica gatilhos de push e PR e execução do teste de fallback. Os 15 testes de inventário de workflows passaram localmente."
+    },
+    {
+      "source": "tools/ci/tst-002-shared-scene-crosswalk.json; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+      "sha": "e84f75ab0b66735c84d943c795339f7940830494",
+      "detail": "Quatro asserções da cena foram ligadas ao comando e aos filtros reais do gate Viewer. Contratos locais de ligação passaram. A matriz permanece parcial e a execução hospedada exige evidência no SHA exato."
     }],
       "nextAction": "Preserve private-navigation and readiness trigger coverage. Revalidate remaining critical workflow imports and target-specific paths."
     },
