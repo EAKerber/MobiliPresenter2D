@@ -275,6 +275,9 @@ async function main() {
     const publicationCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.pricing.viewerBasePricePublication);
     const publicationToggle = page.locator('[data-viewer-base-price-publication]');
     const publicationNote = page.locator("#viewer-base-price-publication-note");
+    assert.equal(await page.locator("#saveMessage").getAttribute("role"), "status");
+    assert.equal(await page.locator("#saveMessage").getAttribute("aria-live"), "polite");
+    assert.equal(await publicationToggle.getAttribute("aria-describedby"), "viewer-base-price-publication-note");
     assert.equal(await publicationToggle.isDisabled(), false, "a validated V5 source enables editing the publication draft");
     assert.equal(await publicationToggle.isChecked(), false, "base-price publication remains off by default");
     assert.equal(await page.getByRole("checkbox", { name: publicationCopy.label, exact: true }).count(), 1,

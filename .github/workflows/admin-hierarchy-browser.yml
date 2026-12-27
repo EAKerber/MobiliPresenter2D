@@ -35,6 +35,7 @@ on:
       - 'tests/admin-material-counts.test.cjs'
       - 'tests/admin-handles-persistence-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
+      - 'tests/admin-publication-feedback.test.cjs'
       - '.github/workflows/admin-hierarchy-browser.yml'
   pull_request:
     paths:
@@ -70,6 +71,7 @@ on:
       - 'tests/admin-material-counts.test.cjs'
       - 'tests/admin-handles-persistence-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
+      - 'tests/admin-publication-feedback.test.cjs'
       - '.github/workflows/admin-hierarchy-browser.yml'
   workflow_dispatch:
     inputs:
@@ -105,6 +107,8 @@ jobs:
         env:
           NODE_PATH: /tmp/admin-hierarchy-tools/node_modules
         run: node tests/admin-handles-persistence-browser.cjs
+      - name: Verify bounded Admin publication feedback
+        run: node --test tests/admin-publication-feedback.test.cjs
       - name: Verify native v5 admin Save and exact readback
         env:
           NODE_PATH: /tmp/admin-hierarchy-tools/node_modules

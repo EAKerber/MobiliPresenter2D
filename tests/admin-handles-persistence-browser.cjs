@@ -173,6 +173,15 @@ const server = http.createServer(async (request, response) => {
   assert.equal(putCount, 0, "canceling the local-draft warning performs no PUT");
   assert.equal(await page.locator('[data-stage-label="finishes"]').inputValue(), "Acabamentos rascunho", "cancel keeps the local draft untouched");
 
+  await page.route("**/api/configuration", route => route.fulfill({
+    status: 200, contentType: "application/json", body: "{invalid private response"
+  }), { times: 1 });
+  page.once("dialog", dialog => dialog.accept());
+  await page.locator("#persistHandlesButton").click();
+  await page.waitForFunction(() => document.getElementById("saveMessage").textContent === "Falha ao persistir Puxadores.");
+  assert.equal(putCount, 0, "unreadable preflight never writes");
+  assert.equal(await page.locator('[data-stage-label="finishes"]').inputValue(), "Acabamentos rascunho");
+
   page.once("dialog", async (dialog) => {
     assert.match(dialog.message(), /outras alterações locais não serão publicadas/i);
     await dialog.accept();
