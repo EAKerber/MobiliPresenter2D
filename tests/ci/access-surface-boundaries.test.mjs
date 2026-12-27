@@ -721,7 +721,7 @@ test("confirmation status uses the shared catalog while preserving token and fal
   const keys = ["invalid", "found", "validating", "confirmed", "failed"];
   for (const key of keys) assert.equal(typeof catalog.accessConfirmation[key], "string");
   async function run(hash, ok, withTheme) {
-    const status = { textContent: "" };
+    const status = { textContent: "", setAttribute() {} };
     const button = { hidden: true, disabled: false, addEventListener(_name, handler) { this.click = handler; } };
     const seen = [];
     const location = { hash, pathname: "/access/", search: "", assign(path) { this.assigned = path; } };
