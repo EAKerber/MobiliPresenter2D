@@ -3855,12 +3855,12 @@
       "chapter": "VI",
       "priority": "P0/P1",
       "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "unknown",
+      "reconciliation": "done",
+      "local": "done",
       "development": "done",
-      "main": "unknown",
+      "main": "not_applicable",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "GitHub Actions: Development VIS-002 run #13 (47018755857) e Development public contrast semantic run #11 (46224966130), ambos no SHA development@636c84e",
@@ -3902,9 +3902,10 @@
         "source": "tests/ci/shared-style-cache-browser.cjs",
         "sha": "39ff72f4ba8eb628942aff9a04b4ae185a55a1b2",
         "detail": "Local Chromium readback in light/dark checked editorial cards remain independent of selection/blocking classes, Configurator selected backgrounds differ from ordinary cards, blocked toggles have opacity 0.62 and keyboard focus has a visible 2px outline. Shared stylesheet versions and warm cache checks also passed. This is scoped CSSOM evidence, not global contrast or human approval."
-      }
+      },
+        {"source":"docs/architecture/evidence/tst-016-context-20261227.json","sha":"802a9b650052abff152ad3f1487d4775bc10a20f","detail":"Recibo local no mesmo tree de development: 12 cenários e 84 números com mínimo CSSOM 7,79; navegação/dock em 24 estados e 232 amostras de pintura, zero abaixo do limite, mínimo 4,87. As 98 observações históricas U3 mantêm incerteza explícita. Sem capturas retidas ou homologação visual global."}
       ],
-      "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
+      "nextAction": "Classificação e prova contextual registradas. Reabrir os pares quando mudar a composição, o estado ou a decisão visual. Contraste hospedado e aprovação humana permanecem separados."
     },
     {
       "order": 52,

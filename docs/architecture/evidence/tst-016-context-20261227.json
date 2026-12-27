@@ -1,0 +1,104 @@
+{
+  "schema": "M2D.TST016.ContextReceipt/1",
+  "sourceCommit": "e7cee0b8097294930169a1a028a74e455a46458a",
+  "sourceTree": "ba077f77b959019a86745bab61a9122a36158a0d",
+  "environment": "local Chromium via installed Chrome; synthetic local Buyer V5; no hosted services",
+  "sourceBlobs": {
+    "tests/css-03-module-number-browser.cjs": "29a33ef3e1c01ea69dba28ba36bc5c4687d9f2e1",
+    "tests/ci/config-painted-backdrop.cjs": "b7ef5f1f08ee14e3a66922dac2144e2ccc3f6966",
+    "app/styles.css": "148930507a1c4d99e9b56c6b11b7104810120da1",
+    "app/ui-theme.css": "3782465d7743b3ec9505099a256f9f88ddd36740",
+    "app/app.js": "f740517a92568635eda80324f5d6d4de728f8c62",
+    "docs/architecture/css-01-uncertain-cases-2026-12-02.json": "df09117086f30c7f55b9e79a8429002f37d3ad8b"
+  },
+  "moduleNumber": {
+    "scenarios": 12,
+    "labels": 84,
+    "minComputedContrast": 7.79,
+    "reportSha256": "966d7d537563499f38f2a5954ef25a61606d375e8cbb3e1a12bbaffc452e7b90",
+    "screenshotsRetained": false
+  },
+  "paintedNavigationAndDock": {
+    "states": 24,
+    "samples": 232,
+    "belowThreshold": 0,
+    "minimumSampledContrast": 4.87,
+    "reportSha256": "54443d2fd4cfd56a285671bd76a7d4e8b594b0325cd8ba3309af752b65d93fcd",
+    "rawReportRetained": false
+  },
+  "limits": [
+    "Sampled text bounding rectangles and local Chromium only; no universal WCAG certification.",
+    "The 98 historical U3 observations remain explicitly uncertain unless painted in the sampled current contexts.",
+    "No human visual approval or hosted authenticated behavior inferred."
+  ],
+  "classification": {
+    "historicalCss01Observations": 98,
+    "historicalClass": "U3",
+    "historicalStatus": "explicitly uncertain unless measured in current sampled contexts",
+    "publicSemanticScope": "19 selector families; historical public audit kept unverified contexts separate",
+    "approval": "No global visual approval or hosted proof inferred"
+  },
+  "replay": [
+    "node --test tests/css01-uncertainty-classification.test.mjs",
+    "node tests/css-03-module-number-browser.cjs <temporary-directory>",
+    "node tests/ci/config-painted-backdrop.cjs <temporary-report.gz>"
+  ],
+  "historicalAuthorities": {
+    "evidence/architecture/g3-control-families-static-matrix-2026-11-13.md": {
+      "commit": "ed658c7735becabd66c7da2ebc934e2f78fdbeb9",
+      "blob": "b8b7155158f79f02f5b9756261c5726d7092ebf7"
+    },
+    "evidence/architecture/g2-admin-initial-state-labels-cssom-2026-11-12.md": {
+      "commit": "ed658c7735becabd66c7da2ebc934e2f78fdbeb9",
+      "blob": "59975e1ffb8d0ed57629a189918097765e0d6cd6"
+    }
+  },
+  "contextDisposition": [
+    {
+      "context": "Public CTA and navigation",
+      "status": "scoped historical semantic CSSOM; current unmeasured states remain unknown",
+      "source": "docs/architecture/ci/tst-001-tst-004-tst-005-vis002c-semantic-contrast-reachability-2026-12-03.md"
+    },
+    {
+      "context": "Admin initial-state labels",
+      "status": "historical light/dark CSSOM only; current composed pairs unknown",
+      "source": "evidence/architecture/g2-admin-initial-state-labels-cssom-2026-11-12.md"
+    },
+    {
+      "context": "Admin controls and feedback",
+      "status": "current painted contrast unknown where no scoped runtime proof; semantic alert/status contracts remain separate",
+      "source": "evidence/architecture/g3-control-families-static-matrix-2026-11-13.md"
+    },
+    {
+      "context": "Configurator navigation and dock",
+      "status": "local painted samples measured; remaining historical U3 retained",
+      "source": "tests/ci/config-painted-backdrop.cjs"
+    },
+    {
+      "context": "Configurator module number",
+      "status": "local CSSOM measured; component only",
+      "source": "tests/css-03-module-number-browser.cjs"
+    },
+    {
+      "context": "Configurator footer hint",
+      "status": "scoped CSSOM in css-04 receipt; hidden mobile variants excluded",
+      "source": "docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json"
+    },
+    {
+      "context": "Configurator and Viewer hotspot skins",
+      "status": "painted background and focus equivalence unknown; skins remain distinct",
+      "source": "evidence/architecture/g3-control-families-static-matrix-2026-11-13.md"
+    },
+    {
+      "context": "Public editorial long copy",
+      "status": "only approved mapped light contexts; other backgrounds and themes unknown",
+      "source": "app/design-system/vis002c-long-copy-light-v0.3.0.css"
+    },
+    {
+      "context": "Access and Access Manage",
+      "status": "painted contrast unknown for unmeasured states",
+      "source": "evidence/architecture/g3-control-families-static-matrix-2026-11-13.md"
+    }
+  ],
+  "testedTree": "ba077f77b959019a86745bab61a9122a36158a0d"
+}
