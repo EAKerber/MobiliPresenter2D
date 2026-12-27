@@ -113,7 +113,7 @@ permissions:
 
 concurrency:
   group: m2d-development-public-nav-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   public-nav-contract:

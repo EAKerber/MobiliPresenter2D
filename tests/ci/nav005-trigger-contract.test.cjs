@@ -30,6 +30,8 @@ const developmentWorkflow = path.join(root, ".github/workflows/development-publi
 if (fs.existsSync(developmentWorkflow)) {
   test("development navigation also triggers for the shared browser sources", () => {
     const source = fs.readFileSync(developmentWorkflow, "utf8");
+    assert.ok(source.includes("group: m2d-development-public-nav-${{ github.ref }}"));
+    assert.ok(source.includes("cancel-in-progress: ${{ github.event_name == 'pull_request' }}"));
     const pr = source.split("  pull_request:")[1].split("  push:")[0];
     const push = source.split("  push:")[1].split("  workflow_dispatch:")[0];
     for (const pattern of paths) {
