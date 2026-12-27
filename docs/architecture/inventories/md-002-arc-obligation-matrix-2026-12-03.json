@@ -994,7 +994,81 @@
       "gap": "Current sources show three public shared-header consumers and a distinct Viewer shell. The existing 21-row crosswalk has a stale development pin; no exact-head ARC-03C workflow run exists at bb43205.",
       "next": "Refresh the bounded public-header crosswalk and attach current exact-head source/build/semantic/differential results; keep Viewer separate.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "obligationSlices": [
+        {
+          "id": "ARC-03-01",
+          "canonicalDenominator": false,
+          "route": "/",
+          "consumer": {
+            "path": "app/index.html",
+            "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+          },
+          "criterion": "Public header is statically compiled with route-specific links",
+          "assertions": [
+            {
+              "path": "tests/arc03c-source-authority.test.mjs",
+              "blobSha": "d58ce143a28e0720921126643eb678032ec74f93",
+              "anchor": "public copy is catalog-backed and remains static in generated HTML"
+            }
+          ],
+          "limitations": "Static source and generated output only; browser fidelity and hosted behavior are separate."
+        },
+        {
+          "id": "ARC-03-02",
+          "canonicalDenominator": false,
+          "route": "/about/",
+          "consumer": {
+            "path": "app/about/index.html",
+            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          },
+          "criterion": "Public header is statically compiled with route-specific links",
+          "assertions": [
+            {
+              "path": "tests/arc03c-source-authority.test.mjs",
+              "blobSha": "d58ce143a28e0720921126643eb678032ec74f93",
+              "anchor": "public copy is catalog-backed and remains static in generated HTML"
+            }
+          ],
+          "limitations": "Static source and generated output only; browser fidelity and hosted behavior are separate."
+        },
+        {
+          "id": "ARC-03-03",
+          "canonicalDenominator": false,
+          "route": "/how-it-works/",
+          "consumer": {
+            "path": "app/how-it-works/index.html",
+            "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+          },
+          "criterion": "Public header is statically compiled with route-specific links",
+          "assertions": [
+            {
+              "path": "tests/arc03c-source-authority.test.mjs",
+              "blobSha": "d58ce143a28e0720921126643eb678032ec74f93",
+              "anchor": "public copy is catalog-backed and remains static in generated HTML"
+            }
+          ],
+          "limitations": "Static source and generated output only; browser fidelity and hosted behavior are separate."
+        },
+        {
+          "id": "ARC-03-04",
+          "canonicalDenominator": false,
+          "route": "/viewer/",
+          "consumer": {
+            "path": "app/viewer/index.html",
+            "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
+          },
+          "criterion": "Viewer keeps its separately authored navigation",
+          "assertions": [
+            {
+              "path": "tests/arc03c-source-authority.test.mjs",
+              "blobSha": "d58ce143a28e0720921126643eb678032ec74f93",
+              "anchor": "Viewer NAV-005 stays independently authored"
+            }
+          ],
+          "limitations": "Static source and generated output only; browser fidelity and hosted behavior are separate."
+        }
+      ]
     },
     {
       "id": "ARC-04",
@@ -1485,7 +1559,81 @@
       "gap": "Compiler and source checks are present; its differential workflow is manual-only and no run exists at exact bb43205.",
       "next": "Run and review the existing manual build/browser gate at exact development SHA; keep compiler limited to shell composition.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "obligationSlices": [
+        {
+          "id": "ARC-10-01",
+          "canonicalDenominator": false,
+          "route": "/",
+          "consumer": {
+            "path": "app/index.html",
+            "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+          },
+          "criterion": "Compiler output and manifest match the authoritative page and fragment",
+          "assertions": [
+            {
+              "path": "tests/arc03c-source-authority.test.mjs",
+              "blobSha": "d58ce143a28e0720921126643eb678032ec74f93",
+              "anchor": "generated public pages and provenance manifest match authoritative source"
+            }
+          ],
+          "limitations": "Static source and generated output only; browser fidelity and hosted behavior are separate."
+        },
+        {
+          "id": "ARC-10-02",
+          "canonicalDenominator": false,
+          "route": "/about/",
+          "consumer": {
+            "path": "app/about/index.html",
+            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          },
+          "criterion": "Compiler output and manifest match the authoritative page and fragment",
+          "assertions": [
+            {
+              "path": "tests/arc03c-source-authority.test.mjs",
+              "blobSha": "d58ce143a28e0720921126643eb678032ec74f93",
+              "anchor": "generated public pages and provenance manifest match authoritative source"
+            }
+          ],
+          "limitations": "Static source and generated output only; browser fidelity and hosted behavior are separate."
+        },
+        {
+          "id": "ARC-10-03",
+          "canonicalDenominator": false,
+          "route": "/how-it-works/",
+          "consumer": {
+            "path": "app/how-it-works/index.html",
+            "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+          },
+          "criterion": "Compiler output and manifest match the authoritative page and fragment",
+          "assertions": [
+            {
+              "path": "tests/arc03c-source-authority.test.mjs",
+              "blobSha": "d58ce143a28e0720921126643eb678032ec74f93",
+              "anchor": "generated public pages and provenance manifest match authoritative source"
+            }
+          ],
+          "limitations": "Static source and generated output only; browser fidelity and hosted behavior are separate."
+        },
+        {
+          "id": "ARC-10-04",
+          "canonicalDenominator": false,
+          "route": "/viewer/",
+          "consumer": {
+            "path": "app/viewer/index.html",
+            "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
+          },
+          "criterion": "Viewer shell retains its independent source and is included in generated output",
+          "assertions": [
+            {
+              "path": "tests/arc03c-source-authority.test.mjs",
+              "blobSha": "d58ce143a28e0720921126643eb678032ec74f93",
+              "anchor": "generated public pages and provenance manifest match authoritative source"
+            }
+          ],
+          "limitations": "Static source and generated output only; browser fidelity and hosted behavior are separate."
+        }
+      ]
     },
     {
       "id": "ARC-11",
@@ -1877,6 +2025,8 @@
         }
       ],
       "consumers": [
+        {"path": "app/app.js","blobSha": "f740517a92568635eda80324f5d6d4de728f8c62"},
+        {"path": "app/viewer/viewer.js","blobSha": "45fedc0b53af33dc3166fd1fe4682bccb47c4499"},
         {
           "path": "app/index.html",
           "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
@@ -1914,7 +2064,11 @@
         {
           "path": "tests/arc03c-source-authority.test.mjs",
           "blobSha": "d58ce143a28e0720921126643eb678032ec74f93"
-        }
+        },
+        {"path": "tests/arc13-residual-consumers.test.cjs","blobSha": "ce7c14ff0d6868d2bb23eddb3860c028bb341973"},
+        {"path": "tests/ci/admin-static-copy.test.cjs","blobSha": "bf4e8eb873b6ba31f2afb29a20ce716a4bf3713c"},
+        {"path": "tests/configurator-static-copy.test.cjs","blobSha": "d6604cc1da45c08cc9239f6a51dfd15ab7c20e62"},
+        {"path": "tests/configurator-copy-contract.test.cjs","blobSha": "7a25e6213756cb3396a6b7809819b22496c7a60a"}
       ],
       "workflows": [
         {
@@ -1926,7 +2080,181 @@
       "gap": "Current 21-row sample covers only public menu/theme (12 static, 9 dynamic), excludes Admin LOC-006 and has stale Product source pins; scanner counts are not obligations.",
       "next": "Refresh the existing 21-row crosswalk’s pins and reconcile changed rows, then add only a bounded LOC-006 Admin family with explicit classification.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "obligationSlices": [
+        {
+          "id": "ARC-13-01",
+          "canonicalDenominator": false,
+          "route": "/",
+          "consumer": {
+            "path": "app/index.html",
+            "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+          },
+          "criterion": "Static visible and accessible text retains catalog provenance",
+          "assertions": [
+            {
+              "path": "tests/arc03c-source-authority.test.mjs",
+              "blobSha": "d58ce143a28e0720921126643eb678032ec74f93",
+              "anchor": "public static visible and accessible language has catalog authority"
+            }
+          ],
+          "limitations": "Static text only; runtime and editorial content remain separate."
+        },
+        {
+          "id": "ARC-13-02",
+          "canonicalDenominator": false,
+          "route": "/about/",
+          "consumer": {
+            "path": "app/about/index.html",
+            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          },
+          "criterion": "Static visible and accessible text retains catalog provenance",
+          "assertions": [
+            {
+              "path": "tests/arc03c-source-authority.test.mjs",
+              "blobSha": "d58ce143a28e0720921126643eb678032ec74f93",
+              "anchor": "public static visible and accessible language has catalog authority"
+            }
+          ],
+          "limitations": "Static text only; runtime and editorial content remain separate."
+        },
+        {
+          "id": "ARC-13-03",
+          "canonicalDenominator": false,
+          "route": "/how-it-works/",
+          "consumer": {
+            "path": "app/how-it-works/index.html",
+            "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+          },
+          "criterion": "Static visible and accessible text retains catalog provenance",
+          "assertions": [
+            {
+              "path": "tests/arc03c-source-authority.test.mjs",
+              "blobSha": "d58ce143a28e0720921126643eb678032ec74f93",
+              "anchor": "public static visible and accessible language has catalog authority"
+            }
+          ],
+          "limitations": "Static text only; runtime and editorial content remain separate."
+        },
+        {
+          "id": "ARC-13-04",
+          "canonicalDenominator": false,
+          "route": "/viewer/",
+          "consumer": {
+            "path": "app/viewer/index.html",
+            "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
+          },
+          "criterion": "Generated Viewer retains catalog provenance for page copy",
+          "assertions": [
+            {
+              "path": "tests/arc03c-source-authority.test.mjs",
+              "blobSha": "d58ce143a28e0720921126643eb678032ec74f93",
+              "anchor": "generated public pages and provenance manifest match authoritative source"
+            }
+          ],
+          "limitations": "Viewer runtime and published data are separate."
+        },
+        {
+          "id": "ARC-13-05",
+          "canonicalDenominator": false,
+          "route": "/viewer/ runtime",
+          "consumer": {
+            "path": "app/viewer/viewer.js",
+            "blobSha": "45fedc0b53af33dc3166fd1fe4682bccb47c4499"
+          },
+          "criterion": "Interface labels remain distinct from authored values",
+          "assertions": [
+            {
+              "path": "tests/arc13-residual-consumers.test.cjs",
+              "blobSha": "ce7c14ff0d6868d2bb23eddb3860c028bb341973",
+              "anchor": "Viewer overview and details keep authored values literal and interface labels separate"
+            }
+          ],
+          "limitations": "Synthetic source-level consumer proof, not hosted approval."
+        },
+        {
+          "id": "ARC-13-06",
+          "canonicalDenominator": false,
+          "route": "/admin",
+          "consumer": {
+            "path": "app/admin.html",
+            "blobSha": "77e6a142dbf171f035c7c75e43049ef172aa7992"
+          },
+          "criterion": "Static bindings resolve through Admin catalog handlers",
+          "assertions": [
+            {
+              "path": "tests/ci/admin-static-copy.test.cjs",
+              "blobSha": "bf4e8eb873b6ba31f2afb29a20ce716a4bf3713c",
+              "anchor": "Admin static copy resolves every declared binding through the real handlers"
+            }
+          ],
+          "limitations": "Markup fallbacks and authenticated provider behavior are separate."
+        },
+        {
+          "id": "ARC-13-07",
+          "canonicalDenominator": false,
+          "route": "/admin runtime",
+          "consumer": {
+            "path": "app/admin/admin.js",
+            "blobSha": "a2831d0b17bdc32f6912896f3457fe7788c3c790"
+          },
+          "criterion": "Pricing basis and authored labels preserve their separate authority",
+          "assertions": [
+            {
+              "path": "tests/ci/admin-static-copy.test.cjs",
+              "blobSha": "bf4e8eb873b6ba31f2afb29a20ce716a4bf3713c",
+              "anchor": "Admin pricing basis keeps known labels and formats unknown values through the catalog"
+            },
+            {
+              "path": "tests/arc13-residual-consumers.test.cjs",
+              "blobSha": "ce7c14ff0d6868d2bb23eddb3860c028bb341973",
+              "anchor": "Admin rule selections preserve authored labels and fixed option copy as text"
+            }
+          ],
+          "limitations": "Scoped synthetic values; commercial data is not translated."
+        },
+        {
+          "id": "ARC-13-08",
+          "canonicalDenominator": false,
+          "route": "/config/",
+          "consumer": {
+            "path": "app/config/index.html",
+            "blobSha": "0979710017cda6f9c8eb4c71051dc328414e4c87"
+          },
+          "criterion": "Static copy and accessible names resolve through semantic keys",
+          "assertions": [
+            {
+              "path": "tests/configurator-static-copy.test.cjs",
+              "blobSha": "d6604cc1da45c08cc9239f6a51dfd15ab7c20e62",
+              "anchor": "static Configurator fallbacks match their semantic catalog keys"
+            }
+          ],
+          "limitations": "Static fallback and binding proof only."
+        },
+        {
+          "id": "ARC-13-09",
+          "canonicalDenominator": false,
+          "route": "/config/ runtime",
+          "consumer": {
+            "path": "app/app.js",
+            "blobSha": "f740517a92568635eda80324f5d6d4de728f8c62"
+          },
+          "criterion": "Runtime copy resolves to catalog keys while preserving authored values",
+          "assertions": [
+            {
+              "path": "tests/configurator-copy-contract.test.cjs",
+              "blobSha": "7a25e6213756cb3396a6b7809819b22496c7a60a",
+              "anchor": "literal runtime copy fallbacks match the shared pt-BR catalog"
+            },
+            {
+              "path": "tests/configurator-copy-contract.test.cjs",
+              "blobSha": "7a25e6213756cb3396a6b7809819b22496c7a60a",
+              "anchor": "configurator detail, selection, summary and custom stage preserve catalog fallbacks"
+            }
+          ],
+          "limitations": "Literal calls and bounded scenarios only; hosted approval remains separate."
+        }
+      ]
     },
     {
       "id": "ARC-14",
