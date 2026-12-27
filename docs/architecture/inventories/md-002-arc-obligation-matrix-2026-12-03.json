@@ -290,7 +290,7 @@
       "id": "BUYER-BOUNDARY",
       "source": {
         "path": "tests/buyer-configuration-endpoint.test.mjs",
-        "blobSha": "a94d8c66583600691a034e0678440791614a1d05"
+        "blobSha": "3633daf894d6252651bd9a0918fce1a37baea2c9"
       },
       "assertion": "Buyer endpoint denies before storage and exposes only the projected DTO",
       "contract": "Authorize before reading and project Buyer DTO",
@@ -1901,7 +1901,7 @@
         },
         {
           "path": "tests/buyer-configuration-endpoint.test.mjs",
-          "blobSha": "a94d8c66583600691a034e0678440791614a1d05"
+          "blobSha": "3633daf894d6252651bd9a0918fce1a37baea2c9"
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
@@ -2371,7 +2371,7 @@
       "tests": [
         {
           "path": "tests/buyer-configuration-endpoint.test.mjs",
-          "blobSha": "a94d8c66583600691a034e0678440791614a1d05"
+          "blobSha": "3633daf894d6252651bd9a0918fce1a37baea2c9"
         },
         {
           "path": "tests/access-buyer-grant-lifecycle.test.mjs",
@@ -2476,6 +2476,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Buyer DTO confidentiality regression and commercial proof boundaries.","previousPins":{"tests/buyer-configuration-endpoint.test.mjs":"a94d8c66583600691a034e0678440791614a1d05"},"currentPins":{"tests/buyer-configuration-endpoint.test.mjs":"3633daf894d6252651bd9a0918fce1a37baea2c9"},"validation":"Local Buyer endpoint contract passed; hosted seller authorization remains unverified."},
     {"scope":"Admin focus uses the existing theme role; revalidate source and browser contracts.","previousPins":{"app/admin.html":"8244d16c8b0bef065fb33c891d52199144a79838","tests/ui-theme-browser.cjs":"abe270f32d7bfc071c9b32911c45e204ead71c2b"},"currentPins":{"app/admin.html":"cddcf5550b549e4e0e0f0ccabafcaf3367d88700","tests/ui-theme-browser.cjs":"fecc30fda9f7f144747ad2894e6467281b4d7cba"},"validation":"Synthetic access/session contracts and reviewed occurrence mapping pass locally; exact-head gates required."},
     {"scope":"Access feedback priority and unchanged catalog ownership; revalidate current source, tests and ARC-13 crosswalk.","previousPins":{"tests/arc13-residual-consumers.test.cjs":"ce7c14ff0d6868d2bb23eddb3860c028bb341973","tools/arc13/scan-js-sinks.mjs":"46f3297e6588eb80a45d97ed76c4ba1a44b52654"},"currentPins":{"tests/arc13-residual-consumers.test.cjs":"a058d1b5aaf2c9deee079ec422991babe3d9488d","tools/arc13/scan-js-sinks.mjs":"7f7d0b804bf908a9f0fc8c65bb7f7f3603723e4e"},"validation":"Synthetic access/session contracts and reviewed occurrence mapping pass locally; exact-head gates required."},
     {"scope":"Access feedback priority and unchanged catalog ownership; revalidate current source, tests and ARC-13 crosswalk.","previousPins":{"app/access/index.html":"9df7f423f4969127a6d93572bb178e1b23bcb817","app/access/manage.html":"19fa0ea424a64dac21276228fbf7f23999d7efde","tests/ci/access-confirmation-copy.test.mjs":"fe2f0fec3d04986724cad324c61a33f840362a9a","tests/ci/access-manager-session.test.mjs":"2371942ed62e60d05346a91b817ed8b29f33edaa"},"currentPins":{"app/access/index.html":"52225870dffdb8fc33b22967a3a41ff72bdb9982","app/access/manage.html":"9009cef3a0269916941e3f2b300317e905a9cd7a","tests/ci/access-confirmation-copy.test.mjs":"e80d79fd9550c821743d165d99d2b398ceacc3cd","tests/ci/access-manager-session.test.mjs":"71dd9fcc69904cd781852b0ef40e70d2d3363901"},"validation":"Synthetic access/session contracts and reviewed occurrence mapping pass locally; exact-head gates required."},
