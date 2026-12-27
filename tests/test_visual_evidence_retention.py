@@ -25,6 +25,22 @@ class VisualEvidenceRetention(unittest.TestCase):
                 self.assertIn(images, uploads[1])
                 self.assertIn("retention-days: 3", uploads[1])
 
+    def test_legacy_ux_gate_retains_images_only_on_request(self):
+        workflow = (ROOT / ".github/workflows/ux-auth-viewer-integration-gate.yml").read_text(encoding="utf8")
+        uploads = [step for step in re.split(r"(?m)^      - ", workflow)
+                   if "uses: actions/upload-artifact@v4" in step]
+        self.assertEqual(len(uploads), 2)
+        self.assertNotIn("*.png", uploads[0])
+        self.assertIn("artifacts/viewer-overview-editorial/report.json", uploads[0])
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.publish_review", uploads[1])
+        self.assertIn("artifacts/viewer-overview-editorial/*.png", uploads[1])
+        self.assertIn("retention-days: 3", uploads[1])
+        source = (ROOT / "tests/viewer-overview-editorial-browser-gate.mjs").read_text(encoding="utf8")
+        self.assertIn('publishReview?await page.locator(".block-overview").screenshot', source)
+        self.assertIn("if(publishReview&&c.id===ids[2])", source)
+        self.assertIn("baselineSha:process.env.BASELINE_SHA", source)
+        self.assertIn("ref: 026f04aa88beae41d1242288421b658670d048d4", workflow)
+
     def test_browser_images_are_only_written_for_requested_review(self):
         for name in ["how-accordion-grid-browser-gate.mjs", "viewer-secondary-header-browser-gate.mjs"]:
             source = (ROOT / "tests" / name).read_text(encoding="utf8")
