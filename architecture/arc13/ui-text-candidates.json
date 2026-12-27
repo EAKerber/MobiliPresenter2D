@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "89b6b88177307c50718b1f6f4e49c150379acd23c18ec16181cc95e6c22a902a"
+      "sha256": "01d9fbc10691cd9c1f823e9f2b8d673a15b42304ae0d738c0778b084eef1da83"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -94,14 +94,14 @@
     "javascriptFilesScanned": 62,
     "inlineJavaScriptBlocksScanned": 3,
     "javascriptSinkSites": 504,
-    "javascriptTextSourceRecords": 373,
-    "javascriptTextSourceRecordsActive": 295,
+    "javascriptTextSourceRecords": 378,
+    "javascriptTextSourceRecordsActive": 300,
     "javascriptTextSourceRecordsPassedButUnused": 0,
     "javascriptTextSourceRecordsUnconsumed": 0,
     "javascriptTextSourceRecordsNeedsFlowReview": 0,
     "javascriptTextSourceRecordsDiagnostic": 77,
-    "javascriptTextSourceRecordsWithSinkLinks": 151,
-    "javascriptTextSourceSinkLinks": 152,
+    "javascriptTextSourceRecordsWithSinkLinks": 156,
+    "javascriptTextSourceSinkLinks": 157,
     "javascriptTextSourceRecordsWithFailureFallbacks": 55,
     "javascriptTextSourceFailureFallbackLinks": 61,
     "javascriptTextSourceRoles": {
@@ -128,7 +128,7 @@
       "config-default-stage-label": 4,
       "detail-heading": 2,
       "error-message-source": 83,
-      "fixed-configurator-copy": 114,
+      "fixed-configurator-copy": 119,
       "fixed-viewer-copy": 19,
       "navigation-labels": 1,
       "pricebook-disclaimer": 1,
@@ -44282,6 +44282,261 @@
           "line": 1543,
           "sink": "property:textContent",
           "expression": "uiCopy(\"configurator.moduleDetail.nominalDimensions\", \"Medidas nominais\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-module-detail"
+        }
+      ]
+    },
+    {
+      "source": "app/core/ui-copy.js",
+      "line": 580,
+      "column": 20,
+      "kind": "javascript-text-source",
+      "sink": "source:fixed-configurator-copy",
+      "sourceRole": "fixed-configurator-copy",
+      "sourceBinding": "uiCopy.configurator.moduleDetail",
+      "valuePath": "configurator.moduleDetail.axisWidth",
+      "expression": "\"Largura\"",
+      "value": "Largura",
+      "literalSegments": [
+        "Largura"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "user-visible-configurator-copy",
+        "catalog-copy-to-config-module-detail"
+      ],
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-module-detail",
+      "useStatus": "active",
+      "consumerEvidence": [
+        "The Configurator module detail renders this fixed UI label; product titles, values and requirements remain data-backed."
+      ],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/about/",
+        "/access/",
+        "/access/manage",
+        "/admin",
+        "/config/",
+        "/how-it-works/",
+        "/viewer/"
+      ],
+      "sourceSha256": "deb9a328cd24ad539c2f3ae93eb3aeba04af61820d8dd8e84f7dcf7128f33773",
+      "id": "2ad825509ae7525d",
+      "consumerRefs": [
+        {
+          "sinkId": "ef00b129714d4040",
+          "source": "app/app.js",
+          "line": 1549,
+          "sink": "property:textContent",
+          "expression": "label",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-module-detail"
+        }
+      ]
+    },
+    {
+      "source": "app/core/ui-copy.js",
+      "line": 580,
+      "column": 43,
+      "kind": "javascript-text-source",
+      "sink": "source:fixed-configurator-copy",
+      "sourceRole": "fixed-configurator-copy",
+      "sourceBinding": "uiCopy.configurator.moduleDetail",
+      "valuePath": "configurator.moduleDetail.axisHeight",
+      "expression": "\"Altura\"",
+      "value": "Altura",
+      "literalSegments": [
+        "Altura"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "user-visible-configurator-copy",
+        "catalog-copy-to-config-module-detail"
+      ],
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-module-detail",
+      "useStatus": "active",
+      "consumerEvidence": [
+        "The Configurator module detail renders this fixed UI label; product titles, values and requirements remain data-backed."
+      ],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/about/",
+        "/access/",
+        "/access/manage",
+        "/admin",
+        "/config/",
+        "/how-it-works/",
+        "/viewer/"
+      ],
+      "sourceSha256": "deb9a328cd24ad539c2f3ae93eb3aeba04af61820d8dd8e84f7dcf7128f33773",
+      "id": "a4fef9abe5a70161",
+      "consumerRefs": [
+        {
+          "sinkId": "ef00b129714d4040",
+          "source": "app/app.js",
+          "line": 1549,
+          "sink": "property:textContent",
+          "expression": "label",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-module-detail"
+        }
+      ]
+    },
+    {
+      "source": "app/core/ui-copy.js",
+      "line": 580,
+      "column": 64,
+      "kind": "javascript-text-source",
+      "sink": "source:fixed-configurator-copy",
+      "sourceRole": "fixed-configurator-copy",
+      "sourceBinding": "uiCopy.configurator.moduleDetail",
+      "valuePath": "configurator.moduleDetail.axisDepth",
+      "expression": "\"Profundidade\"",
+      "value": "Profundidade",
+      "literalSegments": [
+        "Profundidade"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "user-visible-configurator-copy",
+        "catalog-copy-to-config-module-detail"
+      ],
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-module-detail",
+      "useStatus": "active",
+      "consumerEvidence": [
+        "The Configurator module detail renders this fixed UI label; product titles, values and requirements remain data-backed."
+      ],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/about/",
+        "/access/",
+        "/access/manage",
+        "/admin",
+        "/config/",
+        "/how-it-works/",
+        "/viewer/"
+      ],
+      "sourceSha256": "deb9a328cd24ad539c2f3ae93eb3aeba04af61820d8dd8e84f7dcf7128f33773",
+      "id": "862e88cd15da47c4",
+      "consumerRefs": [
+        {
+          "sinkId": "ef00b129714d4040",
+          "source": "app/app.js",
+          "line": 1549,
+          "sink": "property:textContent",
+          "expression": "label",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-module-detail"
+        }
+      ]
+    },
+    {
+      "source": "app/core/ui-copy.js",
+      "line": 580,
+      "column": 95,
+      "kind": "javascript-text-source",
+      "sink": "source:fixed-configurator-copy",
+      "sourceRole": "fixed-configurator-copy",
+      "sourceBinding": "uiCopy.configurator.moduleDetail",
+      "valuePath": "configurator.moduleDetail.axisThickness",
+      "expression": "\"Espessura\"",
+      "value": "Espessura",
+      "literalSegments": [
+        "Espessura"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "user-visible-configurator-copy",
+        "catalog-copy-to-config-module-detail"
+      ],
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-module-detail",
+      "useStatus": "active",
+      "consumerEvidence": [
+        "The Configurator module detail renders this fixed UI label; product titles, values and requirements remain data-backed."
+      ],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/about/",
+        "/access/",
+        "/access/manage",
+        "/admin",
+        "/config/",
+        "/how-it-works/",
+        "/viewer/"
+      ],
+      "sourceSha256": "deb9a328cd24ad539c2f3ae93eb3aeba04af61820d8dd8e84f7dcf7128f33773",
+      "id": "ac0dd6c5fac6c04c",
+      "consumerRefs": [
+        {
+          "sinkId": "ef00b129714d4040",
+          "source": "app/app.js",
+          "line": 1549,
+          "sink": "property:textContent",
+          "expression": "label",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-module-detail"
+        }
+      ]
+    },
+    {
+      "source": "app/core/ui-copy.js",
+      "line": 581,
+      "column": 27,
+      "kind": "javascript-text-source",
+      "sink": "source:fixed-configurator-copy",
+      "sourceRole": "fixed-configurator-copy",
+      "sourceBinding": "uiCopy.configurator.moduleDetail",
+      "valuePath": "configurator.moduleDetail.dimensionSummary",
+      "expression": "\"Medidas nominais: {measures}{axes}\"",
+      "value": "Medidas nominais: {measures}{axes}",
+      "literalSegments": [
+        "Medidas nominais: {measures}{axes}"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "user-visible-configurator-copy",
+        "catalog-copy-to-config-module-detail"
+      ],
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-module-detail",
+      "useStatus": "active",
+      "consumerEvidence": [
+        "The Configurator module detail renders this fixed UI label; product titles, values and requirements remain data-backed."
+      ],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/about/",
+        "/access/",
+        "/access/manage",
+        "/admin",
+        "/config/",
+        "/how-it-works/",
+        "/viewer/"
+      ],
+      "sourceSha256": "deb9a328cd24ad539c2f3ae93eb3aeba04af61820d8dd8e84f7dcf7128f33773",
+      "id": "762a03f90763319d",
+      "consumerRefs": [
+        {
+          "sinkId": "64f6d85b3a06797a",
+          "source": "app/app.js",
+          "line": 1537,
+          "sink": "property:textContent",
+          "expression": "dimensionSummary(product)",
           "routeConsumers": [
             "/config/"
           ],
