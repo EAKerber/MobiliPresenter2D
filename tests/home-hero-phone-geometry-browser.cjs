@@ -304,9 +304,22 @@ async function verifyHeroActionHover(browser, origin) {
           return Math.abs(y - expected) < 0.1;
         }, target, { timeout: 1500 });
         await action.hover();
-        await waitOffset(-2);
+        await waitOffset(motion === "reduce" ? 0 : -2);
         await page.mouse.move(0, 0);
         await waitOffset(0);
+        const card = page.locator(".environment").first();
+        await card.hover();
+        await page.waitForFunction(expected => {
+          const value = getComputedStyle(document.querySelector(".environment")).transform;
+          return Math.abs((value === "none" ? 0 : new DOMMatrixReadOnly(value).m42) - expected) < .1;
+        }, motion === "reduce" ? 0 : -4);
+        await page.mouse.move(0, 0);
+        await page.locator(".environment-feature").evaluate(element => element.classList.add("is-changing"));
+        await page.waitForFunction(expected => {
+          const value = getComputedStyle(document.querySelector(".environment-feature")).transform;
+          return Math.abs((value === "none" ? 0 : new DOMMatrixReadOnly(value).m42) - expected) < .1;
+        }, motion === "reduce" ? 0 : 4);
+        await page.locator(".environment-feature").evaluate(element => element.classList.remove("is-changing"));
         assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), theme);
       } finally {
         await page.close();
