@@ -328,6 +328,35 @@ async function verifyCarouselOrdering(page,id){
 }
 
 
+// Spatial hover and selection effects must honor the user's motion preference.
+async function verifyLandingReducedMotion(page,id){
+  const previous=await page.evaluate(()=>matchMedia("(prefers-reduced-motion: reduce)").matches);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  try{
+    const environment=page.locator("#environmentTrack .environment").first();
+    await environment.hover();
+    assert.equal(await environment.evaluate(el=>getComputedStyle(el).transform),"none",
+      id+" environment hover has no spatial movement");
+    const states=await page.evaluate(()=>{
+      const selected=document.querySelector(".environment.is-selected");
+      const feature=document.querySelector(".environment-feature");
+      if(!selected||!feature) throw new Error("Missing landing motion targets");
+      selected.classList.add("wave");feature.classList.add("is-changing");
+      const result=[getComputedStyle(selected).transform,getComputedStyle(selected).animationName,
+        getComputedStyle(feature).transform];
+      selected.classList.remove("wave");feature.classList.remove("is-changing");
+      return result;
+    });
+    assert.deepEqual(states,["none","none","none"],id+" selection and feature avoid spatial movement");
+    await page.locator(".hero-phone-poster").hover();
+    const scale=await page.locator(".hero-phone-poster__play").evaluate(el=>{
+      const matrix=new DOMMatrix(getComputedStyle(el).transform);
+      return [matrix.a,matrix.d];
+    });
+    assert.deepEqual(scale,[1,1],id+" play hover does not scale");
+  }finally{await page.emulateMedia({reducedMotion:previous?"reduce":"no-preference"});}
+}
+
 // The landing hint owns its startup timeout and repeating timer. Exercise both
 // interaction orders using the browser clock without waiting for real timers.
 async function verifyLandingHintLifecycle(browser,engineName){
@@ -809,6 +838,7 @@ for(const [engineName,engine] of ENGINES){
               ["true","false"],id+" carousel returns to the initial page");
             assert.equal(await toggle.getAttribute("aria-expanded"),"false",id+" carousel leaves the public menu closed");
             await verifyCarouselOrdering(page,id);
+            await verifyLandingReducedMotion(page,id);
           }
           if(path==="/about/"){
             assert.equal(await page.locator('a.about-skip[href="#main"]').count(),1,

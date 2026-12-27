@@ -3936,7 +3936,12 @@
       },{ "source": "tests/ui-theme-browser.cjs", "sha": "fecc30fda9f7f144747ad2894e6467281b4d7cba", "detail": "Scoped Admin focus rules reuse the existing theme role instead of an undefined --focus fallback. Local Chromium checked ordinary and pricing-switch keyboard focus in light and dark. No global palette or component geometry changes were introduced." }
       ,
         {"source":"Product PR #1466; app/admin/admin.css; tests/ui-theme-browser.cjs","sha":"7c720bdcee4d3c6cd0d27d252272e416c5515485","detail":"Selective Admin focus role reuse published with context-specific widths and offsets. Other shared CSS families remain partial."}
-      ],
+      ,
+    {
+      "source": "app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs",
+      "sha": "7ae31131cfdd59badffd3cedbb2aca799dd399b6",
+      "detail": "O modo de movimento reduzido remove deslocamento e escala de hover, seleção, onda e transição do painel da página inicial. A cor de seleção permanece. O teste em Chromium local passou; a prova hospedada no SHA exato continua pendente."
+    }],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
     {
@@ -5389,6 +5394,11 @@
       "source": "tests/ci/public-navigation-semantic-browser.mjs; architecture/pages/root.page.html; architecture/pages/how-it-works.page.html",
       "sha": "e4f06fcf1a54287ea658a8077f41583bb7df38ad",
       "detail": "Home announces only the updated feature title, while its selection controls retain pressed state. The How It Works disclosure retains expanded/controls semantics without announcing the entire moved panel. Local Chromium checked selection, keyboard opening/closing and content; real screen-reader review remains pending."
+    },
+    {
+      "source": "app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs",
+      "sha": "7ae31131cfdd59badffd3cedbb2aca799dd399b6",
+      "detail": "O modo de movimento reduzido remove deslocamento e escala de hover, seleção, onda e transição do painel da página inicial. A cor de seleção permanece. O teste em Chromium local passou; a prova hospedada no SHA exato continua pendente."
     }],
       "nextAction": "Preserve scoped public disclosure and existing control semantics. Browser checks cover keyboard state, with human screen-reader review and selective promotion still separate."
     },
