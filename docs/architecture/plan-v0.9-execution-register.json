@@ -7886,6 +7886,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"app/admin/admin.js; app/core/ui-copy.js; tests/ci/admin-static-copy.test.cjs","sha":"820d24db4eff222c6cf2e83b94a4c39a4f1f2a3b","detail":"Local candidate extracts fixed handle and stone selector prefixes into contextual Admin catalog keys while preserving authored product labels and identifiers. The real selector is exercised with synthetic product labels. Existing ARC-13 inventory and 11 source-pinned overlays were refreshed. Development and main integration remain to be verified."},
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1413", "sha": "6dd3d9b9dd5fe4b0c46b44f383cf8b9e32d49c5b", "detail": "Selective Admin feedback promotion passed 15 checks. Public production bundle matched the ready preview bundle byte for byte. Screen-reader approval remains unverified."},
         {"source":"Product PR #1344; production deploy 6b2b72ba87faf7c375515469","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Configurator summary lines and global charge descriptions now use parameterized catalog copy, retaining authored values and pricing. Exact-head and post-merge checks passed; production READY at this SHA. Other Admin and Configurator copy remains scoped separately."},
         {"source":"Admin hierarchy prompt defaults and ARC13 reviewed overlays","sha":"2f6af24f888d1a73285c6a7bea494ffd11733b95","detail":"Stage and group prompt defaults now use the UI catalog; authored section labels remain unchanged. Local regressions cover known and fallback stage kinds and group labels. All 13 reviewed overlays and the exact-tree matrix pass. Scope remains partial."},
@@ -8519,14 +8520,15 @@
       "title": "Automatizar verificação de chaves e consumidores",
       "chapter": "V",
       "priority": "P1",
-      "planState": "not_started",
+      "planState": "done",
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
+        {"source":"Product PRs #1428 and #1429; tools/arc13/ui-copy-contract.test.mjs; tests/ci/admin-static-copy.test.cjs","sha":"b4c3b32fc390c105b7ca27fd34dcaeab38302e8d","detail":"Development b1e5bf0a and main b4c3b32f integrated the scoped Admin static binding gate. Exact-head ARC-13 passed in runs 52055955026 and 52056150472; local related suite passed 40 tests. Catalog shape, named/finite consumers, parameter signatures, static and accessible bindings and reviewed dynamic boundaries are covered. The CI verifies generated inventory and scoped dispositions; global localization coverage remains LOC-008. No runtime or human visual approval is claimed."},
         {"source":"tests/ci/admin-static-copy.test.cjs; .github/workflows/arc13-inventory-integrity.yml","sha":"f0d30cadc2e2c03f00a11341756ff482e54a7427","detail":"Local candidate exercises all declared Admin static bindings through the real handlers, checks catalog resolution and nonempty markup fallbacks, and verifies accessible attributes. The existing ARC-13 gate now runs and triggers on this test. Forty related local tests passed with exact tracked assets; main promotion and CI remain separate."},
         {"source":"tools/arc13/ui-copy-contract.test.mjs","sha":"eb4e73bfdbb457cf4233f143450117f6ed64d8a7","detail":"O teste existente exige revisão das 18 chamadas dinâmicas de cópia, incluindo resolvers, atributos estáticos e escolhas finitas. As opções de menu público e privado resolvem as mesmas chaves. O catálogo e seus 75 contratos parametrizados continuam validados. Não comprova ausência de toda chave sem uso."},
         {"source":"tools/arc13/scan-js-sinks.mjs; tests/arc13-residual-consumers.test.cjs","sha":"c0e62a194516c8fbf0c050dc53684cbe6dc82316","detail":"Os vínculos de erro do Configurador, acesso, navegação, tela cheia, Admin e projeção Buyer foram reconciliados com os consumidores reais. Os erros do servidor e os estados sem fallback garantido permanecem distintos. A cobertura global segue parcial."},
@@ -8609,7 +8611,7 @@
         },
         {"source":"Product PRs #1378 and #1379","sha":"290243b00e9faa4b8d033283a8fd815939187b9a","detail":"Main integrated drawing attribute checks (4 tests) and compatible Configurator copy and price-summary checks (9 tests). Both exact-head gates passed. Runtime unchanged; hosted and remaining consumer coverage remain separate."}
       ],
-      "nextAction": "Integrar o contrato de bindings estáticos do Admin em development; promover seletivamente o teste e seu gate para main, verificar o CI e fechar somente a automação comprovada."
+      "nextAction": "Manter o gate de catálogo e os vínculos de consumidores; tratar a cobertura integral e exceções restantes em LOC-008."
     },
     {
       "order": 109,

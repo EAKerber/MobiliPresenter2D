@@ -830,8 +830,8 @@ function catalogObjects() {
     ...catalog.modules.map((item) => ({ id: item.entityId, label: `${item.referenceLabel} · ${item.title}` })),
     ...catalog.accessories.map((item) => ({ id: item.entityId, label: item.title })),
     ...catalog.services.map((item) => ({ id: item.id, label: item.title })),
-    ...catalog.options.handles.map((item) => ({ id: item.id, label: `Puxador · ${item.label}` })),
-    ...catalog.options.stonePackages.map((item) => ({ id: item.id, label: `Pedra · ${item.label}` }))
+    ...catalog.options.handles.map((item) => ({ id: item.id, label: `${adminShellCopy.objectSelectorPrefixes.handle} · ${item.label}` })),
+    ...catalog.options.stonePackages.map((item) => ({ id: item.id, label: `${adminShellCopy.objectSelectorPrefixes.stone} · ${item.label}` }))
   ];
 }
 

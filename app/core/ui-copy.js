@@ -663,6 +663,7 @@
           rules: "Dependências e eventos",
           pricing: "Preços"
         }),
+        objectSelectorPrefixes: Object.freeze({ handle: "Puxador", stone: "Pedra" }),
         objectPager: Object.freeze({
           previous: "← Anterior",
           label: "Objeto",
