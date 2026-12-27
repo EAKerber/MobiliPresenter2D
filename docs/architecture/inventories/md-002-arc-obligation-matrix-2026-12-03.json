@@ -497,7 +497,7 @@
       "id": "NAV-FULLSCREEN",
       "source": {
         "path": "tests/ci/public-navigation-semantic-browser.mjs",
-        "blobSha": "4a185626aee393f4a2b976dea458710614d56c54"
+        "blobSha": "c1c9457896bc54ff797ee55111c475b072bec068"
       },
       "assertion": "exit remains visible in fullscreen",
       "contract": "Fullscreen exit remains reachable",
@@ -978,7 +978,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "4a185626aee393f4a2b976dea458710614d56c54"
+          "blobSha": "c1c9457896bc54ff797ee55111c475b072bec068"
         }
       ],
       "workflows": [
@@ -1117,7 +1117,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "4a185626aee393f4a2b976dea458710614d56c54"
+          "blobSha": "c1c9457896bc54ff797ee55111c475b072bec068"
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
@@ -1352,7 +1352,7 @@
         }
       ,
           {"path": "tests/viewer-secondary-header-browser-gate.mjs", "blobSha": "0cf629b56881b2d2bf8d94897ee5da609325f127"},
-          {"path": "tests/ci/public-navigation-semantic-browser.mjs", "blobSha": "4a185626aee393f4a2b976dea458710614d56c54"},
+          {"path": "tests/ci/public-navigation-semantic-browser.mjs", "blobSha": "c1c9457896bc54ff797ee55111c475b072bec068"},
           {"path": "tests/ci/access-surface-boundaries.test.mjs", "blobSha": "d7261e631d292a3b612e2a1cf4283027c4ee40a3"},
           {"path": "tests/ui-theme-browser.cjs", "blobSha": "fecc30fda9f7f144747ad2894e6467281b4d7cba"}
         ],
@@ -1425,7 +1425,7 @@
           "assertions": [
             {
               "path": "tests/ci/public-navigation-semantic-browser.mjs",
-              "blobSha": "4a185626aee393f4a2b976dea458710614d56c54",
+              "blobSha": "c1c9457896bc54ff797ee55111c475b072bec068",
               "anchor": "resize preserves focus on the moved contact control"
             }
           ],
@@ -2608,7 +2608,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "4a185626aee393f4a2b976dea458710614d56c54"
+          "blobSha": "c1c9457896bc54ff797ee55111c475b072bec068"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -2705,6 +2705,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Portable public keyboard verification; retain native tab-order checks where links participate in Tab navigation.","previousPins":{"tests/ci/public-navigation-semantic-browser.mjs":"4a185626aee393f4a2b976dea458710614d56c54"},"currentPins":{"tests/ci/public-navigation-semantic-browser.mjs":"c1c9457896bc54ff797ee55111c475b072bec068"},"validation":"Local Chromium and WebKit browser contracts; hosted exact-head gate remains separate."},
     {"scope":"Consolidate public disclosure announcements with integrated reduced-motion controls.","previousPins":{"tests/ci/public-navigation-semantic-browser.mjs":"420ae112d130e7d5b526cfc495fc852f8e54142f","architecture/pages/root.page.html":"fe835947bbde1d9c816c88bc00c1ed8ba7fa6e33","architecture/pages/how-it-works.page.html":"60474eee10f22db573c95121de7c74716a13af3e","app/index.html":"b72028950237c93d5a3095d03b82699b41606ea8","app/how-it-works/index.html":"6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7","architecture/generated/primary-pages.manifest.json":"0e64dec4926c6ae070f30b7aa6df8e6a69422b01"},"currentPins":{"tests/ci/public-navigation-semantic-browser.mjs":"4a185626aee393f4a2b976dea458710614d56c54","architecture/pages/root.page.html":"27b38ac6b6cd006e28cf74fd95e4025e323000ab","architecture/pages/how-it-works.page.html":"d532c915ac916896495d2f4e45229efd886fa99d","app/index.html":"183d64dd300f2be19c6a3b855e70d60cfc80b669","app/how-it-works/index.html":"cd95ca47eec9af4fdc7380df4d722bed715c8c98","architecture/generated/primary-pages.manifest.json":"3bf64cf4ec55ebe8224d3d19be7c43df7fdca006"},"validation":"Current source pins refreshed; historical receipts retained."},
     {"scope":"Hero hover gate distinguishes normal and reduced motion.","previousPins":{"tests/home-hero-phone-geometry-browser.cjs":"bceacf3f72ecb2811d3196ebca011ae472ea1c36"},"currentPins":{"tests/home-hero-phone-geometry-browser.cjs":"e877ac4491e866fb7c02ef528e38ddf8e8812208"},"validation":"Full local hero browser gate passes in both themes and motion preferences; exact-head gates required."},
     {"scope":"Reconcile public accessibility source and tests with current development.","previousPins":{"app/how-it-works/index.html":"6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7","app/index.html":"b72028950237c93d5a3095d03b82699b41606ea8","app/landing/landing.css":"31f1e29680385bd4eebd2192e81a90bfd061503b","architecture/generated/primary-pages.manifest.json":"0e64dec4926c6ae070f30b7aa6df8e6a69422b01","architecture/pages/how-it-works.page.html":"60474eee10f22db573c95121de7c74716a13af3e","architecture/pages/root.page.html":"fe835947bbde1d9c816c88bc00c1ed8ba7fa6e33","tests/ci/public-navigation-semantic-browser.mjs":"034d2764209a289f0214dd98e0aae6d4836d711e"},"currentPins":{"app/how-it-works/index.html":"cd95ca47eec9af4fdc7380df4d722bed715c8c98","app/index.html":"183d64dd300f2be19c6a3b855e70d60cfc80b669","app/landing/landing.css":"7ae31131cfdd59badffd3cedbb2aca799dd399b6","architecture/generated/primary-pages.manifest.json":"3bf64cf4ec55ebe8224d3d19be7c43df7fdca006","architecture/pages/how-it-works.page.html":"d532c915ac916896495d2f4e45229efd886fa99d","architecture/pages/root.page.html":"27b38ac6b6cd006e28cf74fd95e4025e323000ab","tests/ci/public-navigation-semantic-browser.mjs":"b8133bc4caa6e552ccd030c49d5fd4418ff19c5a"},"validation":"Scoped announcement and reduced-motion tests pass locally; hosted exact-head gate remains required."},

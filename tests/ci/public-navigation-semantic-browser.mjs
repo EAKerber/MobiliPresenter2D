@@ -453,10 +453,23 @@ async function verifyScriptFreeComposition(browser,engineName){
   }finally{await context.close();}
 }
 
+// Safari/WebKit can honor a system preference that skips links during Tab navigation.
+// Probe a neutral fixture before testing the menu's native keyboard order.
+async function supportsNativeLinkTabbing(browser){
+  const page=await browser.newPage();
+  try{
+    await page.setContent('<button id="start">Start</button><a href="#target">Link</a><button>End</button>');
+    await page.locator("#start").focus();
+    await page.keyboard.press("Tab");
+    return await page.locator("a").evaluate(el=>document.activeElement===el);
+  }finally{await page.close();}
+}
+
 for(const [engineName,engine] of ENGINES){
   const options={headless:true};
   if(engineName==="chromium"&&chromiumExecutable)options.executablePath=chromiumExecutable;
   const browser=await engine.launch(options);
+  const nativeLinkTabbing=await supportsNativeLinkTabbing(browser);
   try{
     await verifyScriptFreeComposition(browser,engineName);
     await verifyPublicVideoFullscreen(browser,engineName);
@@ -720,11 +733,24 @@ for(const [engineName,engine] of ENGINES){
               assert.equal(await contact.evaluate(el=>{
                 const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.width>0;
               }),true,id+" contact action fits inside the visible compact menu");
-              await page.keyboard.press("Tab");
-              await page.keyboard.press("Tab");
-              await page.keyboard.press("Tab");
-              assert.equal(await contact.evaluate(el=>document.activeElement===el),true,
-                id+" keyboard order reaches contact after public navigation");
+              if(nativeLinkTabbing){
+                await page.keyboard.press("Tab");
+                await page.keyboard.press("Tab");
+                await page.keyboard.press("Tab");
+                assert.equal(await contact.evaluate(el=>document.activeElement===el),true,
+                  id+" keyboard order reaches contact after public navigation");
+              }else{
+                // The platform skips ordinary links. Check DOM order and focusability.
+                const links=nav.locator("a[href]");
+                assert.equal(await links.count(),4,id+" compact links and contact");
+                assert.equal(await links.last().evaluate(el=>el.classList.contains("header-cta")),true,
+                  id+" contact follows the public links");
+                for(const link of await links.all()){
+                  assert.equal(await link.evaluate(el=>el.tabIndex>=0),true,id+" link is focusable");
+                  await link.focus();
+                  assert.equal(await link.evaluate(el=>document.activeElement===el),true,id+" link accepts focus");
+                }
+              }
             }
             await page.keyboard.press("Escape");
             assert.equal(await toggle.getAttribute("aria-expanded"),"false",
