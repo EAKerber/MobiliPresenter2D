@@ -3957,6 +3957,11 @@
       "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/ci/admin-static-copy.test.cjs",
       "sha": "c694a888c5b7642b9fa41431e3704cc2907bdabe",
       "detail": "Os paginadores do Admin preservam os botões e o estado anunciado. Quando o controle focado fica desabilitado no limite, o foco passa à ação disponível. O paginador interno restaura o foco após reconstruir o cartão. Chromium local, contratos estáticos e teste central passaram com dados sintéticos. Revisão humana e publicação seguem separadas."
+    },
+    {
+      "source": "tools/arc13/scan-js-sinks.mjs; architecture/arc13/ui-text-candidates.json; tests/arc13-source-authority.test.cjs",
+      "sha": "e1872c7a29d56492681e41085df3399ec143651d",
+      "detail": "O inventário foi regenerado após a mudança dos paginadores. As referências de consumidores e as disposições revisadas do Admin foram remapeadas aos mesmos usos, com hashes atuais. O teste de autoridade e os validadores das revisões passaram. As novas ocorrências geradas permanecem sem classificação."
     }],
       "nextAction": "Preservar os nomes acessíveis integrados em main pela #1490. Revisar os demais estados por contexto e validar o comportamento assistivo humano."
     },
@@ -8154,6 +8159,11 @@
       "source": "tests/configurator-copy-contract.test.cjs; tests/mobile-pip-main-browser.cjs",
       "sha": "7c2f4ef1e00dc7bfd5d0226acec30f18773af932",
       "detail": "O recorte local verifica os quatro rótulos compactos canônicos e preserva o texto autoral da etapa customizada. No Chromium com V5 sintético, o ciclo real da mini-cena cobre os três tamanhos e o retorno à opacidade, com anúncios do catálogo, limite do dock e configuração preservada. Os 27 testes de cópia passaram. Não comprova leitor de tela ou publicação hospedada."
+    },
+    {
+      "source": "tools/arc13/scan-js-sinks.mjs; architecture/arc13/ui-text-candidates.json; tests/arc13-source-authority.test.cjs",
+      "sha": "e1872c7a29d56492681e41085df3399ec143651d",
+      "detail": "O inventário foi regenerado após a mudança dos paginadores. As referências de consumidores e as disposições revisadas do Admin foram remapeadas aos mesmos usos, com hashes atuais. O teste de autoridade e os validadores das revisões passaram. As novas ocorrências geradas permanecem sem classificação."
     }],
       "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
@@ -8837,6 +8847,11 @@
       "source": "tests/configurator-copy-contract.test.cjs; tests/mobile-pip-main-browser.cjs",
       "sha": "7c2f4ef1e00dc7bfd5d0226acec30f18773af932",
       "detail": "O recorte local verifica os quatro rótulos compactos canônicos e preserva o texto autoral da etapa customizada. No Chromium com V5 sintético, o ciclo real da mini-cena cobre os três tamanhos e o retorno à opacidade, com anúncios do catálogo, limite do dock e configuração preservada. Os 27 testes de cópia passaram. Não comprova leitor de tela ou publicação hospedada."
+    },
+    {
+      "source": "tools/arc13/scan-js-sinks.mjs; architecture/arc13/ui-text-candidates.json; tests/arc13-source-authority.test.cjs",
+      "sha": "e1872c7a29d56492681e41085df3399ec143651d",
+      "detail": "O inventário foi regenerado após a mudança dos paginadores. As referências de consumidores e as disposições revisadas do Admin foram remapeadas aos mesmos usos, com hashes atuais. O teste de autoridade e os validadores das revisões passaram. As novas ocorrências geradas permanecem sem classificação."
     }],
       "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
