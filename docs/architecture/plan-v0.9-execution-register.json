@@ -8357,8 +8357,10 @@
       "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
       "sha": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
       "detail": "Admin validation remains visible synchronously. Repeated announcements use a separate live region after two frames, and superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. Real assistive-technology approval remains unverified."
-    }
-  ],
+    },
+      {"source":"Product PR #1438; Netlify production 6b30aef4616daece5aa75c50","sha":"43da4316f8eaab6637f3fc77bb39fc93e8ad185f","detail":"Promoted the integrated Configurator dimension and handle-copy contracts selectively to main. Production readback was READY at this SHA; remaining localization and assistive approval stay open."},
+      {"source":"app/app.js; app/core/ui-copy.js; tests/configurator-copy-contract.test.cjs; ARC-13 reviewed overlay","sha":"f740517a92568635eda80324f5d6d4de728f8c62","detail":"Local candidate derives lighting prerequisites and local-charge summary contributors from the configured catalog. Synthetic alternate dependencies and multiple contributors pass; hosted and assistive approval remain separate."}
+      ],
       "nextAction": "Continuar a revisão dos demais consumidores do Admin e Configurador por origem."
     },
     {

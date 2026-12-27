@@ -1637,7 +1637,7 @@
     lightingToggle.checked = Boolean(eventAdjustedState().visibilityByEntity["lighting-08"]);
     const override = eventOverrideForTarget("lighting-08");
     lightingToggle.disabled = blocked || Boolean(override);
-    lightingToggle.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : blocked ? uiCopy("configurator.controls.lightingBlocked", "Inclua a lateral da geladeira e o aéreo da pia para habilitar a iluminação.") : "";
+    lightingToggle.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : blocked ? lightingRequirementMessage() : "";
     lightingToggle.closest(".service-check, .accessory-toggle")?.classList.toggle(
       "is-blocked",
       blocked
@@ -1740,7 +1740,7 @@
       appendPriceBreakdownRow(composition, uiCopy("configurator.summary.modules", "Módulos"), formatCurrency(estimate.breakdown.modulesCents), formatDetailCopy(uiCopy("configurator.summary.includedCount", "Módulos incluídos: {count}."), { count: estimate.moduleEstimates.length }));
       if (estimate.breakdown.finishesCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.globalColor", "Cor global"), "+" + formatCurrency(estimate.breakdown.finishesCents), formatDetailCopy(uiCopy("configurator.summary.globalColorDescription", "{label} aplicada aos módulos elegíveis."), { label: selectedFrontFinishLabel() }));
       if (estimate.breakdown.handlesCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.globalHandle", "Puxador global"), "+" + formatCurrency(estimate.breakdown.handlesCents), formatDetailCopy(uiCopy("configurator.summary.globalHandleDescription", "{label} rateado nas frentes dos módulos incluídos."), { label: selectedHandle().label }));
-      if (estimate.breakdown.localCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.cooktopStone", "Pedra cooktop"), "+" + formatCurrency(estimate.breakdown.localCents), uiCopy("configurator.summary.cooktopDetail", "Inclusa no Módulo 02."));
+      if (estimate.breakdown.localCents) appendLocalAdjustments(composition, estimate);
       estimate.global.items.filter((item) => item.cents).forEach((item) => {
         appendPriceBreakdownRow(composition, globalItemLabel(item.id), "+" + formatCurrency(item.cents), uiCopy("configurator.summary.globalImpact", "Impacto global aplicado uma única vez à composição."));
       });
@@ -2905,6 +2905,20 @@
   function finishLabelById(id) {
     return catalog.options.finishes.find((finish) => finish.id === id)?.publicLabel
       || uiCopy("configurator.moduleDetail.finishUnavailable", "Acabamento não informado");
+  }
+
+  function lightingRequirementMessage() {
+    const names = requirementsForEntity("lighting-08").filter((id) => !selectionIsActive(id))
+      .map((id) => catalogByEntityId.get(id)?.title || catalog.accessories.find((item) => item.entityId === id)?.title || id);
+    return names.length
+      ? formatDetailCopy(uiCopy("configurator.controls.lightingBlocked", "Inclua os itens necessários para habilitar a iluminação: {names}."), { names: names.join(", ") })
+      : uiCopy("configurator.controls.lightingUnavailable", "Iluminação indisponível nesta configuração.");
+  }
+
+  function appendLocalAdjustments(composition, estimate) {
+    const names = estimate.moduleEstimates.filter(({ estimate: item }) => item.localCents).map(({ item }) => item.title);
+    appendPriceBreakdownRow(composition, uiCopy("configurator.summary.localAdjustments", "Adicionais locais"), "+" + formatCurrency(estimate.breakdown.localCents),
+      formatDetailCopy(uiCopy("configurator.summary.localAdjustmentDetail", "Incluídos em: {names}."), { names: names.join(", ") }));
   }
 
 })(window);
