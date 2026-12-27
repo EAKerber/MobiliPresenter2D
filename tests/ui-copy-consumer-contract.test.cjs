@@ -8,6 +8,9 @@ const catalog = require("../app/core/ui-copy.js");
 // Literal calls only. Dynamic keys and authored data are covered by their
 // consumer-specific behavior tests.
 const consumers = [
+  ["app/app.js", { uiCopy: "", finishCopy: "configurator.finishSwatches." }],
+  ["app/core/private-navigation.js", { copy: "" }],
+  ["app/core/ui-theme.js", { getCopy: "" }],
   ["app/access/access.js", { copy: "" }],
   ["app/access/manage.js", { accessCopy: "accessManagement." }],
   ["app/viewer/scene-adapters.js", { sceneCopy: "viewer.scene." }],
@@ -22,7 +25,7 @@ const consumers = [
 for (const [source, wrappers] of consumers) {
   test(source + " literal copy fallbacks match the canonical catalog", () => {
     const text = fs.readFileSync(path.resolve(__dirname, "..", source), "utf8");
-    const calls = [...text.matchAll(/\b([A-Za-z]+)\(\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")\s*\)/g)];
+    const calls = [...text.matchAll(/\b([A-Za-z]+)\(\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")(?=\s*[,\)])/g)];
     for (const [wrapper, prefix] of Object.entries(wrappers)) {
       const scoped = calls.filter(call => call[1] === wrapper);
       assert.ok(scoped.length, source + ": missing literal calls for " + wrapper);
