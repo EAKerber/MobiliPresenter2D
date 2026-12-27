@@ -17,6 +17,12 @@ on:
       - "tests/viewer-secondary-header-browser-gate.mjs"
       - "tests/viewer-overview-editorial-browser-gate.mjs"
       - ".github/workflows/ux-auth-viewer-integration-gate.yml"
+  workflow_dispatch:
+    inputs:
+      publish_review:
+        description: 'Retain requested visual review images'
+        type: boolean
+        default: false
 concurrency:
   group: ux-integration-${{ github.ref }}
   cancel-in-progress: true
@@ -30,11 +36,14 @@ jobs:
     steps:
       - name: Checkout isolated candidate
         uses: actions/checkout@v4
-      - name: Checkout unchanged main baseline
+      - name: Checkout historical pre-integration baseline
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: 026f04aa88beae41d1242288421b658670d048d4 # Historical pre-PR-230 visual baseline.
           path: baseline
+      - name: Identify exact baseline
+        id: baseline-identity
+        run: echo "sha=$(git -C baseline rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -59,19 +68,37 @@ jobs:
           curl --fail http://127.0.0.1:8123/viewer/ >/dev/null
           curl --fail http://127.0.0.1:8124/viewer/ >/dev/null
       - name: How-it-works accordion visual and keyboard differential
+        env:
+          PUBLISH_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         run: node tests/how-accordion-grid-browser-gate.mjs
       - name: Viewer NAV-005 depth-2 header and menu cross-engine
+        env:
+          PUBLISH_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         run: node tests/viewer-secondary-header-browser-gate.mjs
       - name: Viewer editorial public-projection comparison
+        env:
+          PUBLISH_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review }}
+          BASELINE_SHA: ${{ steps.baseline-identity.outputs.sha }}
         run: node tests/viewer-overview-editorial-browser-gate.mjs
-      - name: Keep evidence for review
+      - name: Keep structured evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ux-auth-viewer-integration-evidence
+          name: ux-auth-viewer-integration-reports
           path: |
-            artifacts/how-accordion/
-            artifacts/viewer-secondary-header/
-            artifacts/viewer-overview-editorial/
+            artifacts/how-accordion/report.json
+            artifacts/viewer-secondary-header/report.json
+            artifacts/viewer-overview-editorial/report.json
           if-no-files-found: warn
           retention-days: 7
+      - name: Keep requested visual review
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish_review }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ux-auth-viewer-integration-visual-review
+          path: |
+            artifacts/how-accordion/*.png
+            artifacts/viewer-secondary-header/*.png
+            artifacts/viewer-overview-editorial/*.png
+          if-no-files-found: warn
+          retention-days: 3

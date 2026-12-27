@@ -9,6 +9,7 @@ const catalog=require("../app/data/catalog-data.js");
 const scene=require("../app/data/scene-data.js");
 const baseline="http://127.0.0.1:8124",candidate="http://127.0.0.1:8123";
 const artifacts="artifacts/viewer-overview-editorial";
+const publishReview=process.env.PUBLISH_REVIEW==="true";
 await mkdir(artifacts,{recursive:true});
 
 const finishes=catalog.options.finishes;
@@ -39,7 +40,7 @@ const specialCases=[
     "Quarto benefício de teste para exercitar a extensão vertical"
   ],description:"Descrição de teste opcional, sem interferência no valor comercial"}
 ];
-for(const c of specialCases){const item=fixture.modules.find(m=>m.id===c.id);item.benefits=c.benefits;item.description=c.description;}
+for(const c of specialCases){const item=fixture.modules.find(m=>m.id===c.id);item.benefits=c.benefits;if(c.description)item.description=c.description;else delete item.description;}
 const forbidden=["priceBook","itemBase","pricing","privateToken"];
 for(const word of forbidden)assert.equal(JSON.stringify(fixture).includes('"'+word+'"'),false,word);
 
@@ -77,12 +78,13 @@ async function load(browser,origin,width,theme,moduleId){
      unpublishedCommercialTerms:[...overview.querySelectorAll("[class*=price],[class*=valor],[data-price]")].length
    };
  });
- const screenshot=await page.locator(".block-overview").screenshot({animations:"disabled"});
+ const screenshot=publishReview?await page.locator(".block-overview").screenshot({animations:"disabled"}):null;
  assert.deepEqual(errors,[]);
  await context.close();
  return {data,screenshot};
 }
 const results=[];
+const visualCaptures=[];
 for(const engine of [chromium,webkit]){
  const browser=await engine.launch({headless:true});
  try{
@@ -120,13 +122,16 @@ for(const engine of [chromium,webkit]){
    const scenario={engine:engine.name(),width,theme,moduleId:c.id,benefits:c.benefits.length,
      largerBenefits:true,footerBottomLeft:true,noPrice:true,errors:0};
    results.push(scenario);
-   if(c.id===ids[2]){
+   if(publishReview&&c.id===ids[2]){
      await writeFile(artifacts+"/"+engine.name()+"-"+width+"-"+theme+"-main.png",before.screenshot);
      await writeFile(artifacts+"/"+engine.name()+"-"+width+"-"+theme+"-candidate.png",after.screenshot);
+    visualCaptures.push({engine:engine.name(),browserVersion:browser.version(),width,theme,moduleId:c.id,
+      route:"/viewer/",selector:".block-overview",reducedMotion:true,dataSource:"synthetic public projection",
+      sourceSha:process.env.GITHUB_SHA||null,baselineSha:process.env.BASELINE_SHA||null,interpretation:"Rendered state only; visual approval remains separate."});
    }
    console.log("VIEWER_OVERVIEW_EDITORIAL_PASS "+JSON.stringify(scenario));
   }
  }finally{await browser.close();}
 }
-await writeFile(artifacts+"/report.json",JSON.stringify({schema:"ViewerOverviewEditorialGate0.1",results},null,2));
+await writeFile(artifacts+"/report.json",JSON.stringify({schema:"ViewerOverviewEditorialGate0.1",results,visualCaptures},null,2));
 console.log("VIEWER_OVERVIEW_EDITORIAL_RESULT PASS "+results.length+"/32");
