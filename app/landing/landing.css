@@ -279,3 +279,13 @@ html[data-theme="light"] .story-section > p:not(.eyebrow) {
 
 .video-fullscreen-status { position:absolute; z-index:4; top:8px; left:8px; right:8px; margin:0; pointer-events:none; text-align:center; }
 .video-fullscreen-status:not(:empty) { padding:8px; border-radius:6px; background:#222; color:#fff; font:600 14px/1.4 system-ui,sans-serif; }
+
+/* Keep the selected state visible without moving controls for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .hero .button, .environment { transition: none; }
+  .hero .button:hover,
+  .environment,
+  .environment:hover,
+  .environment.is-selected { transform: none; }
+  .environment.wave { animation: none; }
+}
