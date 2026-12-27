@@ -6,6 +6,8 @@ on:
       - development
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'tests/ci/public-video-fullscreen-transition.test.cjs'
+      - 'app/core/public-video-fullscreen.js'
       - 'app/how-it-works/**'
       - 'app/about/**'
       - 'app/core/browser-compat.js'
@@ -58,6 +60,8 @@ on:
       - development
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'tests/ci/public-video-fullscreen-transition.test.cjs'
+      - 'app/core/public-video-fullscreen.js'
       - 'app/how-it-works/**'
       - 'app/about/**'
       - 'app/core/browser-compat.js'
@@ -152,6 +156,8 @@ jobs:
           curl --fail http://127.0.0.1:8123/about/ >/dev/null
           curl --fail http://127.0.0.1:8123/how-it-works/ >/dev/null
           curl --fail http://127.0.0.1:8123/viewer/ >/dev/null
+      - name: Verify fullscreen transition ordering
+        run: node --test tests/ci/public-video-fullscreen-transition.test.cjs
       - name: Verify 124 NAV-004 / NAV-005 behavioral scenarios across 2 engines
         env:
           NODE_PATH: /tmp/m2d-public-nav/node_modules
