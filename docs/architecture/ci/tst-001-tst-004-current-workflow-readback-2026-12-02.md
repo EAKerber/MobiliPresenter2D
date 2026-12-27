@@ -77,3 +77,12 @@ Netlify branch deploy `6b105d20770bb95a54674f6e` is READY at exact `development@
 - #799 and #808 have successful PR workflow runs; #806/#807 remain without PR runs and their cause is UNKNOWN.
 - #808 exact development deploy is READY and function identities match the prior development deploy, but GIT-023 still requires two independent same-SHA builds and complete artifact readback.
 - `main` and Production remain unchanged.
+
+
+## Baseline integrado de 27/12/2026
+
+O [run 52089070033](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52089070033) executou o inventário no push de development `deaea3cc6c349cff87469974c4367f4e2a875c71`. O job inventory passou e o job plan foi ignorado conforme a condição de push. A leitura usou main `c2e92047d9b8f02e792e0fffd4ad9d73a19dab12`, árvore `dcff9d5261e654f282916e3940e84ec9158c09a1`, e development na árvore `381d85fee5d20efe0a6f4ef6a8e2d64f75145d41`. Nenhuma PR aberta constava no readback do run.
+
+O artefato #17966949219 contém 78 caminhos de workflow, 36 em main e 76 em development, 34 compartilhados, 97 definições distintas e 503 comandos declarados nas definições. O parser informou zero avisos. O ZIP de 73.426 bytes foi verificado em memória com SHA-256 `a49ca0062db0d11d8134fa77cbe498b6066ecff1b4b87ea6b22103ea850f2eda`. A retenção termina em 30/12/2026. O inventário pode ser reproduzido pelo gerador existente com os SHAs acima.
+
+Este recibo fixa o baseline de TST-001. A presença de um comando no inventário não prova a execução de cada assertion. A cobertura por contrato e a alcançabilidade dos gates continuam em TST-002 e TST-004.
