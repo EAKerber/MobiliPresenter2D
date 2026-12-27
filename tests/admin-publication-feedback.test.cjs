@@ -178,3 +178,29 @@ test("repeated status is re-announced without restoring superseded messages", ()
   assert.equal(element.textContent, "");
   assert.equal(element.dataset.kind, "");
 });
+test("repeated blocking alerts retain their priority while ordinary status stays polite", () => {
+  const start = source.indexOf("function setMessage(");
+  const end = source.indexOf("function syncPasswordReveal(", start);
+  const frames = [];
+  const nodes = [];
+  const context = { requestAnimationFrame: callback => frames.push(callback) };
+  vm.runInNewContext(source.slice(start, end) + source.slice(source.indexOf("function repeatAdminMessage("))
+    + "; globalThis.set = setMessage;", context);
+  const document = {
+    createElement: () => ({ textContent: "", style: {}, attributes: {}, setAttribute(key, value) { this.attributes[key] = value; } }),
+    body: { append: node => nodes.push(node) }
+  };
+  for (const role of ["alert", "status"]) {
+    const element = { textContent: "", dataset: {}, ownerDocument: document, getAttribute: () => role };
+    context.set(element, "Falha", "error");
+    context.set(element, "Falha", "error");
+    while (frames.length) frames.shift()();
+    const node = nodes.at(-1);
+    assert.equal(node.attributes.role, role);
+    assert.equal(node.attributes["aria-atomic"], "true");
+    assert.equal(node.textContent, "Falha");
+    context.set(element, "Recuperado", "success");
+    assert.equal(node.textContent, "");
+    assert.equal(element.textContent, "Recuperado");
+  }
+});
