@@ -38,7 +38,7 @@ if (header) {
       ? window.CASA_UI_THEME.getCopy(key, fallback) : fallback;
     const publicPages = [
       ["/#ambientes", copy("navigation.environments", "Ambientes")],
-      ["/viewer/", copy("publicPages.home.environments.items.cozinha.name", "Cozinha")],
+      ["/viewer/", copy("home.environments.items.cozinha.name", "Cozinha")],
       ["/how-it-works/", copy("navigation.howItWorks", "Como funciona")],
       ["/about/", copy("navigation.about", "Quem somos")],
       ["https://wa.me/", copy("navigation.contact", "Fale conosco")],

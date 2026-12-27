@@ -570,7 +570,7 @@ test("private menu renders authoritative roles and ignores stale asynchronous se
 
   const logoutButton = menu.buttons.find((button) => button.textContent === "Sair");
   assert.ok(copyLookups.some(([key, fallback]) => key === "navigation.logout" && fallback === "Sair"), "private logout uses the canonical copy key and safe fallback");
-  assert.ok(copyLookups.some(([key, fallback]) => key === "publicPages.home.environments.items.cozinha.name" && fallback === "Cozinha"), "viewer link shares the published environment name");
+  assert.ok(copyLookups.some(([key, fallback]) => key === "home.environments.items.cozinha.name" && fallback === "Cozinha"), "viewer link shares the published environment name");
   const logoutStatus = account.children.find((node) => node.getAttribute("role") === "status");
   logoutEndpointStatus = 503;
   await logoutButton.dispatch("click");

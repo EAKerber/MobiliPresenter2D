@@ -22,8 +22,8 @@
       "sha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf"
     },
     "app/core/private-navigation.js": {
-      "gitBlob": "1ade22055db48917228436a7fa5ce14f0f08a1e5",
-      "sha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee"
+      "gitBlob": "45c41c49dc68655c45f75f17537c33843265814d",
+      "sha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d"
     },
     "app/core/ui-theme.js": {
       "gitBlob": "adeb2853d5dd6b53db252c4f427367f7d7107d0c",
@@ -2227,7 +2227,7 @@
       "id": "d49834399afb3aa2",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 18,
         "column": 7,
         "sink": "property:textContent",
@@ -2250,7 +2250,7 @@
       "id": "f290be0c31e40331",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 29,
         "column": 7,
         "sink": "property:textContent",
@@ -2273,7 +2273,7 @@
       "id": "f431fd90c75c398f",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 112,
         "column": 28,
         "sink": "helper:addGroup",
@@ -2296,7 +2296,7 @@
       "id": "1952e416013f806f",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 115,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2319,7 +2319,7 @@
       "id": "4b8f75b5274c4963",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 116,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2342,7 +2342,7 @@
       "id": "fbb10db349799c37",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 117,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2365,7 +2365,7 @@
       "id": "c7e84e8b8e185f0e",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 119,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2388,7 +2388,7 @@
       "id": "d97b5e2a41aa32a9",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 120,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2411,7 +2411,7 @@
       "id": "c91c2735f986e33e",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 122,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2434,7 +2434,7 @@
       "id": "487aa49b71e50c74",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 126,
         "column": 9,
         "sink": "property:textContent",
@@ -2457,7 +2457,7 @@
       "id": "5c783aa0523e3203",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 131,
         "column": 9,
         "sink": "property:textContent",
@@ -2480,7 +2480,7 @@
       "id": "23d6635a319cfe72",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 134,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2503,7 +2503,7 @@
       "id": "319eb06f793188fb",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 138,
         "column": 9,
         "sink": "property:textContent",
@@ -2526,7 +2526,7 @@
       "id": "ff3ebfdf85f08c2d",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 141,
         "column": 27,
         "sink": "helper:addGroup",
@@ -2549,7 +2549,7 @@
       "id": "7b2892366f1c1353",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 142,
         "column": 67,
         "sink": "helper:makeLink",
@@ -2572,7 +2572,7 @@
       "id": "f2f493cb4c1558bd",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "351f2855103c8c0093a82865537544a189dc32652cfdcb95b3db100fa3f29cee",
+        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
         "line": 156,
         "column": 7,
         "sink": "call:setAttribute",
