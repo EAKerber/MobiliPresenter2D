@@ -698,11 +698,11 @@
       }),
       initialState: Object.freeze({
         entityVisibility: "Iniciar visível no configurador",
-        entityVisibilityAriaLabel: "{item}: visível inicialmente no configurador",
+        entityVisibilityAriaLabel: "Iniciar visível no configurador: {item}",
         viewerVisibility: "Iniciar visível no viewer",
-        viewerVisibilityAriaLabel: "{item}: visível inicialmente no viewer",
+        viewerVisibilityAriaLabel: "Iniciar visível no viewer: {item}",
         serviceActive: "Iniciar ativo",
-        serviceActiveAriaLabel: "{item}: ativo inicialmente"
+        serviceActiveAriaLabel: "Iniciar ativo: {item}"
       }),
       finishes: Object.freeze({
         customerAvailability: "Disponível para clientes",

@@ -1051,7 +1051,7 @@ assert.ok(indexHtml.includes("core/pricing.js?v=runtime-v58&amp;amount-rule=1"),
 assert.ok(indexHtml.includes("core/configuration.js?v=admin-config-v9&amp;requirements=1&amp;dimensions=1&amp;validation=1"), "configuration cache includes validation");
 assert.ok(indexHtml.includes("history=1&amp;price-boundary=1"), "buyer cache includes history and price boundaries");
 assert.ok(adminHtml.includes("admin/admin.bundle.js?v=admin-feedback-priority-v2"), "admin bundle includes selector copy and history revalidation");
-assert.ok(adminHtml.includes("/core/ui-copy.js?v=admin-price-label-keys-v1"), "Admin catalog cache includes pricing fallback and selector prefixes");
+assert.ok(adminHtml.includes("/core/ui-copy.js?v=admin-initial-label-name-v1"), "Admin catalog cache includes pricing fallback and selector prefixes");
 const styleRevision = indexHtml.match(/styles\.css\?v=([^"]+)/)?.[1];
 assert.equal(styleRevision === runtimeScriptRevisions[0] ||
   (runtimeScriptRevisions[0] === "runtime-v58" && styleRevision === "runtime-v59-nav-contrast-1"),
