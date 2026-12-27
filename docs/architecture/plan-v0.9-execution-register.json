@@ -1170,12 +1170,13 @@
       "priority": "P0",
       "planState": "in_progress",
       "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "local": "done",
+      "development": "done",
+      "main": "not_applicable",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
+          {"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52089070033; artifact 17966949219; docs/architecture/ci/tst-001-tst-004-current-workflow-readback-2026-12-02.md","sha":"deaea3cc6c349cff87469974c4367f4e2a875c71","detail":"Baseline integrado verificado em memória por digest do ZIP. 36 workflows main, 76 development, 97 definições, 503 comandos declarados, zero avisos e nenhuma PR aberta no readback. O inventário passou; o plano de PR foi ignorado no push por desenho."},
         {
           "source": "Product PR #1296; Actions run 51151277149",
           "sha": "3579561e78f8e12d6ac3ba0f9b3686de4f50afe9",
@@ -1384,7 +1385,7 @@
           "detail": "The plan and inventory jobs passed. The artifact pins main@279622acb090c53f86e8263d6ce90d7bc5e92492 (tree 286045e14060794b7da1ba9e814cfb72b6928a9a), development@0d077dc2b19595236b76a569cb1860ac2eb54093 (tree 3b5f229793b942ef2cb93d0d4fbd14ec9acf4144), and candidate PR #521 at e2602338 (tree cd89ac7a67585884489e2c7008ac67ac1d98962a). Inventory: 28 main workflows, 67 development workflows, 26 shared, 2 main-only, 41 development-only, 69 names, 88 distinct definitions across refs, 0 parser warnings, 6 write-signal paths. The later c5ab776 commit changed only the inventory and execution register; it has no separate run receipt. Preserve this as exact event evidence, not as a gate on c5ab776. The snapshot is historical and not the current inventory; it is retained byte-for-byte at blob efa19240784f5ec866d0dd7ca8864247b69bd636. All 45 added functional blocks from the residual workflow, generator and tests occur in the current files; no old code is reinstated. No status change."
         }
       ],
-      "nextAction": "Continue the command→assertion→contract/risks crosswalk for remaining critical workflow families, using current exact refs and preserving scope-specific gate status."
+      "nextAction": "Preservar o baseline reproduzível e atualizá-lo quando workflows mudarem. A prova de assertions e de alcance segue em TST-002 e TST-004."
     },
     {
       "order": 20,
