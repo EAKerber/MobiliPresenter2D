@@ -94,3 +94,13 @@ test("Admin pricing basis keeps known labels and formats unknown values through 
     assert.equal(render(value), "Base: " + value);
   }
 });
+
+test("Admin loads the pricing fallback catalog with the matching bundle revision", () => {
+  const catalogScript = html.match(/<script src="\/core\/ui-copy\.js\?v=([^"]+)"/);
+  const bundleScript = html.match(/<script type="module" src="admin\/admin\.bundle\.js\?v=([^"]+)"/);
+  assert.ok(catalogScript && bundleScript);
+  assert.equal(catalogScript[1], "admin-price-label-keys-v1");
+  assert.equal(bundleScript[1], catalogScript[1]);
+  assert.equal(copy.admin.pricing.editor.basisFallback, "Base: {basis}");
+  assert.ok(catalogScript.index < bundleScript.index);
+});
