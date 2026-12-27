@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -171,4 +171,44 @@ test("MD-001 reference snapshot preserves exact identities and separates classif
     assert.ok(issue.kind && issue.destination);
     assert.equal(issue.acceptance, "not-inferred");
   }
+});
+
+test("MD-003 independently recalculates objective counts without fractional or effort credit", () => {
+  const baseline = JSON.parse(readFileSync(
+    new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-27.json", import.meta.url), "utf8"
+  ));
+  assert.equal(baseline.rows.length, 125);
+  assert.equal(new Set(baseline.rows.map(row => row[0])).size, 125);
+  assert.equal(createHash("sha256").update(JSON.stringify(baseline.rows)).digest("hex"), baseline.projectionSha256);
+  const count = index => {
+    const result = {};
+    for (const row of baseline.rows) result[row[index]] = (result[row[index]] || 0) + 1;
+    return result;
+  };
+  assert.deepEqual(count(1), baseline.priorityCounts);
+  for (const [index, field] of baseline.fields.entries()) {
+    if (index < 2) continue;
+    const counts = count(index), dimension = baseline.dimensions[field];
+    assert.deepEqual(counts, dimension.counts, field);
+    assert.equal(dimension.done, counts.done || 0, field);
+    assert.equal(dimension.applicable, baseline.rows.length - (counts.not_applicable || 0), field);
+    assert.equal(dimension.unknown, counts.unknown || 0, field);
+  }
+  assert.match(baseline.rules.effort, /not measured/);
+});
+
+test("MD-003 projection matches its pinned register when the source commit is available", t => {
+  const baseline = JSON.parse(readFileSync(
+    new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-27.json", import.meta.url), "utf8"
+  ));
+  const source = baseline.source;
+  const probe = spawnSync("git", ["cat-file", "-e", source.commit + ":" + source.path]);
+  if (probe.status !== 0) return t.skip("historical source commit is not present in this checkout");
+  const blob = execFileSync("git", ["rev-parse", source.commit + ":" + source.path], { encoding: "utf8" }).trim();
+  assert.equal(blob, source.blob);
+  const register = JSON.parse(execFileSync("git", ["show", source.commit + ":" + source.path],
+    { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
+  const rows = register.entries.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+    .map(entry => baseline.fields.map(field => entry[field]));
+  assert.deepEqual(rows, baseline.rows);
 });

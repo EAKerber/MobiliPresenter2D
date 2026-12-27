@@ -75,6 +75,23 @@ test("Admin object selector keeps fixed prefixes separate from authored product 
   assert.ok(source.slice(start, end).includes("adminShellCopy.objectSelectorPrefixes.stone"));
 });
 
+test("Admin material targets retain catalog labels and literal V5 handle names", () => {
+  const start = source.indexOf("function materialTargetOptions(");
+  const end = source.indexOf("function setMaterialTarget(", start);
+  assert.ok(start >= 0 && end > start);
+  const name = '<img src=x onerror=alert(1)> $& {name}';
+  const context = { materialAvailabilityCopy: copy.admin.materials,
+    model: { handleProducts: [{ id: "handle-1", label: name }] } };
+  vm.runInNewContext(source.slice(start, end) + "; globalThis.result = materialTargetOptions();", context);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.result)), [
+    ["fronts-all", copy.admin.materials.frontTarget],
+    ["stone-all", copy.admin.materials.stoneTarget],
+    ["handle:handle-1", copy.admin.materials.handleTargetPrefix + " · " + name]
+  ]);
+  assert.match(source, /optionLabel\.append\(input, document\.createTextNode\(label\)\)/,
+    "the composed label is rendered as text");
+});
+
 test("Admin pricing basis keeps known labels and formats unknown values through the catalog", () => {
   const formatter = source.slice(source.indexOf("function formatAdminCopy("), source.indexOf('byId("revisionLabel")'));
   const assignment = source.match(/basis\.textContent = ([^;]+);/)?.[1];
