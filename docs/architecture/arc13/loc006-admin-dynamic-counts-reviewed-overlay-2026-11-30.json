@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "fd0f63b205572842c0607e67f59bcbf3b849abff",
-      "sha256": "43e5b90dbbf4d691f989c86436c1e728273c063e2d823c297cd74c12f1735b60"
+      "gitBlob": "b13f774a145a029b2d49e22a0742f95f724e720c",
+      "sha256": "2da740429ff4c66c111673f79dc77a1a2c83aa167b07988c0743761e120d7972"
     }
   },
   "taxonomy": [
@@ -25,13 +25,13 @@
   "expectedCounts": {
     "ui-visible": 2
   },
-  "currentSourceReview": {"source":"app/admin/admin.js","previousBlob":"a2831d0b17bdc32f6912896f3457fe7788c3c790","currentBlob":"fd0f63b205572842c0607e67f59bcbf3b849abff","scope":"Pricing type and basis labels now check own catalog keys; inherited names use the raw fallback. Other selected source lines remain unchanged.","selectedCount":2},
+  "currentSourceReview": {"source":"app/admin/admin.js","previousBlob":"a2831d0b17bdc32f6912896f3457fe7788c3c790","currentBlob":"b13f774a145a029b2d49e22a0742f95f724e720c","scope":"Pricing type and basis labels now check own catalog keys; inherited names use the raw fallback. Other selected source lines remain unchanged.","selectedCount":2},
   "items": [
     {
       "id": "5897e66b975ca0c5",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "43e5b90dbbf4d691f989c86436c1e728273c063e2d823c297cd74c12f1735b60",
+        "sourceSha256": "2da740429ff4c66c111673f79dc77a1a2c83aa167b07988c0743761e120d7972",
         "line": 1167,
         "column": 54,
         "sink": "property:textContent",
@@ -51,7 +51,7 @@
       "id": "26ce3e37560373dc",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "43e5b90dbbf4d691f989c86436c1e728273c063e2d823c297cd74c12f1735b60",
+        "sourceSha256": "2da740429ff4c66c111673f79dc77a1a2c83aa167b07988c0743761e120d7972",
         "line": 1147,
         "column": 49,
         "sink": "property:textContent",

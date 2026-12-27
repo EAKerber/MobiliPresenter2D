@@ -204,3 +204,24 @@ test("repeated blocking alerts retain their priority while ordinary status stays
     assert.equal(element.textContent, "Recuperado");
   }
 });
+test("local blocking validation announces urgently and later status returns to polite", () => {
+  const start = source.indexOf("function setMessage(");
+  const end = source.indexOf("function syncPasswordReveal(", start);
+  const context = { requestAnimationFrame() {} };
+  vm.runInNewContext(source.slice(start, end) + source.slice(source.indexOf("function repeatAdminMessage("))
+    + "; globalThis.set = setMessage;", context);
+  const attributes = { role: "status", "aria-live": "polite" };
+  const element = { dataset: {}, textContent: "", setAttribute(k, v) { attributes[k] = v; },
+    getAttribute(k) { return attributes[k]; } };
+  context.set(element, "Valor inválido", "error", true);
+  assert.equal(attributes.role, "alert");
+  assert.equal(attributes["aria-live"], "assertive");
+  assert.equal(element.dataset.kind, "error");
+  context.set(element, "Salvo", "success");
+  assert.equal(attributes.role, "status");
+  assert.equal(attributes["aria-live"], "polite");
+  assert.equal(element.dataset.feedbackBlocking, undefined);
+  for (const key of ["lastMaterialValidation", "lastHandleAvailabilityValidation", "stageLimitValidation", "invalidValueMessage"]) {
+    assert.match(source, new RegExp(key + '[^\n]*"error", true'));
+  }
+});
