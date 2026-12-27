@@ -3967,6 +3967,11 @@
       "source": "tests/arc13-residual-consumers.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
       "sha": "f84dd233065f3fea3f75f771e84ec54aaeba430a",
       "detail": "Os dois vínculos aria-describedby dos paginadores foram revisados como referências de elementos. O contrato de cobertura do inventário e os vínculos de falha do Admin passaram localmente."
+    },
+    {
+      "source": "app/app.js; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
+      "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
+      "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
     }],
       "nextAction": "Preservar os nomes acessíveis integrados em main pela #1490. Revisar os demais estados por contexto e validar o comportamento assistivo humano."
     },
@@ -4880,6 +4885,11 @@
       "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/ci/admin-static-copy.test.cjs",
       "sha": "c694a888c5b7642b9fa41431e3704cc2907bdabe",
       "detail": "Os paginadores do Admin preservam os botões e o estado anunciado. Quando o controle focado fica desabilitado no limite, o foco passa à ação disponível. O paginador interno restaura o foco após reconstruir o cartão. Chromium local, contratos estáticos e teste central passaram com dados sintéticos. Revisão humana e publicação seguem separadas."
+    },
+    {
+      "source": "app/app.js; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
+      "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
+      "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
     }],
       "nextAction": "Preservar o feedback seletivo do Viewer integrado pela #1490. Revalidar os demais consumidores por finalidade e urgência; revisão assistiva humana permanece separada."
     },
@@ -5499,6 +5509,11 @@
       "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/ci/admin-static-copy.test.cjs",
       "sha": "c694a888c5b7642b9fa41431e3704cc2907bdabe",
       "detail": "Os paginadores do Admin preservam os botões e o estado anunciado. Quando o controle focado fica desabilitado no limite, o foco passa à ação disponível. O paginador interno restaura o foco após reconstruir o cartão. Chromium local, contratos estáticos e teste central passaram com dados sintéticos. Revisão humana e publicação seguem separadas."
+    },
+    {
+      "source": "app/app.js; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
+      "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
+      "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
     }],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },
