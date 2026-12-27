@@ -145,6 +145,15 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   await stackedPage.waitForFunction(() => window.CASA_EM_MODULOS_DEBUG.getState().selectedEntityId === "module-03");
   assert.equal(await stackedPage.evaluate(() => document.body.classList.contains("is-mobile-scene-pinned")), true,
     "stacked PiP scene hotspots keep the PiP open");
+  const carouselArrow = stackedPage.locator("#moduleDetail .module-detail__carousel-arrow").first();
+  await carouselArrow.hover();
+  await stackedPage.waitForFunction(() => getComputedStyle(document.querySelector("#moduleDetail .module-detail__carousel-arrow")).transform !== "none");
+  assert.notEqual(await carouselArrow.evaluate(element => getComputedStyle(element).transform), "none",
+    "carousel hover retains its normal-motion affordance");
+  await stackedPage.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await carouselArrow.evaluate(element => getComputedStyle(element).transform), "none",
+    "reduced motion removes the carousel hover displacement");
+  await stackedPage.emulateMedia({ reducedMotion: "no-preference" });
   await stackedPage.locator("[data-close-module-detail]").click();
   await stackedPage.waitForFunction(() => window.CASA_EM_MODULOS_DEBUG.getState().selectedEntityId === null);
   await stackedPage.locator("#mobileScenePin").focus();

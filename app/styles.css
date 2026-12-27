@@ -696,6 +696,9 @@ html[data-layout-profile="compact"] .flow-group-grid--embedded .flow-group-shell
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
+  .button:hover:not(:disabled), .swatch:hover, .module-detail__carousel-arrow:hover {
+    transform: none;
+  }
 }
 
 /* Keep the result visible while reaching the finish controls. */
