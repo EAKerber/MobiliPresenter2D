@@ -538,6 +538,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"docs/architecture/metrics/md-003-admin-buyer-candidate-manifest-2026-12-02.json; Product development","sha":"5b23b36a14c895eb14865ac7cbf48d7c014727be","detail":"Two independent source-identity checks (Python git rev-parse per path and Node git ls-tree) agreed on all 15 references across the five historical candidate rows. Only 2 pins still match and 13 drifted. This is a mechanical provenance check, not independent semantic acceptance. No canonical units or effort minutes are inferred; hosted positive lifecycle and /config/ remain separate."},
         {
           "source": "app/admin/admin.js",
           "sha": "cb12e6c63a3ef8c31eed059e5ab1d4e8be669980",
@@ -682,6 +683,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"Product PRs #1432/#1433; Netlify production 6b30a02dec12eda141c7bb2d","sha":"ca6bd05923d438762f0b305c62db34bd9cd57498","detail":"Selective CI correction integrated and production READY. NAV-005 removes readiness-only reruns and cancels superseded PR runs; ARC-13 cancels superseded PR runs while retaining push validation. Exact-head browser and inventory gates passed. Actual billed savings remain unmeasured."},
         {"source":"Product PR #1431; GitHub Actions runs 52059356520, 52059364303, 52059356539, 52059364327","sha":"892d91be4c64bc8032eda1f3eecd1960dd6737bb","detail":"Read-only same-head comparison: ARC-13 ran twice (inventory jobs 17s and 11s); NAV-005 had one cancelled run and one successful browser job of 181s. Event cause and removable cost are not established by timing alone. Candidate removes readiness-only NAV-005 reruns and cancels superseded PR runs; push validation remains intact."},
         {
           "source": "tools/ci/test-impact-bundles.json",
