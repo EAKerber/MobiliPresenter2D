@@ -210,7 +210,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "98599c1cb1cc4ced47e0079e95532dc46b49eb83"
+          "blobSha": "b7877833ad56a2d95115247beae53cded2651e8e"
         },
         "commandToken": "access-confirmation-copy.test.mjs"
       },
@@ -647,7 +647,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "98599c1cb1cc4ced47e0079e95532dc46b49eb83"
+          "blobSha": "b7877833ad56a2d95115247beae53cded2651e8e"
         },
         "commandToken": "ui-copy-contract.test.mjs"
       },
@@ -670,7 +670,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "98599c1cb1cc4ced47e0079e95532dc46b49eb83"
+          "blobSha": "b7877833ad56a2d95115247beae53cded2651e8e"
         },
         "commandToken": "technical-drawings-copy.test.cjs"
       },
@@ -1479,7 +1479,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "98599c1cb1cc4ced47e0079e95532dc46b49eb83"
+          "blobSha": "b7877833ad56a2d95115247beae53cded2651e8e"
         }
       ],
       "state": "unknown",
@@ -2073,7 +2073,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "98599c1cb1cc4ced47e0079e95532dc46b49eb83"
+          "blobSha": "b7877833ad56a2d95115247beae53cded2651e8e"
         }
       ],
       "state": "partial",
@@ -2339,7 +2339,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "98599c1cb1cc4ced47e0079e95532dc46b49eb83"
+          "blobSha": "b7877833ad56a2d95115247beae53cded2651e8e"
         },
         {
           "path": ".github/actions/setup-headless-chromium/action.yml",
@@ -2409,7 +2409,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "98599c1cb1cc4ced47e0079e95532dc46b49eb83"
+          "blobSha": "b7877833ad56a2d95115247beae53cded2651e8e"
         },
         {
           "path": ".github/workflows/stone-browser.yml",
@@ -2476,6 +2476,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Classificação de autoridades de fontes e consumidores ARC-13, preservando conteúdo e runtime.","previousPins":{".github/workflows/arc13-inventory-integrity.yml":"98599c1cb1cc4ced47e0079e95532dc46b49eb83"},"currentPins":{".github/workflows/arc13-inventory-integrity.yml":"b7877833ad56a2d95115247beae53cded2651e8e"},"validation":"Contrato local de fontes e ocorrências revisadas passou. Gates do head exato pendentes."},
     {"scope":"Private navigation logout alert and shared environment label; record selective Admin publication and refresh current source and ARC-13 pins.","previousPins":{"app/access/index.html":"52225870dffdb8fc33b22967a3a41ff72bdb9982","app/access/manage.html":"9009cef3a0269916941e3f2b300317e905a9cd7a","app/admin.html":"e6236fb81c17a8075dd7c6e4a9ce9209749b4f57","app/config/index.html":"0979710017cda6f9c8eb4c71051dc328414e4c87"},"currentPins":{"app/access/index.html":"cf6eb2022ed3f47ad54a15b624c7f8489fa43e05","app/access/manage.html":"1ffc34c6c5ec59d2c60dbc3b7e1340cd8bb59a2f","app/admin.html":"dcd9a933873601cad1021a4c67a049032a6af640","app/config/index.html":"452b918abf2469fc9e0c06fcffdb62fd2931c410"},"validation":"Synthetic private navigation and reviewed occurrence mapping pass locally; exact-head gates required."},
     {"scope":"Refresh exact test pins for Admin feedback cache-version assertions.","previousPins":{"app/tools/test-core.js":"323b60785e2df1cbd6d04c7dc0002c48575f95fd","tests/ci/admin-static-copy.test.cjs":"8d423b15d936b3963339ec953f7f49eb791fc855"},"currentPins":{"app/tools/test-core.js":"24a19abc49e9dc5549fae95f83cb4a15d3a2b153","tests/ci/admin-static-copy.test.cjs":"49758e3b4e4861c2f6b3bd7b5cc281bc4fbca0d5"},"validation":"Synthetic access/session contracts and reviewed occurrence mapping pass locally; exact-head gates required."},
     {"scope":"Admin blocked structural and legacy publication feedback, with exact main promotion readback.","previousPins":{"app/admin.html":"cddcf5550b549e4e0e0f0ccabafcaf3367d88700","app/admin/admin.js":"b13f774a145a029b2d49e22a0742f95f724e720c"},"currentPins":{"app/admin.html":"e6236fb81c17a8075dd7c6e4a9ce9209749b4f57","app/admin/admin.js":"cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58"},"validation":"Synthetic access/session contracts and reviewed occurrence mapping pass locally; exact-head gates required."},

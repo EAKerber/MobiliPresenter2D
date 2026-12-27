@@ -58,6 +58,7 @@ on:
       - 'tests/ci/workflow-readiness-contract.test.cjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/arc13-residual-consumers.test.cjs'
+      - 'tests/arc13-source-authority.test.cjs'
       - 'tests/configurator-static-copy.test.cjs'
       - 'tests/ui-theme-contract.cjs'
       - 'tests/technical-drawings-copy.test.cjs'
@@ -118,6 +119,7 @@ on:
       - 'tests/ci/workflow-readiness-contract.test.cjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/arc13-residual-consumers.test.cjs'
+      - 'tests/arc13-source-authority.test.cjs'
       - 'tests/configurator-static-copy.test.cjs'
       - 'tests/ui-theme-contract.cjs'
       - 'tests/technical-drawings-copy.test.cjs'
@@ -327,5 +329,7 @@ jobs:
               && ['app/index.html', 'app/about/index.html', 'app/how-it-works/index.html', 'app/viewer/index.html'].includes(entry.source)).length);
           console.log(JSON.stringify(summary, null, 2));
           NODE
+      - name: Verify source authority classification
+        run: node --test tests/arc13-source-authority.test.cjs
       - name: Confirm the tracked report is reproducible
         run: git diff --exit-code -- architecture/arc13/ui-text-candidates.json
