@@ -4551,6 +4551,8 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source": "app/app.js; tests/configurator-copy-contract.test.cjs", "sha": "b62f767696b8a4c31ee3ca88d5b995b6c96f4ea1", "detail": "A revision guard cancels pending Configurator announcements on explicit clear or replacement. Thirteen local contracts and the scoped ARC-13 review pass. Human assistive review remains open."},
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1413", "sha": "6dd3d9b9dd5fe4b0c46b44f383cf8b9e32d49c5b", "detail": "Selective Admin feedback promotion passed 15 checks. Public production bundle matched the ready preview bundle byte for byte. Screen-reader approval remains unverified."},
         {
           "source": "app/app.js",
           "sha": "fee7368e68a9ddf6e5725920a515e2466bb436f6",
@@ -4653,7 +4655,7 @@
     {
       "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
       "sha": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
-      "detail": "Repeated Admin status clears and restores the live-region text after two frames; superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. The bounded ARC-13 callback review preserves caller-owned text. Real assistive-technology approval remains unverified."
+      "detail": "Admin validation remains visible synchronously. Repeated announcements use a separate live region after two frames, and superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. Real assistive-technology approval remains unverified."
     }
   ],
       "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."
@@ -5008,6 +5010,8 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source": "app/app.js; tests/configurator-copy-contract.test.cjs", "sha": "b62f767696b8a4c31ee3ca88d5b995b6c96f4ea1", "detail": "A revision guard cancels pending Configurator announcements on explicit clear or replacement. Thirteen local contracts and the scoped ARC-13 review pass. Human assistive review remains open."},
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1413", "sha": "6dd3d9b9dd5fe4b0c46b44f383cf8b9e32d49c5b", "detail": "Selective Admin feedback promotion passed 15 checks. Public production bundle matched the ready preview bundle byte for byte. Screen-reader approval remains unverified."},
         {
           "source": "tests/admin-v5-save-browser.cjs",
           "sha": "389e49121d1c21391aae941fc96dcd0524448d2d",
@@ -5225,7 +5229,7 @@
     {
       "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
       "sha": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
-      "detail": "Repeated Admin status clears and restores the live-region text after two frames; superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. The bounded ARC-13 callback review preserves caller-owned text. Real assistive-technology approval remains unverified."
+      "detail": "Admin validation remains visible synchronously. Repeated announcements use a separate live region after two frames, and superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. Real assistive-technology approval remains unverified."
     }
   ],
       "nextAction": "Manter a revis\u00e3o assistiva real pendente para an\u00fancios, ordem e foco."
@@ -7877,6 +7881,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1413", "sha": "6dd3d9b9dd5fe4b0c46b44f383cf8b9e32d49c5b", "detail": "Selective Admin feedback promotion passed 15 checks. Public production bundle matched the ready preview bundle byte for byte. Screen-reader approval remains unverified."},
         {"source":"Product PR #1344; production deploy 6b2b72ba87faf7c375515469","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Configurator summary lines and global charge descriptions now use parameterized catalog copy, retaining authored values and pricing. Exact-head and post-merge checks passed; production READY at this SHA. Other Admin and Configurator copy remains scoped separately."},
         {"source":"Admin hierarchy prompt defaults and ARC13 reviewed overlays","sha":"2f6af24f888d1a73285c6a7bea494ffd11733b95","detail":"Stage and group prompt defaults now use the UI catalog; authored section labels remain unchanged. Local regressions cover known and fallback stage kinds and group labels. All 13 reviewed overlays and the exact-tree matrix pass. Scope remains partial."},
         {
@@ -8337,7 +8342,7 @@
     {
       "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
       "sha": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
-      "detail": "Repeated Admin status clears and restores the live-region text after two frames; superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. The bounded ARC-13 callback review preserves caller-owned text. Real assistive-technology approval remains unverified."
+      "detail": "Admin validation remains visible synchronously. Repeated announcements use a separate live region after two frames, and superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. Real assistive-technology approval remains unverified."
     }
   ],
       "nextAction": "Continuar a revisão dos demais consumidores do Admin e Configurador por origem."

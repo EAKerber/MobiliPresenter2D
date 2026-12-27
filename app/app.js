@@ -1956,11 +1956,11 @@
   }
 
   function announce(message) {
+    const revision = announce.revision = (announce.revision || 0) + 1;
     if (configurationAnnouncement && message && configurationAnnouncement.textContent === message) {
       configurationAnnouncement.replaceChildren();
-      const repeat = announce.bind(null, message);
       requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (!configurationAnnouncement.textContent) repeat();
+        if (announce.revision === revision) announce(message);
       }));
       return;
     }
