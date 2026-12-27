@@ -123,13 +123,15 @@ const knownErrorFallbackTargets = new Map([
   ["app/app.js::2719", [{ source: "app/app.js", line: 2681, sink: "property:textContent", expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the TypeError and writes a fixed alert." }]],
   ["app/app.js::2720", [{ source: "app/app.js", line: 2681, sink: "property:textContent", expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the Error and writes a fixed alert." }]],
   ["app/landing/landing.js::54", [{ source: "app/index.html", line: 48, sink: "text:p", expression: "Imagem temporariamente indisponível.", relationship: "error-to-fixed-fallback", evidence: "The rejected image load reaches the static HTML fallback; the Error text is discarded." }]],
-  ["app/viewer/public-data.js::11", [{ source: "app/viewer/viewer.js", line: 191, sink: "property:textContent", expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")", relationship: "error-to-fixed-fallback", evidence: "The catch ignores the Error and appends a fixed viewer alert." }]],
-  ["app/viewer/public-data.js::18", [{ source: "app/viewer/viewer.js", line: 191, sink: "property:textContent", expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")", relationship: "error-to-fixed-fallback", evidence: "The load rejection is caught by the viewer start chain; the TypeError text is discarded." }]],
-  ["app/viewer/public-data.js::22", [{ source: "app/viewer/viewer.js", line: 191, sink: "property:textContent", expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")", relationship: "error-to-fixed-fallback", evidence: "The load rejection is caught by the viewer start chain; the TypeError text is discarded." }]],
-  ["app/viewer/public-data.js::25", [{ source: "app/viewer/viewer.js", line: 191, sink: "property:textContent", expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")", relationship: "error-to-fixed-fallback", evidence: "The load rejection is caught by the viewer start chain; the TypeError text is discarded." }]],
-  ["app/viewer/public-data.js::30", [{ source: "app/viewer/viewer.js", line: 191, sink: "property:textContent", expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")", relationship: "error-to-fixed-fallback", evidence: "The load rejection is caught by the viewer start chain; the TypeError text is discarded." }]],
-  ["app/viewer/public-data.js::37", [{ source: "app/viewer/viewer.js", line: 191, sink: "property:textContent", expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")", relationship: "error-to-fixed-fallback", evidence: "The load rejection is caught by the viewer start chain; the TypeError text is discarded." }]],
-  ["app/viewer/public-data.js::40", [{ source: "app/viewer/viewer.js", line: 191, sink: "property:textContent", expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")", relationship: "error-to-fixed-fallback", evidence: "The load rejection is caught by the viewer start chain; the TypeError text is discarded." }]],
+  ...[24, 32, 35, 39, 45, 52, 63, 73, 80, 85].map((line) => [
+    `app/viewer/public-data.js::${line}`,
+    [{
+      source: "app/viewer/viewer.js", line: 191, sink: "property:textContent",
+      expression: 'viewerCopy("unavailable", "Informações temporariamente indisponíveis. Tente novamente mais tarde.")',
+      relationship: "error-to-fixed-fallback",
+      evidence: "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed.",
+    }],
+  ]),
 ]);
 const viewerPublicFailureTarget = {
   source: "app/viewer/viewer.js",
@@ -193,9 +195,9 @@ const knownBoundedServerFailureFlows = new Map([
     ...configuratorPublishedFailureTarget,
     evidence: "app/app.js:1861 calls consume() from applyConfiguratorSettings() inside the fetch promise's .then; the single .catch at :2655 renders this fixed alert.",
   }]],
-  ...[174, 212, 218, 221, 231, 247, 249, 267, 273, 279, 288, 299, 310].map((line) => [`app/viewer/scene-adapters.js::${line}`, [{
+  ...[248, 254, 257, 267, 283, 285, 303, 309, 315, 324, 335, 346].map((line) => [`app/viewer/scene-adapters.js::${line}`, [{
     ...viewerPublicFailureTarget,
-    evidence: `The error is thrown while start() creates or mounts the public adapter; start() is the fulfillment callback of the Viewer load promise, whose .catch at viewer.js:183-191 renders this fixed alert.`,
+    evidence: "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert.",
   }]]),
   ["app/access/manage.js::41", [
     { source: "app/access/manage.js", line: 95, sink: "property:textContent", expression: "accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")", relationship: "error-to-fixed-fallback", evidence: "The refreshGrants catch discards api() errors and writes this fixed status." },
@@ -204,6 +206,8 @@ const knownBoundedServerFailureFlows = new Map([
   ]],
 ]);
 const knownManualErrorReviews = new Map([
+  ["app/viewer/scene-adapters.js::109", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The missing initial finish is rethrown by renderSurface(), but that function also runs after startup. No single fixed UI fallback is guaranteed for every invocation."], classificationHints: ["conditional-scene-invariant"] }],
+  ["app/viewer/scene-adapters.js::197", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["mount() rejects reuse on a different element. The Viewer creates a new adapter during startup; this guard is an adapter lifecycle invariant."], classificationHints: ["adapter-lifecycle-diagnostic"] }],
   ["app/core/administration-v5.js::305", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-error-to-fixed-fallback", consumerEvidence: ["The Admin load path masks this validation error with bounded copy. The raw message is not displayed by the load status."], classificationHints: ["error-to-generic-admin-status"] }],
   ["app/app.js::63", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The top-level Configurator dependency guard throws during script initialization; no local catch or message sink consumes this Error text."], classificationHints: ["startup-contract-diagnostic"] }],
   ["app/core/admin-bootstrap-retry.mjs::18", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The sole caller at app/admin/admin.js:1579 supplies fetch and getUser functions. The guard is structurally inside a path caught by showUser(), but its condition is not reachable through the current caller; keep unlinked."], classificationHints: ["unreachable-dependency-guard"] }],

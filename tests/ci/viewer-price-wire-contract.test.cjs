@@ -196,3 +196,43 @@ test("finish texture sizes follow the authored material contract", async () => {
     assert.match(denied.error.message, /invalid_public_finish/);
   }
 });
+
+
+test("every public-data validation failure reaches the localized Viewer alert", async () => {
+  const cases = [
+    [() => {}, 503, "public_modules_unavailable"],
+    [v => { v.schemaVersion = "unknown"; }, 200, "invalid_public_module_projection"],
+    [v => { v.publicState.entities = {}; }, 200, "invalid_public_module_visibility"],
+    [v => { v.modules.push({ ...v.modules[0] }); }, 200, "invalid_public_module_membership"],
+    [v => { v.publicState.finishId = "missing"; }, 200, "invalid_public_finish"],
+    [v => { v.publicState.viewerEntities = {}; }, 200, "invalid_public_module_visibility"],
+    [v => { v.publicState.availableFinishes[0].textureSize = "invalid"; }, 200, "invalid_public_finish"],
+    [v => { v.modules[0].title = ""; }, 200, "invalid_public_module_projection"],
+    [v => { v.modules[0].basePriceCents = 0; }, 200, "invalid_public_base_price"],
+    [v => { v.modules[0].nominalDimensionsMm.width = 0; }, 200, "invalid_public_module_dimensions"]
+  ];
+  for (const [mutate, status, expectedError] of cases) {
+    const payload = fixture(PRICED);
+    mutate(payload);
+    const { error } = await invoke(payload, { status });
+    assert.equal(error?.message, expectedError);
+    const root = { children: [], replaceChildren(...children) { this.children = children; }, append(child) { this.children.push(child); } };
+    const document = {
+      getElementById: () => root,
+      createElement: () => ({ attributes: {}, setAttribute(key, value) { this.attributes[key] = value; } })
+    };
+    const window = {
+      fetch: async () => ({ ok: status === 200, json: async () => payload }),
+      CASA_UI_THEME: { getCopy: key => "localized:" + key },
+      location: { search: "" }, history: { state: null }, addEventListener() {}
+    };
+    const context = { window, document, URLSearchParams };
+    runInNewContext(source, context);
+    runInNewContext(viewerSource, context);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(root.children.length, 1, expectedError);
+    assert.equal(root.children[0].attributes.role, "alert");
+    assert.equal(root.children[0].textContent, "localized:viewer.state.unavailable");
+    assert.ok(!root.children[0].textContent.includes(expectedError));
+  }
+});
