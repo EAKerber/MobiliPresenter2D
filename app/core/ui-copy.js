@@ -437,7 +437,7 @@
     }),
     configurator: Object.freeze({
       shell: Object.freeze({
-        pageName: "Monte sua cozinha por módulos",
+        pageName: "Monte sua cozinha por módulos", documentTitle: "Casa em Módulos — Configurador",
         stageNavigationLabel: "Etapas da configuração",
         selectedDetailLabel: "Detalhes do módulo selecionado",
         detailPanelLabel: "Detalhes do módulo",

@@ -27,7 +27,9 @@ test("static Configurator fallbacks match their semantic catalog keys", () => {
       assert.equal(resolve(key), fallback, key);
     }
   }
-  const used = new Set([...text.map(m => m[3]), ...labels.map(m => m[2])]);
+  assert.equal(resolve("configurator.shell.documentTitle"), html.match(/<title>([^<]+)<\/title>/)?.[1]);
+  assert.match(source, /document\.title = theme\.getCopy\("configurator\.shell\.documentTitle", document\.title\)/);
+  const used = new Set(["configurator.shell.documentTitle", ...text.map(m => m[3]), ...labels.map(m => m[2])]);
   for (const key of Object.keys(catalog.configurator.shell))
     assert.ok(used.has("configurator.shell." + key), key + " has a consumer");
 });
@@ -40,10 +42,11 @@ test("static copy uses text and the accessible name, with markup as fallback", (
     getAttribute: key => attrs[key],
     setAttribute: (key, value) => { attrs[key] = value; }
   };
-  const document = { querySelectorAll: selector => selector === "[data-config-copy]" ? [text] : selector === "[data-config-copy-aria]" ? [label] : [] };
+  const document = { title: "fallback title", querySelectorAll: selector => selector === "[data-config-copy]" ? [text] : selector === "[data-config-copy-aria]" ? [label] : [] };
   vm.runInNewContext(source, { window: {}, document });
   assert.equal(text.textContent, "fallback");
   vm.runInNewContext(source, { document, window: { CASA_UI_THEME: { getCopy: key => "<" + key + ">" } } });
+  assert.equal(document.title, "<configurator.shell.documentTitle>");
   assert.equal(text.textContent, "<configurator.shell.pageName>");
   assert.equal(attrs["aria-label"], "<navigation.menu.open>");
 });

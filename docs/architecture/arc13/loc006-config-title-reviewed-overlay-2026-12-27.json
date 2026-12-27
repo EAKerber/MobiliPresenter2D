@@ -1,0 +1,50 @@
+{
+  "schema": "ARC13ReviewedDispositionOverlay/1",
+  "purpose": "Review the Configurator document title binding.",
+  "status": "reviewed",
+  "reviewedAt": "2026-12-27",
+  "sourceReview": "docs/architecture/arc13/loc006-config-title-review-2026-12-27.json",
+  "sourceReviewBlob": "512aaf7a3acd55a551944f9784b70fd5467a4784",
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "baselineBlob": "7c4696f5d4e9c1b9fc86de9d64365a9b5ff38ad9",
+    "schemaVersion": 4,
+    "generator": "tools/arc13/scan-ui-inventory.py",
+    "validationPolicy": "Exact occurrence identity and pinned source."
+  },
+  "taxonomy": [
+    "editorial-seo"
+  ],
+  "expectedCounts": {
+    "editorial-seo": 1
+  },
+  "expectedItemCount": 1,
+  "pinnedSources": {
+    "app/config/static-copy.js": {
+      "gitBlob": "4828bf8c9b0ae068ad9c5e98093872ab937f3bb2",
+      "sha256": "83656fd56675cc51a799f5d9d7cb4aee2958ce13b535c044335e753de90c2640"
+    }
+  },
+  "items": [
+    {
+      "id": "0757121f0caf49cb",
+      "expected": {
+        "source": "app/config/static-copy.js",
+        "sourceSha256": "83656fd56675cc51a799f5d9d7cb4aee2958ce13b535c044335e753de90c2640",
+        "line": 38,
+        "column": 3,
+        "sink": "property:title",
+        "expression": "theme.getCopy(\"configurator.shell.documentTitle\", document.title)",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "editorial-seo",
+        "state": "reviewed",
+        "rationale": "The fixed Configurator document title uses the catalog and preserves the original HTML fallback."
+      }
+    }
+  ]
+}
