@@ -1832,6 +1832,11 @@
       "source": "tests/ci/workflow-inventory.test.mjs; tests/ui-copy-consumer-contract.test.cjs; .github/workflows/arc13-inventory-integrity.yml; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
       "sha": "8e398be174c3972a6e58d6d226abcd4c7579b27b",
       "detail": "O mapa liga o fallback de cópia ao risco de texto visível ou acessível incorreto. O teste de inventário verifica os filtros push/PR para fontes e teste e confirma sua execução no gate ARC-13. Os 15 testes de inventário passaram localmente; a revisão global permanece parcial."
+    },
+    {
+      "source": "tests/ci/workflow-inventory.test.mjs; .github/workflows/arc13-inventory-integrity.yml",
+      "sha": "e36c68ac3f57b85bff358e15c2f91b396f02bd58",
+      "detail": "O contrato de alcance inclui agora o Configurador, a navegação privada e o tema, além dos consumidores anteriores. Verifica gatilhos de push e PR e execução do teste de fallback. Os 15 testes de inventário de workflows passaram localmente."
     }],
       "nextAction": "Preservar os mapas executáveis por contrato e consumidor. Continuar apenas os gatilhos críticos ainda sem vínculo explícito; manter a cobertura por workflow e a execução separadas."
     },
@@ -2124,6 +2129,11 @@
       "source": "tests/ci/workflow-readiness-contract.test.cjs; tests/ci/access-surface-boundaries.test.mjs; .github/workflows/arc13-inventory-integrity.yml",
       "sha": "b10b97fff3135dfd75e043485e07e853c94150a1",
       "detail": "A private-navigation browser gate remains covered on main and development by the access boundary workflow. Added trigger and execution contracts for the inspected readiness workflows and private-navigation sources. Local contract tests passed; other divergent workflows and hosted execution remain separate."
+    },
+    {
+      "source": "tests/ci/workflow-inventory.test.mjs; .github/workflows/arc13-inventory-integrity.yml",
+      "sha": "e36c68ac3f57b85bff358e15c2f91b396f02bd58",
+      "detail": "O contrato de alcance inclui agora o Configurador, a navegação privada e o tema, além dos consumidores anteriores. Verifica gatilhos de push e PR e execução do teste de fallback. Os 15 testes de inventário de workflows passaram localmente."
     }],
       "nextAction": "Preserve private-navigation and readiness trigger coverage. Revalidate remaining critical workflow imports and target-specific paths."
     },

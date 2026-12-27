@@ -2463,7 +2463,7 @@
         },
         {
           "path": "tests/ci/workflow-inventory.test.mjs",
-          "blobSha": "71d0af9295ca4dee1b2c4c99cbff4e8fde0ed129"
+          "blobSha": "e36c68ac3f57b85bff358e15c2f91b396f02bd58"
         }
       ],
       "workflows": [
@@ -2480,6 +2480,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Reachability guard covers Configurator, private navigation and theme literal copy sources.","previousPins":{"tests/ci/workflow-inventory.test.mjs":"71d0af9295ca4dee1b2c4c99cbff4e8fde0ed129"},"currentPins":{"tests/ci/workflow-inventory.test.mjs":"e36c68ac3f57b85bff358e15c2f91b396f02bd58"},"validation":"Workflow trigger and executable command contracts pass locally; exact-head gates required."},
     {"scope":"Literal copy consumer coverage for Configurator, private navigation and theme.","previousPins":{"tests/ui-copy-consumer-contract.test.cjs":"35d9fa44ab5f9e76d23a45512ab398b39c767aa8"},"currentPins":{"tests/ui-copy-consumer-contract.test.cjs":"d5821429e963d03b101c2deb67b70c0eeaff0c71"},"validation":"Literal catalog fallback tests pass locally; dynamic keys and authored data remain separately tested."},
     {"scope":"Calibrate bounded contract and consumer planning weights.","previousPins":{".github/workflows/development-test-impact-plan.yml":"29fb2df3701983f6b41985b225448be5d3dc00d2"},"currentPins":{".github/workflows/development-test-impact-plan.yml":"4d4ea41f9669f9d63f2eee36a0159c5370213809"},"validation":"Independent Python and JavaScript calibration audits pass; exact-head gates required."},
     {"scope":"Require explicit visual review for glass and module-number crops.","previousPins":{".github/workflows/mobile-browser.yml":"1be6deb6503ce32d1f01e086c4a5c770c6d0b6c4"},"currentPins":{".github/workflows/mobile-browser.yml":"fd3eee53f104f1b4f9a1b2788d483d6291653786"},"validation":"Synthetic glass behavior passed with zero automatic images and four opt-in images; exact-head gates required."},

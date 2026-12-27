@@ -386,6 +386,7 @@ test('consumer copy fallback and its sources reach the ARC-13 gate', () => {
   const target = 'tests/ui-copy-consumer-contract.test.cjs';
   const workflow = definition(readFileSync(path.join(root, file), 'utf8'), file, 'blob-sha');
   const sources = [
+    'app/app.js', 'app/core/private-navigation.js', 'app/core/ui-theme.js',
     'app/core/ui-copy.js', 'app/access/access.js', 'app/access/manage.js',
     'app/viewer/scene-adapters.js', 'app/viewer/technical-views.js',
     'app/viewer/viewer.js', 'app/core/technical-drawings.js'
