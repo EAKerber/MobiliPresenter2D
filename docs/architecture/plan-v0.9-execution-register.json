@@ -8029,6 +8029,11 @@
       "source": "tests/ui-copy-consumer-contract.test.cjs; .github/workflows/arc13-inventory-integrity.yml; tests/technical-drawings-copy.test.cjs; tests/configurator-copy-contract.test.cjs",
       "sha": "0f4f99d2816bd9a7bf4d769a3fd7207fd88b8549",
       "detail": "O novo teste cobre 68 chamadas literais de acesso, gestão de acesso, cena, vistas e Viewer, além de desenhos técnicos. Os valores e fallbacks correspondem ao catálogo. A suíte contextual passou 27 testes. O gate ARC-13 recebe o teste; chaves dinâmicas e dados autorais mantêm seus testes próprios."
+    },
+    {
+      "source": "tests/ui-copy-consumer-contract.test.cjs; .github/workflows/arc13-inventory-integrity.yml",
+      "sha": "d5821429e963d03b101c2deb67b70c0eeaff0c71",
+      "detail": "O contrato de fallback literal inclui 168 chamadas do Configurador, 19 da navegação privada e 8 do tema. A verificação compara chave e texto com o catálogo, inclusive chamadas com argumentos de formatação. Nove testes passaram localmente. Chaves dinâmicas e dados autorais seguem nos testes por consumidor."
     }],
       "nextAction": "Preservar a verificação por consumidor de chaves, valores e fallback. Os testes de comportamento cobrem parâmetros e dados autorais; manter revisão dos demais caminhos dinâmicos e da promoção seletiva."
     },
@@ -8702,6 +8707,11 @@
       "source": "tests/ui-copy-consumer-contract.test.cjs; .github/workflows/arc13-inventory-integrity.yml; tests/technical-drawings-copy.test.cjs; tests/configurator-copy-contract.test.cjs",
       "sha": "0f4f99d2816bd9a7bf4d769a3fd7207fd88b8549",
       "detail": "O novo teste cobre 68 chamadas literais de acesso, gestão de acesso, cena, vistas e Viewer, além de desenhos técnicos. Os valores e fallbacks correspondem ao catálogo. A suíte contextual passou 27 testes. O gate ARC-13 recebe o teste; chaves dinâmicas e dados autorais mantêm seus testes próprios."
+    },
+    {
+      "source": "tests/ui-copy-consumer-contract.test.cjs; .github/workflows/arc13-inventory-integrity.yml",
+      "sha": "d5821429e963d03b101c2deb67b70c0eeaff0c71",
+      "detail": "O contrato de fallback literal inclui 168 chamadas do Configurador, 19 da navegação privada e 8 do tema. A verificação compara chave e texto com o catálogo, inclusive chamadas com argumentos de formatação. Nove testes passaram localmente. Chaves dinâmicas e dados autorais seguem nos testes por consumidor."
     }],
       "nextAction": "Preservar a verificação por consumidor de chaves, valores e fallback. Os testes de comportamento cobrem parâmetros e dados autorais; manter revisão dos demais caminhos dinâmicos e da promoção seletiva."
     },
