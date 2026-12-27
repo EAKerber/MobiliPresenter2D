@@ -1143,3 +1143,40 @@ test('TST-002 access assertions resolve to the authorized boundary and reachable
   }
   assert.equal(ids.size, 6);
 });
+
+
+test('TST-002 V5 save assertions resolve to the reachable conditional-write gate', () => {
+  const crosswalk = JSON.parse(readFileSync(path.join(root, 'tools/ci/tst-002-v5-save-crosswalk.json'), 'utf8'));
+  assert.equal(crosswalk.schema, 'M2DAssertionContractCrosswalk/1');
+  assert.equal(crosswalk.workItem, 'TST-002');
+  assert(crosswalk.scopeLimit.includes('does not claim full TST-002 coverage'));
+  const execution = crosswalk.execution;
+  const bundle = map.bundles.find(candidate => candidate.id === crosswalk.slice);
+  assert(bundle?.execution.some(entry => entry.workflow === execution.workflow && entry.commands.includes(execution.command)));
+  const workflow = definition(readFileSync(path.join(root, execution.workflow), 'utf8'), execution.workflow, 'current-workflow-blob');
+  for (const eventName of execution.events) {
+    const event = workflow.events.find(candidate => candidate.name === eventName);
+    assert(event, eventName);
+    assert.deepEqual(event.branches, execution.branches);
+    assert(event.paths.includes(execution.pathFilter), eventName);
+  }
+  const route = workflow.commands.find(candidate => candidate.jobId === execution.job && candidate.command.includes(execution.command));
+  assert(route);
+  assert.equal(route.jobIf, null);
+  assert.equal(route.if, null);
+  const ids = new Set();
+  for (const assertion of crosswalk.assertions) {
+    assert(!ids.has(assertion.assertionId));
+    ids.add(assertion.assertionId);
+    assert(assertion.contract.length && assertion.risk && assertion.fixture && assertion.consumer);
+    assert.equal(assertion.evidence.level, 'E2');
+    const source = readFileSync(path.join(root, assertion.source.file), 'utf8');
+    const start = source.indexOf(assertion.source.scope);
+    assert(start >= 0, assertion.source.scope);
+    const end = source.indexOf(assertion.source.end, start + assertion.source.scope.length);
+    assert(end > start, assertion.source.end);
+    const body = source.slice(start, end);
+    for (const anchor of assertion.source.anchors) assert(body.includes(anchor), assertion.assertionId + ': ' + anchor);
+  }
+  assert.equal(ids.size, 6);
+});

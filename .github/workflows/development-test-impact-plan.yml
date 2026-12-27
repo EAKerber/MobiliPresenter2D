@@ -9,6 +9,7 @@ on:
       - 'tools/ci/select-test-bundles.mjs'
       - 'tools/ci/test-impact-bundles.json'
       - 'tools/ci/tst-002-access-boundary-crosswalk.json'
+      - 'tools/ci/tst-002-v5-save-crosswalk.json'
       - 'tests/ci/workflow-inventory.test.mjs'
       - 'tests/ci/test-impact-selector.test.mjs'
       - 'tests/ci/browser-setup-contract.test.cjs'

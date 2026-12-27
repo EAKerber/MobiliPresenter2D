@@ -1804,9 +1804,10 @@
           "detail": "Main-only Admin contracts were ported without runtime changes. Three local tests cover zero/one/multiple material selection and stage/group prompt defaults, including authored labels. Existing Admin browser workflow now runs these tests on source and test changes; exact-head CI remains required."
         },
           {"source":"docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json; tests/md002-arc-obligation-matrix.test.mjs","sha":"d975540e4a7b41af6086afba6aaf59c92dccabb4","detail":"26 representative assertion groups map exact test and workflow blobs to contract, risk, consumer, state, fixture, evidence level and owner. Local matrix and focused JavaScript suites pass 120/120 after materializing exact tracked sparse-checkout icons. This mapping does not establish exhaustive coverage or hosted behavior; TST-002 remains partial."},{ "source": "tests/ci/app-build-trigger-contract.test.cjs", "sha": "a77eb4f8d2eb715fe1c31a9f9423cdc0c1ff0ac0", "detail": "The primary page authoring contract now has an explicit trigger-to-command assertion in the existing build gate. Four public pages, drift and unsafe-source rejection passed locally. Other critical contract families remain under review." },
-        {"source": "tools/ci/tst-002-access-boundary-crosswalk.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/development-access-dto-boundary.yml","sha": "baebf27d6e1a8074d5b5b2375727244e0a56314b","detail": "Seis grupos de afirmações de acesso ligam risco, consumidor, teste e job alcançável. O teste confere os trechos dentro do caso nomeado, os filtros push/PR e o comando efetivo. Os 65 testes locais passaram. A prova é sintética e não substitui Identity hospedada. O SHA identifica a base."}
+        {"source": "tools/ci/tst-002-access-boundary-crosswalk.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/development-access-dto-boundary.yml","sha": "baebf27d6e1a8074d5b5b2375727244e0a56314b","detail": "Seis grupos de afirmações de acesso ligam risco, consumidor, teste e job alcançável. O teste confere os trechos dentro do caso nomeado, os filtros push/PR e o comando efetivo. Os 65 testes locais passaram. A prova é sintética e não substitui Identity hospedada. O SHA identifica a base."},
+        {"source": "tools/ci/tst-002-v5-save-crosswalk.json; tests/ci/test-impact-selector.test.mjs; app/tools/test-v5-normal-save.js","sha": "e7d9e9a23994ef4d439ad9b003883bb516363c01","detail": "Seis grupos de V5 cobrem CAS, ausência de retry, readback, esquema e autorização. O contrato executável confirma fonte, risco, comando e job; o teste V5 e os 56 testes do seletor passaram localmente. A prova é sintética, sem Blob hospedado."}
       ],
-      "nextAction": "Preservar os mapas executáveis de Buyer, acesso e páginas. Mapear as demais famílias críticas por risco e consumidor sem duplicar gates."
+      "nextAction": "Preservar os mapas executáveis de Buyer, acesso, V5 e páginas. Mapear as demais famílias críticas por risco e consumidor sem duplicar gates."
     },
     {
       "order": 21,
@@ -7950,7 +7951,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
       "approvalPublication": "partial",
       "evidence": [
@@ -8435,9 +8436,10 @@
         {"source": "Product PR #1475; app/core/private-navigation.js; tests/ci/access-surface-boundaries.test.mjs; tests/private-menu-logout-browser.cjs","sha": "02d2c42dedd28ee751de48a87d12a7ecf8da018b","detail": "A main publicou o rótulo compartilhado do ambiente e a recuperação acessível de falha de logout. O deploy de produção 6b31085c4c317fa30c47edf9 está READY no SHA citado. A prova local cobriu navegação privada e nova tentativa. O recorte não homologa os demais consumidores nem a revisão assistiva humana."},
         {"source": "tests/ci/admin-static-copy.test.cjs; app/admin/admin.js; loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json","sha": "de1bd03580784d35d4565b3642c5f46658a647fa","detail": "A revisão efetiva do rótulo de destino de material já estava no overlay corretivo. O novo teste verifica os rótulos fixos e nomes V5 com caracteres especiais e a inserção por nó textual. Nenhum nome comercial foi movido para o catálogo."},
         {"source": "Product main 02d2c42d and development 048c1b36; tests/ci/admin-static-copy.test.cjs; tests/configurator-copy-contract.test.cjs; tests/configurator-static-copy.test.cjs","sha": "048c1b36386ba904da4aca4f141de1fbd9a8aa69","detail": "Comparação exata confirmou app/admin/admin.js idêntico e catálogo pt-BR semanticamente idêntico. O Configurador preserva os contratos de contagem e texto nas duas árvores, com organização distinta do helper e revisões de cache próprias. Sobre cópias isoladas de main, os 24 testes originais passaram. Em development, 42 testes de consumidores e autoridade passaram. Nomes V5 e valores comerciais permanecem dados. Main 02d2c42d está publicada no deploy 6b31085c4c317fa30c47edf9 READY. Nenhuma nova publicação foi realizada."},
-        {"source": "app/config/static-copy.js; app/core/ui-copy.js; tests/configurator-static-copy.test.cjs; loc006-config-title-reviewed-overlay-2026-12-27.json","sha": "048c1b36386ba904da4aca4f141de1fbd9a8aa69","detail": "O título fixo do Configurador agora usa o catálogo pt-BR com fallback no HTML. Os testes de cópia estática e dinâmica passaram localmente; a ocorrência de binding tem revisão editorial própria. O SHA identifica a base anterior à mudança. A promoção seletiva e a publicação continuam pendentes."}
+        {"source": "app/config/static-copy.js; app/core/ui-copy.js; tests/configurator-static-copy.test.cjs; loc006-config-title-reviewed-overlay-2026-12-27.json","sha": "048c1b36386ba904da4aca4f141de1fbd9a8aa69","detail": "O título fixo do Configurador agora usa o catálogo pt-BR com fallback no HTML. Os testes de cópia estática e dinâmica passaram localmente; a ocorrência de binding tem revisão editorial própria. O SHA identifica a base anterior à mudança. A promoção seletiva e a publicação continuam pendentes."},
+        {"source": "PR #1481; app/config/static-copy.js; app/core/ui-copy.js; tests/configurator-static-copy.test.cjs","sha": "ebeecf1473166dd1c29a57540785cbc2060de2e2","detail": "O título do Configurador usa o catálogo com fallback HTML. A árvore main integrada foi comparada ao candidato exato. Os 25 testes locais, a compilação e os gates aplicáveis passaram. O Netlify ainda indicava o deploy anterior como publicado na última leitura; a publicação deste SHA segue pendente."}
       ],
-      "nextAction": "Promover seletivamente o vínculo do título do Configurador se necessário, preservando o fallback e o conteúdo comercial. Validar a publicação separadamente."
+      "nextAction": "Confirmar o deploy de produção da main ebeecf14 quando disponível. Manter nomes comerciais e dados V5 fora do catálogo de interface."
     },
     {
       "order": 107,
@@ -8714,10 +8716,10 @@
       "planState": "in_progress",
       "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "unknown",
+      "development": "done",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {"source":"Product PR #1418; tests/ci/viewer-price-wire-contract.test.cjs","sha":"7366d45e08dc4fc43aeb652e43313e4a794127cb","detail":"A main recebeu a classificação seletiva das falhas do Viewer e os testes negativos do carregador e do adaptador. A árvore integrada passou pelos gates do head exato; nenhum código de runtime foi alterado. O pacote de consumidores seguinte permanece em desenvolvimento."},
         {"source":"Product PR #1416; tools/arc13/validate-reviewed-dispositions.py; architecture/arc13/ui-text-candidates.json","sha":"a847dba47e95b014f9fd43906740b68a601ef73e","detail":"A classificação revisada foi promovida seletivamente à main pela #1416, com pins da origem atual e validação dos 14 overlays. A árvore integrada coincide com o head validado; não houve mudança no runtime. O pacote seguinte corrige vínculos de falhas do Viewer em desenvolvimento. A cobertura de todos os textos localizáveis ainda requer revisão."},
@@ -8864,9 +8866,10 @@
         "detail": "Os três casos de origem anteriormente retidos foram integrados em development na #1402. O novo anúncio repetido preserva a copy do chamador e tem revisão própria; o inventário local contém 1.090 ocorrências classificadas. O pacote atual ainda aguarda os gates remotos."
       },
         {"source": "Product PR #1475; app/core/private-navigation.js; tests/ci/access-surface-boundaries.test.mjs; tests/private-menu-logout-browser.cjs","sha": "02d2c42dedd28ee751de48a87d12a7ecf8da018b","detail": "A main publicou o rótulo compartilhado do ambiente e a recuperação acessível de falha de logout. O deploy de produção 6b31085c4c317fa30c47edf9 está READY no SHA citado. A prova local cobriu navegação privada e nova tentativa. O recorte não homologa os demais consumidores nem a revisão assistiva humana."},
-        {"source": "architecture/arc13/ui-text-candidates.json; docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json; tests/arc13-residual-consumers.test.cjs","sha": "048c1b36386ba904da4aca4f141de1fbd9a8aa69","detail": "A ocorrência original dc4b8de2da229d00 é held no overlay histórico e reviewed no corretivo. Os testes confirmam a precedência e a cobertura de IDs. Não duplicar a correção. A classificação não comprova sozinha a migração de todos os textos localizáveis."}
+        {"source": "architecture/arc13/ui-text-candidates.json; docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json; tests/arc13-residual-consumers.test.cjs","sha": "048c1b36386ba904da4aca4f141de1fbd9a8aa69","detail": "A ocorrência original dc4b8de2da229d00 é held no overlay histórico e reviewed no corretivo. Os testes confirmam a precedência e a cobertura de IDs. Não duplicar a correção. A classificação não comprova sozinha a migração de todos os textos localizáveis."},
+        {"source": "architecture/arc13/ui-text-candidates.json; docs/architecture/arc13/*reviewed-overlay*.json; tests/arc13-residual-consumers.test.cjs; PR #1481","sha": "ebeecf1473166dd1c29a57540785cbc2060de2e2","detail": "A cobertura por ocorrência passou nas árvores dev e main, com 1.093 IDs distintos em cada uma, e os 15 overlays de cada árvore passaram no validador de fonte e pins. A classificação do título foi revisada e validada no gate. Trata-se de evidência de classificação no repositório, sem publicação aplicável para o inventário."}
       ],
-      "nextAction": "Promover seletivamente o pacote de classificação após os gates e verificar o readback em development e main; preservar as autoridades de conteúdo e os contratos de migração."
+      "nextAction": "Manter classificação por ocorrência e validação dos pins ao mudar fontes. A migração de texto e a publicação do produto seguem seus IDs próprios."
     },
     {
       "order": 110,
