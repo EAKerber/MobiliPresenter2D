@@ -7410,10 +7410,10 @@
       "planState": "in_progress",
       "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "not_present",
+      "development": "done",
+      "main": "partial",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
       {
         "source": "tools/arc13/ui-copy-contract.test.mjs; app/landing/data.js; app/core/ui-copy.js",
@@ -7555,8 +7555,13 @@
         "sha": "f58aadac179332bc6dc700c1153b5b29ccb7f016",
         "detail": "Os três casos de origem anteriormente retidos foram integrados em development na #1402. O novo anúncio repetido preserva a copy do chamador e tem revisão própria; o inventário local contém 1.090 ocorrências classificadas. O pacote atual ainda aguarda os gates remotos."
       }
-      ],
-      "nextAction": "Promover seletivamente o pacote de classificação após os gates e verificar o readback em development e main; preservar as autoridades de conteúdo e os contratos de migração."
+      ,
+    {
+      "source": "tests/arc13-source-authority.test.cjs; tests/arc13-residual-consumers.test.cjs",
+      "sha": "91960019f28e4285a2bdd2e783861a4b9ca2e4f8",
+      "detail": "As duas branches contêm 1.092 ocorrências com owner, destinos e disposição efetiva revisada, sem unknown. O contrato local adicional verifica a autoridade das famílias de sourceEntries separadas dos sinks, incluindo vínculos revisados e fontes diagnósticas. A integração desse novo contrato depende dos gates deste pacote. A classificação não comprova extração ou tradução integral."
+    }],
+      "nextAction": "Promover seletivamente o contrato de autoridade para main e verificar os gates. A extração e tradução integral continuam em LOC-006 e LOC-008."
     },
     {
       "order": 102,
