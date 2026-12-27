@@ -3951,6 +3951,11 @@
       "source": "app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs",
       "sha": "7ae31131cfdd59badffd3cedbb2aca799dd399b6",
       "detail": "O modo de movimento reduzido remove deslocamento e escala de hover, seleção, onda e transição do painel da página inicial. A cor de seleção permanece. O teste em Chromium local passou; a prova hospedada no SHA exato continua pendente."
+    },
+    {
+      "source": "tests/home-hero-phone-geometry-browser.cjs",
+      "sha": "e877ac4491e866fb7c02ef528e38ddf8e8812208",
+      "detail": "O gate do hero agora exige deslocamento de hover no modo normal e posição estática com movimento reduzido. O gate completo passou em Chromium local, em temas claro e escuro e quatro larguras. A execução hospedada do SHA exato permanece separada."
     }],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
@@ -5409,6 +5414,11 @@
       "source": "app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs",
       "sha": "7ae31131cfdd59badffd3cedbb2aca799dd399b6",
       "detail": "O modo de movimento reduzido remove deslocamento e escala de hover, seleção, onda e transição do painel da página inicial. A cor de seleção permanece. O teste em Chromium local passou; a prova hospedada no SHA exato continua pendente."
+    },
+    {
+      "source": "tests/home-hero-phone-geometry-browser.cjs",
+      "sha": "e877ac4491e866fb7c02ef528e38ddf8e8812208",
+      "detail": "O gate do hero agora exige deslocamento de hover no modo normal e posição estática com movimento reduzido. O gate completo passou em Chromium local, em temas claro e escuro e quatro larguras. A execução hospedada do SHA exato permanece separada."
     }],
       "nextAction": "Preserve scoped public disclosure and existing control semantics. Browser checks cover keyboard state, with human screen-reader review and selective promotion still separate."
     },

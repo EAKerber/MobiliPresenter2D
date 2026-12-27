@@ -304,7 +304,7 @@ async function verifyHeroActionHover(browser, origin) {
           return Math.abs(y - expected) < 0.1;
         }, target, { timeout: 1500 });
         await action.hover();
-        await waitOffset(-2);
+        await waitOffset(motion === "reduce" ? 0 : -2);
         await page.mouse.move(0, 0);
         await waitOffset(0);
         assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), theme);
