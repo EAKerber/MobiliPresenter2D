@@ -97,5 +97,15 @@ class SourceMapLineEndingNormalizationTest(unittest.TestCase):
         self.assertEqual(mapped["reason"], "sink-crosses-source-map-segments-or-gap")
 
 
+    def test_review_source_hash_matches_inventory_across_line_endings(self):
+        spec = importlib.util.spec_from_file_location("arc13_review", ROOT / "tools/arc13/validate-reviewed-dispositions.py")
+        review = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(review)
+        lf = b"first\nsecond\n"
+        crlf = lf.replace(b"\n", b"\r\n")
+        self.assertEqual(review.source_sha256(lf), review.source_sha256(crlf))
+        self.assertNotEqual(review.git_blob_sha(lf), review.git_blob_sha(crlf))
+
+
 if __name__ == "__main__":
     unittest.main()

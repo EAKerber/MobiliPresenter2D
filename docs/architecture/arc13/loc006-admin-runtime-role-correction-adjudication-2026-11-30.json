@@ -1,0 +1,123 @@
+{
+  "schema": "ARC13LOC006RuntimeRoleCorrectionAdjudication/1",
+  "capturedAt": "2026-11-30T23:47:45Z",
+  "authority": "exact-current-source-and-consumer-review",
+  "purpose": "Role-only re-adjudication of three mixed Admin outputs after the fixed-template review rule was clarified. The two previous mixed holds are superseded at the semantic-role level; their dynamic scene/catalog/V5 values remain data.",
+  "capturedDevelopment": {
+    "ref": "development",
+    "commit": "9d343b365f5d544623ebe5d50ae08967c8fe86ad"
+  },
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "gitBlob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "schemaVersion": 4,
+    "totalEntries": 1035,
+    "generatedClassificationsRemain": "unreviewed"
+  },
+  "sourcePins": {
+    "app/admin/admin.js": {
+      "gitBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+      "sha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
+    },
+    "app/core/ui-copy.js": {
+      "gitBlob": "3f653a3c08e56cff966b976117b403cd6c936141"
+    },
+    "app/core/configuration.js": {
+      "gitBlob": "99a24b4c98bc018bdb7732513a63610800fb4ffe"
+    },
+    "app/data/scene-data.js": {
+      "gitBlob": "6fb6f79bc4d360d0c8d4d1e799fe6a7ae617cefd"
+    },
+    "app/data/catalog-data.js": {
+      "gitBlob": "b457ec513a7e838e52bbf69b7d7ae10b55d7948e"
+    }
+  },
+  "supersedes": [
+    {
+      "sourceReview": "docs/architecture/arc13/loc006-admin-runtime-copy-adjudication-2026-11-30.json",
+      "sourceReviewBlob": "4b58a9e9a130439d29fcc9947e06e73122480d0b",
+      "overlay": "docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json",
+      "overlayBlob": "103e4f99c957b7da977261c3cae6f72ee4521454",
+      "ids": [
+        "90eefe884c8650c1",
+        "96627977c6a2d374"
+      ],
+      "previousState": "unknown/held",
+      "reason": "The prior review held mixed provenance as if the entire output had to be fixed copy. The newer rule classifies the rendered UI role while preserving dynamic values as data."
+    },
+    {
+      "sourceReview": "docs/architecture/arc13/loc006-admin-dynamic-counts-adjudication-2026-11-30.json",
+      "sourceReviewBlob": "e6157ffbfdeab5f7d4983760567aaf07f0a20dec",
+      "ids": [
+        "f8e1f285dd15ecaa"
+      ],
+      "previousState": "unknown/held",
+      "reason": "The role-only rule now treats fixed suffix/heading structure as visible UI while retaining the dynamic title as product data."
+    }
+  ],
+  "reviewRule": "A dynamic value does not force the whole output to unknown when a stable fixed UI role/template is proven. This overlay classifies output role only; no data value, separator, ID, or product label is promoted into uiCopy.",
+  "summary": {
+    "selected": 3,
+    "reviewed": 3,
+    "held": 0,
+    "byCategory": {
+      "ui-visible": 3
+    }
+  },
+  "items": [
+    {
+      "id": "90eefe884c8650c1",
+      "source": "app/admin/admin.js",
+      "line": 1237,
+      "column": 21,
+      "sink": "call:createTextNode",
+      "expression": "rulesCopy.legacyDepthTargetLabel.replace(\"{target}\", () => targetLabel)",
+      "classification": "ui-visible",
+      "rationale": "The emitted legacy-depth field label has a fixed catalog template. targetLabel is supplied by entityOptions from scene/catalog data or an ID fallback; keep that value as data and do not move it into fixed copy. Classify only the visible UI role.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "state": "reviewed"
+    },
+    {
+      "id": "96627977c6a2d374",
+      "source": "app/admin/admin.js",
+      "line": 1101,
+      "column": 33,
+      "sink": "call:createTextNode",
+      "expression": "label",
+      "classification": "ui-visible",
+      "rationale": "This sink renders a visible checkbox option label. materialTargetOptions combines fixed target labels with a fixed handle prefix and editable/catalog handle names; retain all product labels as data and classify only the output role.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "state": "reviewed"
+    },
+    {
+      "id": "f8e1f285dd15ecaa",
+      "source": "app/admin/admin.js",
+      "line": 1120,
+      "column": 49,
+      "sink": "property:textContent",
+      "expression": "`${title} · ${materialAvailabilityCopy.validOptionsSuffix}`",
+      "classification": "ui-visible",
+      "rationale": "This heading combines a fixed UI suffix and structural separator with title from materialTargetOptions, which may include a V5 handle name. This follows the role-only treatment used for other fixed summaries; title remains dynamic product data.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "state": "reviewed"
+    }
+  ],
+  "limits": [
+    "No application source changed.",
+    "No claim of runtime, visual, accessibility-conformance, or hosted Admin verification.",
+    "The generic Element.replaceChildren text-node polyfill remains held because its input is unbounded across routes and has no single content authority.",
+    "Generated inventory rows remain unreviewed."
+  ]
+}
