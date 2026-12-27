@@ -129,6 +129,9 @@ test("grant administration enforces roles before storage and does not log email 
   let listCalls = 0;
   let issueCalls = 0;
   let listFailure = false;
+  let invalidReceipt = null;
+  let rollbackResult = true;
+  const rollbacks = [];
   let sentToken = null;
   const token = "opaque-access-fixture-token";
   const email = "private.fixture@example.test";
@@ -149,14 +152,14 @@ test("grant administration enforces roles before storage and does not log email 
     ACCESS_SCOPE: "config",
     async issueGrant({ id, recipientEmail, expiresAt }) {
       issueCalls += 1;
-      return { id, recipient_email: recipientEmail, scope: "config", expires_at: expiresAt };
+      return { id: invalidReceipt === "other-id" ? "other-id" : id, recipient_email: invalidReceipt ? "wrong@example.test" : recipientEmail, scope: "config", expires_at: expiresAt };
     },
     async listRecentGrants() {
       listCalls += 1;
       if (listFailure) throw Object.assign(new Error(`${email} ${token}`), { code: "08006" });
       return [];
     },
-    async revokeGrant() { return true; },
+    async revokeGrant(input) { rollbacks.push(input); if (rollbackResult === "throw") throw new Error("store offline"); return rollbackResult; },
     ACCESS_TTL_SECONDS,
     createId: () => "grant-fixture-id",
     createOpaqueToken: () => token,
@@ -190,6 +193,21 @@ test("grant administration enforces roles before storage and does not log email 
   assert.equal(JSON.stringify(response.body).includes(token), false, "the bearer token is never returned by the grant endpoint");
   assert.equal(logs.join("\n").includes(token), false, "logs never contain the bearer token");
   assert.equal(logs.join("\n").includes(email), false, "logs never contain the recipient email");
+  sentToken = null;
+  invalidReceipt = "wrong-email";
+  const inconsistent = await result(await endpoint.default(request("/api/access/grants", "POST", { body: { email } })));
+  assert.equal(inconsistent.status, 503);
+  assert.equal(inconsistent.body.error, "access_store_unconfirmed");
+  assert.deepEqual(rollbacks, [{ grantId: "grant-fixture-id", revokedBy: "admin-1" }]);
+  assert.equal(sentToken, null, "an unconfirmed grant must never be emailed");
+  invalidReceipt = "other-id";
+  assert.equal((await result(await endpoint.default(request("/api/access/grants", "POST", { body: { email } })))).status, 503);
+  assert.equal(rollbacks.length, 1, "an unrelated receipt cannot authorize revocation");
+  invalidReceipt = "wrong-email";
+  rollbackResult = "throw";
+  assert.equal((await result(await endpoint.default(request("/api/access/grants", "POST", { body: { email } })))).status, 503);
+  assert.equal(sentToken, null);
+  assert(logs.some(line => line.includes("grant_rollback_failed")));
 });
 
 test("temporary-session handlers enforce origin, expiry, logout revocation and internal secret", async () => {
