@@ -2104,8 +2104,13 @@
       "source": "tests/ci/workflow-inventory.test.mjs; tests/ui-copy-consumer-contract.test.cjs; .github/workflows/arc13-inventory-integrity.yml; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
       "sha": "8e398be174c3972a6e58d6d226abcd4c7579b27b",
       "detail": "O mapa liga o fallback de cópia ao risco de texto visível ou acessível incorreto. O teste de inventário verifica os filtros push/PR para fontes e teste e confirma sua execução no gate ARC-13. Os 15 testes de inventário passaram localmente; a revisão global permanece parcial."
+    },
+    {
+      "source": "tests/ci/v5-preflight-trigger-contract.test.cjs; tests/ci/public-routing-trigger-contract.test.cjs; buyer-configuration-boundary.yml; public-routing-before-clerk.yml",
+      "sha": "02e9eb02f11b9a041e9d283a78fad774b985acc7",
+      "detail": "Leitura seletiva dos gates em main ebeecf1473166dd1c29a57540785cbc2060de2e2 e development 582d437df4598d1663603a6e9240a686c672105c verificou os imports locais diretos dos endpoints Admin, Buyer e público nos gatilhos PR/push pertinentes. Testes existentes agora impedem omissão desses imports. O smoke hospedado permanece específico de main; não houve merge de árvore."
     }],
-      "nextAction": "Preservar os mapas executáveis por contrato e consumidor. Continuar apenas os gatilhos críticos ainda sem vínculo explícito; manter a cobertura por workflow e a execução separadas."
+      "nextAction": "Preservar os mapas executáveis por contrato e consumidor. Revalidar gatilhos críticos quando os imports dos endpoints mudarem."
     },
     {
       "order": 22,
@@ -2607,8 +2612,13 @@
         },
         {"source":"Main/development hygiene reconciliation","sha":"290243b00e9faa4b8d033283a8fd815939187b9a","detail":"The six main-only paths comprise two main-triggered hygiene workflows, three consumed authorization manifests and a historical inventory. Preserve those destination-specific records. Port the trusted replay and exact-alias guards to development with their regression tests; no whole-tree merge."},
         {"source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md; docs/architecture/inventories/md-001-reference-2026-12-27.json","sha": "23c600f0a119123dc4fb771737a02dac2a8988ec","detail": "Comparação integral das árvores com main 02d2c42d: 9 caminhos exclusivos de main, 582 exclusivos de development e 107 compartilhados diferentes. A navegação privada já está no buffer. Testes e workflows mantêm diferenças de destino; sem merge integral."}
-      ],
-      "nextAction": "Continuar a classificação de testes e workflows divergentes por contrato e risco. As diferenças de aplicação e os caminhos exclusivos de main foram relidos nos SHAs de 27/12; preservar os controles específicos de destino."
+      ,
+    {
+      "source": "tests/ci/v5-preflight-trigger-contract.test.cjs; tests/ci/public-routing-trigger-contract.test.cjs; buyer-configuration-boundary.yml; public-routing-before-clerk.yml",
+      "sha": "02e9eb02f11b9a041e9d283a78fad774b985acc7",
+      "detail": "Leitura seletiva dos gates em main ebeecf1473166dd1c29a57540785cbc2060de2e2 e development 582d437df4598d1663603a6e9240a686c672105c verificou os imports locais diretos dos endpoints Admin, Buyer e público nos gatilhos PR/push pertinentes. Testes existentes agora impedem omissão desses imports. O smoke hospedado permanece específico de main; não houve merge de árvore."
+    }],
+      "nextAction": "Continuar a classificação dos demais testes e workflows divergentes por contrato e risco. Preservar os gates específicos de destino."
     },
     {
       "order": 27,

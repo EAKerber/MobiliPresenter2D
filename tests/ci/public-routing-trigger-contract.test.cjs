@@ -5,7 +5,13 @@ const { join } = require("node:path");
 const workflow = readFileSync(join(__dirname, "../../.github/workflows/public-routing-before-clerk.yml"), "utf8");
 
 test("public routing watches its local contract inputs", () => {
+  const endpoint = "netlify/functions/public-modules.mjs";
+  const {posix} = require("node:path");
+  const endpointSource = readFileSync(join(__dirname, "../..", endpoint), "utf8");
+  const endpointInputs = Array.from(endpointSource.matchAll(/from\s*["'](\.[^"']+)["']/g),
+    match => posix.normalize(posix.join(posix.dirname(endpoint), match[1])));
   const routingInputs = [
+    endpoint, ...endpointInputs,
     "app/core/administration-v5.js", "app/core/configuration.js", "app/core/flow-model.js",
     "app/core/hierarchy-administration.js", "app/core/item-capabilities.js", "app/core/layout-profiles.js",
     "app/core/presentation-contract.js", "app/core/pricing-contract.js", "app/core/published-configuration.js",
