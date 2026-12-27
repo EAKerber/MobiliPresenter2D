@@ -210,7 +210,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
+          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
         },
         "commandToken": "access-confirmation-copy.test.mjs"
       },
@@ -647,7 +647,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
+          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
         },
         "commandToken": "ui-copy-contract.test.mjs"
       },
@@ -670,14 +670,14 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
+          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
         },
         "commandToken": "technical-drawings-copy.test.cjs"
       },
       "negative": false,
       "owner": "Technical drawings"
     },
-    {"id": "COPY-FALLBACK","source": {"path": "tests/ui-copy-consumer-contract.test.cjs","blobSha": "35d9fa44ab5f9e76d23a45512ab398b39c767aa8"},"assertion": "assert.equal(value, JSON.parse(fallbackLiteral)","contract": "Literal consumer fallback equals canonical pt-BR text","risk": "A missing or stale key silently changes visible or accessible text","consumer": "Access, Viewer and technical drawings","state": "Literal copy lookup without or with catalog","fixture": "Checked-in source and canonical catalog","evidenceLevel": "E1","trigger": {"workflow": {"path": ".github/workflows/arc13-inventory-integrity.yml","blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"},"commandToken": "tests/ui-copy-consumer-contract.test.cjs"},"negative": false,"owner": "Product UI copy"}
+    {"id": "COPY-FALLBACK","source": {"path": "tests/ui-copy-consumer-contract.test.cjs","blobSha": "35d9fa44ab5f9e76d23a45512ab398b39c767aa8"},"assertion": "assert.equal(value, JSON.parse(fallbackLiteral)","contract": "Literal consumer fallback equals canonical pt-BR text","risk": "A missing or stale key silently changes visible or accessible text","consumer": "Access, Viewer and technical drawings","state": "Literal copy lookup without or with catalog","fixture": "Checked-in source and canonical catalog","evidenceLevel": "E1","trigger": {"workflow": {"path": ".github/workflows/arc13-inventory-integrity.yml","blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"},"commandToken": "tests/ui-copy-consumer-contract.test.cjs"},"negative": false,"owner": "Product UI copy"}
   ],
   "denominatorDisposition": {
     "canonicalPlanIdsChanged": false,
@@ -1480,7 +1480,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
+          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
         }
       ],
       "state": "unknown",
@@ -2077,7 +2077,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
+          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
         }
       ],
       "state": "partial",
@@ -2343,7 +2343,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
+          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
         },
         {
           "path": ".github/actions/setup-headless-chromium/action.yml",
@@ -2413,7 +2413,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
+          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
         },
         {
           "path": ".github/workflows/stone-browser.yml",
@@ -2480,6 +2480,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Preserve private navigation and workflow readiness contracts across target branches.","previousPins":{".github/workflows/arc13-inventory-integrity.yml":"221d5d72d3c045b769f1a4425cdaf6001d8e330d"},"currentPins":{".github/workflows/arc13-inventory-integrity.yml":"937c1f1f1c9687d27fd126fac0ad25a6a37eb044"},"validation":"Local access boundary and readiness contracts pass; exact-head gates remain required."},
     {"scope":"Viewer opt-in visual review metadata and privacy masks.","previousPins":{".github/workflows/viewer-base-price-contract-gate.yml":"286fccb8c801402cf9bc24d0f5850fdd0dda784e","tests/ci/browser-setup-contract.test.cjs":"2b8e627a5bad9d6a07d822b84b725734de799b8c","tests/viewer-base-price-browser-gate.mjs":"82a1da1be41dd632b6ce66e19d34ba7d958cbdea"},"currentPins":{".github/workflows/viewer-base-price-contract-gate.yml":"a670c9f929f487131aa002b172cf089e2b555436","tests/ci/browser-setup-contract.test.cjs":"fe21ab946b9a681df31513aaadc9e82255ee1153","tests/viewer-base-price-browser-gate.mjs":"0d8134ffe0e07bddf1942ecaa300022bdb03fef3"},"validation":"Chromium scoped captures and shared review contract pass locally; exact-head CI remains required."},
     {"scope":"Viewer selection announcement scope and compiled page authority.","previousPins":{"app/viewer/viewer.js":"0fde6c3e1b8259552ac92f6b2e8861f589308dec","tests/viewer-base-price-browser-gate.mjs":"366595ab6caf8453883358d5f8cada36ab4185a7"},"currentPins":{"app/viewer/viewer.js":"77c0ef92387daf7f16b8431ae18ef06342108ad2","tests/viewer-base-price-browser-gate.mjs":"82a1da1be41dd632b6ce66e19d34ba7d958cbdea"},"validation":"Chromium selection contracts and compiler pass locally; exact-head cross-engine gate required."},
     {"scope":"Viewer selection status and compiled page authority.","previousPins":{"architecture/generated/primary-pages.manifest.json":"8a518ee307d6d4e5931378edc63b201f0dcdd89d","architecture/pages/viewer.page.html":"a1f6d40a469ac8962c09e72e08c88ca9b91e903b"},"currentPins":{"architecture/generated/primary-pages.manifest.json":"0e64dec4926c6ae070f30b7aa6df8e6a69422b01","architecture/pages/viewer.page.html":"6e202706ca3af508ac19b3ca3c656c8f88ac3fd7"},"validation":"Chromium selection contracts and compiler pass locally; exact-head cross-engine gate required."},

@@ -49,6 +49,14 @@ test("Buyer authorization gate watches the endpoint, DTO projection and route ma
   const testedSources = [
     "netlify/functions/buyer-configuration.mjs",
     "app/core/published-buyer-projection.js",
+    "app/core/private-navigation.js",
+    "app/core/ui-copy.js",
+    "app/core/ui-theme.js",
+    "app/ui-theme.css",
+    "app/config/index.html",
+    "app/admin.html",
+    "tests/private-menu-logout-browser.cjs",
+    "tests/ci/access-surface-boundaries.test.mjs",
     "netlify.toml",
   ];
   for (const source of testedSources) {
@@ -56,6 +64,10 @@ test("Buyer authorization gate watches the endpoint, DTO projection and route ma
     assert.ok(pullRequest.includes(`      - '${source}'`), `pull-request gate watches ${source}`);
   }
 
+  assert.equal((workflow.match(/branches:\n\s+- main\n\s+- development/g) || []).length, 2,
+    "push and pull request both retain main and development coverage");
+  assert.ok(workflow.includes("run: node tests/private-menu-logout-browser.cjs"),
+    "private navigation browser contract runs for both target branches");
   const netlify = await readFile(resolve(ROOT, "netlify.toml"), "utf8");
   const buyerRoute = netlify.match(/\[\[redirects\]\]\s+from = "\/api\/buyer-configuration"[\s\S]*?force = true/);
   assert.ok(buyerRoute, "the Buyer endpoint has an explicit same-origin redirect");

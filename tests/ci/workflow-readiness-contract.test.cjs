@@ -32,3 +32,18 @@ test("NAV-005 checks each PR revision without repeating on readiness or running 
   assert.ok(source.includes("group: nav005-public-header-${{ github.event.pull_request.number }}"));
   assert.ok(source.includes("cancel-in-progress: true"));
 });
+test("readiness checks run when any inspected workflow changes", () => {
+  const source = readFileSync(join(__dirname, "../../.github/workflows/arc13-inventory-integrity.yml"), "utf8")
+    .replace(/\r\n/g, "\n");
+  const triggers = ["push", "pull_request"].map(name => {
+    const match = source.match(new RegExp("^  " + name + ":\\n([\\s\\S]*?)(?=^  \\w+:|^permissions:)", "m"));
+    assert.ok(match, name + " trigger exists");
+    return match[1];
+  });
+  for (const name of [...workflows, "nav005-public-header-browser.yml"]) {
+    for (const trigger of triggers) {
+      assert.ok(trigger.includes("'.github/workflows/" + name + "'"), name + " triggers readiness verification");
+    }
+  }
+  assert.ok(source.includes("node --test tests/ci/workflow-readiness-contract.test.cjs"));
+});

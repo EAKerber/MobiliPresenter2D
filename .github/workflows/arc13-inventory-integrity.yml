@@ -65,6 +65,10 @@ on:
       - 'tests/technical-drawings-copy.test.cjs'
       - 'tests/ui-copy-consumer-contract.test.cjs'
       - '.github/workflows/arc13-inventory-integrity.yml'
+      - '.github/workflows/nav005-public-header-browser.yml'
+      - '.github/workflows/development-arc03-prototype-semantic.yml'
+      - '.github/workflows/development-public-menu-legacy-semantic.yml'
+      - '.github/workflows/development-viewer-nav005-semantic.yml'
   push:
     branches: [main, development]
     paths:
@@ -128,6 +132,10 @@ on:
       - 'tests/technical-drawings-copy.test.cjs'
       - 'tests/ui-copy-consumer-contract.test.cjs'
       - '.github/workflows/arc13-inventory-integrity.yml'
+      - '.github/workflows/nav005-public-header-browser.yml'
+      - '.github/workflows/development-arc03-prototype-semantic.yml'
+      - '.github/workflows/development-public-menu-legacy-semantic.yml'
+      - '.github/workflows/development-viewer-nav005-semantic.yml'
 
 permissions:
   contents: read
