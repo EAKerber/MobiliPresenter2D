@@ -210,7 +210,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         },
         "commandToken": "access-confirmation-copy.test.mjs"
       },
@@ -647,7 +647,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         },
         "commandToken": "ui-copy-contract.test.mjs"
       },
@@ -670,7 +670,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         },
         "commandToken": "technical-drawings-copy.test.cjs"
       },
@@ -1405,7 +1405,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         }
       ],
       "state": "unknown",
@@ -1919,7 +1919,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         }
       ],
       "state": "partial",
@@ -2011,7 +2011,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         },
         {
           "path": ".github/actions/setup-headless-chromium/action.yml",
@@ -2081,7 +2081,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         },
         {
           "path": ".github/workflows/stone-browser.yml",
@@ -2705,6 +2705,17 @@
       },
       "sourceCommit": "61c56e6a64405b6f3a589abd75bb8435548d9740",
       "validation": "Nine publication feedback tests and synthetic Chromium live-region mutation passed; screen-reader approval remains separate."
+    },
+    {
+      "scope": "Validate the bounded Admin repeat-feedback review in the existing ARC-13 workflow.",
+      "previousPins": {
+        ".github/workflows/arc13-inventory-integrity.yml": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+      },
+      "currentPins": {
+        ".github/workflows/arc13-inventory-integrity.yml": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
+      },
+      "sourceCommit": "61c56e6a64405b6f3a589abd75bb8435548d9740",
+      "validation": "All affected reviewed overlays passed locally."
     }
   ]
 }
