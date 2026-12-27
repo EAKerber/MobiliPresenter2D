@@ -635,7 +635,7 @@
       "id": "COPY-KEYS",
       "source": {
         "path": "tools/arc13/ui-copy-contract.test.mjs",
-        "blobSha": "a0a7d151b1749dfa40e2efc2d2bdba91730fc924"
+        "blobSha": "2217fa67bbe545a232a4becb7997c0e36909f3e9"
       },
       "assertion": "named copy validation rejects missing, unsafe and non-text keys",
       "contract": "Copy lookups require safe text keys",
@@ -1367,7 +1367,7 @@
         },
         {
           "path": "tools/arc13/ui-copy-contract.test.mjs",
-          "blobSha": "a0a7d151b1749dfa40e2efc2d2bdba91730fc924"
+          "blobSha": "2217fa67bbe545a232a4becb7997c0e36909f3e9"
         }
       ],
       "consumers": [
@@ -1395,7 +1395,7 @@
       "tests": [
         {
           "path": "tools/arc13/ui-copy-contract.test.mjs",
-          "blobSha": "a0a7d151b1749dfa40e2efc2d2bdba91730fc924"
+          "blobSha": "2217fa67bbe545a232a4becb7997c0e36909f3e9"
         },
         {
           "path": "tests/ui-theme-contract.cjs",
@@ -1869,7 +1869,7 @@
         },
         {
           "path": "tools/arc13/ui-copy-contract.test.mjs",
-          "blobSha": "a0a7d151b1749dfa40e2efc2d2bdba91730fc924"
+          "blobSha": "2217fa67bbe545a232a4becb7997c0e36909f3e9"
         },
         {
           "path": "docs/architecture/metrics/md-002-arc13-register-crosswalk-2026-11-30.json",
@@ -1909,7 +1909,7 @@
       "tests": [
         {
           "path": "tools/arc13/ui-copy-contract.test.mjs",
-          "blobSha": "a0a7d151b1749dfa40e2efc2d2bdba91730fc924"
+          "blobSha": "2217fa67bbe545a232a4becb7997c0e36909f3e9"
         },
         {
           "path": "tests/arc03c-source-authority.test.mjs",
@@ -2148,6 +2148,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Bound dynamic UI copy lookup sites and verify public/private menu choices.","previousPins":{"tools/arc13/ui-copy-contract.test.mjs":"a0a7d151b1749dfa40e2efc2d2bdba91730fc924"},"currentPins":{"tools/arc13/ui-copy-contract.test.mjs":"2217fa67bbe545a232a4becb7997c0e36909f3e9"},"sourceCommit":"eb4e73bfdbb457cf4233f143450117f6ed64d8a7","validation":"Existing UI copy, static Configurator and Access copy contracts pass."},
     {"scope":"Reconcile bounded runtime failure consumers without changing runtime.","previousPins":{"tools/arc13/scan-js-sinks.mjs":"ba4828e06be5443599ac1a5b9a9e10cee1b70007"},"currentPins":{"tools/arc13/scan-js-sinks.mjs":"b843fb9ec5f5cbfb8f02ea44fb8f0784af574ec5"},"sourceCommit":"c0e62a194516c8fbf0c050dc53684cbe6dc82316","validation":"Existing access, authentication, Viewer and ARC-13 contract tests and all reviewed overlays passed."},
     {"scope":"Keep Viewer startup contract tests in the existing CI contract suite; no app runtime or app path changes.","previousPins":{"app/viewer/scene-adapters.test.mjs":"66c90cbd12adf70ee9a2dc853a8e5729f5c3c397","tests/ci/viewer-price-wire-contract.test.cjs":"71167149d2d2c09a4d4787fea5ee782b90c5cf9d"},"currentPins":{"app/viewer/scene-adapters.test.mjs":"bdd9afcde3e26f63a40ccfb1077d42e022eaad4f","tests/ci/viewer-price-wire-contract.test.cjs":"80e71d49cf760c19be1515327a22be5a912ff9da"},"sourceCommit":"b4e65a553fc32e8d492b6ae0ccaa4f6f7c69ff32","validation":"The Viewer contract suite exercises the same twelve negative cases."},
     {"scope":"Viewer startup failure-to-localized-alert links and negative contract tests; prior receipts retain their original pins.","previousPins":{"app/viewer/scene-adapters.test.mjs":"bdd9afcde3e26f63a40ccfb1077d42e022eaad4f","tests/ci/viewer-price-wire-contract.test.cjs":"3948a943036d07ae13b2cbbdc3a64db5c7f5b5f2","tools/arc13/scan-js-sinks.mjs":"624c1f7ab40e84ab6dd0b75b689007b0a9ff2707"},"currentPins":{"app/viewer/scene-adapters.test.mjs":"66c90cbd12adf70ee9a2dc853a8e5729f5c3c397","tests/ci/viewer-price-wire-contract.test.cjs":"71167149d2d2c09a4d4787fea5ee782b90c5cf9d","tools/arc13/scan-js-sinks.mjs":"ba4828e06be5443599ac1a5b9a9e10cee1b70007"},"sourceCommit":"bd3016e01c5184a31536e8d97db293ac1680979c","validation":"Viewer DTO and adapter contract tests, ARC-13 occurrence links and all reviewed overlays pass."},
