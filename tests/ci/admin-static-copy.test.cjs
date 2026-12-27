@@ -78,11 +78,19 @@ test("Admin object selector keeps fixed prefixes separate from authored product 
 test("Admin pricing basis keeps known labels and formats unknown values through the catalog", () => {
   const formatter = source.slice(source.indexOf("function formatAdminCopy("), source.indexOf('byId("revisionLabel")'));
   const assignment = source.match(/basis\.textContent = ([^;]+);/)?.[1];
+  const typeAssignment = source.match(/option\.textContent = (Object\.hasOwn\(pricingTypeLabels[^;]+);/)?.[1];
+  assert.ok(typeAssignment, "pricing type renderer is present");
   assert.ok(assignment, "pricing basis renderer is present");
   const pricingEditorCopy = copy.admin.pricing.editor;
   const context = { pricingEditorCopy, pricingBasisLabels: pricingEditorCopy.basisLabels };
   vm.runInNewContext(formatter, context);
   const render = basis => vm.runInNewContext(assignment, { ...context, rule: { basis } });
+  const renderType = type => vm.runInNewContext(typeAssignment, { pricingTypeLabels: pricingEditorCopy.typeLabels, type });
+  assert.equal(renderType("amount"), pricingEditorCopy.typeLabels.amount);
+  for (const value of ["constructor", "toString", "__proto__"]) assert.equal(renderType(value), value);
   assert.equal(render("eligible-module-base"), pricingEditorCopy.basisLabels["eligible-module-base"]);
   assert.equal(render("custom-$&-{basis}"), "Base: custom-$&-{basis}");
+  for (const value of ["constructor", "toString", "__proto__"]) {
+    assert.equal(render(value), "Base: " + value);
+  }
 });

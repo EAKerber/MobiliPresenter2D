@@ -1368,7 +1368,7 @@ function renderPricing() {
         capabilities.types.forEach((type) => {
           const option = document.createElement("option");
           option.value = type;
-          option.textContent = pricingTypeLabels[type] || type;
+          option.textContent = Object.hasOwn(pricingTypeLabels, type) ? pricingTypeLabels[type] : type;
           option.selected = type === rule.type;
           select.append(option);
         });
@@ -1402,7 +1402,7 @@ function renderPricing() {
       if (percentage && rule.basis) {
         const basis = document.createElement("small");
         basis.className = "pricing-basis";
-        basis.textContent = pricingBasisLabels[rule.basis] || formatAdminCopy(pricingEditorCopy.basisFallback, { basis: rule.basis });
+        basis.textContent = Object.hasOwn(pricingBasisLabels, rule.basis) ? pricingBasisLabels[rule.basis] : formatAdminCopy(pricingEditorCopy.basisFallback, { basis: rule.basis });
         row.append(basis);
       }
       card.append(row);

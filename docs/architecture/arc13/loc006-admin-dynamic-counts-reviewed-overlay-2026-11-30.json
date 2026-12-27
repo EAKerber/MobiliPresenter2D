@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "a2831d0b17bdc32f6912896f3457fe7788c3c790",
-      "sha256": "bcf8ccdd1a935ced0fd410897a17207f6bc7f0ee778f0b7a3f3943854ae350d6"
+      "gitBlob": "fd0f63b205572842c0607e67f59bcbf3b849abff",
+      "sha256": "43e5b90dbbf4d691f989c86436c1e728273c063e2d823c297cd74c12f1735b60"
     }
   },
   "taxonomy": [
@@ -25,13 +25,13 @@
   "expectedCounts": {
     "ui-visible": 2
   },
-  "currentSourceReview": {"source":"app/admin/admin.js","previousBlob":"28cde41f66f4ace1334ddc17b4e9abb22ddaad1f","currentBlob":"a2831d0b17bdc32f6912896f3457fe7788c3c790","scope":"All selected source lines unchanged except pricing basis fallback at line 1405, reclassified as catalog-backed UI copy.","selectedCount":2},
+  "currentSourceReview": {"source":"app/admin/admin.js","previousBlob":"a2831d0b17bdc32f6912896f3457fe7788c3c790","currentBlob":"fd0f63b205572842c0607e67f59bcbf3b849abff","scope":"Pricing type and basis labels now check own catalog keys; inherited names use the raw fallback. Other selected source lines remain unchanged.","selectedCount":2},
   "items": [
     {
       "id": "5897e66b975ca0c5",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "bcf8ccdd1a935ced0fd410897a17207f6bc7f0ee778f0b7a3f3943854ae350d6",
+        "sourceSha256": "43e5b90dbbf4d691f989c86436c1e728273c063e2d823c297cd74c12f1735b60",
         "line": 1167,
         "column": 54,
         "sink": "property:textContent",
@@ -51,7 +51,7 @@
       "id": "26ce3e37560373dc",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "bcf8ccdd1a935ced0fd410897a17207f6bc7f0ee778f0b7a3f3943854ae350d6",
+        "sourceSha256": "43e5b90dbbf4d691f989c86436c1e728273c063e2d823c297cd74c12f1735b60",
         "line": 1147,
         "column": 49,
         "sink": "property:textContent",
