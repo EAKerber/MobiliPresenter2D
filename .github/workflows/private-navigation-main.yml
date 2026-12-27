@@ -1,0 +1,54 @@
+name: Private navigation on main
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/core/private-navigation.js'
+      - 'app/core/ui-copy.js'
+      - 'app/core/ui-theme.js'
+      - 'app/ui-theme.css'
+      - 'app/access/index.html'
+      - 'app/access/manage.html'
+      - 'app/admin.html'
+      - 'app/config/index.html'
+      - 'tests/ci/access-surface-boundaries.test.mjs'
+      - 'tests/private-menu-logout-browser.cjs'
+      - '.github/workflows/private-navigation-main.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app/core/private-navigation.js'
+      - 'app/core/ui-copy.js'
+      - 'app/core/ui-theme.js'
+      - 'app/ui-theme.css'
+      - 'app/access/index.html'
+      - 'app/access/manage.html'
+      - 'app/admin.html'
+      - 'app/config/index.html'
+      - 'tests/ci/access-surface-boundaries.test.mjs'
+      - 'tests/private-menu-logout-browser.cjs'
+      - '.github/workflows/private-navigation-main.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  private-navigation:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify private access boundaries
+        run: node --test tests/ci/access-surface-boundaries.test.mjs
+      - name: Install browser test tools
+        run: npm install --prefix /tmp/private-navigation-tools --no-audit --no-fund playwright@1.62.1 esbuild@0.28.2
+      - name: Verify private navigation and logout recovery
+        env:
+          NODE_PATH: /tmp/private-navigation-tools/node_modules
+        run: node tests/private-menu-logout-browser.cjs

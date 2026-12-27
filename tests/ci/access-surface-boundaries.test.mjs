@@ -568,11 +568,14 @@ test("private menu renders authoritative roles and ignores stale asynchronous se
   await new Promise((resolve) => setImmediate(resolve));
   assert.ok(privateHrefs().includes("/access/manage.html"), "late anonymous lookup cannot overwrite a newer admin state");
 
+  assert.ok(copyLookups.some(([key, fallback]) => key === "home.environments.items.cozinha.name" && fallback === "Cozinha"));
   const logoutButton = menu.buttons.find((button) => button.textContent === "Sair");
   assert.ok(copyLookups.some(([key, fallback]) => key === "navigation.logout" && fallback === "Sair"), "private logout uses the canonical copy key and safe fallback");
   const logoutStatus = account.children.find((node) => node.getAttribute("role") === "status");
   logoutEndpointStatus = 503;
   await logoutButton.dispatch("click");
+  assert.equal(logoutStatus.getAttribute("role"), "alert");
+  assert.equal(logoutStatus.getAttribute("aria-live"), "assertive");
   assert.equal(logoutCalls, 0, "a failed session revocation cannot claim logout");
   assert.equal(location.assigned, undefined);
   assert.equal(logoutStatus.hidden, false);
@@ -587,6 +590,8 @@ test("private menu renders authoritative roles and ignores stale asynchronous se
   holdLogout = true;
   const before = fetchCalls.length;
   const pendingLogout = logoutButton.dispatch("click");
+  assert.equal(logoutStatus.getAttribute("role"), "status");
+  assert.equal(logoutStatus.getAttribute("aria-live"), "polite");
   assert.equal(logoutButton.disabled, true);
   await logoutButton.dispatch("click");
   assert.equal(fetchCalls.length, before + 1, "concurrent clicks issue one revocation");
