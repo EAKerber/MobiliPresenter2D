@@ -35,4 +35,5 @@
       element.setAttribute(attribute, theme.getCopy(element.dataset[key], element.getAttribute(attribute)));
     });
   }
+  document.title = theme.getCopy("configurator.shell.documentTitle", document.title);
 })();
