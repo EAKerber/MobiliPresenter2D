@@ -29,10 +29,10 @@
   ],
   "expectedItemCount": 21,
   "expectedCounts": {
-    "system-message": 1,
-    "unknown": 2,
+    "system-message": 2,
+    "unknown": 0,
     "aria-accessibility": 12,
-    "ui-visible": 3,
+    "ui-visible": 4,
     "identifier-or-reference": 1,
     "user-or-sensitive-data": 1,
     "v5-authorable-content": 1
@@ -73,9 +73,9 @@
         ]
       },
       "disposition": {
-        "classification": "unknown",
-        "state": "held",
-        "rationale": "Optional successMessage has no current callsite argument and may be caller-authored or future runtime content; the exact source role is not established."
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Optional success notification passed to setMessage. Current commitHierarchy callers supply only the candidate; the default empty value suppresses the notification. Any future message belongs to its caller."
       }
     },
     {
@@ -333,9 +333,9 @@
         ]
       },
       "disposition": {
-        "classification": "unknown",
-        "state": "held",
-        "rationale": "Generic rule-select output is shared across catalogs, enums, model/entity labels and identifiers; no single stable source authority is proven."
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Generic option-label rendering. The caller owns each label (catalog, enum, authored entity or identifier); this sink contains no fixed copy. The rule-select contract exercises literal labels and selection without interpreting HTML."
       }
     },
     {
@@ -743,5 +743,21 @@
       ]
     ],
     "retired": []
+  },
+  "dispositionRefinements": [
+  {
+    "id": "8d41be42056450de",
+    "previous": "unknown/held",
+    "review": "2026-12-27",
+    "classification": "system-message",
+    "basis": "Optional success notification passed to setMessage. Current commitHierarchy callers supply only the candidate; the default empty value suppresses the notification. Any future message belongs to its caller."
+  },
+  {
+    "id": "5be5a645cfa1b2f0",
+    "previous": "unknown/held",
+    "review": "2026-12-27",
+    "classification": "ui-visible",
+    "basis": "Generic option-label rendering. The caller owns each label (catalog, enum, authored entity or identifier); this sink contains no fixed copy. The rule-select contract exercises literal labels and selection without interpreting HTML."
   }
+]
 }

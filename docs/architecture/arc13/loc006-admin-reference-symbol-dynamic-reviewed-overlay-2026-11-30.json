@@ -42,14 +42,14 @@
   ],
   "expectedItemCount": 30,
   "expectedCounts": {
-    "identifier-or-reference": 14,
+    "identifier-or-reference": 15,
     "decorative-symbol": 2,
     "system-message": 1,
     "user-or-sensitive-data": 1,
     "ui-visible": 2,
     "v5-authorable-content": 7,
     "catalog-commercial": 2,
-    "unknown": 1
+    "unknown": 0
   },
   "items": [
     {
@@ -629,9 +629,9 @@
         ]
       },
       "disposition": {
-        "classification": "unknown",
-        "state": "held",
-        "rationale": "Polyfill genérico pode converter qualquer nó/valor em texto; a autoridade do conteúdo não é limitada ao Admin ou ao catálogo."
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "DOM compatibility coercion of a caller-supplied value in replaceChildren. Existing nodes are preserved; other values become text nodes. The helper owns no interface copy or language authority."
       }
     },
     {
@@ -1127,5 +1127,14 @@
       ]
     ],
     "retired": []
+  },
+  "dispositionRefinements": [
+  {
+    "id": "9848824af8d888dc",
+    "previous": "unknown/held",
+    "review": "2026-12-27",
+    "classification": "identifier-or-reference",
+    "basis": "DOM compatibility coercion of a caller-supplied value in replaceChildren. Existing nodes are preserved; other values become text nodes. The helper owns no interface copy or language authority."
   }
+]
 }
