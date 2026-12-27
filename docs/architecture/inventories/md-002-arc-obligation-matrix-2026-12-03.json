@@ -451,7 +451,7 @@
       "id": "SCENE-ERROR",
       "source": {
         "path": "app/viewer/scene-adapters.test.mjs",
-        "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
+        "blobSha": "46c1d6cdeada381cb4c2fae17b1b6ab12a23723d"
       },
       "assertion": "scene asset errors cover the stage only for the base or a visible layer",
       "contract": "Only visible scene failures cover stage",
@@ -738,7 +738,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
+          "blobSha": "46c1d6cdeada381cb4c2fae17b1b6ab12a23723d"
         },
         {
           "path": "tests/viewer-base-price-browser-gate.mjs",
@@ -843,7 +843,7 @@
           "assertions": [
             {
               "path": "app/viewer/scene-adapters.test.mjs",
-              "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f",
+              "blobSha": "46c1d6cdeada381cb4c2fae17b1b6ab12a23723d",
               "scope": "Viewer adapter mount, selection and remount assertions; not hosted rendering or complete visual equivalence."
             },
             {
@@ -1174,7 +1174,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
+          "blobSha": "46c1d6cdeada381cb4c2fae17b1b6ab12a23723d"
         }
       ],
       "workflows": [
@@ -1219,14 +1219,15 @@
           ],
           "assertion": {
             "path": "app/viewer/scene-adapters.test.mjs",
-            "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f",
+            "blobSha": "46c1d6cdeada381cb4c2fae17b1b6ab12a23723d",
             "anchor": "missing prepared structure masks leave the previous scene intact"
           },
           "workflow": {
             "path": ".github/workflows/viewer-base-price-contract-gate.yml",
             "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
           },
-          "canonicalDenominator": false
+          "additionalAssertion": {"path":"app/viewer/scene-adapters.test.mjs","blobSha":"46c1d6cdeada381cb4c2fae17b1b6ab12a23723d","anchor":"shared scene rendering accepts consumer geometry without rewriting the source scene"},
+      "canonicalDenominator": false
         },
         {
           "id": "ARC-05-interaction",
@@ -1253,7 +1254,7 @@
           ],
           "assertion": {
             "path": "app/viewer/scene-adapters.test.mjs",
-            "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f",
+            "blobSha": "46c1d6cdeada381cb4c2fae17b1b6ab12a23723d",
             "anchor": "repeated unmount is safe"
           },
           "workflow": {
@@ -1285,7 +1286,7 @@
           ],
           "assertion": {
             "path": "app/viewer/scene-adapters.test.mjs",
-            "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f",
+            "blobSha": "46c1d6cdeada381cb4c2fae17b1b6ab12a23723d",
             "anchor": "a later missing finish mask cannot partially change earlier layers"
           },
           "workflow": {
@@ -1340,7 +1341,7 @@
       "tests": [
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
+          "blobSha": "46c1d6cdeada381cb4c2fae17b1b6ab12a23723d"
         },
         {
           "path": "tests/ci/viewer-price-wire-contract.test.cjs",
@@ -1553,7 +1554,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
+          "blobSha": "46c1d6cdeada381cb4c2fae17b1b6ab12a23723d"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -1947,7 +1948,7 @@
             },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
+          "blobSha": "46c1d6cdeada381cb4c2fae17b1b6ab12a23723d"
         },
         {
           "path": "app/tools/test-published-buyer-projection.js",
@@ -2612,7 +2613,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
+          "blobSha": "46c1d6cdeada381cb4c2fae17b1b6ab12a23723d"
         },
         {
           "path": "tests/ci/browser-setup-contract.test.cjs",
@@ -2705,6 +2706,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Shared scene rendering accepts consumer geometry without rewriting source data.","previousPins":{"app/viewer/scene-adapters.test.mjs":"bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"},"currentPins":{"app/viewer/scene-adapters.test.mjs":"46c1d6cdeada381cb4c2fae17b1b6ab12a23723d"},"validation":"Local scene adapter behavioral test and ARC-05 links; exact-head hosted gate remains separate."},
     {"scope":"Consolidate public navigation, Viewer recovery and CI evidence source pins.","previousPins":{"app/viewer/index.html":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","app/landing/landing.css":"c194f2aeccf59c796a9fbd260fa553d834ca5800","tests/ci/public-navigation-semantic-browser.mjs":"420ae112d130e7d5b526cfc495fc852f8e54142f","app/viewer/viewer.js":"77c0ef92387daf7f16b8431ae18ef06342108ad2","tests/arc13-residual-consumers.test.cjs":"b13b722350e1bf52222b3c1c835e27d031efe439","architecture/pages/viewer.page.html":"6e202706ca3af508ac19b3ca3c656c8f88ac3fd7","app/how-it-works/index.html":"6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7","tests/home-hero-phone-geometry-browser.cjs":"e877ac4491e866fb7c02ef528e38ddf8e8812208","tools/arc13/scan-js-sinks.mjs":"c34f75e4b311030f6a4b76885820fab95a5a831f","architecture/pages/how-it-works.page.html":"60474eee10f22db573c95121de7c74716a13af3e","tests/ui-theme-contract.cjs":"191389ae9451378d1274d4abe8fee3ecb534678d","architecture/generated/primary-pages.manifest.json":"0e64dec4926c6ae070f30b7aa6df8e6a69422b01","architecture/pages/root.page.html":"fe835947bbde1d9c816c88bc00c1ed8ba7fa6e33","tests/viewer-secondary-header-browser-gate.mjs":"0cf629b56881b2d2bf8d94897ee5da609325f127","tests/ci/viewer-price-wire-contract.test.cjs":"80e71d49cf760c19be1515327a22be5a912ff9da",".github/workflows/development-public-navigation-semantic.yml":"05e39d0530b6191630f01faec0ab32cf4ff00c5d","app/core/ui-copy.js":"6ba3799c8eec512b0b833d2f61544bcc6a5252c7","app/index.html":"b72028950237c93d5a3095d03b82699b41606ea8"},"currentPins":{"app/viewer/index.html":"3a80330aff6268a135614fb4492e340b61252fdd","app/landing/landing.css":"0123af96b102141dfd34001e45ae0c5aa15898bd","tests/ci/public-navigation-semantic-browser.mjs":"c1c9457896bc54ff797ee55111c475b072bec068","app/viewer/viewer.js":"7dc83d1e87733b83e040b38025669738337b8e88","tests/arc13-residual-consumers.test.cjs":"13e5f7f193593103794daf41cc3cb95bfd4a3882","architecture/pages/viewer.page.html":"08eb689c1b734c29a4f86c9bf9618209914da550","app/how-it-works/index.html":"cd95ca47eec9af4fdc7380df4d722bed715c8c98","tests/home-hero-phone-geometry-browser.cjs":"531d53fe5bdd9c33b31ef4765b67d25b234b709e","tools/arc13/scan-js-sinks.mjs":"27eb451df3ab280e957160d866ffb69c0284815d","architecture/pages/how-it-works.page.html":"d532c915ac916896495d2f4e45229efd886fa99d","tests/ui-theme-contract.cjs":"5f09483c2f30e0abddc82e91c7f961ac346208d6","architecture/generated/primary-pages.manifest.json":"881cd4389cb4c76a30f32ca178f8f4983d0e12f6","architecture/pages/root.page.html":"27b38ac6b6cd006e28cf74fd95e4025e323000ab","tests/viewer-secondary-header-browser-gate.mjs":"726308453c2dbca8eee38398d84af29b069dcd6d","tests/ci/viewer-price-wire-contract.test.cjs":"5e7a05af723c994e5d323626aec9386c340bef6e",".github/workflows/development-public-navigation-semantic.yml":"2ade47da81ce771a77ee8790cd1967b794d8f939","app/core/ui-copy.js":"5506aae0defd419fbbb2e95842b08ab1292c0e94","app/index.html":"183d64dd300f2be19c6a3b855e70d60cfc80b669"},"validation":"Local browser and CI contracts verified separately; exact-head gates remain required."},
   {"scope":"Consolidate public motion and Viewer recovery source pins without changing obligation boundaries.","previousPins":{".github/workflows/development-public-navigation-semantic.yml":"8c24106ccb205746e76690b6f64a33a1994e9ccc","tests/arc13-residual-consumers.test.cjs":"b13b722350e1bf52222b3c1c835e27d031efe439","architecture/pages/viewer.page.html":"6e202706ca3af508ac19b3ca3c656c8f88ac3fd7","app/viewer/viewer.js":"77c0ef92387daf7f16b8431ae18ef06342108ad2","tests/ci/viewer-price-wire-contract.test.cjs":"80e71d49cf760c19be1515327a22be5a912ff9da","architecture/generated/primary-pages.manifest.json":"3bf64cf4ec55ebe8224d3d19be7c43df7fdca006","app/core/ui-copy.js":"6ba3799c8eec512b0b833d2f61544bcc6a5252c7","tools/arc13/scan-js-sinks.mjs":"c34f75e4b311030f6a4b76885820fab95a5a831f","app/viewer/index.html":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","tests/viewer-secondary-header-browser-gate.mjs":"0cf629b56881b2d2bf8d94897ee5da609325f127","tests/ui-theme-contract.cjs":"191389ae9451378d1274d4abe8fee3ecb534678d"},"currentPins":{".github/workflows/development-public-navigation-semantic.yml":"2ade47da81ce771a77ee8790cd1967b794d8f939","tests/arc13-residual-consumers.test.cjs":"13e5f7f193593103794daf41cc3cb95bfd4a3882","architecture/pages/viewer.page.html":"08eb689c1b734c29a4f86c9bf9618209914da550","app/viewer/viewer.js":"7dc83d1e87733b83e040b38025669738337b8e88","tests/ci/viewer-price-wire-contract.test.cjs":"5e7a05af723c994e5d323626aec9386c340bef6e","architecture/generated/primary-pages.manifest.json":"881cd4389cb4c76a30f32ca178f8f4983d0e12f6","app/core/ui-copy.js":"5506aae0defd419fbbb2e95842b08ab1292c0e94","tools/arc13/scan-js-sinks.mjs":"27eb451df3ab280e957160d866ffb69c0284815d","app/viewer/index.html":"3a80330aff6268a135614fb4492e340b61252fdd","tests/viewer-secondary-header-browser-gate.mjs":"726308453c2dbca8eee38398d84af29b069dcd6d","tests/ui-theme-contract.cjs":"5f09483c2f30e0abddc82e91c7f961ac346208d6"},"validation":"Local public navigation, Viewer recovery, and ARC-13 contracts; exact-head CI remains required."},
   {"scope":"Reconcile concurrent Viewer recovery and hosted-gate histories with integrated home motion.","previousPins":{".github/workflows/development-public-navigation-semantic.yml":"8c24106ccb205746e76690b6f64a33a1994e9ccc"},"currentPins":{".github/workflows/development-public-navigation-semantic.yml":"2ade47da81ce771a77ee8790cd1967b794d8f939"},"validation":"Both histories retained; current exact source contracts must pass."},

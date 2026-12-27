@@ -311,6 +311,12 @@ test("ARC-05 shared scene responsibilities retain consumer-owned state and execu
   const rows = entry.responsibilitySlices;
   assert.deepEqual(rows.map(row => row.id).sort(), ["ARC-05-finish", "ARC-05-interaction", "ARC-05-layers"]);
   const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  const layers = rows.find(row => row.id === "ARC-05-layers");
+  const additional = layers.additionalAssertion;
+  assert.equal(entry.tests.find(item => item.path === additional.path)?.blobSha, additional.blobSha);
+  assert.ok(read(additional.path).includes(additional.anchor));
+  assert.ok(read(layers.workflow.path).split(String.fromCharCode(10)).some(line =>
+    line.includes("node --test ") && line.includes(additional.path)));
   for (const row of rows) {
     assert.equal(row.canonicalDenominator, false);
     assert.ok(row.owner.trim());
