@@ -243,3 +243,34 @@ test("MD-001 disposition readback preserves unproven branches and exact target i
     }
   }
 });
+
+test("MD-003 bounded contract calibration is reproducible and never a completion score", () => {
+  const baseline = JSON.parse(readFileSync(
+    new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-27.json", import.meta.url), "utf8"));
+  const calibration = baseline.contractCalibration;
+  const slices = matrix.entries.flatMap(entry => (entry.obligationSlices || [])
+    .map(slice => ({entry, slice})));
+  assert.equal(calibration.rows.length, slices.length);
+  assert.equal(new Set(calibration.rows.map(row => row.contract + ":" + row.consumer)).size, slices.length);
+  for (const {entry, slice} of slices) {
+    const row = calibration.rows.find(item => item.id === slice.id);
+    assert.ok(row, slice.id);
+    assert.equal(row.contract, entry.id);
+    const consumer = slice.consumer?.path || (entry.id === "ARC-11"
+      ? slice.steps.find(step => step.role === "Rendered Viewer price").path
+      : slice.steps.find(step => step.role.startsWith("Admin authoring")).path);
+    assert.equal(row.consumer, consumer);
+    const crossBoundary = ["ARC-11", "ARC-12"].includes(entry.id);
+    const runtime = (slice.route || "").includes("runtime");
+    assert.equal(row.effort, crossBoundary ? 4 : runtime || slice.id === "ARC-10-04" ? 2 : 1);
+    assert.equal(row.criticality, crossBoundary || slice.id === "ARC-13-07" ? 3
+      : entry.id === "ARC-13" && !runtime ? 1 : 2);
+    assert.equal(slice.canonicalDenominator, false);
+  }
+  assert.deepEqual(calibration.totals, {
+    candidates: slices.length,
+    effort: calibration.rows.reduce((sum, row) => sum + row.effort, 0),
+    criticality: calibration.rows.reduce((sum, row) => sum + row.criticality, 0)
+  });
+  assert.match(calibration.rules.status, /do not compute weighted completion/);
+});

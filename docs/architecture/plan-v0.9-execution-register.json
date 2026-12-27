@@ -678,8 +678,13 @@
           "detail": "Exact-head hosted marker DOM010_DEPLOY_STORE_V5_VERIFIED confirms isolated deploy-store fixture initialization, schema V5 and initialPricePublication=false. It does not prove positive Identity, buyer grant or session lifecycle. Integrated in development by #996 at 4d32e4611aa54650710b1cbb9d505394e74a9770."
         },
         {"source": "docs/architecture/metrics/md-003-status-baseline-2026-12-27.json; tests/md002-arc-obligation-matrix.test.mjs","sha": "de1bd03580784d35d4565b3642c5f46658a647fa","detail": "Projeção dos 125 objetivos do registro fixado. Python gerou as contagens e o teste JavaScript as recalcula, além de comparar com o blob de origem quando disponível. Reconciliação 105/125, local 104/122, development 99/120, main 92/115, validação 101/121 e aprovação/publicação 25/47. Parcial não recebe crédito fracionário. Esforço observado e pesos por contrato seguem desconhecidos."}
-      ],
-      "nextAction": "A linha de base de 27/12 separa dimensões e inclui desconhecidos no denominador aplicável. Manter esforço não medido e definir pesos por contrato/consumidor antes de estimar prazo ou concluir o ID."
+      ,
+    {
+      "source": "docs/architecture/metrics/md-003-status-baseline-2026-12-27.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs",
+      "sha": "d32f35599727f300aa555740c7fa2d96d0a28c26",
+      "detail": "Two executable readbacks agree on 19 bounded contract/consumer candidates, effort weight sum 29 and criticality sum 35. Relative planning weights are estimates, not measured time or canonical completion. The 125-objective historical dimensions remain unchanged."
+    }],
+      "nextAction": "The baseline now calibrates 19 bounded contract/consumer candidates with explicit relative effort and criticality weights, independently checked in Python and JavaScript. Extend only with accepted consumer criteria; observed effort and global weighted completion remain unknown."
     },
     {
       "order": 7,
