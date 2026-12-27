@@ -212,6 +212,13 @@ test('inventory artifacts have bounded retention and logs contain only a receipt
   assert(!workflow.includes('cat artifacts/tst-001-workflow-inventory.json'));
   assert.match(workflow, /tst-001-workflow-inventory-\$\{\{ github\.event_name \}\}-\$\{\{ github\.run_id \}\}-\$\{\{ steps\.refs\.outputs\.development_sha \}\}/);
   assert.match(workflow, /retention-days: 3/);
+  const retention = workflow.slice(workflow.indexOf('id: retention'));
+  assert.match(retention, /git diff --quiet "\$BASE_SHA" "\$HEAD_SHA"/);
+  assert.match(retention, /'\.github\/\*\*' 'tools\/\*\*' 'tests\/\*\*'/);
+  assert.match(retention, /full=false/);
+  assert.match(retention, /failure\(\) \|\| steps\.retention\.outputs\.full == 'true'/);
+  assert.match(workflow, /node tools\/ci\/build-workflow-inventory\.mjs "\$\{inventory_args\[@\]\}"/);
+
 });
 
 test('inventory output retains exact JSON while the receipt identifies its bytes', () => {

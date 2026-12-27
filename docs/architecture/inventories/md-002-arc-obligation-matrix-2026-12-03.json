@@ -70,7 +70,7 @@
     },
     "workflow": {
       "path": ".github/workflows/development-test-impact-plan.yml",
-      "blobSha": "4d4ea41f9669f9d63f2eee36a0159c5370213809",
+      "blobSha": "35595aed4f7990075710ec12b8e83568ef051b53",
       "triggers": [
         "pull_request",
         "push"
@@ -2688,13 +2688,13 @@
         },
         {
           "path": "tests/ci/workflow-inventory.test.mjs",
-          "blobSha": "e36c68ac3f57b85bff358e15c2f91b396f02bd58"
+          "blobSha": "e9cb02bf58a365f38850ffe9c792a3f0d97cac2e"
         }
       ],
       "workflows": [
         {
           "path": ".github/workflows/development-test-impact-plan.yml",
-          "blobSha": "4d4ea41f9669f9d63f2eee36a0159c5370213809"
+          "blobSha": "35595aed4f7990075710ec12b8e83568ef051b53"
         }
       ],
       "state": "partial",
@@ -2705,6 +2705,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"TST-001 inventory retention is scoped to CI changes, integration and failure; all inventory validation remains active.","previousPins":{".github/workflows/development-test-impact-plan.yml":"4d4ea41f9669f9d63f2eee36a0159c5370213809","tests/ci/workflow-inventory.test.mjs":"e36c68ac3f57b85bff358e15c2f91b396f02bd58"},"currentPins":{".github/workflows/development-test-impact-plan.yml":"35595aed4f7990075710ec12b8e83568ef051b53","tests/ci/workflow-inventory.test.mjs":"e9cb02bf58a365f38850ffe9c792a3f0d97cac2e"},"validation":"72 local inventory and impact-selector tests and four shell retention scenarios passed; exact-head gates required."},
     {"scope":"Configurator module selection focus and current source provenance.","previousPins":{"app/app.js":"669d0bd198dcde389ef925f9cb47564be809bd85","app/config/index.html":"01b78406a335aa9df97b07a559b1d4f534c13cef","tests/buyer-v5-browser.cjs":"770c3e0afe3db3f02748db9ed26bfec72cd1666b"},"currentPins":{"app/app.js":"f5d90e9d4d8862d152bbf57c64230bd938f07bd4","app/config/index.html":"64eafbd4ea9d826f6648620dcc3542a2908105df","tests/buyer-v5-browser.cjs":"475ce82b16a70ca87bdadd0133728fe01d37c001"},"validation":"Local buyer V3/V5 keyboard and reviewed source contracts pass; exact-head gates required."},
     {"scope":"Admin pager reference classification and residual source-link gate.","previousPins":{"tests/arc13-residual-consumers.test.cjs":"a058d1b5aaf2c9deee079ec422991babe3d9488d"},"currentPins":{"tests/arc13-residual-consumers.test.cjs":"b13b722350e1bf52222b3c1c835e27d031efe439"},"validation":"Local residual and source authority contracts pass; exact-head gates required."},
     {"scope":"Admin pager source provenance and reviewed ARC-13 sink links.","previousPins":{"tools/arc13/scan-js-sinks.mjs":"7f7d0b804bf908a9f0fc8c65bb7f7f3603723e4e"},"currentPins":{"tools/arc13/scan-js-sinks.mjs":"c34f75e4b311030f6a4b76885820fab95a5a831f"},"validation":"Local source authority, reviewed dispositions and keyboard tests pass; exact-head gates required."},

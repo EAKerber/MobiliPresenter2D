@@ -152,7 +152,27 @@ jobs:
             )
           fi
           node tools/ci/build-workflow-inventory.mjs "${inventory_args[@]}"
+      - name: Decide whether the full inventory is needed for review
+        id: retention
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}
+        shell: bash
+        run: |
+          # The generator already logs the exact JSON schema, byte count and SHA-256.
+          # Preserve the full inventory for integrations and changes to CI authority.
+          full=true
+          if [ "$EVENT_NAME" = "pull_request" ] &&
+             git cat-file -e "$BASE_SHA^{commit}" &&
+             git cat-file -e "$HEAD_SHA^{commit}" &&
+             git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- '.github/**' 'tools/**' 'tests/**' 'package.json' 'package-lock.json'; then
+            full=false
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          echo "Inventory retention: full=$full event=$EVENT_NAME base=$BASE_SHA head=$HEAD_SHA"
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && (failure() || steps.retention.outputs.full == 'true') }}
         with:
           name: tst-001-workflow-inventory-${{ github.event_name }}-${{ github.run_id }}-${{ steps.refs.outputs.development_sha }}
           path: artifacts/tst-001-workflow-inventory.json
