@@ -296,3 +296,45 @@ test("Admin group prompts preserve authored labels and localize the empty fallba
     assert.deepEqual(prompt, [copy.newGroupPrompt, expected]);
   }
 });
+
+test("Browser replaceChildren compatibility preserves nodes and renders values as text", () => {
+  const vm = require("node:vm");
+  class Element {
+    constructor() { this.children = []; }
+    get firstChild() { return this.children[0]; }
+    removeChild(child) { assert.equal(this.children.shift(), child); }
+    appendChild(child) { this.children.push(child); }
+  }
+  const window = { Element, document: { createTextNode: text => ({ nodeType: 3, text }) } };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "app/core/browser-compat.js"), "utf8"), { window });
+  const target = new Element(), existing = { nodeType: 1 };
+  target.appendChild({ nodeType: 1 });
+  target.replaceChildren(existing, "<b>literal</b>", 42);
+  assert.equal(target.children[0], existing);
+  assert.deepEqual(target.children.slice(1), [
+    { nodeType: 3, text: "<b>literal</b>" }, { nodeType: 3, text: "42" }
+  ]);
+  target.replaceChildren();
+  assert.equal(target.children.length, 0);
+});
+
+test("Hierarchy success feedback is optional and caller owned", () => {
+  const vm = require("node:vm");
+  const source = fs.readFileSync(path.join(root, "app/admin/admin.js"), "utf8");
+  const start = source.indexOf("function commitHierarchy(");
+  const end = source.indexOf("function defaultEmptyPlacement(", start);
+  assert.ok(start >= 0 && end > start);
+  const messages = [], calls = [];
+  const ctx = {
+    model: {}, hierarchyErrors: () => [], hierarchyStructureValidationCandidate: x => x,
+    rememberHierarchyControl: () => () => calls.push("restore"),
+    renderStages: () => calls.push("render"), saveMessage: {},
+    setMessage: (_target, message, kind) => messages.push([message, kind])
+  };
+  vm.runInNewContext(source.slice(start, end) + "; globalThis.commitHierarchy = commitHierarchy;", ctx);
+  assert.equal(ctx.commitHierarchy({}), true);
+  assert.equal(messages.length, 0);
+  assert.equal(ctx.commitHierarchy({}, "Caller message"), true);
+  assert.deepEqual(messages, [["Caller message", "success"]]);
+  assert.deepEqual(calls, ["render", "restore", "render", "restore"]);
+});
