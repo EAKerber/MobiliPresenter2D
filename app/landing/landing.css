@@ -279,3 +279,12 @@ html[data-theme="light"] .story-section > p:not(.eyebrow) {
 
 .video-fullscreen-status { position:absolute; z-index:4; top:8px; left:8px; right:8px; margin:0; pointer-events:none; text-align:center; }
 .video-fullscreen-status:not(:empty) { padding:8px; border-radius:6px; background:#222; color:#fff; font:600 14px/1.4 system-ui,sans-serif; }
+
+
+/* Keep selection and hover feedback stationary when reduced motion is requested. */
+@media (prefers-reduced-motion: reduce) {
+  .button:hover, .environment, .environment:hover, .environment.is-selected,
+  .environment.wave, .environment-feature.is-changing { transform: none; }
+  .environment.wave { animation: none; }
+  .hero-phone-poster:hover .hero-phone-poster__play { transform: translate(-50%, -50%); }
+}
