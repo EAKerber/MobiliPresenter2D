@@ -975,7 +975,7 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "partial",
-      "local": "unknown",
+      "local": "done",
       "development": "partial",
       "main": "unknown",
       "technicalValidation": "partial",
@@ -1001,8 +1001,13 @@
           "sha": "2e2c825fda53ded745036c4cb559e2142df998b2",
           "detail": "Local Chromium runtime capture at 2e2c825fda53ded745036c4cb559e2142df998b2 covers 72 states and 744 candidate occurrences across three profiles, themes, stages, scroll and dock policies. Full ancestor/bounds/slot evidence is retained in the gzip JSON, SHA-256 623e4b7e96c47e2a71895bcbdebb27e130091e4f41c3c3645d214cb154618f12. This does not establish painted contrast or hosted approval."
         }
-      ],
-      "nextAction": "Review excluded and hosted states only where their composition or approval scope requires it. Preserve the bounded local painted evidence and do not generalize it to universal WCAG compliance."
+      ,
+    {
+      "source": "tests/ci/config-runtime-backdrop-capture.cjs; tests/ci/config-painted-backdrop.cjs; docs/architecture/metrics/md-009-current-config-backdrop-uncertainty-2026-12-02.md",
+      "sha": "f7a4a40d78b7fdbdf32c2ac66d86dfd5a8c210b4",
+      "detail": "Chromium local classificou 744 ocorrências em navegação padrão 300, navegação sem dock 300 e dock 144. A medição pintada cobriu 24 estados e 232 ocorrências, mínimo 4,89:1 e zero falhas amostradas. As capturas temporárias foram descartadas. Outros consumidores e pintura da política desabilitada seguem não verificados."
+    }],
+      "nextAction": "Preservar os subgates de navegação e dock. A pintura amostrada não cobre políticas sintéticas desabilitadas, outros consumidores nem cadeias filtradas. Revalidar somente as famílias afetadas."
     },
     {
       "order": 13,

@@ -64,3 +64,17 @@ The disabled-policy case exposed that the dock was synchronized before the async
 Local Chromium sampled the painted backdrop under visible direct text rectangles on navigation and dock surfaces. The capture covers 320, 768 and 1366 px, light and dark themes, modules and services, and top/bottom scroll positions. It retained 232 text occurrences across 24 states. The lowest sampled ratio was 4.89:1; none of these samples fell below their 3:1 or 4.5:1 size threshold.
 
 Evidence: md-009-config-painted-backdrop-2026-12-17.json.gz, SHA-256 6032c2811df54a907e27f04f06afa586671f158255f7c14c0aadf11ffe16b344. Run node tests/ci/config-painted-backdrop.cjs <output.json.gz> with Playwright Chromium. Text fill is hidden for the backdrop screenshot and the rectangle is sampled on a 2 px grid. The measurement excludes non-opaque/filter/blend ancestor chains and text not hit-testable at the rectangle center. It does not measure glyph antialiasing, arbitrary content, all scroll positions or hosted states, and does not establish universal WCAG compliance. The prior candidate map remains available for excluded cases.
+
+## Current localized subgates — 2026-12-27
+
+Development source `f7a4a40d78b7fdbdf32c2ac66d86dfd5a8c210b4`. Local Chromium, synthetic V5 fixture, complete versioned assets in a temporary copy. Source blobs: styles `148930507a1c4d99e9b56c6b11b7104810120da1`, app `f740517a92568635eda80324f5d6d4de728f8c62`, shell `06dec1a0dd0b916e4a6c7e9e2ceb95dcba516ed6`. Runner `e194514b96c713a58c7a1fd0c13a91c8c972cb70`.
+
+| Subgate | Computed occurrences | Painted evidence and resolution |
+|---|---:|---|
+| Navigation, default policy | 300 | Backdrop blur(10px). Visible direct text was sampled in the 24-state painted run. Retain the existing style for sampled states. Recheck changed text, surfaces and scroll states. |
+| Navigation, dock disabled | 300 | Same compositing cause. Computed capture verifies the dock-disabled policy; the painted run does not cover this synthetic policy separately. Keep painted verification open for changes affecting this state. |
+| Bottom dock, default policy | 144 | Backdrop blur(10px), conditional slots. The painted run samples visible direct text with enabled dock. Recheck when slots, surfaces or content change. |
+
+The candidate runner covered 72 states across three profiles, two themes, two steps, three scroll fractions and two policies. Occurrences are not unique elements. The separate painted run covered 24 states and 232 text occurrences. Its lowest sampled ratio was 4.89:1, with zero sampled failures. It excludes non-hit-testable text and non-opaque, filtered or blended ancestor chains. It does not establish universal painted contrast, other surfaces, hosted behavior or human approval.
+
+Run `node tests/ci/config-runtime-backdrop-capture.cjs <temporary.json.gz>` and `node tests/ci/config-painted-backdrop.cjs <temporary.json.gz>` with Playwright Chromium. The first prints classified groups. The second fails on sampled threshold violations. Temporary capture files were discarded after this review. Unaffected families can advance independently. Preserve HOLD for a changed consumer without its relevant paint evidence.
