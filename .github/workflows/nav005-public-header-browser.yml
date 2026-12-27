@@ -2,7 +2,7 @@ name: NAV-005 public header browser gate (local only)
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, ready_for_review]
+    types: [opened, reopened, synchronize]
     branches: [main]
     paths:
       - 'app/about/index.html'
@@ -41,7 +41,7 @@ permissions:
 
 concurrency:
   group: nav005-public-header-${{ github.event.pull_request.number }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   public-header-browser:
