@@ -141,6 +141,24 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   assert.deepEqual(await pipDomain(stackedPage), stackedDomainBeforePin,
     "manual pin, resize, drag and transparency preserve the configuration and estimate");
 
+  // Complete the size and opacity cycles through the real controls. The first
+  // transition above already checks the large geometry and dock boundary.
+  for (const size of ["small", "medium", "large"]) {
+    await stackedPage.locator("#mobileSceneResize").click();
+    assert.equal(await stackedPage.locator("#configurationAnnouncement").textContent(), miniSceneStatusCopy.size[size],
+      "resize announces the current " + size + " size");
+    const pip = await stackedCard.boundingBox();
+    const dock = await stackedDock.boundingBox();
+    assert(pip && dock && pip.y + pip.height <= dock.y - 6, "resized PiP remains above the dock");
+  }
+  await stackedPage.locator("#mobileSceneTransparency").click();
+  assert.equal(await stackedPage.locator("#configurationAnnouncement").textContent(), miniSceneStatusCopy.opaque,
+    "restoring opacity announces the canonical status");
+  assert.equal(await stackedPage.evaluate(() => document.body.classList.contains("is-mobile-scene-transparent")), false,
+    "restoring opacity clears the presentation state");
+  assert.deepEqual(await pipDomain(stackedPage), stackedDomainBeforePin,
+    "the complete presentation cycle preserves configuration and estimate");
+
   await stackedPage.locator('[data-select-scene-entity="module-03"]').click();
   await stackedPage.waitForFunction(() => window.CASA_EM_MODULOS_DEBUG.getState().selectedEntityId === "module-03");
   assert.equal(await stackedPage.evaluate(() => document.body.classList.contains("is-mobile-scene-pinned")), true,

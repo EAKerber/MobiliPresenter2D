@@ -2072,7 +2072,7 @@
         {"path": "tests/arc13-residual-consumers.test.cjs","blobSha": "a058d1b5aaf2c9deee079ec422991babe3d9488d"},
         {"path": "tests/ci/admin-static-copy.test.cjs","blobSha": "915a46daf1863335cbf417a9e94b3d412f357e2c"},
         {"path": "tests/configurator-static-copy.test.cjs","blobSha": "911b86139385dceb2b60ed59e9e776253c9ce6ac"},
-        {"path": "tests/configurator-copy-contract.test.cjs","blobSha": "7a25e6213756cb3396a6b7809819b22496c7a60a"}
+        {"path": "tests/configurator-copy-contract.test.cjs","blobSha": "bb89703a1939cd613c83092eb073939e81084017"}
       ],
       "workflows": [
         {
@@ -2247,12 +2247,12 @@
           "assertions": [
             {
               "path": "tests/configurator-copy-contract.test.cjs",
-              "blobSha": "7a25e6213756cb3396a6b7809819b22496c7a60a",
+              "blobSha": "bb89703a1939cd613c83092eb073939e81084017",
               "anchor": "literal runtime copy fallbacks match the shared pt-BR catalog"
             },
             {
               "path": "tests/configurator-copy-contract.test.cjs",
-              "blobSha": "7a25e6213756cb3396a6b7809819b22496c7a60a",
+              "blobSha": "bb89703a1939cd613c83092eb073939e81084017",
               "anchor": "configurator detail, selection, summary and custom stage preserve catalog fallbacks"
             }
           ],
@@ -2480,6 +2480,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Localized stage and mini-scene state cycles; preserve catalog and authored labels.","previousPins":{"tests/configurator-copy-contract.test.cjs":"7a25e6213756cb3396a6b7809819b22496c7a60a"},"currentPins":{"tests/configurator-copy-contract.test.cjs":"bb89703a1939cd613c83092eb073939e81084017"},"validation":"Local copy contracts and Chromium V5 mini-scene cycle pass; exact-head gates required."},
     {"scope":"Reachability guard covers Configurator, private navigation and theme literal copy sources.","previousPins":{"tests/ci/workflow-inventory.test.mjs":"71d0af9295ca4dee1b2c4c99cbff4e8fde0ed129"},"currentPins":{"tests/ci/workflow-inventory.test.mjs":"e36c68ac3f57b85bff358e15c2f91b396f02bd58"},"validation":"Workflow trigger and executable command contracts pass locally; exact-head gates required."},
     {"scope":"Literal copy consumer coverage for Configurator, private navigation and theme.","previousPins":{"tests/ui-copy-consumer-contract.test.cjs":"35d9fa44ab5f9e76d23a45512ab398b39c767aa8"},"currentPins":{"tests/ui-copy-consumer-contract.test.cjs":"d5821429e963d03b101c2deb67b70c0eeaff0c71"},"validation":"Literal catalog fallback tests pass locally; dynamic keys and authored data remain separately tested."},
     {"scope":"Calibrate bounded contract and consumer planning weights.","previousPins":{".github/workflows/development-test-impact-plan.yml":"29fb2df3701983f6b41985b225448be5d3dc00d2"},"currentPins":{".github/workflows/development-test-impact-plan.yml":"4d4ea41f9669f9d63f2eee36a0159c5370213809"},"validation":"Independent Python and JavaScript calibration audits pass; exact-head gates required."},
