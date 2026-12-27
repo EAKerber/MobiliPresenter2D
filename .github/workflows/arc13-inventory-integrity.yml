@@ -27,6 +27,7 @@ on:
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/ci/access-static-copy.test.mjs'
       - 'tests/ci/admin-static-copy.test.cjs'
+      - 'tests/ci/public-gate-concurrency.test.cjs'
       - 'tests/technical-drawings-copy.test.cjs'
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/arc13_line_ending_normalization_test.py'
@@ -57,6 +58,7 @@ on:
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/ci/access-static-copy.test.mjs'
       - 'tests/ci/admin-static-copy.test.cjs'
+      - 'tests/ci/public-gate-concurrency.test.cjs'
       - 'tests/technical-drawings-copy.test.cjs'
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/arc13_line_ending_normalization_test.py'
@@ -68,7 +70,7 @@ permissions:
 
 concurrency:
   group: arc13-inventory-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   inventory:
@@ -92,7 +94,7 @@ jobs:
           node --test tests/configurator-copy-contract.test.cjs
           node --test tests/ci/access-static-copy.test.mjs
       - name: Verify Admin static catalog bindings
-        run: node --test tests/ci/admin-static-copy.test.cjs
+        run: node --test tests/ci/admin-static-copy.test.cjs tests/ci/public-gate-concurrency.test.cjs
       - name: Confirm the generated report remains tracked
         run: git ls-files --error-unmatch architecture/arc13/ui-text-candidates.json
       - name: Verify authoritative static-page source and catalog contracts
