@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "fd0f63b205572842c0607e67f59bcbf3b849abff",
-      "sha256": "43e5b90dbbf4d691f989c86436c1e728273c063e2d823c297cd74c12f1735b60"
+      "gitBlob": "b13f774a145a029b2d49e22a0742f95f724e720c",
+      "sha256": "2da740429ff4c66c111673f79dc77a1a2c83aa167b07988c0743761e120d7972"
     }
   },
   "taxonomy": [
@@ -25,13 +25,13 @@
   "expectedCounts": {
     "ui-visible": 3
   },
-  "currentSourceReview": {"source":"app/admin/admin.js","previousBlob":"a2831d0b17bdc32f6912896f3457fe7788c3c790","currentBlob":"fd0f63b205572842c0607e67f59bcbf3b849abff","scope":"Pricing type and basis labels now check own catalog keys; inherited names use the raw fallback. Other selected source lines remain unchanged.","selectedCount":3},
+  "currentSourceReview": {"source":"app/admin/admin.js","previousBlob":"a2831d0b17bdc32f6912896f3457fe7788c3c790","currentBlob":"b13f774a145a029b2d49e22a0742f95f724e720c","scope":"Pricing type and basis labels now check own catalog keys; inherited names use the raw fallback. Other selected source lines remain unchanged.","selectedCount":3},
   "items": [
     {
       "id": "6ebd15650057e2c3",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "43e5b90dbbf4d691f989c86436c1e728273c063e2d823c297cd74c12f1735b60",
+        "sourceSha256": "2da740429ff4c66c111673f79dc77a1a2c83aa167b07988c0743761e120d7972",
         "line": 54,
         "column": 3,
         "sink": "property:textContent",
@@ -51,7 +51,7 @@
       "id": "13e34990b59b0b2e",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "43e5b90dbbf4d691f989c86436c1e728273c063e2d823c297cd74c12f1735b60",
+        "sourceSha256": "2da740429ff4c66c111673f79dc77a1a2c83aa167b07988c0743761e120d7972",
         "line": 730,
         "column": 5,
         "sink": "property:textContent",
@@ -71,7 +71,7 @@
       "id": "2b77bc1584aa999c",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "43e5b90dbbf4d691f989c86436c1e728273c063e2d823c297cd74c12f1735b60",
+        "sourceSha256": "2da740429ff4c66c111673f79dc77a1a2c83aa167b07988c0743761e120d7972",
         "line": 1371,
         "column": 11,
         "sink": "property:textContent",
