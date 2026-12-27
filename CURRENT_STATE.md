@@ -5,7 +5,7 @@
 This section is the current entry point. The dated material below is preserved as history and is not a live instruction or permission to repeat an operation.
 
 - **General execution method:** [Design System execution protocol](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/main/docs/architecture/EXECUTION_PROTOCOL.md), integrated by PR #150 and applicable to all backlogs. Preserve the pinned v0.9 plan, use coherent closure packages, combine implementation/tests/evidence/register changes, derive transient state, and consume the M2D Operations execution view. The current DS ref must still be verified.
-- **Architecture method and intended DoD:** the Design System repository's [Plano Diretor v0.9](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/main/docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md), pinned at blob `59bb530b14172eb9772b9f89bb62272173f4381c`.
+- **Architecture method and intended DoD:** the Design System repository's [Plano Diretor v0.9](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/main/docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md), pinned at blob `94c2ad9db91ab80d09489c784fac194a90f49ee6`.
 - **Execution status for the 125 work items:** the Product [v0.9 execution register](https://github.com/EAKerber/MobiliPresenter2D/blob/development/docs/architecture/plan-v0.9-execution-register.json) is maintained on the moving `development` branch. Resolve the live branch HEAD and file before relying on item status; do not reuse a prior snapshot's blob or SHA.
 - **Design System operational authority:** [HANDOVER_CURRENT.md](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/main/docs/HANDOVER_CURRENT.md) points to live sources; [Branch Hygiene operations](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/main/docs/BRANCH_HYGIENE_OPERATIONS.md) separates current policy from historical inventories. Resolve live refs before using either.
 - **Operational tooling:** use the integrated M2D Operations tooling on development to derive snapshots, status and reconciliation when an authorized checkout is available; corroborate its results with live PR/CI/deploy evidence. Structural inventory alone does not establish semantic equivalence.
@@ -16,6 +16,12 @@ This section is the current entry point. The dated material below is preserved a
 - **Access limits:** inspect branch protection and rulesets before any operation that depends on them; prior observations are not current proof.
 
 The read-only GIT-001 snapshot is retained at [git-001-operational-snapshot-2026-11-25.json](docs/architecture/git/git-001-operational-snapshot-2026-11-25.json); it is a point-in-time receipt from before later PR activity, not current state. Refresh live refs and PRs before any dependent Git operation.
+
+## Release readback — 2026-12-27
+
+Product main `9c6ee49be4956793c35f4f011bf0c119c022c365` and development `2f7d7cc42a64be528d8836750d7f3ccad9f8ab1f` were read from GitHub. Design System main was `ad50e0ed77fc775d0a3c4ed7c33c5489bb0164b6`. Both open-PR queues were empty at readback. #274 and #634 are closed unmerged with selective successors; see MD-007 and GIT-004 in the development register.
+
+Netlify production deploy `6b30775c01b45cc4c2b4731b` was READY at `103bae868b22ffc87cd4b93b7ad294d9555cc360`. Runtime paths app, netlify, scripts, architecture/pages and netlify.toml were identical to main. Read-only public smoke matched main bytes for home, how-it-works, ui-theme.css and ui-copy.js. Public modules returned 0.1 with seven modules. The deploy does not claim the newer main SHA or prove protected journeys. See TST-025 and GIT-025 for remaining evidence and the register for open obligations. Refresh moving refs before acting.
 
 ## Release readback — 2026-12-21
 
