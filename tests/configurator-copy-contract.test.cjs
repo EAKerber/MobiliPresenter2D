@@ -353,3 +353,29 @@ test("Repeated configurator announcements are re-emitted without replacing newer
   while (frames.length) frames.shift()();
   assert.equal(context.configurationAnnouncement.textContent, "Detalhes abertos.");
 });
+
+test("repeated configuration announcements cannot outlive a clear or a newer message", () => {
+  const vm = require("node:vm");
+  const start = source.indexOf("  function announce(message) {");
+  const end = source.indexOf("  function shouldReduceMotion()", start);
+  assert.ok(start >= 0 && end > start);
+  const frames = [];
+  const region = { textContent: "", replaceChildren() { this.textContent = ""; } };
+  const context = { configurationAnnouncement: region, requestAnimationFrame: callback => frames.push(callback) };
+  vm.runInNewContext(source.slice(start, end) + "; globalThis.send = announce;", context);
+  const flush = () => { while (frames.length) frames.shift()(); };
+  context.send("Saved");
+  context.send("Saved");
+  assert.equal(region.textContent, "");
+  context.send("");
+  flush();
+  assert.equal(region.textContent, "");
+  context.send("Saved");
+  context.send("Saved");
+  context.send("Updated");
+  flush();
+  assert.equal(region.textContent, "Updated");
+  context.send("Updated");
+  flush();
+  assert.equal(region.textContent, "Updated");
+});
