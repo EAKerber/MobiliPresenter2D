@@ -210,7 +210,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "afb3912cd516daa3d5af5c786f88cac397e30bd8"
+          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
         },
         "commandToken": "access-confirmation-copy.test.mjs"
       },
@@ -647,7 +647,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "afb3912cd516daa3d5af5c786f88cac397e30bd8"
+          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
         },
         "commandToken": "ui-copy-contract.test.mjs"
       },
@@ -670,7 +670,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "afb3912cd516daa3d5af5c786f88cac397e30bd8"
+          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
         },
         "commandToken": "technical-drawings-copy.test.cjs"
       },
@@ -1479,7 +1479,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "afb3912cd516daa3d5af5c786f88cac397e30bd8"
+          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
         }
       ],
       "state": "unknown",
@@ -2073,7 +2073,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "afb3912cd516daa3d5af5c786f88cac397e30bd8"
+          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
         }
       ],
       "state": "partial",
@@ -2339,7 +2339,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "afb3912cd516daa3d5af5c786f88cac397e30bd8"
+          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
         },
         {
           "path": ".github/actions/setup-headless-chromium/action.yml",
@@ -2409,7 +2409,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "afb3912cd516daa3d5af5c786f88cac397e30bd8"
+          "blobSha": "221d5d72d3c045b769f1a4425cdaf6001d8e330d"
         },
         {
           "path": ".github/workflows/stone-browser.yml",
@@ -2476,6 +2476,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Cross-consumer literal copy fallback validation and ARC-13 workflow wiring.","previousPins":{".github/workflows/arc13-inventory-integrity.yml":"afb3912cd516daa3d5af5c786f88cac397e30bd8"},"currentPins":{".github/workflows/arc13-inventory-integrity.yml":"221d5d72d3c045b769f1a4425cdaf6001d8e330d"},"validation":"Consumer copy and drawing/configurator behavior tests pass locally; exact-head gates required."},
     {"scope":"Core script ordering checks require both script references; revalidate the pinned test source.","previousPins":{"app/tools/test-core.js":"24a19abc49e9dc5549fae95f83cb4a15d3a2b153"},"currentPins":{"app/tools/test-core.js":"285eb9fa9345f6e65bcf430fc537e7139641dc69"},"validation":"Core suite passes with versioned assets in an isolated copy; exact-head gates required."},
     {"scope":"V5 conditional-write crosswalk and Configurator title review validation; revalidate affected workflows.","previousPins":{".github/workflows/arc13-inventory-integrity.yml":"b7877833ad56a2d95115247beae53cded2651e8e",".github/workflows/development-test-impact-plan.yml":"50312be70f94e2642f99a1010464d81f8aa7dda0"},"currentPins":{".github/workflows/arc13-inventory-integrity.yml":"afb3912cd516daa3d5af5c786f88cac397e30bd8",".github/workflows/development-test-impact-plan.yml":"29fb2df3701983f6b41985b225448be5d3dc00d2"},"validation":"V5 CAS, selector and all 15 reviewed overlay validations pass locally; exact-head gates required."},
     {"scope":"Access boundary assertion crosswalk and reachable CI contract; revalidate current test and workflow pins.","previousPins":{".github/workflows/development-test-impact-plan.yml":"2ed8d10c1fb3c2a10424fc477b773011649e3bf2"},"currentPins":{".github/workflows/development-test-impact-plan.yml":"50312be70f94e2642f99a1010464d81f8aa7dda0"},"validation":"Local access boundary and impact selector tests pass; exact-head gates required."},

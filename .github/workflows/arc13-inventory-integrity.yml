@@ -63,6 +63,7 @@ on:
       - 'tests/configurator-static-copy.test.cjs'
       - 'tests/ui-theme-contract.cjs'
       - 'tests/technical-drawings-copy.test.cjs'
+      - 'tests/ui-copy-consumer-contract.test.cjs'
       - '.github/workflows/arc13-inventory-integrity.yml'
   push:
     branches: [main, development]
@@ -125,6 +126,7 @@ on:
       - 'tests/configurator-static-copy.test.cjs'
       - 'tests/ui-theme-contract.cjs'
       - 'tests/technical-drawings-copy.test.cjs'
+      - 'tests/ui-copy-consumer-contract.test.cjs'
       - '.github/workflows/arc13-inventory-integrity.yml'
 
 permissions:
@@ -159,7 +161,7 @@ jobs:
       - name: Verify catalog-backed theme and menu labels
         run: node tests/ui-theme-contract.cjs
       - name: Verify shared technical drawing descriptions and fallback
-        run: node --test tests/technical-drawings-copy.test.cjs
+        run: node --test tests/technical-drawings-copy.test.cjs tests/ui-copy-consumer-contract.test.cjs
       - name: Verify primary page source authority and compiler output
         run: node --test tests/arc03c-source-authority.test.mjs
       - name: Confirm the generated report remains tracked
