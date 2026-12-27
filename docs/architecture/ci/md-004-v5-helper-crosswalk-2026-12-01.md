@@ -148,3 +148,11 @@ The public-routing-before-clerk workflow remains unchanged because its job expli
 Uma leitura de 400 runs recentes encontrou 10 grupos repetidos por workflow, SHA e evento. Essa amostra inclui eventos de revisão e edição e não prova redundância ou economia faturada. O gate de roteamento depende do estado de revisão para executar o browser, portanto esse trigger foi preservado.
 
 A revisão dos filtros encontrou um desvio concreto. A alteração de tests/public-pages-smoke.cjs acionava o PR, mas não o push em main, embora o passo estático verifique sua sintaxe. O filtro foi alinhado e o contrato local passou a exigir paridade dos caminhos entre os dois eventos. A cobertura hospedada continua exclusiva de PR pronto para main.
+
+### Baseline ARC-15 localizada e reconciliada
+
+A autoridade histórica está no Design System em `ed658c7735becabd66c7da2ebc934e2f78fdbeb9`. O crosswalk `docs/architecture/MD004_WORKFLOW_CROSSWALK_2026-11-20.md` tem blob `6ed0d1f3cfba809a44e5f6a3c50ec8de8b3c2a2d`. O inventário de comandos `docs/architecture/ARC15_VERIFICATION_INVENTORY_2026-11-15.md` tem blob `072dc17fd182c16d128b616fa2b1ac7f2ba96609`.
+
+A leitura Git da baseline Product `dc066f55619824626ea4752ecc0bafc67f9d9110` confirmou 21/21 nomes de workflows na tabela de eventos, comandos, fixtures e garantias do crosswalk. O 22º nome é o delta posterior UX-04. O `app/package.json` dessa mesma ref contém 21 comandos em `scripts.test`, todos presentes na matriz de risco e âncoras do inventário ARC-15. Nenhum comando adicional na matriz histórica.
+
+A obrigação MD-004 cobre a auditoria dessa baseline. A comparação de runs atuais, a revisão de sobreposição semântica e os gates novos continuam úteis, mas os resultados históricos não certificam execução no head atual ou economia de minutos. Os gates permanecem ativos.

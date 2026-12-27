@@ -678,12 +678,12 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {"source":"Product PRs #1432/#1433; Netlify production 6b30a02dec12eda141c7bb2d","sha":"ca6bd05923d438762f0b305c62db34bd9cd57498","detail":"Selective CI correction integrated and production READY. NAV-005 removes readiness-only reruns and cancels superseded PR runs; ARC-13 cancels superseded PR runs while retaining push validation. Exact-head browser and inventory gates passed. Actual billed savings remain unmeasured."},
         {"source":"Product PR #1431; GitHub Actions runs 52059356520, 52059364303, 52059356539, 52059364327","sha":"892d91be4c64bc8032eda1f3eecd1960dd6737bb","detail":"Read-only same-head comparison: ARC-13 ran twice (inventory jobs 17s and 11s); NAV-005 had one cancelled run and one successful browser job of 181s. Event cause and removable cost are not established by timing alone. Candidate removes readiness-only NAV-005 reruns and cancels superseded PR runs; push validation remains intact."},
@@ -774,9 +774,10 @@
           "sha": "8eb50cd73660f3142fb676d94d9e8d2b71bec318",
           "detail": "Four revision-based workflows no longer repeat on ready_for_review. Opening, reopening, synchronization and push retain their suites. The ARC13 same-head duplicate was observed in runs 52006171092 and 52006189832. The public-routing workflow retains readiness because it explicitly checks draft state. Four local trigger assertions passed; overall cost savings and MD-004 closure remain unproven."
         },
-        {"source":".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs","sha":"896eeab5a4bca472b841b3d12af99f17399362b1","detail":"Paridade dos caminhos locais do gate de roteamento público para PR e push em main, incluindo a verificação sintática do smoke. Dois testes de contrato locais passaram. O browser continua restrito ao PR pronto para main; a auditoria de todos os workflows permanece parcial."}
+        {"source":".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs","sha":"896eeab5a4bca472b841b3d12af99f17399362b1","detail":"Paridade dos caminhos locais do gate de roteamento público para PR e push em main, incluindo a verificação sintática do smoke. Dois testes de contrato locais passaram. O browser continua restrito ao PR pronto para main; a auditoria de todos os workflows permanece parcial."},
+        {"source":"docs/architecture/ci/md-004-v5-helper-crosswalk-2026-12-01.md","sha":"497f59cca1ae19089181f6ccf3b8a23b078799e6","detail":"Baseline ARC-15 localizada no Design System. A árvore histórica do Produto confirmou 21/21 workflows e o scripts.test confirmou 21/21 comandos na matriz de risco. Garantias e eventos estão no crosswalk pinado. A execução atual e os custos permanecem separados."}
       ],
-      "nextAction": "Continue workflow-to-command, fixture, assertion, contract and risk mapping. The summary pricing clean-build gap is covered by the candidate; retain unknown historical missing runs and compare observed duration and stability before consolidating gates."
+      "nextAction": "DoD atendido no escopo registrado. Reabrir se a autoridade ou o contrato material mudar."
     },
     {
       "order": 8,
@@ -2571,11 +2572,11 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
+      "development": "done",
+      "main": "not_applicable",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {"source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md", "sha": "46cc193495a4570f3465a61977c0c92e03a068da", "detail": "M2D snapshot fa58094dbfe4213aa8b3804820c5c4eac9e33453f3e1b96d8b0b977b030c9dd8 e contexto GIT-003/004/005 consultados. O recorte #1447/#1449 mantém catálogo, consumidor, cache e testes juntos. #1448 é independente do runtime. O grafo completo permanece parcial."},
@@ -2593,9 +2594,10 @@
           "source": "tools/m2d_ops/pilot-v5-notes.json; tools/m2d_ops/tests/test_ops.py",
           "sha": "2e6c286674d7a2be46aeeaf7825a1da1296f7e6a",
           "detail": "O grafo consultivo agora declara as dependências formais GIT-003/004 → GIT-005 → GIT-006. A validação M2D no snapshot f6733128 confirmou 125 IDs, pin do plano e ausência de ciclos ou arestas inválidas. As fatias locais independentes permanecem revisáveis. A classificação integral de divergência ainda está parcial."
-        }
+        },
+        {"source":"docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md","sha":"f4cd4fdbbe16d65aa43b8ae4028027bd632709ff","detail":"Grafo existente validado pelo M2D sem ciclos ou arestas inválidas. Caminho de integração integral e recortes independentes demonstrados pelas PRs #1448–#1451. A classificação de cada diferença permanece em GIT-003."}
       ],
-      "nextAction": "Use existing graph on relevant real dependencies; complete the critical-path and independent-package dispositions from GIT-003/004. No new graph engine or mechanical per-PR bookkeeping."
+      "nextAction": "DoD atendido no escopo registrado. Reabrir se a autoridade ou o contrato material mudar."
     },
     {
       "order": 28,
