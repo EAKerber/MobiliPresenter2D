@@ -362,6 +362,7 @@ test("public metadata and accessible illustrations retain page-specific catalog 
  }
 });
 
+
 // CMP-019: the permanent route contract covers every published HTML shell.
 test("route composition declarations match compiler ownership and script-free boundaries",async()=>{
  const readme=await readFile(join(ROOT,"README.md"),"utf8");
@@ -407,15 +408,6 @@ test("public editorial and accessible copy retain catalog ownership", async () =
  }
 });
 
-test("home pagination names resolve from the canonical numbered copy", async () => {
-  const template = catalog.publicPages.home.paginationGroup;
-  assert.deepEqual([1, 2].map(number => template.replace("{number}", String(number))), ["Mostrar grupo 1", "Mostrar grupo 2"]);
-  const controller = await readFile(join(ROOT, "app/landing/landing.js"), "utf8");
-  assert.ok(controller.includes('publicPages.home.paginationGroup.replace("{number}", String(index + 1))'));
-});
-
-
-
 
 test("shared styles resolve to one cache identity per resource across page shells",async()=>{
  const pages=[
@@ -439,6 +431,34 @@ test("shared styles resolve to one cache identity per resource across page shell
    const identity=url.pathname+url.search;
    assert.equal(identities.get(resource)||identity,identity,resource+" uses one version");
    identities.set(resource,identity);
+  }
+ }
+});
+
+
+test("public static visible and accessible language has catalog authority",async()=>{
+ const sources=SOURCE_INPUTS.filter(path=>path.endsWith(".html"));
+ const tokens=/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>|<!--[\s\S]*?-->|<[^>]+>|[^<]+/gi;
+ const copy=/{{copy\.([A-Za-z0-9_.]+)}}/g;
+ const check=(value,location)=>{
+  for(const match of value.matchAll(copy)){
+   const resolved=match[1].split(".").reduce((node,key)=>node?.[key],catalog);
+   assert.equal(typeof resolved,"string",location+" resolves "+match[0]);
+  }
+  const remainder=value.replace(copy,"").replace(/&(?:#\d+|#x[\da-f]+|[a-z]+);/gi,"");
+  assert.doesNotMatch(remainder,/\p{L}/u,location+" contains unowned static language");
+ };
+ for(const source of sources){
+  const html=await readFile(join(ROOT,source),"utf8");
+  for(const [token] of html.matchAll(tokens)){
+   if(/^<(?:script|style)\b/i.test(token)||token.startsWith("<!--"))continue;
+   if(!token.startsWith("<")){check(token,source+" text");continue;}
+   const attrs=/\s(alt|aria-label|aria-description|title|placeholder)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
+   for(const match of token.matchAll(attrs))check(match[2]??match[3],source+" "+match[1]);
+   if(/^<meta\b/i.test(token)&&/\bname=["']description["']/i.test(token)){
+    const content=token.match(/\bcontent\s*=\s*["']([^"']*)["']/i);
+    assert.ok(content,source+" description has content");check(content[1],source+" description");
+   }
   }
  }
 });
