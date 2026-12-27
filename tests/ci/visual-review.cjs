@@ -20,7 +20,9 @@ function createVisualReview(browser, output, enabled, dataSource) {
         theme: document.documentElement.dataset.theme || null,
         reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches};
     });
-    await page.screenshot({path: path.join(output, name), fullPage: true, animations: "disabled"});
+    // Revealed password fields retain their autocomplete identity even when type is text.
+    const sensitive = page.locator('input[type="password"], input[type="email"], input[type="tel"], input[autocomplete*="password" i], input[autocomplete="email" i], textarea, [contenteditable="true"], [data-sensitive]');
+    await page.screenshot({path: path.join(output, name), fullPage: true, animations: "disabled", mask: [sensitive]});
     captures.push({name, ...context, contract, fullPage: true, engine: "chromium", browserVersion: browser.version(),
       dataSource, sourceSha: process.env.GITHUB_SHA || null,
       interpretation: "Rendered state only; behavioral assertions and visual approval are separate."});

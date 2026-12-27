@@ -58,6 +58,7 @@ test("requested visual captures record context without replacing approved refere
   const page = {
     evaluate: async () => ({path: "/config/", viewport: {width: 1366, height: 900, dpr: 1},
       theme: "light", reducedMotion: false}),
+    locator: selector => ({selector}),
     screenshot: async options => { calls.push(options); }
   };
   const browser = {version: () => "test-version"};
@@ -73,6 +74,10 @@ test("requested visual captures record context without replacing approved refere
     assert.equal(record.browserVersion, "test-version");
     assert.equal(record.path, "/config/");
     assert.equal(calls.length, 1);
+    assert.equal(calls[0].mask.length, 1);
+    const masked = calls[0].mask[0].selector;
+    for (const selector of ['input[type="password"]', 'input[autocomplete*="password" i]', 'input[type="email"]', "textarea", '[contenteditable="true"]'])
+      assert.ok(masked.includes(selector), selector);
     assert.match(record.interpretation, /approval are separate/);
   } finally {
     fs.rmSync(output, {recursive: true, force: true});
