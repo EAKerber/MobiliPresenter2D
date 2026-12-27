@@ -1882,7 +1882,8 @@
       "source": ".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs",
       "sha": "650df78a43197f5c300d5db4e82258b7d6e4d319",
       "detail": "Os gatilhos de PR e push cobrem as dependências locais transitivas das funções públicas e de configuração, incluindo autorização e persistência V5. O teste percorre imports estáticos e falha com dependência ausente. Três testes passaram localmente e seis omissões foram verificadas por mutação. Outros workflows e readback hospedado permanecem separados."
-    }],
+    },
+        {"source":".github/workflows/development-public-navigation-semantic.yml; tests/ci/nav005-trigger-contract.test.cjs","sha":"b7186c85ace447413d7ab0886ada07f5d8ef25d8","detail":"O gate hospedado de navegação exige a prévia exata quando a PR está pronta e não aguarda uma prévia inexistente em rascunho. ready_for_review dispara a verificação; os testes locais permanecem ativos. Contrato e matriz passaram localmente. O teste hospedado continua pendente de prévia exata."}],
       "nextAction": "Preservar os vínculos de contrato e consumidor, incluindo dependências transitivas do roteamento público. Revisar apenas gatilhos críticos ainda sem vínculo explícito."
     },
     {

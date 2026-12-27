@@ -509,7 +509,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+          "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
         },
         "commandToken": "public-navigation-semantic-browser.mjs"
       },
@@ -555,7 +555,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+          "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
         },
         "commandToken": "ui-theme-focus-token-contract.cjs"
       },
@@ -891,7 +891,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+          "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
         }
       ],
       "state": "partial",
@@ -984,7 +984,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+          "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
         },
         {
           "path": ".github/workflows/arc03c-static-page-build-gate.yml",
@@ -1127,7 +1127,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+          "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
         }
       ],
       "state": "partial",
@@ -1370,7 +1370,7 @@
           "blobSha": "1c6eba9754853d127ad13b9435ba78a0963d41c3"
         }
       ,
-          {"path": ".github/workflows/development-public-navigation-semantic.yml", "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"},
+          {"path": ".github/workflows/development-public-navigation-semantic.yml", "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"},
           {"path": ".github/workflows/development-access-dto-boundary.yml", "blobSha": "977de2cd621156fa2156d442ab44075a9e728431"},
           {"path": ".github/workflows/development-viewer-nav005-semantic.yml", "blobSha": "53c56aa48aefd3ea294feba30a4da3d80297a7f4"},
         {
@@ -1431,7 +1431,7 @@
           ],
           "workflow": {
             "path": ".github/workflows/development-public-navigation-semantic.yml",
-            "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+            "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
           },
           "canonicalDenominator": false
         },
@@ -1640,7 +1640,7 @@
         },
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+          "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
         }
       ],
       "state": "partial",
@@ -2705,6 +2705,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Hosted navigation gate timing for draft and ready PRs.","previousPins":{".github/workflows/development-public-navigation-semantic.yml":"8c24106ccb205746e76690b6f64a33a1994e9ccc"},"currentPins":{".github/workflows/development-public-navigation-semantic.yml":"2ade47da81ce771a77ee8790cd1967b794d8f939"},"validation":"Local trigger and matrix contracts pass after pin refresh; hosted exact-head gate remains required."},
     {"scope":"Viewer recovery test contracts updated after exact-head CI identified stale expectations.","previousPins":{"tests/ci/viewer-price-wire-contract.test.cjs":"80e71d49cf760c19be1515327a22be5a912ff9da","tests/ui-theme-contract.cjs":"191389ae9451378d1274d4abe8fee3ecb534678d"},"currentPins":{"tests/ci/viewer-price-wire-contract.test.cjs":"5e7a05af723c994e5d323626aec9386c340bef6e","tests/ui-theme-contract.cjs":"5f09483c2f30e0abddc82e91c7f961ac346208d6"},"validation":"Localized theme and public wire contracts pass locally; exact-head gates required."},
     {"scope":"Viewer retry, canonical page compilation and failure provenance links.","previousPins":{"architecture/generated/primary-pages.manifest.json":"0e64dec4926c6ae070f30b7aa6df8e6a69422b01","architecture/pages/viewer.page.html":"6e202706ca3af508ac19b3ca3c656c8f88ac3fd7","tests/arc13-residual-consumers.test.cjs":"b13b722350e1bf52222b3c1c835e27d031efe439","tools/arc13/scan-js-sinks.mjs":"c34f75e4b311030f6a4b76885820fab95a5a831f"},"currentPins":{"architecture/generated/primary-pages.manifest.json":"9f27aa28e5272d1d250bfaa7041405f033354d95","architecture/pages/viewer.page.html":"08eb689c1b734c29a4f86c9bf9618209914da550","tests/arc13-residual-consumers.test.cjs":"13e5f7f193593103794daf41cc3cb95bfd4a3882","tools/arc13/scan-js-sinks.mjs":"27eb451df3ab280e957160d866ffb69c0284815d"},"validation":"Chromium retry, source authority and reviewed occurrence contracts pass locally; exact-head gates required."},
     {"scope":"Viewer published-data retry and accessible recovery; revalidate source and consumer contracts.","previousPins":{"app/core/ui-copy.js":"6ba3799c8eec512b0b833d2f61544bcc6a5252c7","app/viewer/index.html":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","app/viewer/viewer.js":"77c0ef92387daf7f16b8431ae18ef06342108ad2","tests/viewer-secondary-header-browser-gate.mjs":"0cf629b56881b2d2bf8d94897ee5da609325f127"},"currentPins":{"app/core/ui-copy.js":"5506aae0defd419fbbb2e95842b08ab1292c0e94","app/viewer/index.html":"3a80330aff6268a135614fb4492e340b61252fdd","app/viewer/viewer.js":"7dc83d1e87733b83e040b38025669738337b8e88","tests/viewer-secondary-header-browser-gate.mjs":"726308453c2dbca8eee38398d84af29b069dcd6d"},"validation":"Chromium recovery and copy contracts pass locally; exact-head gates required."},
