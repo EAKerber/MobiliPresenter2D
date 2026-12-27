@@ -7,7 +7,13 @@ on:
     paths:
       - 'tests/how-accordion-grid-browser-gate.mjs'
       - '.github/workflows/development-accordion-semantic-reconcile.yml'
+      - 'tests/test_visual_evidence_retention.py'
   workflow_dispatch:
+    inputs:
+      publish_review:
+        description: 'Upload visual review images (optional)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -27,6 +33,8 @@ jobs:
         with:
           ref: 1878ae1057ce7c6190e0c8cb08a1f3baadd49463
           path: baseline
+      - name: Check visual evidence retention policy
+        run: python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -53,6 +61,13 @@ jobs:
         if: always()
         with:
           name: accordion-semantic-${{ github.run_id }}
-          path: artifacts/how-accordion/
+          path: artifacts/how-accordion/report.json
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.publish_review
+        with:
+          name: accordion-visual-review-${{ github.run_id }}
+          path: artifacts/how-accordion/*.png
+          if-no-files-found: warn
+          retention-days: 3
