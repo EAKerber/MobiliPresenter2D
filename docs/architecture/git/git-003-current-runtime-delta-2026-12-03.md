@@ -65,3 +65,9 @@ Product main@c2e92047d9b8f02e792e0fffd4ad9d73a19dab12 e development@46cc193495a4
 GIT-005 depende da classificação GIT-003 e das intenções GIT-004. GIT-006 usa a fronteira resultante. As correções #1447 e #1449 exigem catálogo, consumidor Admin, cache e contratos juntos. A revisão documental #1448 é independente do runtime e não autoriza promoção integral. O snapshot M2D fa58094dbfe4213aa8b3804820c5c4eac9e33453f3e1b96d8b0b977b030c9dd8 mantém a distinção entre afinidade e dependência.
 
 As diferenças restantes de workflows, testes, ferramentas, documentação e artefatos de revisão continuam sujeitas à classificação por contrato. Não há autorização para merge de árvore inteira.
+
+### Dependências operacionais e caminho crítico
+
+O grafo existente em `tools/m2d_ops/pilot-v5-notes.json` declara GIT-003 após GIT-001/002, GIT-004 após GIT-001, GIT-005 após GIT-003/004 e GIT-006 após GIT-005. O caminho crítico para concluir a reconciliação da divergência passa pela classificação das diferenças materiais e pelas intenções das PRs, seguido da definição da unidade mínima. As arestas não bloqueiam a revisão e integração seletiva de recortes independentes com origem e gate próprios.
+
+As PRs #1448 e #1449 demonstram recortes independentes de rastreabilidade e do fallback de preços. A #1450 reuniu a classificação de divergência e os contratos de governança. A #1451 corrigiu o filtro de um gate sem alterar o runtime. A pendência de classificação integral em GIT-003 continua explícita. O M2D validou 125 IDs, pin do plano, ausência de arestas inválidas e de ciclos no snapshot de development `31ea80befc5dc0924652ec32ee3c5d967edfd36c`. O grafo é consultivo e não autoriza merge de árvore.
