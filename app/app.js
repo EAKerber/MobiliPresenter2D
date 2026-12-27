@@ -1222,7 +1222,7 @@
     ];
     let currentPage = Math.min(detailPageByEntity.get(entity.id) || 0, pages.length - 1);
     let isTransitioning = false;
-    const isReducedMotion = global.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const motionPreference = shouldReduceMotion;
     const isCollapsed = detailViewsCollapsedByEntity.has(entity.id);
     const navigation = document.createElement("div");
     navigation.className = "module-detail__carousel-navigation";
@@ -1251,16 +1251,16 @@
       clearDetailCarouselTimer();
     };
     const startAutoCycle = () => {
-      if (isReducedMotion || detailInteractionByEntity.has(entity.id) || pages.length < 2 || detailViewsCollapsedByEntity.has(entity.id)) return;
-      detailCarouselTimer = global.setInterval(() => renderPage((currentPage + 1) % pages.length, false), 7000);
+      if (motionPreference() || detailInteractionByEntity.has(entity.id) || pages.length < 2 || detailViewsCollapsedByEntity.has(entity.id)) return;
+      detailCarouselTimer = global.setInterval(() => motionPreference() ? clearDetailCarouselTimer() : renderPage((currentPage + 1) % pages.length, false), 7000);
     };
 
     const renderPage = (nextPage, interacted) => {
       if (interacted) stopAutoCycle();
       if (isTransitioning || nextPage === currentPage) return;
       isTransitioning = true;
-      stage.classList.add("is-fading");
-      detailCarouselTransitionTimer = global.setTimeout(() => {
+      stage.classList.toggle("is-fading", !motionPreference());
+      detailCarouselTransitionTimer = scheduleDetailPage(() => {
         detailCarouselTransitionTimer = null;
         currentPage = nextPage;
         detailPageByEntity.set(entity.id, currentPage);
@@ -1273,7 +1273,7 @@
         updateNavigationLabels();
         stage.classList.remove("is-fading");
         isTransitioning = false;
-      }, 180);
+      });
     };
 
     pages.forEach((page, index) => {
@@ -2919,6 +2919,14 @@
     const names = estimate.moduleEstimates.filter(({ estimate: item }) => item.localCents).map(({ item }) => item.title);
     appendPriceBreakdownRow(composition, uiCopy("configurator.summary.localAdjustments", "Adicionais locais"), "+" + formatCurrency(estimate.breakdown.localCents),
       formatDetailCopy(uiCopy("configurator.summary.localAdjustmentDetail", "Incluídos em: {names}."), { names: names.join(", ") }));
+  }
+
+  function scheduleDetailPage(finishPage) {
+    if (shouldReduceMotion()) {
+      finishPage();
+      return null;
+    }
+    return global.setTimeout(finishPage, 180);
   }
 
 })(window);
