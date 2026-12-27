@@ -11,6 +11,7 @@ on:
       - 'tests/ci/config-target-preflight.cjs'
       - 'tests/home-hero-phone-geometry-browser.cjs'
       - 'tests/exposed-sides-glass.cjs'
+      - 'tests/ci/visual-review.cjs'
       - 'tests/ui-theme-browser.cjs'
       - 'tests/css-03-module-number-browser.cjs'
       - '.github/workflows/mobile-browser.yml'
@@ -31,6 +32,7 @@ on:
       - 'tests/ci/config-target-preflight.cjs'
       - 'tests/home-hero-phone-geometry-browser.cjs'
       - 'tests/exposed-sides-glass.cjs'
+      - 'tests/ci/visual-review.cjs'
       - 'tests/ui-theme-browser.cjs'
       - 'tests/css-03-module-number-browser.cjs'
       - '.github/workflows/mobile-browser.yml'
@@ -103,6 +105,7 @@ jobs:
         if: ${{ !inputs.target_url }}
         env:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
+          M2D_CAPTURE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: EXPOSED_SIDES_GLASS_URL="$MOBILE_INTERACTIONS_URL" node tests/exposed-sides-glass.cjs /tmp/glass-occlusion-review
       - name: Save structured review results (automatic success)
         if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
@@ -125,7 +128,7 @@ jobs:
             /tmp/mobile-browser-review
             /tmp/glass-occlusion-review
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3
 
       - name: Stop local Buyer V5 fixture
         if: always()

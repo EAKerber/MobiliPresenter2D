@@ -5118,8 +5118,13 @@
       "source": "tests/viewer-overview-editorial-browser-gate.mjs; .github/workflows/ux-auth-viewer-integration-gate.yml; tests/test_visual_evidence_retention.py",
       "sha": "438f7c503a840634cca65491a71c0f6f371260c4",
       "detail": "O gate histórico do Viewer deixa de gravar e enviar PNGs por padrão. Revisão explícita conserva imagens por três dias e registra contexto e SHA da base histórica. A fixture deixou de enviar descrição vazia inválida. Chromium local verificou 16 cenários com e sem revisão; imagens temporárias descartadas."
+    },
+    {
+      "source": "tests/exposed-sides-glass.cjs; tests/css-03-module-number-browser.cjs; tests/test_visual_evidence_retention.py",
+      "sha": "e6e9fe7895c40cca32355fe0e5d9c6a0ad426501",
+      "detail": "Local Chromium verified the 256-case glass model and four rendered states with zero automatic images and four opt-in masked images with context. CSS module-number crops now require explicit review. Temporary images were discarded; no visual approval is claimed."
     }],
-      "nextAction": "Aplicar a política aos consumidores visuais ainda sem contexto reproduzível. Manter capturas opt-in e referências aprovadas estáveis."
+      "nextAction": "Apply the policy to remaining visual consumers without reproducible context. Glass and module-number image crops now require explicit review; preserve approved references."
     },
     {
       "order": 71,
