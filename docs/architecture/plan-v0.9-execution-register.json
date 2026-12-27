@@ -2800,13 +2800,14 @@
       "chapter": "IV",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "development": "done",
+      "main": "not_applicable",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+          {"source":"docs/architecture/cmp-001-component-inventory.json; tests/cmp001-component-inventory.test.mjs","sha":"eecedf01c98e699d12a6eb6bb21ece3172a045f7","detail":"Mapa operacional atualizado ao snapshot 120fcdac64c8827a0d401c3684a2544bf92eef65. Oito shells, 103 fontes e 22 famílias têm owner técnico, consumidores, estado, variantes, risco e testes. Botões de rotas distintas mantêm autoridades próprias. Quatro testes estruturais passaram. A atribuição nominal e a aprovação visual seguem separadas."},
         {
           "source": "CMP-001 scene/hotspot subinventory in docs/architecture/cmp-001-scene-subinventory-2026-11-26.md",
           "sha": "e31b56d2cd8ad270b6f4cd962cf2919a2961e856",
@@ -2823,7 +2824,7 @@
           "detail": "Inventário operacional ancorado na árvore analisada com oito shells e 22 famílias priorizadas. Registra fontes, CSS e scripts em ordem, owners técnicos, estado, variantes, eventos, textos, limites de autenticação e projeção V5, testes e ordem de migração. Teste focado valida blobs, caminhos, carregamento e relações. Owners humanos não foram identificados. Exemplos de DOM e eventos são representativos, e não prova de todos os estados em runtime."
         }
       ],
-      "nextAction": "Revisar a atribuição humana dos owners quando houver fonte autorizada. Preservar o inventário técnico e revalidar apenas componentes ou shells alterados. Provas de runtime e aprovação visual seguem nos IDs de cada família."
+      "nextAction": "Preservar o mapa técnico dos componentes e revalidar famílias alteradas. A atribuição nominal e a homologação visual permanecem nos processos próprios."
     },
     {
       "order": 35,

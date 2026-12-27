@@ -73,3 +73,15 @@ test("CMP-001 records stylesheet and script loading order for each route shell",
     assert.deepEqual(scripts, shell.scripts, shell.route + " scripts");
   }
 });
+
+test("CMP-001 preserves the distinct authority of similarly styled actions", () => {
+  const buttons = inventory.components.find(component => component.id === "button-families");
+  assert.equal(buttons.classification, "homonym");
+  const config = readFileSync("app/config/index.html", "utf8");
+  const admin = readFileSync("app/admin.html", "utf8");
+  const scene = readFileSync("app/core/scene-component.js", "utf8");
+  assert.match(config, /id="nextStepButton"[^>]*class="button button--primary"/);
+  assert.match(admin, /id="saveButton"[^>]*data-admin-publication-copy="actions.publishConfiguration"/);
+  assert.match(scene, /keydown/);
+  assert.deepEqual(buttons.consumers, ["/config/", "/admin", "/viewer/"]);
+});
