@@ -552,11 +552,6 @@
       "source": "netlify/functions/access-grants.mjs; tests/ci/access-surface-boundaries.test.mjs",
       "sha": "dac8bac2f57d5e780841622b1bdd35ad842aa869",
       "detail": "Uma emissão com recibo inconsistente e ID confirmado tenta revogar somente o grant gerado. Falhas de revogação são registradas sem envio de email. Testes locais cobrem ID diferente e falha de rollback. Identidade e entrega hospedadas permanecem separadas."
-    },
-    {
-      "source": "app/landing/landing.css; architecture/pages/root.page.html; tests/home-hero-phone-geometry-browser.cjs",
-      "sha": "b8c24ab73b18d0516b683f44e38b307e26596521",
-      "detail": "O movimento reduzido na Home mantém CTA, cartões e detalhe de ambiente estacionários. Chromium local com CSS real e DOM sintético verificou movimento normal e reduzido. O gate de página completa permanece separado."
     }],
       "nextAction": "Preservar os pins e a validação dos consumidores reais. Continuar apenas os vínculos e provas hospedadas ainda pendentes."
     },
@@ -2184,6 +2179,11 @@
       "source": "tools/ci/tst-002-shared-scene-crosswalk.json; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
       "sha": "e84f75ab0b66735c84d943c795339f7940830494",
       "detail": "Quatro asserções da cena foram ligadas ao comando e aos filtros reais do gate Viewer. Contratos locais de ligação passaram. A matriz permanece parcial e a execução hospedada exige evidência no SHA exato."
+    },
+    {
+      "source": ".github/workflows/mobile-browser.yml; tests/ci/browser-setup-contract.test.cjs",
+      "sha": "01858fb6b2e32cf08f01ae958cc87e379447b928",
+      "detail": "O gate móvel reage a alterações nas fontes canônicas da Home e de Como funciona em push e PR. O teste confirma os dois gatilhos e a execução do contrato de geometria. Onze testes locais passaram."
     }],
       "nextAction": "Preserve private-navigation and readiness trigger coverage. Revalidate remaining critical workflow imports and target-specific paths."
     },
@@ -3952,6 +3952,26 @@
       "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1490",
       "sha": "78148483d039085c6703dd1ff123d0f92040acbf",
       "detail": "A promoção seletiva integrou os nomes acessíveis dos controles iniciais do Admin e removeu o anúncio integral redundante da ficha do Viewer. Head 671f67bd passou os gates técnicos. O deploy publicado permanece no SHA ebeecf1473166dd1c29a57540785cbc2060de2e2; a integração usou skip netlify e não comprova publicação ou leitor de tela. Os demais estados e consumidores permanecem em revisão."
+    },
+    {
+      "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/ci/admin-static-copy.test.cjs",
+      "sha": "c694a888c5b7642b9fa41431e3704cc2907bdabe",
+      "detail": "Os paginadores do Admin preservam os botões e o estado anunciado. Quando o controle focado fica desabilitado no limite, o foco passa à ação disponível. O paginador interno restaura o foco após reconstruir o cartão. Chromium local, contratos estáticos e teste central passaram com dados sintéticos. Revisão humana e publicação seguem separadas."
+    },
+    {
+      "source": "tools/arc13/scan-js-sinks.mjs; architecture/arc13/ui-text-candidates.json; tests/arc13-source-authority.test.cjs",
+      "sha": "e1872c7a29d56492681e41085df3399ec143651d",
+      "detail": "O inventário foi regenerado após a mudança dos paginadores. As referências de consumidores e as disposições revisadas do Admin foram remapeadas aos mesmos usos, com hashes atuais. O teste de autoridade e os validadores das revisões passaram. As novas ocorrências geradas permanecem sem classificação."
+    },
+    {
+      "source": "tests/arc13-residual-consumers.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
+      "sha": "f84dd233065f3fea3f75f771e84ec54aaeba430a",
+      "detail": "Os dois vínculos aria-describedby dos paginadores foram revisados como referências de elementos. O contrato de cobertura do inventário e os vínculos de falha do Admin passaram localmente."
+    },
+    {
+      "source": "app/app.js; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
+      "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
+      "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
     }],
       "nextAction": "Preservar os nomes acessíveis integrados em main pela #1490. Revisar os demais estados por contexto e validar o comportamento assistivo humano."
     },
@@ -4008,15 +4028,12 @@
       "detail": "A promoção seletiva levou à main a correção de movimento reduzido dos controles do Configurador, com o teste de navegador correspondente. Os gates do head b84d8911 passaram. O merge usou skip netlify; a publicação permanece separada e a validação assistiva humana continua pendente."
     },
     {
-      "source": "app/landing/landing.css; architecture/pages/root.page.html; tests/home-hero-phone-geometry-browser.cjs",
-      "sha": "b8c24ab73b18d0516b683f44e38b307e26596521",
-      "detail": "O movimento reduzido na Home mantém CTA, cartões e detalhe de ambiente estacionários. Chromium local com CSS real e DOM sintético verificou movimento normal e reduzido. O gate de página completa permanece separado."
+      "source": "app/app.js; tests/mobile-pip-main-browser.cjs; app/config/index.html",
+      "sha": "01858fb6b2e32cf08f01ae958cc87e379447b928",
+      "detail": "O carrossel respeita a preferência atual de movimento reduzido ao trocar páginas, sem fade ou espera. A rotação automática para quando a preferência muda. Chromium local passou a suíte móvel com fixture V5 sintética e 23 recursos verificados contra os blobs da revisão; publicação e revisão assistiva permanecem separadas."
     },
-    {
-      "source": "architecture/pages/about.page.html; architecture/pages/how-it-works.page.html; architecture/generated/primary-pages.manifest.json",
-      "sha": "6a8b3436e74154c9138c979fb5a091e3b8d3e579",
-      "detail": "Os gates detectaram versões distintas do CSS compartilhado. As quatro páginas usam agora a mesma versão e o manifesto foi regenerado. pages:check passou localmente."
-    }],
+        {"source":"app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs","sha":"80d2d3c7805896e56c5d3155d3e0acdc8b5be964","detail":"No estado de movimento reduzido, o botão do hero e os controles de ambientes preservam posição e seleção. Chromium local validou hover, seleção e ciclo da página; o movimento normal permanece. Revisão assistiva humana e publicação seguem separadas."},
+        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."}],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
     {
@@ -4865,6 +4882,16 @@
       "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1490",
       "sha": "78148483d039085c6703dd1ff123d0f92040acbf",
       "detail": "A promoção seletiva integrou os nomes acessíveis dos controles iniciais do Admin e removeu o anúncio integral redundante da ficha do Viewer. Head 671f67bd passou os gates técnicos. O deploy publicado permanece no SHA ebeecf1473166dd1c29a57540785cbc2060de2e2; a integração usou skip netlify e não comprova publicação ou leitor de tela. Os demais estados e consumidores permanecem em revisão."
+    },
+    {
+      "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/ci/admin-static-copy.test.cjs",
+      "sha": "c694a888c5b7642b9fa41431e3704cc2907bdabe",
+      "detail": "Os paginadores do Admin preservam os botões e o estado anunciado. Quando o controle focado fica desabilitado no limite, o foco passa à ação disponível. O paginador interno restaura o foco após reconstruir o cartão. Chromium local, contratos estáticos e teste central passaram com dados sintéticos. Revisão humana e publicação seguem separadas."
+    },
+    {
+      "source": "app/app.js; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
+      "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
+      "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
     }],
       "nextAction": "Preservar o feedback seletivo do Viewer integrado pela #1490. Revalidar os demais consumidores por finalidade e urgência; revisão assistiva humana permanece separada."
     },
@@ -5481,10 +5508,17 @@
       "detail": "A promoção seletiva levou à main a correção de movimento reduzido dos controles do Configurador, com o teste de navegador correspondente. Os gates do head b84d8911 passaram. O merge usou skip netlify; a publicação permanece separada e a validação assistiva humana continua pendente."
     },
     {
-      "source": "app/landing/landing.css; architecture/pages/root.page.html; tests/home-hero-phone-geometry-browser.cjs",
-      "sha": "b8c24ab73b18d0516b683f44e38b307e26596521",
-      "detail": "O movimento reduzido na Home mantém CTA, cartões e detalhe de ambiente estacionários. Chromium local com CSS real e DOM sintético verificou movimento normal e reduzido. O gate de página completa permanece separado."
-    }],
+      "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/ci/admin-static-copy.test.cjs",
+      "sha": "c694a888c5b7642b9fa41431e3704cc2907bdabe",
+      "detail": "Os paginadores do Admin preservam os botões e o estado anunciado. Quando o controle focado fica desabilitado no limite, o foco passa à ação disponível. O paginador interno restaura o foco após reconstruir o cartão. Chromium local, contratos estáticos e teste central passaram com dados sintéticos. Revisão humana e publicação seguem separadas."
+    },
+    {
+      "source": "app/app.js; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
+      "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
+      "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
+    },
+        {"source":"app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs","sha":"80d2d3c7805896e56c5d3155d3e0acdc8b5be964","detail":"No estado de movimento reduzido, o botão do hero e os controles de ambientes preservam posição e seleção. Chromium local validou hover, seleção e ciclo da página; o movimento normal permanece. Revisão assistiva humana e publicação seguem separadas."},
+        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."}],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },
     {
@@ -8149,6 +8183,16 @@
       "source": "tests/configurator-copy-contract.test.cjs; tests/mobile-pip-main-browser.cjs",
       "sha": "7c2f4ef1e00dc7bfd5d0226acec30f18773af932",
       "detail": "O recorte local verifica os quatro rótulos compactos canônicos e preserva o texto autoral da etapa customizada. No Chromium com V5 sintético, o ciclo real da mini-cena cobre os três tamanhos e o retorno à opacidade, com anúncios do catálogo, limite do dock e configuração preservada. Os 27 testes de cópia passaram. Não comprova leitor de tela ou publicação hospedada."
+    },
+    {
+      "source": "tools/arc13/scan-js-sinks.mjs; architecture/arc13/ui-text-candidates.json; tests/arc13-source-authority.test.cjs",
+      "sha": "e1872c7a29d56492681e41085df3399ec143651d",
+      "detail": "O inventário foi regenerado após a mudança dos paginadores. As referências de consumidores e as disposições revisadas do Admin foram remapeadas aos mesmos usos, com hashes atuais. O teste de autoridade e os validadores das revisões passaram. As novas ocorrências geradas permanecem sem classificação."
+    },
+    {
+      "source": "tests/arc13-residual-consumers.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
+      "sha": "f84dd233065f3fea3f75f771e84ec54aaeba430a",
+      "detail": "Os dois vínculos aria-describedby dos paginadores foram revisados como referências de elementos. O contrato de cobertura do inventário e os vínculos de falha do Admin passaram localmente."
     }],
       "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
@@ -8832,6 +8876,16 @@
       "source": "tests/configurator-copy-contract.test.cjs; tests/mobile-pip-main-browser.cjs",
       "sha": "7c2f4ef1e00dc7bfd5d0226acec30f18773af932",
       "detail": "O recorte local verifica os quatro rótulos compactos canônicos e preserva o texto autoral da etapa customizada. No Chromium com V5 sintético, o ciclo real da mini-cena cobre os três tamanhos e o retorno à opacidade, com anúncios do catálogo, limite do dock e configuração preservada. Os 27 testes de cópia passaram. Não comprova leitor de tela ou publicação hospedada."
+    },
+    {
+      "source": "tools/arc13/scan-js-sinks.mjs; architecture/arc13/ui-text-candidates.json; tests/arc13-source-authority.test.cjs",
+      "sha": "e1872c7a29d56492681e41085df3399ec143651d",
+      "detail": "O inventário foi regenerado após a mudança dos paginadores. As referências de consumidores e as disposições revisadas do Admin foram remapeadas aos mesmos usos, com hashes atuais. O teste de autoridade e os validadores das revisões passaram. As novas ocorrências geradas permanecem sem classificação."
+    },
+    {
+      "source": "tests/arc13-residual-consumers.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
+      "sha": "f84dd233065f3fea3f75f771e84ec54aaeba430a",
+      "detail": "Os dois vínculos aria-describedby dos paginadores foram revisados como referências de elementos. O contrato de cobertura do inventário e os vínculos de falha do Admin passaram localmente."
     }],
       "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
@@ -10025,8 +10079,13 @@
           "sha": "4a26d15c1a21c993d432a136e7f5455ea974d3fc",
           "detail": "The consolidated appendix index now links to the four actual A–D anchors. The original eight source files are identified by SHA-256 in Annex C; their byte-preservation has not been independently verified."
         }
-      ],
-      "nextAction": "Locate the eight original files or the literal preservation copy named in Annex C; verify hashes and editorial completeness before closing DOC-002."
+      ,
+    {
+      "source": "https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/ed658c7735becabd66c7da2ebc934e2f78fdbeb9/docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md#anexo-c",
+      "sha": "ed658c7735becabd66c7da2ebc934e2f78fdbeb9",
+      "detail": "Busca local em 27/12 por SHA-256 dos oito originais do Anexo C: 1.547 arquivos .txt/.md/.zip de até 5 MB e 2.096 entradas .txt/.md em ZIP nas pastas Downloads, anexos e Desktop. Nenhuma correspondência. A preservação literal exige os originais."
+    }],
+      "nextAction": "Solicitar os oito originais do Anexo C ou a cópia literal de preservação. A busca local por SHA-256 em Downloads, anexos e Desktop, inclusive textos em ZIP, não encontrou correspondências; conferir os hashes antes de encerrar."
     },
     {
       "order": 125,

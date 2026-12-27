@@ -1003,12 +1003,44 @@ function renderFinishes() {
 
 function renderPager(container, index, pages, onPage) {
   if (!container) return;
-  container.replaceChildren();
-  const previous = document.createElement("button"); previous.type = "button"; previous.className = "button button--secondary"; previous.textContent = paginationCopy.previous; previous.disabled = index <= 0;
-  previous.addEventListener("click", () => onPage(index - 1));
-  const status = document.createElement("span"); status.textContent = `${index + 1} / ${pages}`; status.setAttribute("aria-live", "polite");
-  const next = document.createElement("button"); next.type = "button"; next.className = "button button--secondary"; next.textContent = paginationCopy.next; next.disabled = index >= pages - 1;
-  next.addEventListener("click", () => onPage(index + 1)); container.append(previous, status, next);
+  let previous = container.querySelector('[data-pager-action="previous"]');
+  let status = container.querySelector("[data-pager-status]");
+  let next = container.querySelector('[data-pager-action="next"]');
+  if (!previous || !status || !next) {
+    previous = document.createElement("button");
+    previous.type = "button"; previous.className = "button button--secondary";
+    previous.dataset.pagerAction = "previous"; previous.textContent = paginationCopy.previous;
+    status = document.createElement("span"); status.dataset.pagerStatus = "";
+    status.setAttribute("aria-live", "polite"); status.setAttribute("aria-atomic", "true");
+    if (container.id) {
+      status.id = container.id + "-status";
+      previous.setAttribute("aria-describedby", status.id);
+    }
+    next = document.createElement("button");
+    next.type = "button"; next.className = "button button--secondary";
+    next.dataset.pagerAction = "next"; next.textContent = paginationCopy.next;
+    if (status.id) next.setAttribute("aria-describedby", status.id);
+    container.replaceChildren(previous, status, next);
+  }
+  previous.disabled = index <= 0;
+  next.disabled = index >= pages - 1;
+  const pageText = (index + 1) + " / " + pages;
+  if (status.textContent !== pageText) status.textContent = pageText;
+  const navigate = (button, target, direction) => {
+    const hadFocus = document.activeElement === button;
+    const pagerId = container.id;
+    onPage(target);
+    if (!hadFocus) return;
+    // Some pagers live inside a card that is rebuilt when the page changes.
+    const current = pagerId ? document.getElementById(pagerId) : container;
+    if (!current) return;
+    const preferred = current.querySelector('[data-pager-action="' + direction + '"]');
+    const alternate = current.querySelector('[data-pager-action="' + (direction === "next" ? "previous" : "next") + '"]');
+    const focusTarget = preferred && !preferred.disabled ? preferred : alternate;
+    if (focusTarget && !focusTarget.disabled && document.activeElement !== focusTarget) focusTarget.focus();
+  };
+  previous.onclick = () => navigate(previous, index - 1, "previous");
+  next.onclick = () => navigate(next, index + 1, "next");
 }
 
 function materialTargetOptions() {
@@ -1157,7 +1189,7 @@ function appendMaterialAvailabilityList(container, label, materials, selectedIds
     const copy = document.createElement("span"); copy.textContent = material.label;
     option.append(input, swatch, copy); list.append(option);
   });
-  const pager = document.createElement("div"); pager.className = "library-pager";
+  const pager = document.createElement("div"); pager.id = "materialAvailabilityPager"; pager.className = "library-pager";
   renderPager(pager, materialAvailabilityPage, pages, (index) => { materialAvailabilityPage = index; renderMaterialGroups(); });
   section.append(heading, pager, list); container.append(section);
 }

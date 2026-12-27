@@ -171,6 +171,18 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   await stackedPage.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(await carouselArrow.evaluate(element => getComputedStyle(element).transform), "none",
     "reduced motion removes the carousel hover displacement");
+  const reducedCarousel = await stackedPage.evaluate(() => {
+    const root = document.querySelector("#moduleDetail");
+    const dots = [...root.querySelectorAll(".module-detail__carousel-dot")];
+    const before = dots.findIndex(dot => dot.classList.contains("is-active"));
+    if (dots.length < 2 || before < 0) throw new Error("Carousel needs two pages");
+    const next = (before + 1) % dots.length;
+    dots[next].click();
+    return { active: dots.findIndex(dot => dot.classList.contains("is-active")),
+      expected: next, fading: !!root.querySelector(".module-detail__carousel-stage.is-fading") };
+  });
+  assert.equal(reducedCarousel.active, reducedCarousel.expected, "reduced motion changes pages immediately");
+  assert.equal(reducedCarousel.fading, false, "reduced motion never fades the carousel");
   await stackedPage.emulateMedia({ reducedMotion: "no-preference" });
   await stackedPage.locator("[data-close-module-detail]").click();
   await stackedPage.waitForFunction(() => window.CASA_EM_MODULOS_DEBUG.getState().selectedEntityId === null);

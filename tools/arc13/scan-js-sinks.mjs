@@ -108,8 +108,8 @@ const knownSourceCallArguments = new Map([
     { index: 0, role: "admin-rule-select-label", target: { line: 941, sink: "call:createTextNode", expression: "labelText" } },
     { index: 3, role: "admin-rule-select-option-label", target: { line: 943, sink: "property:textContent", expression: "text" }, policy: "option-labels" },
   ]],
-  ["app/admin/admin.js::appendMaterialAvailabilityList", [{ index: 1, role: "admin-material-availability-heading", target: { line: 1028, sink: "property:textContent", expression: "`${label} · ${selectedIds.length} disponível(is)`" } }]],
-  ["app/admin/admin.js::makeMaterialCheckboxDropdown", [{ index: 0, role: "admin-material-dropdown-label", target: { line: 1048, sink: "property:textContent", expression: "`${label} · ${selectedIds.length} selecionado(s)`" } }]],
+  ["app/admin/admin.js::appendMaterialAvailabilityList", [{ index: 1, role: "admin-material-availability-heading", target: { line: 1060, sink: "property:textContent", expression: "`${label} · ${selectedIds.length} disponível(is)`" } }]],
+  ["app/admin/admin.js::makeMaterialCheckboxDropdown", [{ index: 0, role: "admin-material-dropdown-label", target: { line: 1080, sink: "property:textContent", expression: "`${label} · ${selectedIds.length} selecionado(s)`" } }]],
 ]);
 const knownForEachTextTargets = new Map([
   ["app/admin/admin.js::284", { line: 287, sink: "call:createTextNode", expression: "axisLabel", flow: "bounded-static-array-to-field-label" }],
@@ -176,14 +176,14 @@ const boundedCopyTargets = {
   },
   "adminUser": {
     "source": "app/admin/admin.js",
-    "line": 1776,
+    "line": 1808,
     "sink": "helper:setMessage",
     "expression": "adminLoadErrorMessage(error)",
     "relationship": "error-to-fixed-fallback"
   },
   "adminLoad": {
     "source": "app/admin/admin.js",
-    "line": 2554,
+    "line": 2586,
     "sink": "helper:setMessage",
     "expression": "adminLoadErrorMessage(error)",
     "relationship": "error-to-fixed-fallback"
@@ -322,7 +322,7 @@ const knownCustomErrorMessages = new Map([
     messageArgumentIndex: 1,
     target: {
       source: "app/admin/admin.js",
-      line: 1776,
+      line: 1808,
       sink: "helper:setMessage",
       expression: "adminLoadErrorMessage(error)",
       flow: "bounded-custom-error-to-admin-status",
@@ -391,7 +391,7 @@ const knownCatalogSourcePaths = new Map([
     evidence: "Exact fixed bootstrap failure copy is selected by code in adminLoadErrorMessage() for the Admin status.",
     target: {
       source: "app/admin/admin.js",
-      line: 1776,
+      line: 1808,
       sink: "helper:setMessage",
       expression: "adminLoadErrorMessage(error)",
       flow: "bounded-custom-error-to-admin-status",
