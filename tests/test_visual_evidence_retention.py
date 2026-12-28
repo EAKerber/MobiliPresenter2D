@@ -85,6 +85,8 @@ class VisualEvidenceRetention(unittest.TestCase):
         self.assertIn("github.event_name == 'workflow_dispatch' && inputs.publish_review", uploads[1])
         self.assertIn("retention-days: 3", uploads[1])
         self.assertEqual(workflow.count("      - 'tests/ci/visual-review.cjs'"), 2)
+        self.assertEqual(workflow.count("      - 'tests/test_visual_evidence_retention.py'"), 2)
+        self.assertIn("python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py", workflow)
 
     def test_flow_review_masks_sensitive_fields_and_images_expire(self):
         flow = (ROOT / "tests/flow-layout-browser.cjs").read_text(encoding="utf8")

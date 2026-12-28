@@ -1253,3 +1253,19 @@ test('Home video styles select the existing playback browser contract', () => {
   assert(video?.execution.some(entry => entry.workflow === '.github/workflows/mobile-browser.yml'
     && entry.commands.includes('node tests/home-hero-phone-geometry-browser.cjs /tmp/mobile-browser-review')));
 });
+
+test("Admin visual retention policy changes select their executable gate", () => {
+  const selected = selectBundles(["tests/test_visual_evidence_retention.py", "tools/visual_evidence_receipt.py"], map);
+  const admin = selected.selectedBundles.find(bundle => bundle.id === "admin-hierarchy-editing");
+  const workflowPath = ".github/workflows/admin-hierarchy-browser.yml";
+  const command = "python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py";
+  assert(admin?.execution.some(entry => entry.workflow === workflowPath && entry.commands.includes(command)));
+  const workflow = definition(readFileSync(path.join(root, workflowPath), "utf8"), workflowPath, "current-workflow-blob");
+  for (const eventName of ["pull_request", "push"]) {
+    const event = workflow.events.find(entry => entry.name === eventName);
+    assert(event?.paths.includes("tests/test_visual_evidence_retention.py"), eventName);
+    assert(event.paths.includes("tools/visual_evidence_receipt.py"), eventName);
+  }
+  const route = workflow.commands.find(entry => entry.command.includes(command));
+  assert(route && !route.if && !route.jobIf);
+});

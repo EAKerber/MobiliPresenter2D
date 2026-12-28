@@ -295,6 +295,8 @@
         "app/core/administration-v5.js",
         "tests/admin-hierarchy-browser.cjs",
         "tests/ci/visual-review.cjs",
+        "tests/test_visual_evidence_retention.py",
+        "tools/visual_evidence_receipt.py",
         "tests/admin-v5-save-browser.cjs",
         "docs/architecture/ci/tst-002-admin-hierarchy-roundtrip-crosswalk-2026-11-25.md",
         "app/core/browser-compat.js",
