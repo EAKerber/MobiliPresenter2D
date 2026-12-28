@@ -124,3 +124,67 @@ test("V5 rollback preserves an intervening edit and refuses an ETag race", async
   assert.equal(staleRetry.code, "revision_conflict");
   assert.equal(s.writes, 2);
 });
+
+test("two concurrent V5 editors cannot both publish the same revision", async () => {
+  const initial = original();
+  let current = structuredClone(initial), etag = '"base"', reads = 0, writes = 0;
+  let release;
+  const bothRead = new Promise(resolve => { release = resolve; });
+  const conditionalStore = {
+    async getWithMetadata() {
+      const snapshot = { data: JSON.stringify(current), etag };
+      if (++reads <= 2) {
+        if (reads === 2) release();
+        await bothRead;
+      }
+      return snapshot;
+    },
+    async setJSON(_key, next, { onlyIfMatch }) {
+      // The fixture models an atomic provider compare-and-set.
+      if (onlyIfMatch !== etag) return { modified: false };
+      current = structuredClone(next);
+      etag = '"write-' + (++writes) + '"';
+      return { modified: true, etag };
+    }
+  };
+  const on = { ...structuredClone(initial), viewerPricePublication: { enabled: true } };
+  const off = { ...structuredClone(initial), viewerPricePublication: { enabled: false } };
+  const results = await Promise.all([on, off].map(payload =>
+    savePublishedV5({ store: conditionalStore, payload, runtime })));
+  assert.equal(writes, 1);
+  assert.equal(current.revision, initial.revision + 1);
+  assert.equal(results.filter(result => result.ok).length, 1);
+  assert.equal(results.find(result => !result.ok).code, "source_etag_conflict");
+  assert.deepEqual(results.find(result => result.ok).value, v5Core.normalize(current));
+});
+
+test("a lost write response is not retried or reported as verified", async () => {
+  const initial = original();
+  let writes = 0;
+  const uncertainStore = {
+    async getWithMetadata() { return { data: JSON.stringify(initial), etag: '"base"' }; },
+    async setJSON() { ++writes; throw new Error("response lost after possible write"); }
+  };
+  await assert.rejects(savePublishedV5({ store: uncertainStore, payload: initial, runtime }), /response lost/);
+  assert.equal(writes, 1);
+});
+
+test("matching ETag cannot hide a different V5 readback", async () => {
+  const initial = original();
+  let reads = 0;
+  const corruptedStore = {
+    async getWithMetadata() {
+      const value = structuredClone(initial);
+      if (++reads > 1) {
+        value.revision++;
+        value.viewerPricePublication = { enabled: false };
+      }
+      return { data: JSON.stringify(value), etag: reads === 1 ? '"base"' : '"new"' };
+    },
+    async setJSON() { return { modified: true, etag: '"new"' }; }
+  };
+  const payload = { ...structuredClone(initial), viewerPricePublication: { enabled: true } };
+  const result = await savePublishedV5({ store: corruptedStore, payload, runtime });
+  assert.equal(result.ok, false);
+  assert.equal(result.code, "readback_digest_mismatch");
+});
