@@ -284,7 +284,12 @@
         },
         {"source": "docs/architecture/inventories/md-001-reference-2026-12-27.json; tests/md002-arc-obligation-matrix.test.mjs","sha": "23c600f0a119123dc4fb771737a02dac2a8988ec","detail": "Leitura GitHub de Produto e Design System, árvores e bases Git completas. O manifesto registra 12 refs do Produto, 0 PRs e 16 issues, além de 2 refs do Design System. Classificação por intenção, vínculos históricos e limites explícitos. O teste local do snapshot passou. Destinos sem PR permanecem desconhecidos."},
         {"source": "docs/architecture/inventories/md-001-reference-disposition-2026-12-27.json; tests/md002-arc-obligation-matrix.test.mjs","sha": "1dc4483a087210976fa9502cfe2670af50d5e7fc","detail": "Readback remoto comparou as mudanças desde a base comum de dez branches de trabalho às árvores exatas de main e development. Oito PRs associados foram fechados sem merge, um foi integrado e uma branch não tem PR associado. Os nove heads de PR coincidem com os refs. Nenhuma árvore é idêntica aos destinos e nenhuma referência foi removida por esta auditoria. A aceitação semântica segue separada."}
-      ,{"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50831352013; tools/branch_hygiene_consumption.py; tools/branch_hygiene_merged_pr_cleanup.py","sha":"14babb526ba83a9151de40baf2127aa89c5b9628","detail":"O log histórico confirma exclusão e readback antes da falha do marcador final applied. O stderr do push não foi registrado; a causa original permanece desconhecida. O candidato registra apenas categorias seguras de falha e preserva DELETED_RECEIPT_PENDING. 113 testes locais de higiene passaram em repositórios temporários; nenhuma referência real foi removida neste trabalho."}],
+      ,{"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50831352013; tools/branch_hygiene_consumption.py; tools/branch_hygiene_merged_pr_cleanup.py","sha":"14babb526ba83a9151de40baf2127aa89c5b9628","detail":"O log histórico confirma exclusão e readback antes da falha do marcador final applied. O stderr do push não foi registrado; a causa original permanece desconhecida. O candidato registra apenas categorias seguras de falha e preserva DELETED_RECEIPT_PENDING. 113 testes locais de higiene passaram em repositórios temporários; nenhuma referência real foi removida neste trabalho."},
+        {
+          "source": "tools/branch_hygiene_observe.py; tools/branch_hygiene_consumption.py; tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_observe.py",
+          "sha": "e975c9179d11e06e1b7de1e921e98fe31c0982be",
+          "detail": "A leitura GitHub repete apenas falhas transit\u00f3rias por at\u00e9 tr\u00eas tentativas. A falha de permiss\u00e3o encerra imediatamente. Testes locais cobrem desconex\u00e3o e resposta 503."
+        }],
       "nextAction": "Revisar semanticamente as referências divergentes do recibo de 27/12 e os critérios das issues. PR fechado sem merge não autoriza exclusão; preservar os nomes até decisão pelo mecanismo autorizado."
     },
     {
@@ -925,7 +930,12 @@
       "source": "netlify/functions/access-grants.mjs; tests/ci/access-surface-boundaries.test.mjs",
       "sha": "dac8bac2f57d5e780841622b1bdd35ad842aa869",
       "detail": "Uma emissão com recibo inconsistente e ID confirmado tenta revogar somente o grant gerado. Falhas de revogação são registradas sem envio de email. Testes locais cobrem ID diferente e falha de rollback. Identidade e entrega hospedadas permanecem separadas."
-    },{"source":"app/access/manage.js; tests/ci/access-manager-session.test.mjs","sha":"3a5d03fa9af4fd85768f2e5d82be7f6fbc978209","detail":"O gerenciador preserva envios pendentes em notificações repetidas da mesma identidade e invalida formulário e respostas ao mudar conta ou papel. Testes sintéticos de troca, duplicação e restauração passaram; Identity hospedado permanece pendente."}],
+    },{"source":"app/access/manage.js; tests/ci/access-manager-session.test.mjs","sha":"3a5d03fa9af4fd85768f2e5d82be7f6fbc978209","detail":"O gerenciador preserva envios pendentes em notificações repetidas da mesma identidade e invalida formulário e respostas ao mudar conta ou papel. Testes sintéticos de troca, duplicação e restauração passaram; Identity hospedado permanece pendente."},
+        {
+          "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs; tests/ci/access-surface-boundaries.test.mjs",
+          "sha": "8c905993deb39ba4387169e4be26649ac0f09c9c",
+          "detail": "Notifica\u00e7\u00f5es repetidas da mesma identidade preservam a\u00e7\u00f5es em curso. Mudan\u00e7as de conta ou papel invalidam formul\u00e1rio e respostas anteriores. Testes sint\u00e9ticos de sess\u00e3o passaram."
+        }],
       "nextAction": "Validar o ciclo positivo com Identity e destinatário autorizado em ambiente hospedado isolado; a persistência PostgreSQL já foi verificada localmente com dados sintéticos. Reconciliar os consumidores protegidos restantes."
     },
     {
@@ -5020,6 +5030,11 @@
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
           "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
           "detail": "A publica\u00e7\u00e3o bloqueada revela a aba de pre\u00e7os e foca o campo inv\u00e1lido. Renders de outros pain\u00e9is preservam a entrada inv\u00e1lida at\u00e9 corre\u00e7\u00e3o. Testes locais de contrato e navegador passaram."
+        },
+        {
+          "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs; tests/ci/access-surface-boundaries.test.mjs",
+          "sha": "8c905993deb39ba4387169e4be26649ac0f09c9c",
+          "detail": "O feedback permanece vinculado \u00e0 a\u00e7\u00e3o em curso para o mesmo usu\u00e1rio. Mudan\u00e7as de conta ou papel limpam o formul\u00e1rio e ignoram respostas antigas."
         }],
       "nextAction": "Preservar a distinção entre feedback informativo e erro recuperável no Viewer e Configurador. Revisar os demais consumidores por finalidade; homologação assistiva humana permanece separada."
     },
@@ -5718,6 +5733,11 @@
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
           "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
           "detail": "O navegador sint\u00e9tico confirma prioridade do alerta, foco no campo inv\u00e1lido e preserva\u00e7\u00e3o do rascunho entre pain\u00e9is. Homologa\u00e7\u00e3o assistiva humana permanece separada."
+        },
+        {
+          "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs; tests/ci/access-surface-boundaries.test.mjs",
+          "sha": "8c905993deb39ba4387169e4be26649ac0f09c9c",
+          "detail": "Testes sint\u00e9ticos verificam notifica\u00e7\u00f5es repetidas, troca de conta ou papel e restaura\u00e7\u00e3o com nova consulta. A revis\u00e3o assistiva hospedada permanece separada."
         }],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },
@@ -9141,6 +9161,11 @@
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
           "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
           "detail": "A extra\u00e7\u00e3o de mensagens do Admin preserva as ocorr\u00eancias revisadas com fonte fixada. Valida\u00e7\u00e3o dos 11 overlays e testes locais de publica\u00e7\u00e3o passaram."
+        },
+        {
+          "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs; tests/ci/access-surface-boundaries.test.mjs",
+          "sha": "8c905993deb39ba4387169e4be26649ac0f09c9c",
+          "detail": "A chave de cache do gerenciador de acesso foi atualizada. A valida\u00e7\u00e3o ARC-13 preserva o texto revisado da p\u00e1gina."
         }],
       "nextAction": "Preservar os contratos de localização e o fluxo de recuperação do Viewer. Revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
@@ -10300,7 +10325,12 @@
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52111973024; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52110523325","sha": "23c600f0a119123dc4fb771737a02dac2a8988ec","detail": "Os recibos pós-merge de #1476 e #1475 registram DELETED e readback PASS após SQUASH_TREE_IDENTICAL, sem drift de outras refs. A inicialização funcionou nesses dois eventos; não implica elegibilidade das demais branches."},
         {"source": "GitHub Actions run 52119377494; artifact m2d-merged-pr-head-cleanup-52119377494","sha": "1dc4483a087210976fa9502cfe2670af50d5e7fc","detail": "O recibo da #1482 confirmou head exato, árvores idênticas ao squash em development, exclusão da própria branch e readback PASS. Não houve drift de outras refs."}
       ,{"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50831352013; tools/branch_hygiene_consumption.py; tools/branch_hygiene_merged_pr_cleanup.py","sha":"14babb526ba83a9151de40baf2127aa89c5b9628","detail":"O log histórico confirma exclusão e readback antes da falha do marcador final applied. O stderr do push não foi registrado; a causa original permanece desconhecida. O candidato registra apenas categorias seguras de falha e preserva DELETED_RECEIPT_PENDING. 113 testes locais de higiene passaram em repositórios temporários; nenhuma referência real foi removida neste trabalho."},
-        {"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52227520800","sha":"52140c803ead9a783c285e42f63dae9ff35ff8e3","detail":"A higiene pós-merge da #1521 verificou o head exato 9bb0ac295fbe4bc39d16efa70359271000aab688, removeu somente sua branch e retornou DELETED, readback PASS e unrelatedRefDrift=false. A falha histórica do marcador continua sem causa comprovada; as demais refs não foram removidas."}],
+        {"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52227520800","sha":"52140c803ead9a783c285e42f63dae9ff35ff8e3","detail":"A higiene pós-merge da #1521 verificou o head exato 9bb0ac295fbe4bc39d16efa70359271000aab688, removeu somente sua branch e retornou DELETED, readback PASS e unrelatedRefDrift=false. A falha histórica do marcador continua sem causa comprovada; as demais refs não foram removidas."},
+        {
+          "source": "tools/branch_hygiene_observe.py; tools/branch_hygiene_consumption.py; tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_observe.py",
+          "sha": "e975c9179d11e06e1b7de1e921e98fe31c0982be",
+          "detail": "O run 52229453502 falhou por desconex\u00e3o durante leitura de PRs fechadas e passou na repeti\u00e7\u00e3o. O candidato limita novas tentativas de leitura e registra categorias sanitizadas de falha do marcador. A causa da falha hist\u00f3rica do push permanece desconhecida."
+        }],
       "nextAction": "Retomar pelo handover v0.9 e pelo registro canônico, atualizando refs e verificações antes de cada integração. Publicação permanece uma decisão e prova separadas."
     },
     {
