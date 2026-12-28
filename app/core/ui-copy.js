@@ -512,6 +512,7 @@
         handlePending: "Puxador será definido depois.",
         applied: "{label} aplicado ao conjunto.",
         reset: "Recomeçar a configuração? Suas escolhas atuais serão removidas.",
+        retryConfiguration: "Tentar novamente",
         configurationUnavailable: "Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível."
       }),
       navigation: Object.freeze({

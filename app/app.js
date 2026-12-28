@@ -2683,17 +2683,35 @@
     syncLayerVisibility();
   });
 
-  function failClosedPublishedConfiguration(error) {
+  function failClosedPublishedConfiguration(error, retry = null) {
     console.error("Configuração publicada inválida:", error);
     document.documentElement.dataset.publishedConfigurationStatus = "invalid";
-    document.querySelector(".published-config-error")?.remove();
+    const previous = document.querySelector(".published-config-error");
+    const restoreFocus = Boolean(previous?.contains(document.activeElement));
+    previous?.remove();
+    const feedback = document.createElement("div");
+    feedback.className = "published-config-error";
     const message = document.createElement("p");
-    message.className = "published-config-error";
     message.setAttribute("role", "alert");
+    message.tabIndex = -1;
     message.textContent = uiCopy("configurator.feedback.configurationUnavailable", "Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.");
+    feedback.append(message);
+    if (retry) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "button button--secondary";
+      button.textContent = uiCopy("configurator.feedback.retryConfiguration", "Tentar novamente");
+      button.addEventListener("click", () => {
+        if (button.getAttribute("aria-disabled") === "true") return;
+        button.setAttribute("aria-disabled", "true");
+        retry(button);
+      });
+      feedback.append(button);
+    }
     const header = document.querySelector(".topbar");
-    if (header) header.after(message);
-    else document.body.prepend(message);
+    if (header) header.after(feedback);
+    else document.body.prepend(feedback);
+    if (restoreFocus) (feedback.querySelector("button") || message).focus({ preventScroll: true });
     const workspace = document.querySelector(".workspace");
     if (workspace) {
       workspace.inert = true;
@@ -2722,20 +2740,25 @@
       const current = ++generation;
       request?.abort();
       request = new AbortController();
+      let retryable = true;
       document.documentElement.dataset.publishedConfigurationStatus = "loading";
       try {
         const response = await fetch("/api/buyer-configuration", {
           credentials: "same-origin", cache: "no-store", signal: request.signal
         });
+        retryable = response.status === 429 || response.status >= 500;
         if (!response.ok) {
           if (response.status === 422) throw new TypeError("invalid published configuration returned by the server");
           throw new Error("published configuration unavailable or unauthorized");
         }
+        retryable = false;
         const settings = await response.json();
         if (current !== generation) return;
         applyConfiguratorSettings(settings);
         syncBottomDockUi();
-        document.querySelector(".published-config-error")?.remove();
+        const feedback = document.querySelector(".published-config-error");
+        const restoreFocus = feedback?.contains(document.activeElement);
+        feedback?.remove();
         if (suspendedWorkspace && workspace) {
           workspace.hidden = suspendedWorkspace.hidden;
           workspace.inert = suspendedWorkspace.inert;
@@ -2746,8 +2769,12 @@
           syncPinnedSceneUi();
         }
         document.documentElement.dataset.publishedConfigurationStatus = "validated";
+        if (restoreFocus && workspace) {
+          workspace.tabIndex = -1;
+          workspace.focus({ preventScroll: true });
+        }
       } catch (error) {
-        if (current === generation) failClosedPublishedConfiguration(error);
+        if (current === generation) failClosedPublishedConfiguration(error, retryable ? refreshPublishedConfiguration : null);
       } finally {
         if (current === generation) request = null;
       }

@@ -4976,6 +4976,11 @@
           "source": "tests/viewer-secondary-header-browser-gate.mjs",
           "sha": "ae3e13a1a03178397ade846079df3f1cafac2af0",
           "detail": "A revisão exata passou localmente no Chromium e WebKit, 20/20 combinações de largura e tema. O gate verificou foco, recuperação após respostas 503, ausência de dados privados e falha fechada de imagem/máscara. A sessão hospedada e a revisão assistiva humana permanecem separadas."
+        },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs; tools/arc13/scan-js-sinks.mjs",
+          "sha": "df200ee0a2d9fe4047e6072bd2a052684e593143",
+          "detail": "O Configurador oferece nova tentativa apenas para falha de rede, 429 ou 5xx. A área de trabalho permanece bloqueada até validar a publicação; falhas de autorização e dados inválidos continuam fechadas. Chromium local cobriu duas falhas, recuperação e foco. A revisão hospedada e assistiva permanece separada."
         }
       ],
       "nextAction": "Preservar a distinção entre feedback informativo e erro recuperável no Viewer e Configurador. Revisar os demais consumidores por finalidade; homologação assistiva humana permanece separada."
@@ -8339,7 +8344,13 @@
       "source": "app/viewer/viewer.js; app/viewer/viewer.css; tests/viewer-secondary-header-browser-gate.mjs",
       "sha": "78bc8c52900c26f9bd203d29cde4bc0c60034435",
       "detail": "O Viewer anuncia o carregamento e oferece tentativa explícita após falha. Cada tentativa consulta novamente a projeção publicada sem fallback estático. O foco retorna ao botão após nova falha e ao título após sucesso. Chromium local validou duas falhas e recuperação com dados sintéticos; WebKit e publicação permanecem separados."
-    }],
+    },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs; tools/arc13/scan-js-sinks.mjs",
+          "sha": "df200ee0a2d9fe4047e6072bd2a052684e593143",
+          "detail": "O Configurador oferece nova tentativa apenas para falha de rede, 429 ou 5xx. A área de trabalho permanece bloqueada até validar a publicação; falhas de autorização e dados inválidos continuam fechadas. Chromium local cobriu duas falhas, recuperação e foco. A revisão hospedada e assistiva permanece separada."
+        }
+      ],
       "nextAction": "Preservar os contratos canônicos do Viewer, incluindo recuperação de publicação. Revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
     {
@@ -9037,7 +9048,13 @@
       "source": "app/viewer/viewer.js; app/viewer/viewer.css; tests/viewer-secondary-header-browser-gate.mjs",
       "sha": "78bc8c52900c26f9bd203d29cde4bc0c60034435",
       "detail": "O Viewer anuncia o carregamento e oferece tentativa explícita após falha. Cada tentativa consulta novamente a projeção publicada sem fallback estático. O foco retorna ao botão após nova falha e ao título após sucesso. Chromium local validou duas falhas e recuperação com dados sintéticos; WebKit e publicação permanecem separados."
-    }],
+    },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs; tools/arc13/scan-js-sinks.mjs",
+          "sha": "df200ee0a2d9fe4047e6072bd2a052684e593143",
+          "detail": "O Configurador oferece nova tentativa apenas para falha de rede, 429 ou 5xx. A área de trabalho permanece bloqueada até validar a publicação; falhas de autorização e dados inválidos continuam fechadas. Chromium local cobriu duas falhas, recuperação e foco. A revisão hospedada e assistiva permanece separada."
+        }
+      ],
       "nextAction": "Preservar os contratos de localização e o fluxo de recuperação do Viewer. Revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
     {

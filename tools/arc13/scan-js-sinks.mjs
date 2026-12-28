@@ -120,7 +120,7 @@ const knownForEachTextTargets = new Map([
 const boundedCopyTargets = {
   "config": {
     "source": "app/app.js",
-    "line": 2693,
+    "line": 2697,
     "sink": "property:textContent",
     "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
     "relationship": "error-to-fixed-fallback"
@@ -202,7 +202,7 @@ const knownErrorFallbackTargets = new Map([
     }],
   ]),
 
-  ...[2731, 2732, 2899].map(line => [`app/app.js::${line}`, [
+  ...[2751, 2752, 2926].map(line => [`app/app.js::${line}`, [
     fixedFailure("config", "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."),
   ]]),
   ["app/core/private-navigation.js::86", [
@@ -238,7 +238,7 @@ const viewerPublicFailureTarget = {
 };
 const configuratorPublishedFailureTarget = {
   source: "app/app.js",
-  line: 2693,
+  line: 2697,
   sink: "property:textContent",
   expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
   relationship: "error-to-fixed-fallback",
@@ -414,7 +414,8 @@ const knownCatalogSourcePaths = new Map([
       ["feedback","handlePending",2645,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
       ["feedback","applied",2645,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
       ["feedback","reset",2679,"native-dialog:confirm","uiCopy(\"configurator.feedback.reset\", \"Recomeçar a configuração? Suas escolhas atuais serão removidas.\")"],
-      ["feedback","configurationUnavailable",2693,"property:textContent","uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")"],
+      ["feedback","configurationUnavailable",2697,"property:textContent","uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")"],
+      ["feedback","retryConfiguration",2703,"property:textContent","uiCopy(\"configurator.feedback.retryConfiguration\", \"Tentar novamente\")"],
       ["navigation","edit",1954,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
       ["navigation","continue",1954,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
       ["valueState","estimate",1690,"property:textContent","uiCopy(\"configurator.valueState.estimate\", \"Estimativa\")"],
