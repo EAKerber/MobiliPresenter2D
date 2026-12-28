@@ -922,11 +922,11 @@
         },
         {
           "path": "architecture/pages/about.page.html",
-          "blobSha": "59421f9ae9bfeadd0945fc8d1b8e58795d15afac"
+          "blobSha": "6e494dbecc8f49a47ba89de3cf62c16f11275b72"
         },
         {
           "path": "architecture/pages/how-it-works.page.html",
-          "blobSha": "d532c915ac916896495d2f4e45229efd886fa99d"
+          "blobSha": "db13a2a53d643afd8488ac683217b707052fb1a2"
         },
         {
           "path": "architecture/pages/viewer.page.html",
@@ -938,11 +938,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "cd95ca47eec9af4fdc7380df4d722bed715c8c98"
+          "blobSha": "8321d4de5231410ae51f4917773fe830fe16fdec"
         },
         {
           "path": "app/viewer/index.html",
@@ -956,11 +956,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "cd95ca47eec9af4fdc7380df4d722bed715c8c98"
+          "blobSha": "8321d4de5231410ae51f4917773fe830fe16fdec"
         },
         {
           "path": "app/viewer/index.html",
@@ -1021,7 +1021,7 @@
           "route": "/about/",
           "consumer": {
             "path": "app/about/index.html",
-            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+            "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
           },
           "criterion": "Public header is statically compiled with route-specific links",
           "assertions": [
@@ -1039,7 +1039,7 @@
           "route": "/how-it-works/",
           "consumer": {
             "path": "app/how-it-works/index.html",
-            "blobSha": "cd95ca47eec9af4fdc7380df4d722bed715c8c98"
+            "blobSha": "8321d4de5231410ae51f4917773fe830fe16fdec"
           },
           "criterion": "Public header is statically compiled with route-specific links",
           "assertions": [
@@ -1085,11 +1085,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "cd95ca47eec9af4fdc7380df4d722bed715c8c98"
+          "blobSha": "8321d4de5231410ae51f4917773fe830fe16fdec"
         },
         {
           "path": "app/landing/landing.css",
@@ -1103,11 +1103,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "cd95ca47eec9af4fdc7380df4d722bed715c8c98"
+          "blobSha": "8321d4de5231410ae51f4917773fe830fe16fdec"
         }
       ],
       "tests": [
@@ -1335,7 +1335,7 @@
           "blobSha": "eae647c55dfa7d7dfea27691bb45332d70ad3a91"
         }
       ,
-          {"path": "app/about/index.html", "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"},
+          {"path": "app/about/index.html", "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"},
           {"path": "app/admin.html", "blobSha": "2d5b5dbaa5419111e7a7f09b12eeedcb49b7eb99"}
         ],
       "tests": [
@@ -1417,7 +1417,7 @@
           "owner": "Shared public header owns the document and media-query listeners for the page lifetime; navigation and resizing reuse them.",
           "consumer": {
             "path": "app/about/index.html",
-            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+            "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
           },
           "source": {
             "path": "app/landing/header-menu.js",
@@ -1467,7 +1467,7 @@
           "owner": "Theme service owns storage and media listeners; the parser-only observer disconnects at DOMContentLoaded and cached pages reread storage.",
           "consumer": {
             "path": "app/about/index.html",
-            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+            "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
           },
           "source": {
             "path": "app/core/ui-theme.js",
@@ -1498,11 +1498,11 @@
         },
         {
           "path": "architecture/pages/about.page.html",
-          "blobSha": "59421f9ae9bfeadd0945fc8d1b8e58795d15afac"
+          "blobSha": "6e494dbecc8f49a47ba89de3cf62c16f11275b72"
         },
         {
           "path": "architecture/pages/how-it-works.page.html",
-          "blobSha": "d532c915ac916896495d2f4e45229efd886fa99d"
+          "blobSha": "db13a2a53d643afd8488ac683217b707052fb1a2"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1532,11 +1532,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "cd95ca47eec9af4fdc7380df4d722bed715c8c98"
+          "blobSha": "8321d4de5231410ae51f4917773fe830fe16fdec"
         },
         {
           "path": "app/viewer/index.html",
@@ -1601,11 +1601,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "cd95ca47eec9af4fdc7380df4d722bed715c8c98"
+          "blobSha": "8321d4de5231410ae51f4917773fe830fe16fdec"
         },
         {
           "path": "app/viewer/index.html",
@@ -1678,11 +1678,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "cd95ca47eec9af4fdc7380df4d722bed715c8c98"
+          "blobSha": "8321d4de5231410ae51f4917773fe830fe16fdec"
         },
         {
           "path": "app/viewer/index.html",
@@ -1725,7 +1725,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "ceec86201677e67a4384be62b7a045b836eb7b55"
+          "blobSha": "4424b5130f3105f78ac7d91c6bc41c8e28db7c24"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1751,11 +1751,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "cd95ca47eec9af4fdc7380df4d722bed715c8c98"
+          "blobSha": "8321d4de5231410ae51f4917773fe830fe16fdec"
         },
         {
           "path": "app/viewer/index.html",
@@ -1812,7 +1812,7 @@
           "route": "/about/",
           "consumer": {
             "path": "app/about/index.html",
-            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+            "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
           },
           "criterion": "Compiler output and manifest match the authoritative page and fragment",
           "assertions": [
@@ -1830,7 +1830,7 @@
           "route": "/how-it-works/",
           "consumer": {
             "path": "app/how-it-works/index.html",
-            "blobSha": "cd95ca47eec9af4fdc7380df4d722bed715c8c98"
+            "blobSha": "8321d4de5231410ae51f4917773fe830fe16fdec"
           },
           "criterion": "Compiler output and manifest match the authoritative page and fragment",
           "assertions": [
@@ -2263,11 +2263,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "cd95ca47eec9af4fdc7380df4d722bed715c8c98"
+          "blobSha": "8321d4de5231410ae51f4917773fe830fe16fdec"
         },
         {
           "path": "app/viewer/index.html",
@@ -2336,7 +2336,7 @@
           "route": "/about/",
           "consumer": {
             "path": "app/about/index.html",
-            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+            "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"
           },
           "criterion": "Static visible and accessible text retains catalog provenance",
           "assertions": [
@@ -2354,7 +2354,7 @@
           "route": "/how-it-works/",
           "consumer": {
             "path": "app/how-it-works/index.html",
-            "blobSha": "cd95ca47eec9af4fdc7380df4d722bed715c8c98"
+            "blobSha": "8321d4de5231410ae51f4917773fe830fe16fdec"
           },
           "criterion": "Static visible and accessible text retains catalog provenance",
           "assertions": [
@@ -2706,6 +2706,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Align shared landing stylesheet cache identity across public page authorities.","previousPins":{"app/about/index.html":"d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee","app/how-it-works/index.html":"cd95ca47eec9af4fdc7380df4d722bed715c8c98","architecture/generated/primary-pages.manifest.json":"ceec86201677e67a4384be62b7a045b836eb7b55","architecture/pages/about.page.html":"59421f9ae9bfeadd0945fc8d1b8e58795d15afac","architecture/pages/how-it-works.page.html":"d532c915ac916896495d2f4e45229efd886fa99d"},"currentPins":{"app/about/index.html":"e33c3c8753e1b086ddfdefcf679842bd2595c469","app/how-it-works/index.html":"8321d4de5231410ae51f4917773fe830fe16fdec","architecture/generated/primary-pages.manifest.json":"4424b5130f3105f78ac7d91c6bc41c8e28db7c24","architecture/pages/about.page.html":"6e494dbecc8f49a47ba89de3cf62c16f11275b72","architecture/pages/how-it-works.page.html":"db13a2a53d643afd8488ac683217b707052fb1a2"},"validation":"Public source authority and shared stylesheet contract pass locally; hosted gates remain separate."},
     {"scope":"Home video recovery feedback, canonical copy, geometry gate and reviewed source mapping.","previousPins":{"app/core/ui-copy.js":"0073a0aa68663a4177cdc0338af517386e4032c5","app/index.html":"183d64dd300f2be19c6a3b855e70d60cfc80b669","app/landing/landing.css":"0123af96b102141dfd34001e45ae0c5aa15898bd","architecture/generated/primary-pages.manifest.json":"f0ae2a7f47ffc64c0c039ae3e7543598eb73402d","architecture/pages/root.page.html":"27b38ac6b6cd006e28cf74fd95e4025e323000ab","tests/arc13-residual-consumers.test.cjs":"8fb661cb9ec204aec90e6a990d2b46154bf21cd0","tests/home-hero-phone-geometry-browser.cjs":"531d53fe5bdd9c33b31ef4765b67d25b234b709e","tools/arc13/scan-js-sinks.mjs":"d4487fba87627f9afdb93ad267ec8f547bccc48e"},"currentPins":{"app/core/ui-copy.js":"6758c0dcbc6d2f87f8670fc5918502e1c2328049","app/index.html":"f0f8bfefbb15c8f7a80fcb78b8184487d31368a8","app/landing/landing.css":"84e4d0a8840fe80d83c6c1e984407fce8657d8ef","architecture/generated/primary-pages.manifest.json":"ceec86201677e67a4384be62b7a045b836eb7b55","architecture/pages/root.page.html":"63ad88e2f8100047690340db789b837dcfe075ed","tests/arc13-residual-consumers.test.cjs":"dd8b92e39ed4f614c59cc52912778694985f4207","tests/home-hero-phone-geometry-browser.cjs":"389b45221a45c023583fa77b88d0bc47b18a082f","tools/arc13/scan-js-sinks.mjs":"532ba57ec111a3414cf7be6cf6fa82e5b5894bed"},"validation":"Local browser recovery and fullscreen, ARC-13 workflow and selector assertions pass; exact-head gates required."},
     {"scope":"Correct ARC-13 summary copy target lines after configuration retry.","previousPins":{"tools/arc13/scan-js-sinks.mjs":"5b83a19201d0f57e9ffaf0e1012eb3aeedece024"},"currentPins":{"tools/arc13/scan-js-sinks.mjs":"d4487fba87627f9afdb93ad267ec8f547bccc48e"},"validation":"Full inventory workflow assertions pass locally; exact-head gates required."},
     {"scope":"Record local published configuration retry browser coverage.","previousPins":{"tests/buyer-v5-browser.cjs":"089f020e8ee587e0711214a63f3d8745e6a6a833"},"currentPins":{"tests/buyer-v5-browser.cjs":"1983acfdf99bb8537078633a0237d99ad98e4ea4"},"validation":"Local Chromium browser recovery and fail-closed cases passed; exact-head gates required."},
