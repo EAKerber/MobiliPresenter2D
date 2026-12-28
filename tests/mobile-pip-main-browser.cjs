@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("playwright");
+const { createVisualReview } = require("./ci/visual-review.cjs");
 const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5} = require("./ci/config-target-preflight.cjs");
 
 (async () => {
@@ -10,6 +11,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
 
   const targetUrl = requireConfiguratorTarget(process.env.MOBILE_INTERACTIONS_URL, "MOBILE_INTERACTIONS_URL");
   const browser = await chromium.launch({ headless: true });
+  const captureReview = createVisualReview(browser, output, process.env.M2D_CAPTURE_REVIEW === "1",
+    process.env.PLAYWRIGHT_AUTH_STATE_FILE ? "authenticated-preview" : "configured-browser-target");
 
   // PiP is an alternate presentation of the existing scene. Its controls
   // must not modify the configuration or the commercial value.
@@ -250,7 +253,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   assert.deepEqual(await pipDomain(stackedPage), stackedDomainBeforePin,
     "reduced-motion PiP profile round trip preserves configuration and estimate");
   if (process.env.M2D_CAPTURE_REVIEW === "1") {
-    await stackedPage.screenshot({ path: path.join(output, "stacked-pip.png"), fullPage: true, animations: "disabled" });
+    await captureReview(stackedPage, "stacked-pip.png", "Stacked PiP layout after profile round trip");
   }
   assert.deepEqual(stackedErrors, []);
   await stackedContext.close();
@@ -448,7 +451,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
     "touch resize, drag and detail carousel preserve the inspected module and configuration");
 
   if (process.env.M2D_CAPTURE_REVIEW === "1") {
-    await page.screenshot({ path: path.join(output, "mobile-interactions.png"), fullPage: true, animations: "disabled" });
+    await captureReview(page, "mobile-interactions.png", "Mobile PiP interaction layout");
   }
   assert.deepEqual(errors, []);
 
