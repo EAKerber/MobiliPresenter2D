@@ -49,3 +49,11 @@ Compared Product main `ebeecf1473166dd1c29a57540785cbc2060de2e2` with developmen
 | Deploy context, `netlify.toml`, `netlify/plugins/dom010-preview-v5-fixture/index.js`, `manifest.yml` and `package.json` in the same plugin directory | Keep the synthetic fixture restricted to the exact non-production preview. Main has no plugin. Do not promote the preview configuration into production. | Deployment-context allowlist, configuration endpoint safety and exact-preview readback |
 
 The core suite passed on both trees in isolated temporary copies with the versioned assets restored. This result covers the core suite only. The other gates in the table are required when selecting a family for integration. No runtime promotion is authorized by this map.
+
+## Revalidation on 2026-12-28
+
+Product main `e82a0c7405de24b6f048345d731dce9ce4bb54aa` and development `6acd5494e6ebd47da379de0184060e0094a9ce75` were compared by runtime and workflow path, ignoring end-of-line whitespace. Candidate `8dbfb1537380f9ab10799b04c4408c4ed2843fd9` was also compared to main.
+
+The remaining differences fit the existing families. Public pages and video retain their coordinated cache and motion changes. Configurator and Admin retain their own focus, feedback and copy contracts. Private access retains its session handling. Viewer retains its separate scene and selection behavior. The deploy-context plugin stays confined to the isolated preview. Branch-specific workflows and dated records stay with their owners. No whole-tree merge is selected.
+
+This policy is maintained in the development buffer and governs selective promotion to main. Its map is not a runtime release artifact and does not require a separate production publication. Each future promotion still requires current ref readback and the integrated gates listed above. The comparison establishes the policy disposition, not hosted validation or approval of the candidate.

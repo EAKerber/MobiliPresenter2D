@@ -971,7 +971,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "not_present",
+      "main": "not_applicable",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
@@ -1005,8 +1005,14 @@
       "source": "docs/architecture/git/md-008-family-reconciliation-map-2026-12-02.md; app/tools/test-core.js",
       "sha": "b4572f7d89be7b4e71e8dfcd6c1c85c7f25b4946",
       "detail": "Mapa atualizado das 16 diferenças de runtime e teste, com destino, precedência e gates por família. Core passou em cópias isoladas de main ebeecf1 e development b4572f7 com os recursos versionados. A ordem de scripts agora exige a presença de ambos. O mapa não autoriza promoção integral."
-    }],
-      "nextAction": "Revalidar as famílias contra os dois refs antes de cada promoção. O mapa é mantido no buffer de desenvolvimento; mudanças de runtime exigem testes no estado integrado."
+    },
+        {
+          "source": "docs/architecture/git/md-008-family-reconciliation-map-2026-12-02.md",
+          "sha": "016a9ca494f4529a360515963da69f4050b7b0f6",
+          "detail": "DoD de política confirmado no mapa mantido em development. Refs main e development foram comparadas por família em 28/12, incluindo o candidato. Cada família mantém destino, precedência e gate de integração. O mapa operacional não requer publicação na main; as promoções de runtime continuam sujeitas aos gates próprios."
+        }
+      ],
+      "nextAction": "Política concluída no buffer de development. Revalidar refs, precedência e gates da família antes de cada promoção; manter a publicação de runtime sob os IDs correspondentes."
     },
     {
       "order": 12,
