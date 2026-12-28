@@ -1692,8 +1692,10 @@ async function main() {
     await page.locator("#saveButton").click();
     await page.waitForFunction(message => document.querySelector("#saveMessage")?.textContent === message,
       await page.evaluate(() => window.CASA_UI_COPY.admin.publication.publicationOutcomeUnknown));
-    assert.equal(await page.locator("#saveMessage").getAttribute("aria-live"), "polite",
-      "authored-save feedback remains exposed through the existing live status region");
+    assert.equal(await page.locator("#saveMessage").getAttribute("aria-live"), "assertive",
+      "authored-save feedback remains exposed through the live alert region");
+    assert.equal(await page.locator("#saveMessage").getAttribute("role"), "alert",
+      "uncertain authored publication is announced as an alert");
     assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "error",
       "a failed authored-content save is announced as an error");
     assert.equal(await authoredDescription.inputValue(), authoredDescriptionValue,
@@ -1714,6 +1716,8 @@ async function main() {
     });
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(await page.locator("#saveMessage").getAttribute("role"), "status",
+      "successful retry returns feedback to status semantics");
     const expectedAuthoredReadback = administrationV5.normalize({
       ...expectedAuthoredCandidate,
       revision: beforeAuthoredFailure.revision + 1
