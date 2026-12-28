@@ -1,4 +1,5 @@
 {
+  "moduleCardScopeRefresh": {"scope":"Only stylesheet cache identity changed; reviewed occurrence identities remain unchanged.","sources":[{"path":"app/how-it-works/index.html","previous":{"gitBlob":"8321d4de5231410ae51f4917773fe830fe16fdec","sha256":"24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b"},"current":{"gitBlob":"c6580e20314d03b0064fd90b34181b2a0bd916e4","sha256":"38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7"}}]},
   "semanticSourceRefresh": [{"path":"app/how-it-works/index.html","previousGitBlob":"6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7","previousSha256":"fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224","currentGitBlob":"cd95ca47eec9af4fdc7380df4d722bed715c8c98","currentSha256":"0b1f2c460c15476ce7aff0a2193d63aa202440fdae7ccf476e134e40239d0805","reason":"Scoped live-region semantics only; occurrence identity, text, ownership and routes independently compared unchanged."},{"path":"app/index.html","previousGitBlob":"b72028950237c93d5a3095d03b82699b41606ea8","previousSha256":"3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585","currentGitBlob":"183d64dd300f2be19c6a3b855e70d60cfc80b669","currentSha256":"733cf97bd413ad97a6bacfb32c244a6156e74a59907e1caf779755e80d59626d","reason":"Scoped live-region semantics only; occurrence identity, text, ownership and routes independently compared unchanged."}],
   "sourceRefreshHistory": [{"path":"app/viewer/index.html","previousGitBlob":"0e46b7d432d3956705e82387893046689db61ba5","previousSha256":"2bf3590c8e463982330601e8636b8bc2c5babeb8fdf175bc1dec6175af52ef9d","currentGitBlob":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","currentSha256":"f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2","reason":"Viewer removes redundant overview live announcement; HTML changes only its script cache key. All generated occurrence fields were compared and remain unchanged except source and manifest hashes."}],
   "recoverySourceRefreshHistory": {"scope":"Viewer published-data recovery and cache queries. Unchanged occurrences mapped by source position and expression; loading and failure remain scoped status messages.","selectedCount":18,"sources":[{"path":"app/viewer/index.html","previous":{"gitBlob":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","sha256":"f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2"},"current":{"gitBlob":"3a80330aff6268a135614fb4492e340b61252fdd","sha256":"0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648"}}]},
@@ -17,7 +18,7 @@
     "generator": "tools/arc13/scan-ui-inventory.py",
     "validationPolicy": "Match exact occurrence identity and pinned source. Other occurrences remain unreviewed."
   },
-  "pinnedSources": {"app/about/index.html":{"gitBlob":"e33c3c8753e1b086ddfdefcf679842bd2595c469","sha256":"427793ec469899d9173dec763a353ac38d98fc87eab68fccdcb764cb9fae2181"},"app/how-it-works/index.html":{"gitBlob":"8321d4de5231410ae51f4917773fe830fe16fdec","sha256":"24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b"},"app/index.html":{"gitBlob":"f0f8bfefbb15c8f7a80fcb78b8184487d31368a8","sha256":"397c85e0ebd606a87c93ab7bee8f2bb3a9563cb19b1f9ad66faf557b1d0fc1a0"},"app/viewer/index.html":{"gitBlob":"3a80330aff6268a135614fb4492e340b61252fdd","sha256":"0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648"}},
+  "pinnedSources": {"app/about/index.html":{"gitBlob":"e33c3c8753e1b086ddfdefcf679842bd2595c469","sha256":"427793ec469899d9173dec763a353ac38d98fc87eab68fccdcb764cb9fae2181"},"app/how-it-works/index.html":{"gitBlob":"c6580e20314d03b0064fd90b34181b2a0bd916e4","sha256":"38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7"},"app/index.html":{"gitBlob":"f0f8bfefbb15c8f7a80fcb78b8184487d31368a8","sha256":"397c85e0ebd606a87c93ab7bee8f2bb3a9563cb19b1f9ad66faf557b1d0fc1a0"},"app/viewer/index.html":{"gitBlob":"3a80330aff6268a135614fb4492e340b61252fdd","sha256":"0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648"}},
   "taxonomy": [
     "aria-accessibility",
     "editorial-seo",
@@ -916,7 +917,7 @@
       "id": "a09a88dd3d5791c4",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 13,
         "column": 3,
         "sink": "meta:description",
@@ -936,7 +937,7 @@
       "id": "ecd45c5ef1682a3f",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 14,
         "column": 10,
         "sink": "text:title",
@@ -956,7 +957,7 @@
       "id": "4b79473c56c6dc0c",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 22,
         "column": 51,
         "sink": "attribute:aria-label",
@@ -976,7 +977,7 @@
       "id": "c238ebfb2d431559",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 22,
         "column": 116,
         "sink": "attribute:alt",
@@ -996,7 +997,7 @@
       "id": "4a9335557cdd6f68",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 22,
         "column": 316,
         "sink": "attribute:aria-label",
@@ -1016,7 +1017,7 @@
       "id": "e960bb9254f35792",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 22,
         "column": 394,
         "sink": "text:a",
@@ -1036,7 +1037,7 @@
       "id": "143e00d0078937f2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 22,
         "column": 440,
         "sink": "text:a",
@@ -1056,7 +1057,7 @@
       "id": "a99d1ce14f029b3d",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 22,
         "column": 477,
         "sink": "text:a",
@@ -1076,7 +1077,7 @@
       "id": "5633f7ac9855e2a0",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 22,
         "column": 525,
         "sink": "attribute:aria-label",
@@ -1096,7 +1097,7 @@
       "id": "1d0e40607ceb4b2d",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 22,
         "column": 615,
         "sink": "text:span",
@@ -1116,7 +1117,7 @@
       "id": "d2de7c48d645e2db",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 22,
         "column": 752,
         "sink": "attribute:aria-label",
@@ -1136,7 +1137,7 @@
       "id": "8fa01a025655ebb7",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 27,
         "column": 28,
         "sink": "text:p",
@@ -1156,7 +1157,7 @@
       "id": "86b4a4a108012733",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 28,
         "column": 28,
         "sink": "text:h1",
@@ -1176,7 +1177,7 @@
       "id": "05f96905d288f3e1",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 28,
         "column": 52,
         "sink": "text:em",
@@ -1196,7 +1197,7 @@
       "id": "3b7214b449e09ad7",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 29,
         "column": 34,
         "sink": "text:p",
@@ -1216,7 +1217,7 @@
       "id": "7121ecf9120692ea",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 30,
         "column": 34,
         "sink": "text:p",
@@ -1236,7 +1237,7 @@
       "id": "72281e919339ade0",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 31,
         "column": 56,
         "sink": "text:a",
@@ -1256,7 +1257,7 @@
       "id": "335a7f5507790b33",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 34,
         "column": 84,
         "sink": "attribute:alt",
@@ -1276,7 +1277,7 @@
       "id": "e900df947c7179a9",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 39,
         "column": 57,
         "sink": "text:p",
@@ -1296,7 +1297,7 @@
       "id": "ca979886f3e172dd",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 39,
         "column": 102,
         "sink": "text:h2",
@@ -1316,7 +1317,7 @@
       "id": "04c10d3ff19b7add",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 39,
         "column": 144,
         "sink": "text:p",
@@ -1336,7 +1337,7 @@
       "id": "fd1f949711a96aa9",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 39,
         "column": 360,
         "sink": "text:a",
@@ -1356,7 +1357,7 @@
       "id": "e019bfe82b9d8ad4",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 40,
         "column": 32,
         "sink": "attribute:title",
@@ -1376,7 +1377,7 @@
       "id": "1fb12e3eb303d497",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 40,
         "column": 427,
         "sink": "attribute:aria-label",
@@ -1396,7 +1397,7 @@
       "id": "fbd8581d0d6f8053",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 40,
         "column": 427,
         "sink": "attribute:title",
@@ -1416,7 +1417,7 @@
       "id": "03244ee0bcbd7773",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 43,
         "column": 58,
         "sink": "text:p",
@@ -1436,7 +1437,7 @@
       "id": "384747a63ca3ff2f",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 43,
         "column": 95,
         "sink": "text:h2",
@@ -1456,7 +1457,7 @@
       "id": "80373ad0523f92ee",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 44,
         "column": 39,
         "sink": "text:p",
@@ -1476,7 +1477,7 @@
       "id": "da25fa405dff24d6",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 44,
         "column": 160,
         "sink": "text:strong",
@@ -1496,7 +1497,7 @@
       "id": "5dd117aa63911ac9",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 44,
         "column": 324,
         "sink": "text:p",
@@ -1516,7 +1517,7 @@
       "id": "3f6206c728fc9a5f",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 44,
         "column": 399,
         "sink": "text:p",
@@ -1536,7 +1537,7 @@
       "id": "5c5d940701b4c843",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 44,
         "column": 459,
         "sink": "text:p",
@@ -1556,7 +1557,7 @@
       "id": "2311b24a3ba8a347",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 44,
         "column": 550,
         "sink": "text:p",
@@ -1576,7 +1577,7 @@
       "id": "6ac4f9918e482613",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 44,
         "column": 677,
         "sink": "text:strong",
@@ -1596,7 +1597,7 @@
       "id": "29b64da4225b9cdf",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 46,
         "column": 131,
         "sink": "text:p",
@@ -1616,7 +1617,7 @@
       "id": "2c77e67e5dff8e52",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 46,
         "column": 192,
         "sink": "text:h2",
@@ -1636,7 +1637,7 @@
       "id": "e6661adcba0b91fe",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 48,
         "column": 106,
         "sink": "text:strong",
@@ -1656,7 +1657,7 @@
       "id": "79ac9cd8f8406e50",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 48,
         "column": 149,
         "sink": "text:small",
@@ -1676,7 +1677,7 @@
       "id": "d2fbc66e7af1b754",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 48,
         "column": 329,
         "sink": "text:p",
@@ -1696,7 +1697,7 @@
       "id": "814a1e978290220b",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 48,
         "column": 521,
         "sink": "text:p",
@@ -1716,7 +1717,7 @@
       "id": "89a9348a8ea916bf",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 49,
         "column": 106,
         "sink": "text:strong",
@@ -1736,7 +1737,7 @@
       "id": "f870bfc3c60913c2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 49,
         "column": 146,
         "sink": "text:small",
@@ -1756,7 +1757,7 @@
       "id": "45775ccffbd8c035",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 49,
         "column": 305,
         "sink": "text:p",
@@ -1776,7 +1777,7 @@
       "id": "dd4431f5235ed023",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 49,
         "column": 501,
         "sink": "text:p",
@@ -1796,7 +1797,7 @@
       "id": "8e9e3c253825a2b1",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 50,
         "column": 106,
         "sink": "text:strong",
@@ -1816,7 +1817,7 @@
       "id": "d9f0c64f530a7cc8",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 50,
         "column": 156,
         "sink": "text:small",
@@ -1836,7 +1837,7 @@
       "id": "c94a0c6808630b4b",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 50,
         "column": 307,
         "sink": "text:p",
@@ -1856,7 +1857,7 @@
       "id": "5700c1794b3a26f3",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 50,
         "column": 453,
         "sink": "text:strong",
@@ -1876,7 +1877,7 @@
       "id": "4dce983bfb72d890",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 50,
         "column": 541,
         "sink": "text:p",
@@ -1896,7 +1897,7 @@
       "id": "f038e3a4a8b824e2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 50,
         "column": 615,
         "sink": "text:strong",
@@ -1916,7 +1917,7 @@
       "id": "3cc23a42c54e9033",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 56,
         "column": 28,
         "sink": "text:p",
@@ -1936,7 +1937,7 @@
       "id": "6adedb45a9fe5149",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 57,
         "column": 34,
         "sink": "text:h2",
@@ -1956,7 +1957,7 @@
       "id": "fd2331ee075701ef",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 58,
         "column": 12,
         "sink": "text:p",
@@ -1976,7 +1977,7 @@
       "id": "637841dcbf07a114",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 63,
         "column": 15,
         "sink": "text:h3",
@@ -1996,7 +1997,7 @@
       "id": "ad85cc676a6987e1",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 65,
         "column": 108,
         "sink": "text:dt",
@@ -2016,7 +2017,7 @@
       "id": "bdd9fbf1000074ee",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 65,
         "column": 126,
         "sink": "text:dd",
@@ -2036,7 +2037,7 @@
       "id": "43c4ad182d7538b2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 66,
         "column": 108,
         "sink": "text:dt",
@@ -2056,7 +2057,7 @@
       "id": "d006451b83b89365",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 66,
         "column": 126,
         "sink": "text:dd",
@@ -2076,7 +2077,7 @@
       "id": "b397c3bd9edee7ec",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 67,
         "column": 108,
         "sink": "text:dt",
@@ -2096,7 +2097,7 @@
       "id": "bd3effb22da1e11b",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 67,
         "column": 131,
         "sink": "text:dd",
@@ -2116,7 +2117,7 @@
       "id": "c46deab5f8b89504",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 68,
         "column": 108,
         "sink": "text:dt",
@@ -2136,7 +2137,7 @@
       "id": "61a65cf1b5f8bd6e",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 68,
         "column": 122,
         "sink": "text:dd",
@@ -2156,7 +2157,7 @@
       "id": "889f5d97248b0357",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 69,
         "column": 108,
         "sink": "text:dt",
@@ -2176,7 +2177,7 @@
       "id": "189cdb24a020b3c2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 69,
         "column": 134,
         "sink": "text:dd",
@@ -2196,7 +2197,7 @@
       "id": "ef61ec13913c77ba",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 70,
         "column": 108,
         "sink": "text:dt",
@@ -2216,7 +2217,7 @@
       "id": "48c67ea1f39916ac",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 70,
         "column": 125,
         "sink": "text:dd",
@@ -2236,7 +2237,7 @@
       "id": "fc0cf1a53c10b9dd",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 74,
         "column": 82,
         "sink": "attribute:alt",
@@ -2256,7 +2257,7 @@
       "id": "a87fa44dbae3260a",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 75,
         "column": 15,
         "sink": "text:h3",
@@ -2276,7 +2277,7 @@
       "id": "6f339c8d151b3185",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 77,
         "column": 108,
         "sink": "text:dt",
@@ -2296,7 +2297,7 @@
       "id": "de1f554e8bf30929",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 77,
         "column": 126,
         "sink": "text:dd",
@@ -2316,7 +2317,7 @@
       "id": "4c349f900bafb8ca",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 78,
         "column": 108,
         "sink": "text:dt",
@@ -2336,7 +2337,7 @@
       "id": "dfea9f34883d8a1f",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 78,
         "column": 126,
         "sink": "text:dd",
@@ -2356,7 +2357,7 @@
       "id": "3ac551455bd8d8a2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 79,
         "column": 108,
         "sink": "text:dt",
@@ -2376,7 +2377,7 @@
       "id": "a5c8f87938a73906",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 79,
         "column": 131,
         "sink": "text:dd",
@@ -2396,7 +2397,7 @@
       "id": "7b3a190113e72fd6",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 80,
         "column": 108,
         "sink": "text:dt",
@@ -2416,7 +2417,7 @@
       "id": "d41db96a56d2cf09",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 80,
         "column": 122,
         "sink": "text:dd",
@@ -2436,7 +2437,7 @@
       "id": "3d5afadba97a2543",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 81,
         "column": 108,
         "sink": "text:dt",
@@ -2456,7 +2457,7 @@
       "id": "d6dc4772e653c2d7",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 81,
         "column": 134,
         "sink": "text:dd",
@@ -2476,7 +2477,7 @@
       "id": "021223248ab24a08",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 82,
         "column": 108,
         "sink": "text:dt",
@@ -2496,7 +2497,7 @@
       "id": "5152c4b1a511d056",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 82,
         "column": 125,
         "sink": "text:dd",
@@ -2516,7 +2517,7 @@
       "id": "a5a10dbb20691275",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 87,
         "column": 15,
         "sink": "text:h3",
@@ -2536,7 +2537,7 @@
       "id": "c8336465d6a9dcae",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 89,
         "column": 108,
         "sink": "text:dt",
@@ -2556,7 +2557,7 @@
       "id": "dd4970a72fb3feae",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 89,
         "column": 126,
         "sink": "text:dd",
@@ -2576,7 +2577,7 @@
       "id": "99566fd179f6e357",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 90,
         "column": 108,
         "sink": "text:dt",
@@ -2596,7 +2597,7 @@
       "id": "f24ed928e007689c",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 90,
         "column": 126,
         "sink": "text:dd",
@@ -2616,7 +2617,7 @@
       "id": "2c752734cf1bca82",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 91,
         "column": 108,
         "sink": "text:dt",
@@ -2636,7 +2637,7 @@
       "id": "e9faf4c3e0672bdb",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 91,
         "column": 131,
         "sink": "text:dd",
@@ -2656,7 +2657,7 @@
       "id": "dbdfc71318e76592",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 92,
         "column": 108,
         "sink": "text:dt",
@@ -2676,7 +2677,7 @@
       "id": "6555c7da9b55abb3",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 92,
         "column": 122,
         "sink": "text:dd",
@@ -2696,7 +2697,7 @@
       "id": "d1ce2db711114730",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 93,
         "column": 108,
         "sink": "text:dt",
@@ -2716,7 +2717,7 @@
       "id": "d0ad59bc7b415104",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 93,
         "column": 134,
         "sink": "text:dd",
@@ -2736,7 +2737,7 @@
       "id": "5883a178ed9545ac",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 94,
         "column": 108,
         "sink": "text:dt",
@@ -2756,7 +2757,7 @@
       "id": "ce9e39a02bb22481",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 94,
         "column": 125,
         "sink": "text:dd",
@@ -2776,7 +2777,7 @@
       "id": "c47c60124ff615e2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 101,
         "column": 50,
         "sink": "text:p",
@@ -2796,7 +2797,7 @@
       "id": "9338b8e585a89b11",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 101,
         "column": 105,
         "sink": "text:h2",
@@ -2816,7 +2817,7 @@
       "id": "276cef5e515128ba",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 101,
         "column": 161,
         "sink": "text:p",
@@ -2836,7 +2837,7 @@
       "id": "331a2b0a413dcab6",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 101,
         "column": 409,
         "sink": "text:p",
@@ -2856,7 +2857,7 @@
       "id": "75a8524a62179c7a",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 102,
         "column": 103,
         "sink": "attribute:alt",
@@ -2876,7 +2877,7 @@
       "id": "69371d36210201f5",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 102,
         "column": 284,
         "sink": "text:figcaption",
@@ -2896,7 +2897,7 @@
       "id": "f914be26cff767c7",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 103,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -2916,7 +2917,7 @@
       "id": "21451ea5e89b283d",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 104,
         "column": 35,
         "sink": "text:strong",
@@ -2936,7 +2937,7 @@
       "id": "71744219444ee438",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 104,
         "column": 109,
         "sink": "text:p",
@@ -2956,7 +2957,7 @@
       "id": "529280238107f1b7",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 105,
         "column": 35,
         "sink": "text:strong",
@@ -2976,7 +2977,7 @@
       "id": "82066c0391b5e260",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 105,
         "column": 112,
         "sink": "text:p",
@@ -2996,7 +2997,7 @@
       "id": "ba4381a849919123",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 106,
         "column": 35,
         "sink": "text:strong",
@@ -3016,7 +3017,7 @@
       "id": "a7a7cb89f6dbf51f",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 106,
         "column": 119,
         "sink": "text:p",
@@ -3036,7 +3037,7 @@
       "id": "0f2a3d6ab1233511",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 112,
         "column": 28,
         "sink": "text:p",
@@ -3056,7 +3057,7 @@
       "id": "f6ee90ff09adb212",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 113,
         "column": 31,
         "sink": "text:h2",
@@ -3076,7 +3077,7 @@
       "id": "b18b0f89400428a2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 114,
         "column": 12,
         "sink": "text:p",
@@ -3096,7 +3097,7 @@
       "id": "4c5157a4782c41c6",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 115,
         "column": 12,
         "sink": "text:p",
@@ -3116,7 +3117,7 @@
       "id": "4fe2535d08dd4f8d",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 118,
         "column": 109,
         "sink": "attribute:alt",
@@ -3136,7 +3137,7 @@
       "id": "265db40c58ff2827",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 118,
         "column": 260,
         "sink": "text:figcaption",
@@ -3156,7 +3157,7 @@
       "id": "c2bf25b4e8bf325d",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 119,
         "column": 126,
         "sink": "attribute:alt",
@@ -3176,7 +3177,7 @@
       "id": "673b556975833787",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 119,
         "column": 261,
         "sink": "text:figcaption",
@@ -3196,7 +3197,7 @@
       "id": "fa974bbf5ea21c83",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 120,
         "column": 109,
         "sink": "attribute:alt",
@@ -3216,7 +3217,7 @@
       "id": "7741e8255b23831b",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 120,
         "column": 275,
         "sink": "text:figcaption",
@@ -3236,7 +3237,7 @@
       "id": "036c5278c0f968aa",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 121,
         "column": 109,
         "sink": "attribute:alt",
@@ -3256,7 +3257,7 @@
       "id": "755dee8d9db6cb47",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 121,
         "column": 259,
         "sink": "text:figcaption",
@@ -3276,7 +3277,7 @@
       "id": "4b3bb8634f879267",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 124,
         "column": 87,
         "sink": "attribute:alt",
@@ -3296,7 +3297,7 @@
       "id": "8a8187145df54175",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 125,
         "column": 20,
         "sink": "text:strong",
@@ -3316,7 +3317,7 @@
       "id": "88b473a1ee009aa5",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 125,
         "column": 87,
         "sink": "text:p",
@@ -3336,7 +3337,7 @@
       "id": "445b7563fb82e5dd",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 131,
         "column": 28,
         "sink": "text:p",
@@ -3356,7 +3357,7 @@
       "id": "54ce3619d0119b7e",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 132,
         "column": 31,
         "sink": "text:h2",
@@ -3376,7 +3377,7 @@
       "id": "83cf5d73c5447c83",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 133,
         "column": 12,
         "sink": "text:p",
@@ -3396,7 +3397,7 @@
       "id": "38bbc0f97a5d5ad4",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 136,
         "column": 215,
         "sink": "attribute:alt",
@@ -3416,7 +3417,7 @@
       "id": "747c3e8c481fad5d",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 136,
         "column": 337,
         "sink": "text:h3",
@@ -3436,7 +3437,7 @@
       "id": "18ff010519da3e40",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 136,
         "column": 361,
         "sink": "text:p",
@@ -3456,7 +3457,7 @@
       "id": "da301dcd67d4acd8",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 137,
         "column": 218,
         "sink": "attribute:alt",
@@ -3476,7 +3477,7 @@
       "id": "458e5ad35dc30681",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 137,
         "column": 361,
         "sink": "text:h3",
@@ -3496,7 +3497,7 @@
       "id": "ca0ebbea6639da2e",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 137,
         "column": 386,
         "sink": "text:p",
@@ -3516,7 +3517,7 @@
       "id": "dacc7a4413982df6",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 138,
         "column": 217,
         "sink": "attribute:alt",
@@ -3536,7 +3537,7 @@
       "id": "3d6659036c3db3d7",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 138,
         "column": 349,
         "sink": "text:h3",
@@ -3556,7 +3557,7 @@
       "id": "169f4bf3146aaeb6",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 138,
         "column": 375,
         "sink": "text:p",
@@ -3576,7 +3577,7 @@
       "id": "b9e04d4b784fff8e",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 139,
         "column": 215,
         "sink": "attribute:alt",
@@ -3596,7 +3597,7 @@
       "id": "bf81744baba7bc45",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 139,
         "column": 352,
         "sink": "text:h3",
@@ -3616,7 +3617,7 @@
       "id": "1124ce6ee8b26b8d",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 139,
         "column": 386,
         "sink": "text:p",
@@ -3636,7 +3637,7 @@
       "id": "b63f09fd83abe740",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 140,
         "column": 219,
         "sink": "attribute:alt",
@@ -3656,7 +3657,7 @@
       "id": "702b4edf55e98ac5",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 140,
         "column": 381,
         "sink": "text:h3",
@@ -3676,7 +3677,7 @@
       "id": "47554a85afd353df",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 140,
         "column": 411,
         "sink": "text:p",
@@ -3696,7 +3697,7 @@
       "id": "2c7f61769f96e3ba",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 141,
         "column": 219,
         "sink": "attribute:alt",
@@ -3716,7 +3717,7 @@
       "id": "b9fa2aca1b31a8e6",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 141,
         "column": 357,
         "sink": "text:h3",
@@ -3736,7 +3737,7 @@
       "id": "bb221f68c67050ae",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 141,
         "column": 381,
         "sink": "text:p",
@@ -3756,7 +3757,7 @@
       "id": "a0f1bbadeb1bbef2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 144,
         "column": 36,
         "sink": "text:p",
@@ -3776,7 +3777,7 @@
       "id": "e613b78394e1a8c8",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 149,
         "column": 28,
         "sink": "text:p",
@@ -3796,7 +3797,7 @@
       "id": "6df10f6253aaf52e",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 150,
         "column": 30,
         "sink": "text:h2",
@@ -3816,7 +3817,7 @@
       "id": "c10e329ca06b7a2d",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 151,
         "column": 12,
         "sink": "text:p",
@@ -3836,7 +3837,7 @@
       "id": "88b36474d122aeca",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 154,
         "column": 116,
         "sink": "text:strong",
@@ -3856,7 +3857,7 @@
       "id": "20a03da0b08ac699",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 154,
         "column": 138,
         "sink": "text:span",
@@ -3876,7 +3877,7 @@
       "id": "1f519ebb8eb1ccb1",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 155,
         "column": 119,
         "sink": "text:strong",
@@ -3896,7 +3897,7 @@
       "id": "416f2065ba065497",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 155,
         "column": 144,
         "sink": "text:span",
@@ -3916,7 +3917,7 @@
       "id": "d45cf85ad97e775c",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 156,
         "column": 116,
         "sink": "text:strong",
@@ -3936,7 +3937,7 @@
       "id": "b9da4fce94710787",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 156,
         "column": 135,
         "sink": "text:span",
@@ -3956,7 +3957,7 @@
       "id": "c8ed9946f6e866bf",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 157,
         "column": 115,
         "sink": "text:strong",
@@ -3976,7 +3977,7 @@
       "id": "9cf403c779226605",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 157,
         "column": 136,
         "sink": "text:span",
@@ -3996,7 +3997,7 @@
       "id": "15ea032e1d225643",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 158,
         "column": 119,
         "sink": "text:strong",
@@ -4016,7 +4017,7 @@
       "id": "80c5066f6391c47c",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 158,
         "column": 144,
         "sink": "text:span",
@@ -4036,7 +4037,7 @@
       "id": "ba5d35f8e1f3baaa",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 164,
         "column": 28,
         "sink": "text:p",
@@ -4056,7 +4057,7 @@
       "id": "7634d88124c3444b",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 165,
         "column": 30,
         "sink": "text:h2",
@@ -4076,7 +4077,7 @@
       "id": "93e90e57796d5667",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 166,
         "column": 12,
         "sink": "text:p",
@@ -4096,7 +4097,7 @@
       "id": "94b0197bc46fef65",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 167,
         "column": 37,
         "sink": "text:p",
@@ -4116,7 +4117,7 @@
       "id": "b1abe54b7d52c62b",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 170,
         "column": 92,
         "sink": "attribute:alt",
@@ -4136,7 +4137,7 @@
       "id": "36ff0269c8b783a0",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 170,
         "column": 249,
         "sink": "text:figcaption",
@@ -4156,7 +4157,7 @@
       "id": "16ab102b3936bc58",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 171,
         "column": 92,
         "sink": "attribute:alt",
@@ -4176,7 +4177,7 @@
       "id": "1fa5ad071bc51058",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 171,
         "column": 247,
         "sink": "text:figcaption",
@@ -4196,7 +4197,7 @@
       "id": "c64e5d0a4a41d714",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 172,
         "column": 92,
         "sink": "attribute:alt",
@@ -4216,7 +4217,7 @@
       "id": "d13ee10942b1e42f",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 172,
         "column": 250,
         "sink": "text:figcaption",
@@ -4236,7 +4237,7 @@
       "id": "2c8d6eb4bd456b8d",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 179,
         "column": 30,
         "sink": "text:p",
@@ -4256,7 +4257,7 @@
       "id": "0159c7745fc464e4",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 180,
         "column": 15,
         "sink": "text:h3",
@@ -4276,7 +4277,7 @@
       "id": "4bc70921c7940d22",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 181,
         "column": 14,
         "sink": "text:p",
@@ -4296,7 +4297,7 @@
       "id": "41f95face0f071ef",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 184,
         "column": 43,
         "sink": "text:strong",
@@ -4316,7 +4317,7 @@
       "id": "03bfb5008b3507c3",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 184,
         "column": 60,
         "sink": "text:p",
@@ -4336,7 +4337,7 @@
       "id": "4d45320794751029",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 185,
         "column": 43,
         "sink": "text:strong",
@@ -4356,7 +4357,7 @@
       "id": "02adffc993ac5c3f",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 185,
         "column": 73,
         "sink": "text:p",
@@ -4376,7 +4377,7 @@
       "id": "ca3443d95004b4a2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 186,
         "column": 43,
         "sink": "text:strong",
@@ -4396,7 +4397,7 @@
       "id": "b9b35386d13ff8df",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 186,
         "column": 65,
         "sink": "text:p",
@@ -4416,7 +4417,7 @@
       "id": "efd35913be7c1141",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 187,
         "column": 43,
         "sink": "text:strong",
@@ -4436,7 +4437,7 @@
       "id": "18dbf59c906e7332",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 187,
         "column": 74,
         "sink": "text:p",
@@ -4456,7 +4457,7 @@
       "id": "abdd1042a0f7533e",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 191,
         "column": 28,
         "sink": "text:p",
@@ -4476,7 +4477,7 @@
       "id": "de053e13f006d829",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 192,
         "column": 31,
         "sink": "text:h2",
@@ -4496,7 +4497,7 @@
       "id": "af0b47422b5af75e",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 193,
         "column": 33,
         "sink": "text:p",
@@ -4516,7 +4517,7 @@
       "id": "811c517231bb790a",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 195,
         "column": 19,
         "sink": "text:h3",
@@ -4536,7 +4537,7 @@
       "id": "2f518f46718f51c0",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 195,
         "column": 44,
         "sink": "text:p",
@@ -4556,7 +4557,7 @@
       "id": "96bffa79721ae3ba",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 196,
         "column": 19,
         "sink": "text:h3",
@@ -4576,7 +4577,7 @@
       "id": "b2ad340ba006117a",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 196,
         "column": 33,
         "sink": "text:p",
@@ -4596,7 +4597,7 @@
       "id": "438deba20fc94148",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 197,
         "column": 19,
         "sink": "text:h3",
@@ -4616,7 +4617,7 @@
       "id": "a0694051c6fc94d1",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 197,
         "column": 37,
         "sink": "text:p",
@@ -4636,7 +4637,7 @@
       "id": "bfa220cc2c062e5f",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 198,
         "column": 19,
         "sink": "text:h3",
@@ -4656,7 +4657,7 @@
       "id": "b471864768aca8b3",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 198,
         "column": 37,
         "sink": "text:p",
@@ -4676,7 +4677,7 @@
       "id": "4a503e4a62776197",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 201,
         "column": 37,
         "sink": "text:p",
@@ -4696,7 +4697,7 @@
       "id": "bf40b795be4905ce",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 206,
         "column": 28,
         "sink": "text:p",
@@ -4716,7 +4717,7 @@
       "id": "9b4b26e3a0780e6b",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 207,
         "column": 31,
         "sink": "text:h2",
@@ -4736,7 +4737,7 @@
       "id": "fc8f8559ddaca3fd",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 208,
         "column": 12,
         "sink": "text:p",
@@ -4756,7 +4757,7 @@
       "id": "adab24d442edc4bf",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 211,
         "column": 300,
         "sink": "text:h3",
@@ -4776,7 +4777,7 @@
       "id": "8b05bf354ccd2519",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 211,
         "column": 326,
         "sink": "text:p",
@@ -4796,7 +4797,7 @@
       "id": "8d2a5b4087be2766",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 212,
         "column": 283,
         "sink": "text:h3",
@@ -4816,7 +4817,7 @@
       "id": "90a44c70119ac8da",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 212,
         "column": 309,
         "sink": "text:p",
@@ -4836,7 +4837,7 @@
       "id": "71f8f87cd4f7a05c",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 213,
         "column": 389,
         "sink": "text:h3",
@@ -4856,7 +4857,7 @@
       "id": "bcd1f5c90b7fafd0",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 213,
         "column": 415,
         "sink": "text:p",
@@ -4876,7 +4877,7 @@
       "id": "008e1435e6a69687",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 214,
         "column": 275,
         "sink": "text:h3",
@@ -4896,7 +4897,7 @@
       "id": "b680ed34b20908c0",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 214,
         "column": 301,
         "sink": "text:p",
@@ -4916,7 +4917,7 @@
       "id": "cb89fa6c3a60e5bc",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 215,
         "column": 299,
         "sink": "text:h3",
@@ -4936,7 +4937,7 @@
       "id": "57a3ae0ebc7ea2bd",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 215,
         "column": 333,
         "sink": "text:p",
@@ -4956,7 +4957,7 @@
       "id": "5355418cecc3ce06",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 216,
         "column": 275,
         "sink": "text:h3",
@@ -4976,7 +4977,7 @@
       "id": "438ab8ced4426a3f",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 216,
         "column": 303,
         "sink": "text:p",
@@ -4996,7 +4997,7 @@
       "id": "a28a267702c8f475",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 218,
         "column": 99,
         "sink": "text:p",
@@ -5016,7 +5017,7 @@
       "id": "1412235cf6e623ad",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 218,
         "column": 157,
         "sink": "text:h3",
@@ -5036,7 +5037,7 @@
       "id": "d55274590d91e5bc",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 218,
         "column": 197,
         "sink": "text:p",
@@ -5056,7 +5057,7 @@
       "id": "f730de153d161017",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 218,
         "column": 377,
         "sink": "text:p",
@@ -5076,7 +5077,7 @@
       "id": "ce0e37c21118c3a2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 219,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -5096,7 +5097,7 @@
       "id": "eb1f43ef97bb797e",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 222,
         "column": 35,
         "sink": "text:p",
@@ -5116,7 +5117,7 @@
       "id": "7dacc4fa695390cf",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 222,
         "column": 50,
         "sink": "text:h3",
@@ -5136,7 +5137,7 @@
       "id": "58f7da849676a250",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 222,
         "column": 80,
         "sink": "text:p",
@@ -5156,7 +5157,7 @@
       "id": "e0a93656e53368f8",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 226,
         "column": 35,
         "sink": "text:p",
@@ -5176,7 +5177,7 @@
       "id": "1b7e6fa4b7c873ae",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 226,
         "column": 50,
         "sink": "text:h3",
@@ -5196,7 +5197,7 @@
       "id": "403af402a628c9e8",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 226,
         "column": 84,
         "sink": "text:p",
@@ -5216,7 +5217,7 @@
       "id": "13ec8beb606eb3ab",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 232,
         "column": 81,
         "sink": "attribute:alt",
@@ -5236,7 +5237,7 @@
       "id": "bbc61950b6040b07",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 234,
         "column": 52,
         "sink": "text:p",
@@ -5256,7 +5257,7 @@
       "id": "014ce669abc87e32",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 234,
         "column": 129,
         "sink": "text:h2",
@@ -5276,7 +5277,7 @@
       "id": "87cf423e45a0e3b5",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 234,
         "column": 162,
         "sink": "text:p",
@@ -5296,7 +5297,7 @@
       "id": "7175c15843309dba",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 234,
         "column": 282,
         "sink": "text:p",
@@ -5316,7 +5317,7 @@
       "id": "5930cf0097109407",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 234,
         "column": 364,
         "sink": "text:a",
@@ -5336,7 +5337,7 @@
       "id": "5c75118fa713ea69",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 236,
         "column": 5,
         "sink": "attribute:aria-label",
@@ -5356,7 +5357,7 @@
       "id": "868ddc23b2caa3a5",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 238,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -5376,7 +5377,7 @@
       "id": "5e65dc4d2c371b4e",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 240,
         "column": 17,
         "sink": "text:span",
@@ -5396,7 +5397,7 @@
       "id": "e5d93df44cb325dd",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 240,
         "column": 49,
         "sink": "text:strong",
@@ -5416,7 +5417,7 @@
       "id": "237a596d6dfd3261",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 243,
         "column": 32,
         "sink": "text:h2",
@@ -5436,7 +5437,7 @@
       "id": "5d723d2847d85eaa",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 244,
         "column": 14,
         "sink": "text:p",
@@ -5456,7 +5457,7 @@
       "id": "69972b92d23a4014",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 247,
         "column": 35,
         "sink": "text:p",
@@ -5476,7 +5477,7 @@
       "id": "0670c233d7370689",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 251,
         "column": 31,
         "sink": "attribute:alt",
@@ -5496,7 +5497,7 @@
       "id": "03da6293b40d9cb9",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 251,
         "column": 233,
         "sink": "text:span",
@@ -5516,7 +5517,7 @@
       "id": "4d37d35eb9eea33e",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b",
+        "sourceSha256": "38c438ca3eb2bbcf430a26ed0d263758734aeb0deca18928c840a05cd66730f7",
         "line": 251,
         "column": 297,
         "sink": "text:a",
