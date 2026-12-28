@@ -291,6 +291,9 @@
         "hierarchy changes fall back to the general advisory bundle set"
       ],
       "paths": [
+        "tools/visual_evidence_receipt.py",
+        "tests/test_visual_evidence_retention.py",
+        "tests/ci/visual-review.cjs",
         "tests/admin-publication-feedback.test.cjs",
         "app/admin/admin.js",
         "app/core/hierarchy-editor.js",
@@ -312,6 +315,7 @@
           "workflow": ".github/workflows/admin-hierarchy-browser.yml",
           "scope": "pull_request on all bases; push on main (path-filtered)",
           "commands": [
+            "python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py",
             "node --test tests/admin-publication-feedback.test.cjs",
             "python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py",
             "node tests/admin-hierarchy-browser.cjs /tmp/admin-hierarchy-review",
