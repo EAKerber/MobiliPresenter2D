@@ -221,7 +221,7 @@
       "id": "V5-SAVE",
       "source": {
         "path": "tests/viewer-price-v5-save.test.cjs",
-        "blobSha": "690e918fbe4c537046ef166cebf4d8f136c4b9f7"
+        "blobSha": "a362d0f8ab99b8d8881a45677ae89b1cd8691231"
       },
       "assertion": "V5 publish ON then OFF",
       "contract": "Publication roundtrips price visibility",
@@ -244,7 +244,7 @@
       "id": "V5-RACE",
       "source": {
         "path": "tests/viewer-price-v5-save.test.cjs",
-        "blobSha": "690e918fbe4c537046ef166cebf4d8f136c4b9f7"
+        "blobSha": "a362d0f8ab99b8d8881a45677ae89b1cd8691231"
       },
       "assertion": "V5 rollback preserves an intervening edit and refuses an ETag race",
       "contract": "Rollback respects concurrent writes",
@@ -2706,6 +2706,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"V5 concurrent publication and readback contract in a synthetic conditional store.","previousPins":{"tests/viewer-price-v5-save.test.cjs":"690e918fbe4c537046ef166cebf4d8f136c4b9f7"},"currentPins":{"tests/viewer-price-v5-save.test.cjs":"a362d0f8ab99b8d8881a45677ae89b1cd8691231"},"validation":"Eight local V5 save tests pass; provider atomicity remains unverified."},
     {"scope":"Visual review helper reachability across all browser consumers.","previousPins":{".github/workflows/flow-layout-browser.yml":"5e51afb5e3f556d8a7a79052cde76f3086da4fee"},"currentPins":{".github/workflows/flow-layout-browser.yml":"8a36878ff3a421cdcff4c3eb289b72001676e893"},"validation":"Selector and workflow trigger contracts checked locally; exact-head gates required."},
     {"scope":"Visual review masking and retention; preserve structured evidence and opt-in image capture.","previousPins":{".github/workflows/flow-layout-browser.yml":"e9eb5618d0675a75aad591bbd8fdf36809da9e00",".github/workflows/keyboard-browser.yml":"1c6eba9754853d127ad13b9435ba78a0963d41c3",".github/workflows/stone-browser.yml":"16e38a5bd4e560734662c27ca2d44bba884d5f27","tests/flow-layout-browser.cjs":"36c311fdaee8fd391ee5e7966295083417c1f8c0"},"currentPins":{".github/workflows/flow-layout-browser.yml":"5e51afb5e3f556d8a7a79052cde76f3086da4fee",".github/workflows/keyboard-browser.yml":"c597124e4b227c4028eef05b623065a8995734db",".github/workflows/stone-browser.yml":"f676e1b79cdf4779ba6bc4fbe087064623fa2184","tests/flow-layout-browser.cjs":"3490bcc67d56a991a3e9b8b2149754b5cc082c9d"},"validation":"Local retention policy and syntax checks pass; exact-head gates remain required."},
     {"scope":"Align shared landing stylesheet cache identity across public page authorities.","previousPins":{"app/about/index.html":"d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee","app/how-it-works/index.html":"cd95ca47eec9af4fdc7380df4d722bed715c8c98","architecture/generated/primary-pages.manifest.json":"ceec86201677e67a4384be62b7a045b836eb7b55","architecture/pages/about.page.html":"59421f9ae9bfeadd0945fc8d1b8e58795d15afac","architecture/pages/how-it-works.page.html":"d532c915ac916896495d2f4e45229efd886fa99d"},"currentPins":{"app/about/index.html":"e33c3c8753e1b086ddfdefcf679842bd2595c469","app/how-it-works/index.html":"8321d4de5231410ae51f4917773fe830fe16fdec","architecture/generated/primary-pages.manifest.json":"4424b5130f3105f78ac7d91c6bc41c8e28db7c24","architecture/pages/about.page.html":"6e494dbecc8f49a47ba89de3cf62c16f11275b72","architecture/pages/how-it-works.page.html":"db13a2a53d643afd8488ac683217b707052fb1a2"},"validation":"Public source authority and shared stylesheet contract pass locally; hosted gates remain separate."},
