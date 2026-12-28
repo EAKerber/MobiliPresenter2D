@@ -1896,7 +1896,7 @@
           "sha": "2c2c7ffc6467bd70c564b51fe3436a28c7b183a8",
           "detail": "O contrato de recuperação da configuração publicada aponta para o gate de navegador existente. A seleção dos três arquivos e a presença do comando e dos gatilhos reais foram verificadas localmente. O escopo cobre o consumidor local, sem afirmar homologação hospedada."
         }
-      ],
+      ,{"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml","sha":"101336f2460c821ae29b2637bc92dd4bd0b7d711","detail":"O candidato conecta o helper de revisão visual aos cinco consumidores de browser e inclui o gatilho de layout em PR e push. A seleção local verifica os cinco workflows; a execução hospedada segue separada."}],
       "nextAction": "Preservar os vínculos de contrato e consumidor, incluindo dependências transitivas do roteamento público. Revisar apenas gatilhos críticos ainda sem vínculo explícito."
     },
     {
@@ -2210,7 +2210,7 @@
       "detail": "Os gatilhos de PR e push cobrem as dependências locais transitivas das funções públicas e de configuração, incluindo autorização e persistência V5. O teste percorre imports estáticos e falha com dependência ausente. Três testes passaram localmente e seis omissões foram verificadas por mutação. Outros workflows e readback hospedado permanecem separados."
     },
           {"source":"tests/ci/resolve-exact-netlify-preview.test.mjs","sha":"e1cd8b75cfaab82e5046ddf71a95d87c964070aa","detail":"O gate hospedado de roteamento resolve o deploy imutável ligado ao SHA e à base exatos. Testes sintéticos cobrem main/development, base ou head divergente, falha e ausência de preview. Sem prova hospedada nova ou publicação."}
-        ],
+        ,{"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml","sha":"101336f2460c821ae29b2637bc92dd4bd0b7d711","detail":"O candidato conecta o helper de revisão visual aos cinco consumidores de browser e inclui o gatilho de layout em PR e push. A seleção local verifica os cinco workflows; a execução hospedada segue separada."}],
       "nextAction": "Preservar a cobertura de navegação privada, readiness e dependências transitivas do roteamento público. Revisar apenas os demais workflows críticos ainda divergentes."
     },
     {

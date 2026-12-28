@@ -177,6 +177,7 @@
         "phone screen geometry or poster crop regresses"
       ],
       "paths": [
+        "tests/ci/visual-review.cjs",
         "app/core/public-video-fullscreen.js",
         "app/tools/test-public-video-fullscreen.cjs",
         "app/package.json",
@@ -630,6 +631,7 @@
         "summary totals diverge from the persistent estimate"
       ],
       "paths": [
+        "tests/ci/visual-review.cjs",
         "app/app.js",
         "app/core/pricing.js",
         "app/core/pricing-contract.js",
@@ -667,6 +669,7 @@
         "responsive flow or focus breaks after layout changes"
       ],
       "paths": [
+        "tests/ci/visual-review.cjs",
         "app/core/flow-layout.js",
         "app/core/flow-model.js",
         "app/core/layout-profiles.js",
@@ -757,6 +760,7 @@
         "scene geometry or layering regresses"
       ],
       "paths": [
+        "tests/ci/visual-review.cjs",
         "app/core/scene-component.js",
         "app/core/scene-component.css",
         "app/core/scene-geometry.js",
@@ -835,6 +839,7 @@
         "keyboard and accessible labels diverge"
       ],
       "paths": [
+        "tests/ci/visual-review.cjs",
         "app/app.js",
         "app/config/index.html",
         "app/config/static-copy.js",

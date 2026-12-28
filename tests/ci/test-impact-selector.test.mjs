@@ -13,6 +13,18 @@ const map = JSON.parse(readFileSync(path.join(root, 'tools/ci/test-impact-bundle
 const ids = (selection) => selection.selectedBundles.map((bundle) => bundle.id);
 const allBundleIds = map.bundles.map((bundle) => bundle.id);
 
+test('shared visual review reaches every browser consumer', () => {
+  const selection = selectBundles(['tests/ci/visual-review.cjs'], map);
+  assert.deepEqual(ids(selection), ['public-video-player', 'buyer-summary-pricing', 'configurator-flow-layout', 'shared-scene', 'configurator-keyboard']);
+  assert.equal(selection.fallback.enabled, false);
+  const workflows = selection.selectedBundles.flatMap(bundle => bundle.execution.map(item => item.workflow));
+  for (const name of ['mobile-browser', 'summary-pricing-browser', 'flow-layout-browser', 'stone-browser', 'keyboard-browser']) {
+    assert(workflows.includes('.github/workflows/' + name + '.yml'), name);
+  }
+  const flow = readFileSync(path.join(root, '.github/workflows/flow-layout-browser.yml'), 'utf8');
+  assert.equal(flow.split("      - 'tests/ci/visual-review.cjs'").length - 1, 2);
+});
+
 test('public menu source selects the public navigation contract bundle', () => {
   const selection = selectBundles(['app/landing/header-menu.js'], map);
   assert.deepEqual(ids(selection), ['public-navigation', 'viewer-secondary-navigation']);
