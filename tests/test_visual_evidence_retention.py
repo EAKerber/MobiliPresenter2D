@@ -73,6 +73,25 @@ class VisualEvidenceRetention(unittest.TestCase):
         self.assertIn("-diagnostic.json", source)
         self.assertIn("assert.ok(after.closed.equals", source)
 
+    def test_flow_review_masks_sensitive_fields_and_images_expire(self):
+        flow = (ROOT / "tests/flow-layout-browser.cjs").read_text(encoding="utf8")
+        helper = (ROOT / "tests/ci/visual-review.cjs").read_text(encoding="utf8")
+        self.assertIn('mask: [sensitiveFields(page)]', flow)
+        for field in ['type="password"', 'type="email"', 'type="tel"', 'autocomplete*="password"', 'data-sensitive']:
+            self.assertIn(field, helper)
+        for workflow, name in [
+            ("flow-layout-browser.yml", "Save flow layout review"),
+            ("keyboard-browser.yml", "Save full keyboard review when needed"),
+            ("stone-browser.yml", "Save interface review"),
+        ]:
+            source = (ROOT / ".github/workflows" / workflow).read_text(encoding="utf8")
+            steps = [step for step in re.split(r"(?m)^      - ", source)
+                     if "uses: actions/upload-artifact@v4" in step and "name: " + name in step]
+            self.assertTrue(steps, workflow)
+            for step in steps:
+                self.assertIn("github.event_name == 'workflow_dispatch' && inputs.publish_review", step)
+                self.assertIn("retention-days: 3", step)
+
     def test_browser_images_are_only_written_for_requested_review(self):
         for name in ["how-accordion-grid-browser-gate.mjs", "viewer-secondary-header-browser-gate.mjs"]:
             source = (ROOT / "tests" / name).read_text(encoding="utf8")

@@ -216,7 +216,7 @@ jobs:
             /tmp/admin-authored-v5-rules.json
             /tmp/admin-authored-v5-hierarchy.json
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3
 
       - name: Stop local Buyer V5 fixture
         if: always()

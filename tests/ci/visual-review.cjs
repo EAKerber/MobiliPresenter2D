@@ -1,4 +1,8 @@
 "use strict";
+
+function sensitiveFields(page) {
+  return page.locator('input[type="password"], input[type="email"], input[type="tel"], input[autocomplete*="password" i], input[autocomplete="email" i], textarea, [contenteditable="true"], [data-sensitive]');
+}
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -21,7 +25,7 @@ function createVisualReview(browser, output, enabled, dataSource) {
         reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches};
     });
     // Revealed password fields retain their autocomplete identity even when type is text.
-    const sensitive = page.locator('input[type="password"], input[type="email"], input[type="tel"], input[autocomplete*="password" i], input[autocomplete="email" i], textarea, [contenteditable="true"], [data-sensitive]');
+    const sensitive = sensitiveFields(page);
     const target = options.selector ? page.locator(options.selector) : page;
     await target.screenshot({path: path.join(output, name), ...(options.selector ? {} : {fullPage: true}), animations: "disabled", mask: [sensitive]});
     captures.push({name, ...context, contract, fullPage: !options.selector, selector: options.selector || null, engine: options.engine || "chromium", browserVersion: browser.version(),
@@ -31,4 +35,4 @@ function createVisualReview(browser, output, enabled, dataSource) {
   };
 }
 
-module.exports = {createVisualReview};
+module.exports = {createVisualReview, sensitiveFields};
