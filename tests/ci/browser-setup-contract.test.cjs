@@ -122,3 +122,12 @@ test("requested visual captures record context without replacing approved refere
     fs.rmSync(output, {recursive: true, force: true});
   }
 });
+
+test("keyboard review images require dispatch and expire after three days", () => {
+  const workflow = read(".github/workflows/keyboard-browser.yml");
+  const automatic = workflow.split("- name: Save structured keyboard results")[1].split("- name: Save keyboard review")[0];
+  const manual = workflow.split("- name: Save keyboard review")[1].split("- name: Stop local Buyer V5 fixture")[0];
+  assert.match(automatic, /!\/tmp\/\*\*\/\*\.png/);
+  assert.match(manual, /github.event_name == 'workflow_dispatch' && inputs.publish_review/);
+  assert.match(manual, /retention-days: 3/);
+});
