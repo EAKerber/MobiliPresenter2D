@@ -279,7 +279,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "20be8c80f0abd0cf54e3deec47f3040d2b5fa3d9"
+          "blobSha": "704fb1ba074f9e296c8a0634af7270598882ac6c"
         },
         "commandToken": "admin-publication-feedback.test.cjs"
       },
@@ -417,7 +417,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/keyboard-browser.yml",
-          "blobSha": "1c6eba9754853d127ad13b9435ba78a0963d41c3"
+          "blobSha": "c597124e4b227c4028eef05b623065a8995734db"
         },
         "commandToken": "keyboard-shortcut-lifecycle.test.cjs"
       },
@@ -440,7 +440,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/keyboard-browser.yml",
-          "blobSha": "1c6eba9754853d127ad13b9435ba78a0963d41c3"
+          "blobSha": "c597124e4b227c4028eef05b623065a8995734db"
         },
         "commandToken": "keyboard-shortcut-lifecycle.test.cjs"
       },
@@ -1367,7 +1367,7 @@
         },
         {
           "path": ".github/workflows/keyboard-browser.yml",
-          "blobSha": "1c6eba9754853d127ad13b9435ba78a0963d41c3"
+          "blobSha": "c597124e4b227c4028eef05b623065a8995734db"
         }
       ,
           {"path": ".github/workflows/development-public-navigation-semantic.yml", "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"},
@@ -1967,7 +1967,7 @@
         },
         {
           "path": "tests/flow-layout-browser.cjs",
-          "blobSha": "36c311fdaee8fd391ee5e7966295083417c1f8c0"
+          "blobSha": "3490bcc67d56a991a3e9b8b2149754b5cc082c9d"
         },
         {
           "path": "app/tools/test-core.js",
@@ -1985,7 +1985,7 @@
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
-          "blobSha": "e9eb5618d0675a75aad591bbd8fdf36809da9e00"
+          "blobSha": "8a36878ff3a421cdcff4c3eb289b72001676e893"
         }
       ],
       "state": "partial",
@@ -2153,11 +2153,11 @@
         },
         {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "20be8c80f0abd0cf54e3deec47f3040d2b5fa3d9"
+          "blobSha": "704fb1ba074f9e296c8a0634af7270598882ac6c"
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
-          "blobSha": "e9eb5618d0675a75aad591bbd8fdf36809da9e00"
+          "blobSha": "8a36878ff3a421cdcff4c3eb289b72001676e893"
         }
       ],
       "state": "partial",
@@ -2642,7 +2642,7 @@
         },
         {
           "path": ".github/workflows/stone-browser.yml",
-          "blobSha": "16e38a5bd4e560734662c27ca2d44bba884d5f27"
+          "blobSha": "f676e1b79cdf4779ba6bc4fbe087064623fa2184"
         },
         {
           "path": ".github/workflows/mobile-browser.yml",
@@ -3342,5 +3342,7 @@
     {"scope":"Verify Admin blocking alert and ordinary status in the existing browser gate.","previousPins":{"tests/admin-hierarchy-browser.cjs":"f778b1dc35d0a816f68e2e77fd4f00997ef3a588"},"currentPins":{"tests/admin-hierarchy-browser.cjs":"9af5f3eadbec7a3b59452c48d0d35e2228b8f2b6"},"sourceCommit":"deaea3cc6c349cff87469974c4367f4e2a875c71","validation":"Browser assertion updated for the scoped role change; hosted gate required."},
   {"scope":"Admin publication readback, validation focus and scoped browser assertions.","previousPins":{"app/admin/admin.js":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","tests/admin-publication-feedback.test.cjs":"b0f0570c3bee3f2477f4f269dd2c03d1cb4699a2","tests/admin-v5-save-browser.cjs":"7b9e0c0005eeb1cf57f59ad0099551233f880abb"},"currentPins":{"app/admin/admin.js":"26690d4fadc9ee3084d7cb36fd122e3dcaa396ac","tests/admin-publication-feedback.test.cjs":"1a90a6ada16aab3c67291c14597c290818c1c820","tests/admin-v5-save-browser.cjs":"9e71860d34adfef9a8cb7697ae3ad50a1dfe29d6"},"validation":"Exact source pins refreshed for the bounded candidate; synthetic contract and browser gates validate behavior."},
   {"scope":"Preserve pending access actions for repeated identity notifications and invalidate changed principals.","previousPins":{"app/access/manage.html":"1ffc34c6c5ec59d2c60dbc3b7e1340cd8bb59a2f","tests/ci/access-manager-session.test.mjs":"71dd9fcc69904cd781852b0ef40e70d2d3363901","tests/ci/access-surface-boundaries.test.mjs":"d7261e631d292a3b612e2a1cf4283027c4ee40a3"},"currentPins":{"app/access/manage.html":"5938b681d34e081c9de883431bcd45d2dd620ff5","tests/ci/access-manager-session.test.mjs":"03c2c7d4bddb9d59667cbfbf93be8d6b36a87bf5","tests/ci/access-surface-boundaries.test.mjs":"9233052ef53f2dedbb5683490cb34c9bcdb04ce8"},"validation":"Synthetic session and access boundary tests verify the bounded identity transition."},
-  {"scope":"Bounded read retries and sanitized final-marker failure diagnostics.","previousPins":{"tests/test_branch_hygiene_merged_pr_cleanup.py":"90fdc6a346622524538cdda488a03917ec8524ac"},"currentPins":{"tests/test_branch_hygiene_merged_pr_cleanup.py":"d7d11b891ef962dbff2643a4657c0a0d45f8febf"},"validation":"Temporary-repository and transport-failure tests exercise the existing hygiene workflow."}]
+  {"scope":"Bounded read retries and sanitized final-marker failure diagnostics.","previousPins":{"tests/test_branch_hygiene_merged_pr_cleanup.py":"90fdc6a346622524538cdda488a03917ec8524ac"},"currentPins":{"tests/test_branch_hygiene_merged_pr_cleanup.py":"d7d11b891ef962dbff2643a4657c0a0d45f8febf"},"validation":"Temporary-repository and transport-failure tests exercise the existing hygiene workflow."},
+    {"scope": "Bound visual review retention and mask sensitive browser captures.", "previousPins": {".github/workflows/admin-hierarchy-browser.yml": "20be8c80f0abd0cf54e3deec47f3040d2b5fa3d9", ".github/workflows/flow-layout-browser.yml": "e9eb5618d0675a75aad591bbd8fdf36809da9e00", ".github/workflows/keyboard-browser.yml": "1c6eba9754853d127ad13b9435ba78a0963d41c3", ".github/workflows/stone-browser.yml": "16e38a5bd4e560734662c27ca2d44bba884d5f27", "tests/flow-layout-browser.cjs": "36c311fdaee8fd391ee5e7966295083417c1f8c0"}, "currentPins": {".github/workflows/admin-hierarchy-browser.yml": "704fb1ba074f9e296c8a0634af7270598882ac6c", ".github/workflows/flow-layout-browser.yml": "8a36878ff3a421cdcff4c3eb289b72001676e893", ".github/workflows/keyboard-browser.yml": "c597124e4b227c4028eef05b623065a8995734db", ".github/workflows/stone-browser.yml": "f676e1b79cdf4779ba6bc4fbe087064623fa2184", "tests/flow-layout-browser.cjs": "3490bcc67d56a991a3e9b8b2149754b5cc082c9d"}, "sourceCommit": "373a0936a2ac88327107ea6464e57034ebc7f2b6", "validation": "Eight retention tests, impact selector and public cutover contracts passed locally. Visual approval remains separate."}
+  ]
 }
