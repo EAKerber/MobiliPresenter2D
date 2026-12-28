@@ -1887,7 +1887,7 @@
       "sha": "dac8bac2f57d5e780841622b1bdd35ad842aa869",
       "detail": "Uma emissão com recibo inconsistente e ID confirmado tenta revogar somente o grant gerado. Falhas de revogação são registradas sem envio de email. Testes locais cobrem ID diferente e falha de rollback. Identidade e entrega hospedadas permanecem separadas."
     },
-        {"source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs", "sha": "373a0936a2ac88327107ea6464e57034ebc7f2b6", "detail": "A seleção de impacto liga a captura visual compartilhada aos consumidores de browser e ao teste executável de retenção do Admin. A seleção local passou; os demais contratos permanecem separados."}
+        {"source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs", "sha": "777ab7a9b8ee14553af475b228dde62ef855e163", "detail": "A seleção de impacto liga a captura visual compartilhada aos consumidores de browser e ao teste executável de retenção do Admin. A seleção local passou; os demais contratos permanecem separados."}
       ],
       "nextAction": "Preservar os mapas executáveis por contrato e consumidor. Continuar apenas os gatilhos críticos ainda sem vínculo explícito; manter a cobertura por workflow e a execução separadas."
     },
@@ -2196,7 +2196,7 @@
       "sha": "01858fb6b2e32cf08f01ae958cc87e379447b928",
       "detail": "O gate móvel reage a alterações nas fontes canônicas da Home e de Como funciona em push e PR. O teste confirma os dois gatilhos e a execução do contrato de geometria. Onze testes locais passaram."
     },
-        {"source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml", "sha": "373a0936a2ac88327107ea6464e57034ebc7f2b6", "detail": "Os testes de seleção verificam os seis workflows de browser associados ao helper visual e os gatilhos de layout em PR e push. A execução de CI fica registrada separadamente."}
+        {"source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml", "sha": "777ab7a9b8ee14553af475b228dde62ef855e163", "detail": "Os testes de seleção verificam os seis workflows de browser associados ao helper visual e os gatilhos de layout em PR e push. A execução de CI fica registrada separadamente."}
       ],
       "nextAction": "Preserve private-navigation and readiness trigger coverage. Revalidate remaining critical workflow imports and target-specific paths."
     },
@@ -5274,7 +5274,7 @@
       "sha": "e6e9fe7895c40cca32355fe0e5d9c6a0ad426501",
       "detail": "Local Chromium verified the 256-case glass model and four rendered states with zero automatic images and four opt-in masked images with context. CSS module-number crops now require explicit review. Temporary images were discarded; no visual approval is claimed."
     },
-        {"source": "tests/test_visual_evidence_retention.py; tests/ci/visual-review.cjs; .github/workflows/admin-hierarchy-browser.yml", "sha": "373a0936a2ac88327107ea6464e57034ebc7f2b6", "detail": "Capturas opcionais de Admin, mobile e páginas públicas usam máscara de campos sensíveis. Imagens solicitadas expiram em três dias; relatórios estruturados permanecem separados. Oito testes locais de retenção passaram. A aprovação visual humana permanece independente."}
+        {"source": "tests/test_visual_evidence_retention.py; tests/ci/visual-review.cjs; .github/workflows/admin-hierarchy-browser.yml", "sha": "777ab7a9b8ee14553af475b228dde62ef855e163", "detail": "Capturas opcionais de Admin e mobile usam máscara de campos sensíveis; a captura pública permanece no candidato hospedado. Imagens solicitadas expiram em três dias; relatórios estruturados permanecem separados. Oito testes locais de retenção passaram. A aprovação visual humana permanece independente."}
       ],
       "nextAction": "Apply the policy to remaining visual consumers without reproducible context. Glass and module-number image crops now require explicit review; preserve approved references."
     },
