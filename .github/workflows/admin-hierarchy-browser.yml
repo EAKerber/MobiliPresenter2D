@@ -31,6 +31,7 @@ on:
       - 'netlify/functions/configuration.mjs'
       - 'tools/visual_evidence_receipt.py'
       - 'tests/admin-hierarchy-browser.cjs'
+      - 'tests/ci/visual-review.cjs'
       - 'tests/admin-handles-persistence-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
       - 'tests/admin-publication-feedback.test.cjs'
@@ -67,6 +68,7 @@ on:
       - 'netlify/functions/configuration.mjs'
       - 'tools/visual_evidence_receipt.py'
       - 'tests/admin-hierarchy-browser.cjs'
+      - 'tests/ci/visual-review.cjs'
       - 'tests/admin-handles-persistence-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
       - 'tests/admin-publication-feedback.test.cjs'
@@ -109,6 +111,8 @@ jobs:
         env:
           NODE_PATH: /tmp/admin-hierarchy-tools/node_modules
         run: node tests/admin-v5-save-browser.cjs
+      - name: Verify visual evidence retention policy
+        run: python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py
       - name: Record compact admin evidence receipt
         if: success()
         run: python3 tools/visual_evidence_receipt.py /tmp/admin-hierarchy-review /tmp/admin-hierarchy-receipt.json
@@ -127,4 +131,4 @@ jobs:
           name: admin-hierarchy-browser-${{ github.run_id }}
           path: /tmp/admin-hierarchy-review
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3

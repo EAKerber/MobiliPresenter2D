@@ -15,10 +15,10 @@ const allBundleIds = map.bundles.map((bundle) => bundle.id);
 
 test('shared visual review reaches every browser consumer', () => {
   const selection = selectBundles(['tests/ci/visual-review.cjs'], map);
-  assert.deepEqual(ids(selection), ['public-video-player', 'buyer-summary-pricing', 'configurator-flow-layout', 'shared-scene', 'configurator-keyboard']);
+  assert.deepEqual(ids(selection), ['public-video-player', 'admin-hierarchy-editing', 'buyer-summary-pricing', 'configurator-flow-layout', 'shared-scene', 'configurator-keyboard']);
   assert.equal(selection.fallback.enabled, false);
   const workflows = selection.selectedBundles.flatMap(bundle => bundle.execution.map(item => item.workflow));
-  for (const name of ['mobile-browser', 'summary-pricing-browser', 'flow-layout-browser', 'stone-browser', 'keyboard-browser']) {
+  for (const name of ['mobile-browser', 'admin-hierarchy-browser', 'summary-pricing-browser', 'flow-layout-browser', 'stone-browser', 'keyboard-browser']) {
     assert(workflows.includes('.github/workflows/' + name + '.yml'), name);
   }
   const flow = readFileSync(path.join(root, '.github/workflows/flow-layout-browser.yml'), 'utf8');

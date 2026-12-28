@@ -4,6 +4,7 @@ const http = require("node:http");
 const path = require("node:path");
 const vm = require("node:vm");
 const { chromium } = require("playwright");
+const { createVisualReview } = require("./ci/visual-review.cjs");
 let browser = null;
 
 const repoRoot = path.resolve(__dirname, "..");
@@ -1574,7 +1575,8 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.ok(lastPut.stages.find((stage) => stage.id === "finishes").items.includes("handles-all"), "isolated handle persistence adds the item to Acabamentos");
 
   if (process.env.M2D_ADMIN_CAPTURE_REVIEW === "1") {
-    await page.screenshot({ path: path.join(reviewDir, "admin-hierarchy.png"), fullPage: true });
+    const review = createVisualReview(browser, reviewDir, true, "synthetic-admin-fixture");
+    await review(page, "admin-hierarchy.png", "Admin hierarchy and isolated handle persistence");
   }
   fs.writeFileSync(path.join(reviewDir, "result.json"), JSON.stringify({
     putCount,

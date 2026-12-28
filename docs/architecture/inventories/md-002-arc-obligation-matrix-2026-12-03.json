@@ -279,7 +279,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "20be8c80f0abd0cf54e3deec47f3040d2b5fa3d9"
+          "blobSha": "800171fc73ac4cc6e4187050df51721d5b478fde"
         },
         "commandToken": "admin-publication-feedback.test.cjs"
       },
@@ -2154,7 +2154,7 @@
         },
         {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "20be8c80f0abd0cf54e3deec47f3040d2b5fa3d9"
+          "blobSha": "800171fc73ac4cc6e4187050df51721d5b478fde"
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
@@ -2706,6 +2706,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Mask opt-in Admin screenshots and keep image retention bounded.","previousPins":{".github/workflows/admin-hierarchy-browser.yml":"20be8c80f0abd0cf54e3deec47f3040d2b5fa3d9"},"currentPins":{".github/workflows/admin-hierarchy-browser.yml":"800171fc73ac4cc6e4187050df51721d5b478fde"},"validation":"Local visual retention policy and test-impact selection pass; exact-head browser gate required."},
     {"scope":"Preserve invalid price drafts across editor renders and restore focus to the current field.","previousPins":{"app/admin/admin.js":"769acdc7f8f969657c20943d3cd2813b33fa5344","tests/admin-publication-feedback.test.cjs":"732fae961c80aa7a60c9c4ae8c36ac208da09c1d"},"currentPins":{"app/admin/admin.js":"26690d4fadc9ee3084d7cb36fd122e3dcaa396ac","tests/admin-publication-feedback.test.cjs":"1a90a6ada16aab3c67291c14597c290818c1c820"},"validation":"Local draft preservation and browser contracts cover unrelated renders; exact-head browser gates required."},
     {"scope":"Blocked price publication reveals the pricing panel and focuses the invalid field.","previousPins":{"app/admin/admin.js":"f901c08d3187380b4bbe36f477cceeee05e04e7f"},"currentPins":{"app/admin/admin.js":"769acdc7f8f969657c20943d3cd2813b33fa5344"},"validation":"Browser contract covers cross-tab invalid input and no write; exact-head gates required."},
     {"scope":"Align browser assertions with blocking publication alerts and polite recovery.","previousPins":{"tests/admin-v5-save-browser.cjs":"1140cb7797b2c59c9be7c8191f1d742a245e9e93"},"currentPins":{"tests/admin-v5-save-browser.cjs":"9e71860d34adfef9a8cb7697ae3ad50a1dfe29d6"},"validation":"Browser assertion now checks alert on uncertain publication and status after retry; exact-head browser gates required."},

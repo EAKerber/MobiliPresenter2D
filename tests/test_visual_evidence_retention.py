@@ -73,6 +73,19 @@ class VisualEvidenceRetention(unittest.TestCase):
         self.assertIn("-diagnostic.json", source)
         self.assertIn("assert.ok(after.closed.equals", source)
 
+    def test_admin_review_uses_masked_context_and_short_retention(self):
+        source = (ROOT / "tests/admin-hierarchy-browser.cjs").read_text(encoding="utf8")
+        workflow = (ROOT / ".github/workflows/admin-hierarchy-browser.yml").read_text(encoding="utf8")
+        self.assertIn("createVisualReview(browser, reviewDir, true", source)
+        self.assertNotIn("page.screenshot(", source)
+        uploads = [step for step in re.split(r"(?m)^      - ", workflow)
+                   if "uses: actions/upload-artifact@v4" in step]
+        self.assertEqual(len(uploads), 2)
+        self.assertIn("retention-days: 14", uploads[0])
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.publish_review", uploads[1])
+        self.assertIn("retention-days: 3", uploads[1])
+        self.assertEqual(workflow.count("      - 'tests/ci/visual-review.cjs'"), 2)
+
     def test_flow_review_masks_sensitive_fields_and_images_expire(self):
         flow = (ROOT / "tests/flow-layout-browser.cjs").read_text(encoding="utf8")
         helper = (ROOT / "tests/ci/visual-review.cjs").read_text(encoding="utf8")

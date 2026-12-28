@@ -294,6 +294,7 @@
         "app/core/hierarchy-administration.js",
         "app/core/administration-v5.js",
         "tests/admin-hierarchy-browser.cjs",
+        "tests/ci/visual-review.cjs",
         "tests/admin-v5-save-browser.cjs",
         "docs/architecture/ci/tst-002-admin-hierarchy-roundtrip-crosswalk-2026-11-25.md",
         "app/core/browser-compat.js",
@@ -307,6 +308,7 @@
           "scope": "pull_request on all bases; push on main (path-filtered)",
           "commands": [
             "node --test tests/admin-publication-feedback.test.cjs",
+            "python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py",
             "node tests/admin-hierarchy-browser.cjs /tmp/admin-hierarchy-review",
             "node tests/admin-handles-persistence-browser.cjs",
             "node tests/admin-v5-save-browser.cjs"
