@@ -37,5 +37,32 @@ class ObservationRetryTests(unittest.TestCase):
             self.assertEqual(observe.call_count, 1)
 
 
+class ApiReadRetryTests(unittest.TestCase):
+    def test_transient_disconnect_and_server_error_recover(self):
+        from http.client import RemoteDisconnected
+        from io import BytesIO
+        from urllib.error import HTTPError
+        unavailable = HTTPError("https://api.github.com", 503, "unavailable", {}, None)
+        with patch.object(observer, "urlopen", side_effect=[
+                RemoteDisconnected(), unavailable, BytesIO(b'{"ok": true}')]) as request, \
+             patch.object(observer, "sleep") as wait:
+            self.assertEqual(observer.api_get("repo", "branches", "token"), {"ok": True})
+            self.assertEqual(request.call_count, 3)
+            self.assertEqual([call.args[0] for call in wait.call_args_list], [1, 2])
+
+    def test_permission_errors_fail_immediately_and_transport_is_bounded(self):
+        from urllib.error import HTTPError, URLError
+        denied = HTTPError("https://api.github.com", 403, "denied", {}, None)
+        with patch.object(observer, "urlopen", side_effect=denied) as request, patch.object(observer, "sleep") as wait:
+            with self.assertRaises(HTTPError):
+                observer.api_get("repo", "branches", "token")
+            self.assertEqual(request.call_count, 1)
+            wait.assert_not_called()
+        with patch.object(observer, "urlopen", side_effect=URLError("offline")) as request, patch.object(observer, "sleep"):
+            with self.assertRaises(URLError):
+                observer.api_get("repo", "branches", "token")
+            self.assertEqual(request.call_count, 3)
+
+
 if __name__ == "__main__":
     unittest.main()

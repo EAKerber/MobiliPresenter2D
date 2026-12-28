@@ -188,6 +188,7 @@ class RuntimeCleanupTests(unittest.TestCase):
                     self.assertEqual(receipt["status"],"FAIL")
                     self.assertTrue(receipt["deleted"])
                     self.assertEqual(receipt["readback"],"PASS")
+                    self.assertEqual(receipt["markerFailure"],"finalization_failed")
                     delete.assert_called_once()
                     return receipt
                 result=cleanup(e,r)
