@@ -3522,6 +3522,11 @@
           "source": "Main e Production, alias de foco",
           "sha": "109093237ab0e6cb602dcafc700d4c854a65ae0f",
           "detail": "As defini\u00e7\u00f5es e os tr\u00eas consumidores do alias coincidem na \u00e1rvore publicada, main e development. Netlify informa Production ready nesse commit. O contrato local da main passou e o Chromium V5 verificou foco e controles nas oito p\u00e1ginas e duas larguras. A prova hist\u00f3rica #614 compara a declara\u00e7\u00e3o equivalente; n\u00e3o h\u00e1 aprova\u00e7\u00e3o de conformidade visual global."
+        },
+        {
+          "source": "scripts/vis002c-pin-lifecycle.mjs; tests/ci/vis002-context-pin.test.mjs",
+          "sha": "e9abef1265c9265d912be048741a3b2445f176bb",
+          "detail": "A validação existente rejeita ampliação global, rotas privadas, divergência de decisão, contextos duplicados e fundos diferentes do mapeamento medido. A fonte DS fixada e os dez contextos passaram na verificação local. O escopo visual aprovado permanece inalterado."
         }
       ],
       "nextAction": "Alias integrado e validado. A conformidade visual VIS-002 permanece em TST-016 e nos componentes pertinentes."
