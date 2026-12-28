@@ -605,3 +605,41 @@ test("a later missing finish mask cannot partially change earlier layers", () =>
   assert.deepEqual(layers.map((layer) => layer.dataset), [{}, {}]);
   assert.equal(layers[0].style.backgroundColor, undefined);
 });
+
+
+test("shared scene rendering accepts consumer geometry without rewriting the source scene", () => {
+  const previousDocument = fixture.document;
+  fixture.document = { createElement: (tag) => new SceneFallbackTestElement(tag) };
+  try {
+    const source = {
+      baseAsset: "base.png", canvas: { width: 100, height: 80 },
+      entities: [
+        { id: "second", alias: "02", asset: "second.png", zIndex: 2 },
+        { id: "first", alias: "01", asset: "first.png", zIndex: 1 }
+      ]
+    };
+    const before = JSON.stringify(source);
+    const render = (options) => {
+      const base = new SceneFallbackTestElement("img");
+      const layers = new SceneFallbackTestElement("div");
+      fixture.CasaModulesSceneComponent.renderLayers(source, base, layers, null, "", options);
+      return { base, layers };
+    };
+    const viewer = render();
+    const configured = render({
+      prepareEntity: (entity) => ({ ...entity, asset: "configured/" + entity.asset }),
+      setLayerZIndex: true
+    });
+    assert.equal(JSON.stringify(source), before, "consumer preparation must leave source data unchanged");
+    assert.equal(viewer.base.src, "base.png");
+    assert.equal(viewer.base.width, 100);
+    assert.deepEqual(viewer.layers.children.map((group) => group.dataset.entityId), ["first", "second"]);
+    assert.deepEqual(viewer.layers.children.map((group) => group.children[0].src), ["first.png", "second.png"]);
+    assert.deepEqual(configured.layers.children.map((group) => group.children[0].src), ["configured/first.png", "configured/second.png"]);
+    assert.deepEqual(configured.layers.children.map((group) => group.style.zIndex), ["1", "2"]);
+    assert(viewer.layers.children.every((group) => group.style.zIndex === undefined));
+  } finally {
+    if (previousDocument === undefined) delete fixture.document;
+    else fixture.document = previousDocument;
+  }
+});
