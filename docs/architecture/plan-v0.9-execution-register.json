@@ -4021,8 +4021,12 @@
             "source": "app/styles.css; app/viewer/viewer.css; tests/ui-theme-browser.cjs",
             "sha": "59d609b61722b1662ccd482cbde41f12346d5771",
             "detail": "O foco dos módulos na cena permanece dentro dos limites recortados do Configurador e Viewer, com contraste local preservado. Chromium verificou geometria de teclado nos dois temas e em cores forçadas. Homologação assistiva humana e publicação continuam separadas."
-          }
-      ],
+          },
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "Falhas bloqueantes do Admin s\u00e3o anunciadas como alerta. A publica\u00e7\u00e3o revela a aba de pre\u00e7os e retorna o foco ao campo inv\u00e1lido. Contratos e navegador sint\u00e9tico passaram."
+        }],
       "nextAction": "Preservar os nomes acessíveis integrados em main pela #1490. Revisar os demais estados por contexto e validar o comportamento assistivo humano."
     },
     {
@@ -5011,7 +5015,12 @@
           "sha": "06201382877b059bf06f4c57bcf8d93d9aa25b3f",
           "detail": "A falha de carregamento ou reprodução do vídeo da Home anuncia uma mensagem canônica e restaura o controle de tentativa. O navegador local verificou falha, nova tentativa, callbacks antigos e tela cheia em quatro larguras. A revisão assistiva humana e a publicação permanecem separadas."
         }
-      ,{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-v5-save-browser.cjs","sha":"59764cd27549236dc4f856ebd5c4a019dd39dc28","detail":"O candidato anuncia falhas bloqueantes de acesso e publicação do Admin como alerta assertivo e retorna a status após confirmação. Testes de contrato cobrem a prioridade; o navegador verifica falha incerta e confirmação no fixture V5. Homologação assistiva humana e publicação permanecem separadas."},{"source":"app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/admin-publication-feedback.test.cjs","sha":"4e6ca21cf2d259196ff4bfbee8d4887ecd1f27e4","detail":"A publicação bloqueada retorna à aba de preços e foca o campo inválido. Renders de outros painéis preservam a entrada inválida e sua descrição até correção. Os testes locais de contrato e os overlays ARC-13 passaram; o cenário de navegador está sujeito ao gate do SHA candidato. Sem publicação ou validação assistiva humana."},{"source":"app/access/manage.js; tests/ci/access-manager-session.test.mjs","sha":"3a5d03fa9af4fd85768f2e5d82be7f6fbc978209","detail":"O feedback de envio permanece vinculado à ação em curso quando a mesma identidade é notificada novamente. Mudança de conta ou papel limpa o formulário e ignora respostas antigas. Testes sintéticos passaram."}],
+      ,{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-v5-save-browser.cjs","sha":"59764cd27549236dc4f856ebd5c4a019dd39dc28","detail":"O candidato anuncia falhas bloqueantes de acesso e publicação do Admin como alerta assertivo e retorna a status após confirmação. Testes de contrato cobrem a prioridade; o navegador verifica falha incerta e confirmação no fixture V5. Homologação assistiva humana e publicação permanecem separadas."},{"source":"app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/admin-publication-feedback.test.cjs","sha":"4e6ca21cf2d259196ff4bfbee8d4887ecd1f27e4","detail":"A publicação bloqueada retorna à aba de preços e foca o campo inválido. Renders de outros painéis preservam a entrada inválida e sua descrição até correção. Os testes locais de contrato e os overlays ARC-13 passaram; o cenário de navegador está sujeito ao gate do SHA candidato. Sem publicação ou validação assistiva humana."},{"source":"app/access/manage.js; tests/ci/access-manager-session.test.mjs","sha":"3a5d03fa9af4fd85768f2e5d82be7f6fbc978209","detail":"O feedback de envio permanece vinculado à ação em curso quando a mesma identidade é notificada novamente. Mudança de conta ou papel limpa o formulário e ignora respostas antigas. Testes sintéticos passaram."},
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "A publica\u00e7\u00e3o bloqueada revela a aba de pre\u00e7os e foca o campo inv\u00e1lido. Renders de outros pain\u00e9is preservam a entrada inv\u00e1lida at\u00e9 corre\u00e7\u00e3o. Testes locais de contrato e navegador passaram."
+        }],
       "nextAction": "Preservar a distinção entre feedback informativo e erro recuperável no Viewer e Configurador. Revisar os demais consumidores por finalidade; homologação assistiva humana permanece separada."
     },
     {
@@ -5704,8 +5713,12 @@
             "source": "app/styles.css; app/viewer/viewer.css; tests/ui-theme-browser.cjs",
             "sha": "59d609b61722b1662ccd482cbde41f12346d5771",
             "detail": "O foco dos módulos na cena permanece dentro dos limites recortados do Configurador e Viewer, com contraste local preservado. Chromium verificou geometria de teclado nos dois temas e em cores forçadas. Homologação assistiva humana e publicação continuam separadas."
-          }
-      ],
+          },
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "O navegador sint\u00e9tico confirma prioridade do alerta, foco no campo inv\u00e1lido e preserva\u00e7\u00e3o do rascunho entre pain\u00e9is. Homologa\u00e7\u00e3o assistiva humana permanece separada."
+        }],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },
     {
@@ -5832,7 +5845,12 @@
           "detail": "CAS, revisão e readback são verificados no código integrado em main e development. Conflitos e releituras não verificadas não são sucesso. Os testes simulam o provedor e não certificam atomicidade real."
         }
       ,{"source":"tests/viewer-price-v5-save.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml","sha":"ae3c81c2a1a897802f33276c98d1e5c5265b3048","detail":"Duas operações V5 simultâneas leem a mesma revisão em um armazenamento sintético com compare-and-set. Uma grava; a outra recebe conflito. Resposta perdida não causa repetição e conteúdo divergente com ETag igual falha no readback. Oito testes locais passaram. A atomicidade do provedor Netlify continua desconhecida."},{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs","sha":"156e876a259ac65e9c6a9fd312a2756f9355ebea","detail":"Na alteração proposta, a publicação legada exige resposta e releitura independente sem cache iguais ao documento esperado antes de anunciar sucesso. Testes locais cobrem sucesso, divergência e falhas de transporte; o provedor hospedado permanece separado."},
-        {"source":"https://github.com/EAKerber/MobiliPresenter2D/pull/1522","sha":"de8c8a22231a52bc1fc4a89ea8245d1d818f7d66","detail":"O recorte V5 de concorrência e readback foi integrado em development pela #1522. O gate de preço executou os oito testes V5 e o navegador entre engines; o plano de impacto também passou. A simulação usa compare-and-set sintético e não comprova atomicidade do provedor hospedado."}],
+        {"source":"https://github.com/EAKerber/MobiliPresenter2D/pull/1522","sha":"de8c8a22231a52bc1fc4a89ea8245d1d818f7d66","detail":"O recorte V5 de concorrência e readback foi integrado em development pela #1522. O gate de preço executou os oito testes V5 e o navegador entre engines; o plano de impacto também passou. A simulação usa compare-and-set sintético e não comprova atomicidade do provedor hospedado."},
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "A publica\u00e7\u00e3o legada exige resposta e releitura independente iguais ao documento esperado antes de confirmar. Testes sint\u00e9ticos de contrato e navegador V5 passaram; o provedor hospedado permanece separado."
+        }],
       "nextAction": "Sem pendência no contrato de código. Atomicidade concorrente do provedor Netlify permanece desconhecida e requer ambiente autorizado específico."
     },
     {
@@ -5932,7 +5950,12 @@
           "detail": "O digest V5 aciona os gates de configuração e Viewer em PR e push nos dois destinos. Matriz de leitura, save condicional e segurança passaram; o endpoint isolado também aciona seu gate. Simulações não certificam o provedor hospedado."
         }
       ,{"source":"tests/viewer-price-v5-save.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml","sha":"ae3c81c2a1a897802f33276c98d1e5c5265b3048","detail":"Duas operações V5 simultâneas leem a mesma revisão em um armazenamento sintético com compare-and-set. Uma grava; a outra recebe conflito. Resposta perdida não causa repetição e conteúdo divergente com ETag igual falha no readback. Oito testes locais passaram. A atomicidade do provedor Netlify continua desconhecida."},{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs","sha":"156e876a259ac65e9c6a9fd312a2756f9355ebea","detail":"Na alteração proposta, a publicação legada exige resposta e releitura independente sem cache iguais ao documento esperado antes de anunciar sucesso. Testes locais cobrem sucesso, divergência e falhas de transporte; o provedor hospedado permanece separado."},
-        {"source":"https://github.com/EAKerber/MobiliPresenter2D/pull/1522","sha":"de8c8a22231a52bc1fc4a89ea8245d1d818f7d66","detail":"O recorte V5 de concorrência e readback foi integrado em development pela #1522. O gate de preço executou os oito testes V5 e o navegador entre engines; o plano de impacto também passou. A simulação usa compare-and-set sintético e não comprova atomicidade do provedor hospedado."}],
+        {"source":"https://github.com/EAKerber/MobiliPresenter2D/pull/1522","sha":"de8c8a22231a52bc1fc4a89ea8245d1d818f7d66","detail":"O recorte V5 de concorrência e readback foi integrado em development pela #1522. O gate de preço executou os oito testes V5 e o navegador entre engines; o plano de impacto também passou. A simulação usa compare-and-set sintético e não comprova atomicidade do provedor hospedado."},
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "Os contratos locais cobrem a releitura da publica\u00e7\u00e3o legada, falha incerta e confirma\u00e7\u00e3o. O navegador V5 sint\u00e9tico passou, sem comprova\u00e7\u00e3o do provedor hospedado."
+        }],
       "nextAction": "Sem pendência na cobertura de publicação V5. Manter testes de sucesso, rejeição, ausência de escrita e gatilhos de endpoint em PR e push."
     },
     {
@@ -8399,7 +8422,12 @@
           "sha": "06201382877b059bf06f4c57bcf8d93d9aa25b3f",
           "detail": "A falha de carregamento ou reprodução do vídeo da Home anuncia uma mensagem canônica e restaura o controle de tentativa. O navegador local verificou falha, nova tentativa, callbacks antigos e tela cheia em quatro larguras. A revisão assistiva humana e a publicação permanecem separadas."
         }
-      ,{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-v5-save-browser.cjs","sha":"59764cd27549236dc4f856ebd5c4a019dd39dc28","detail":"O candidato anuncia falhas bloqueantes de acesso e publicação do Admin como alerta assertivo e retorna a status após confirmação. Testes de contrato cobrem a prioridade; o navegador verifica falha incerta e confirmação no fixture V5. Homologação assistiva humana e publicação permanecem separadas."}],
+      ,{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-v5-save-browser.cjs","sha":"59764cd27549236dc4f856ebd5c4a019dd39dc28","detail":"O candidato anuncia falhas bloqueantes de acesso e publicação do Admin como alerta assertivo e retorna a status após confirmação. Testes de contrato cobrem a prioridade; o navegador verifica falha incerta e confirmação no fixture V5. Homologação assistiva humana e publicação permanecem separadas."},
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "Mensagens de publica\u00e7\u00e3o usam o cat\u00e1logo de interface e distinguem falha bloqueante de status. Contratos e navegador sint\u00e9tico passaram; publica\u00e7\u00e3o hospedada permanece separada."
+        }],
       "nextAction": "Preservar os contratos canônicos do Viewer, incluindo recuperação de publicação. Revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
     {
@@ -9108,7 +9136,12 @@
           "sha": "06201382877b059bf06f4c57bcf8d93d9aa25b3f",
           "detail": "A falha de carregamento ou reprodução do vídeo da Home anuncia uma mensagem canônica e restaura o controle de tentativa. O navegador local verificou falha, nova tentativa, callbacks antigos e tela cheia em quatro larguras. A revisão assistiva humana e a publicação permanecem separadas."
         }
-      ,{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-v5-save-browser.cjs","sha":"59764cd27549236dc4f856ebd5c4a019dd39dc28","detail":"O candidato anuncia falhas bloqueantes de acesso e publicação do Admin como alerta assertivo e retorna a status após confirmação. Testes de contrato cobrem a prioridade; o navegador verifica falha incerta e confirmação no fixture V5. Homologação assistiva humana e publicação permanecem separadas."},{"source":"app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs","sha":"3a5d03fa9af4fd85768f2e5d82be7f6fbc978209","detail":"A correção de sessão preservou as ocorrências revisadas do catálogo de acessos. A chave de cache do bundle foi atualizada; validação ARC-13 e testes de estado passaram localmente."}],
+      ,{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-v5-save-browser.cjs","sha":"59764cd27549236dc4f856ebd5c4a019dd39dc28","detail":"O candidato anuncia falhas bloqueantes de acesso e publicação do Admin como alerta assertivo e retorna a status após confirmação. Testes de contrato cobrem a prioridade; o navegador verifica falha incerta e confirmação no fixture V5. Homologação assistiva humana e publicação permanecem separadas."},{"source":"app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs","sha":"3a5d03fa9af4fd85768f2e5d82be7f6fbc978209","detail":"A correção de sessão preservou as ocorrências revisadas do catálogo de acessos. A chave de cache do bundle foi atualizada; validação ARC-13 e testes de estado passaram localmente."},
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "A extra\u00e7\u00e3o de mensagens do Admin preserva as ocorr\u00eancias revisadas com fonte fixada. Valida\u00e7\u00e3o dos 11 overlays e testes locais de publica\u00e7\u00e3o passaram."
+        }],
       "nextAction": "Preservar os contratos de localização e o fluxo de recuperação do Viewer. Revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
     {
