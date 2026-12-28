@@ -1,5 +1,6 @@
 import { chromium, webkit } from "playwright";
 import assert from "node:assert/strict";
+import {PNG} from "pngjs";
 import {mkdir,writeFile} from "node:fs/promises";
 
 const BASE="http://127.0.0.1:8124",CAND="http://127.0.0.1:8123";
@@ -8,6 +9,27 @@ const widths=[390,1366],themes=["light","dark"];
 const artifact="artifacts/how-accordion";
 const publishReview=process.env.PUBLISH_REVIEW==="true";
 await mkdir(artifact,{recursive:true});
+
+// Compare decoded pixels, since PNG compression and metadata can differ.
+function compareRasters(left,right){
+ const a=PNG.sync.read(left),b=PNG.sync.read(right);
+ if(a.width!==b.width||a.height!==b.height)return {equal:false,dimensions:[a.width,a.height,b.width,b.height]};
+ let changedPixels=0,maxChannelDelta=0,minX=a.width,minY=a.height,maxX=-1,maxY=-1;
+ for(let y=0;y<a.height;y++)for(let x=0;x<a.width;x++){
+  const i=(y*a.width+x)*4;let delta=0;
+  for(let c=0;c<4;c++)delta=Math.max(delta,Math.abs(a.data[i+c]-b.data[i+c]));
+  if(!delta)continue;
+  changedPixels++;maxChannelDelta=Math.max(maxChannelDelta,delta);
+  minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+ }
+ return {equal:changedPixels===0,changedPixels,maxChannelDelta,bounds:changedPixels?[minX,minY,maxX,maxY]:null};
+}
+// Exercise the comparator with equivalent encodings and a real pixel change.
+const sample=new PNG({width:2,height:2});sample.data.fill(255);
+const encoded=PNG.sync.write(sample,{deflateLevel:0}),compressed=PNG.sync.write(sample,{deflateLevel:9});
+assert.equal(compareRasters(encoded,compressed).equal,true);
+sample.data[0]=0;
+assert.deepEqual(compareRasters(encoded,PNG.sync.write(sample)),{equal:false,changedPixels:1,maxChannelDelta:255,bounds:[0,0,0,0]});
 
 async function captureRegion(page,locator){
  // Retain the newer serialized capture order, but let Playwright crop the
@@ -95,12 +117,13 @@ for(const engine of [chromium,webkit]){
      assert.equal(after[i].closedDom,before[i].closedDom,"closed-state DOM changed");
      assert.deepEqual(after[i].closedMetrics,before[i].closedMetrics,
        "closed-state CSS and geometry changed in "+selectors[i]+" "+engine.name()+" "+width+" "+theme);
-     const closedPixelsEqual=after[i].closedScreenshot.equals(before[i].closedScreenshot);
+     const raster=compareRasters(after[i].closedScreenshot,before[i].closedScreenshot);
+     const closedPixelsEqual=raster.equal;
      if(!closedPixelsEqual) allClosedPixelEqual=false;
      if(!closedPixelsEqual) {
        if(publishReview) await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-closed-main-"+i+".png",before[i].closedScreenshot);
        if(publishReview) await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-closed-candidate-"+i+".png",after[i].closedScreenshot);
-       console.log("HOW_ACCORDION_CLOSED_PIXEL_REVIEW "+JSON.stringify({engine:engine.name(),width,theme,selector:selectors[i],domEqual:true,computedAndGeometryEqual:true}));
+       console.log("HOW_ACCORDION_CLOSED_PIXEL_REVIEW "+JSON.stringify({engine:engine.name(),width,theme,selector:selectors[i],domEqual:true,computedAndGeometryEqual:true,raster}));
        // Non-deterministic WebKit capture must be reviewed separately; never report pixel parity.
        assert.equal(engine.name(),"webkit","Chromium closed pixel regression");
      }
