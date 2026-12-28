@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -5371,7 +5371,8 @@
             "source": "tests/mobile-pip-main-browser.cjs; tests/public-pages-smoke.cjs; tests/keyboard-browser.cjs; tests/test_visual_evidence_retention.py",
             "sha": "fd51886ea8b9c333e5c5bbd6b87bcb506f34d43a",
             "detail": "Capturas opcionais de mobile e páginas públicas usam o manifesto contextual e a máscara compartilhada; o diagnóstico de teclado também mascara campos sensíveis. Oito testes de retenção passaram localmente. A revisão visual e a validação hospedada permanecem independentes."
-          }
+          },
+        {"source":"https://github.com/EAKerber/MobiliPresenter2D/pull/1521","sha":"52140c803ead9a783c285e42f63dae9ff35ff8e3","detail":"A main recebeu a captura contextual de teclado e Admin com máscara de campos sensíveis, opt-in e retenção de três dias para imagens. Os quatro gates de navegador passaram no candidato e após o squash. Chromium local verificou captura ligada e desligada. O runtime do site não mudou; revisão visual e hospedada permanecem independentes."}
       ],
       "nextAction": "Aplicar a política aos consumidores visuais restantes sem contexto reproduzível. Preservar referências aprovadas e separar revisão visual de execução."
     },
@@ -10263,7 +10264,8 @@
         {"source":"Product PR #1380; cleanup run 52002473478","sha":"fd7677d86efe80663d84d05bda81062d7fba87ba","detail":"The hygiene parity package passed its gates and was integrated at 410df86e. Automatic cleanup returned DELETED with exact tree identity and readback PASS for its own head. PR #1381 adds the scoped mobile browser proof on main."},
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52111973024; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52110523325","sha": "23c600f0a119123dc4fb771737a02dac2a8988ec","detail": "Os recibos pós-merge de #1476 e #1475 registram DELETED e readback PASS após SQUASH_TREE_IDENTICAL, sem drift de outras refs. A inicialização funcionou nesses dois eventos; não implica elegibilidade das demais branches."},
         {"source": "GitHub Actions run 52119377494; artifact m2d-merged-pr-head-cleanup-52119377494","sha": "1dc4483a087210976fa9502cfe2670af50d5e7fc","detail": "O recibo da #1482 confirmou head exato, árvores idênticas ao squash em development, exclusão da própria branch e readback PASS. Não houve drift de outras refs."}
-      ,{"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50831352013; tools/branch_hygiene_consumption.py; tools/branch_hygiene_merged_pr_cleanup.py","sha":"14babb526ba83a9151de40baf2127aa89c5b9628","detail":"O log histórico confirma exclusão e readback antes da falha do marcador final applied. O stderr do push não foi registrado; a causa original permanece desconhecida. O candidato registra apenas categorias seguras de falha e preserva DELETED_RECEIPT_PENDING. 113 testes locais de higiene passaram em repositórios temporários; nenhuma referência real foi removida neste trabalho."}],
+      ,{"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50831352013; tools/branch_hygiene_consumption.py; tools/branch_hygiene_merged_pr_cleanup.py","sha":"14babb526ba83a9151de40baf2127aa89c5b9628","detail":"O log histórico confirma exclusão e readback antes da falha do marcador final applied. O stderr do push não foi registrado; a causa original permanece desconhecida. O candidato registra apenas categorias seguras de falha e preserva DELETED_RECEIPT_PENDING. 113 testes locais de higiene passaram em repositórios temporários; nenhuma referência real foi removida neste trabalho."},
+        {"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52227520800","sha":"52140c803ead9a783c285e42f63dae9ff35ff8e3","detail":"A higiene pós-merge da #1521 verificou o head exato 9bb0ac295fbe4bc39d16efa70359271000aab688, removeu somente sua branch e retornou DELETED, readback PASS e unrelatedRefDrift=false. A falha histórica do marcador continua sem causa comprovada; as demais refs não foram removidas."}],
       "nextAction": "Retomar pelo handover v0.9 e pelo registro canônico, atualizando refs e verificações antes de cada integração. Publicação permanece uma decisão e prova separadas."
     },
     {
