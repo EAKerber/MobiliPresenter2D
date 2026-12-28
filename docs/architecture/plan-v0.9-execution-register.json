@@ -9698,7 +9698,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "partial",
+      "approvalPublication": "done",
       "evidence": [
         {"source":"Netlify production 6b30775c01b45cc4c2b4731b; Product main #1426; GitHub live refs and public readback","sha":"9c6ee49be4956793c35f4f011bf0c119c022c365","detail":"Main integrated #1426 at 9c6ee49; production READY remains commit 103bae868b22ffc87cd4b93b7ad294d9555cc360, deploy 6b30775c01b45cc4c2b4731b. Git comparison found no differences in app, netlify, scripts, architecture/pages or netlify.toml between these commits. Public home, how-it-works, ui-theme.css and ui-copy.js returned 200 and matched main bytes; public modules returned 0.1 with 7 modules. No protected journey or new deployment is claimed. Open PR readback was empty in both repositories. Remaining ID-specific approvals and hosted validation remain separate."},
         {"source":"Product PRs #1342–#1344; GitHub Actions and Netlify","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Exact candidate, base, applicable local/CI gates, preview and squash were checked per package. Production at this SHA includes both keyboard and summary; #1343's skipped deployment was explicitly resolved. Other hosted and human approvals remain separate."},
@@ -9789,9 +9789,14 @@
         "detail": "PR #1406 development squash 2d889a07 passed six applicable checks and skipped Supabase Preview. Selective main candidate #1407 head a2be4e6cede7e8734e495d6679ff9be8320db861 passed three applicable checks and skipped Supabase Preview. Main production deploy READY at this merge SHA, 17 seconds. No real email was sent and no separate preview was built."
       }
       ,
-          {"source":"tests/ci/resolve-exact-netlify-preview.test.mjs","sha":"e1cd8b75cfaab82e5046ddf71a95d87c964070aa","detail":"O gate hospedado de roteamento resolve o deploy imutável ligado ao SHA e à base exatos. Testes sintéticos cobrem main/development, base ou head divergente, falha e ausência de preview. Sem prova hospedada nova ou publicação."}
-        ],
-      "nextAction": "Continuar verificando integra\u00e7\u00e3o e publica\u00e7\u00e3o por pacote, com motivos de verifica\u00e7\u00f5es n\u00e3o aplic\u00e1veis."
+          {"source":"tests/ci/resolve-exact-netlify-preview.test.mjs","sha":"e1cd8b75cfaab82e5046ddf71a95d87c964070aa","detail":"O gate hospedado de roteamento resolve o deploy imutável ligado ao SHA e à base exatos. Testes sintéticos cobrem main/development, base ou head divergente, falha e ausência de preview. Sem prova hospedada nova ou publicação."},
+        {
+          "source": "https://app.netlify.com/projects/mobilipresenter2d/deploys/6b30660f72e49eae43395e84",
+          "sha": "bcf01bf96c1de801a9cb7e3f8a6f0f0f8d8b4636",
+          "detail": "Readback de 28/12 confirmou PR #1405 integrada em 077741d9 e deploy de produção 6b3062ef READY no mesmo SHA; PR #1407 integrada em bcf01bf9 e deploy 6b30660f READY no mesmo SHA. Os dois exemplos comprovam o registro separado de integração e publicação do contrato TST-025. Não atribuem publicação ao candidato atual nem homologação a outros fluxos."
+        }
+      ],
+      "nextAction": "Contrato concluído com readback de releases reais. Para cada novo pacote, registrar separadamente gates, integração e publicação quando aplicável, preservando as exceções de preview."
     },
     {
       "order": 116,
