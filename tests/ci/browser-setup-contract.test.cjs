@@ -79,3 +79,46 @@ test("local Buyer browser consumers watch and stop the shared ephemeral fixture"
   assert.match(mobile, /EXPOSED_SIDES_GLASS_URL="\$MOBILE_INTERACTIONS_URL" node tests\/exposed-sides-glass\.cjs/);
   assert.doesNotMatch(mobile, /EXPOSED_SIDES_GLASS_URL: http:\/\/127\.0\.0\.1:8123/);
 });
+
+test("requested visual captures record context without replacing approved references", async () => {
+  const os = require("node:os");
+  const {createVisualReview} = require("./visual-review.cjs");
+  const output = fs.mkdtempSync(path.join(os.tmpdir(), "m2d-review-contract-"));
+  const calls = [];
+  const page = {
+    evaluate: async () => ({path: "/config/", viewport: {width: 1366, height: 900, dpr: 1},
+      theme: "light", reducedMotion: false}),
+    locator: selector => ({selector}),
+    screenshot: async options => { calls.push(options); }
+  };
+  const browser = {version: () => "test-version"};
+  try {
+    await createVisualReview(browser, output, false, "local")(page, "ignored.png", "ignored");
+    assert.deepEqual(fs.readdirSync(output), []);
+    assert.deepEqual(calls, []);
+    const capture = createVisualReview(browser, output, true, "local");
+    await assert.rejects(capture(page, "../escape.png", "invalid"), /Invalid visual capture/);
+    await capture(page, "stage.png", "Selected stage");
+    const [record] = JSON.parse(fs.readFileSync(path.join(output, "visual-captures.json"), "utf8"));
+    assert.equal(record.contract, "Selected stage");
+    assert.equal(record.browserVersion, "test-version");
+    assert.equal(record.path, "/config/");
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].mask.length, 1);
+    const masked = calls[0].mask[0].selector;
+    for (const selector of ['input[type="password"]', 'input[autocomplete*="password" i]', 'input[type="email"]', "textarea", '[contenteditable="true"]'])
+      assert.ok(masked.includes(selector), selector);
+    assert.match(record.interpretation, /approval are separate/);
+    page.locator = selector => ({selector, screenshot: async options => calls.push({...options, selector})});
+    await capture(page, "overview.png", "Selected overview", {selector: ".block-overview", engine: "webkit"});
+    const cropped = JSON.parse(fs.readFileSync(path.join(output, "visual-captures.json"), "utf8"))[1];
+    assert.equal(cropped.selector, ".block-overview");
+    assert.equal(cropped.engine, "webkit");
+    assert.equal(cropped.fullPage, false);
+    assert.equal(calls[1].selector, ".block-overview");
+    assert.equal(calls[1].mask.length, 1);
+
+  } finally {
+    fs.rmSync(output, {recursive: true, force: true});
+  }
+});
