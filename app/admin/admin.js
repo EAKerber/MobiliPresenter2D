@@ -1342,16 +1342,16 @@ function applyPricingInput(input) {
 function validatePricingInputs() {
   for (const input of pricingList.querySelectorAll("input[data-price-role]")) {
     const error = applyPricingInput(input);
-    if (!error) continue;
+    if (!error) continue; const key = pricingDraftKey(input);
     setMessage(saveMessage, error, "error", true);
     if (pricingList.closest("[data-admin-panel]")?.hidden) document.querySelector('[data-admin-tab="pricing"]')?.click();
-    input.focus(); return false;
+    [...pricingList.querySelectorAll("input[data-price-role]")].find((field) => pricingDraftKey(field) === key)?.focus(); return false;
   }
   return true;
 }
 
 function renderPricing() {
-  pricingList.replaceChildren();
+  const drafts = captureInvalidPricingDrafts(pricingList); pricingList.replaceChildren();
   // The switch changes a draft only; publication requires the existing
   // authenticated V5 PUT, ETag check and server-side readback.
   const publicationCard = document.createElement("article");
@@ -1444,7 +1444,7 @@ function renderPricing() {
   const note = document.createElement("p");
   note.className = "admin-note";
   note.textContent = pricingEditorCopy.publishedValuesNotice;
-  pricingList.append(note);
+  pricingList.append(note); restoreInvalidPricingDrafts(pricingList, drafts);
 }
 
 function renderAdminTabs() {
@@ -1522,7 +1522,7 @@ async function loadSettings(runId) {
         ? adminLoadCopy.version5Loaded
         : adminLoadCopy.hierarchyDraftLoaded
   );
-  renderAdminTabs();
+  pricingList.replaceChildren(); renderAdminTabs();
 }
 
 document.querySelector(".admin-tabs").addEventListener("click", (event) => {
@@ -2708,4 +2708,21 @@ async function confirmLegacyPublication(payload, candidate, previous, publicatio
   const readback = await publicationPayload(response);
   if (!isCurrentPublication(publicationLock) || JSON.stringify(readback) !== JSON.stringify(expected)) throw unknown();
   return readback;
+}
+
+// Preserve invalid price text across unrelated editor renders until it is corrected.
+function pricingDraftKey(input) {
+  return JSON.stringify([input.dataset.priceRole, input.dataset.priceId, input.dataset.priceType]);
+}
+function captureInvalidPricingDrafts(root) {
+  return new Map([...root.querySelectorAll('input[data-price-role][aria-invalid="true"]')]
+    .map((input) => [pricingDraftKey(input), input.value]));
+}
+function restoreInvalidPricingDrafts(root, drafts) {
+  for (const input of root.querySelectorAll("input[data-price-role]")) {
+    const key = pricingDraftKey(input);
+    if (!drafts.has(key)) continue;
+    input.value = drafts.get(key);
+    setPricingInputError(input, pricingInputError(input));
+  }
 }

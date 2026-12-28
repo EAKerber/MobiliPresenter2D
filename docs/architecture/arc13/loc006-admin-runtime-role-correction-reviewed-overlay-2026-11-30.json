@@ -1,4 +1,5 @@
 {
+  "pricingDraftPreservationRefresh": {"scope":"Blocking Admin feedback changes announcement priority only. Exact reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"769acdc7f8f969657c20943d3cd2813b33fa5344","sha256":"4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"},"current":{"gitBlob":"26690d4fadc9ee3084d7cb36fd122e3dcaa396ac","sha256":"3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"}},
   "pricingPublicationFocusRefresh": {"scope":"Invalid price publication returns to the visible pricing panel and focuses the field. Reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"f901c08d3187380b4bbe36f477cceeee05e04e7f","sha256":"05aa2678b111103a37885fe7ecad95406b59ce0fcd0d03cf8fda5057e2bf1575"},"current":{"gitBlob":"769acdc7f8f969657c20943d3cd2813b33fa5344","sha256":"4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"}},
   "publicationFeedbackPriorityRefresh": {"scope":"Blocking Admin feedback changes announcement priority only. Exact reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"8e5eacfa6f789e058c5c20f29ba786387a983b49","sha256":"f80c0a454f20cb4f08ff5a93c4c3bc653658299c643b2949ca80f2aa4a9ffb04"},"current":{"gitBlob":"f901c08d3187380b4bbe36f477cceeee05e04e7f","sha256":"05aa2678b111103a37885fe7ecad95406b59ce0fcd0d03cf8fda5057e2bf1575"}},
   "legacyPublicationSourceRefresh": {"scope":"Legacy publication readback adds no UI text. Exact generated occurrence fields and reviewed dispositions remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","sha256":"0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"},"current":{"gitBlob":"8e5eacfa6f789e058c5c20f29ba786387a983b49","sha256":"f80c0a454f20cb4f08ff5a93c4c3bc653658299c643b2949ca80f2aa4a9ffb04"}},
@@ -35,8 +36,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "769acdc7f8f969657c20943d3cd2813b33fa5344",
-      "sha256": "4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"
+      "gitBlob": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+      "sha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"
     }
   },
   "taxonomy": [
@@ -52,7 +53,7 @@
       "id": "954c0428fcc0cf06",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399",
+        "sourceSha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b",
         "line": 1267,
         "column": 21,
         "sink": "call:createTextNode",
@@ -72,7 +73,7 @@
       "id": "908d0d7ebdc9e692",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399",
+        "sourceSha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b",
         "line": 1131,
         "column": 33,
         "sink": "call:createTextNode",
@@ -92,7 +93,7 @@
       "id": "ce47b0016df9a61d",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399",
+        "sourceSha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b",
         "line": 1150,
         "column": 49,
         "sink": "property:textContent",

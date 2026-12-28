@@ -259,3 +259,35 @@ test("local blocking validation announces urgently and later status returns to p
     assert.match(source, new RegExp(key + '[^\n]*"error", true'));
   }
 });
+test("invalid pricing drafts survive unrelated renders without crossing rule types", () => {
+  const validation = source.slice(source.indexOf("function pricingInputError("), source.indexOf("function applyPricingInput("));
+  const drafts = source.slice(source.indexOf("// Preserve invalid price text across unrelated editor renders"));
+  const context = { pricingEditorCopy: { invalidAmountValue: "Valor inválido", invalidPercentageValue: "Percentual inválido" } };
+  vm.runInNewContext(validation + drafts + "; globalThis.api = { captureInvalidPricingDrafts, restoreInvalidPricingDrafts, setPricingInputError };", context);
+  function field(type, value, invalid = false) {
+    const attrs = new Map();
+    const note = {};
+    const input = {
+      dataset: { priceRole: "itemBase", priceId: "module-01", priceType: type, priceErrorId: "price-error" },
+      value, validity: { valid: !invalid }, ownerDocument: { getElementById: () => note },
+      getAttribute: key => attrs.get(key) || null,
+      setAttribute: (key, value) => attrs.set(key, value),
+      removeAttribute: key => attrs.delete(key), note
+    };
+    if (invalid) attrs.set("aria-invalid", "true");
+    return input;
+  }
+  const old = field("amount", "", true);
+  const root = fields => ({ querySelectorAll: selector => selector.includes("aria-invalid")
+    ? fields.filter(input => input.getAttribute("aria-invalid") === "true") : fields });
+  const saved = context.api.captureInvalidPricingDrafts(root([old]));
+  const replacement = field("amount", "900.00");
+  context.api.restoreInvalidPricingDrafts(root([replacement]), saved);
+  assert.equal(replacement.value, "");
+  assert.equal(replacement.getAttribute("aria-invalid"), "true");
+  assert.equal(replacement.note.textContent, "Valor inválido");
+  const changedType = field("percentage", "0.00");
+  context.api.restoreInvalidPricingDrafts(root([changedType]), saved);
+  assert.equal(changedType.value, "0.00");
+  assert.equal(changedType.getAttribute("aria-invalid"), null);
+});

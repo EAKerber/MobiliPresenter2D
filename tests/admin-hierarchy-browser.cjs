@@ -1070,8 +1070,15 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await module01Price.getAttribute("aria-describedby"), "pricing-error-itemBase:module-01", "empty amount points to its field error");
   assert.equal(await module01Price.evaluate(el => el.ownerDocument.getElementById(el.getAttribute("aria-describedby"))?.textContent), pricingEditorCopy.invalidAmountValue, "field error remains associated");
   assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "empty amount uses the catalog validation message");
+  await page.locator('[data-admin-tab="finishes"]').click();
+  const materialName = page.locator('[data-material-id="base-light"] [data-material-label]');
+  const originalMaterialName = await materialName.inputValue();
+  await materialName.fill(originalMaterialName + " revisado");
+  await materialName.fill(originalMaterialName);
   await page.locator('[data-admin-tab="stages"]').click();
   await page.locator("#saveButton").click();
+  assert.equal(await module01Price.inputValue(), "", "invalid price draft survives material-label rendering");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), "true", "invalid price stays marked after rendering");
   assert.equal(await page.locator('[data-admin-tab="pricing"]').getAttribute("aria-selected"), "true",
     "saving reveals the tab containing the invalid price");
   assert.equal(await module01Price.evaluate(el => el === el.ownerDocument.activeElement), true,
