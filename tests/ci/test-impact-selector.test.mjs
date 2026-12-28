@@ -1212,3 +1212,25 @@ test('TST-002 shared scene assertions reach the actual Viewer contract workflow'
     assert(row.contract.length && row.risk && row.consumer);
   }
 });
+
+test('published configuration retry selects its reachable browser recovery contract', () => {
+  const bundle = map.bundles.find(entry => entry.id === 'buyer-configuration-boundary');
+  const command = 'node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review';
+  const workflowPath = '.github/workflows/flow-layout-browser.yml';
+  assert(bundle.execution.some(entry => entry.workflow === workflowPath && entry.commands.includes(command)));
+  for (const source of ['app/app.js', 'app/config/index.html', 'tests/buyer-v5-browser.cjs']) {
+    assert(ids(selectBundles([source], map)).includes(bundle.id), source);
+  }
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  for (const eventName of ['pull_request', 'push']) {
+    const event = workflow.events.find(entry => entry.name === eventName);
+    assert(event?.paths.includes('app/app.js'), eventName);
+    assert(event.paths.includes('tests/buyer-v5-browser.cjs'), eventName);
+  }
+  const route = workflow.commands.find(entry => entry.command.includes(command));
+  assert(route && !route.if && !route.jobIf);
+  const browser = readFileSync(path.join(root, 'tests/buyer-v5-browser.cjs'), 'utf8');
+  for (const assertion of ['failed retry retains focus', 'configurationRetry', 'invalidPricePage.locator']) {
+    assert(browser.includes(assertion), assertion);
+  }
+});

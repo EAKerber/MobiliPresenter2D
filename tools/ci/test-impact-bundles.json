@@ -399,7 +399,10 @@
         "docs/architecture/inventories/dom-001-contract-ownership.json",
         "app/core/published-configuration.js",
         "app/core/state.js",
-        "app/core/visibility.js"
+        "app/core/visibility.js",
+        "app/app.js",
+        "app/config/index.html",
+        "tests/buyer-v5-browser.cjs"
       ],
       "execution": [
         {
@@ -428,6 +431,14 @@
             "node app/tools/test-core.js"
           ],
           "assertion": "Executable ownership map and independent Buyer/Viewer projections, including shared configuration rules."
+        },
+        {
+          "workflow": ".github/workflows/flow-layout-browser.yml",
+          "scope": "pull_request and push on main; local V5 browser fixture",
+          "commands": [
+            "node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review"
+          ],
+          "assertion": "Buyer published configuration rejects invalid data, keeps the workspace closed, and retries transient failures with focus restored after recovery."
         }
       ]
     },
