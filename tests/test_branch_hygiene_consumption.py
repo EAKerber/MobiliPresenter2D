@@ -103,5 +103,27 @@ class MarkerRetryTests(unittest.TestCase):
             self.assertEqual(push.call_count, 1)
 
 
+    def test_failed_push_reports_only_a_safe_category(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        from tools import branch_hygiene_consumption as markers
+        cases = (
+            ("Authentication failed: token=secret", "authentication"),
+            ("GH013: repository rule violation", "repository_rule"),
+            ("permission denied", "permission"),
+            ("stale info", "ref_conflict"),
+            ("connection timed out", "transport"),
+            ("unexpected private output", "unknown"),
+        )
+        for message, category in cases:
+            self.assertEqual(markers._push_failure_category(message), category)
+        with patch.object(markers, "read_marker", side_effect=[None, None, None]), \
+             patch.object(markers, "create_annotated_tag"), patch.object(markers, "_git"), \
+             patch.object(markers.time, "sleep"), patch.object(markers.subprocess, "run",
+                 return_value=SimpleNamespace(returncode=1, stderr=cases[0][0])):
+            with self.assertRaisesRegex(RuntimeError, "^CONSUMPTION_MARKER_CREATE_FAILED:applied:authentication$"):
+                markers.write_marker("a" * 64, "applied", "owner/repo", "test",
+                                     {"number": 1}, "123", "b" * 40)
+
 if __name__ == "__main__":
     unittest.main()

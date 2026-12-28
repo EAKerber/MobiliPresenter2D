@@ -101,6 +101,22 @@ def read_marker(key: str, stage: str, pin: dict[str, str] | None = None) -> dict
     return value
 
 
+def _push_failure_category(stderr: str | None) -> str:
+    """Classify push failures without recording credentials or remote output."""
+    text = (stderr or "").lower()
+    if any(term in text for term in ("authentication failed", "could not read username", "invalid credentials", "401")):
+        return "authentication"
+    if any(term in text for term in ("protected", "gh006", "gh013", "ruleset", "repository rule")):
+        return "repository_rule"
+    if any(term in text for term in ("permission", "denied", "403", "not authorized")):
+        return "permission"
+    if any(term in text for term in ("stale info", "cannot lock ref", "already exists", "non-fast-forward")):
+        return "ref_conflict"
+    if any(term in text for term in ("timed out", "timeout", "could not resolve", "connection", "unable to access", "reset by peer")):
+        return "transport"
+    return "unknown"
+
+
 def write_marker(
     key: str, stage: str, repository: str, flow: str, identity: dict[str, Any],
     run_id: str, commit_sha: str, pin: dict[str, str] | None = None,
@@ -139,7 +155,8 @@ def write_marker(
             if existing == expected:
                 break
             if existing is not None or attempt == 1:
-                raise RuntimeError("CONSUMPTION_MARKER_CREATE_FAILED:" + stage)
+                reason = "conflicting_readback" if existing is not None else _push_failure_category(getattr(proc, "stderr", None))
+                raise RuntimeError("CONSUMPTION_MARKER_CREATE_FAILED:" + stage + ":" + reason)
             time.sleep(1)
     finally:
         _git("tag", "-d", local_tag, check=False)

@@ -221,9 +221,10 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
         mark_applied(
             key, repository, "merged-pr-cleanup", operation_identity, run_id or "", trusted
         )
-    except RuntimeError:
+    except RuntimeError as error:
         # Preserve the verified deletion even when a final marker fails.
-        receipt.update(status="FAIL", result="DELETED_RECEIPT_PENDING")
+        diagnostic = str(error) if re.fullmatch(r"CONSUMPTION_MARKER_CREATE_FAILED:(?:done|applied):(?:authentication|repository_rule|permission|ref_conflict|transport|unknown|conflicting_readback)", str(error)) else "finalization_failed"
+        receipt.update(status="FAIL", result="DELETED_RECEIPT_PENDING", markerFailure=diagnostic)
         receipt_path.write_text(json.dumps(receipt, indent=2)+"\n", encoding="utf-8")
         raise
     return finish("DELETED",remaining=len(actual))
