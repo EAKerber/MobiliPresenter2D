@@ -75,6 +75,11 @@
     ],
     "statement": "31 route/width combinations × 2 themes × 2 engines. The Viewer depth-2 20-case contract is separate and is not included in this count. The exact-preview hosted WebKit job reruns the 62 WebKit route/width/theme cases for pull requests."
   },
+  "currentTriggerCorrection": {
+    "implementationCommit": "481e3f211ce33e0bcd79c9a3050e175c68d80de8",
+    "scope": "Shared Viewer browser fixture dependencies are watched by the main NAV-005 gate and both development navigation gates. The original sourcePin remains historical.",
+    "validation": "Trigger contract tests reject removal of the projection from each gate and catalog/scene data from the development Viewer gate. Hosted validation remains separate."
+  },
   "triggerDecision": {
     "excludedPath": "architecture/generated/primary-pages.manifest.json",
     "observedUnnecessaryRun": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/45541550403",
@@ -114,6 +119,7 @@
             "app/core/scene-component.css",
             "app/core/scene-component.js",
             "app/core/scene-geometry.js",
+            "app/core/public-module-projection.js",
             "app/core/state.js",
             "app/core/visibility.js",
             "app/core/validation.js",
@@ -172,6 +178,7 @@
             "app/core/scene-component.css",
             "app/core/scene-component.js",
             "app/core/scene-geometry.js",
+            "app/core/public-module-projection.js",
             "app/core/state.js",
             "app/core/visibility.js",
             "app/core/validation.js",
@@ -252,6 +259,7 @@
             "app/core/scene-component.css",
             "app/core/scene-component.js",
             "app/core/scene-geometry.js",
+            "app/core/public-module-projection.js",
             "app/core/state.js",
             "app/core/visibility.js",
             "app/core/validation.js",
@@ -315,6 +323,7 @@
             "app/core/scene-component.css",
             "app/core/scene-component.js",
             "app/core/scene-geometry.js",
+            "app/core/public-module-projection.js",
             "app/core/state.js",
             "app/core/visibility.js",
             "app/core/validation.js",
@@ -373,6 +382,7 @@
             "app/core/scene-component.css",
             "app/core/scene-component.js",
             "app/core/scene-geometry.js",
+            "app/core/public-module-projection.js",
             "app/core/state.js",
             "app/core/visibility.js",
             "app/core/validation.js",

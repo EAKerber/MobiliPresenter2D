@@ -21,24 +21,18 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-  "scope": "Bind Configurator static commercial controls to catalog identities.",
-  "previousPins": {
-    "app/config/index.html": "853e555c4a10603ad1fb4876dbc64fd896f6579b",
-    "app/config/static-copy.js": "52156505c3a7806a19b9a233424d9af359c83f33",
-    "architecture/arc13/ui-text-candidates.json": "6669e7c593585611da97de5951a30b8a301a4ff8",
-    "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json": "b650ea9556c9f868e9a4de891c6e3af502332f41",
-    "tests/configurator-static-copy.test.cjs": "fca9f5543dccc6c8bfb825c9d917e24da83d644b"
+    "scope": "Restore NAV-005 browser trigger coverage for the public projection and Viewer fixture sources.",
+    "previousPins": {
+      ".github/workflows/development-public-navigation-semantic.yml": "2ade47da81ce771a77ee8790cd1967b794d8f939",
+      ".github/workflows/development-viewer-nav005-semantic.yml": "53c56aa48aefd3ea294feba30a4da3d80297a7f4"
+    },
+    "currentPins": {
+      ".github/workflows/development-public-navigation-semantic.yml": "8b00f4c7c118f9a1dde017012dae75bede7d861b",
+      ".github/workflows/development-viewer-nav005-semantic.yml": "8f8f6bf973ecb169b31d515fa664aa23b3fefe61"
+    },
+    "sourceCommit": "481e3f211ce33e0bcd79c9a3050e175c68d80de8",
+    "validation": "Navigation trigger contract rejects five omission mutations; hosted gates remain independent."
   },
-  "currentPins": {
-    "app/config/index.html": "4b986fe8938ee14cf1e213f014df48903e4d4dbb",
-    "app/config/static-copy.js": "c79538f820144cc818125fdff6e0502c8571a14e",
-    "architecture/arc13/ui-text-candidates.json": "ccb87e1c564d3c6316f41efd8036212ff4379d0a",
-    "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json": "c45b9040b481746a9d29305e8e87f90b934b152f",
-    "tests/configurator-static-copy.test.cjs": "d6604cc1da45c08cc9239f6a51dfd15ab7c20e62"
-  },
-  "sourceCommit": "f670b1dbe0dcd549d00bb8d84eb41e57f99ce368",
-  "validation": "44 local copy contracts and the 237-occurrence reviewed overlay passed."
-},
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
     "observedRuns": [
@@ -509,7 +503,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
+          "blobSha": "8b00f4c7c118f9a1dde017012dae75bede7d861b"
         },
         "commandToken": "public-navigation-semantic-browser.mjs"
       },
@@ -555,7 +549,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
+          "blobSha": "8b00f4c7c118f9a1dde017012dae75bede7d861b"
         },
         "commandToken": "ui-theme-focus-token-contract.cjs"
       },
@@ -891,7 +885,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
+          "blobSha": "8b00f4c7c118f9a1dde017012dae75bede7d861b"
         }
       ],
       "state": "partial",
@@ -984,7 +978,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
+          "blobSha": "8b00f4c7c118f9a1dde017012dae75bede7d861b"
         },
         {
           "path": ".github/workflows/arc03c-static-page-build-gate.yml",
@@ -1127,7 +1121,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
+          "blobSha": "8b00f4c7c118f9a1dde017012dae75bede7d861b"
         }
       ],
       "state": "partial",
@@ -1371,9 +1365,9 @@
           "blobSha": "c597124e4b227c4028eef05b623065a8995734db"
         }
       ,
-          {"path": ".github/workflows/development-public-navigation-semantic.yml", "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"},
+          {"path": ".github/workflows/development-public-navigation-semantic.yml", "blobSha": "8b00f4c7c118f9a1dde017012dae75bede7d861b"},
           {"path": ".github/workflows/development-access-dto-boundary.yml", "blobSha": "977de2cd621156fa2156d442ab44075a9e728431"},
-          {"path": ".github/workflows/development-viewer-nav005-semantic.yml", "blobSha": "53c56aa48aefd3ea294feba30a4da3d80297a7f4"},
+          {"path": ".github/workflows/development-viewer-nav005-semantic.yml", "blobSha": "8f8f6bf973ecb169b31d515fa664aa23b3fefe61"},
         {
           "path": ".github/workflows/mobile-browser.yml",
           "blobSha": "c1c90cf6aeb087a095d1b92962508ebe451cd8dc"
@@ -1407,7 +1401,7 @@
           ],
           "workflow": {
             "path": ".github/workflows/development-viewer-nav005-semantic.yml",
-            "blobSha": "53c56aa48aefd3ea294feba30a4da3d80297a7f4"
+            "blobSha": "8f8f6bf973ecb169b31d515fa664aa23b3fefe61"
           },
           "canonicalDenominator": false
         },
@@ -1432,7 +1426,7 @@
           ],
           "workflow": {
             "path": ".github/workflows/development-public-navigation-semantic.yml",
-            "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
+            "blobSha": "8b00f4c7c118f9a1dde017012dae75bede7d861b"
           },
           "canonicalDenominator": false
         },
@@ -1641,7 +1635,7 @@
         },
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "2ade47da81ce771a77ee8790cd1967b794d8f939"
+          "blobSha": "8b00f4c7c118f9a1dde017012dae75bede7d861b"
         }
       ],
       "state": "partial",
@@ -2706,6 +2700,25 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {
+      "scope": "Bind Configurator static commercial controls to catalog identities.",
+      "previousPins": {
+        "app/config/index.html": "853e555c4a10603ad1fb4876dbc64fd896f6579b",
+        "app/config/static-copy.js": "52156505c3a7806a19b9a233424d9af359c83f33",
+        "architecture/arc13/ui-text-candidates.json": "6669e7c593585611da97de5951a30b8a301a4ff8",
+        "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json": "b650ea9556c9f868e9a4de891c6e3af502332f41",
+        "tests/configurator-static-copy.test.cjs": "fca9f5543dccc6c8bfb825c9d917e24da83d644b"
+      },
+      "currentPins": {
+        "app/config/index.html": "4b986fe8938ee14cf1e213f014df48903e4d4dbb",
+        "app/config/static-copy.js": "c79538f820144cc818125fdff6e0502c8571a14e",
+        "architecture/arc13/ui-text-candidates.json": "ccb87e1c564d3c6316f41efd8036212ff4379d0a",
+        "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json": "c45b9040b481746a9d29305e8e87f90b934b152f",
+        "tests/configurator-static-copy.test.cjs": "d6604cc1da45c08cc9239f6a51dfd15ab7c20e62"
+      },
+      "sourceCommit": "f670b1dbe0dcd549d00bb8d84eb41e57f99ce368",
+      "validation": "44 local copy contracts and the 237-occurrence reviewed overlay passed."
+    },
     {"scope":"Keep scene keyboard focus within clipped viewports; revalidate cache identities and ARC-13 source pins.","previousPins":{"app/config/index.html":"90a999613518fde1f2fd54b8035d4029ae3cc79f","app/styles.css":"2be4735b2f4af88f6cd92b841878c8be1b83ee0b","app/tools/test-core.js":"8dba2c9f3a953f9d2cabf9cbf2a1ee1780d9e8b6","app/viewer/index.html":"3a80330aff6268a135614fb4492e340b61252fdd","architecture/generated/primary-pages.manifest.json":"f1e19903ccb9486d5fe13583cfb992a721713f52","architecture/pages/viewer.page.html":"08eb689c1b734c29a4f86c9bf9618209914da550","tests/ui-theme-browser.cjs":"fecc30fda9f7f144747ad2894e6467281b4d7cba"},"currentPins":{"app/config/index.html":"92d43197bd10c394404aff5653a6c7cee5b428eb","app/styles.css":"8713dbc797b366a6d747897f44935d14536e579c","app/tools/test-core.js":"249031d3696510f1386f6f9ac0650805e081f433","app/viewer/index.html":"b4322098aedbf56577f830eaa2c241e652dd7a40","architecture/generated/primary-pages.manifest.json":"52fabd29049b07b04b255b6a21a3d0f14176c854","architecture/pages/viewer.page.html":"19a1245734c73eec8b7e38d73db0112d6df2cae6","tests/ui-theme-browser.cjs":"e8fae48207aba5038b13072e7957793c4b23be78"},"validation":"Chromium focus geometry and reviewed occurrence mapping pass locally; exact-head gates required."},
     {"scope":"Align cache revision assertion and reviewed ARC-13 source identities after module-card scope correction.","previousPins":{"app/tools/test-core.js":"d700f4de475f9495930e921d5cc32ff27ef48b93"},"currentPins":{"app/tools/test-core.js":"8dba2c9f3a953f9d2cabf9cbf2a1ee1780d9e8b6"},"validation":"Three reviewed overlays pass against unchanged occurrence identities; exact-head gates required."},
     {"scope":"Scope editorial and interactive module cards to their respective owners; preserve generated page provenance.","previousPins":{"app/config/index.html":"da07906325162cb3b51199b4232cd41148d8cf65","app/how-it-works/index.html":"8321d4de5231410ae51f4917773fe830fe16fdec","app/styles.css":"904e0c665d39225f12d53270a94f59a44b35e4bf","architecture/generated/primary-pages.manifest.json":"4424b5130f3105f78ac7d91c6bc41c8e28db7c24","architecture/pages/how-it-works.page.html":"db13a2a53d643afd8488ac683217b707052fb1a2","tests/ui-theme-contract.cjs":"5f09483c2f30e0abddc82e91c7f961ac346208d6"},"currentPins":{"app/config/index.html":"90a999613518fde1f2fd54b8035d4029ae3cc79f","app/how-it-works/index.html":"c6580e20314d03b0064fd90b34181b2a0bd916e4","app/styles.css":"2be4735b2f4af88f6cd92b841878c8be1b83ee0b","architecture/generated/primary-pages.manifest.json":"f1e19903ccb9486d5fe13583cfb992a721713f52","architecture/pages/how-it-works.page.html":"89d6f81ca9fbeb77358e7241f205f4eb8b014899","tests/ui-theme-contract.cjs":"cd63855213d5e8fd3ae6113eb8a54ea17ea1cea3"},"validation":"Local theme contract and ARC03C compiler checks pass; exact-head gates required."},
