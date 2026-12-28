@@ -18,7 +18,7 @@ test("public navigation and Viewer regression sources trigger the browser gate",
     "app/core/ui-theme.js", "app/public-theme.css", "app/ui-theme.css",
     "app/viewer/index.html", "app/viewer/viewer.js", "app/viewer/viewer.css",
     "app/viewer/scene-adapters.js", "app/core/scene-component.js", "app/core/scene-component.css",
-    "app/core/scene-geometry.js", "app/data/catalog-data.js", "app/data/scene-data.js",
+    "app/core/scene-geometry.js", "app/core/public-module-projection.js", "app/data/catalog-data.js", "app/data/scene-data.js",
     "tests/ci/public-navigation-semantic-browser.mjs", "tests/viewer-secondary-header-browser-gate.mjs",
     "tests/ci/nav005-trigger-contract.test.cjs"
   ];
@@ -43,12 +43,28 @@ if (fs.existsSync(developmentWorkflow)) {
   });
 }
 
-test("hosted navigation is mandatory on ready PRs and does not wait on drafts", () => {
-  const source = fs.readFileSync(developmentWorkflow, "utf8");
-  const pr = source.split("  pull_request:")[1].split("  push:")[0];
-  assert.match(pr, /types: \[opened, synchronize, reopened, ready_for_review\]/);
-  const hosted = source.split("  hosted-public-webkit:")[1];
-  assert.match(hosted, /if: github\.event_name == 'pull_request' && github\.event\.pull_request\.draft == false/);
-  assert.ok(hosted.includes("node tests/ci/resolve-exact-netlify-preview.mjs"));
-  assert.ok(hosted.includes("node tests/ci/public-navigation-semantic-browser.mjs"));
-});
+if (fs.existsSync(developmentWorkflow)) {
+  test("hosted navigation is mandatory on ready PRs and does not wait on drafts", () => {
+    const source = fs.readFileSync(developmentWorkflow, "utf8");
+    const pr = source.split("  pull_request:")[1].split("  push:")[0];
+    assert.match(pr, /types: \[opened, synchronize, reopened, ready_for_review\]/);
+    const hosted = source.split("  hosted-public-webkit:")[1];
+    assert.match(hosted, /if: github\.event_name == 'pull_request' && github\.event\.pull_request\.draft == false/);
+    assert.ok(hosted.includes("node tests/ci/resolve-exact-netlify-preview.mjs"));
+    assert.ok(hosted.includes("node tests/ci/public-navigation-semantic-browser.mjs"));
+  });
+
+  test("Viewer semantic browser gate watches its shared projection and fixture sources", () => {
+    const source = fs.readFileSync(path.join(root, ".github/workflows/development-viewer-nav005-semantic.yml"), "utf8");
+    const pr = source.split("  pull_request:")[1].split("  push:")[0];
+    const push = source.split("  push:")[1].split("  workflow_dispatch:")[0];
+    for (const file of [
+      "app/core/public-module-projection.js", "app/data/catalog-data.js", "app/data/scene-data.js",
+      "tests/ci/nav005-trigger-contract.test.cjs"
+    ]) {
+      assert.ok(pr.includes("'" + file + "'"), "Missing Viewer PR trigger: " + file);
+      assert.ok(push.includes("'" + file + "'"), "Missing Viewer push trigger: " + file);
+    }
+    assert.ok(source.includes("node --test tests/ci/nav005-trigger-contract.test.cjs"));
+  });
+}
