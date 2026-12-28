@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -5643,7 +5643,8 @@
           "source": "Product #1112 and #1087; V5 save and endpoint behavioral tests",
           "sha": "49103e7bf97f7f21ed577c16144a1f9807ecb765",
           "detail": "CAS, revisão e readback são verificados no código integrado em main e development. Conflitos e releituras não verificadas não são sucesso. Os testes simulam o provedor e não certificam atomicidade real."
-        }
+        },
+        {"source":"tests/viewer-price-v5-save.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml","sha":"a362d0f8ab99b8d8881a45677ae89b1cd8691231","detail":"Duas operações V5 simultâneas leem a mesma revisão em um armazenamento sintético com compare-and-set. Uma grava; a outra recebe conflito. Resposta perdida não causa repetição e conteúdo divergente com ETag igual falha no readback. Oito testes locais passaram. A atomicidade do provedor Netlify continua desconhecida."}
       ],
       "nextAction": "Sem pendência no contrato de código. Atomicidade concorrente do provedor Netlify permanece desconhecida e requer ambiente autorizado específico."
     },
@@ -5742,7 +5743,8 @@
           "source": "Product #1112 development and #1113 main; V5 preflight trigger contracts",
           "sha": "c1e6c1f7f88dec55085bfae0443495fee11b9f46",
           "detail": "O digest V5 aciona os gates de configuração e Viewer em PR e push nos dois destinos. Matriz de leitura, save condicional e segurança passaram; o endpoint isolado também aciona seu gate. Simulações não certificam o provedor hospedado."
-        }
+        },
+        {"source":"tests/viewer-price-v5-save.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml","sha":"a362d0f8ab99b8d8881a45677ae89b1cd8691231","detail":"Duas operações V5 simultâneas leem a mesma revisão em um armazenamento sintético com compare-and-set. Uma grava; a outra recebe conflito. Resposta perdida não causa repetição e conteúdo divergente com ETag igual falha no readback. Oito testes locais passaram. A atomicidade do provedor Netlify continua desconhecida."}
       ],
       "nextAction": "Sem pendência na cobertura de publicação V5. Manter testes de sucesso, rejeição, ausência de escrita e gatilhos de endpoint em PR e push."
     },
