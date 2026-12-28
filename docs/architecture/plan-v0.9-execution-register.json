@@ -4081,7 +4081,13 @@
         {"source":"app/landing/landing.css; tests/home-hero-phone-geometry-browser.cjs","sha":"e97efef5d3bfb8a64a26d164483680b51364f925","detail":"A revisão do movimento reduzido cobre também a transição da ficha e o botão de vídeo. Chromium local confirmou hover e estados em ambos os temas e preferências. Revisão assistiva humana e publicação permanecem separadas."},
         {"source":"app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs","sha":"7ae31131cfdd59badffd3cedbb2aca799dd399b6","detail":"O modo de movimento reduzido remove deslocamento e escala de hover, seleção, onda e transição do painel da página inicial. A cor de seleção permanece. O teste em Chromium local passou; a prova hospedada no SHA exato continua pendente."},
         {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e877ac4491e866fb7c02ef528e38ddf8e8812208","detail":"O gate do hero agora exige deslocamento de hover no modo normal e posição estática com movimento reduzido. O gate completo passou em Chromium local, em temas claro e escuro e quatro larguras. A execução hospedada do SHA exato permanece separada."},
-        {"source":"tests/ci/public-navigation-semantic-browser.mjs","sha":"e0921e5e2662841c08f9bacc1071685bc32fc5fb","detail":"Chromium e WebKit locais passaram a navegação pública, movimento reduzido e os cenários de divulgação. O teste verifica a ordem nativa de Tab quando links participam dela; quando a preferência da plataforma os omite, verifica ordem DOM e foco programático. Zoom real Chromium 18/18. Leitor de tela humano e preview do SHA continuam separados."}],
+        {"source":"tests/ci/public-navigation-semantic-browser.mjs","sha":"e0921e5e2662841c08f9bacc1071685bc32fc5fb","detail":"Chromium e WebKit locais passaram a navegação pública, movimento reduzido e os cenários de divulgação. O teste verifica a ordem nativa de Tab quando links participam dela; quando a preferência da plataforma os omite, verifica ordem DOM e foco programático. Zoom real Chromium 18/18. Leitor de tela humano e preview do SHA continuam separados."},
+        {
+            "source": "app/styles.css; app/how-it-works/how-it-works.css; tests/ui-theme-contract.cjs",
+            "sha": "42db88b0da710c34c3e4b2048368485c09187e96",
+            "detail": "Os cartões editoriais e interativos agora limitam os seletores aos contêineres reais de cada consumidor. Cache e proveniência das páginas foram atualizados. O contrato de tema e os 13 testes ARC-03C passaram localmente; a validação de outros estados permanece aberta."
+          }
+      ],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
     {
