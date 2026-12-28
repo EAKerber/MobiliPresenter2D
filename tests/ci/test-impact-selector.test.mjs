@@ -1269,3 +1269,16 @@ test("Admin visual retention policy changes select their executable gate", () =>
   const route = workflow.commands.find(entry => entry.command.includes(command));
   assert(route && !route.if && !route.jobIf);
 });
+
+test('Viewer browser fixture dependencies select both navigation gates and pricing', () => {
+  for (const source of ['app/core/public-module-projection.js', 'app/data/catalog-data.js', 'app/data/scene-data.js']) {
+    const selection = selectBundles([source], map);
+    for (const id of ['public-navigation', 'viewer-pricing', 'viewer-secondary-navigation']) {
+      assert(ids(selection).includes(id), source + ' must select ' + id);
+    }
+    const viewer = selection.selectedBundles.find(bundle => bundle.id === 'viewer-secondary-navigation');
+    assert(viewer.execution.some(entry => entry.workflow === '.github/workflows/nav005-public-header-browser.yml' &&
+      entry.commands.includes('node tests/viewer-secondary-header-browser-gate.mjs')));
+    assert(viewer.execution.some(entry => entry.workflow === '.github/workflows/development-viewer-nav005-semantic.yml'));
+  }
+});
