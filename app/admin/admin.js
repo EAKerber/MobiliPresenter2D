@@ -2328,7 +2328,7 @@ saveButton.addEventListener("click", async () => {
       if (payload?.error === "hierarchy_publication_required") throw new AdminPublicationError(publicationCopy.hierarchyCheckpointBlocked);
       throw new AdminPublicationError(publicationResponseFailure(response, payload, publicationCopy.compatiblePayloadRejected));
     }
-    model = hierarchyCore.upgrade(payload, configurationCore, flowCore, catalog, priceBook, scene, hierarchyDefaults);
+    model = hierarchyCore.upgrade(await confirmLegacyPublication(payload, projection.value, publishedSource, publicationLock), configurationCore, flowCore, catalog, priceBook, scene, hierarchyDefaults);
     publishedSource = structuredClone(payload);
     setAdminRevisionLabel(model.revision);
     refreshHandlesRepairState();
@@ -2695,4 +2695,17 @@ function syncAdminFeedbackPriority(element, blocking) {
     element.setAttribute("aria-live", "polite");
     delete element.dataset.feedbackBlocking;
   }
+}
+
+// A successful response alone cannot confirm the legacy publication.
+async function confirmLegacyPublication(payload, candidate, previous, publicationLock) {
+  const unknown = () => new AdminPublicationError(publicationCopy.publicationOutcomeUnknown);
+  const expected = configurationCore.normalizeConfiguratorSettings(candidate, catalog, priceBook, scene);
+  expected.revision = previous.revision + 1;
+  if (JSON.stringify(payload) !== JSON.stringify(expected)) throw unknown();
+  const response = await requestPublication({ credentials: "same-origin", cache: "no-store" });
+  if (!response.ok) throw unknown();
+  const readback = await publicationPayload(response);
+  if (!isCurrentPublication(publicationLock) || JSON.stringify(readback) !== JSON.stringify(expected)) throw unknown();
+  return readback;
 }
