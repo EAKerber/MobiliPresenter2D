@@ -138,14 +138,14 @@ test("invalid publication candidates use public copy and never write", async () 
     handlesRepairPlan: () => ({ ok: true, needed: true, candidate: {} }),
     legacyStageRepair: { verifyHandlesOnlyDelta: () => ({ ok: true }) },
     validatePricingInputs: () => true, hierarchyErrors: () => [],
-    setMessage: (_, message, kind) => messages.push([message, kind]),
+    setMessage: (_, message, kind, blocking) => messages.push([message, kind, blocking]),
     requestPublication: () => { writes++; throw Error("unexpected write"); }
   };
   vm.runInNewContext(feedback + "\n" + handlers, ctx);
   await handles();
-  assert.deepEqual(messages.at(-1), ["Confira os dados.", "error"]);
+  assert.deepEqual(messages.at(-1), ["Confira os dados.", "error", true]);
   await save();
-  assert.deepEqual(messages.at(-1), ["Hierarquia indisponível.", "error"]);
+  assert.deepEqual(messages.at(-1), ["Hierarquia indisponível.", "error", true]);
   assert.equal(writes, 0);
 });
 test("handle repair failures use bounded UI copy and never write", async () => {
@@ -171,12 +171,12 @@ test("handle repair failures use bounded UI copy and never write", async () => {
       fetch: async () => ({ ok: true, json: async () => original }),
       handlesRepairPlan: () => plan,
       legacyStageRepair: { verifyHandlesOnlyDelta: () => delta },
-      setMessage: (_, message, kind) => messages.push([message, kind]),
+      setMessage: (_, message, kind, blocking) => messages.push([message, kind, blocking]),
       requestPublication: () => { writes++; throw Error("unexpected write"); }
     };
     vm.runInNewContext(source.slice(start, end) + "\n" + handlers, ctx);
     await handles();
-    assert.deepEqual(messages.at(-1), [expected, "error"]);
+    assert.deepEqual(messages.at(-1), [expected, "error", true]);
     assert.equal(writes, 0);
   }
 });

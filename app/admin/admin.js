@@ -1863,7 +1863,7 @@ loginForm.addEventListener("submit", async (event) => {
     await login(byId("emailInput").value.trim(), byId("passwordInput").value);
     setMessage(loginMessage, "");
   } catch (error) {
-    setMessage(loginMessage, authenticationCopy.loginFallback, "error");
+    setMessage(loginMessage, authenticationCopy.loginFallback, "error", true);
   } finally {
     submit.disabled = false;
   }
@@ -1871,12 +1871,12 @@ loginForm.addEventListener("submit", async (event) => {
 
 byId("recoveryButton").addEventListener("click", async () => {
   const email = byId("emailInput").value.trim();
-  if (!email) return setMessage(loginMessage, authenticationCopy.missingEmail, "error");
+  if (!email) return setMessage(loginMessage, authenticationCopy.missingEmail, "error", true);
   try {
     await requestPasswordRecovery(email);
     setMessage(loginMessage, authenticationCopy.recoverySuccess, "success");
   } catch (error) {
-    setMessage(loginMessage, authenticationCopy.recoveryFallback, "error");
+    setMessage(loginMessage, authenticationCopy.recoveryFallback, "error", true);
   }
 });
 
@@ -1890,7 +1890,7 @@ passwordActionForm.addEventListener("submit", async (event) => {
     window.location.hash = "";
     window.location.reload();
   } catch (error) {
-    setMessage(loginMessage, authenticationCopy.updatePasswordFallback, "error");
+    setMessage(loginMessage, authenticationCopy.updatePasswordFallback, "error", true);
   }
 });
 
@@ -2209,7 +2209,7 @@ persistHandlesButton.addEventListener("click", async () => {
       "success"
     );
   } catch (error) {
-    if (isCurrentPublication(publicationLock)) setMessage(saveMessage, publicationFeedback(error, writeStarted ? publicationCopy.publicationOutcomeUnknown : publicationCopy.handlesFailureFallback), "error");
+    if (isCurrentPublication(publicationLock)) setMessage(saveMessage, publicationFeedback(error, writeStarted ? publicationCopy.publicationOutcomeUnknown : publicationCopy.handlesFailureFallback), "error", true);
   } finally {
     unlockEditorAfterPublication(publicationLock);
 
@@ -2335,7 +2335,7 @@ saveButton.addEventListener("click", async () => {
     setMessage(saveMessage, publicationCopy.compatiblePublished, "success");
     renderAdminTabs();
   } catch (error) {
-    if (!publicationLock || isCurrentPublication(publicationLock)) setMessage(saveMessage, publicationFeedback(error, writeStarted ? publicationCopy.publicationOutcomeUnknown : publicationCopy.publicationFailureFallback), "error");
+    if (!publicationLock || isCurrentPublication(publicationLock)) setMessage(saveMessage, publicationFeedback(error, writeStarted ? publicationCopy.publicationOutcomeUnknown : publicationCopy.publicationFailureFallback), "error", true);
   } finally {
     unlockEditorAfterPublication(publicationLock);
   }
@@ -2360,7 +2360,7 @@ async function initializeAdminAccess() {
     }
   } catch (error) {
     if (session !== adminViewRun) return;
-    setMessage(loginMessage, authenticationCopy.accessInitializationFallback, "error");
+    setMessage(loginMessage, authenticationCopy.accessInitializationFallback, "error", true);
     let user = null;
     try { user = await getUser(); } catch { /* Session remains signed out. */ }
     if (session === adminViewRun) await showUser(user);

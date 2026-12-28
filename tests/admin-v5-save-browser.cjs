@@ -345,6 +345,7 @@ async function main() {
       releasePut();
     }
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(await page.locator("#saveMessage").getAttribute("role"), "status", "confirmed publication returns to polite status");
     await page.unroute("**/api/configuration");
     assert.equal(await itemBase.isEnabled(), true, "draft inputs are restored after publication");
     assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA, "native v5 payload, never flattened");
@@ -2167,6 +2168,8 @@ async function main() {
         await uncertainPage.waitForFunction(copy => document.querySelector("#saveMessage")?.textContent === copy,
           publicationSaveCopy.publicationOutcomeUnknown);
         assert.equal(await uncertainPage.locator("#saveMessage").getAttribute("data-kind"), "error");
+        assert.equal(await uncertainPage.locator("#saveMessage").getAttribute("role"), "alert");
+        assert.equal(await uncertainPage.locator("#saveMessage").getAttribute("aria-live"), "assertive");
         assert.equal(putCount, writesBefore + 1, "uncertain publication is never automatically retried");
         assert.equal(current.pricing.roles.itemBase["module-01"].cents, Math.round(Number(amount) * 100));
         await uncertainPage.reload({ waitUntil: "domcontentloaded" });

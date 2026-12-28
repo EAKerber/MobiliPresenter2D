@@ -267,7 +267,7 @@
       "id": "V5-ERROR",
       "source": {
         "path": "tests/admin-publication-feedback.test.cjs",
-        "blobSha": "0e5c9782def7c8fb9616993c0dddd8ca84061f46"
+        "blobSha": "732fae961c80aa7a60c9c4ae8c36ac208da09c1d"
       },
       "assertion": "invalid publication candidates use public copy and never write",
       "contract": "Invalid drafts never write",
@@ -1916,7 +1916,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8e5eacfa6f789e058c5c20f29ba786387a983b49"
+          "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1960,7 +1960,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "7b9e0c0005eeb1cf57f59ad0099551233f880abb"
+          "blobSha": "1140cb7797b2c59c9be7c8191f1d742a245e9e93"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -2007,7 +2007,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "8e5eacfa6f789e058c5c20f29ba786387a983b49"
+              "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
             },
             {
               "path": "app/core/public-module-projection.js",
@@ -2033,7 +2033,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "7b9e0c0005eeb1cf57f59ad0099551233f880abb",
+              "blobSha": "1140cb7797b2c59c9be7c8191f1d742a245e9e93",
               "scope": "Local Admin browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -2101,7 +2101,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8e5eacfa6f789e058c5c20f29ba786387a983b49"
+          "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
         },
         {
           "path": "app/access/index.html",
@@ -2135,7 +2135,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "7b9e0c0005eeb1cf57f59ad0099551233f880abb",
+          "blobSha": "1140cb7797b2c59c9be7c8191f1d742a245e9e93",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         },
         {
@@ -2188,7 +2188,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "8e5eacfa6f789e058c5c20f29ba786387a983b49"
+              "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -2209,7 +2209,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "7b9e0c0005eeb1cf57f59ad0099551233f880abb",
+              "blobSha": "1140cb7797b2c59c9be7c8191f1d742a245e9e93",
               "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
             },
             {
@@ -2283,7 +2283,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8e5eacfa6f789e058c5c20f29ba786387a983b49"
+          "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
         }
       ],
       "tests": [
@@ -2426,7 +2426,7 @@
           "route": "/admin runtime",
           "consumer": {
             "path": "app/admin/admin.js",
-            "blobSha": "8e5eacfa6f789e058c5c20f29ba786387a983b49"
+            "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
           },
           "criterion": "Pricing basis and authored labels preserve their separate authority",
           "assertions": [
@@ -2579,7 +2579,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8e5eacfa6f789e058c5c20f29ba786387a983b49"
+          "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2706,6 +2706,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Blocking Admin publication and authentication announcements; unchanged reviewed UI copy.","previousPins":{"app/admin/admin.js":"8e5eacfa6f789e058c5c20f29ba786387a983b49","tests/admin-publication-feedback.test.cjs":"0e5c9782def7c8fb9616993c0dddd8ca84061f46","tests/admin-v5-save-browser.cjs":"7b9e0c0005eeb1cf57f59ad0099551233f880abb"},"currentPins":{"app/admin/admin.js":"f901c08d3187380b4bbe36f477cceeee05e04e7f","tests/admin-publication-feedback.test.cjs":"732fae961c80aa7a60c9c4ae8c36ac208da09c1d","tests/admin-v5-save-browser.cjs":"1140cb7797b2c59c9be7c8191f1d742a245e9e93"},"validation":"Local feedback contract tests pass; browser assertions cover uncertain and confirmed publication."},
     {"scope":"Post-merge hygiene finalization diagnostics and safe receipt categories.","previousPins":{"tests/test_branch_hygiene_merged_pr_cleanup.py":"90fdc6a346622524538cdda488a03917ec8524ac"},"currentPins":{"tests/test_branch_hygiene_merged_pr_cleanup.py":"d7d11b891ef962dbff2643a4657c0a0d45f8febf"},"validation":"113 local hygiene tests passed in temporary repositories; historical push cause remains unknown."},
     {"scope":"Legacy publication readback and unchanged UI occurrence ownership.","previousPins":{"app/admin/admin.js":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","tests/admin-publication-feedback.test.cjs":"b0f0570c3bee3f2477f4f269dd2c03d1cb4699a2"},"currentPins":{"app/admin/admin.js":"8e5eacfa6f789e058c5c20f29ba786387a983b49","tests/admin-publication-feedback.test.cjs":"0e5c9782def7c8fb9616993c0dddd8ca84061f46"},"validation":"Local publication feedback tests and exact reviewed occurrence mapping; hosted provider remains unverified."},
     {"scope":"V5 concurrent publication and readback contract in a synthetic conditional store.","previousPins":{"tests/viewer-price-v5-save.test.cjs":"690e918fbe4c537046ef166cebf4d8f136c4b9f7"},"currentPins":{"tests/viewer-price-v5-save.test.cjs":"a362d0f8ab99b8d8881a45677ae89b1cd8691231"},"validation":"Eight local V5 save tests pass; provider atomicity remains unverified."},
