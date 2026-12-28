@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import test from "node:test";
-import { resolve, dirname } from "node:path";
+import { resolve, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as policy from "../../netlify/access/identity-policy.mjs";
 import { cookieValue, hasSameOrigin, internalSecretMatches, jsonResponse, readJson } from "../../netlify/access/http.mjs";
@@ -813,4 +814,53 @@ test("cached invitation discards its bearer and ignores an in-flight redemption"
   assert.equal(location.assigned, undefined, "a stale redemption cannot navigate");
   assert.equal(button.hidden, true, "the consumed bearer cannot be submitted again");
   assert.ok(status.textContent.includes("Solicite um novo acesso"));
+});
+
+
+test("protected endpoint dependencies remain reachable on both integration branches", async () => {
+  const workflow = (await readFile(resolve(ROOT, ".github/workflows/development-access-dto-boundary.yml"), "utf8"))
+    .replace(/\r\n/g, "\n");
+  const sections = ["pull_request", "push"].map((event) => {
+    const start = workflow.indexOf("  " + event + ":\n");
+    assert.ok(start >= 0, event + " trigger exists");
+    const section = workflow.slice(start + event.length + 4).split(/\n  [a-z_]+:/)[0];
+    assert.match(section, /branches:\s*\n\s+- main\s*\n\s+- development/);
+    const patterns = [...section.matchAll(/^      - '([^']+)'/gm)].map((match) => match[1]);
+    assert.ok(patterns.includes("tests/ci/access-surface-boundaries.test.mjs"), event + " watches this contract");
+    return { event, patterns };
+  });
+  const covers = (patterns, file) => patterns.reduce((matched, pattern) => {
+    const negative = pattern.startsWith("!");
+    const value = negative ? pattern.slice(1) : pattern;
+    const matches = value === file || (value.endsWith("/**") && file.startsWith(value.slice(0, -2)));
+    return matches ? !negative : matched;
+  }, false);
+  const pending = [
+    ...["access-check", "access-grants", "access-redeem", "access-session-logout", "access-session-status",
+      "admin-bootstrap", "buyer-configuration", "configuration"].map((name) => "netlify/functions/" + name + ".mjs"),
+    "netlify/edge-functions/access-gate.mjs"
+  ];
+  const seen = new Set();
+  while (pending.length) {
+    const file = pending.pop();
+    if (seen.has(file)) continue;
+    seen.add(file);
+    for (const { event, patterns } of sections) {
+      assert.ok(covers(patterns, file), event + " must watch protected dependency " + file);
+    }
+    const source = await readFile(resolve(ROOT, file), "utf8");
+    const imports = source.matchAll(/(?:from\s*|import\s*\(?\s*|require\s*\(\s*)["'](\.[^"']+)["']/g);
+    for (const [, specifier] of imports) {
+      const target = resolve(ROOT, dirname(file), specifier);
+      const candidates = [target, ...[".js", ".mjs", ".cjs"].map((ext) => target + ext), resolve(target, "index.js")];
+      const found = candidates.find((candidate) => existsSync(candidate) && /\.(?:mjs|cjs|js)$/.test(candidate));
+      assert.ok(found, "unresolved protected dependency " + file + " -> " + specifier);
+      const local = relative(ROOT, found).replaceAll("\\", "/");
+      assert.ok(!local.startsWith("../"), "dependency outside repository: " + local);
+      pending.push(local);
+    }
+  }
+  assert.ok(seen.has("netlify/access/identity-policy.mjs"), "identity policy is in the protected closure");
+  assert.ok(seen.has("app/core/published-buyer-projection.js"), "Buyer projection is in the protected closure");
+  assert.ok(workflow.includes("node --test tests/ci/access-surface-boundaries.test.mjs"));
 });
