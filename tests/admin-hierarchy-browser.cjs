@@ -1070,7 +1070,14 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await module01Price.getAttribute("aria-describedby"), "pricing-error-itemBase:module-01", "empty amount points to its field error");
   assert.equal(await module01Price.evaluate(el => el.ownerDocument.getElementById(el.getAttribute("aria-describedby"))?.textContent), pricingEditorCopy.invalidAmountValue, "field error remains associated");
   assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "empty amount uses the catalog validation message");
+  await page.locator('[data-admin-tab="stages"]').click();
   await page.locator("#saveButton").click();
+  assert.equal(await page.locator('[data-admin-tab="pricing"]').getAttribute("aria-selected"), "true",
+    "saving reveals the tab containing the invalid price");
+  assert.equal(await module01Price.evaluate(el => el === el.ownerDocument.activeElement), true,
+    "focus returns to the invalid price in the visible panel");
+  assert.equal(await page.locator("#saveMessage").getAttribute("role"), "alert",
+    "a blocked publication is announced as an alert");
   assert.equal(putCount, 0, "empty amount cannot save the previous valid model value");
   assert.equal(await module01Price.inputValue(), "", "empty text remains visible until corrected");
   await module01Price.fill("900.00");

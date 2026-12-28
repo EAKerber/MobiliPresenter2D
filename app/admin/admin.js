@@ -1343,9 +1343,9 @@ function validatePricingInputs() {
   for (const input of pricingList.querySelectorAll("input[data-price-role]")) {
     const error = applyPricingInput(input);
     if (!error) continue;
-    setMessage(saveMessage, error, "error");
-    input.focus();
-    return false;
+    setMessage(saveMessage, error, "error", true);
+    if (pricingList.closest("[data-admin-panel]")?.hidden) document.querySelector('[data-admin-tab="pricing"]')?.click();
+    input.focus(); return false;
   }
   return true;
 }

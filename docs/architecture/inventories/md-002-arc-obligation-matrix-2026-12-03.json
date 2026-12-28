@@ -1916,7 +1916,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
+          "blobSha": "769acdc7f8f969657c20943d3cd2813b33fa5344"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2007,7 +2007,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
+              "blobSha": "769acdc7f8f969657c20943d3cd2813b33fa5344"
             },
             {
               "path": "app/core/public-module-projection.js",
@@ -2101,7 +2101,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
+          "blobSha": "769acdc7f8f969657c20943d3cd2813b33fa5344"
         },
         {
           "path": "app/access/index.html",
@@ -2188,7 +2188,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
+              "blobSha": "769acdc7f8f969657c20943d3cd2813b33fa5344"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -2283,7 +2283,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
+          "blobSha": "769acdc7f8f969657c20943d3cd2813b33fa5344"
         }
       ],
       "tests": [
@@ -2426,7 +2426,7 @@
           "route": "/admin runtime",
           "consumer": {
             "path": "app/admin/admin.js",
-            "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
+            "blobSha": "769acdc7f8f969657c20943d3cd2813b33fa5344"
           },
           "criterion": "Pricing basis and authored labels preserve their separate authority",
           "assertions": [
@@ -2579,7 +2579,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "f901c08d3187380b4bbe36f477cceeee05e04e7f"
+          "blobSha": "769acdc7f8f969657c20943d3cd2813b33fa5344"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2706,6 +2706,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Blocked price publication reveals the pricing panel and focuses the invalid field.","previousPins":{"app/admin/admin.js":"f901c08d3187380b4bbe36f477cceeee05e04e7f"},"currentPins":{"app/admin/admin.js":"769acdc7f8f969657c20943d3cd2813b33fa5344"},"validation":"Browser contract covers cross-tab invalid input and no write; exact-head gates required."},
     {"scope":"Align browser assertions with blocking publication alerts and polite recovery.","previousPins":{"tests/admin-v5-save-browser.cjs":"1140cb7797b2c59c9be7c8191f1d742a245e9e93"},"currentPins":{"tests/admin-v5-save-browser.cjs":"9e71860d34adfef9a8cb7697ae3ad50a1dfe29d6"},"validation":"Browser assertion now checks alert on uncertain publication and status after retry; exact-head browser gates required."},
     {"scope":"Blocking Admin publication and authentication announcements; unchanged reviewed UI copy.","previousPins":{"app/admin/admin.js":"8e5eacfa6f789e058c5c20f29ba786387a983b49","tests/admin-publication-feedback.test.cjs":"0e5c9782def7c8fb9616993c0dddd8ca84061f46","tests/admin-v5-save-browser.cjs":"7b9e0c0005eeb1cf57f59ad0099551233f880abb"},"currentPins":{"app/admin/admin.js":"f901c08d3187380b4bbe36f477cceeee05e04e7f","tests/admin-publication-feedback.test.cjs":"732fae961c80aa7a60c9c4ae8c36ac208da09c1d","tests/admin-v5-save-browser.cjs":"1140cb7797b2c59c9be7c8191f1d742a245e9e93"},"validation":"Local feedback contract tests pass; browser assertions cover uncertain and confirmed publication."},
     {"scope":"Post-merge hygiene finalization diagnostics and safe receipt categories.","previousPins":{"tests/test_branch_hygiene_merged_pr_cleanup.py":"90fdc6a346622524538cdda488a03917ec8524ac"},"currentPins":{"tests/test_branch_hygiene_merged_pr_cleanup.py":"d7d11b891ef962dbff2643a4657c0a0d45f8febf"},"validation":"113 local hygiene tests passed in temporary repositories; historical push cause remains unknown."},
