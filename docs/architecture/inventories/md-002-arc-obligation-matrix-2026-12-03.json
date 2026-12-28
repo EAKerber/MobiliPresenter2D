@@ -2685,7 +2685,7 @@
       "tests": [
         {
           "path": "tests/test_branch_hygiene_merged_pr_cleanup.py",
-          "blobSha": "90fdc6a346622524538cdda488a03917ec8524ac"
+          "blobSha": "d7d11b891ef962dbff2643a4657c0a0d45f8febf"
         },
         {
           "path": "tests/ci/workflow-inventory.test.mjs",
@@ -2706,6 +2706,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Post-merge hygiene finalization diagnostics and safe receipt categories.","previousPins":{"tests/test_branch_hygiene_merged_pr_cleanup.py":"90fdc6a346622524538cdda488a03917ec8524ac"},"currentPins":{"tests/test_branch_hygiene_merged_pr_cleanup.py":"d7d11b891ef962dbff2643a4657c0a0d45f8febf"},"validation":"113 local hygiene tests passed in temporary repositories; historical push cause remains unknown."},
     {"scope":"Legacy publication readback and unchanged UI occurrence ownership.","previousPins":{"app/admin/admin.js":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","tests/admin-publication-feedback.test.cjs":"b0f0570c3bee3f2477f4f269dd2c03d1cb4699a2"},"currentPins":{"app/admin/admin.js":"8e5eacfa6f789e058c5c20f29ba786387a983b49","tests/admin-publication-feedback.test.cjs":"0e5c9782def7c8fb9616993c0dddd8ca84061f46"},"validation":"Local publication feedback tests and exact reviewed occurrence mapping; hosted provider remains unverified."},
     {"scope":"V5 concurrent publication and readback contract in a synthetic conditional store.","previousPins":{"tests/viewer-price-v5-save.test.cjs":"690e918fbe4c537046ef166cebf4d8f136c4b9f7"},"currentPins":{"tests/viewer-price-v5-save.test.cjs":"a362d0f8ab99b8d8881a45677ae89b1cd8691231"},"validation":"Eight local V5 save tests pass; provider atomicity remains unverified."},
     {"scope":"Visual review helper reachability across all browser consumers.","previousPins":{".github/workflows/flow-layout-browser.yml":"5e51afb5e3f556d8a7a79052cde76f3086da4fee"},"currentPins":{".github/workflows/flow-layout-browser.yml":"8a36878ff3a421cdcff4c3eb289b72001676e893"},"validation":"Selector and workflow trigger contracts checked locally; exact-head gates required."},
