@@ -51,6 +51,15 @@ async function inspect(browser,origin,width,theme,verifyChanges){
  const response=await page.goto(origin+"/how-it-works/",{waitUntil:"domcontentloaded",timeout:30000});
  assert.equal(response?.status(),200);
  await page.evaluate(async()=>{await document.fonts?.ready;});
+ // The fixed pre-grid comparator predates the approved gold palette. Verify
+ // the live palette independently, then normalize only these three tokens
+ // for the historical pixel comparison. All other styles remain real.
+ const historical=theme==="dark"?["#d8bc7c","#e2c991","#d8bc7c"]:["#8b6a40","#6e512e","#d8bc7c"];
+ const approved=theme==="dark"?["#e0c478","#ead18a","#e0c478"]:["#876629","#684d1e","#d8bc7c"];
+ const tokenNames=["--public-accent","--public-accent-dark","--public-accent-highlight"];
+ const actual=await page.evaluate(names=>names.map(name=>getComputedStyle(document.documentElement).getPropertyValue(name).trim().toLowerCase()),tokenNames);
+ assert.deepEqual(actual,verifyChanges?approved:historical,"approved and historical public palette "+theme);
+ if(verifyChanges)await page.addStyleTag({content:"html[data-theme="+theme+"]{"+tokenNames.map((name,i)=>name+":"+historical[i]+" !important").join(";")+"}"});
  const snapshots=[];
  for(const selector of selectors){
    const root=page.locator(selector),details=root.locator("details");
