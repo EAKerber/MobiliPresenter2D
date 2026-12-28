@@ -1212,3 +1212,31 @@ test('TST-002 shared scene assertions reach the actual Viewer contract workflow'
     assert(row.contract.length && row.risk && row.consumer);
   }
 });
+
+test('shared visual review reaches every browser consumer', () => {
+  const selection = selectBundles(['tests/ci/visual-review.cjs'], map);
+  assert.deepEqual(ids(selection), ['public-video-player', 'admin-hierarchy-editing', 'buyer-summary-pricing', 'configurator-flow-layout', 'shared-scene', 'configurator-keyboard']);
+  assert.equal(selection.fallback.enabled, false);
+  const workflows = selection.selectedBundles.flatMap(bundle => bundle.execution.map(item => item.workflow));
+  for (const name of ['mobile-browser', 'admin-hierarchy-browser', 'summary-pricing-browser', 'flow-layout-browser', 'stone-browser', 'keyboard-browser']) {
+    assert(workflows.includes('.github/workflows/' + name + '.yml'), name);
+  }
+  const flow = readFileSync(path.join(root, '.github/workflows/flow-layout-browser.yml'), 'utf8');
+  assert.equal(flow.split("      - 'tests/ci/visual-review.cjs'").length - 1, 2);
+});
+
+test("Admin visual retention policy changes select their executable gate", () => {
+  const selected = selectBundles(["tests/test_visual_evidence_retention.py", "tools/visual_evidence_receipt.py"], map);
+  const admin = selected.selectedBundles.find(bundle => bundle.id === "admin-hierarchy-editing");
+  const workflowPath = ".github/workflows/admin-hierarchy-browser.yml";
+  const command = "python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py";
+  assert(admin?.execution.some(entry => entry.workflow === workflowPath && entry.commands.includes(command)));
+  const workflow = definition(readFileSync(path.join(root, workflowPath), "utf8"), workflowPath, "current-workflow-blob");
+  for (const eventName of ["pull_request", "push"]) {
+    const event = workflow.events.find(entry => entry.name === eventName);
+    assert(event?.paths.includes("tests/test_visual_evidence_retention.py"), eventName);
+    assert(event.paths.includes("tools/visual_evidence_receipt.py"), eventName);
+  }
+  const route = workflow.commands.find(entry => entry.command.includes(command));
+  assert(route && !route.if && !route.jobIf);
+});

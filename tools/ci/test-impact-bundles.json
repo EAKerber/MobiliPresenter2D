@@ -177,6 +177,7 @@
         "phone screen geometry or poster crop regresses"
       ],
       "paths": [
+        "tests/ci/visual-review.cjs",
         "app/core/public-video-fullscreen.js",
         "app/tools/test-public-video-fullscreen.cjs",
         "app/package.json",
@@ -286,6 +287,9 @@
         "hierarchy changes fall back to the general advisory bundle set"
       ],
       "paths": [
+        "tools/visual_evidence_receipt.py",
+        "tests/test_visual_evidence_retention.py",
+        "tests/ci/visual-review.cjs",
         "tests/admin-publication-feedback.test.cjs",
         "app/admin/admin.js",
         "app/core/hierarchy-editor.js",
@@ -304,6 +308,7 @@
           "workflow": ".github/workflows/admin-hierarchy-browser.yml",
           "scope": "pull_request on all bases; push on main (path-filtered)",
           "commands": [
+            "python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py",
             "node --test tests/admin-publication-feedback.test.cjs",
             "node tests/admin-hierarchy-browser.cjs /tmp/admin-hierarchy-review",
             "node tests/admin-handles-persistence-browser.cjs",
@@ -618,6 +623,7 @@
         "summary totals diverge from the persistent estimate"
       ],
       "paths": [
+        "tests/ci/visual-review.cjs",
         "app/app.js",
         "app/core/pricing.js",
         "app/core/pricing-contract.js",
@@ -655,6 +661,7 @@
         "responsive flow or focus breaks after layout changes"
       ],
       "paths": [
+        "tests/ci/visual-review.cjs",
         "app/core/flow-layout.js",
         "app/core/flow-model.js",
         "app/core/layout-profiles.js",
@@ -745,6 +752,7 @@
         "scene geometry or layering regresses"
       ],
       "paths": [
+        "tests/ci/visual-review.cjs",
         "app/core/scene-component.js",
         "app/core/scene-component.css",
         "app/core/scene-geometry.js",
@@ -823,6 +831,7 @@
         "keyboard and accessible labels diverge"
       ],
       "paths": [
+        "tests/ci/visual-review.cjs",
         "app/app.js",
         "app/config/index.html",
         "app/config/static-copy.js",

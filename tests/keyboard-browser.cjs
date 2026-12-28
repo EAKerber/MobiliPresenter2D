@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require('playwright');
-const {createVisualReview} = require('./ci/visual-review.cjs');
+const {createVisualReview, sensitiveFields} = require('./ci/visual-review.cjs');
 const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, requirePublishedV5} = require('./ci/config-target-preflight.cjs');
 
 let keyboardDiagnosticPage;
@@ -43,7 +43,7 @@ async function saveKeyboardFailure(error) {
         && ["127.0.0.1", "localhost", "[::1]"].includes(new URL(keyboardDiagnosticPage.url()).hostname);
       if (localFixture && process.env.M2D_CAPTURE_REVIEW === "1") {
         fs.mkdirSync(output, { recursive: true });
-        await keyboardDiagnosticPage.screenshot({ path: path.join(output, "failure-local-fixture.png"), timeout: 5000 });
+        await keyboardDiagnosticPage.screenshot({ path: path.join(output, "failure-local-fixture.png"), timeout: 5000, mask: [sensitiveFields(keyboardDiagnosticPage)] });
         report.screenshot = "failure-local-fixture.png";
       }
     }

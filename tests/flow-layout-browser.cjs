@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const { sensitiveFields } = require("./ci/visual-review.cjs");
 const path = require("node:path");
 const { chromium } = require("playwright");
 const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, requirePublishedV5} = require("./ci/config-target-preflight.cjs");
@@ -65,7 +66,7 @@ const flatV3 = configuration.createDefaultAdministration(
     assert.equal(context.reducedMotion, false, name + " uses the fixed motion preference");
     assert.equal(context.step, name.startsWith("modules-") ? "modules" : "finishes", name + " captures the intended visible stage");
     if (!captureVisualReview) return;
-    await page.screenshot({ path: path.join(output, name), fullPage: true, animations: "disabled" });
+    await page.screenshot({ path: path.join(output, name), fullPage: true, animations: "disabled", mask: [sensitiveFields(page)] });
     visualCaptures.push({ name, ...context, fullPage: true, engine: "chromium", browserVersion: browser.version(),
       dataSource: ["127.0.0.1", "localhost", "[::1]"].includes(new URL(targetUrl).hostname) ? "local Buyer V5 fixture" : "explicit remote target; data not controlled",
       reference: "run-scoped capture; no approved golden replaced", retention: "workflow artifact policy", contract,
