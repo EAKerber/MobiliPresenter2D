@@ -3,7 +3,6 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("playwright");
-const { createVisualReview } = require("./ci/visual-review.cjs");
 const config = require("../app/core/configuration.js");
 const adminV5 = require("../app/core/administration-v5.js");
 const flow = require("../app/core/flow-model.js");
@@ -30,7 +29,6 @@ async function main() {
   const captureReview = process.env.M2D_PUBLIC_CAPTURE_REVIEW === "1";
   if (captureReview) fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch({ headless: true });
-  const capture = createVisualReview(browser, outputDir, captureReview, "public-deploy-preview");
   try {
     for (const viewport of [
       { name: "desktop", width: 1366, height: 768 },
@@ -55,7 +53,7 @@ async function main() {
       await page.waitForFunction(() => document.getElementById("featureAction")?.getAttribute("href")?.includes("viewer"));
       const kitchenHref = await page.locator("#featureAction").getAttribute("href");
       assert(kitchenHref && kitchenHref.includes("viewer"), "kitchen card must link to viewer");
-      if (captureReview) await capture(page, `landing-${viewport.name}.png`, "Public landing smoke");
+      if (captureReview) await page.screenshot({ path: path.join(outputDir, `landing-${viewport.name}.png`), fullPage: true });
 
       errors.length = 0;
       let releasePublicProjection;
@@ -113,7 +111,7 @@ async function main() {
       await page.locator('#sceneStage [data-select-scene-entity="module-04"]').click();
       assert.match(await heading.textContent(), /Lateral da geladeira/);
       assert.equal(await page.locator('#sceneStage [data-select-scene-entity="module-04"]').getAttribute("aria-pressed"), "true");
-      if (captureReview) await capture(page, `viewer-${viewport.name}.png`, "Public viewer smoke");
+      if (captureReview) await page.screenshot({ path: path.join(outputDir, `viewer-${viewport.name}.png`), fullPage: true });
       assert.deepEqual(errors, [], "viewer errors: " + errors.join(" | "));
       await page.close();
     }

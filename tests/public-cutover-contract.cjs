@@ -44,8 +44,8 @@ assert.match(rawApi,/request.method === "GET"/);
 assert.match(rawApi,/getUser\(\)/);
 const smoke = read("tests/public-pages-smoke.cjs");
 const workflow = read(".github/workflows/public-routing-before-clerk.yml");
-assert.match(smoke, /if \(captureReview\) await capture\(/g);
-assert.equal((smoke.match(/await capture\(/g) || []).length, (smoke.match(/if \(captureReview\) await capture\(/g) || []).length,
+assert.match(smoke, /if \(captureReview\) await page\.screenshot/g);
+assert.equal((smoke.match(/page\.screenshot\(/g) || []).length, (smoke.match(/if \(captureReview\) await page\.screenshot/g) || []).length,
   "public smoke saves screenshots only on explicit review");
 assert.match(workflow, /M2D_PUBLIC_CAPTURE_REVIEW:.*\[visual-review\]/);
 assert.ok(workflow.includes("name: Upload requested browser screenshots"));
