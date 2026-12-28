@@ -3972,7 +3972,12 @@
       "source": "app/app.js; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
       "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
       "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
-    }],
+    },
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "Falhas bloqueantes do Admin s\u00e3o anunciadas como alerta. A publica\u00e7\u00e3o revela a aba de pre\u00e7os e retorna o foco ao campo inv\u00e1lido. Contratos e navegador sint\u00e9tico passaram."
+        }],
       "nextAction": "Preservar os nomes acessíveis integrados em main pela #1490. Revisar os demais estados por contexto e validar o comportamento assistivo humano."
     },
     {
@@ -4892,7 +4897,12 @@
       "source": "app/app.js; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
       "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
       "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
-    }],
+    },
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "A publica\u00e7\u00e3o bloqueada revela a aba de pre\u00e7os e foca o campo inv\u00e1lido. Renders de outros pain\u00e9is preservam a entrada inv\u00e1lida at\u00e9 corre\u00e7\u00e3o. Testes locais de contrato e navegador passaram."
+        }],
       "nextAction": "Preservar o feedback seletivo do Viewer integrado pela #1490. Revalidar os demais consumidores por finalidade e urgência; revisão assistiva humana permanece separada."
     },
     {
@@ -5518,7 +5528,12 @@
       "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
     },
         {"source":"app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs","sha":"80d2d3c7805896e56c5d3155d3e0acdc8b5be964","detail":"No estado de movimento reduzido, o botão do hero e os controles de ambientes preservam posição e seleção. Chromium local validou hover, seleção e ciclo da página; o movimento normal permanece. Revisão assistiva humana e publicação seguem separadas."},
-        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."}],
+        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."},
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "O navegador sint\u00e9tico confirma prioridade do alerta, foco no campo inv\u00e1lido e preserva\u00e7\u00e3o do rascunho entre pain\u00e9is. Homologa\u00e7\u00e3o assistiva humana permanece separada."
+        }],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },
     {
@@ -5644,8 +5659,12 @@
           "sha": "49103e7bf97f7f21ed577c16144a1f9807ecb765",
           "detail": "CAS, revisão e readback são verificados no código integrado em main e development. Conflitos e releituras não verificadas não são sucesso. Os testes simulam o provedor e não certificam atomicidade real."
         },
-        {"source":"tests/viewer-price-v5-save.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml","sha":"a362d0f8ab99b8d8881a45677ae89b1cd8691231","detail":"Duas operações V5 simultâneas leem a mesma revisão em um armazenamento sintético com compare-and-set. Uma grava; a outra recebe conflito. Resposta perdida não causa repetição e conteúdo divergente com ETag igual falha no readback. Oito testes locais passaram. A atomicidade do provedor Netlify continua desconhecida."}
-      ],
+        {"source":"tests/viewer-price-v5-save.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml","sha":"a362d0f8ab99b8d8881a45677ae89b1cd8691231","detail":"Duas operações V5 simultâneas leem a mesma revisão em um armazenamento sintético com compare-and-set. Uma grava; a outra recebe conflito. Resposta perdida não causa repetição e conteúdo divergente com ETag igual falha no readback. Oito testes locais passaram. A atomicidade do provedor Netlify continua desconhecida."},
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "A publica\u00e7\u00e3o legada exige resposta e releitura independente iguais ao documento esperado antes de confirmar. Testes sint\u00e9ticos de contrato e navegador V5 passaram; o provedor hospedado permanece separado."
+        }],
       "nextAction": "Sem pendência no contrato de código. Atomicidade concorrente do provedor Netlify permanece desconhecida e requer ambiente autorizado específico."
     },
     {
@@ -5744,8 +5763,12 @@
           "sha": "c1e6c1f7f88dec55085bfae0443495fee11b9f46",
           "detail": "O digest V5 aciona os gates de configuração e Viewer em PR e push nos dois destinos. Matriz de leitura, save condicional e segurança passaram; o endpoint isolado também aciona seu gate. Simulações não certificam o provedor hospedado."
         },
-        {"source":"tests/viewer-price-v5-save.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml","sha":"a362d0f8ab99b8d8881a45677ae89b1cd8691231","detail":"Duas operações V5 simultâneas leem a mesma revisão em um armazenamento sintético com compare-and-set. Uma grava; a outra recebe conflito. Resposta perdida não causa repetição e conteúdo divergente com ETag igual falha no readback. Oito testes locais passaram. A atomicidade do provedor Netlify continua desconhecida."}
-      ],
+        {"source":"tests/viewer-price-v5-save.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml","sha":"a362d0f8ab99b8d8881a45677ae89b1cd8691231","detail":"Duas operações V5 simultâneas leem a mesma revisão em um armazenamento sintético com compare-and-set. Uma grava; a outra recebe conflito. Resposta perdida não causa repetição e conteúdo divergente com ETag igual falha no readback. Oito testes locais passaram. A atomicidade do provedor Netlify continua desconhecida."},
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "Os contratos locais cobrem a releitura da publica\u00e7\u00e3o legada, falha incerta e confirma\u00e7\u00e3o. O navegador V5 sint\u00e9tico passou, sem comprova\u00e7\u00e3o do provedor hospedado."
+        }],
       "nextAction": "Sem pendência na cobertura de publicação V5. Manter testes de sucesso, rejeição, ausência de escrita e gatilhos de endpoint em PR e push."
     },
     {
@@ -8195,7 +8218,12 @@
       "source": "tests/arc13-residual-consumers.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
       "sha": "f84dd233065f3fea3f75f771e84ec54aaeba430a",
       "detail": "Os dois vínculos aria-describedby dos paginadores foram revisados como referências de elementos. O contrato de cobertura do inventário e os vínculos de falha do Admin passaram localmente."
-    }],
+    },
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "Mensagens de publica\u00e7\u00e3o usam o cat\u00e1logo de interface e distinguem falha bloqueante de status. Contratos e navegador sint\u00e9tico passaram; publica\u00e7\u00e3o hospedada permanece separada."
+        }],
       "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
     {
@@ -8888,7 +8916,12 @@
       "source": "tests/arc13-residual-consumers.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
       "sha": "f84dd233065f3fea3f75f771e84ec54aaeba430a",
       "detail": "Os dois vínculos aria-describedby dos paginadores foram revisados como referências de elementos. O contrato de cobertura do inventário e os vínculos de falha do Admin passaram localmente."
-    }],
+    },
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+          "detail": "A extra\u00e7\u00e3o de mensagens do Admin preserva as ocorr\u00eancias revisadas com fonte fixada. Valida\u00e7\u00e3o dos 11 overlays e testes locais de publica\u00e7\u00e3o passaram."
+        }],
       "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
     {

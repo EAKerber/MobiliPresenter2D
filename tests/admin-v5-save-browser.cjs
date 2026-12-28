@@ -345,6 +345,7 @@ async function main() {
       releasePut();
     }
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(await page.locator("#saveMessage").getAttribute("role"), "status", "confirmed publication returns to polite status");
     await page.unroute("**/api/configuration");
     assert.equal(await itemBase.isEnabled(), true, "draft inputs are restored after publication");
     assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA, "native v5 payload, never flattened");
@@ -1691,8 +1692,10 @@ async function main() {
     await page.locator("#saveButton").click();
     await page.waitForFunction(message => document.querySelector("#saveMessage")?.textContent === message,
       await page.evaluate(() => window.CASA_UI_COPY.admin.publication.publicationOutcomeUnknown));
-    assert.equal(await page.locator("#saveMessage").getAttribute("aria-live"), "polite",
-      "authored-save feedback remains exposed through the existing live status region");
+    assert.equal(await page.locator("#saveMessage").getAttribute("aria-live"), "assertive",
+      "authored-save feedback remains exposed through the live alert region");
+    assert.equal(await page.locator("#saveMessage").getAttribute("role"), "alert",
+      "uncertain authored publication is announced as an alert");
     assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "error",
       "a failed authored-content save is announced as an error");
     assert.equal(await authoredDescription.inputValue(), authoredDescriptionValue,
@@ -1713,6 +1716,8 @@ async function main() {
     });
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(await page.locator("#saveMessage").getAttribute("role"), "status",
+      "successful retry returns feedback to status semantics");
     const expectedAuthoredReadback = administrationV5.normalize({
       ...expectedAuthoredCandidate,
       revision: beforeAuthoredFailure.revision + 1
@@ -2167,6 +2172,8 @@ async function main() {
         await uncertainPage.waitForFunction(copy => document.querySelector("#saveMessage")?.textContent === copy,
           publicationSaveCopy.publicationOutcomeUnknown);
         assert.equal(await uncertainPage.locator("#saveMessage").getAttribute("data-kind"), "error");
+        assert.equal(await uncertainPage.locator("#saveMessage").getAttribute("role"), "alert");
+        assert.equal(await uncertainPage.locator("#saveMessage").getAttribute("aria-live"), "assertive");
         assert.equal(putCount, writesBefore + 1, "uncertain publication is never automatically retried");
         assert.equal(current.pricing.roles.itemBase["module-01"].cents, Math.round(Number(amount) * 100));
         await uncertainPage.reload({ waitUntil: "domcontentloaded" });

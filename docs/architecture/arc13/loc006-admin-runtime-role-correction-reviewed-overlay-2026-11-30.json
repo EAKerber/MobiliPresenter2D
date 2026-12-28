@@ -1,4 +1,16 @@
 {
+  "adminPublicationSourceRefresh": {
+    "scope": "Publication readback and validation focus preserve reviewed UI occurrences. Exact source pins refreshed after occurrence comparison.",
+    "path": "app/admin/admin.js",
+    "previous": {
+      "gitBlob": "353c829891fe0dd2a888e33ceebc7ac30a257d1d",
+      "sha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"
+    },
+    "current": {
+      "gitBlob": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+      "sha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"
+    }
+  },
   "pagerSourceRefreshHistory": {"scope":"Admin pager focus and live status; cache query only in HTML. Unchanged occurrences mapped by exact source line, column, sink and expression; three pager text sites reviewed for equivalent purpose.","selectedCount":3,"sources":[{"path":"app/admin/admin.js","previous":{"gitBlob":"cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58","sha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf"},"current":{"gitBlob":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","sha256":"0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"}}]},
   "schema": "ARC13ReviewedDispositionOverlay/1",
   "purpose": "Superseding semantic-role overlay for three Admin outputs whose fixed UI role is proven while their dynamic values remain data.",
@@ -32,8 +44,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "353c829891fe0dd2a888e33ceebc7ac30a257d1d",
-      "sha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"
+      "gitBlob": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+      "sha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"
     }
   },
   "taxonomy": [
@@ -49,7 +61,7 @@
       "id": "954c0428fcc0cf06",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "sourceSha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b",
         "line": 1267,
         "column": 21,
         "sink": "call:createTextNode",
@@ -69,7 +81,7 @@
       "id": "908d0d7ebdc9e692",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "sourceSha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b",
         "line": 1131,
         "column": 33,
         "sink": "call:createTextNode",
@@ -89,7 +101,7 @@
       "id": "ce47b0016df9a61d",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "sourceSha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b",
         "line": 1150,
         "column": 49,
         "sink": "property:textContent",

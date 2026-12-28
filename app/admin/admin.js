@@ -1342,16 +1342,16 @@ function applyPricingInput(input) {
 function validatePricingInputs() {
   for (const input of pricingList.querySelectorAll("input[data-price-role]")) {
     const error = applyPricingInput(input);
-    if (!error) continue;
-    setMessage(saveMessage, error, "error");
-    input.focus();
-    return false;
+    if (!error) continue; const key = pricingDraftKey(input);
+    setMessage(saveMessage, error, "error", true);
+    if (pricingList.closest("[data-admin-panel]")?.hidden) document.querySelector('[data-admin-tab="pricing"]')?.click();
+    [...pricingList.querySelectorAll("input[data-price-role]")].find((field) => pricingDraftKey(field) === key)?.focus(); return false;
   }
   return true;
 }
 
 function renderPricing() {
-  pricingList.replaceChildren();
+  const drafts = captureInvalidPricingDrafts(pricingList); pricingList.replaceChildren();
   // The switch changes a draft only; publication requires the existing
   // authenticated V5 PUT, ETag check and server-side readback.
   const publicationCard = document.createElement("article");
@@ -1444,7 +1444,7 @@ function renderPricing() {
   const note = document.createElement("p");
   note.className = "admin-note";
   note.textContent = pricingEditorCopy.publishedValuesNotice;
-  pricingList.append(note);
+  pricingList.append(note); restoreInvalidPricingDrafts(pricingList, drafts);
 }
 
 function renderAdminTabs() {
@@ -1522,7 +1522,7 @@ async function loadSettings(runId) {
         ? adminLoadCopy.version5Loaded
         : adminLoadCopy.hierarchyDraftLoaded
   );
-  renderAdminTabs();
+  pricingList.replaceChildren(); renderAdminTabs();
 }
 
 document.querySelector(".admin-tabs").addEventListener("click", (event) => {
@@ -1863,7 +1863,7 @@ loginForm.addEventListener("submit", async (event) => {
     await login(byId("emailInput").value.trim(), byId("passwordInput").value);
     setMessage(loginMessage, "");
   } catch (error) {
-    setMessage(loginMessage, authenticationCopy.loginFallback, "error");
+    setMessage(loginMessage, authenticationCopy.loginFallback, "error", true);
   } finally {
     submit.disabled = false;
   }
@@ -1871,12 +1871,12 @@ loginForm.addEventListener("submit", async (event) => {
 
 byId("recoveryButton").addEventListener("click", async () => {
   const email = byId("emailInput").value.trim();
-  if (!email) return setMessage(loginMessage, authenticationCopy.missingEmail, "error");
+  if (!email) return setMessage(loginMessage, authenticationCopy.missingEmail, "error", true);
   try {
     await requestPasswordRecovery(email);
     setMessage(loginMessage, authenticationCopy.recoverySuccess, "success");
   } catch (error) {
-    setMessage(loginMessage, authenticationCopy.recoveryFallback, "error");
+    setMessage(loginMessage, authenticationCopy.recoveryFallback, "error", true);
   }
 });
 
@@ -1890,7 +1890,7 @@ passwordActionForm.addEventListener("submit", async (event) => {
     window.location.hash = "";
     window.location.reload();
   } catch (error) {
-    setMessage(loginMessage, authenticationCopy.updatePasswordFallback, "error");
+    setMessage(loginMessage, authenticationCopy.updatePasswordFallback, "error", true);
   }
 });
 
@@ -2209,7 +2209,7 @@ persistHandlesButton.addEventListener("click", async () => {
       "success"
     );
   } catch (error) {
-    if (isCurrentPublication(publicationLock)) setMessage(saveMessage, publicationFeedback(error, writeStarted ? publicationCopy.publicationOutcomeUnknown : publicationCopy.handlesFailureFallback), "error");
+    if (isCurrentPublication(publicationLock)) setMessage(saveMessage, publicationFeedback(error, writeStarted ? publicationCopy.publicationOutcomeUnknown : publicationCopy.handlesFailureFallback), "error", true);
   } finally {
     unlockEditorAfterPublication(publicationLock);
 
@@ -2328,14 +2328,14 @@ saveButton.addEventListener("click", async () => {
       if (payload?.error === "hierarchy_publication_required") throw new AdminPublicationError(publicationCopy.hierarchyCheckpointBlocked);
       throw new AdminPublicationError(publicationResponseFailure(response, payload, publicationCopy.compatiblePayloadRejected));
     }
-    model = hierarchyCore.upgrade(payload, configurationCore, flowCore, catalog, priceBook, scene, hierarchyDefaults);
+    model = hierarchyCore.upgrade(await confirmLegacyPublication(payload, projection.value, publishedSource, publicationLock), configurationCore, flowCore, catalog, priceBook, scene, hierarchyDefaults);
     publishedSource = structuredClone(payload);
     setAdminRevisionLabel(model.revision);
     refreshHandlesRepairState();
     setMessage(saveMessage, publicationCopy.compatiblePublished, "success");
     renderAdminTabs();
   } catch (error) {
-    if (!publicationLock || isCurrentPublication(publicationLock)) setMessage(saveMessage, publicationFeedback(error, writeStarted ? publicationCopy.publicationOutcomeUnknown : publicationCopy.publicationFailureFallback), "error");
+    if (!publicationLock || isCurrentPublication(publicationLock)) setMessage(saveMessage, publicationFeedback(error, writeStarted ? publicationCopy.publicationOutcomeUnknown : publicationCopy.publicationFailureFallback), "error", true);
   } finally {
     unlockEditorAfterPublication(publicationLock);
   }
@@ -2360,7 +2360,7 @@ async function initializeAdminAccess() {
     }
   } catch (error) {
     if (session !== adminViewRun) return;
-    setMessage(loginMessage, authenticationCopy.accessInitializationFallback, "error");
+    setMessage(loginMessage, authenticationCopy.accessInitializationFallback, "error", true);
     let user = null;
     try { user = await getUser(); } catch { /* Session remains signed out. */ }
     if (session === adminViewRun) await showUser(user);
@@ -2694,5 +2694,35 @@ function syncAdminFeedbackPriority(element, blocking) {
     element.setAttribute("role", "status");
     element.setAttribute("aria-live", "polite");
     delete element.dataset.feedbackBlocking;
+  }
+}
+
+// A successful response alone cannot confirm the legacy publication.
+async function confirmLegacyPublication(payload, candidate, previous, publicationLock) {
+  const unknown = () => new AdminPublicationError(publicationCopy.publicationOutcomeUnknown);
+  const expected = configurationCore.normalizeConfiguratorSettings(candidate, catalog, priceBook, scene);
+  expected.revision = previous.revision + 1;
+  if (JSON.stringify(payload) !== JSON.stringify(expected)) throw unknown();
+  const response = await requestPublication({ credentials: "same-origin", cache: "no-store" });
+  if (!response.ok) throw unknown();
+  const readback = await publicationPayload(response);
+  if (!isCurrentPublication(publicationLock) || JSON.stringify(readback) !== JSON.stringify(expected)) throw unknown();
+  return readback;
+}
+
+// Preserve invalid price text across unrelated editor renders until it is corrected.
+function pricingDraftKey(input) {
+  return JSON.stringify([input.dataset.priceRole, input.dataset.priceId, input.dataset.priceType]);
+}
+function captureInvalidPricingDrafts(root) {
+  return new Map([...root.querySelectorAll('input[data-price-role][aria-invalid="true"]')]
+    .map((input) => [pricingDraftKey(input), input.value]));
+}
+function restoreInvalidPricingDrafts(root, drafts) {
+  for (const input of root.querySelectorAll("input[data-price-role]")) {
+    const key = pricingDraftKey(input);
+    if (!drafts.has(key)) continue;
+    input.value = drafts.get(key);
+    setPricingInputError(input, pricingInputError(input));
   }
 }
