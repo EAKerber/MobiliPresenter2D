@@ -2235,7 +2235,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "5b83a19201d0f57e9ffaf0e1012eb3aeedece024"
+          "blobSha": "d4487fba87627f9afdb93ad267ec8f547bccc48e"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -2706,6 +2706,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Correct ARC-13 summary copy target lines after configuration retry.","previousPins":{"tools/arc13/scan-js-sinks.mjs":"5b83a19201d0f57e9ffaf0e1012eb3aeedece024"},"currentPins":{"tools/arc13/scan-js-sinks.mjs":"d4487fba87627f9afdb93ad267ec8f547bccc48e"},"validation":"Full inventory workflow assertions pass locally; exact-head gates required."},
     {"scope":"Record local published configuration retry browser coverage.","previousPins":{"tests/buyer-v5-browser.cjs":"089f020e8ee587e0711214a63f3d8745e6a6a833"},"currentPins":{"tests/buyer-v5-browser.cjs":"1983acfdf99bb8537078633a0237d99ad98e4ea4"},"validation":"Local Chromium browser recovery and fail-closed cases passed; exact-head gates required."},
     {"scope":"Refresh ARC-13 fixed-failure target mapping and regression checks for configuration retry.","previousPins":{"tests/arc13-residual-consumers.test.cjs":"13e5f7f193593103794daf41cc3cb95bfd4a3882","tools/arc13/scan-js-sinks.mjs":"27eb451df3ab280e957160d866ffb69c0284815d"},"currentPins":{"tests/arc13-residual-consumers.test.cjs":"8fb661cb9ec204aec90e6a990d2b46154bf21cd0","tools/arc13/scan-js-sinks.mjs":"5b83a19201d0f57e9ffaf0e1012eb3aeedece024"},"validation":"Reviewed source mapping and localized failure contracts pass locally; exact-head gates required."},
     {"scope":"Recoverable published configuration retry, canonical copy and reviewed source mapping.","previousPins":{"app/app.js":"f5d90e9d4d8862d152bbf57c64230bd938f07bd4","app/config/index.html":"64eafbd4ea9d826f6648620dcc3542a2908105df","app/core/ui-copy.js":"5506aae0defd419fbbb2e95842b08ab1292c0e94","architecture/generated/primary-pages.manifest.json":"881cd4389cb4c76a30f32ca178f8f4983d0e12f6","tests/buyer-v5-browser.cjs":"475ce82b16a70ca87bdadd0133728fe01d37c001"},"currentPins":{"app/app.js":"df200ee0a2d9fe4047e6072bd2a052684e593143","app/config/index.html":"da07906325162cb3b51199b4232cd41148d8cf65","app/core/ui-copy.js":"0073a0aa68663a4177cdc0338af517386e4032c5","architecture/generated/primary-pages.manifest.json":"f0ae2a7f47ffc64c0c039ae3e7543598eb73402d","tests/buyer-v5-browser.cjs":"089f020e8ee587e0711214a63f3d8745e6a6a833"},"validation":"Local retry browser coverage and source mapping; hosted exact-head gates still required."},

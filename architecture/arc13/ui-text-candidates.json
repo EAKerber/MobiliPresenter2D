@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "0f6230466335aa82c736ad907695321abb3bfe250bc4c8d20e8ae8a9ac2de18d"
+      "sha256": "bc4546782f86a5c9563018a3581ea904d50ffa12bf1aa118a9f9698c4e3158f3"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -100,8 +100,8 @@
     "javascriptTextSourceRecordsUnconsumed": 0,
     "javascriptTextSourceRecordsNeedsFlowReview": 0,
     "javascriptTextSourceRecordsDiagnostic": 77,
-    "javascriptTextSourceRecordsWithSinkLinks": 156,
-    "javascriptTextSourceSinkLinks": 157,
+    "javascriptTextSourceRecordsWithSinkLinks": 158,
+    "javascriptTextSourceSinkLinks": 159,
     "javascriptTextSourceRecordsWithFailureFallbacks": 55,
     "javascriptTextSourceFailureFallbackLinks": 61,
     "javascriptTextSourceRoles": {
@@ -40259,7 +40259,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-selection-summary"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-selection-summary",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed selection, summary and custom-stage copy reaches the indexed Configurator sink; authored names and prices remain data-backed."
@@ -40276,7 +40276,20 @@
         "/viewer/"
       ],
       "sourceSha256": "2d330003fca297c0fe3d25ee0984e4939194a6fd4fdd1d2cb79fcf7b41b1f053",
-      "id": "15f872281de02537"
+      "id": "15f872281de02537",
+      "consumerRefs": [
+        {
+          "sinkId": "aa4fea47f4ccd325",
+          "source": "app/app.js",
+          "line": 2947,
+          "sink": "helper:appendPriceBreakdownRow",
+          "expression": "uiCopy(\"configurator.summary.localAdjustments\", \"Adicionais locais\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-selection-summary"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40297,7 +40310,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-selection-summary"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-selection-summary",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed selection, summary and custom-stage copy reaches the indexed Configurator sink; authored names and prices remain data-backed."
@@ -40314,7 +40327,20 @@
         "/viewer/"
       ],
       "sourceSha256": "2d330003fca297c0fe3d25ee0984e4939194a6fd4fdd1d2cb79fcf7b41b1f053",
-      "id": "d21b8c5af1e0d176"
+      "id": "d21b8c5af1e0d176",
+      "consumerRefs": [
+        {
+          "sinkId": "57bab1ff7e3c0c4a",
+          "source": "app/app.js",
+          "line": 2947,
+          "sink": "helper:appendPriceBreakdownRow",
+          "expression": "formatDetailCopy(uiCopy(\"configurator.summary.localAdjustmentDetail\", \"Incluídos em: {names}.\"), { names: names.join(\", \") })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-selection-summary"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
