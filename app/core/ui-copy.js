@@ -425,6 +425,7 @@
     video: Object.freeze({
       presentationTitle: "Casa em Módulos — apresentação institucional",
       youtubeLink: "Assistir no YouTube ↗",
+      playbackFailure: "Não foi possível reproduzir o vídeo. Tente novamente.",
       fullscreen: Object.freeze({
         open: "Abrir vídeo em tela cheia",
         close: "Sair da tela cheia",

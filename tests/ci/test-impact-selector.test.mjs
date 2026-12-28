@@ -1234,3 +1234,10 @@ test('published configuration retry selects its reachable browser recovery contr
     assert(browser.includes(assertion), assertion);
   }
 });
+
+test('Home video styles select the existing playback browser contract', () => {
+  const selection = selectBundles(['app/landing/landing.css'], map);
+  const video = selection.selectedBundles.find(bundle => bundle.id === 'public-video-player');
+  assert(video?.execution.some(entry => entry.workflow === '.github/workflows/mobile-browser.yml'
+    && entry.commands.includes('node tests/home-hero-phone-geometry-browser.cjs /tmp/mobile-browser-review')));
+});

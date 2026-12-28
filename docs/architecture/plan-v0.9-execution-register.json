@@ -4987,6 +4987,11 @@
           "source": "app/app.js; tests/buyer-v5-browser.cjs; tools/arc13/scan-js-sinks.mjs",
           "sha": "df200ee0a2d9fe4047e6072bd2a052684e593143",
           "detail": "O Configurador oferece nova tentativa apenas para falha de rede, 429 ou 5xx. A área de trabalho permanece bloqueada até validar a publicação; falhas de autorização e dados inválidos continuam fechadas. Chromium local cobriu duas falhas, recuperação e foco. A revisão hospedada e assistiva permanece separada."
+        },
+        {
+          "source": "app/landing/landing.js; tests/home-hero-phone-geometry-browser.cjs; app/core/ui-copy.js",
+          "sha": "06201382877b059bf06f4c57bcf8d93d9aa25b3f",
+          "detail": "A falha de carregamento ou reprodução do vídeo da Home anuncia uma mensagem canônica e restaura o controle de tentativa. O navegador local verificou falha, nova tentativa, callbacks antigos e tela cheia em quatro larguras. A revisão assistiva humana e a publicação permanecem separadas."
         }
       ],
       "nextAction": "Preservar a distinção entre feedback informativo e erro recuperável no Viewer e Configurador. Revisar os demais consumidores por finalidade; homologação assistiva humana permanece separada."
@@ -8355,6 +8360,11 @@
           "source": "app/app.js; tests/buyer-v5-browser.cjs; tools/arc13/scan-js-sinks.mjs",
           "sha": "df200ee0a2d9fe4047e6072bd2a052684e593143",
           "detail": "O Configurador oferece nova tentativa apenas para falha de rede, 429 ou 5xx. A área de trabalho permanece bloqueada até validar a publicação; falhas de autorização e dados inválidos continuam fechadas. Chromium local cobriu duas falhas, recuperação e foco. A revisão hospedada e assistiva permanece separada."
+        },
+        {
+          "source": "app/landing/landing.js; tests/home-hero-phone-geometry-browser.cjs; app/core/ui-copy.js",
+          "sha": "06201382877b059bf06f4c57bcf8d93d9aa25b3f",
+          "detail": "A falha de carregamento ou reprodução do vídeo da Home anuncia uma mensagem canônica e restaura o controle de tentativa. O navegador local verificou falha, nova tentativa, callbacks antigos e tela cheia em quatro larguras. A revisão assistiva humana e a publicação permanecem separadas."
         }
       ],
       "nextAction": "Preservar os contratos canônicos do Viewer, incluindo recuperação de publicação. Revisar os demais consumidores dinâmicos e a promoção seletiva."
@@ -9059,6 +9069,11 @@
           "source": "app/app.js; tests/buyer-v5-browser.cjs; tools/arc13/scan-js-sinks.mjs",
           "sha": "df200ee0a2d9fe4047e6072bd2a052684e593143",
           "detail": "O Configurador oferece nova tentativa apenas para falha de rede, 429 ou 5xx. A área de trabalho permanece bloqueada até validar a publicação; falhas de autorização e dados inválidos continuam fechadas. Chromium local cobriu duas falhas, recuperação e foco. A revisão hospedada e assistiva permanece separada."
+        },
+        {
+          "source": "app/landing/landing.js; tests/home-hero-phone-geometry-browser.cjs; app/core/ui-copy.js",
+          "sha": "06201382877b059bf06f4c57bcf8d93d9aa25b3f",
+          "detail": "A falha de carregamento ou reprodução do vídeo da Home anuncia uma mensagem canônica e restaura o controle de tentativa. O navegador local verificou falha, nova tentativa, callbacks antigos e tela cheia em quatro larguras. A revisão assistiva humana e a publicação permanecem separadas."
         }
       ],
       "nextAction": "Preservar os contratos de localização e o fluxo de recuperação do Viewer. Revisar os demais consumidores dinâmicos e a promoção seletiva."

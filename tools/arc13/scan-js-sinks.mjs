@@ -219,7 +219,7 @@ const knownErrorFallbackTargets = new Map([
     fixedFailure("list", "The refresh handler selects fixed load or refresh copy without displaying the API error."),
     fixedFailure("send", "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."),
   ]]),
-  ["app/landing/landing.js::255", [
+  ["app/landing/landing.js::263", [
     fixedFailure("image", "The image rejection commits the static unavailable caption without displaying the Error."),
   ]],
   ...[82, 85].map(line => [`app/core/admin-bootstrap-retry.mjs::${line}`, [
@@ -297,7 +297,7 @@ const knownBoundedServerFailureFlows = new Map([
 ]);
 const knownManualErrorReviews = new Map([
   ["app/core/admin-bootstrap-retry.mjs::78", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The current Admin caller selects an owner before load(); the no-owner guard is a session invariant."], classificationHints: ["session-owner-invariant"] }],
-  ["app/landing/landing.js::98", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The player API rejection restores the poster and removes the iframe; its Error text is never displayed."], classificationHints: ["player-recovery-diagnostic"] }],
+  ["app/landing/landing.js::103", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The player API rejection restores the poster and removes the iframe; its Error text is never displayed."], classificationHints: ["player-recovery-diagnostic"] }],
   ["app/viewer/scene-adapters.js::109", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The missing initial finish is rethrown by renderSurface(), but that function also runs after startup. No single fixed UI fallback is guaranteed for every invocation."], classificationHints: ["conditional-scene-invariant"] }],
   ["app/viewer/scene-adapters.js::197", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["mount() rejects reuse on a different element. The Viewer creates a new adapter during startup; this guard is an adapter lifecycle invariant."], classificationHints: ["adapter-lifecycle-diagnostic"] }],
   ["app/core/administration-v5.js::315", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-error-to-fixed-fallback", consumerEvidence: ["The upgrade() null guard rejects invalid input before normalization. It is shared by server and local callers; no single UI fallback is guaranteed."], classificationHints: ["error-to-generic-admin-status"] }],
@@ -359,9 +359,18 @@ const knownCatalogSourcePaths = new Map([
       path: ["video", "presentationTitle"], role: "video-title", binding: "uiCopy.video",
       evidence: "The fixed title names the institutional video iframe on Home and in the compiled How it works page.",
       target: {
-        source: "app/landing/landing.js", line: 141, sink: "property:title",
+        source: "app/landing/landing.js", line: 147, sink: "property:title",
         expression: "window.CASA_UI_COPY.video.presentationTitle",
         flow: "bounded-catalog-copy-to-video-iframe-title",
+      },
+    },
+    {
+      path: ["video", "playbackFailure"], role: "video-playback-failure", binding: "uiCopy.video",
+      evidence: "The Home player announces a fixed retry message after a failed or stalled playback attempt.",
+      target: {
+        source: "app/landing/landing.js", line: 171, sink: "property:textContent",
+        expression: "window.CASA_UI_COPY.video.playbackFailure",
+        flow: "bounded-catalog-copy-to-video-playback-status",
       },
     },
     ...[

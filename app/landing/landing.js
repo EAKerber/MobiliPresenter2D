@@ -69,6 +69,11 @@
       && screenElement.querySelector(".hero-phone-player").dataset.videoId;
     if (!image || !screenElement || !media || !poster || !videoId) return;
 
+    const playbackStatus = document.createElement("p");
+    playbackStatus.className = "hero-phone-playback-status";
+    playbackStatus.setAttribute("role", "status");
+    media.append(playbackStatus);
+
     let apiPromise = null;
     let playerRequested = false;
     let playerAttempt = 0;
@@ -132,6 +137,7 @@
     poster.addEventListener("click", () => {
       if (playerRequested) return;
       playerRequested = true;
+      playbackStatus.textContent = "";
       const attempt = ++playerAttempt;
       const isCurrent = () => playerRequested && playerAttempt === attempt;
       poster.disabled = true;
@@ -162,6 +168,7 @@
         window.clearTimeout(playbackTimeout);
         playbackTimeout = null;
         restorePoster();
+        playbackStatus.textContent = window.CASA_UI_COPY.video.playbackFailure;
         try { if (youtubePlayer && youtubePlayer !== event?.target) youtubePlayer.destroy(); } catch (_) {}
         const target = event && event.target;
         try { if (target && typeof target.destroy === "function") target.destroy(); } catch (_) {}
@@ -191,6 +198,7 @@
       // A cached page can return with its listeners intact. Stop playback and
       // invalidate pending callbacks before the document leaves the screen.
       ++playerAttempt;
+      playbackStatus.textContent = "";
       window.clearTimeout(playbackTimeout);
       playbackTimeout = null;
       cancelApiLoad?.();

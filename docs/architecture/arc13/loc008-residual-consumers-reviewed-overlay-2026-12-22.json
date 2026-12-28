@@ -23,6 +23,7 @@
     }
   ],
   "retrySourceRevalidations": [{"source":"app/config/index.html","previous":{"gitBlob":"64eafbd4ea9d826f6648620dcc3542a2908105df","sha256":"646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97"},"current":{"gitBlob":"da07906325162cb3b51199b4232cd41148d8cf65","sha256":"e52c27ebc5b7b984af788225f3cf9487029994ba708d577764edf91e6c350259"},"selectedCount":65,"scope":"Scoped configuration retry and cache version; existing text occurrences matched by source, sink, expression and value."}],
+  "videoRecoverySourceRevalidations": [{"source":"app/landing/landing.js","previous":{"gitBlob":"4a020604d44eee13556afa35113ec83d47fc834c","sha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f"},"current":{"gitBlob":"06201382877b059bf06f4c57bcf8d93d9aa25b3f","sha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad"},"selectedCount":10,"scope":"Home video recovery feedback and cache versions; existing occurrences matched by source, sink, expression and value."}],
   "schema": "ARC13ReviewedDispositionOverlay/1",
   "purpose": "Classify remaining ARC-13 consumer families with explicit held flows.",
   "status": "reviewed",
@@ -90,10 +91,7 @@
       "gitBlob": "e03b79570ed4040110e0b3da7f20f4dafb282f9d",
       "sha256": "ee254fc12695b0be9da35a4e34753791629e4ef66e224081137f7b9ba52c0025"
     },
-    "app/landing/landing.js": {
-      "gitBlob": "4a020604d44eee13556afa35113ec83d47fc834c",
-      "sha256": "fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f"
-    },
+    "app/landing/landing.js": {"gitBlob":"06201382877b059bf06f4c57bcf8d93d9aa25b3f","sha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad"},
     "app/viewer/scene-adapters.js": {
       "gitBlob": "eae647c55dfa7d7dfea27691bb45332d70ad3a91",
       "sha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42"
@@ -126,8 +124,18 @@
     "unknown",
     "user-or-sensitive-data"
   ],
-  "expectedItemCount": 240,
-  "expectedCounts": {"aria-accessibility":54,"catalog-commercial":23,"decorative-symbol":14,"editorial-seo":14,"identifier-or-reference":14,"system-message":38,"ui-visible":82,"unknown":0,"user-or-sensitive-data":1},
+  "expectedItemCount": 241,
+  "expectedCounts": {
+    "aria-accessibility": 54,
+    "catalog-commercial": 23,
+    "decorative-symbol": 14,
+    "editorial-seo": 14,
+    "identifier-or-reference": 14,
+    "system-message": 38,
+    "ui-visible": 83,
+    "unknown": 0,
+    "user-or-sensitive-data": 1
+  },
   "currentSourceReview": {"source":"app/admin/admin.js","previousBlob":"a2831d0b17bdc32f6912896f3457fe7788c3c790","currentBlob":"b13f774a145a029b2d49e22a0742f95f724e720c","scope":"Pricing type and basis labels now check own catalog keys; inherited names use the raw fallback. Other selected source lines remain unchanged.","selectedCount":237},
   "items": [
     {"id":"08761ebb024f2e01","expected":{"source":"app/access/static-copy.js","sourceSha256":"9e4edd2bb105a770c21a4c04a4edd119d2929a79e0fedab4d319d2bb5f446099","line":6,"column":5,"sink":"property:textContent","expression":"theme.getCopy(element.dataset.accessCopy, element.textContent)","owner":"access","routeConsumers":["/access/","/access/manage"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The access binding resolves only declared interface copy keys into textContent. Markup supplies the no-script fallback; no user or service data is translated."}},
@@ -2697,16 +2705,16 @@
     {"id":"b330f3a52d3ef2c6","expected":{"source":"app/how-it-works/how-it-works.js","sourceSha256":"5f3d294a2d9d918e48d760fff84fb2d291d0f22af6d2b7faee4593ff06ad8e10","line":26,"column":353,"sink":"property:textContent","expression":"title","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/how-it-works/how-it-works.js."}},
     {"id":"de5b96b85474f0ff","expected":{"source":"app/how-it-works/how-it-works.js","sourceSha256":"5f3d294a2d9d918e48d760fff84fb2d291d0f22af6d2b7faee4593ff06ad8e10","line":26,"column":415,"sink":"property:textContent","expression":"description","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/how-it-works/how-it-works.js."}},
     {"id":"272a8ed5143b51b1","expected":{"source":"app/landing/header-menu.js","sourceSha256":"ee254fc12695b0be9da35a4e34753791629e4ef66e224081137f7b9ba52c0025","line":19,"column":5,"sink":"call:setAttribute","expression":"label","owner":"landing","routeConsumers":["/","/about/","/how-it-works/","/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/landing/header-menu.js."}},
-    {"id":"6d42a00661a5147f","expected":{"source":"app/landing/landing.js","sourceSha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f","line":141,"column":7,"sink":"property:title","expression":"window.CASA_UI_COPY.video.presentationTitle","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"9f0883c0f39739ec","expected":{"source":"app/landing/landing.js","sourceSha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f","line":231,"column":56,"sink":"property:textContent","expression":"title","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"b068ac693d7c24c4","expected":{"source":"app/landing/landing.js","sourceSha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f","line":238,"column":52,"sink":"property:textContent","expression":"item.label","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"b33cb6a29bd6813d","expected":{"source":"app/landing/landing.js","sourceSha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f","line":279,"column":9,"sink":"property:alt","expression":"environment.alt","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"The environment image alternative describes the published editorial image. Preserve the authored description as alternative text."}},
-    {"id":"4cba39fd84660143","expected":{"source":"app/landing/landing.js","sourceSha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f","line":288,"column":7,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"8ccf8eddc70ba436","expected":{"source":"app/landing/landing.js","sourceSha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f","line":289,"column":7,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"27ac3240de493337","expected":{"source":"app/landing/landing.js","sourceSha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f","line":295,"column":9,"sink":"property:textContent","expression":"`${environment.action} `","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"0dad94f539269f87","expected":{"source":"app/landing/landing.js","sourceSha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f","line":332,"column":55,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"f79d23a5dc343e33","expected":{"source":"app/landing/landing.js","sourceSha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f","line":333,"column":52,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"9fbad2bc3a10b617","expected":{"source":"app/landing/landing.js","sourceSha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f","line":341,"column":7,"sink":"call:setAttribute","expression":"window.CASA_UI_COPY.publicPages.home.paginationGroup.replace(\"{number}\", String(index + 1))","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/landing/landing.js."}},
+    {"id":"e369fa9b5967178d","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":147,"column":7,"sink":"property:title","expression":"window.CASA_UI_COPY.video.presentationTitle","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"340767c9ce4dc78c","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":239,"column":56,"sink":"property:textContent","expression":"title","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"f868c38395dac135","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":246,"column":52,"sink":"property:textContent","expression":"item.label","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"3bf3f71f7f5a91c9","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":287,"column":9,"sink":"property:alt","expression":"environment.alt","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"The environment image alternative describes the published editorial image. Preserve the authored description as alternative text."}},
+    {"id":"b6937e310b5ae430","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":296,"column":7,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"32532d8571e90f59","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":297,"column":7,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"978f77213c611ff7","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":303,"column":9,"sink":"property:textContent","expression":"`${environment.action} `","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"847e4ce266c17532","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":340,"column":55,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"4ac4e97f7f6f0371","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":341,"column":52,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"43c9edfcb0a02c5c","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":349,"column":7,"sink":"call:setAttribute","expression":"window.CASA_UI_COPY.publicPages.home.paginationGroup.replace(\"{number}\", String(index + 1))","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/landing/landing.js."}},
     {"id":"398e7abba52c0f40","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":78,"column":7,"sink":"call:setAttribute","expression":"sceneCopy(\"accessibleInstruction\", \"Cena da cozinha. Use as setas para percorrer os módulos ou as teclas de 1 a 7 para selecionar pelo número.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/scene-adapters.js."}},
     {"id":"25987dea44044911","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":80,"column":83,"sink":"property:alt","expression":"sceneCopy(\"imageAlt\", \"Composição da cozinha Casa em Módulos\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/scene-adapters.js."}},
     {"id":"7d00d81fa34913b2","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":82,"column":94,"sink":"call:setAttribute","expression":"sceneCopy(\"hotspotsLabel\", \"Módulos selecionáveis na cena\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/scene-adapters.js."}},
@@ -3428,6 +3436,26 @@
         "classification": "ui-visible",
         "state": "reviewed",
         "rationale": "Canonical action label for retrying the published Viewer request; it never exposes raw errors or falls back to static data."
+      }
+    },
+    {
+      "id": "b2b25ccbc60d5cc9",
+      "expected": {
+        "source": "app/landing/landing.js",
+        "sourceSha256": "cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad",
+        "line": 171,
+        "column": 9,
+        "sink": "property:textContent",
+        "expression": "window.CASA_UI_COPY.video.playbackFailure",
+        "owner": "landing",
+        "routeConsumers": [
+          "/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Home video recovery feedback is announced only after a failed attempt; the poster remains available for retry."
       }
     }
   ],
