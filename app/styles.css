@@ -146,8 +146,8 @@ button:focus-visible, input:focus-visible {
 .scene-hotspot:hover::after, .scene-hotspot:focus-visible::after { border-color: rgba(226, 201, 145, .85); background: rgba(226, 201, 145, .11); }
 .scene-hotspot:focus-visible {
   outline: 3px solid var(--accent-strong);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 7px var(--background);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px var(--background);
 }
 #sceneHotspots:focus-within { z-index: 901; }
 .scene-hotspot__tag {

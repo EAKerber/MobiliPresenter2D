@@ -1054,7 +1054,7 @@ assert.ok(adminHtml.includes("admin/admin.bundle.js?v=admin-pager-focus-v1"), "a
 assert.ok(adminHtml.includes("/core/ui-copy.js?v=admin-initial-label-name-v1"), "Admin catalog cache includes pricing fallback and selector prefixes");
 const styleRevision = indexHtml.match(/styles\.css\?v=([^"]+)/)?.[1];
 assert.equal(styleRevision === runtimeScriptRevisions[0] ||
-  (runtimeScriptRevisions[0] === "runtime-v58" && styleRevision === "runtime-v59-nav-contrast-1&amp;module-scope=1"),
+  (runtimeScriptRevisions[0] === "runtime-v58" && styleRevision === "runtime-v59-nav-contrast-1&amp;module-scope=1&amp;scene-focus=1"),
   true, "styles share the runtime revision or the scoped dark-gold CSS revision");
 assert.equal(appJs.includes("setModuleSelection"), false);
 assert.equal(appJs.includes("refreshMobileSceneDock"), true);

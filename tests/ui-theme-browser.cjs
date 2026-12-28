@@ -280,6 +280,45 @@ async function assertAdminFocusAlias(browser, origin) {
   }
 }
 
+// Scene containers clip overflow. Keep the keyboard ring inside each hotspot
+// so it remains visible even at the edge of the image.
+async function assertSceneFocusInset(browser) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 200 } });
+  const readCss = name => fs.readFileSync(path.join(__dirname, "..", name), "utf8");
+  const shared = readCss("app/core/scene-component.css");
+  const themeCss = readCss("app/ui-theme.css");
+  try {
+    for (const [sheet, container, width] of [
+      ["app/styles.css", "viewer", 3],
+      ["app/viewer/viewer.css", "scene-stage", 4]
+    ]) {
+      const css = (container === "scene-stage" ? readCss("app/public-theme.css") : "") + readCss(sheet);
+      for (const theme of ["light", "dark"]) for (const forcedColors of ["none", "active"]) {
+        await page.emulateMedia({ forcedColors });
+        await page.setContent('<html data-theme="' + theme + '"><head><style>' + shared + css + themeCss
+          + '</style></head><body><div class="' + container
+          + '" style="position:fixed;left:0;top:0;width:200px;height:100px;overflow:hidden">'
+          + '<button class="scene-hotspot" style="left:0;top:0;width:28px;height:28px">1</button></div></body></html>');
+        await page.keyboard.press("Tab");
+        const ring = await page.locator(".scene-hotspot").evaluate(element => {
+          const style = getComputedStyle(element);
+          return { visible: element.matches(":focus-visible"), style: style.outlineStyle,
+            width: parseFloat(style.outlineWidth), offset: parseFloat(style.outlineOffset),
+            shadow: style.boxShadow, x: element.getBoundingClientRect().x,
+            y: element.getBoundingClientRect().y };
+        });
+        assert.equal(ring.visible, true, sheet + " keyboard focus");
+        assert.equal(ring.style, "solid", sheet + " visible outline");
+        assert.equal(ring.width, width);
+        assert.ok(ring.offset + ring.width <= 0, sheet + " ring stays inside clipped bounds");
+        assert.equal(ring.x, 0);
+        assert.equal(ring.y, 0);
+        if (forcedColors === "none") assert.match(ring.shadow, /inset/, sheet + " local contrast");
+      }
+    }
+  } finally { await page.close(); }
+}
+
 async function main() {
   fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch({ headless: true });
@@ -288,6 +327,7 @@ async function main() {
   try {
     await assertAdminFocusAlias(browser, origin);
     await assertModuleCardScopes(browser, origin);
+    await assertSceneFocusInset(browser);
     await assertBrandSwapDuringSlowLoad(browser, origin);
     await assertCachedThemeRefresh(browser);
     for (const viewport of viewports) {
