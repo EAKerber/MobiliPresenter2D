@@ -15,6 +15,13 @@ on:
       - "tests/public-header-controller-gate.mjs"
       - ".github/workflows/p-comp-01-public-menu-gate.yml"
 
+  workflow_dispatch:
+    inputs:
+      publish_review:
+        description: "Retain explicitly requested visual review images"
+        type: boolean
+        default: false
+
 permissions:
   contents: read
 
@@ -38,6 +45,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Verify visual evidence retention policy
+        run: python3 -m unittest tests.test_visual_evidence_retention
       - name: Validate source syntax and public contract
         run: |
           node --check app/landing/header-menu.js
@@ -58,16 +67,26 @@ jobs:
           curl --fail http://127.0.0.1:8124/ >/dev/null
           curl --fail http://127.0.0.1:8123/viewer/ >/dev/null
       - name: Compare baseline pixels and test navigation behavior
+        env:
+          PUBLISH_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         run: node tests/public-header-controller-gate.mjs
       - name: Verify approved Viewer NAV-005 layout
         run: node tests/viewer-secondary-header-browser-gate.mjs
-      - name: Retain evidence
+      - name: Retain diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p-comp-01-menu-gate
+          name: p-comp-01-menu-report
           path: |
-            artifacts/p-comp-01/
-            artifacts/viewer-secondary-header/
+            artifacts/p-comp-01/*.json
+            artifacts/viewer-secondary-header/report.json
           if-no-files-found: warn
           retention-days: 7
+      - name: Retain requested visual review
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_review
+        uses: actions/upload-artifact@v4
+        with:
+          name: p-comp-01-menu-review
+          path: artifacts/p-comp-01/*.png
+          if-no-files-found: warn
+          retention-days: 3

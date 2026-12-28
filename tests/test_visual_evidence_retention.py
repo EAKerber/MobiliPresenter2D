@@ -54,6 +54,71 @@ class VisualEvidenceRetention(unittest.TestCase):
         review = mobile.split("- name: Save mobile review")[1].split("- name:")[0]
         self.assertIn("retention-days: 3", review)
 
+    def test_public_menu_diagnostics_do_not_publish_unrequested_images(self):
+        workflow = (ROOT / ".github/workflows/p-comp-01-public-menu-gate.yml").read_text(encoding="utf8")
+        source = (ROOT / "tests/public-header-controller-gate.mjs").read_text(encoding="utf8")
+        self.assertRegex(workflow, r"publish_review:\s+description:.*\s+type: boolean\s+default: false")
+        uploads = [step for step in re.split(r"(?m)^      - ", workflow)
+                   if "uses: actions/upload-artifact@v4" in step]
+        self.assertEqual(len(uploads), 2)
+        self.assertNotIn(".png", uploads[0])
+        self.assertIn("artifacts/p-comp-01/*.json", uploads[0])
+        self.assertIn("retention-days: 7", uploads[0])
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.publish_review", uploads[1])
+        self.assertIn("retention-days: 3", uploads[1])
+        self.assertIn('const publishReview=process.env.PUBLISH_REVIEW==="true"', source)
+        for line in source.splitlines():
+            if "await writeFile(prefix+" in line and ".png" in line:
+                self.assertIn("if(publishReview)", line)
+        self.assertIn("-diagnostic.json", source)
+        self.assertIn("assert.ok(after.closed.equals", source)
+
+    def test_admin_review_uses_masked_context_and_short_retention(self):
+        source = (ROOT / "tests/admin-hierarchy-browser.cjs").read_text(encoding="utf8")
+        workflow = (ROOT / ".github/workflows/admin-hierarchy-browser.yml").read_text(encoding="utf8")
+        self.assertIn("createVisualReview(browser, reviewDir, true", source)
+        self.assertNotIn("page.screenshot(", source)
+        uploads = [step for step in re.split(r"(?m)^      - ", workflow)
+                   if "uses: actions/upload-artifact@v4" in step]
+        self.assertEqual(len(uploads), 2)
+        self.assertIn("retention-days: 14", uploads[0])
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.publish_review", uploads[1])
+        self.assertIn("retention-days: 3", uploads[1])
+        self.assertEqual(workflow.count("      - 'tests/ci/visual-review.cjs'"), 2)
+        self.assertEqual(workflow.count("      - 'tests/test_visual_evidence_retention.py'"), 2)
+        self.assertIn("python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py", workflow)
+
+    def test_flow_review_masks_sensitive_fields_and_images_expire(self):
+        flow = (ROOT / "tests/flow-layout-browser.cjs").read_text(encoding="utf8")
+        helper = (ROOT / "tests/ci/visual-review.cjs").read_text(encoding="utf8")
+        self.assertIn('mask: [sensitiveFields(page)]', flow)
+        for field in ['type="password"', 'type="email"', 'type="tel"', 'autocomplete*="password"', 'data-sensitive']:
+            self.assertIn(field, helper)
+        for workflow, name in [
+            ("flow-layout-browser.yml", "Save flow layout review"),
+            ("keyboard-browser.yml", "Save full keyboard review when needed"),
+            ("stone-browser.yml", "Save interface review"),
+        ]:
+            source = (ROOT / ".github/workflows" / workflow).read_text(encoding="utf8")
+            steps = [step for step in re.split(r"(?m)^      - ", source)
+                     if "uses: actions/upload-artifact@v4" in step and "name: " + name in step]
+            self.assertTrue(steps, workflow)
+            for step in steps:
+                self.assertIn("github.event_name == 'workflow_dispatch' && inputs.publish_review", step)
+                self.assertIn("retention-days: 3", step)
+
+    def test_mobile_public_and_keyboard_captures_protect_sensitive_fields(self):
+        for name in ["mobile-pip-main-browser.cjs", "public-pages-smoke.cjs"]:
+            source = (ROOT / "tests" / name).read_text(encoding="utf8")
+            self.assertIn('require("./ci/visual-review.cjs")', source)
+            self.assertIn("createVisualReview(", source)
+            self.assertNotIn("page.screenshot(", source)
+            self.assertNotIn("stackedPage.screenshot(", source)
+        keyboard = (ROOT / "tests/keyboard-browser.cjs").read_text(encoding="utf8")
+        self.assertIn("mask: [sensitiveFields(keyboardDiagnosticPage)]", keyboard)
+        workflow = (ROOT / ".github/workflows/public-routing-before-clerk.yml").read_text(encoding="utf8")
+        self.assertEqual(workflow.count("      - 'tests/ci/visual-review.cjs'"), 2)
+
     def test_browser_images_are_only_written_for_requested_review(self):
         for name in ["how-accordion-grid-browser-gate.mjs", "viewer-secondary-header-browser-gate.mjs"]:
             source = (ROOT / "tests" / name).read_text(encoding="utf8")

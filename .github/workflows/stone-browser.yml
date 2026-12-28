@@ -92,7 +92,7 @@ jobs:
           name: stone-browser-${{ github.run_id }}
           path: /tmp/stone-browser-review
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3
 
       - name: Stop local Buyer V5 fixture
         if: always()

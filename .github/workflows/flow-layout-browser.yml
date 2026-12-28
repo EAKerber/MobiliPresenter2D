@@ -52,6 +52,7 @@ on:
       - 'app/index.html'
       - 'app/styles.css'
       - 'tests/flow-layout-browser.cjs'
+      - 'tests/ci/visual-review.cjs'
       - 'tests/ci/config-painted-backdrop.cjs'
       - 'tests/ci/config-target-preflight.cjs'
       - 'tests/buyer-v5-browser.cjs'
@@ -114,6 +115,7 @@ on:
       - 'app/index.html'
       - 'app/styles.css'
       - 'tests/flow-layout-browser.cjs'
+      - 'tests/ci/visual-review.cjs'
       - 'tests/ci/config-painted-backdrop.cjs'
       - 'tests/ci/config-target-preflight.cjs'
       - 'tests/buyer-v5-browser.cjs'
@@ -216,7 +218,7 @@ jobs:
             /tmp/admin-authored-v5-rules.json
             /tmp/admin-authored-v5-hierarchy.json
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3
 
       - name: Stop local Buyer V5 fixture
         if: always()
