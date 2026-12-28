@@ -152,7 +152,7 @@
       "id": "AUTH-SESSION",
       "source": {
         "path": "tests/ci/access-manager-session.test.mjs",
-        "blobSha": "71dd9fcc69904cd781852b0ef40e70d2d3363901"
+        "blobSha": "03c2c7d4bddb9d59667cbfbf93be8d6b36a87bf5"
       },
       "assertion": "a grant response and error from a signed-out session cannot update the panel",
       "contract": "Session owns its response",
@@ -175,7 +175,7 @@
       "id": "AUTH-LIST",
       "source": {
         "path": "tests/ci/access-manager-session.test.mjs",
-        "blobSha": "71dd9fcc69904cd781852b0ef40e70d2d3363901"
+        "blobSha": "03c2c7d4bddb9d59667cbfbf93be8d6b36a87bf5"
       },
       "assertion": "malformed or duplicate grant rows keep the previous list stale and non-revocable",
       "contract": "Only valid fresh grants can be revoked",
@@ -2109,7 +2109,7 @@
         },
         {
           "path": "app/access/manage.html",
-          "blobSha": "1ffc34c6c5ec59d2c60dbc3b7e1340cd8bb59a2f"
+          "blobSha": "5938b681d34e081c9de883431bcd45d2dd620ff5"
         },
         {
           "path": "app/config/index.html",
@@ -2706,6 +2706,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Access principal lifecycle, pending writes and form isolation; reviewed copy remains unchanged.","previousPins":{"app/access/manage.html":"1ffc34c6c5ec59d2c60dbc3b7e1340cd8bb59a2f","tests/ci/access-manager-session.test.mjs":"71dd9fcc69904cd781852b0ef40e70d2d3363901"},"currentPins":{"app/access/manage.html":"5938b681d34e081c9de883431bcd45d2dd620ff5","tests/ci/access-manager-session.test.mjs":"03c2c7d4bddb9d59667cbfbf93be8d6b36a87bf5"},"validation":"Synthetic identity notifications, account changes and restoration passed locally; exact-head gates required."},
     {"scope":"Protected endpoint dependency reachability and Admin visual-retention triggers; no runtime or publication policy change.","previousPins":{".github/workflows/admin-hierarchy-browser.yml":"800171fc73ac4cc6e4187050df51721d5b478fde","tests/ci/access-surface-boundaries.test.mjs":"d7261e631d292a3b612e2a1cf4283027c4ee40a3"},"currentPins":{".github/workflows/admin-hierarchy-browser.yml":"704fb1ba074f9e296c8a0634af7270598882ac6c","tests/ci/access-surface-boundaries.test.mjs":"9233052ef53f2dedbb5683490cb34c9bcdb04ce8"},"validation":"Local access, impact-selection and visual-retention contracts passed; exact-head gates remain required."},
     {"scope":"Mask opt-in Admin screenshots and keep image retention bounded.","previousPins":{".github/workflows/admin-hierarchy-browser.yml":"20be8c80f0abd0cf54e3deec47f3040d2b5fa3d9"},"currentPins":{".github/workflows/admin-hierarchy-browser.yml":"800171fc73ac4cc6e4187050df51721d5b478fde"},"validation":"Local visual retention policy and test-impact selection pass; exact-head browser gate required."},
     {"scope":"Preserve invalid price drafts across editor renders and restore focus to the current field.","previousPins":{"app/admin/admin.js":"769acdc7f8f969657c20943d3cd2813b33fa5344","tests/admin-publication-feedback.test.cjs":"732fae961c80aa7a60c9c4ae8c36ac208da09c1d"},"currentPins":{"app/admin/admin.js":"26690d4fadc9ee3084d7cb36fd122e3dcaa396ac","tests/admin-publication-feedback.test.cjs":"1a90a6ada16aab3c67291c14597c290818c1c820"},"validation":"Local draft preservation and browser contracts cover unrelated renders; exact-head browser gates required."},
