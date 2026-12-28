@@ -397,16 +397,16 @@ html:not([data-theme="light"]) .flow-step:not(.is-active) > span:first-child { c
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
 .module-list { gap: 8px; }
-.module-card {
+.module-list > .module-card {
   display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: stretch; gap: 8px;
   min-height: 70px; padding: 10px; border: 1px solid transparent; border-radius: 12px;
   background: rgba(255, 255, 255, .035); transition: border-color 160ms ease, background 160ms ease;
 }
-.module-card:hover { background: rgba(255, 255, 255, .065); }
-.module-card.is-selected { border-color: var(--accent-strong); background: rgba(203, 188, 170, .1); }
-.module-card.is-blocked .module-card__toggle { opacity: .62; }
+.module-list > .module-card:hover { background: rgba(255, 255, 255, .065); }
+.module-list > .module-card.is-selected { border-color: var(--accent-strong); background: rgba(203, 188, 170, .1); }
+.module-list > .module-card.is-blocked .module-card__toggle { opacity: .62; }
 .module-card__toggle { display: grid; min-width: 44px; min-height: 44px; place-items: center; align-self: stretch; cursor: pointer; }
-.module-card input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.module-list > .module-card input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .module-card__inspect {
   display: grid; grid-template-columns: 31px minmax(0, 1fr) auto; align-items: center; gap: 8px;
   min-width: 0; min-height: 44px; padding: 6px 8px; border: 0; border-radius: 8px;
@@ -649,7 +649,7 @@ html[data-layout-profile="compact"] .flow-group-shell[data-flow-span] { grid-col
 html[data-layout-profile="compact"] .flow-group-grid--embedded .flow-group-shell--embedded { grid-template-columns: 1fr; }
 
 @media (max-width: 700px) {
-  .module-card { min-height: 80px; }
+  .module-list > .module-card { min-height: 80px; }
   .module-card__copy strong { white-space: normal; line-height: 1.25; }
   .module-detail { padding: 16px; }
   .module-detail h3 { font-size: 22px; }

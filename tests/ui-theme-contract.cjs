@@ -739,4 +739,21 @@ configBrand.load();
 assert.equal(configBrand.style.visibility, "");
 assert.equal(configLogoAttributes.src, "/branding/logo-dark-380.png",
   "Configurator uses the light-ink logo on its dark header");
+// The editorial figures and interactive selection cards share a class name
+// but have different owners and must not style one another.
+for (const [sheet, owner] of [
+  ["app/styles.css", ".module-list > .module-card"],
+  ["app/how-it-works/how-it-works.css", ".module-grid > .module-card"]
+]) {
+  const selectors = [...read(sheet).matchAll(/([^{}]+)\{/g)].map(match => match[1]);
+  const cards = selectors.filter(selector => /\.module-card(?![\w-])/.test(selector));
+  assert.ok(cards.length > 0, sheet);
+  for (const selector of cards) {
+    for (const part of selector.split(",")) {
+      if (/\.module-card(?![\w-])/.test(part)) assert.ok(part.includes(owner), sheet + ": " + part);
+    }
+  }
+}
+assert.match(read("app/config/index.html"), /class="module-list" id="moduleList"/);
+assert.match(read("architecture/pages/how-it-works.page.html"), /class="module-grid"/);
 console.log("DS-01 asset hashes, eight shells, catalog-backed theme labels, theme auto/explicit/sync and image switching: PASS");
