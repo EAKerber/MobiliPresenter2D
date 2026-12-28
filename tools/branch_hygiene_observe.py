@@ -16,6 +16,9 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from http.client import IncompleteRead, RemoteDisconnected
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -37,8 +40,19 @@ def api_get(repository: str, path: str, token: str) -> Any:
         "X-GitHub-Api-Version": "2022-11-28",
         "User-Agent": "MobiliPresenter2D-branch-hygiene",
     })
-    with urlopen(req, timeout=30) as response:
-        return json.load(response)
+    # Retry only read-only requests on transient transport or server failures.
+    for attempt in range(3):
+        try:
+            with urlopen(req, timeout=30) as response:
+                return json.load(response)
+        except HTTPError as error:
+            if error.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
+                raise
+            error.close()
+        except (URLError, TimeoutError, ConnectionError, RemoteDisconnected, IncompleteRead):
+            if attempt == 2:
+                raise
+        sleep(attempt + 1)
 
 
 def paginate(repository: str, endpoint: str, token: str) -> list[Any]:
