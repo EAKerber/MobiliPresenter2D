@@ -40,6 +40,8 @@ if (fs.existsSync(developmentWorkflow)) {
     }
     assert.ok(pr.includes("'app/public-theme.css'"));
     assert.ok(push.includes("'app/public-theme.css'"));
+    for (const section of [pr, push]) assert.ok(section.includes("'tests/ci/resolve-exact-netlify-preview.test.mjs'"));
+    assert.ok(source.includes("node --test tests/ci/resolve-exact-netlify-preview.test.mjs"));
   });
 }
 

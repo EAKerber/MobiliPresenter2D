@@ -29,6 +29,7 @@ on:
       - 'app/core/technical-drawings.js'
       - 'tests/viewer-secondary-header-browser-gate.mjs'
       - 'tests/ci/resolve-exact-netlify-preview.mjs'
+      - 'tests/ci/resolve-exact-netlify-preview.test.mjs'
       - '.github/workflows/development-public-navigation-semantic.yml'
       - '.github/workflows/nav005-public-header-browser.yml'
       - 'architecture/fragments/**'
@@ -84,6 +85,7 @@ on:
       - 'app/core/technical-drawings.js'
       - 'tests/viewer-secondary-header-browser-gate.mjs'
       - 'tests/ci/resolve-exact-netlify-preview.mjs'
+      - 'tests/ci/resolve-exact-netlify-preview.test.mjs'
       - '.github/workflows/development-public-navigation-semantic.yml'
       - '.github/workflows/nav005-public-header-browser.yml'
       - 'architecture/fragments/**'
@@ -141,6 +143,7 @@ jobs:
           node --check tests/ci/public-navigation-semantic-browser.mjs
           node --test tests/arc03c-source-authority.test.mjs
           node --test tests/ci/nav005-trigger-contract.test.cjs
+          node --test tests/ci/resolve-exact-netlify-preview.test.mjs
           npm run pages:check
           node tests/public-cutover-contract.cjs
           node tests/ui-theme-focus-token-contract.cjs
