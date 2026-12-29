@@ -4279,9 +4279,14 @@
           "source": "Product PR #1590; app/core/scene-component.css; tests/stone-browser.cjs",
           "sha": "1e9232bf0f75c7a16500fdcf1dd6c79a3083ccb9",
           "detail": "Shared scene mask geometry was selectively promoted to main. Exact-head PR passed 16 workflows and the Netlify preview; production deploy 6b342414272f916a16a1ef1d is ready at the merge SHA. Local Configurator and Viewer browser checks passed. Family 8 and human assistive review remain separate."
+        },
+        {
+          "source": "app/admin/admin.js; app/admin/admin.css; app/app.js; app/styles.css; tests/admin-v5-save-browser.cjs; tests/buyer-v5-browser.cjs",
+          "sha": "7bee14372f201cc6860f05a9d4db6e15e6f3bbb3",
+          "detail": "REJECTED: a single global Admin/Configurator feedback treatment. Admin inline status changes between polite and assertive according to blocking state; the Configurator failure banner blocks the workspace and offers retry only for recoverable failures. Local synthetic V5 browser tests passed in installed Chrome, and 27 publication/read/authorization contract tests passed. No hosted Identity or human assistive proof is inferred."
         }
       ],
-      "nextAction": "Preserve the promoted scene mask and marker ownership. Assess family 8 protected Admin/Configurator feedback only with V5 and authorization boundary proof; retain contextual variants and human review separately."
+      "nextAction": "Preserve promoted scene masks and markers. Global Admin/Configurator feedback unification was rejected for the reviewed consumers; retain their contextual roles. Review any other equivalent family-8 consumers and human evidence separately."
     },
     {
       "order": 51,
@@ -5252,7 +5257,7 @@
           "detail": "O feedback permanece vinculado \u00e0 a\u00e7\u00e3o em curso para o mesmo usu\u00e1rio. Mudan\u00e7as de conta ou papel limpam o formul\u00e1rio e ignoram respostas antigas."
         },
         {"source":"tests/viewer-secondary-header-browser-gate.mjs","sha":"4406ad7aa15569fc4f81f17edb56a82ceb06792e","detail":"The existing Viewer browser gate now checks that loading is a status, failure is a generic alert with retry, and focus moved to the header during a pending retry is preserved on both success and failure. Chromium and WebKit passed the full 20/20 navigation matrix locally plus both recovery outcomes per engine. Human assistive review and publication remain separate."}],
-      "nextAction": "Preservar a distinção entre feedback informativo e erro recuperável no Viewer e Configurador. Revisar os demais consumidores por finalidade; homologação assistiva humana permanece separada."
+      "nextAction": "Preserve distinct inline Admin status and blocking Configurator retry feedback. Review remaining consumers by purpose; human assistive review remains separate."
     },
     {
       "order": 64,
@@ -5283,6 +5288,11 @@
         {
           "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
           "detail": "A decisão arquitetural conserva renderização local e arquiva o protótipo. O DoD exige avaliação e justificativa, sem publicação independente."
+        },
+        {
+          "source": "app/admin/admin.js; app/app.js; tests/admin-publication-feedback.test.cjs; tests/buyer-v5-browser.cjs",
+          "sha": "7bee14372f201cc6860f05a9d4db6e15e6f3bbb3",
+          "detail": "The bounded Admin/Configurator review preserves distinct inline status, blocking alert and retry contracts. Synthetic V5 browser checks passed in installed Chrome and 27 local publication/read/authorization tests passed. No common global feedback geometry is justified by these consumers. Other consumers and human assistive review remain open."
         }
       ],
       "nextAction": "DoD comprovado no escopo descrito. Reabrir se o contrato ou os consumidores relevantes mudarem."
