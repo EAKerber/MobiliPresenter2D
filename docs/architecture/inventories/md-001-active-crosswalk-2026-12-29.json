@@ -1,0 +1,878 @@
+{
+  "schema": "M2DActiveReferenceCrosswalk/1",
+  "capturedAt": "2026-12-29T15:45:24.285284+00:00",
+  "method": "GitHub live readback and complete Git trees. Related contracts describe scope, not acceptance. Historical issue map supplies purpose and target; current source pins show consumer identity. No branch retirement authorization.",
+  "product": {
+    "repository": "EAKerber/MobiliPresenter2D",
+    "main": {
+      "sha": "78a749689dac63aa7ab83a8af011ffc62f3e05dd",
+      "tree": "99e6285cab40df8f232196cf37099332d84438b0"
+    },
+    "development": {
+      "sha": "f36587d009f8ca7a6a53d2edcf3ce264ea103a0e",
+      "tree": "9824d8a952b4e7b6d8a08b266b3e7c44abca1176"
+    },
+    "mergeBase": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+    "treeDelta": {
+      "mainOnly": 10,
+      "developmentOnly": 587,
+      "different": 89,
+      "identical": 856
+    },
+    "openPullRequests": [],
+    "issues": [
+      {
+        "number": 232,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/232",
+        "title": "[CI-BASELINE-01][P1][Browser] Gates do Configurador falham antes do bootstrap, inclusive na main",
+        "kind": "ci",
+        "target": "main",
+        "purpose": "Configurator bootstrap gates",
+        "relatedContracts": [
+          "CI-BASELINE-01",
+          "ARC-03C"
+        ],
+        "sources": [
+          {
+            "path": "tests/mobile-pip-main-browser.cjs",
+            "main": "c926de1ec51cd2719502be8ab53eb59df0138b0d",
+            "development": "15937ee4e86ca2d0a060953823b9d61d1257a6f3"
+          },
+          {
+            "path": "tests/keyboard-browser.cjs",
+            "main": "4779a76c3764b3260002d2a82d117c59a0b58175",
+            "development": "4779a76c3764b3260002d2a82d117c59a0b58175"
+          },
+          {
+            "path": "tests/flow-layout-browser.cjs",
+            "main": "bd259246b0ec6168f3a2cf41ff5daadc5b7d2043",
+            "development": "3490bcc67d56a991a3e9b8b2149754b5cc082c9d"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "16156c12bd6183490360164f650577137cdbd87b45bb452b71e7b57908ded914",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 229,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/229",
+        "title": "[ROADMAP][Prioridade] Execução sequencial dos ajustes de 21/10 — login, Viewer e Como funciona",
+        "kind": "roadmap",
+        "target": "not-applicable",
+        "purpose": "Login, Viewer and How it works umbrella",
+        "relatedContracts": [
+          "NAV-004",
+          "NAV-005"
+        ],
+        "sources": [
+          {
+            "path": "app/admin/admin.js",
+            "main": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+            "development": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac"
+          },
+          {
+            "path": "app/viewer/viewer.js",
+            "main": "7dc83d1e87733b83e040b38025669738337b8e88",
+            "development": "7dc83d1e87733b83e040b38025669738337b8e88"
+          },
+          {
+            "path": "app/core/private-navigation.js",
+            "main": "45c41c49dc68655c45f75f17537c33843265814d",
+            "development": "45c41c49dc68655c45f75f17537c33843265814d"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "d08915c1b66380d29ca97e1a73606dc64e1b6fd30b25a656a17637b0d38a3e46",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 228,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/228",
+        "title": "[P2][Admin→Viewer][Decisão aprovada] Publicar preços base com controle global desligado por padrão",
+        "kind": "implementation",
+        "target": "main",
+        "purpose": "Admin base-price publication to public Viewer",
+        "relatedContracts": [
+          "Admin V5 public projection"
+        ],
+        "sources": [
+          {
+            "path": "app/admin/admin.js",
+            "main": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+            "development": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac"
+          },
+          {
+            "path": "app/core/public-module-projection.js",
+            "main": "fff325e9699f806f0e4d599b05374aa7c3d2c43f",
+            "development": "fff325e9699f806f0e4d599b05374aa7c3d2c43f"
+          },
+          {
+            "path": "netlify/functions/public-modules.mjs",
+            "main": "9c5fc50fc1c1f3c609f956d1533c91188e7303f0",
+            "development": "9c5fc50fc1c1f3c609f956d1533c91188e7303f0"
+          },
+          {
+            "path": "tests/viewer-base-price-publication.test.cjs",
+            "main": "eca4b750a22f708a6dc705464b67e63702b7af70",
+            "development": "eca4b750a22f708a6dc705464b67e63702b7af70"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "a5e1cca285226d696318333e26f0412eb6996c811c431332ad85c3eb8cdaae76",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 227,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/227",
+        "title": "[P2][Viewer][Editorial] Valorizar benefícios e fixar dimensões no rodapé do resumo",
+        "kind": "editorial",
+        "target": "main",
+        "purpose": "Viewer overview benefits and dimensions",
+        "relatedContracts": [
+          "Issue-owned editorial criteria; no specific ARC identified"
+        ],
+        "sources": [
+          {
+            "path": "app/viewer/viewer.js",
+            "main": "7dc83d1e87733b83e040b38025669738337b8e88",
+            "development": "7dc83d1e87733b83e040b38025669738337b8e88"
+          },
+          {
+            "path": "app/viewer/viewer.css",
+            "main": "4106ede7ce947d393b4c24891c0982d0ffe5043d",
+            "development": "4106ede7ce947d393b4c24891c0982d0ffe5043d"
+          },
+          {
+            "path": "tests/viewer-overview-editorial-browser-gate.mjs",
+            "main": "438f7c503a840634cca65491a71c0f6f371260c4",
+            "development": "438f7c503a840634cca65491a71c0f6f371260c4"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "7a6bba5a032cef0d588397af53f270091c54076f947d6bc387f69fe482de8c03",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 225,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/225",
+        "title": "[P1][Viewer][NAV-005] Implementar cabeçalho homologado de profundidade 2 (navegação contextual)",
+        "kind": "navigation",
+        "target": "main",
+        "purpose": "Viewer depth-two header",
+        "relatedContracts": [
+          "NAV-005",
+          "NAV-004"
+        ],
+        "sources": [
+          {
+            "path": "app/viewer/index.html",
+            "main": "b4322098aedbf56577f830eaa2c241e652dd7a40",
+            "development": "b4322098aedbf56577f830eaa2c241e652dd7a40"
+          },
+          {
+            "path": "app/viewer/viewer.css",
+            "main": "4106ede7ce947d393b4c24891c0982d0ffe5043d",
+            "development": "4106ede7ce947d393b4c24891c0982d0ffe5043d"
+          },
+          {
+            "path": "tests/viewer-secondary-header-browser-gate.mjs",
+            "main": "53a063319ab1c44dedc4a36620ea135461b28aec",
+            "development": "4406ad7aa15569fc4f81f17edb56a82ceb06792e"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "1ec011aa7496a4e524a37eb786ceb008358319d66446911de4710fe1089843bb",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 222,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/222",
+        "title": "[Bug][Acesso] Endpoint da sessão temporária retorna 404 em produção",
+        "kind": "access-bug",
+        "target": "main",
+        "purpose": "Temporary-session status endpoint",
+        "relatedContracts": [
+          "CP-PUBLIC",
+          "GET /api/access/session"
+        ],
+        "sources": [
+          {
+            "path": "netlify/functions/access-session-status.mjs",
+            "main": "d272bcf01648362e39e5564240e991220d9e9ac9",
+            "development": "d272bcf01648362e39e5564240e991220d9e9ac9"
+          },
+          {
+            "path": "app/core/private-navigation.js",
+            "main": "45c41c49dc68655c45f75f17537c33843265814d",
+            "development": "45c41c49dc68655c45f75f17537c33843265814d"
+          },
+          {
+            "path": "tests/access-session-browser.cjs",
+            "main": "a26f691493429853d4a4a6b3f99886e7a40c9793",
+            "development": "a26f691493429853d4a4a6b3f99886e7a40c9793"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "3c49cf1706b0d4f2e0b333f4b9c7d54b81b804f26be389bdc6238563af856ddc",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 218,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/218",
+        "title": "[NAV-005] Alinhar cabeçalho público compacto ao padrão homologado",
+        "kind": "navigation",
+        "target": "main",
+        "purpose": "Compact public header in How it works",
+        "relatedContracts": [
+          "NAV-005",
+          "NAV-004"
+        ],
+        "sources": [
+          {
+            "path": "app/landing/header-menu.js",
+            "main": "e03b79570ed4040110e0b3da7f20f4dafb282f9d",
+            "development": "e03b79570ed4040110e0b3da7f20f4dafb282f9d"
+          },
+          {
+            "path": "app/how-it-works/index.html",
+            "main": "db47e7de9279a4626527910e80acae062ddb831a",
+            "development": "db47e7de9279a4626527910e80acae062ddb831a"
+          },
+          {
+            "path": "app/how-it-works/how-it-works.css",
+            "main": "117b6c7dd6dfb735bf4d2b3c870467af8b95a9c4",
+            "development": "117b6c7dd6dfb735bf4d2b3c870467af8b95a9c4"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "0664214b327ae9661a556f9f0a9fb43043c3104575a6974555769fa9515966b2",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 216,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/216",
+        "title": "[A11y][Visual] Aplicar pares claros homologados nos textos informativos públicos",
+        "kind": "visual-a11y",
+        "target": "main",
+        "purpose": "Long-copy light contrast",
+        "relatedContracts": [
+          "VIS-002C"
+        ],
+        "sources": [
+          {
+            "path": "app/design-system/vis002c-long-copy-light-v0.3.0.css",
+            "main": "9e7f243039a717d02f897d7320a4c383856f8fa0",
+            "development": "9e7f243039a717d02f897d7320a4c383856f8fa0"
+          },
+          {
+            "path": "tests/vis002c-v03-scoped-raster.mjs",
+            "main": "90a5e1b9dedcffb82091a453b59ec55a084337d1",
+            "development": "f694c6671ded54dbe9391ae9e8766de741dc0116"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "a28706f7f19c4f18920d7c87131ff06b6ec3ec655911dd7f0587075d20d0bdf9",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 215,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/215",
+        "title": "[Bug][Landing] Primeiro clique no menu pode ser interceptado pela abertura da página",
+        "kind": "navigation-bug",
+        "target": "main",
+        "purpose": "Splash interception of first menu click",
+        "relatedContracts": [
+          "NAV-004"
+        ],
+        "sources": [
+          {
+            "path": "app/index.html",
+            "main": "cbb0380238f5273a90b435ed4f8afc34205c2ee7",
+            "development": "cbb0380238f5273a90b435ed4f8afc34205c2ee7"
+          },
+          {
+            "path": "app/landing/landing.js",
+            "main": "06201382877b059bf06f4c57bcf8d93d9aa25b3f",
+            "development": "06201382877b059bf06f4c57bcf8d93d9aa25b3f"
+          },
+          {
+            "path": "app/landing/landing.css",
+            "main": "84e4d0a8840fe80d83c6c1e984407fce8657d8ef",
+            "development": "84e4d0a8840fe80d83c6c1e984407fce8657d8ef"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "d39ccf9e455a9feb446772b0f16576b9f8571957f877aeee6062365d6f5e7f73",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 213,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/213",
+        "title": "[P0] [Bug][Navegação] Menu pode exibir estado de sessão desatualizado após login",
+        "kind": "auth-navigation",
+        "target": "main",
+        "purpose": "Stale private menu session after login",
+        "relatedContracts": [
+          "NAV-005 route context; ARC-12 related ownership"
+        ],
+        "sources": [
+          {
+            "path": "app/core/private-navigation.js",
+            "main": "45c41c49dc68655c45f75f17537c33843265814d",
+            "development": "45c41c49dc68655c45f75f17537c33843265814d"
+          },
+          {
+            "path": "tests/auth-first-login-recovery.test.mjs",
+            "main": "864019107f589d72d7cfa48a05b59a83e5903104",
+            "development": "2869134f641566898946f5a3a186ff5b91e020ba"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "681963761e2a845a489c84e5320a5b4cd99d66cdccdc4b4d2660d616fc033cad",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 212,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/212",
+        "title": "[P0] [Bug][Admin] Falha intermitente ao carregar dados após login",
+        "kind": "reliability-bug",
+        "target": "main",
+        "purpose": "Intermittent Admin bootstrap after login",
+        "relatedContracts": [
+          "ARC-12 related ownership; issue-owned retry criteria"
+        ],
+        "sources": [
+          {
+            "path": "app/admin/admin.js",
+            "main": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+            "development": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac"
+          },
+          {
+            "path": "app/core/admin-bootstrap-retry.mjs",
+            "main": "d47938e50274cf1167a96a4dd2bceae44357f9c9",
+            "development": "d47938e50274cf1167a96a4dd2bceae44357f9c9"
+          },
+          {
+            "path": "tests/admin-hierarchy-browser.cjs",
+            "main": "208c4b7023cfa44378450c945d8ec9ab8166f4c2",
+            "development": "c695f8e33f1f7bce5a2b19aec07cf6359bc0f543"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "21ad8177e01c3c3da303da2fb277c5b48fd5b41d6c623b2e0a6c7e1092d40d53",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 208,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/208",
+        "title": "[DS-04][Auditoria] Lacunas estáticas de cobertura light/dark no DOM e CSS",
+        "kind": "audit",
+        "target": "audit-main; implementation-not-applicable",
+        "purpose": "DS-04 light/dark gap audit",
+        "relatedContracts": [
+          "DS-04"
+        ],
+        "sources": [
+          {
+            "path": "app/admin/admin.css",
+            "main": "e512b0442624b2bd49256f5ba749679c84dcf624",
+            "development": "e512b0442624b2bd49256f5ba749679c84dcf624"
+          },
+          {
+            "path": "app/styles.css",
+            "main": "8713dbc797b366a6d747897f44935d14536e579c",
+            "development": "fa70b7ead16eea84de64cfdf9bb4788e7c56a60f"
+          },
+          {
+            "path": "tests/ui-theme-contract.cjs",
+            "main": "5f72de6f2c00c430b365a95c033f0f3b8a56a09e",
+            "development": "111e1a50eee9b0e3105160a4453614eaf6b23c5d"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "4e8e0152cc2f716026acf839253ec50e3e6958de93736e5a406356b2a637f2ab",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 207,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/207",
+        "title": "[Backlog][DS-03] Landing — comunicar 'Em breve' nos ambientes sem viewer",
+        "kind": "copy-backlog",
+        "target": "main",
+        "purpose": "Unavailable landing feature copy",
+        "relatedContracts": [
+          "DS-03"
+        ],
+        "sources": [
+          {
+            "path": "app/landing/data.js",
+            "main": "38b6d08a545ed3424a81caefaff28237382455dc",
+            "development": "38b6d08a545ed3424a81caefaff28237382455dc"
+          },
+          {
+            "path": "app/landing/landing.js",
+            "main": "06201382877b059bf06f4c57bcf8d93d9aa25b3f",
+            "development": "06201382877b059bf06f4c57bcf8d93d9aa25b3f"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "edc4e515d960616be6803e6c71a09998c879a70a6e95fb1f598002ab31d31de1",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 206,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/206",
+        "title": "[Backlog][DS-01] Vistas técnicas — variante SVG dark com fundo escuro e cotas claras",
+        "kind": "design-backlog",
+        "target": "main",
+        "purpose": "Technical drawing dark A/B",
+        "relatedContracts": [
+          "DS-01"
+        ],
+        "sources": [
+          {
+            "path": "app/core/technical-drawings.js",
+            "main": "c3e715c0ea33a23c819cc47232797cd02424e135",
+            "development": "c3e715c0ea33a23c819cc47232797cd02424e135"
+          },
+          {
+            "path": "tests/technical-drawings-copy.test.cjs",
+            "main": "d852b5c90d7bfb5bbbd83aa8eaf50ca4d43a7b64",
+            "development": "d852b5c90d7bfb5bbbd83aa8eaf50ca4d43a7b64"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "d439b75e4beeae96bbc1d81cb44c569c5b38f291d8e77b665c4db57c200aef64",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 205,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/205",
+        "title": "[Backlog][DS-01] Viewer — cards de detalhes devem aderir ao dark mode",
+        "kind": "design-backlog",
+        "target": "main",
+        "purpose": "Viewer detail cards dark theme",
+        "relatedContracts": [
+          "DS-01"
+        ],
+        "sources": [
+          {
+            "path": "app/viewer/viewer.css",
+            "main": "4106ede7ce947d393b4c24891c0982d0ffe5043d",
+            "development": "4106ede7ce947d393b4c24891c0982d0ffe5043d"
+          },
+          {
+            "path": "tests/ui-theme-contract.cjs",
+            "main": "5f72de6f2c00c430b365a95c033f0f3b8a56a09e",
+            "development": "111e1a50eee9b0e3105160a4453614eaf6b23c5d"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "48a25167bebb6cd177d065c7f1ef1240fed7e09e500a498d834ea7b5bac0e5ca",
+        "acceptance": "not-inferred"
+      },
+      {
+        "number": 192,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/192",
+        "title": "FOCO ATUAL — CP-PUBLIC: Identity Netlify e acesso temporário",
+        "kind": "roadmap",
+        "target": "not-applicable",
+        "purpose": "CP-PUBLIC Identity and temporary access umbrella",
+        "relatedContracts": [
+          "CP-PUBLIC"
+        ],
+        "sources": [
+          {
+            "path": "netlify/functions/access-grants.mjs",
+            "main": "56fa82162b63e22a9aca66987d3cacb90eb5eaeb",
+            "development": "56fa82162b63e22a9aca66987d3cacb90eb5eaeb"
+          },
+          {
+            "path": "netlify/functions/access-redeem.mjs",
+            "main": "e472cef2b040f765d8bade084f8a5c03bca0ed6e",
+            "development": "e472cef2b040f765d8bade084f8a5c03bca0ed6e"
+          },
+          {
+            "path": "netlify/functions/access-session-status.mjs",
+            "main": "d272bcf01648362e39e5564240e991220d9e9ac9",
+            "development": "d272bcf01648362e39e5564240e991220d9e9ac9"
+          }
+        ],
+        "historicalMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+        "historicalRowSha256": "b058502f8045b4c85f66fa76e122db372ae2d55a1f8abfb5645b1da11b1b0bc8",
+        "acceptance": "not-inferred"
+      }
+    ],
+    "branches": [
+      {
+        "name": "codex/access-outcome-readback-batch-20261226",
+        "sha": "0f8b146ebd8a85a4763502c59572ffea8724495f",
+        "protectedApi": false,
+        "pullRequests": [
+          {
+            "number": 1360,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1360",
+            "headSha": "0f8b146ebd8a85a4763502c59572ffea8724495f",
+            "base": "main",
+            "state": "closed",
+            "mergeCommit": null,
+            "title": "fix: verify access actions and preserve stale-list safety",
+            "kind": "implementation-and-test",
+            "relatedContracts": [
+              "CP-PUBLIC access"
+            ],
+            "relatedArchitecture": [
+              "ARC-12"
+            ]
+          }
+        ],
+        "disposition": "candidate-retained"
+      },
+      {
+        "name": "codex/buyer-contract-main-candidate-20261221",
+        "sha": "ef987e14805c3f1305cd28b41000a54ffbc6570f",
+        "protectedApi": false,
+        "pullRequests": [
+          {
+            "number": 1172,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1172",
+            "headSha": "ef987e14805c3f1305cd28b41000a54ffbc6570f",
+            "base": "main",
+            "state": "closed",
+            "mergeCommit": null,
+            "title": "fix(buyer): validate published pricing and hierarchy before applying state",
+            "kind": "implementation-and-test",
+            "relatedContracts": [
+              "Buyer pricing/hierarchy"
+            ],
+            "relatedArchitecture": [
+              "ARC-11",
+              "ARC-12"
+            ]
+          }
+        ],
+        "disposition": "candidate-retained"
+      },
+      {
+        "name": "codex/loc007-viewer-failure-consumers-20261227",
+        "sha": "117569e2968ed7e4fd4b7af1ab2a9a5a9cac2718",
+        "protectedApi": false,
+        "pullRequests": [
+          {
+            "number": 1417,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1417",
+            "headSha": "117569e2968ed7e4fd4b7af1ab2a9a5a9cac2718",
+            "base": "development",
+            "state": "merged",
+            "mergeCommit": "79fa67d3fd4816fe6bcda426bc6339048436189d",
+            "title": "fix(loc007): validate Viewer failure consumers",
+            "kind": "test",
+            "relatedContracts": [
+              "LOC-007 Viewer consumers"
+            ],
+            "relatedArchitecture": [
+              "ARC-07",
+              "ARC-13"
+            ]
+          }
+        ],
+        "disposition": "integrated-pr-retained"
+      },
+      {
+        "name": "codex/main-configurator-focus-20261227",
+        "sha": "22d7c71d5a139ff6fb902e854e0772cd682099d2",
+        "protectedApi": false,
+        "pullRequests": [
+          {
+            "number": 1517,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1517",
+            "headSha": "22d7c71d5a139ff6fb902e854e0772cd682099d2",
+            "base": "main",
+            "state": "closed",
+            "mergeCommit": null,
+            "title": "Promote selective public motion and Configurator focus [skip netlify]",
+            "kind": "implementation-and-test",
+            "relatedContracts": [
+              "NAV-005",
+              "public motion"
+            ],
+            "relatedArchitecture": [
+              "ARC-03",
+              "ARC-06",
+              "ARC-13"
+            ]
+          }
+        ],
+        "disposition": "candidate-retained"
+      },
+      {
+        "name": "codex/main-public-motion-20261227",
+        "sha": "4a67eedcea4ea15a50d64673bc2919f48221ae09",
+        "protectedApi": false,
+        "pullRequests": [
+          {
+            "number": 1512,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1512",
+            "headSha": "4a67eedcea4ea15a50d64673bc2919f48221ae09",
+            "base": "main",
+            "state": "closed",
+            "mergeCommit": null,
+            "title": "Promote public reduced-motion controls [skip netlify]",
+            "kind": "implementation-and-test",
+            "relatedContracts": [
+              "public reduced motion"
+            ],
+            "relatedArchitecture": [
+              "ARC-06"
+            ]
+          }
+        ],
+        "disposition": "candidate-retained"
+      },
+      {
+        "name": "codex/tst008-isolated-drift-20261208",
+        "sha": "bcff62c733a1ae3a69455911d0704ebfbe699483",
+        "protectedApi": false,
+        "pullRequests": [
+          {
+            "number": 929,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/929",
+            "headSha": "bcff62c733a1ae3a69455911d0704ebfbe699483",
+            "base": "development",
+            "state": "closed",
+            "mergeCommit": null,
+            "title": "TST-008: isolate concurrent source-authority drift",
+            "kind": "test",
+            "relatedContracts": [
+              "TST-008"
+            ],
+            "relatedArchitecture": [
+              "ARC-15"
+            ]
+          }
+        ],
+        "disposition": "candidate-retained"
+      },
+      {
+        "name": "codex/v09-access-outcome-main-20261226",
+        "sha": "c10508f437c738879f60cd084ef2ae22dcf6e410",
+        "protectedApi": false,
+        "pullRequests": [
+          {
+            "number": 1373,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1373",
+            "headSha": "c10508f437c738879f60cd084ef2ae22dcf6e410",
+            "base": "main",
+            "state": "closed",
+            "mergeCommit": null,
+            "title": "fix(access): confirm grants and redemption outcomes [skip netlify]",
+            "kind": "implementation-and-test",
+            "relatedContracts": [
+              "CP-PUBLIC access"
+            ],
+            "relatedArchitecture": [
+              "ARC-12"
+            ]
+          }
+        ],
+        "disposition": "candidate-retained"
+      },
+      {
+        "name": "codex/v09-main-current-selective-20261223",
+        "sha": "f6715e180e2fe6e782f37b8b20178aaea6a7dded",
+        "protectedApi": false,
+        "pullRequests": [],
+        "disposition": "unassigned-retained",
+        "kind": "implementation-and-test",
+        "purpose": "Selective scene and Admin safeguards; commit intent only",
+        "target": "no PR target assigned",
+        "relatedContracts": [
+          "scene",
+          "Admin"
+        ]
+      },
+      {
+        "name": "codex/v09-main-hygiene-replay-20261223",
+        "sha": "82a75e6b366261d84f01e714f77da8390bddf967",
+        "protectedApi": false,
+        "pullRequests": [
+          {
+            "number": 1338,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1338",
+            "headSha": "82a75e6b366261d84f01e714f77da8390bddf967",
+            "base": "main",
+            "state": "closed",
+            "mergeCommit": null,
+            "title": "hygiene: verificar squash sobreposto por reprodução exata",
+            "kind": "infrastructure-and-test",
+            "relatedContracts": [
+              "Git hygiene"
+            ],
+            "relatedArchitecture": [],
+            "architectureBoundary": "No direct ARC assigned; infrastructure scope only."
+          }
+        ],
+        "disposition": "candidate-retained"
+      },
+      {
+        "name": "codex/v09-public-disclosure-feedback-20261227",
+        "sha": "b5a3957a341126ccbfb22f50150fc48c867272a9",
+        "protectedApi": false,
+        "pullRequests": [
+          {
+            "number": 1497,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1497",
+            "headSha": "b5a3957a341126ccbfb22f50150fc48c867272a9",
+            "base": "development",
+            "state": "closed",
+            "mergeCommit": null,
+            "title": "fix(a11y): scope public feature and disclosure announcements [skip netlify]",
+            "kind": "implementation-and-test",
+            "relatedContracts": [
+              "public disclosure a11y"
+            ],
+            "relatedArchitecture": [
+              "ARC-06",
+              "ARC-13"
+            ]
+          }
+        ],
+        "disposition": "candidate-retained"
+      },
+      {
+        "name": "codex/v09-public-menu-lifecycle-20261221",
+        "sha": "202a6a56a0223ef4c7bf506e2e375a68ce9fa138",
+        "protectedApi": false,
+        "pullRequests": [
+          {
+            "number": 1183,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1183",
+            "headSha": "202a6a56a0223ef4c7bf506e2e375a68ce9fa138",
+            "base": "development",
+            "state": "closed",
+            "mergeCommit": null,
+            "title": "fix: preserve public menu lifecycle without media queries [skip netlify]",
+            "kind": "implementation-and-test",
+            "relatedContracts": [
+              "NAV-004"
+            ],
+            "relatedArchitecture": [
+              "ARC-03",
+              "ARC-06"
+            ]
+          }
+        ],
+        "disposition": "candidate-retained"
+      },
+      {
+        "name": "codex/v09-public-motion-20261227",
+        "sha": "909db0ca18a7972302aac4e82e6863f3f33273fc",
+        "protectedApi": false,
+        "pullRequests": [
+          {
+            "number": 1511,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1511",
+            "headSha": "909db0ca18a7972302aac4e82e6863f3f33273fc",
+            "base": "development",
+            "state": "closed",
+            "mergeCommit": null,
+            "title": "Consolidate public reduced motion and Viewer recovery [skip netlify]",
+            "kind": "implementation-and-test",
+            "relatedContracts": [
+              "public motion",
+              "Viewer recovery"
+            ],
+            "relatedArchitecture": [
+              "ARC-03",
+              "ARC-06"
+            ]
+          }
+        ],
+        "disposition": "candidate-retained"
+      },
+      {
+        "name": "codex/v09-scene-readback-20261217",
+        "sha": "030a56d1334eea6504d8beab79983da854f2c989",
+        "protectedApi": false,
+        "pullRequests": [
+          {
+            "number": 991,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/991",
+            "headSha": "030a56d1334eea6504d8beab79983da854f2c989",
+            "base": "development",
+            "state": "closed",
+            "mergeCommit": null,
+            "title": "[skip netlify] docs: record scene production readback",
+            "kind": "documentation",
+            "relatedContracts": [
+              "scene readback"
+            ],
+            "relatedArchitecture": [
+              "ARC-01",
+              "ARC-05"
+            ]
+          }
+        ],
+        "disposition": "candidate-retained"
+      },
+      {
+        "name": "codex/zip-index-survey-20261218",
+        "sha": "80e8fc37264467b03625f44bd5eafde3e50ac17d",
+        "protectedApi": false,
+        "pullRequests": [
+          {
+            "number": 1040,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1040",
+            "headSha": "80e8fc37264467b03625f44bd5eafde3e50ac17d",
+            "base": "development",
+            "state": "closed",
+            "mergeCommit": null,
+            "title": "test: survey remote ZIP indexes using bounded HTTP ranges",
+            "kind": "experiment",
+            "relatedContracts": [
+              "evidence ZIP index"
+            ],
+            "relatedArchitecture": [],
+            "architectureBoundary": "No direct ARC assigned; infrastructure scope only."
+          }
+        ],
+        "disposition": "candidate-retained"
+      }
+    ]
+  },
+  "designSystem": {
+    "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+    "main": {
+      "sha": "ed658c7735becabd66c7da2ebc934e2f78fdbeb9",
+      "tree": "836ed458ce1dd1446e1ed8b0114700c840997a86"
+    },
+    "openPullRequests": [],
+    "openIssues": [],
+    "branches": [
+      {
+        "name": "hygiene/recover-blocked-postmerge-20261206",
+        "sha": "1eccbb98bdfdc3a5ecfa0bccf842cfa810051988",
+        "protectedApi": false,
+        "pullRequest": {
+          "number": 151,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/pull/151",
+          "headSha": "1eccbb98bdfdc3a5ecfa0bccf842cfa810051988",
+          "base": "main",
+          "state": "merged",
+          "mergeCommit": "65409d92f4eddb701eddcc606c3f6acd7b00e265"
+        },
+        "kind": "infrastructure",
+        "purpose": "Post-merge hygiene recovery audit",
+        "relatedContracts": [
+          "Git hygiene"
+        ],
+        "disposition": "integrated-pr-retained"
+      }
+    ]
+  },
+  "limits": [
+    "Snapshot is historical at capturedAt; no functional, visual or hosted acceptance is inferred.",
+    "Closed unmerged PRs remain candidates; their contents may have been selectively integrated elsewhere.",
+    "An unassigned branch has no associated PR returned by exact head-name search. No deletion is authorized."
+  ]
+}

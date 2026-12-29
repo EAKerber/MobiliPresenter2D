@@ -140,12 +140,12 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "not_applicable",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "docs/architecture/inventories/md-001-reference-snapshot-2026-11-29.json",
@@ -289,8 +289,9 @@
           "source": "tools/branch_hygiene_observe.py; tools/branch_hygiene_consumption.py; tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_observe.py",
           "sha": "e975c9179d11e06e1b7de1e921e98fe31c0982be",
           "detail": "A leitura GitHub repete apenas falhas transit\u00f3rias por at\u00e9 tr\u00eas tentativas. A falha de permiss\u00e3o encerra imediatamente. Testes locais cobrem desconex\u00e3o e resposta 503."
-        }],
-      "nextAction": "Revisar semanticamente as referências divergentes do recibo de 27/12 e os critérios das issues. PR fechado sem merge não autoriza exclusão; preservar os nomes até decisão pelo mecanismo autorizado."
+        },
+        {"source":"docs/architecture/inventories/md-001-active-crosswalk-2026-12-29.json","sha":"59162e4da686b45616fe2b4669ec5073142b14ce","detail":"Completed the reference inventory at Product main 78a74968 and development f36587d0, and Design System main ed658c77. The live readback classified 16 open issues, 14 nonstable Product refs and one Design System ref; neither repository had open PRs. Candidate PR targets and states, unassigned intent, historical issue rows, paired consumer blobs and complete tree delta are recorded. Local integrity tests passed. Main publication is not applicable to this read-only inventory; no runtime acceptance or branch deletion is implied. Test blob 1bca1f5ef820fa5e87027d51a79022c9107b0554."}],
+      "nextAction": "Preservar o manifesto histórico e atualizar apenas quando houver mudança material de refs, PRs ou contratos. Referências candidatas permanecem sujeitas ao mecanismo autorizado de higiene."
     },
     {
       "order": 5,
