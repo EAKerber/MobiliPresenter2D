@@ -95,6 +95,10 @@ const pageCss={
 };
 for(const [path,selectors] of Object.entries(pageCss)){
  const text=await read(path);
+ for(const superseded of selectors){
+ const escaped=superseded.replace(/[.*+?^\${}()|[\]\\]/g,"\\$&");
+ assert.doesNotMatch(text,new RegExp(escaped+"\\s*\\{\\s*color:\\s*#705c4b","i"),path+" retains a superseded light-copy declaration");
+ }
  assert.ok(text.includes("color: var(--ds-vis002c-long-copy-light);"),path+" does not consume the pinned role");
  for(const selector of selectors)assert.ok(text.includes('html[data-theme="light"] '+selector),path+" missing "+selector);
 }
