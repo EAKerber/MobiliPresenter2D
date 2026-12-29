@@ -37,7 +37,7 @@ class InventoryTests(unittest.TestCase):
         helper = (root / "tests/ci/visual-review.cjs").read_text(encoding="utf8")
         self.assertIn("mask: [sensitive]", helper)
         css03 = (root / "tests/css-03-module-number-browser.cjs").read_text(encoding="utf8")
-        self.assertIn('process.env.M2D_CSS03_CAPTURE_REVIEW === "1" && process.env.M2D_CSS03_SKIP_CROPS !== "1"', css03)
+        self.assertIn('process.env.M2D_CAPTURE_REVIEW === "1" && process.env.M2D_CSS03_SKIP_CROPS !== "1"', css03)
         automatic = workflow.split("- name: Save structured review results")[1].split("- name: Save mobile review")[0]
         review = workflow.split("- name: Save mobile review")[1].split("- name: Stop local")[0]
         self.assertIn("!/tmp/mobile-browser-review/**/*.png", automatic)
