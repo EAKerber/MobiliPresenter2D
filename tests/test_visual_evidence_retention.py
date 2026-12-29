@@ -119,6 +119,17 @@ class VisualEvidenceRetention(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/public-routing-before-clerk.yml").read_text(encoding="utf8")
         self.assertEqual(workflow.count("      - 'tests/ci/visual-review.cjs'"), 2)
 
+    def test_contextual_review_contracts_for_product_browsers(self):
+        helper = (ROOT / "tests/ci/visual-review.cjs").read_text(encoding="utf8")
+        for field in ["mask: [sensitive]", "browserVersion: browser.version()", "dataSource, sourceSha:", "contract"]:
+            self.assertIn(field, helper)
+        for name in ["mobile-pip-main-browser.cjs", "stone-browser.cjs", "summary-pricing-browser.cjs"]:
+            with self.subTest(browser=name):
+                source = (ROOT / "tests" / name).read_text(encoding="utf8")
+                self.assertIn("createVisualReview(", source)
+                self.assertIn("captureReview(", source)
+                self.assertNotIn(".screenshot(", source)
+
     def test_browser_images_are_only_written_for_requested_review(self):
         for name in ["how-accordion-grid-browser-gate.mjs", "viewer-secondary-header-browser-gate.mjs"]:
             source = (ROOT / "tests" / name).read_text(encoding="utf8")
