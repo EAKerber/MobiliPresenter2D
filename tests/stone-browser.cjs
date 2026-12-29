@@ -96,7 +96,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
         try { collectRules(sheet.cssRules); } catch {}
       });
       const style = selector => {
-        const element = document.querySelector(selector);
+        const element = sceneElement?.querySelector(selector);
         if (!element) return null;
         const computed = getComputedStyle(element);
         return {
@@ -170,6 +170,17 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
       };
       return {
         sharedSheetLoaded: Boolean(sharedSheet?.sheet),
+        maskStyles: [...(sceneElement?.querySelectorAll('.finish-layer, .structure-layer') || [])].map(element => {
+          const computed = getComputedStyle(element);
+          return {
+            kind: element.classList.contains('finish-layer') ? 'finish' : 'structure',
+            hasImage: Boolean(computed.maskImage && computed.maskImage !== 'none'),
+            position: computed.maskPosition,
+            repeat: computed.maskRepeat,
+            size: computed.maskSize,
+            mode: computed.maskMode
+          };
+        }),
         layer: style('.scene-layer'),
         group: style('.layer-group'),
         image: style('.layer-group img'),
@@ -190,6 +201,13 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     return result;
   };
   const assertSceneCssStructure = (contract, consumer) => {
+    assert(contract.maskStyles.some(mask => mask.kind === 'finish'), `${consumer} renders finish masks`);
+    assert(contract.maskStyles.some(mask => mask.kind === 'structure'), `${consumer} renders structure masks`);
+    for (const mask of contract.maskStyles) {
+      assert.equal(mask.hasImage, true, `${consumer} ${mask.kind} uses an actual mask image`);
+      assert.deepEqual([mask.position, mask.repeat, mask.size, mask.mode], ['50% 50%', 'no-repeat', 'contain', 'alpha'],
+        `${consumer} ${mask.kind} uses shared mask coordinates`);
+    }
     assert.equal(contract.sharedSheetLoaded, true, `${consumer} loads the shared scene structure stylesheet`);
     for (const key of ['layer', 'group', 'image', 'finish', 'hotspots']) {
       assert(contract[key], `${consumer} renders the ${key} scene structure`);
