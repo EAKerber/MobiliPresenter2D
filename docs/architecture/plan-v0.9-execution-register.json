@@ -1943,7 +1943,12 @@
         {"source": "Product PR #1550; tests/ci/admin-visual-evidence-contract.test.cjs; .github/workflows/admin-hierarchy-browser.yml", "sha": "e32667878856fc959021359ce22b1935d18d6751", "detail": "Admin visual evidence policy assertions now execute in both destinations, linking helper and receipt inputs to opt-in image retention risk. Main #1550 browser passed."},
         {"source": "tests/ci/test-impact-selector.test.mjs; .github/workflows/buyer-configuration-boundary.yml; tools/ci/test-impact-bundles.json", "sha": "192a70185c48694ce409769ba96de5f898ab04ae", "detail": "Buyer grant issuance, redemption and session status now select the composed lifecycle gate. Both PR and push watch the issuer and the historical session fixture; regression checks validate the route and command. Local tests passed. Full contract coverage and hosted execution remain separate."},
         {"source": "tests/ci/test-impact-selector.test.mjs", "sha": "964366427fe064f697e061056f9c9e2636ca5ac6", "detail": "Buyer carousel shared CSS selects the existing browser workflow. The regression checks pull request and main-push path reachability, executable browser command, target separation, forced colors and reduced motion assertions. Impact map blob 628d6d7d85c24745b1be64690847a4c16330a7f0. 65 selector tests passed locally. Hosted and human assistive review remain separate."},
-        {"source":"tests/ci/test-impact-selector.test.mjs; tools/ci/test-impact-bundles.json; .github/workflows/candidate-assets.yml","sha":"11c0b4e1fab25301a5f907c6c8191e9aeabbe6e1","detail":"O mapa passa a associar dados de m\u00e1scaras, cena, pedra, recibos de hot swap e pol\u00edtica de evid\u00eancias ao gate de ativos que j\u00e1 os executa. O teste verifica sele\u00e7\u00e3o, filtros de PR/push e execu\u00e7\u00e3o incondicional da prova de reten\u00e7\u00e3o. 67 testes Node, 2 de m\u00e1scaras, 6 de recibos e a verifica\u00e7\u00e3o de pixels passaram localmente. A sele\u00e7\u00e3o permanece consultiva."}
+        {"source":"tests/ci/test-impact-selector.test.mjs; tools/ci/test-impact-bundles.json; .github/workflows/candidate-assets.yml","sha":"11c0b4e1fab25301a5f907c6c8191e9aeabbe6e1","detail":"O mapa passa a associar dados de m\u00e1scaras, cena, pedra, recibos de hot swap e pol\u00edtica de evid\u00eancias ao gate de ativos que j\u00e1 os executa. O teste verifica sele\u00e7\u00e3o, filtros de PR/push e execu\u00e7\u00e3o incondicional da prova de reten\u00e7\u00e3o. 67 testes Node, 2 de m\u00e1scaras, 6 de recibos e a verifica\u00e7\u00e3o de pixels passaram localmente. A sele\u00e7\u00e3o permanece consultiva."},
+        {
+          "source": "tools/ci/tst-002-shared-scene-crosswalk.json; tests/ci/test-impact-selector.test.mjs",
+          "sha": "350bfe836bb1876ecc3ac37e5da041181296b363",
+          "detail": "The shared-scene crosswalk now links mask and marker browser assertions for Configurator and Viewer to their existing Stone workflow. The local selector suite passed 67 tests."
+        }
       ],
       "nextAction": "Preservar os vínculos entre contrato, consumidor e assertion, incluindo acesso protegido e retenção visual. Revisar apenas lacunas críticas restantes."
     },
@@ -2306,6 +2311,11 @@
           "source": "tools/development_vis002_reference_pin_audit.py; tests/test_development_vis002_reference_pin_audit.py; development-vis002-reference-pin.yml run 52589672238",
           "sha": "98b5cc220a56835ca3e1880d9b5eb0ec119d8fd3",
           "detail": "O gate pós-merge falhou porque exigia a main histórica imutável e igualdade de ferramentas já evoluídas. A auditoria preserva o ancestral histórico e os quatro arquivos de referência, verifica ausência de ativação na main atual e rejeita histórico divergente ou falha de leitura. Quatro testes locais e a auditoria real passaram. O navegador do gate permanece obrigatório no evento original."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/viewer-base-price-contract-gate.yml",
+          "sha": "350bfe836bb1876ecc3ac37e5da041181296b363",
+          "detail": "The existing reachability test now explicitly checks the shared scene CSS path in both Viewer events as well as the Stone app filter. The local selector suite passed 67 tests. Selection remains advisory."
         }
       ],
       "nextAction": "Preservar os gates e revisar os contratos divergentes de main por execu\u00e7\u00e3o e consumidor. Manter provas hospedadas e autentica\u00e7\u00e3o separadas."
@@ -4264,9 +4274,14 @@
             "detail": "Os cartões editoriais e interativos agora limitam os seletores aos contêineres reais de cada consumidor. Cache e proveniência das páginas foram atualizados. O contrato de tema e os 13 testes ARC-03C passaram localmente; a validação de outros estados permanece aberta."
           },
         {"source": "app/styles.css; tests/buyer-v5-browser.cjs; app/config/index.html", "sha": "ce6a4f9612ab12ee00006094eca38ef5ec92122c", "detail": "Configurator carousel indicators retain their compact visual shape inside 24px pointer targets. Local Chromium checked non-overlap at 320, 390 and 1366px, forced colors and reduced motion. Full assistive review and hosted publication remain separate."},
-        {"source":"app/config/index.html; app/styles.css; tests/ui-theme-contract.cjs; tests/flow-layout-browser.cjs","sha":"9dd358f28801042fed0138f34022fc4e850c5b9a","detail":"A fam\u00edlia neutra reutiliza a classe visually-hidden j\u00e1 compartilhada por Admin e Configurador. Remove a regra local duplicada e preserva an\u00fancio polite, t\u00edtulo sem\u00e2ntico e aus\u00eancia de foco. Chromium e WebKit passaram em 320, 390 e 1366px nos dois temas. Homologa\u00e7\u00e3o assistiva humana permanece separada."}
+        {"source":"app/config/index.html; app/styles.css; tests/ui-theme-contract.cjs; tests/flow-layout-browser.cjs","sha":"9dd358f28801042fed0138f34022fc4e850c5b9a","detail":"A fam\u00edlia neutra reutiliza a classe visually-hidden j\u00e1 compartilhada por Admin e Configurador. Remove a regra local duplicada e preserva an\u00fancio polite, t\u00edtulo sem\u00e2ntico e aus\u00eancia de foco. Chromium e WebKit passaram em 320, 390 e 1366px nos dois temas. Homologa\u00e7\u00e3o assistiva humana permanece separada."},
+        {
+          "source": "Product PR #1590; app/core/scene-component.css; tests/stone-browser.cjs",
+          "sha": "1e9232bf0f75c7a16500fdcf1dd6c79a3083ccb9",
+          "detail": "Shared scene mask geometry was selectively promoted to main. Exact-head PR passed 16 workflows and the Netlify preview; production deploy 6b342414272f916a16a1ef1d is ready at the merge SHA. Local Configurator and Viewer browser checks passed. Family 8 and human assistive review remain separate."
+        }
       ],
-      "nextAction": "Preserve scoped scene-tag ownership in both renderers. Continue FND-03 family 7 geometry/mask/order validation and family 8 protected feedback only where justified; preserve contextual variants and record rejected extractions. Human and hosted review remain separate."
+      "nextAction": "Preserve the promoted scene mask and marker ownership. Assess family 8 protected Admin/Configurator feedback only with V5 and authorization boundary proof; retain contextual variants and human review separately."
     },
     {
       "order": 51,
