@@ -6,6 +6,7 @@ const fs = require("node:fs");
 const assert = require("node:assert/strict");
 
 const output = process.argv[2];
+const fullAudit = process.argv.includes("--full-audit");
 assert.ok(output, "Pass a .json.gz output path");
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const paths = [
@@ -99,7 +100,7 @@ async function main() {
     const port = await ready;
     browser = await chromium.launch({ headless: true });
     const states = [];
-    for (const width of [320, 768, 1366]) for (const theme of ["light", "dark"])
+    for (const width of (fullAudit ? [320, 390, 768, 1050, 1366] : [320, 768, 1366])) for (const theme of ["light", "dark"])
       for (const policy of ["default", "dock-disabled"]) {
         const context = await browser.newContext({ viewport: { width, height: 700 },
           colorScheme: theme, reducedMotion: "reduce", serviceWorkers: "block" });
@@ -121,11 +122,11 @@ async function main() {
           await page.waitForFunction(() => document.documentElement.dataset.theme &&
             document.documentElement.dataset.layoutProfile && document.documentElement.dataset.publishedConfigurationStatus === "validated" && document.querySelector(".flow-nav [data-step]"),
             null, { timeout: 15000 });
-          for (const step of ["modules", "services"]) {
+          for (const step of (fullAudit ? ["modules", "finishes", "services", "summary"] : ["modules", "services"])) {
             if (step !== "modules") {
-              await page.locator('.flow-nav [data-step="services"]').click();
-              await page.waitForFunction(() => document.querySelector('.flow-nav [data-step="services"]')?.getAttribute("aria-current") === "step",
-                null, { timeout: 10000 });
+              await page.locator('.flow-nav [data-step="' + step + '"]').click();
+              await page.waitForFunction(id => document.querySelector('.flow-nav [data-step="' + id + '"]')?.getAttribute("aria-current") === "step",
+                step, { timeout: 10000 });
             }
             for (const fraction of [0, 0.5, 1]) {
               await page.evaluate(f => window.scrollTo(0, Math.max(0, document.documentElement.scrollHeight - innerHeight) * f), fraction);
@@ -138,7 +139,7 @@ async function main() {
           }
         } finally { await context.close(); }
       }
-    assert.equal(states.length, 72);
+    assert.equal(states.length, fullAudit ? 240 : 72);
     assert.deepEqual(new Set(states.map(s => s.profile)), new Set(["compact", "stacked", "side-rail"]));
     assert.ok(states.some(s => s.candidates.length));
     const groups = new Map();
@@ -150,7 +151,7 @@ async function main() {
     }
     assert.ok([...groups.keys()].some(k => k.startsWith("navigation/")), "Navigation coverage is required");
     assert.ok([...groups.keys()].some(k => k.startsWith("dock/")), "Dock coverage is required");
-    const report = { schema: "M2DConfigRuntimeCSSOM/1", source,
+    const report = { mode: fullAudit ? "full-audit" : "gate", schema: "M2DConfigRuntimeCSSOM/1", source,
       scope: "Local Chromium and synthetic V5 fixture; dock-disabled is a local policy variation. Computed candidates only. No painted contrast, hosted authentication or production approval.",
       states };
     fs.writeFileSync(output, gzipSync(Buffer.from(JSON.stringify(report) + "\n")));

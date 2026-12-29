@@ -1,4 +1,5 @@
 const {chromium}=require("playwright"), {spawn,execFileSync}=require("node:child_process"), fs=require("node:fs");
+const fullAudit=process.argv.includes("--full-audit");
 const server=spawn(process.execPath,["tests/ci/local-buyer-config-server.mjs"],{env:{...process.env,CI_LOCAL_CONFIG_PORT:"0"},stdio:["ignore","pipe","pipe"]});
 const ready=new Promise((resolve,reject)=>{let b="";const t=setTimeout(()=>reject(Error("server timeout")),15000);server.stdout.on("data",x=>{b+=x;const l=b.split("\n").find(v=>v.startsWith("CI_LOCAL_BUYER_DEFAULTS_FIXTURE_READY "));if(l){clearTimeout(t);resolve(JSON.parse(l.slice(l.indexOf(" ")+1)).port)}});server.once("exit",c=>{clearTimeout(t);reject(Error("server exit "+c))})});
 (async()=>{
@@ -7,7 +8,7 @@ const ready=new Promise((resolve,reject)=>{let b="";const t=setTimeout(()=>rejec
   const port=await ready;
   browser=await chromium.launch({headless:true});
   const states=[];
-  for(const width of [320,768,1366])for(const theme of ["light","dark"])for(const policy of ["default","dock-disabled"]){
+  for(const width of (fullAudit?[320,390,768,1050,1366]:[320,768,1366]))for(const theme of ["light","dark"])for(const policy of ["default","dock-disabled"]){
    const context=await browser.newContext({viewport:{width,height:700},deviceScaleFactor:1,colorScheme:theme,reducedMotion:"reduce",serviceWorkers:"block"});
    await context.route("**/*",async r=>{
     const url=new URL(r.request().url());
@@ -25,8 +26,11 @@ const ready=new Promise((resolve,reject)=>{let b="";const t=setTimeout(()=>rejec
    await page.waitForFunction(()=>document.documentElement.dataset.publishedConfigurationStatus==="validated");
    const dockEnabled=await page.locator(".flow-actions").getAttribute("data-bottom-dock-enabled");
    if(dockEnabled!==String(policy==="default"))throw Error("Unexpected dock policy: "+policy);
-   for(const step of ["modules","services"]){
-    if(step==="services"){await page.locator('.flow-nav [data-step="services"]').click();await page.waitForFunction(()=>document.querySelector('.flow-nav [data-step="services"]')?.getAttribute("aria-current")==="step")}
+   for(const step of (fullAudit?["modules","finishes","services","summary"]:["modules","services"])){
+    if(step!=="modules"){
+     await page.locator('.flow-nav [data-step="'+step+'"]').click();
+     await page.waitForFunction(id=>document.querySelector('.flow-nav [data-step="'+id+'"]')?.getAttribute('aria-current')==='step',step);
+    }
     for(const scroll of [0,1]){
      await page.evaluate(f=>window.scrollTo(0,Math.max(0,document.documentElement.scrollHeight-innerHeight)*f),scroll);
      await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
@@ -80,11 +84,11 @@ const ready=new Promise((resolve,reject)=>{let b="";const t=setTimeout(()=>rejec
   }
   const paths=["app/styles.css","app/app.js","app/config/index.html","app/data/presentation-policy-defaults.js","app/core/presentation-contract.js","app/core/published-buyer-projection.js","tests/ci/local-buyer-config-server.mjs","tests/ci/config-painted-backdrop.cjs"];
   const git=(...args)=>execFileSync("git",["-c","safe.directory="+process.cwd(),...args],{encoding:"utf8"}).trim();
-  const report={source:{commit:git("rev-parse","HEAD"),blobs:Object.fromEntries(paths.map(p=>[p,git("rev-parse","HEAD:"+p)]))},scope:"Local Chromium synthetic published configuration; sampled painted backdrop under text bounding rectangles, 2px grid. Text fill hidden for backdrop capture. Conservative geometric samples, not WCAG certification.",states};
+  const report={mode:fullAudit?"full-audit":"gate",source:{commit:git("rev-parse","HEAD"),blobs:Object.fromEntries(paths.map(p=>[p,git("rev-parse","HEAD:"+p)]))},scope:"Local Chromium synthetic published configuration; sampled painted backdrop under text bounding rectangles, 2px grid. Text fill hidden for backdrop capture. Conservative geometric samples, not WCAG certification.",states};
   const path=process.argv[2]; if(!path)throw Error("Pass a .json.gz output path");
   require("node:fs").writeFileSync(path,require("node:zlib").gzipSync(Buffer.from(JSON.stringify(report)+"\n")));
   const rows=states.flatMap(s=>s.measured.map(m=>({...m,width:s.width,theme:s.theme,policy:s.policy,step:s.step,scroll:s.scroll})));
-  if(!rows.length || states.length!==48)throw Error("Incomplete painted sample");
+  if(!rows.length || states.length!==(fullAudit?160:48))throw Error("Incomplete painted sample");
   for(const theme of ["light","dark"])for(const policy of ["default","dock-disabled"]){
    for(const surface of (policy==="default"?["navigation","dock"]:["navigation"])){
     if(!rows.some(r=>r.theme===theme&&r.policy===policy&&r.surface===surface&&r.samples>0))throw Error("Missing painted coverage: "+theme+"/"+policy+"/"+surface);
