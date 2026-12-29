@@ -54,8 +54,8 @@
       "sha256": "6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249"
     },
     "app/access/index.html": {
-      "gitBlob": "1202fb2c57c0584a059a44b6345d829fa87e41ee",
-      "sha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b"
+      "gitBlob": "0ffa024c47fb099221bdacdb8049b1e0e8604e65",
+      "sha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4"
     },
     "app/access/manage.html": {
       "gitBlob": "5938b681d34e081c9de883431bcd45d2dd620ff5",
@@ -160,7 +160,7 @@
       "id": "c4e91fdb9f8072e8",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 9,
         "column": 60,
         "sink": "text:title",
@@ -180,7 +180,7 @@
       "id": "727ad39e5ab4a76f",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 27,
         "column": 5,
         "sink": "attribute:aria-label",
@@ -200,7 +200,7 @@
       "id": "a0196fdae598b55e",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 27,
         "column": 84,
         "sink": "attribute:alt",
@@ -220,7 +220,7 @@
       "id": "817e8baf3822e0a1",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 27,
         "column": 373,
         "sink": "text:span",
@@ -240,7 +240,7 @@
       "id": "40e14d369bcd0cc4",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 29,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -260,7 +260,7 @@
       "id": "1df748b1fe674c8c",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 29,
         "column": 7,
         "sink": "attribute:aria-controls",
@@ -280,7 +280,7 @@
       "id": "aa27a2f3eeb9df5e",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 30,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -300,7 +300,7 @@
       "id": "5143df91c1b29266",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 34,
         "column": 110,
         "sink": "text:button",
@@ -320,7 +320,7 @@
       "id": "1f7db2973a385a44",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 40,
         "column": 24,
         "sink": "text:p",
@@ -340,7 +340,7 @@
       "id": "b02f475574d6b8ad",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 41,
         "column": 61,
         "sink": "text:h1",
@@ -360,7 +360,7 @@
       "id": "6e05c0bb9bb8e87f",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 42,
         "column": 58,
         "sink": "text:p",
@@ -380,7 +380,7 @@
       "id": "4ffefe7f65b7aeda",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 43,
         "column": 105,
         "sink": "text:button",
@@ -400,7 +400,7 @@
       "id": "c928e4cab28b51b7",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 44,
         "column": 111,
         "sink": "text:p",
@@ -420,7 +420,7 @@
       "id": "9fa1cb10106af820",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 45,
         "column": 76,
         "sink": "text:p",
@@ -440,7 +440,7 @@
       "id": "7e3e101ca9dcca77",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
+        "sourceSha256": "ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4",
         "line": 46,
         "column": 79,
         "sink": "text:a",
@@ -3471,6 +3471,7 @@
     }
   ],
   "sourceRevalidations": [
+    {"source":"app/access/index.html","previous":{"gitBlob":"1202fb2c57c0584a059a44b6345d829fa87e41ee","sha256":"5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b"},"current":{"gitBlob":"0ffa024c47fb099221bdacdb8049b1e0e8604e65","sha256":"ffb9fdca5deb5be0b4085c51745e4ccfd447b2ce92ef84f8c362c8c2b6b9b9f4"},"selectedCount":15,"scope":"Add shared favicon declarations in the head only. Exact inverse preserves all reviewed markup, source positions and UI text."},
     {"source":"app/access/access.js","previous":{"gitBlob":"4a34b7e202ddf888868e4bea3bf30d9ab5ad5dd5","sha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b"},"current":{"gitBlob":"0e04b5a6b03a1222e37c74844378e6140e2d68dc","sha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249"},"selectedCount":6,"scope":"Redemption distinguishes an explicit invalid link from an unconfirmed outcome. The page cache key changes only; fixed UI copy and token boundaries were reviewed.","mappedIds":[["026ffc2719b489a0","6c3cf006d2a9a0f1"],["fa6704b631cc4d02","b87991b64d45f7d3"],["4440c4df763bf680","6952d846ade9c31c"],["62a6ec5ee9617c01","1e857026bdb789af"],["08f467fc0f87dc5f","9f28c69b2488a791"],["27d0aecbb92e9329","d29913012a2bf72a"]]},
     {"source":"app/access/index.html","previous":{"gitBlob":"cf6eb2022ed3f47ad54a15b624c7f8489fa43e05","sha256":"65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701"},"current":{"gitBlob":"1202fb2c57c0584a059a44b6345d829fa87e41ee","sha256":"5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b"},"selectedCount":15,"scope":"Redemption distinguishes an explicit invalid link from an unconfirmed outcome. The page cache key changes only; fixed UI copy and token boundaries were reviewed.","mappedIds":[["c4e91fdb9f8072e8","c4e91fdb9f8072e8"],["727ad39e5ab4a76f","727ad39e5ab4a76f"],["a0196fdae598b55e","a0196fdae598b55e"],["817e8baf3822e0a1","817e8baf3822e0a1"],["40e14d369bcd0cc4","40e14d369bcd0cc4"],["1df748b1fe674c8c","1df748b1fe674c8c"],["aa27a2f3eeb9df5e","aa27a2f3eeb9df5e"],["5143df91c1b29266","5143df91c1b29266"],["1f7db2973a385a44","1f7db2973a385a44"],["b02f475574d6b8ad","b02f475574d6b8ad"],["6e05c0bb9bb8e87f","6e05c0bb9bb8e87f"],["4ffefe7f65b7aeda","4ffefe7f65b7aeda"],["c928e4cab28b51b7","c928e4cab28b51b7"],["9fa1cb10106af820","9fa1cb10106af820"],["7e3e101ca9dcca77","7e3e101ca9dcca77"]]},
     {"source":"app/landing/landing.js","previous":{"gitBlob":"db49ad7886889eb235e0e9b0f77686529dc87b88","sha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d"},"current":{"gitBlob":"4a020604d44eee13556afa35113ec83d47fc834c","sha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f"},"selectedCount":10,"scope":"Only the feature title receives a polite live region. Existing text, locations and reviewed dispositions remain unchanged."},
