@@ -1,4 +1,5 @@
 {
+  "carouselTargetCacheRefresh": {"scope": "Only the carousel stylesheet cache key changed. Exact inverse replacement reproduces the previous source; all 65 reviewed occurrences retain their positions, copy and ownership.", "sources": [{"path": "app/config/index.html", "previous": {"gitBlob": "92d43197bd10c394404aff5653a6c7cee5b428eb", "sha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29"}, "current": {"gitBlob": "556b357e891881eedd15a70eb68d11ae6a70187f", "sha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145"}}]},
   "sceneFocusCacheRefresh": {"scope":"Stylesheet cache identity only; reviewed occurrence identities unchanged.","sources":[{"path":"app/config/index.html","previous":{"gitBlob":"90a999613518fde1f2fd54b8035d4029ae3cc79f","sha256":"268beb7a158b6d5c56552520d308dbfaa93264e103aa6f1b3d5e504b7c66efc1"},"current":{"gitBlob":"92d43197bd10c394404aff5653a6c7cee5b428eb","sha256":"c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29"}}]},
   "moduleCardScopeRefresh": {"scope":"Only stylesheet cache identity changed; reviewed occurrence identities remain unchanged.","sources":[{"path":"app/config/index.html","previous":{"gitBlob":"da07906325162cb3b51199b4232cd41148d8cf65","sha256":"e52c27ebc5b7b984af788225f3cf9487029994ba708d577764edf91e6c350259"},"current":{"gitBlob":"90a999613518fde1f2fd54b8035d4029ae3cc79f","sha256":"268beb7a158b6d5c56552520d308dbfaa93264e103aa6f1b3d5e504b7c66efc1"}}]},
   "principalBundleRefresh": {"scope":"The access manager bundle cache key changes for principal-session handling. Reviewed markup and text occurrences remain unchanged.","path":"app/access/manage.html","previous":{"gitBlob":"1ffc34c6c5ec59d2c60dbc3b7e1340cd8bb59a2f","sha256":"880c214147042c63f79696b5914ba07cc734b177c81c63fa8ef2dcccbbf60c94"},"current":{"gitBlob":"5938b681d34e081c9de883431bcd45d2dd620ff5","sha256":"b4bcfe6d645c24f96c4c233004a3c61ddc3ebaecd3becf3d5476daae38b68237"}},
@@ -70,7 +71,7 @@
       "gitBlob": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
       "sha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"
     },
-    "app/config/index.html": {"gitBlob":"92d43197bd10c394404aff5653a6c7cee5b428eb","sha256":"c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29"},
+    "app/config/index.html": {"gitBlob":"556b357e891881eedd15a70eb68d11ae6a70187f","sha256":"669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145"},
     "app/core/image-fallback.js": {
       "gitBlob": "eb53b795b08d1d4ba613e737b6693bbc30287a09",
       "sha256": "58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43"
@@ -1389,7 +1390,7 @@
       "id": "946cdaee2a2cdeac",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 20,
         "column": 5,
         "sink": "meta:description",
@@ -1409,7 +1410,7 @@
       "id": "74408301be7ae582",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 24,
         "column": 12,
         "sink": "text:title",
@@ -1429,7 +1430,7 @@
       "id": "9d663e3db8de55c1",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 54,
         "column": 41,
         "sink": "text:h1",
@@ -1449,7 +1450,7 @@
       "id": "f54d957b0d57a950",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 55,
         "column": 97,
         "sink": "text:p",
@@ -1469,7 +1470,7 @@
       "id": "98179b45d24f407c",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 60,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1489,7 +1490,7 @@
       "id": "2154c5da986226f6",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 61,
         "column": 38,
         "sink": "text:span",
@@ -1509,7 +1510,7 @@
       "id": "650759ade46d5f71",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 62,
         "column": 92,
         "sink": "text:span",
@@ -1529,7 +1530,7 @@
       "id": "69313a5b7a7ca498",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 64,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1549,7 +1550,7 @@
       "id": "a8698879e2f95eb6",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 64,
         "column": 11,
         "sink": "attribute:aria-controls",
@@ -1569,7 +1570,7 @@
       "id": "5c12baa1e23e97cb",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 65,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1589,7 +1590,7 @@
       "id": "acfee075bd630752",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 76,
         "column": 99,
         "sink": "text:p",
@@ -1609,7 +1610,7 @@
       "id": "6866f78fbda41c6c",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 80,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -1629,7 +1630,7 @@
       "id": "3060327ed792dc9e",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 81,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -1649,7 +1650,7 @@
       "id": "bbf3d1d9cd20bc4d",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 82,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1669,7 +1670,7 @@
       "id": "05061c946eefcc84",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 82,
         "column": 11,
         "sink": "attribute:title",
@@ -1689,7 +1690,7 @@
       "id": "21be9c1d5bb2386f",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 82,
         "column": 266,
         "sink": "text:button",
@@ -1709,7 +1710,7 @@
       "id": "8ea37a517afd089e",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 83,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1729,7 +1730,7 @@
       "id": "cd6f37f23372720c",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 83,
         "column": 11,
         "sink": "attribute:title",
@@ -1749,7 +1750,7 @@
       "id": "d4388c3d2848b65b",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 83,
         "column": 298,
         "sink": "text:button",
@@ -1769,7 +1770,7 @@
       "id": "fbe53cb807d95204",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 84,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1789,7 +1790,7 @@
       "id": "73d9ed7283c4db20",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 84,
         "column": 11,
         "sink": "attribute:title",
@@ -1809,7 +1810,7 @@
       "id": "1e06fe1f04700cda",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 84,
         "column": 274,
         "sink": "text:button",
@@ -1829,7 +1830,7 @@
       "id": "6ed4a21ee0fb6e7c",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 88,
         "column": 11,
         "sink": "attribute:alt",
@@ -1849,7 +1850,7 @@
       "id": "e32a4d0aa56df408",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 99,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1869,7 +1870,7 @@
       "id": "46236e8a5596ed49",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 103,
         "column": 73,
         "sink": "text:span",
@@ -1889,7 +1890,7 @@
       "id": "eb5d27117cde542b",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 104,
         "column": 103,
         "sink": "text:span",
@@ -1909,7 +1910,7 @@
       "id": "17df91f8ce1fa1ad",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 105,
         "column": 113,
         "sink": "text:span",
@@ -1929,7 +1930,7 @@
       "id": "18b47c82dcbab577",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 112,
         "column": 39,
         "sink": "text:strong",
@@ -1949,7 +1950,7 @@
       "id": "5544e7b73c6d6aee",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 112,
         "column": 49,
         "sink": "text:p",
@@ -1969,7 +1970,7 @@
       "id": "744ba04b3d95b723",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 112,
         "column": 75,
         "sink": "text:span",
@@ -1989,7 +1990,7 @@
       "id": "2733fcdee77a5994",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 112,
         "column": 113,
         "sink": "text:span",
@@ -2009,7 +2010,7 @@
       "id": "75eb03ebc9a9e4a9",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 114,
         "column": 86,
         "sink": "text:p",
@@ -2029,7 +2030,7 @@
       "id": "6ce65b4081f9ab3b",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 121,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -2049,7 +2050,7 @@
       "id": "b1adfbf473a796f9",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 122,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -2069,7 +2070,7 @@
       "id": "82ea5ca2d076107a",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 122,
         "column": 137,
         "sink": "text:button",
@@ -2089,7 +2090,7 @@
       "id": "0a96037cfd136bd9",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 125,
         "column": 9,
         "sink": "attribute:aria-labelledby",
@@ -2109,7 +2110,7 @@
       "id": "53b95a8bceb20031",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 128,
         "column": 104,
         "sink": "text:h2",
@@ -2129,7 +2130,7 @@
       "id": "49b0a2bd8281b341",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 129,
         "column": 69,
         "sink": "text:p",
@@ -2149,7 +2150,7 @@
       "id": "45021e89c0c1e8c3",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 134,
         "column": 13,
         "sink": "attribute:aria-label",
@@ -2169,7 +2170,7 @@
       "id": "0093336311c04ee3",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 136,
         "column": 75,
         "sink": "text:strong",
@@ -2189,7 +2190,7 @@
       "id": "4fd1989cad629426",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 137,
         "column": 70,
         "sink": "text:p",
@@ -2209,7 +2210,7 @@
       "id": "d8f6fde234206278",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 139,
         "column": 15,
         "sink": "attribute:aria-label",
@@ -2229,7 +2230,7 @@
       "id": "b9ee161a3a96ed19",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 141,
         "column": 13,
         "sink": "attribute:aria-label",
@@ -2249,7 +2250,7 @@
       "id": "6d5cd4c3e48723c3",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 147,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -2269,7 +2270,7 @@
       "id": "9423b23a15bed56c",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 149,
         "column": 11,
         "sink": "attribute:aria-labelledby",
@@ -2289,7 +2290,7 @@
       "id": "480ab66a76985903",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 151,
         "column": 40,
         "sink": "text:span",
@@ -2309,7 +2310,7 @@
       "id": "001f8fbd43b771e9",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 154,
         "column": 72,
         "sink": "text:p",
@@ -2329,7 +2330,7 @@
       "id": "ff809889df7d6430",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 168,
         "column": 108,
         "sink": "text:p",
@@ -2349,7 +2350,7 @@
       "id": "d988b9fb7fab2a3f",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 174,
         "column": 11,
         "sink": "attribute:aria-labelledby",
@@ -2369,7 +2370,7 @@
       "id": "e39f527a02301a80",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 175,
         "column": 164,
         "sink": "text:p",
@@ -2389,7 +2390,7 @@
       "id": "a08dcd9d45a45693",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 184,
         "column": 19,
         "sink": "attribute:for",
@@ -2409,7 +2410,7 @@
       "id": "f4b24d0514ff362e",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 186,
         "column": 61,
         "sink": "text:strong",
@@ -2429,7 +2430,7 @@
       "id": "c681500876d3d88a",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 186,
         "column": 124,
         "sink": "text:small",
@@ -2449,7 +2450,7 @@
       "id": "f2d937179f0a394d",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 195,
         "column": 9,
         "sink": "attribute:aria-labelledby",
@@ -2469,7 +2470,7 @@
       "id": "fecc8f8de44210f7",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 197,
         "column": 38,
         "sink": "text:span",
@@ -2489,7 +2490,7 @@
       "id": "e30b396415a69377",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 198,
         "column": 109,
         "sink": "text:h2",
@@ -2509,7 +2510,7 @@
       "id": "1ec1d207bfd37f20",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 198,
         "column": 177,
         "sink": "text:p",
@@ -2529,7 +2530,7 @@
       "id": "bf8321fc9d97ad81",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 202,
         "column": 15,
         "sink": "attribute:for",
@@ -2549,7 +2550,7 @@
       "id": "bc3f49b8ad45ebba",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 204,
         "column": 57,
         "sink": "text:strong",
@@ -2569,7 +2570,7 @@
       "id": "95e1329f6a25b367",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 204,
         "column": 124,
         "sink": "text:small",
@@ -2589,7 +2590,7 @@
       "id": "bf5eb5dba0b2bb25",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 211,
         "column": 9,
         "sink": "attribute:aria-labelledby",
@@ -2609,7 +2610,7 @@
       "id": "4791c91963753367",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 213,
         "column": 38,
         "sink": "text:span",
@@ -2629,7 +2630,7 @@
       "id": "3a5dc58eebb5fe6f",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 214,
         "column": 107,
         "sink": "text:h2",
@@ -2649,7 +2650,7 @@
       "id": "e7debbf9381fd3d4",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 214,
         "column": 180,
         "sink": "text:p",
@@ -2669,7 +2670,7 @@
       "id": "5bc05a32dd4d43aa",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
+        "sourceSha256": "669c5520afe44a71e93cc74b1a808abcf5b2e10f00250a9f73d25385b2538145",
         "line": 225,
         "column": 84,
         "sink": "text:button",
