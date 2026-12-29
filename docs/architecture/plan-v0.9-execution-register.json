@@ -568,7 +568,7 @@
           "sha": "4a7fd2aeb8eb750014d3c9dd287db073f544ad39",
           "detail": "Refreshed the active VIS-002C pin and public-contrast workflow blobs in the ARC matrix. The committed matrix test passed all nine cases, including exact Git tree pin verification. Full ARC consumer coverage and hosted approval remain separate."
         }
-      ],
+  ],
       "nextAction": "Preservar os pins e a validação dos consumidores reais. Continuar apenas os vínculos e provas hospedadas ainda pendentes."
     },
     {
@@ -2769,8 +2769,7 @@
           "source": "VIS-002C #1535 and selective development scope/trigger package",
           "sha": "4a7fd2aeb8eb750014d3c9dd287db073f544ad39",
           "detail": "VIS-002C scope guard was selectively promoted to main by #1535 at b9413338b02d83a1513e2b9d3ad7a3601880fd77. This development package aligns the readback and fixes two existing audit trigger closures. No runtime code was promoted; other divergent workflow families remain to classify."
-        }
-      ],
+        }],
       "nextAction": "Preservar a classificação de navegação, acesso, retenção e readiness. Continuar classificando os demais workflows e testes divergentes por contrato e risco."
     },
     {
