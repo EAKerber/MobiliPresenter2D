@@ -18,7 +18,9 @@ const requiredCSS = [
   "app/viewer/viewer.css", "app/styles.css", "app/admin/admin.css"
 ];
 
-function gitBlobSha(text) {
+// Git may check out LF-pinned text as CRLF on Windows. Hash its canonical text.
+export function gitTextBlobSha(text) {
+  text=text.replace(/\r\n/g,"\n");
   const hash=createHash("sha1");
   hash.update("blob "+Buffer.byteLength(text,"utf8")+"\0");
   hash.update(text,"utf8");
@@ -39,8 +41,8 @@ export async function verifyReferencePin() {
   assert.deepEqual(pin.product.componentMappingsApproved,[]);
   const css=await readText(pin.distribution.css.path);
   const manifestText=await readText(pin.distribution.manifest.path);
-  assert.equal(gitBlobSha(css),pin.distribution.css.gitBlob,"CSS differs from DS-published bytes");
-  assert.equal(gitBlobSha(manifestText),pin.distribution.manifest.gitBlob,"manifest differs from DS-published bytes");
+  assert.equal(gitTextBlobSha(css),pin.distribution.css.gitBlob,"CSS differs from DS-published bytes");
+  assert.equal(gitTextBlobSha(manifestText),pin.distribution.manifest.gitBlob,"manifest differs from DS-published bytes");
   const manifest=JSON.parse(manifestText);
   assert.equal(manifest.version,pin.designSystem.exportVersion);
   assert.equal(manifest.source.gitBlobSha,pin.designSystem.decisionGitBlob);

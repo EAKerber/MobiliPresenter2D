@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { verifyReferencePin } from "../scripts/verify-design-system-reference-pin.mjs";
+import { gitTextBlobSha, verifyReferencePin } from "../scripts/verify-design-system-reference-pin.mjs";
 
 test("P-TOKEN-01B vendor pin is intact, known-source and excluded from runtime", async () => {
   const result=await verifyReferencePin();
@@ -41,4 +41,11 @@ test("archived 22 Oct literal observation is immutable historical evidence, not 
     historicCommit:audit.sourceCommit,historicLiteralMatches:54,
     currentLiteralMatches,changedFiles,scope:"informational; no CSS activation"
   }));
+});
+
+test("pinned text tolerates checkout CRLF but rejects content changes", () => {
+  const lf="first\nsecond\n";
+  assert.equal(gitTextBlobSha(lf),gitTextBlobSha("first\r\nsecond\r\n"));
+  assert.notEqual(gitTextBlobSha(lf),gitTextBlobSha("first\r\nchanged\r\n"));
+  assert.notEqual(gitTextBlobSha(lf),gitTextBlobSha("first\rsecond\n"));
 });

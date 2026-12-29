@@ -9,6 +9,7 @@ import {projectPages} from "../scripts/compile-primary-pages.mjs";
 // The historical ARC03/03B staging prototype was superseded by a published
 // authoritative ARC03C compiler. Retain its unique negative-security tests
 // without reintroducing an experimental compiler or mutating the live app.
+const normalizeNewlines=value=>value.replace(/\r\n/g,"\n");
 const SLOT="<!-- ARC03_PRIMARY_HEADER -->";
 const ROUTES="architecture/fragments/primary-header.routes.json";
 const SOURCE_PATHS=[
@@ -55,7 +56,7 @@ test("current ARC03C renders the same single-current NAV004 header and preserves
   assert.equal(r.pages.length,4);
   for(let i=0;i<config.routes.length;i++){
     const {html,output}=r.pages[i],route=config.routes[i];
-    assert.equal(html,readFileSync(output,"utf8"),"generated markup must be byte-identical to checked-in page");
+    assert.equal(html,normalizeNewlines(readFileSync(output,"utf8")),"generated markup must match canonical checked-in page");
     const fragments=[...html.matchAll(/<header class="site-header(?:\s[^"]*)?">[\s\S]*?<\/header>/g)];
     assert.equal(fragments.length,1);
     const header=fragments[0][0];
