@@ -9046,12 +9046,12 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1531",
@@ -9266,9 +9266,11 @@
           "detail": "A chave de cache do gerenciador de acesso foi atualizada. A valida\u00e7\u00e3o ARC-13 preserva o texto revisado da p\u00e1gina."
         },
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1541", "sha": "73dbb23a9c9c61bbb7923c25bc5d4e48d465caa7", "detail": "The existing ARC-13 gate now runs 11 catalog and consumer contracts on main, including menu and fullscreen state transitions. Local Chromium checked theme and video. This does not establish complete localization coverage or human assistive approval."},
-        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1543", "sha": "12d8e6e29c54417419f02c8a16e4bb895410a039", "detail": "Fifteen residual localization consumer contracts pass locally against main. The stable ARC-13 gate executes them. Full consumer coverage and human review remain separate."}
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1543", "sha": "12d8e6e29c54417419f02c8a16e4bb895410a039", "detail": "Fifteen residual localization consumer contracts pass locally against main. The stable ARC-13 gate executes them. Full consumer coverage and human review remain separate."},
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52523345772", "sha": "12d8e6e29c54417419f02c8a16e4bb895410a039", "detail": "Main ARC-13 gate passed the migrated catalog, DOM/accessibility consumer contracts and residual localization checks."},
+        {"source": "tools/arc13/ui-copy-contract.test.mjs; tests/ui-copy-consumer-contract.test.cjs; tests/arc13-residual-consumers.test.cjs; tests/configurator-copy-contract.test.cjs", "sha": "bdffb4228b3aad5be707cab28e58f7df01544bc3", "detail": "All 62 tests passed locally on both exact destination trees (main 4aebf6e024c9d6c613d7a03fae193619b4266dbd). Catalog validation covered 80 parameterized keys and 18 reviewed dynamic lookup sites, with consumer, state, accessible-name and authored-data checks. Human assistive approval remains a separate TST-021 obligation."}
       ],
-      "nextAction": "Preservar os contratos de localização e o fluxo de recuperação do Viewer. Revisar os demais consumidores dinâmicos e a promoção seletiva."
+      "nextAction": "Maintain the catalog and consumer contracts with future localization changes. Human assistive review remains tracked separately under TST-021."
     },
     {
       "order": 108,
