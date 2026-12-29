@@ -391,3 +391,34 @@ test("MD-001 active crosswalk binds issue consumers, candidate targets and immut
   assert.equal(new Set(product.branches.map(branch => branch.name)).size, product.branches.length);
   assert.equal(product.treeDelta.mainOnly + product.treeDelta.different + product.treeDelta.identical > 0, true);
 });
+
+test("Each ARC decision has bounded implementation, legacy and open-obligation dispositions", () => {
+  const review = matrix.decisionCoverageReview;
+  assert.deepEqual(review.map(row => row.id), matrix.entries.map(entry => entry.id));
+  const known = new Set(matrix.criticalAssertionGroups.map(group => group.id));
+  for (const entry of matrix.entries) {
+    for (const kind of ["consumerObligations", "obligationSlices", "responsibilitySlices", "lifecycleSlices"]) {
+      for (const slice of entry[kind] || []) known.add(slice.id);
+    }
+  }
+  const direct = {
+    "pin-integrity": ["tests/design-system-reference-pin.test.mjs", "assert.equal(result.productActivated,false)"],
+    "package-closeout": [".github/PULL_REQUEST_TEMPLATE.md", "rollback"],
+    "workflow-reachability": ["tests/ci/workflow-inventory.test.mjs", "executed public contract tests trigger their owning workflows"]
+  };
+  for (const row of review) {
+    assert.ok(["partial", "unknown", "complete", "candidate", "experimental", "not_started", "not_applicable"].includes(row.classification));
+    assert.ok(row.legacyDisposition.trim() && row.openObligation.trim(), row.id);
+    assert.ok(row.evidence.length && new Set(row.evidence).size === row.evidence.length, row.id);
+    for (const reference of row.evidence) {
+      if (known.has(reference)) continue;
+      assert.ok(direct[reference], row.id + ": " + reference);
+      const [path, anchor] = direct[reference];
+      const pinned = matrix.entries.some(entry => ["sources", "consumers", "tests", "workflows"]
+        .some(kind => entry[kind].some(item => item.path === path)));
+      assert.ok(pinned, path + " is pinned");
+      assert.ok(readFileSync(new URL("../" + path, import.meta.url), "utf8").includes(anchor), reference);
+    }
+  }
+  assert.equal(review.find(row => row.id === "ARC-09").classification, "unknown");
+});

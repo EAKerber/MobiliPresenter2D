@@ -677,6 +677,190 @@
     "canonicalPlanIdsChanged": false,
     "detail": "ARC-01 consumer rows and one ARC-11 end-to-end path are evidence slices only; the canonical 125-ID denominator is unchanged."
   },
+  "decisionCoverageReview": [
+    {
+      "id": "ARC-01",
+      "classification": "partial",
+      "evidence": [
+        "ARC-01-configurator",
+        "ARC-01-viewer"
+      ],
+      "legacyDisposition": "Configurator and Viewer use separate scene adapters; preserve their distinct runtime ownership.",
+      "openObligation": "Unobserved consumers remain outside this bounded review."
+    },
+    {
+      "id": "ARC-02",
+      "classification": "partial",
+      "evidence": [
+        "CSS-FOCUS",
+        "CSS-PAINT"
+      ],
+      "legacyDisposition": "The existing focus alias remains a scoped Product rule; no new global DS token is approved.",
+      "openObligation": "Exact-head computed fallback and all other token families require their own proof."
+    },
+    {
+      "id": "ARC-03",
+      "classification": "partial",
+      "evidence": [
+        "ARC-03-01",
+        "ARC-03-02",
+        "ARC-03-03",
+        "ARC-03-04",
+        "PAGE-AUTHORITY"
+      ],
+      "legacyDisposition": "Authored public structure and generated output have separate ownership; retain the compiler path.",
+      "openObligation": "The mapped public routes do not establish authority for private runtime pages."
+    },
+    {
+      "id": "ARC-04",
+      "classification": "partial",
+      "evidence": [
+        "PAGE-AUTHORITY",
+        "NAV-FULLSCREEN"
+      ],
+      "legacyDisposition": "Public header differential checks protect the three routes; intentional media changes have separate geometry checks.",
+      "openObligation": "Whole-site visual equivalence and a current exact-head browser run remain unproven."
+    },
+    {
+      "id": "ARC-05",
+      "classification": "partial",
+      "evidence": [
+        "ARC-05-layers",
+        "ARC-05-interaction",
+        "ARC-05-finish"
+      ],
+      "legacyDisposition": "Scene component methods retain layer, interaction and finish owners with separate consumers.",
+      "openObligation": "Unreviewed component responsibilities remain outside the selected method slices."
+    },
+    {
+      "id": "ARC-06",
+      "classification": "partial",
+      "evidence": [
+        "ARC-06-viewer-scene",
+        "ARC-06-public-header",
+        "ARC-06-private-navigation",
+        "ARC-06-theme"
+      ],
+      "legacyDisposition": "Preserve each listener lifetime and its scoped teardown; do not combine private navigation with public header state.",
+      "openObligation": "Other lifetimes require their own attach, detach and interruption assertions."
+    },
+    {
+      "id": "ARC-07",
+      "classification": "partial",
+      "evidence": [
+        "PAGE-AUTHORITY",
+        "SCENE-ERROR",
+        "BUYER-BOUNDARY"
+      ],
+      "legacyDisposition": "Static public shells are compiled; Viewer scene adapters own rendering and Buyer endpoint owns its private projection.",
+      "openObligation": "Configurator pricing and persistence require a distinct runtime owner audit; static compilation does not establish either."
+    },
+    {
+      "id": "ARC-08",
+      "classification": "partial",
+      "evidence": [
+        "CSS-FOCUS",
+        "CSS-PAINT"
+      ],
+      "legacyDisposition": "Shared theme focus rules have bounded CSSOM evidence; scene and public styles retain property ownership.",
+      "openObligation": "Full co-load, competing selectors and inherited variables remain unproven for other families."
+    },
+    {
+      "id": "ARC-09",
+      "classification": "unknown",
+      "evidence": [
+        "COPY-KEYS",
+        "COPY-DATA",
+        "COPY-FALLBACK"
+      ],
+      "legacyDisposition": "UI copy keys and literal authored product data have distinct owners; preserve authored values and scoped fallback.",
+      "openObligation": "The plan has no independent ARC-09 assignment. Exhaustive localization coverage is unverified."
+    },
+    {
+      "id": "ARC-10",
+      "classification": "partial",
+      "evidence": [
+        "ARC-10-01",
+        "ARC-10-02",
+        "ARC-10-03",
+        "ARC-10-04"
+      ],
+      "legacyDisposition": "Public route fragments retain authored structure and generated page ownership.",
+      "openObligation": "Private runtime templates remain distinct and are not covered by public route slices."
+    },
+    {
+      "id": "ARC-11",
+      "classification": "partial",
+      "evidence": [
+        "ARC-11-admin-v5-viewer-price",
+        "PRICE-WIRE",
+        "PRICE-FALLBACK"
+      ],
+      "legacyDisposition": "Public projection omits private pricing; Viewer validates the authorized price wire and fails closed.",
+      "openObligation": "Hosted price publication and real grants require separate evidence."
+    },
+    {
+      "id": "ARC-12",
+      "classification": "partial",
+      "evidence": [
+        "ARC-12-admin-v5-save-readback",
+        "V5-SAVE",
+        "V5-RACE",
+        "V5-ERROR"
+      ],
+      "legacyDisposition": "Synthetic V5 save/readback preserves visibility and rejects stale writes; retain legacy recovery with compare-and-set.",
+      "openObligation": "Synthetic persistence does not prove hosted Identity or Blob behavior."
+    },
+    {
+      "id": "ARC-13",
+      "classification": "partial",
+      "evidence": [
+        "ARC-13-01",
+        "ARC-13-02",
+        "ARC-13-03",
+        "ARC-13-04",
+        "ARC-13-05",
+        "ARC-13-06",
+        "ARC-13-07",
+        "ARC-13-08",
+        "ARC-13-09",
+        "COPY-KEYS"
+      ],
+      "legacyDisposition": "Reviewed UI text families use catalog contracts while authored domain values remain literal.",
+      "openObligation": "The bounded slices do not establish an exhaustive inventory of UI strings."
+    },
+    {
+      "id": "ARC-14",
+      "classification": "partial",
+      "evidence": [
+        "pin-integrity"
+      ],
+      "legacyDisposition": "The versioned VIS-002 context pin is verified by the Product reference-pin test; reference palettes remain inactive.",
+      "openObligation": "A new token needs an approved source and real consumers; the existing pin does not authorize global activation."
+    },
+    {
+      "id": "ARC-15",
+      "classification": "partial",
+      "evidence": [
+        "BUYER-BOUNDARY",
+        "AUTH-REDEEM",
+        "CSS-PAINT",
+        "ASSET-ALPHA"
+      ],
+      "legacyDisposition": "Select synthetic authorization, browser paint and raster checks by distinct risks; retain their specialized fixtures.",
+      "openObligation": "Hosted identity and real-device proof remain distinct; workflow inventory coverage is incomplete."
+    },
+    {
+      "id": "ARC-16",
+      "classification": "partial",
+      "evidence": [
+        "package-closeout",
+        "workflow-reachability"
+      ],
+      "legacyDisposition": "The existing PR template owns package closeout; merged-branch cleanup uses its own identity checks.",
+      "openObligation": "Each new package still needs its own contract, owner, rollback and destination readback."
+    }
+  ],
   "entries": [
     {
       "id": "ARC-01",
