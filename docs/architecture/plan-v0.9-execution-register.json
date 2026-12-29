@@ -2246,7 +2246,8 @@
           "sha": "4a7fd2aeb8eb750014d3c9dd287db073f544ad39",
           "detail": "The public contrast semantic and VIS-002 context-audit workflows now watch the lifecycle validator and their trigger-test helper on their existing events. Seven local tests passed, including the new filter regression. Other workflow families remain open."
         },
-        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1545", "sha": "975d0d5fe2799eb170c4348ac708066427c9e910", "detail": "The stable authorization gate now watches the protected access endpoints and fixture inputs and runs the composed access, local Buyer fixture and Configurator diagnostics. Existing ownership and security tests remain. Other critical workflow families remain open."}
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1545", "sha": "975d0d5fe2799eb170c4348ac708066427c9e910", "detail": "The stable authorization gate now watches the protected access endpoints and fixture inputs and runs the composed access, local Buyer fixture and Configurator diagnostics. Existing ownership and security tests remain. Other critical workflow families remain open."},
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1548", "sha": "b0bedca337b6b5f287b9c6dad8ea89665ffdc314", "detail": "Buyer and Viewer gates now execute shared V5 and configuration contracts with relevant input filters. Offline migration checks and 51 local tests passed. Other critical workflow families remain under review."}
       ],
       "nextAction": "Preservar a cobertura transitiva dos endpoints protegidos, do roteamento público e da navegação. Revisar os demais workflows críticos ainda divergentes."
     },
