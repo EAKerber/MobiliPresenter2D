@@ -45,6 +45,15 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   }
 
   await openCurrentRuntime();
+  const masks = await page.locator('#viewer').evaluate(stage => [...stage.querySelectorAll('.finish-layer, .structure-layer')].map(element => {
+    const css = getComputedStyle(element);
+    return {kind: element.classList.contains('finish-layer') ? 'finish' : 'structure', image: css.maskImage, position: css.maskPosition, repeat: css.maskRepeat, size: css.maskSize, mode: css.maskMode};
+  }));
+  for (const kind of ['finish', 'structure']) assert(masks.some(mask => mask.kind === kind), 'Configurator renders ' + kind + ' masks');
+  for (const mask of masks) {
+    assert(mask.image && mask.image !== 'none', 'Configurator mask image');
+    assert.deepEqual([mask.position, mask.repeat, mask.size, mask.mode], ['50% 50%', 'no-repeat', 'contain', 'alpha']);
+  }
   await requirePublishedV5(page, process.env.CI_EXPECT_PUBLISHED_V5 === "1");
 
   const settle = () => page.waitForTimeout(350);

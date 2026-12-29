@@ -7,7 +7,9 @@ const require=createRequire(import.meta.url);
 const {project}=require("../app/core/public-module-projection.js");
 const catalog=require("../app/data/catalog-data.js");
 const scene=require("../app/data/scene-data.js");
-const ORIGIN="http://127.0.0.1:8123", artifact="artifacts/viewer-secondary-header";
+const ORIGIN=process.env.M2D_PUBLIC_LOOPBACK_URL||"http://127.0.0.1:8123", artifact="artifacts/viewer-secondary-header";
+const originUrl=new URL(ORIGIN);
+assert(originUrl.protocol==="http:"&&["127.0.0.1","localhost","[::1]"].includes(originUrl.hostname)&&originUrl.pathname==="/","Viewer browser target must be loopback");
 const publishReview=process.env.PUBLISH_REVIEW==="true";
 const widths=[320,390,486,768,1366],themes=["light","dark"];
 await mkdir(artifact,{recursive:true});
@@ -74,6 +76,12 @@ for(const engine of [chromium,webkit]){
    assert.equal(r?.status(),200);
    await page.waitForSelector("[data-ui-theme-toggle]");
    await page.locator("#block-details .detail-grid h3").nth(1).waitFor({state:"visible",timeout:12000});
+   const masks=await page.locator("#sceneStage").evaluate(stage=>[...stage.querySelectorAll(".finish-layer, .structure-layer")].map(element=>{
+    const css=getComputedStyle(element);return {kind:element.classList.contains("finish-layer")?"finish":"structure",image:css.maskImage,position:css.maskPosition,repeat:css.maskRepeat,size:css.maskSize,mode:css.maskMode};
+   }));
+   for(const kind of ["finish","structure"])assert(masks.some(mask=>mask.kind===kind),"Viewer renders "+kind+" masks");
+   for(const mask of masks){assert(mask.image&&mask.image!=="none","Viewer mask image");
+    assert.deepEqual([mask.position,mask.repeat,mask.size,mask.mode],["50% 50%","no-repeat","contain","alpha"]);}
    await page.evaluate(async()=>{await document.fonts?.ready;});
    const detailHeadingState=await page.evaluate(()=>({
      rendered:[...document.querySelectorAll("#block-details .detail-grid h3")].map(node=>node.textContent),

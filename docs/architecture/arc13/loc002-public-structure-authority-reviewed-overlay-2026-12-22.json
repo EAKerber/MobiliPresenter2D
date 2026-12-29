@@ -19,7 +19,7 @@
     "generator": "tools/arc13/scan-ui-inventory.py",
     "validationPolicy": "Match exact occurrence identity and pinned source. Other occurrences remain unreviewed."
   },
-  "pinnedSources": {"app/about/index.html":{"gitBlob":"e33c3c8753e1b086ddfdefcf679842bd2595c469","sha256":"427793ec469899d9173dec763a353ac38d98fc87eab68fccdcb764cb9fae2181"},"app/how-it-works/index.html":{"gitBlob":"db47e7de9279a4626527910e80acae062ddb831a","sha256":"d3aed214015b9f724135ce0afa3df684e02459aea8a42063d354cd5e434ecd48"},"app/index.html":{"gitBlob":"cbb0380238f5273a90b435ed4f8afc34205c2ee7","sha256":"08ce3a0d0a7e9d578292b53faa754370d27718a5bf55cc0ec9d8213b5139bdc0"},"app/viewer/index.html":{"gitBlob":"b4322098aedbf56577f830eaa2c241e652dd7a40","sha256":"b286ec239070bbe0ec8153bd581634732c624a3a2fa752182f25d2c79170e5ea"}},
+  "pinnedSources": {"app/about/index.html":{"gitBlob":"e33c3c8753e1b086ddfdefcf679842bd2595c469","sha256":"427793ec469899d9173dec763a353ac38d98fc87eab68fccdcb764cb9fae2181"},"app/how-it-works/index.html":{"gitBlob":"db47e7de9279a4626527910e80acae062ddb831a","sha256":"d3aed214015b9f724135ce0afa3df684e02459aea8a42063d354cd5e434ecd48"},"app/index.html":{"gitBlob":"cbb0380238f5273a90b435ed4f8afc34205c2ee7","sha256":"08ce3a0d0a7e9d578292b53faa754370d27718a5bf55cc0ec9d8213b5139bdc0"},"app/viewer/index.html":{"gitBlob":"9663205544c59e53eb333c7ddda38b1666920e87","sha256":"6f5a6aa0d035d9c22a64ab326c7beb4c95cbc6eea752b873c16072150df9bf79"}},
   "taxonomy": [
     "decorative-symbol",
     "editorial-seo",
@@ -1918,7 +1918,7 @@
       "id": "7577644e133d8018",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "b286ec239070bbe0ec8153bd581634732c624a3a2fa752182f25d2c79170e5ea",
+        "sourceSha256": "6f5a6aa0d035d9c22a64ab326c7beb4c95cbc6eea752b873c16072150df9bf79",
         "line": 27,
         "column": 7,
         "sink": "attribute:aria-controls",
