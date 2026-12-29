@@ -961,7 +961,7 @@ assert.equal(appJs.includes("grid.dataset.flowGroupGrid = stageId"), true, "norm
 assert.equal(appJs.includes("ambiguous-group-grid"), true, "multiple neutral group-grid hosts fail closed");
 assert.equal(/mountStageGroups\("(?:finishes|services|summary)"/.test(appJs), false, "generic core-stage dispatcher does not hardcode historical Finishes/Services/Summary ids");
 assert.equal(indexHtml.includes('data-flow-slot-item="summary"'), true, "Summary neutral slot declares summary item affinity");
-assert.equal(indexHtml.includes('data-flow-section-heading-class="sr-only"'), true, "Summary semantic heading remains accessible without duplicate visible copy");
+assert.equal(indexHtml.includes('data-flow-section-heading-class="visually-hidden"'), true, "Summary semantic heading remains accessible without duplicate visible copy");
 assert.equal((indexHtml.match(/id="summaryContent"/g) || []).length, 1, "Summary domain content host remains unique");
 assert.equal(appJs.includes("validateSingleSectionStageBinding"), false, "Summary special-case single-section binding helper is retired");
 assert.equal(appJs.includes("flowSectionHeadingClass"), true, "section shell builder supports a generic optional heading class hook");
@@ -1054,7 +1054,7 @@ assert.ok(adminHtml.includes("admin/admin.bundle.js?v=admin-publication-feedback
 assert.ok(adminHtml.includes("/core/ui-copy.js?v=admin-initial-label-name-v1"), "Admin catalog cache includes pricing fallback and selector prefixes");
 const styleRevision = indexHtml.match(/styles\.css\?v=([^"]+)/)?.[1];
 assert.equal(styleRevision === runtimeScriptRevisions[0] ||
-  (runtimeScriptRevisions[0] === "runtime-v58" && styleRevision === "runtime-v59-nav-contrast-1&amp;module-scope=1&amp;scene-focus=1"),
+  (runtimeScriptRevisions[0] === "runtime-v58" && styleRevision === "runtime-v59-nav-contrast-1&amp;module-scope=1&amp;scene-focus=1&amp;carousel-target=1&amp;hidden-utility=1"),
   true, "styles share the runtime revision or the scoped dark-gold CSS revision");
 assert.equal(appJs.includes("setModuleSelection"), false);
 assert.equal(appJs.includes("refreshMobileSceneDock"), true);

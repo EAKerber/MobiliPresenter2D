@@ -28,7 +28,7 @@
         window.CasaModulesLayoutProfiles.profileForWidth(window.innerWidth);
     </script>
     <link rel="stylesheet" href="/core/scene-component.css?v=cmp014-scene-structure-v2" />
-    <link rel="stylesheet" href="styles.css?v=runtime-v59-nav-contrast-1&amp;module-scope=1&amp;scene-focus=1" />
+    <link rel="stylesheet" href="styles.css?v=runtime-v59-nav-contrast-1&amp;module-scope=1&amp;scene-focus=1&amp;carousel-target=1&amp;hidden-utility=1" />
     <style>
       .private-header--config .brand__logo--dark { display: none; }
       html[data-theme="dark"] .private-header--config .brand__logo--light { display: none; }
@@ -214,7 +214,7 @@
             <div><h2 id="summaryHeading" tabindex="-1" data-config-copy="configurator.shell.summaryTitle">Sua composição</h2><p data-config-copy="configurator.shell.summaryIntro">Revise antes de solicitar a proposta.</p></div>
           </header>
           <div class="flow-group-grid" data-flow-group-grid data-flow-group-class="flow-group-shell">
-            <div data-flow-section-slot data-flow-section-class="summary-flow-section" data-flow-section-heading-class="sr-only" data-flow-slot-item="summary" data-render-component="action-list" hidden>
+            <div data-flow-section-slot data-flow-section-class="summary-flow-section" data-flow-section-heading-class="visually-hidden" data-flow-slot-item="summary" data-render-component="action-list" hidden>
               <div id="summaryContent"></div>
             </div>
           </div>
@@ -224,7 +224,7 @@
           <p class="configuration-value" id="configurationValue" aria-live="polite"></p>
           <button id="nextStepButton" class="button button--primary" type="button">Continuar para acabamentos →</button>
         </footer>
-        <p class="sr-only" id="configurationAnnouncement" aria-live="polite"></p>
+        <p class="visually-hidden" id="configurationAnnouncement" aria-live="polite"></p>
       </aside>
     </main>
 
