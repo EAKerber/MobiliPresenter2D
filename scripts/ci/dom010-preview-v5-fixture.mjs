@@ -16,10 +16,6 @@ export const STORE = "configurator-settings";
 export const KEY = "published";
 export const MARKER_SCHEMA = "M2DDom010PreviewFixture/1";
 export const APPROVED_TARGETS = Object.freeze({
-  "codex/v09-viewer-recovery-20261227": Object.freeze({
-    reviewId: "1519",
-    siteId: "20c0dc08-2490-4418-8eec-b298c90cfcce"
-  }),
   "codex/cmp014-viewer-fallback-focus-20261227": Object.freeze({
     reviewId: "1383",
     siteId: "20c0dc08-2490-4418-8eec-b298c90cfcce"
