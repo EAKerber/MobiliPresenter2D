@@ -50,7 +50,7 @@ test("Viewer data errors link to the fixed localized startup alert", () => {
     const ref = item.failureFallbackRefs[0], sink = sinks.get(ref.sinkId);
     assert.ok(sink, item.id);
     assert.equal(ref.source, "app/viewer/viewer.js");
-    assert.equal(ref.line, 191);
+    assert.equal(ref.line, 209);
     assert.match(ref.expression, /viewerCopy\("unavailable"/);
     assert.equal(sink.source, ref.source);
     assert.equal(sink.line, ref.line);
@@ -67,7 +67,7 @@ test("Viewer startup adapter errors link to the startup alert only where proven"
   for (const item of linked) {
     assert.equal(item.failureFallbackRefs.length, 1);
     assert.equal(item.failureFallbackRefs[0].source, "app/viewer/viewer.js");
-    assert.equal(item.failureFallbackRefs[0].line, 191);
+    assert.equal(item.failureFallbackRefs[0].line, 209);
     assert.ok(inventory.entries.some(sink => sink.id === item.failureFallbackRefs[0].sinkId));
   }
   for (const line of [109, 197]) {
