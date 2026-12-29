@@ -754,5 +754,13 @@
     "pullRequest": 1593,
     "run": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52627201489",
     "scope": "18 local Chromium tab-zoom cases and 24 local default-font cases. Hosted WebKit is a separate successful navigation gate; human visual and assistive approval remain open."
+  },
+  "publicationReadback": {
+    "pullRequest": 1595,
+    "mainSha": "ce158879a60ae9a63fa3bb255c1b77c112d59003",
+    "browserAssertionsBlobSha": "635d0714db9906bbf3f40f697466ca39545b2df3",
+    "deployId": "6b343ba68caa54d63e711bdf",
+    "context": "production",
+    "scope": "Selective promotion of the approved public font reflow and local browser checks. Visual approval covers three routes at 200/400% zoom and enlarged font; human assistive review remains separate."
   }
 }

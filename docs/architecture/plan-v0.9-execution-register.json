@@ -2317,7 +2317,12 @@
           "sha": "350bfe836bb1876ecc3ac37e5da041181296b363",
           "detail": "The existing reachability test now explicitly checks the shared scene CSS path in both Viewer events as well as the Stone app filter. The local selector suite passed 67 tests. Selection remains advisory."
         },
-        {"source":"tools/ci/tst-004-public-navigation-crosswalk.json; tests/ci/test-impact-selector.test.mjs","sha":"dc882ab7f0d8078b8d9d3caf966a895bfa588705","detail":"A #1593 acrescentou verificações locais Chromium de zoom real (18 casos) e fonte padrão ampliada (24 casos). O vínculo diferencia essas provas do WebKit hospedado. O gate da PR no SHA exato passou em https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52627201489."}
+        {"source":"tools/ci/tst-004-public-navigation-crosswalk.json; tests/ci/test-impact-selector.test.mjs","sha":"dc882ab7f0d8078b8d9d3caf966a895bfa588705","detail":"A #1593 acrescentou verificações locais Chromium de zoom real (18 casos) e fonte padrão ampliada (24 casos). O vínculo diferencia essas provas do WebKit hospedado. O gate da PR no SHA exato passou em https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52627201489."},
+        {
+          "source": "tools/ci/tst-004-public-navigation-crosswalk.json; Product PR #1595; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52632656153",
+          "sha": "ce158879a60ae9a63fa3bb255c1b77c112d59003",
+          "detail": "A promoção seletiva verificou o gate no SHA exato e publicou a correção. Os 24 cenários locais de fonte ampliada agora também verificam limites dos controles e abertura e fechamento do menu compacto. O recibo de produção é separado dos testes locais e da aprovação assistiva."
+        }
       ],
       "nextAction": "Preservar os gates e revisar os contratos divergentes de main por execução e consumidor. Manter provas hospedadas, de zoom/fonte locais e autenticação separadas."
     },
@@ -4452,9 +4457,14 @@
           "sha": "d6653487625c2c667332a316e8ba197ef6bac5dd",
           "detail": "PR #850 head d6653487625c2c667332a316e8ba197ef6bac5dd passed Development public NAV gate run 47013543696; the existing 124 behavioral scenarios passed in Chromium and WebKit. The added actual-Chromium-zoom receipt passed 18/18: 100%, 200%, and 400% across /, /about/, and /how-it-works/ in light/dark. At 200% the CSS viewport was 683px and at 400% 341px from a 1366px baseline; DPR tracked 1/2/4; no horizontal overflow, header, nav links, contact action, or theme control left the viewport. Advisory impact run 47013543686 passed. Static localhost only; no hosted data, Viewer or Production behavior tested."
         },
-        {"source":"Product PR #1593, prévia 6b3433793b403b8a25eca14b, aprovação visual explícita do usuário nesta conversa","sha":"dc882ab7f0d8078b8d9d3caf966a895bfa588705","detail":"O usuário aprovou leitura e controles nas três páginas públicas com zoom de 200%/400% e fonte ampliada. A validação local Chromium e o WebKit hospedado passaram para a #1593. A aprovação é restrita a esses estados visuais; não comprova revisão assistiva humana nem publicação em main."}
+        {"source":"Product PR #1593, prévia 6b3433793b403b8a25eca14b, aprovação visual explícita do usuário nesta conversa","sha":"dc882ab7f0d8078b8d9d3caf966a895bfa588705","detail":"O usuário aprovou leitura e controles nas três páginas públicas com zoom de 200%/400% e fonte ampliada. A validação local Chromium e o WebKit hospedado passaram para a #1593. A aprovação é restrita a esses estados visuais; não comprova revisão assistiva humana nem publicação em main."},
+        {
+          "source": "Product PR #1595; Netlify production 6b343ba68caa54d63e711bdf; https://casaemmodulos.casa",
+          "sha": "ce158879a60ae9a63fa3bb255c1b77c112d59003",
+          "detail": "A correção de fonte ampliada aprovada visualmente nas três páginas foi promovida seletivamente para main. O deploy de produção retornou ready com este commit. A higiene removeu a branch integrada com árvore idêntica. A revisão assistiva humana permanece separada."
+        }
       ],
-      "nextAction": "A leitura e os controles das três rotas foram aprovados visualmente pelo usuário em zoom 200%/400% e fonte ampliada na prévia da #1593. Promover seletivamente para main após validar o pacote no destino; conferir publicação e manter revisão assistiva separada."
+      "nextAction": "A correção visual está publicada em main. Preservar os testes de zoom e fonte; concluir a revisão assistiva humana e as demais condições do ID separadamente."
     },
     {
       "order": 55,

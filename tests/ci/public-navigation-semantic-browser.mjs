@@ -1178,6 +1178,29 @@ async function verifyPublicDefaultFontEnlargement(){
           assert.ok(layout.scroll<=layout.viewport+1,id+" no horizontal page overflow");
           assert.ok(layout.textBounds.length>0&&layout.textBounds.every(([left,right])=>
             left>=-1&&right<=layout.viewport+1),id+" title text remains in viewport");
+          const controls=await page.evaluate(()=>{
+            const header=document.querySelector(".site-header--public");
+            const visible=el=>!!el&&getComputedStyle(el).visibility!=="hidden"&&
+              getComputedStyle(el).display!=="none"&&el.getBoundingClientRect().width>0;
+            return [header?.querySelector("[data-ui-theme-toggle]"),
+              header?.querySelector("#menuToggle"),header?.querySelector(".header-cta")]
+              .filter(visible).map(el=>{const r=el.getBoundingClientRect();
+                return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};});
+          });
+          assert.ok(controls.length>=2,id+" header controls remain visible");
+          assert.ok(controls.every(r=>r.left>=-1&&r.right<=layout.viewport+1&&r.bottom>r.top),
+            id+" header controls remain in viewport");
+          const menu=page.locator("#menuToggle");
+          if(await menu.isVisible()){
+            await menu.click();
+            assert.equal(await menu.getAttribute("aria-expanded"),"true",id+" compact menu opens");
+            const nav=page.locator("#primaryNav");
+            assert.equal(await nav.isVisible(),true,id+" expanded navigation visible");
+            assert.equal(await nav.evaluate(el=>el.getBoundingClientRect().right<=document.documentElement.clientWidth+1),
+              true,id+" expanded navigation remains in viewport");
+            await menu.click();
+            assert.equal(await menu.getAttribute("aria-expanded"),"false",id+" compact menu closes");
+          }
           cases++;
         }
       }finally{await context.close();}
