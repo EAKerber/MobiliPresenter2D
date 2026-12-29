@@ -59,7 +59,7 @@ for (const file of shells) {
     file === "app/access/index.html" ? "loc006-access-confirmation-1" :
     file === "app/access/manage.html" ? "loc006-access-management-3" :
     file === "app/config/index.html" ? "dimension-handle-copy-1" :
-    file === "app/viewer/index.html" ? "public-editorial-1" :
+    file === "app/viewer/index.html" ? "viewer-recovery-copy-1" :
     file === "app/index.html" ? "home-environment-copy-1" :
     file === "app/how-it-works/index.html" ? "video-feedback-000" :
     file === "app/about/index.html" ? "public-editorial-1" : "shared-technical-copy-1";
