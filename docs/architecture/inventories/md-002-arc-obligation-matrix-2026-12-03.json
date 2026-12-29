@@ -227,7 +227,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+          "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
         },
         "commandToken": "viewer-price-v5-save.test.cjs"
       },
@@ -250,7 +250,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+          "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
         },
         "commandToken": "viewer-price-v5-save.test.cjs"
       },
@@ -319,7 +319,7 @@
       "trigger": {
         "workflow": {
             "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-            "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+            "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
           },
         "commandToken": "public-module-projection.test.cjs"
       },
@@ -342,7 +342,7 @@
       "trigger": {
         "workflow": {
             "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-            "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+            "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
           },
         "commandToken": "public-module-projection.test.cjs"
       },
@@ -365,7 +365,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+          "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
         },
         "commandToken": "viewer-price-wire-contract.test.cjs"
       },
@@ -388,7 +388,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+          "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
         },
         "commandToken": "viewer-price-wire-contract.test.cjs"
       },
@@ -457,7 +457,7 @@
       "trigger": {
         "workflow": {
             "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-            "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+            "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
           },
         "commandToken": "scene-adapters.test.mjs"
       },
@@ -480,7 +480,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+          "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
         },
         "commandToken": "viewer-base-price-browser-gate.mjs"
       },
@@ -936,7 +936,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+          "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
         }
       ],
       "state": "partial",
@@ -1367,7 +1367,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+          "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
         }
       ],
       "state": "partial",
@@ -1403,7 +1403,7 @@
           },
           "workflow": {
             "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-            "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+            "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
           },
           "additionalAssertion": {"path":"app/viewer/scene-adapters.test.mjs","blobSha":"46c1d6cdeada381cb4c2fae17b1b6ab12a23723d","anchor":"shared scene rendering accepts consumer geometry without rewriting the source scene"},
       "canonicalDenominator": false
@@ -1438,7 +1438,7 @@
           },
           "workflow": {
             "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-            "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+            "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
           },
           "canonicalDenominator": false
         },
@@ -1470,7 +1470,7 @@
           },
           "workflow": {
             "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-            "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+            "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
           },
           "canonicalDenominator": false
         }
@@ -1543,7 +1543,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+          "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
         },
         {
           "path": ".github/workflows/keyboard-browser.yml",
@@ -2157,7 +2157,7 @@
       "workflows": [
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+          "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
         },
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
@@ -2744,7 +2744,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+          "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
@@ -2814,7 +2814,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
+          "blobSha": "46575afc508eabd504924331d5a9fb85fee260aa"
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
@@ -3583,5 +3583,7 @@
   {"scope":"Fullscreen feedback selector and asynchronous browser assertion.","previousPins":{"tests/home-hero-phone-geometry-browser.cjs":"389b45221a45c023583fa77b88d0bc47b18a082f"},"currentPins":{"tests/home-hero-phone-geometry-browser.cjs":"cf2e0a75b728e28af6a9b1d5ca0bd9b76cb36bcb"},"validation":"Local Chromium geometry and fullscreen cases passed; exact-head gates required."},
     {"scope":"Viewer wire test source reachability and development workflow filters; impact map points to the executable gate.","previousPins":{"tests/ci/viewer-price-wire-contract.test.cjs":"5e7a05af723c994e5d323626aec9386c340bef6e",".github/workflows/development-viewer-price-gate.yml":"83425307d97dc8a5dffc76caade44cc7adc26c71","tools/ci/test-impact-bundles.json":"21e7806723733ddfd37138a49c28a655837bf99b"},"currentPins":{"tests/ci/viewer-price-wire-contract.test.cjs":"7229e992b12ad9cc50baccc9dff7d8d6694d1429",".github/workflows/development-viewer-price-gate.yml":"64ddb18170fb4b9067014583a1aba89c9d2e6359","tools/ci/test-impact-bundles.json":"f32dd952a2acd8a77e005c6a9047b33fba50c807"},"sourceCommit":"a778c6957dd6c0688753f67bcea432cd9c003356","validation":"76 local wire, price-trigger and impact-selector tests passed. Exact-head CI required."},
     {"scope":"Reuse the existing shared visually-hidden utility for Configurator headings and live announcements.","previousPins":{"app/config/index.html":"556b357e891881eedd15a70eb68d11ae6a70187f","app/styles.css":"fa70b7ead16eea84de64cfdf9bb4788e7c56a60f","app/tools/test-core.js":"0707f86823a484a4179cdba98b304d06596d0a6a","tests/flow-layout-browser.cjs":"3490bcc67d56a991a3e9b8b2149754b5cc082c9d","tests/ui-theme-contract.cjs":"111e1a50eee9b0e3105160a4453614eaf6b23c5d"},"currentPins":{"app/config/index.html":"8b47db1d221bf5e44ed678c1918a309cbcf02d2e","app/styles.css":"0620315dfa24b0dff9c7bcb18c8cb024f9d47491","app/tools/test-core.js":"ac3cfd3676b4e2a2ee51fcb057f3132ada31a507","tests/flow-layout-browser.cjs":"2964460aef13ebe6052e36ecd7d411a20d6b343f","tests/ui-theme-contract.cjs":"d361b84f30ad36a15929ff2085881f3fe089ce69"},"sourceCommit":"9dd358f28801042fed0138f34022fc4e850c5b9a","validation":"Local Chromium and WebKit passed three widths in both themes. Static theme, core and copy contracts passed. Hosted gates and human assistive review remain separate."},
-    {"scope":"Remove superseded light-copy declarations while retaining the pinned VIS-002C consumers.","previousPins":{"app/landing/landing.css":"84e4d0a8840fe80d83c6c1e984407fce8657d8ef"},"currentPins":{"app/landing/landing.css":"86b26dcefe5ff5c7cd0aeac7cfa2d833624a0b00"},"sourceCommit":"8cf6e6a5bd2fab252d1665e47ba757ac1d2c9e75","validation":"Local Chromium and WebKit passed 24 route, theme and width cases; pin verifier passed. Exact-head gates remain required."}]
+    {"scope":"Remove superseded light-copy declarations while retaining the pinned VIS-002C consumers.","previousPins":{"app/landing/landing.css":"84e4d0a8840fe80d83c6c1e984407fce8657d8ef"},"currentPins":{"app/landing/landing.css":"86b26dcefe5ff5c7cd0aeac7cfa2d833624a0b00"},"sourceCommit":"8cf6e6a5bd2fab252d1665e47ba757ac1d2c9e75","validation":"Local Chromium and WebKit passed 24 route, theme and width cases; pin verifier passed. Exact-head gates remain required."},
+    {"scope":"Watch shared scene CSS in the Viewer price/focus gate on PR and push; preserve prior execution receipts.","previousPins":{".github/workflows/viewer-base-price-contract-gate.yml":"a670c9f929f487131aa002b172cf089e2b555436"},"currentPins":{".github/workflows/viewer-base-price-contract-gate.yml":"46575afc508eabd504924331d5a9fb85fee260aa"},"sourceCommit":"03e653163ba798e6e445bec50a001869b80fdc35","validation":"Trigger contract failed before the workflow fix and passed after it. Browser gate remains required on exact head."}
+  ]
 }
