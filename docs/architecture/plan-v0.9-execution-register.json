@@ -5356,12 +5356,12 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {"source": "tests/test_visual_evidence_retention.py", "sha": "e0e526449a0b2ccf75b3b37b87b9a431474e0d5d", "detail": "CSS module crops, accordion and Viewer NAV005 PNGs now require explicit visual review; pixel comparisons still run in memory. Reports remain available, with bounded retention. No human visual approval inferred."},
         {"source": "tests/test_visual_evidence_retention.py", "sha": "710fb4eef2520b3a5e320a6527bdbe4f768d6237", "detail": "Scoped CSS and accordion workflows retain structured reports for 7 days; image uploads require explicit manual visual review and expire after 3 days. Browser assertions remain unchanged. Global visual approval remains open."},
@@ -5461,9 +5461,10 @@
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52414398585; tests/how-accordion-grid-browser-gate.mjs", "sha": "fd440c5cb628d799ecdd406777d7a644238f83af", "detail": "A captura historica do acordeao usa origem e largura controladas, sem tolerancia de pixels. Oito combinacoes passaram na execucao 52414398585; imagens continuam opt-in. A aprovacao visual humana permanece separada."},
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1539", "sha": "f9191823e1cd10fba7fe541e3c776c4f1f1c4a32", "detail": "Main limits full variant image uploads to explicit review with three-day retention. PR #1538 at 81d7e479e04a40b6757588aa07b2b7eaf2366b78 also made mobile glass captures opt-in while preserving all 256 model cases and four browser states. Local browser and render receipts and exact-head gates passed; human approval remains separate."},
         {"source": "Product PR #1550; tests/ci/admin-visual-evidence-contract.test.cjs; .github/workflows/admin-hierarchy-browser.yml", "sha": "e32667878856fc959021359ce22b1935d18d6751", "detail": "Admin now watches the shared visual helper and receipt tests. Full review images expire after 3 days, compact receipts after 14. Main #1550 passed the native V5 browser and skipped full-image upload."},
-        {"source": "Product PR #1552; tests/ci/browser-setup-contract.test.cjs", "sha": "4aebf6e024c9d6c613d7a03fae193619b4266dbd", "detail": "Main masks optional Flow, Stone and summary screenshots; mobile already used the shared mask. Four exact-head browser gates passed. Development uses the shared helper or direct masking; local consumer guards cover both forms."}
+        {"source": "Product PR #1552; tests/ci/browser-setup-contract.test.cjs", "sha": "4aebf6e024c9d6c613d7a03fae193619b4266dbd", "detail": "Main masks optional Flow, Stone and summary screenshots; mobile already used the shared mask. Four exact-head browser gates passed. Development uses the shared helper or direct masking; local consumer guards cover both forms."},
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1555", "sha": "78a749689dac63aa7ab83a8af011ffc62f3e05dd", "detail": "Main browser gates passed on exact head abaf216818e83f5b56a54cf34af1298f358fa62a. Mobile, Stone and Summary opt-in captures use contextual masked review receipts; CSS crops require the existing review switch. Flow already records state, viewport, theme and contract. Development retains its additional behavioral assertions. Local retention tests passed (9). No approved golden or human visual approval was changed."}
       ],
-      "nextAction": "Aplicar a política aos consumidores visuais restantes sem contexto reproduzível. Preservar referências aprovadas e separar revisão visual de execução."
+      "nextAction": "Maintain opt-in contextual visual evidence and bounded retention. Human visual and assistive approval remain separate."
     },
     {
       "order": 71,
