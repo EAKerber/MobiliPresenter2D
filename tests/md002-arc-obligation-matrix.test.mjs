@@ -3,7 +3,41 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { parseEvents } from "../tools/ci/build-workflow-inventory.mjs";
+import { matchesGlob } from "node:path";
+import { parseEvents, parseJobs } from "../tools/ci/build-workflow-inventory.mjs";
+
+function matchesPath(path, pattern) {
+  return pattern.includes("*") ? matchesGlob(path, pattern) : path === pattern;
+}
+
+function watchesPath(event, path) {
+  let watched = event.paths === null;
+  for (const pattern of event.paths || []) {
+    const negative = pattern.startsWith("!");
+    if (matchesPath(path, negative ? pattern.slice(1) : pattern)) watched = !negative;
+  }
+  return watched && !(event.pathIgnores || []).some(pattern => matchesPath(path, pattern));
+}
+
+function executesToken(jobs, token) {
+  return jobs.some(job => !job.if && job.steps.some(step => !step.if && step.run &&
+    step.run.split(/\r?\n/).some(line => {
+      const words = line.trim().split(/\s+/);
+      const executable = words[0] === "node" && words[1] !== "--check" ||
+        words[0] === "python" && words[1] === "-m" && words[2] === "unittest";
+      return executable && words.slice(1).some(word => word === token || word.endsWith("/" + token));
+    })));
+}
+
+test("Critical gate reachability rejects mentions and excluded inputs", () => {
+  const event = { paths: ["tests/**", "!tests/private/**"], pathIgnores: null };
+  assert.ok(watchesPath(event, "tests/public/example.cjs"));
+  assert.ok(!watchesPath(event, "tests/private/example.cjs"));
+  assert.ok(!executesToken([{ steps: [{ run: "echo example.cjs" }] }], "example.cjs"));
+  assert.ok(!executesToken([{ steps: [{ run: "node --check example.cjs" }] }], "example.cjs"));
+  assert.ok(!executesToken([{ if: "false", steps: [{ run: "node example.cjs" }] }], "example.cjs"));
+  assert.ok(executesToken([{ steps: [{ run: "node --test tests/example.cjs" }] }], "example.cjs"));
+});
 
 const matrix = JSON.parse(readFileSync(
   new URL("../docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json", import.meta.url),
@@ -95,8 +129,18 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
     const source = readFileSync(new URL("../" + group.source.path, import.meta.url), "utf8");
     const workflow = readFileSync(new URL("../" + group.trigger.workflow.path, import.meta.url), "utf8");
     assert.ok(source.includes(group.assertion), `${group.id}: assertion anchor exists`);
-    const commandLines = workflow.split(/\r?\n/).filter(line => !/^\s*-\s*["']/.test(line));
-    assert.ok(commandLines.some(line => line.includes(group.trigger.commandToken)), `${group.id}: workflow references the test`);
+    const events = parseEvents(workflow).events;
+    const pr = events.find(event => event.name === "pull_request");
+    if (group.trigger.mode === "manual-only") {
+      assert.ok(!pr && !events.some(event => event.name === "push"), `${group.id}: manual gate is not automatic`);
+      assert.ok(events.some(event => event.name === "workflow_dispatch"), `${group.id}: manual dispatch exists`);
+    } else {
+      assert.ok(pr && watchesPath(pr, group.source.path), `${group.id}: PR watches the test source`);
+    }
+    const push = events.find(event => event.name === "push");
+    if (push) assert.ok(watchesPath(push, group.source.path), `${group.id}: push watches the test source`);
+    assert.ok(executesToken(parseJobs(workflow).jobs, group.trigger.commandToken),
+      `${group.id}: an unconditional job executes the test`);
   }
 
   for (const [path, expectedBlob] of pins) {

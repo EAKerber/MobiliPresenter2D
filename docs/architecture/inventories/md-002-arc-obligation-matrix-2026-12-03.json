@@ -524,6 +524,7 @@
       "fixture": "Isolated filesystem fixtures",
       "evidenceLevel": "E2",
       "trigger": {
+        "mode": "manual-only",
         "workflow": {
           "path": ".github/workflows/arc03c-static-page-build-gate.yml",
           "blobSha": "8a85e9bcc6336b3e0e9a1f3b0f0e2fa1a11316cd"
