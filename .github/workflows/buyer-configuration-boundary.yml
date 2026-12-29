@@ -30,6 +30,17 @@ on:
       - 'tests/buyer-configuration-endpoint.test.mjs'
       - 'tests/core-configuration-boundaries.test.cjs'
       - 'tests/http-bounded-body.test.mjs'
+      - 'netlify/functions/access-redeem.mjs'
+      - 'netlify/functions/access-session-status.mjs'
+      - 'tests/ci/cp-public-session-contract.test.mjs'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
+      - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/local-buyer-config-server-contract.test.mjs'
+      - 'tests/ci/config-target-preflight.cjs'
+      - 'tests/ci/config-target-preflight.test.cjs'
+      - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/stop-local-v5-browser.sh'
+      - 'tests/ci/assert-local-v5-url.cjs'
       - '.github/workflows/buyer-configuration-boundary.yml'
   push:
     branches: [main, development]
@@ -59,6 +70,17 @@ on:
       - 'tests/buyer-configuration-endpoint.test.mjs'
       - 'tests/core-configuration-boundaries.test.cjs'
       - 'tests/http-bounded-body.test.mjs'
+      - 'netlify/functions/access-redeem.mjs'
+      - 'netlify/functions/access-session-status.mjs'
+      - 'tests/ci/cp-public-session-contract.test.mjs'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
+      - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/local-buyer-config-server-contract.test.mjs'
+      - 'tests/ci/config-target-preflight.cjs'
+      - 'tests/ci/config-target-preflight.test.cjs'
+      - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/stop-local-v5-browser.sh'
+      - 'tests/ci/assert-local-v5-url.cjs'
       - '.github/workflows/buyer-configuration-boundary.yml'
 
 permissions:
@@ -101,5 +123,7 @@ jobs:
         run: node --test tests/admin-published-configuration-read.test.mjs
       - name: Verify Buyer endpoint authorization boundary
         run: node --test tests/buyer-configuration-endpoint.test.mjs
+      - name: Verify composed access and local Buyer fixture contracts
+        run: node --test tests/ci/cp-public-session-contract.test.mjs tests/ci/local-buyer-config-server-contract.test.mjs tests/ci/config-target-preflight.test.cjs
       - name: Verify temporary Buyer grant lifecycle
         run: node --test tests/access-buyer-grant-lifecycle.test.mjs
