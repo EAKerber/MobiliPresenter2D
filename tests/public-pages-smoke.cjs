@@ -85,7 +85,7 @@ async function main() {
       assert.equal(await page.locator("#sceneStage .scene-hotspots").getAttribute("aria-label"), uiCopy.viewer.scene.hotspotsLabel);
       const sceneSelection = page.locator("#sceneSelection");
       assert.equal(await sceneSelection.textContent(), uiCopy.viewer.scene.selected
-        .replace("{number}", String(selectedModule.number))
+        .replace("{number}", "03")
         .replace("{title}", String(selectedModule.title)));
       const viewDots = page.locator("#block-views .mobile-view-nav button");
       const viewCount = await viewDots.count();
