@@ -377,12 +377,14 @@
         "TST-009 configuration endpoint safety",
         "DOM-013",
         "DOM-011 Buyer V5 reproduction",
-        "TST-006 local Buyer fixture lifecycle"
+        "TST-006 local Buyer fixture lifecycle",
+        "TST-002/TST-004 Buyer carousel target and focus reachability"
       ],
       "consumer": [
         "Admin published configuration",
         "V5 normal save",
-        "Buyer configuration endpoint"
+        "Buyer configuration endpoint",
+        "Buyer module detail carousel"
       ],
       "risks": [
         "Admin-authored Buyer-facing copy is dropped, altered, or leaks private metadata in the projected DTO",
@@ -431,6 +433,7 @@
         "app/core/visibility.js",
         "app/app.js",
         "app/config/index.html",
+        "app/styles.css",
         "tests/buyer-v5-browser.cjs"
       ],
       "execution": [
@@ -467,7 +470,7 @@
           "commands": [
             "node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review"
           ],
-          "assertion": "Buyer published configuration rejects invalid data, keeps the workspace closed, and retries transient failures with focus restored after recovery."
+          "assertion": "Buyer published configuration rejects invalid data, keeps the workspace closed, and retries transient failures with focus restored after recovery. Module carousel targets remain separated and usable with keyboard, forced colors and reduced motion."
         }
       ]
     },
