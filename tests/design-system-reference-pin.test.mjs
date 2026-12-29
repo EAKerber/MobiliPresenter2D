@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { verifyReferencePin } from "../scripts/verify-design-system-reference-pin.mjs";
+import { execFileSync } from "node:child_process";
+import { gitTextBlobSha, verifyReferencePin } from "../scripts/verify-design-system-reference-pin.mjs";
 
 test("P-TOKEN-01B vendor pin is intact, known-source and excluded from runtime", async () => {
   const result=await verifyReferencePin();
@@ -41,4 +42,19 @@ test("archived 22 Oct literal observation is immutable historical evidence, not 
     historicCommit:audit.sourceCommit,historicLiteralMatches:54,
     currentLiteralMatches,changedFiles,scope:"informational; no CSS activation"
   }));
+});
+
+test("pinned text tolerates checkout CRLF but rejects content changes", () => {
+  const lf="first\nsecond\n";
+  assert.equal(gitTextBlobSha(lf),gitTextBlobSha("first\r\nsecond\r\n"));
+  assert.notEqual(gitTextBlobSha(lf),gitTextBlobSha("first\r\nchanged\r\n"));
+  assert.notEqual(gitTextBlobSha(lf),gitTextBlobSha("first\rsecond\n"));
+});
+
+test("committed reference files retain the exact published Git blobs", async () => {
+  const pin=JSON.parse(await readFile("design-system/pins/vis-002/v0.1.0/PIN.json","utf8"));
+  for (const item of [pin.distribution.css,pin.distribution.manifest]) {
+    const blob=execFileSync("git",["rev-parse",`HEAD:${item.path}`],{encoding:"utf8"}).trim();
+    assert.equal(blob,item.gitBlob,`${item.path}: committed bytes differ from the published pin`);
+  }
 });
