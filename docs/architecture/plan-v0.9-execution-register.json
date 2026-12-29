@@ -2777,7 +2777,9 @@
           "source": "VIS-002C #1535 and selective development scope/trigger package",
           "sha": "4a7fd2aeb8eb750014d3c9dd287db073f544ad39",
           "detail": "VIS-002C scope guard was selectively promoted to main by #1535 at b9413338b02d83a1513e2b9d3ad7a3601880fd77. This development package aligns the readback and fixes two existing audit trigger closures. No runtime code was promoted; other divergent workflow families remain to classify."
-        }],
+        },
+        {"source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md; netlify.toml; DOM-010 fixture scripts", "sha": "91de4934daf85d4ffcd226081d6828af7f56ceb3", "detail": "Classified preview-only plugin, build comparison, DS pin lifecycle and destination-specific hygiene. Preserve the separate production configuration. Remaining divergent test and workflow families still require review."}
+      ],
       "nextAction": "Preservar a classificação de navegação, acesso, retenção e readiness. Continuar classificando os demais workflows e testes divergentes por contrato e risco."
     },
     {
@@ -5458,7 +5460,8 @@
         {"source": "tests/test_visual_evidence_retention.py; tests/ci/visual-review.cjs; .github/workflows/admin-hierarchy-browser.yml", "sha": "777ab7a9b8ee14553af475b228dde62ef855e163", "detail": "Capturas opcionais de Admin e mobile usam máscara de campos sensíveis; a captura pública permanece no candidato hospedado. Imagens solicitadas expiram em três dias; relatórios estruturados permanecem separados. Oito testes locais de retenção passaram. A aprovação visual humana permanece independente."},
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52414398585; tests/how-accordion-grid-browser-gate.mjs", "sha": "fd440c5cb628d799ecdd406777d7a644238f83af", "detail": "A captura historica do acordeao usa origem e largura controladas, sem tolerancia de pixels. Oito combinacoes passaram na execucao 52414398585; imagens continuam opt-in. A aprovacao visual humana permanece separada."},
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1539", "sha": "f9191823e1cd10fba7fe541e3c776c4f1f1c4a32", "detail": "Main limits full variant image uploads to explicit review with three-day retention. PR #1538 at 81d7e479e04a40b6757588aa07b2b7eaf2366b78 also made mobile glass captures opt-in while preserving all 256 model cases and four browser states. Local browser and render receipts and exact-head gates passed; human approval remains separate."},
-        {"source": "Product PR #1550; tests/ci/admin-visual-evidence-contract.test.cjs; .github/workflows/admin-hierarchy-browser.yml", "sha": "e32667878856fc959021359ce22b1935d18d6751", "detail": "Admin now watches the shared visual helper and receipt tests. Full review images expire after 3 days, compact receipts after 14. Main #1550 passed the native V5 browser and skipped full-image upload."}
+        {"source": "Product PR #1550; tests/ci/admin-visual-evidence-contract.test.cjs; .github/workflows/admin-hierarchy-browser.yml", "sha": "e32667878856fc959021359ce22b1935d18d6751", "detail": "Admin now watches the shared visual helper and receipt tests. Full review images expire after 3 days, compact receipts after 14. Main #1550 passed the native V5 browser and skipped full-image upload."},
+        {"source": "Product PR #1552; tests/ci/browser-setup-contract.test.cjs", "sha": "4aebf6e024c9d6c613d7a03fae193619b4266dbd", "detail": "Main masks optional Flow, Stone and summary screenshots; mobile already used the shared mask. Four exact-head browser gates passed. Development uses the shared helper or direct masking; local consumer guards cover both forms."}
       ],
       "nextAction": "Aplicar a política aos consumidores visuais restantes sem contexto reproduzível. Preservar referências aprovadas e separar revisão visual de execução."
     },

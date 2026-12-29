@@ -142,3 +142,29 @@ test("mobile hero geometry checks both canonical page sources on push and pull r
   }
   assert.match(workflow, /run: node tests\/home-hero-phone-geometry-browser\.cjs /);
 });
+
+
+test("optional browser captures mask sensitive fields through the shared helper", () => {
+  const {sensitiveFields} = require("./visual-review.cjs");
+  const selector = sensitiveFields({locator: value => value});
+  for (const field of ['input[type="password"]', 'input[type="email"]', 'input[type="tel"]',
+    'input[autocomplete*="password" i]', 'textarea', '[contenteditable="true"]', '[data-sensitive]'])
+    assert.ok(selector.includes(field), field);
+  const helper = read("tests/ci/visual-review.cjs");
+  assert.match(helper, /mask: \[sensitive\]/);
+  for (const [script, workflow] of [
+    ["flow-layout-browser", "flow-layout-browser"], ["mobile-pip-main-browser", "mobile-browser"],
+    ["stone-browser", "stone-browser"], ["summary-pricing-browser", "summary-pricing-browser"]
+  ]) {
+    const source = read("tests/" + script + ".cjs");
+    const calls = source.match(/\.screenshot\([^\n]+/g) || [];
+    if (calls.length) {
+      for (const call of calls) assert.match(call, /mask: \[sensitiveFields\(/, script);
+    } else {
+      assert.match(source, /createVisualReview/, script);
+      assert.match(source, /captureReview\(/, script);
+    }
+    const yaml = read(".github/workflows/" + workflow + ".yml");
+    assert.equal(yaml.split("      - 'tests/ci/visual-review.cjs'").length - 1, 2, workflow);
+  }
+});
