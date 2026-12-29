@@ -799,3 +799,14 @@ for (const sheet of ["app/styles.css", "app/viewer/viewer.css"]) {
   assert.doesNotMatch(rule, /(?:border|background|font-size|font-weight):/, sheet + " does not duplicate tag skin");
 }
 console.log("DS-01 asset hashes, eight shells, catalog-backed theme labels, theme auto/explicit/sync and image switching: PASS");
+
+// Mask coordinates and structure geometry are shared; finish treatment remains contextual.
+const sharedMasks = read("app/core/scene-component.css");
+const maskCoordinates = sharedMasks.match(/\.finish-layer, \.structure-layer\s*\{([^}]+)\}/)?.[1] || "";
+for (const property of ["mask-position: center", "mask-repeat: no-repeat", "mask-size: contain", "mask-mode: alpha"]) {
+  assert.ok(maskCoordinates.includes(property), "shared mask coordinates own " + property);
+}
+for (const sheet of ["app/styles.css", "app/viewer/viewer.css"]) {
+  assert.doesNotMatch(read(sheet), /(?:-webkit-)?mask-image: var\(--(?:structure-)?mask-image\)/, sheet + " delegates scene masks");
+  assert.doesNotMatch(read(sheet), /\.structure-layer\s*\{/, sheet + " delegates structure geometry");
+}
