@@ -652,6 +652,66 @@
       "state": "Local Chromium and WebKit where fullscreen is supported verify keyboard entry and exit, visible exit inside the fullscreen element, aria-pressed and external exit synchronization. Chromium support is required.",
       "fixture": "Loopback public pages with external video requests blocked. No screen-reader or hosted fullscreen approval is inferred.",
       "owner": "TST-004 / TST-021 public video"
+    },
+    {
+      "assertionId": "public-browser-zoom",
+      "source": {
+        "file": "tests/ci/public-navigation-semantic-browser.mjs",
+        "test": null,
+        "anchors": [
+          "async function runActualBrowserZoomReceipt",
+          "M2D_PUBLIC_NAV_BROWSER_ZOOM_COMPLETE",
+          "chrome.tabs.setZoom(tab.id,factor)"
+        ]
+      },
+      "executionIds": [
+        "development-public-navigation",
+        "main-nav005-public-header"
+      ],
+      "contract": [
+        "CMP-004",
+        "TST-021",
+        "real browser tab zoom"
+      ],
+      "risk": "Zoom hides navigation controls or introduces horizontal overflow.",
+      "consumer": [
+        "Landing",
+        "Sobre",
+        "Como funciona"
+      ],
+      "state": "Chromium local, 100/200/400% tab zoom, three public routes and both themes.",
+      "fixture": "Loopback static app. These Chromium-specific checks are excluded from hosted WebKit; main execution requires promotion of the test version.",
+      "owner": "TST-004 / CMP-004"
+    },
+    {
+      "assertionId": "public-default-font",
+      "source": {
+        "file": "tests/ci/public-navigation-semantic-browser.mjs",
+        "test": null,
+        "anchors": [
+          "async function verifyPublicDefaultFontEnlargement",
+          "M2D_PUBLIC_DEFAULT_FONT_COMPLETE",
+          "--blink-settings=defaultFontSize=32"
+        ]
+      },
+      "executionIds": [
+        "development-public-navigation",
+        "main-nav005-public-header"
+      ],
+      "contract": [
+        "CMP-004",
+        "TST-021",
+        "browser default font enlargement"
+      ],
+      "risk": "Larger default text clips public headings or widens the page.",
+      "consumer": [
+        "Landing",
+        "Sobre",
+        "Como funciona"
+      ],
+      "state": "Chromium local, 32px default font, four widths, three public routes and both themes.",
+      "fixture": "Loopback static app. These Chromium-specific checks are excluded from hosted WebKit; main execution requires promotion of the test version.",
+      "owner": "TST-004 / CMP-004"
     }
   ],
   "adjacentIndependentGate": {
@@ -688,5 +748,11 @@
     "developmentSha": "c4f5849298387ec5cec1fd22a17840005a0bba38",
     "browserAssertionsBlobSha": "034d2764209a289f0214dd98e0aae6d4836d711e",
     "scope": "Exact development integration of public video fullscreen keyboard and exit checks; local browser only. The hosted WebKit navigation run remains a separate gate. No main promotion or assistive technology approval is implied."
+  },
+  "browserZoomAndFontReadback": {
+    "developmentSha": "dc882ab7f0d8078b8d9d3caf966a895bfa588705",
+    "pullRequest": 1593,
+    "run": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52627201489",
+    "scope": "18 local Chromium tab-zoom cases and 24 local default-font cases. Hosted WebKit is a separate successful navigation gate; human visual and assistive approval remain open."
   }
 }
