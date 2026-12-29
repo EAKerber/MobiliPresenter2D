@@ -4977,7 +4977,7 @@
       "evidence": [
         {
           "source": "app/core/private-navigation.js; tests/private-menu-logout-browser.cjs",
-          "sha": "470a3a8171f00ed446732f52e6cec16224a1518d4",
+          "sha": "fb70a9219a4d984d3f2366d79f5e2a909ad08d20",
           "detail": "A troca de identidade limpa a mensagem de sa\u00edda anterior e restaura status/polite. O navegador local verificou falha de sa\u00edda seguida de troca de conta nas tr\u00eas p\u00e1ginas privadas, preservando os testes de recupera\u00e7\u00e3o. A revis\u00e3o assistiva humana permanece pendente."
         },
         {
