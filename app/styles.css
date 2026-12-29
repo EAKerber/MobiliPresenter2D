@@ -394,7 +394,6 @@ html:not([data-theme="light"]) .flow-step:not(.is-active) { color: #c9c5be; }
 html:not([data-theme="light"]) .flow-step:not(.is-active) > span:first-child { color: var(--accent-strong); }
 .flow-step__label { display: inline-block; min-width: 0; max-width: calc(100% - 32px); overflow: hidden; vertical-align: middle; white-space: nowrap; text-overflow: ellipsis; }
 .flow-step.is-active { border-color: rgba(203, 188, 170, .7); background: rgba(203, 188, 170, .14); color: var(--text); }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
 .module-list { gap: 8px; }
 .module-list > .module-card {
