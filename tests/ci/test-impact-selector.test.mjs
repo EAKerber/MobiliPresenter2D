@@ -746,7 +746,7 @@ test('shared scene changes select the existing consumer browser gates', () => {
   const viewer = definition(readFileSync(path.join(root, viewerPath), 'utf8'), viewerPath, 'current-workflow-blob');
   for (const eventName of ['pull_request', 'push']) {
     const event = viewer.events.find(entry => entry.name === eventName);
-    for (const source of ['app/core/scene-component.js', 'app/core/scene-geometry.js'])
+    for (const source of ['app/core/scene-component.js', 'app/core/scene-component.css', 'app/core/scene-geometry.js'])
       assert(event?.paths.includes(source), 'Viewer must cover ' + source + ' on ' + eventName);
   }
   for (const execution of bundle.execution) {
@@ -1225,6 +1225,23 @@ test('TST-002 shared scene assertions reach the actual Viewer contract workflow'
     const body = source.slice(start, end < 0 ? undefined : end);
     for (const anchor of row.source.anchors) assert(body.includes(anchor), row.assertionId + ': ' + anchor);
     assert(row.contract.length && row.risk && row.consumer);
+  }
+  const browser = crosswalk.browserExecution;
+  const browserWorkflow = definition(readFileSync(path.join(root, browser.workflow), 'utf8'), browser.workflow, 'current-workflow-blob');
+  for (const name of browser.events) {
+    const event = browserWorkflow.events.find(candidate => candidate.name === name);
+    assert(event?.paths.includes('app/**'), 'shared scene CSS must trigger ' + name);
+    if (event.branches) assert.deepEqual([...event.branches], browser.branches);
+  }
+  const browserRoute = browserWorkflow.commands.find(candidate => candidate.command.includes(browser.command));
+  assert(browserRoute, 'shared scene browser proof must execute');
+  assert.equal(browserRoute.jobIf, null);
+  const browserSource = readFileSync(path.join(root, browser.source), 'utf8');
+  assert.equal(new Set(crosswalk.browserAssertions.map(row => row.assertionId)).size, crosswalk.browserAssertions.length);
+  assert(crosswalk.browserAssertions.length > 0);
+  for (const row of crosswalk.browserAssertions) {
+    assert(row.contract.length && row.consumers.length && row.risk);
+    for (const anchor of row.anchors) assert(browserSource.includes(anchor), row.assertionId + ': ' + anchor);
   }
 });
 
