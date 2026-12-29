@@ -4172,7 +4172,8 @@
             "sha": "42db88b0da710c34c3e4b2048368485c09187e96",
             "detail": "Os cartões editoriais e interativos agora limitam os seletores aos contêineres reais de cada consumidor. Cache e proveniência das páginas foram atualizados. O contrato de tema e os 13 testes ARC-03C passaram localmente; a validação de outros estados permanece aberta."
           },
-        {"source": "app/styles.css; tests/buyer-v5-browser.cjs; app/config/index.html", "sha": "ce6a4f9612ab12ee00006094eca38ef5ec92122c", "detail": "Configurator carousel indicators retain their compact visual shape inside 24px pointer targets. Local Chromium checked non-overlap at 320, 390 and 1366px, forced colors and reduced motion. Full assistive review and hosted publication remain separate."}
+        {"source": "app/styles.css; tests/buyer-v5-browser.cjs; app/config/index.html", "sha": "ce6a4f9612ab12ee00006094eca38ef5ec92122c", "detail": "Configurator carousel indicators retain their compact visual shape inside 24px pointer targets. Local Chromium checked non-overlap at 320, 390 and 1366px, forced colors and reduced motion. Full assistive review and hosted publication remain separate."},
+        {"source":"app/config/index.html; app/styles.css; tests/ui-theme-contract.cjs; tests/flow-layout-browser.cjs","sha":"9dd358f28801042fed0138f34022fc4e850c5b9a","detail":"A fam\u00edlia neutra reutiliza a classe visually-hidden j\u00e1 compartilhada por Admin e Configurador. Remove a regra local duplicada e preserva an\u00fancio polite, t\u00edtulo sem\u00e2ntico e aus\u00eancia de foco. Chromium e WebKit passaram em 320, 390 e 1366px nos dois temas. Homologa\u00e7\u00e3o assistiva humana permanece separada."}
       ],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
