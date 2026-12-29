@@ -42,15 +42,17 @@ async function captureRegion(page,locator){
  await page.waitForTimeout(40);
  const box=await locator.boundingBox();
  assert.ok(box&&box.width>0&&box.height>0,"screenshot target must have visible bounds");
- // Element screenshots round the crop to device pixels. The page above
- // this region can place it at a fractional Y in one revision, shifting
- // otherwise identical text and borders by one pixel. Align the test crop
- // without changing layout, and restore the element immediately afterwards.
+ // Capture each region at the same viewport origin and exact original
+ // width. Fractional page positions otherwise change glyph rasterization.
+ // Restore the original inline style before continuing functional checks.
  const originalStyle=await locator.evaluate(el=>{
    const original=el.getAttribute("style"),rect=el.getBoundingClientRect();
    if(getComputedStyle(el).position!=="static")throw new Error("comparison root must be statically positioned");
-   el.style.position="relative";el.style.top=(Math.round(rect.top)-rect.top)+"px";
-   el.style.left=(Math.round(rect.left)-rect.left)+"px";return original;
+   let parent=el.parentElement,background="transparent";
+   while(parent){const color=getComputedStyle(parent).backgroundColor;
+     if(color!=="rgba(0, 0, 0, 0)" && color!=="transparent"){background=color;break;}parent=parent.parentElement;}
+   el.style.position="fixed";el.style.top="0";el.style.left="0";el.style.width=rect.width+"px";
+   el.style.backgroundColor=background;el.style.zIndex="2147483647";return original;
  });
  function screenshot(){return locator.screenshot({animations:"disabled"});}
  try{return await screenshot();}
