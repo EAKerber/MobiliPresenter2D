@@ -482,6 +482,18 @@ test('TST-004 public navigation assertions resolve to exact reachable workflow r
   assert(browserSource.includes('if(HOSTED_WEBKIT || !requestedEngines.includes("chromium"))return;'));
   assert(browserSource.includes('The tabs.setZoom extension receipt is a separate local Chromium check'));
   assert.equal(publicNavigationCrosswalk.browserZoomAndFontReadback.pullRequest, 1593);
+  const publication = publicNavigationCrosswalk.publicationReadback;
+  assert.equal(publication.pullRequest, 1595);
+  assert.equal(publication.context, 'production');
+  assert.match(publication.deployId, /^[a-f0-9]{24}$/);
+  const publishedBlob = execFileSync('git', ['rev-parse',
+    publication.mainSha + ':tests/ci/public-navigation-semantic-browser.mjs'
+  ], {cwd: root, encoding: 'utf8'}).trim();
+  assert.equal(publishedBlob, publication.browserAssertionsBlobSha,
+    'the production readback pins the published browser assertions');
+  assert(browserSource.includes('header controls remain in viewport'));
+  assert(browserSource.includes('expanded navigation remains in viewport'));
+
   const fullscreen = publicNavigationCrosswalk.assertions.find((entry) => entry.assertionId === 'development-public-video-fullscreen');
   assert.deepEqual(fullscreen.executionIds, ['development-public-navigation']);
   assert.equal(fullscreen.source.file, 'tests/ci/public-navigation-semantic-browser.mjs');
