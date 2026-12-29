@@ -85,3 +85,19 @@ Run `node tests/ci/config-runtime-backdrop-capture.cjs <temporary.json.gz>` and 
 The existing Chromium paint runner now validates the disabled-dock policy after the V5 fixture is loaded and samples navigation under both policies. The local run covered 48 states, 368 text occurrences, and no sampled threshold failures. The lowest ratio was 4.59:1 in the first run and 4.89:1 on the committed-tree repeat. Default-policy samples included the dock; disabled-policy samples did not.
 
 Run `node tests/ci/config-painted-backdrop.cjs <temporary.json.gz>` with Playwright Chromium. The report is reproducible and may be discarded after review. Filtered, non-opaque, blended, obscured and untested states remain outside the measurement. Hosted behavior and human approval remain separate.
+
+
+## Current two-destination composition audit - 2026-12-29
+
+Product development 2510d90e7b9e4d03054254309ac2f7f56e3b3efb and main 78a749689dac63aa7ab83a8af011ffc62f3e05dd were tested locally. The development application tree is unchanged at audit commit fe447443963ecefca27a478acb7cfc04d8536717. Both runs used the same audit harness from that commit, including when run against the separate detached main checkout. No deployment or hosted identity was used.
+
+| Historical uncertainty | Current disposition |
+|---|---|
+| 72 flow-step records | Navigation owns the backdrop filter. Preserve active/inactive states and distinguish full DOM labels from the compact CSS-generated labels. The full audit samples the generated label paint as well as normal text. Composite parent records duplicate descendant text and are not additional independent paint obligations. |
+| 18 bottom-summary records | The estimate label, value and qualifier belong to the conditional dock. Default-policy paint is sampled; dock-disabled policy is checked separately and does not imply a visible dock. |
+| 6 next-step records | The action belongs to the dock when enabled. The four stage-specific actions are sampled where visible. No dock paint is inferred when disabled. |
+| 2 mobile scene repin records | The launcher is owned by navigation and appears only for applicable presentation policies and layouts. Sample it where visible; hidden states have no painted text obligation. |
+
+The historical 98 records are classified in css-01-uncertain-cases-2026-12-02.json. They include duplicate parent text and a local historical variant. They are not a count of current independent elements. The current full audit runs five widths (320, 390, 768, 1050, 1366), two themes, both dock policies, four stages and scroll positions. Each destination produced 240 candidate states and 2496 candidate occurrences, including 576 generated-label observations. The paint run sampled 160 states and 1664 text rectangles, 1344 navigation and 320 dock, including 384 generated-label samples. Both destinations had zero sampled threshold failures and a minimum of 4.59:1. Candidate and paint counts use different sampling rules and are not interchangeable.
+
+Run the existing scripts with `--full-audit` after the output path. The default CI gate remains the smaller 48-state paint run. The runner records its own Git blob and the checked-out source commit. Temporary raw captures were discarded after review. Sampling excludes obscured, blended, non-opaque and filtered text chains, arbitrary content and unsampled scroll positions. Rectangles use a 2-pixel backdrop grid with text fill hidden. This closes the localized uncertainty decomposition and sampled checks, with revalidation required when the relevant surface, content or policy changes. It does not establish universal WCAG compliance, hosted behavior or human approval. No runtime change to main is required for this audit.
