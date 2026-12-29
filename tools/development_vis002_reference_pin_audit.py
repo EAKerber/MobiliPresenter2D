@@ -20,16 +20,30 @@ SOURCE_FILES={
  "tests/design-system-computed-style-readonly-audit.mjs",
  "tests/design-system-reference-pin.test.mjs"
 }
-PINNED_FILES=SOURCE_FILES-{".github/workflows/p-token-01b-reference-pin-gate.yml",
- ".github/workflows/p-token-02a-css-readonly-browser.yml","tests/design-system-reference-pin.test.mjs"}
+# Documentation and executable audits evolve; immutable reference data stays pinned.
+EVOLVED_FILES={".github/workflows/p-token-01b-reference-pin-gate.yml",
+ ".github/workflows/p-token-02a-css-readonly-browser.yml","tests/design-system-reference-pin.test.mjs",
+ "scripts/verify-design-system-reference-pin.mjs",
+ "design-system/P_TOKEN_01B_PIN_AND_CONSUMER_AUDIT_2026-10-22.md",
+ "tests/design-system-computed-style-readonly-audit.mjs"}
+PINNED_FILES=SOURCE_FILES-EVOLVED_FILES
 def git(*args):
  p=subprocess.run(["git",*args],capture_output=True,text=True)
  if p.returncode:raise RuntimeError("GIT_FAILED "+" ".join(args)+" "+p.stderr[:400])
  return p.stdout.strip()
 def req(cond,message):
  if not cond:raise RuntimeError(message)
+def verify_main_lineage():
+ current=git("rev-parse","origin/main")
+ # MAIN is the immutable historical comparison base. A normal main advance is valid.
+ req(git("merge-base",MAIN,current)==MAIN,"MAIN_HISTORY_DIVERGED")
+ result=subprocess.run(["git","grep","-l","-F","-e","--ds-reference-","-e",
+   "design-system/pins/vis-002",current,"--","app"],capture_output=True,text=True)
+ req(result.returncode in (0,1),"MAIN_RUNTIME_SCAN_FAILED: "+result.stderr[:400])
+ req(result.returncode==1,"MAIN_REFERENCE_ACTIVATED: "+result.stdout[:400])
+ return current
 def audit():
- req(git("rev-parse","origin/main")==MAIN,"MAIN_PIN_CHANGED")
+ current_main=verify_main_lineage()
  req(git("cat-file","-t",OLD)=="commit","HISTORIC_DAG_NOT_FETCHED")
  base=git("merge-base",MAIN,OLD)
  changed=set(git("diff","--name-only",base,OLD).splitlines())
@@ -53,8 +67,8 @@ def audit():
  req("assert.equal(observed,54)" not in cur,
      "STALE_HISTORIC_CSS_COUNT_IMPOSED_ON_LIVE_APP")
  return {"schema":"M2DVis002ReferenceProvenance/0.1","status":"STATIC_REFERENCE_ONLY_PASS",
-         "historicSha":OLD,"historicalPaths":sorted(changed),
-         "copiedExact":copied,"replacedOldWorkflows":"single development-only read-only CI",
+         "historicSha":OLD,"historicalMain":MAIN,"currentMain":current_main,"historicalPaths":sorted(changed),
+         "copiedExact":copied,"evolvedFiles":sorted(EVOLVED_FILES),"replacedOldWorkflows":"single development-only read-only CI",
          "historicalLexicalCount":54,"currentLexicalCount":"remeasured in Node tests",
          "runtimeActivated":False,"limitation":"Does not approve CSS role mappings or publish VIS-002C"}
 if __name__=="__main__":print(json.dumps(audit(),ensure_ascii=False,indent=2))

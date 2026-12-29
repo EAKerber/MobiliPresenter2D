@@ -2291,6 +2291,11 @@
           "source": "scripts/verify-design-system-reference-pin.mjs; tests/arc03c-historical-prototype-guards.test.mjs; tests/design-system-reference-pin.test.mjs",
           "sha": "b0bded8603446b02cf3425866f818b411155230d",
           "detail": "A suíte local identificou dois falsos negativos causados por CRLF no checkout Windows. A comparação de páginas segue a normalização canônica já usada pelo compilador; o pin VIS-002 preserva o hash Git do texto canônico e rejeita conteúdo alterado. Os oito testes focados passaram. Nenhuma mudança de runtime ou autorização de ativação da paleta."
+        },
+        {
+          "source": "tools/development_vis002_reference_pin_audit.py; tests/test_development_vis002_reference_pin_audit.py; development-vis002-reference-pin.yml run 52589672238",
+          "sha": "98b5cc220a56835ca3e1880d9b5eb0ec119d8fd3",
+          "detail": "O gate pós-merge falhou porque exigia a main histórica imutável e igualdade de ferramentas já evoluídas. A auditoria preserva o ancestral histórico e os quatro arquivos de referência, verifica ausência de ativação na main atual e rejeita histórico divergente ou falha de leitura. Quatro testes locais e a auditoria real passaram. O navegador do gate permanece obrigatório no evento original."
         }
       ],
       "nextAction": "Preservar os gates e revisar os contratos divergentes de main por execu\u00e7\u00e3o e consumidor. Manter provas hospedadas e autentica\u00e7\u00e3o separadas."
