@@ -30,7 +30,14 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("createVisualReview(browser,output,process.env.M2D_CAPTURE_REVIEW===", glass)
         self.assertNotIn(".screenshot(", glass)
         mobile = (root / "tests/mobile-pip-main-browser.cjs").read_text(encoding="utf8")
-        self.assertEqual(mobile.count("mask: [sensitiveFields("), 2)
+        self.assertIn("createVisualReview(", mobile)
+        self.assertIn("captureReview(stackedPage,", mobile)
+        self.assertIn("captureReview(page,", mobile)
+        self.assertNotIn(".screenshot(", mobile)
+        helper = (root / "tests/ci/visual-review.cjs").read_text(encoding="utf8")
+        self.assertIn("mask: [sensitive]", helper)
+        css03 = (root / "tests/css-03-module-number-browser.cjs").read_text(encoding="utf8")
+        self.assertIn('process.env.M2D_CAPTURE_REVIEW === "1" && process.env.M2D_CSS03_SKIP_CROPS !== "1"', css03)
         automatic = workflow.split("- name: Save structured review results")[1].split("- name: Save mobile review")[0]
         review = workflow.split("- name: Save mobile review")[1].split("- name: Stop local")[0]
         self.assertIn("!/tmp/mobile-browser-review/**/*.png", automatic)

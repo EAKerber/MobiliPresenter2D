@@ -20,8 +20,16 @@ for (const [script, workflow] of [
   test(script + ' masks every optional screenshot and runs the privacy contract', () => {
     const source = read('tests/' + script + '.cjs');
     const calls = source.match(/\.screenshot\([^\n]+/g) || [];
-    assert.ok(calls.length, 'expected screenshot call');
-    for (const call of calls) assert.match(call, /mask: \[sensitiveFields\(/);
+    if (calls.length) {
+      for (const call of calls) assert.match(call, /mask: \[sensitiveFields\(/);
+    } else {
+      assert.match(source, /createVisualReview/);
+      assert.match(source, /captureReview\(/);
+      const helper = read('tests/ci/visual-review.cjs');
+      assert.match(helper, /mask: \[sensitive\]/);
+      assert.match(helper, /browserVersion: browser.version\(\)/);
+      assert.match(helper, /dataSource, sourceSha:/);
+    }
     const yaml = read('.github/workflows/' + workflow + '.yml');
     for (const input of ['tests/ci/visual-review.cjs', 'tests/ci/visual-capture-privacy.test.cjs'])
       assert.equal(yaml.split("      - '" + input + "'").length - 1, 2, input);
