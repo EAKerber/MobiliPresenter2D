@@ -353,7 +353,7 @@
       "id": "PRICE-WIRE",
       "source": {
         "path": "tests/ci/viewer-price-wire-contract.test.cjs",
-        "blobSha": "5e7a05af723c994e5d323626aec9386c340bef6e"
+        "blobSha": "7229e992b12ad9cc50baccc9dff7d8d6694d1429"
       },
       "assertion": "malformed or unauthorized price scalars fail closed",
       "contract": "Validate price scalar and permission",
@@ -376,7 +376,7 @@
       "id": "PRICE-FALLBACK",
       "source": {
         "path": "tests/ci/viewer-price-wire-contract.test.cjs",
-        "blobSha": "5e7a05af723c994e5d323626aec9386c340bef6e"
+        "blobSha": "7229e992b12ad9cc50baccc9dff7d8d6694d1429"
       },
       "assertion": "HTTP failure, network failure, unknown schema: no fallback to local catalog",
       "contract": "Public failure cannot reveal local data",
@@ -1339,7 +1339,7 @@
         },
         {
           "path": "tests/ci/viewer-price-wire-contract.test.cjs",
-          "blobSha": "5e7a05af723c994e5d323626aec9386c340bef6e"
+          "blobSha": "7229e992b12ad9cc50baccc9dff7d8d6694d1429"
         },
         {
           "path": "tests/ci/keyboard-shortcut-lifecycle.test.cjs",
@@ -3394,5 +3394,6 @@
     {"scope":"Preserve Admin blocking feedback semantics and exact consumer pins.","previousPins":{"app/admin.html":"fec02d2edcda67dd6cfd47f4eb7f840828954494","app/admin/admin.js":"fd0f63b205572842c0607e67f59bcbf3b849abff","app/tools/test-core.js":"f0c03ddca8e582e843360cc6372cb6c45908cd84","architecture/arc13/ui-text-candidates.json":"934944fcc09d8b1944b3a5b1a5ed81176b2d6a57","tests/admin-publication-feedback.test.cjs":"a9ba098691b72cd67e5369ac4d041f2b2b2d801f","tests/ci/admin-static-copy.test.cjs":"28ad181d956bcd97a56e908a035a1b9b9faf4b3c"},"currentPins":{"app/admin.html":"8244d16c8b0bef065fb33c891d52199144a79838","app/admin/admin.js":"b13f774a145a029b2d49e22a0742f95f724e720c","app/tools/test-core.js":"323b60785e2df1cbd6d04c7dc0002c48575f95fd","architecture/arc13/ui-text-candidates.json":"729108dfcdc370832f54e94e8cdd274a726f26e4","tests/admin-publication-feedback.test.cjs":"b0f0570c3bee3f2477f4f269dd2c03d1cb4699a2","tests/ci/admin-static-copy.test.cjs":"8d423b15d936b3963339ec953f7f49eb791fc855"},"sourceCommit":"1ff694398bc047c1aba1ad183efe481df821ca68","validation":"Local feedback, catalog, source inventory and reviewed overlay contracts pass. Real assistive technology review remains separate."},
     {"scope":"Verify Admin blocking alert and ordinary status in the existing browser gate.","previousPins":{"tests/admin-hierarchy-browser.cjs":"f778b1dc35d0a816f68e2e77fd4f00997ef3a588"},"currentPins":{"tests/admin-hierarchy-browser.cjs":"9af5f3eadbec7a3b59452c48d0d35e2228b8f2b6"},"sourceCommit":"deaea3cc6c349cff87469974c4367f4e2a875c71","validation":"Browser assertion updated for the scoped role change; hosted gate required."},
   {"scope":"Admin publication readback, validation focus and scoped browser assertions.","previousPins":{"app/admin/admin.js":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","tests/admin-publication-feedback.test.cjs":"b0f0570c3bee3f2477f4f269dd2c03d1cb4699a2","tests/admin-v5-save-browser.cjs":"7b9e0c0005eeb1cf57f59ad0099551233f880abb"},"currentPins":{"app/admin/admin.js":"26690d4fadc9ee3084d7cb36fd122e3dcaa396ac","tests/admin-publication-feedback.test.cjs":"1a90a6ada16aab3c67291c14597c290818c1c820","tests/admin-v5-save-browser.cjs":"9e71860d34adfef9a8cb7697ae3ad50a1dfe29d6"},"validation":"Exact source pins refreshed for the bounded candidate; synthetic contract and browser gates validate behavior."},
-  {"scope":"Fullscreen feedback selector and asynchronous browser assertion.","previousPins":{"tests/home-hero-phone-geometry-browser.cjs":"389b45221a45c023583fa77b88d0bc47b18a082f"},"currentPins":{"tests/home-hero-phone-geometry-browser.cjs":"cf2e0a75b728e28af6a9b1d5ca0bd9b76cb36bcb"},"validation":"Local Chromium geometry and fullscreen cases passed; exact-head gates required."}]
+  {"scope":"Fullscreen feedback selector and asynchronous browser assertion.","previousPins":{"tests/home-hero-phone-geometry-browser.cjs":"389b45221a45c023583fa77b88d0bc47b18a082f"},"currentPins":{"tests/home-hero-phone-geometry-browser.cjs":"cf2e0a75b728e28af6a9b1d5ca0bd9b76cb36bcb"},"validation":"Local Chromium geometry and fullscreen cases passed; exact-head gates required."},
+    {"scope":"Viewer wire test source reachability and development workflow filters; impact map points to the executable gate.","previousPins":{"tests/ci/viewer-price-wire-contract.test.cjs":"5e7a05af723c994e5d323626aec9386c340bef6e",".github/workflows/development-viewer-price-gate.yml":"83425307d97dc8a5dffc76caade44cc7adc26c71","tools/ci/test-impact-bundles.json":"21e7806723733ddfd37138a49c28a655837bf99b"},"currentPins":{"tests/ci/viewer-price-wire-contract.test.cjs":"7229e992b12ad9cc50baccc9dff7d8d6694d1429",".github/workflows/development-viewer-price-gate.yml":"64ddb18170fb4b9067014583a1aba89c9d2e6359","tools/ci/test-impact-bundles.json":"f32dd952a2acd8a77e005c6a9047b33fba50c807"},"sourceCommit":"a778c6957dd6c0688753f67bcea432cd9c003356","validation":"76 local wire, price-trigger and impact-selector tests passed. Exact-head CI required."}]
 }
