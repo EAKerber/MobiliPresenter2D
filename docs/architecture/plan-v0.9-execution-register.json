@@ -4820,6 +4820,11 @@
       "approvalPublication": "partial",
       "evidence": [
         {
+          "source": "tests/ui-theme-contract.cjs",
+          "sha": "ee7bf3f409908c1f2a4a0fb24bb5e2f80ce2a364",
+          "detail": "The access confirmation shell now declares the shared favicon, Android and Apple icons. The existing theme contract checks all eight shells and intrinsic PNG sizes plus ICO directory bounds. Visual approval of authenticated branding remains separate."
+        },
+        {
           "source": "tests/ui-theme-contract.cjs + tests/ui-theme-browser.cjs, Configurator light logo regression candidate",
           "sha": "c9bc1aad126eb0eca722a467f32f1927ab9ad9d2",
           "detail": "O relato identifica a variante de fundo escuro no cabeçalho claro. O ativo público claro foi conferido pelo hash. A correção #919 já está em development e mantém a marca de tinta escura no Configurador. O teste adicional cobre tema claro explícito com preferência escura do sistema e verifica o fundo e o ativo visíveis. A main ainda usa o seletor genérico; a reprodução autenticada em produção permanece sem verificação. CMP-008 segue parcial e a publicação não foi realizada."
