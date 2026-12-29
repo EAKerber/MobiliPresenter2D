@@ -1282,3 +1282,43 @@ test('Viewer browser fixture dependencies select both navigation gates and prici
     assert(viewer.execution.some(entry => entry.workflow === '.github/workflows/development-viewer-nav005-semantic.yml'));
   }
 });
+
+
+test('Every declared impact command remains executable in its current workflow', () => {
+  const conditional = new Map([
+    ['.github/workflows/development-public-navigation-semantic.yml|node tests/ci/resolve-exact-netlify-preview.mjs',
+      "github.event_name == 'pull_request' && github.event.pull_request.draft == false"],
+    ['.github/workflows/development-test-impact-plan.yml|node --test tests/ci/test-impact-selector.test.mjs tests/ci/workflow-inventory.test.mjs tests/md002-arc-obligation-matrix.test.mjs tests/ci/integration-contract.test.mjs tests/css01-uncertainty-classification.test.mjs',
+      "github.event_name == 'pull_request'"],
+    ['.github/workflows/development-m2d-ops-live-snapshot.yml|python -m unittest discover -s tools/m2d_ops/tests -v',
+      "${{ github.event_name == 'pull_request' }}"]
+  ]);
+  const watched = (event, file) => {
+    if (event.pathIgnores?.includes(file)) return false;
+    if (!event.paths) return true;
+    let included = false;
+    for (const pattern of event.paths) {
+      const negative = pattern.startsWith('!');
+      const value = negative ? pattern.slice(1) : pattern;
+      const matches = value === file || (value.endsWith('*') && file.startsWith(value.replace(/\*+$/, '')));
+      if (matches) included = !negative;
+    }
+    return included;
+  };
+  for (const bundle of map.bundles) for (const execution of bundle.execution) {
+    const file = execution.workflow;
+    const workflow = definition(readFileSync(path.join(root, file), 'utf8'), file, 'current-workflow-blob');
+    const events = workflow.events.filter(event => ['push', 'pull_request'].includes(event.name));
+    assert(events.length, file + ' must have an automatic event');
+    for (const event of events) assert(watched(event, file), file + ' must watch itself on ' + event.name);
+    for (const command of execution.commands) {
+      const route = workflow.commands.find(item => item.command.includes(command));
+      assert(route, bundle.id + ': ' + file + ': ' + command);
+      const source = command.match(/(?:^|\s)((?:tests|app|tools|scripts|netlify)\/[\w./-]+\.(?:mjs|cjs|js|py))/)?.[1];
+      if (source && existsSync(path.join(root, source)))
+        assert(events.some(event => watched(event, source)), file + ' must watch ' + source);
+      const condition = route.if || route.jobIf;
+      if (condition) assert.equal(condition, conditional.get(file + '|' + command), file + ': ' + command);
+    }
+  }
+});

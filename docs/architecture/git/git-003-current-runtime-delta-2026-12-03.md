@@ -104,3 +104,28 @@ Leitura seletiva de `main@4aebf6e024c9d6c613d7a03fae193619b4266dbd` e `developme
 | `tests/ci/visual-review.cjs` e consumidores de captura | Main #1552 passou a mascarar também os caminhos diretos de Flow, Stone e resumo. O buffer usa a mesma máscara diretamente ou pelo helper de revisão. A validação local verifica os quatro consumidores e seus gatilhos. |
 
 O gate `dom010-preview-v5-fixture.yml` é restrito a prévias autorizadas. A diferença de arquivos de teste e auditoria remanescente continua em análise por contrato. Os SHAs acima identificam a leitura, sem afirmar equivalência de publicação ou autorização de exclusão.
+
+## Readback dos workflows — 2026-12-29
+
+Refs: main@78a749689dac63aa7ab83a8af011ffc62f3e05dd, development@6c006ca14851314fca00bb21469fc35367c86dd2. Base comum: 221b54b2a41ecc8c338d1bf2cf67280cf165ce95. A comparação ignora diferenças de fim de linha. Os nomes abaixo correspondem a arquivos em .github/workflows com extensão .yml.
+
+As disposições descrevem finalidade e precedência dos gates. Os testes de cada domínio continuam necessários. Os workflows de diagnóstico e auditoria do buffer não autorizam promoção integral nem retirada de refs.
+
+| Família e disposição | Workflows |
+|---|---|
+| Publicação e navegação pública, com contratos de header, roteamento e leitura hospedada separados | `about-skip-link-focus`, `nav005-public-header-browser`, `p-comp-01-public-menu-gate`, `public-production-readonly`, `public-routing-before-clerk` |
+| Compilação e origem das páginas, com build limpo e verificação de fontes | `app-build-purity`, `arc03c-static-page-build-gate` |
+| Contratos de inventário e proveniência, com gatilhos próprios de revisão | `arc13-inventory-integrity`, `vis002c-v03-product-pin` |
+| Admin, Buyer, Viewer e interação do Configurador, com fixtures e limites próprios de acesso | `admin-hierarchy-browser`, `buyer-configuration-boundary`, `flow-layout-browser`, `keyboard-browser`, `mobile-browser`, `stone-browser`, `summary-pricing-browser`, `ux-auth-viewer-integration-gate`, `viewer-base-price-contract-gate` |
+| Validação de ativos atuais e replay histórico de variantes | `candidate-assets`, `variant-fidelity` |
+| Geometria UX-04 no buffer, sem autorizar mudanças de runtime em main | `development-ux04-geometry` |
+| Higiene específica de development, mantida no destino | `branch-hygiene-development-audit`, `branch-hygiene-development-retirement` |
+| Proteção de navegação específica de main, preservada no destino | `private-navigation-main` |
+| Auditoria de acessibilidade e semântica no buffer | `development-a11y-semantic-fallback`, `development-accordion-semantic-reconcile`, `development-arc03-prototype-semantic`, `development-css00-readback`, `development-public-contrast-semantic`, `development-public-menu-legacy-semantic`, `development-public-navigation-semantic`, `development-viewer-nav005-semantic` |
+| Diagnóstico de CI e navegação, com fontes e baselines históricos próprios | `development-ci-auth-identity`, `development-ci-auth-lineage`, `development-ci-baseline-cluster`, `development-ci-label500`, `development-ci-nav-boundary`, `development-ci-nav-css-causality`, `development-ci-nav-legacy`, `development-ci-v5-nav-clean`, `development-ci-v5local-provenance`, `development-ci-v5local-semantic` |
+| Contratos públicos e de interface do buffer, com verificações de proveniência e linhagem | `development-cp-public-dto-parity`, `development-cp-public-family`, `development-cp-public-lineage`, `development-cp-public-prs-175-180`, `development-cpux-cluster`, `development-cpux-main-v5`, `development-main-authority-public`, `development-public-dto-fallback` |
+| Referência visual e proveniência de tokens, com validação contextual | `development-vis002-context-audit`, `development-vis002-family-cluster`, `development-vis002-reference-pin`, `development-vis002c-arc03c-triad` |
+| Operação e reconciliação no buffer, sem autoridade de publicação | `development-ds05a-snapshot`, `development-flow-v5-fixture`, `development-m2d-ops-live-snapshot`, `development-migration-inspector`, `development-pr-ancestors-vis002c`, `development-pr-roster-transition`, `development-test-impact-plan`, `development-viewer-price-gate`, `development-asset-provenance`, `dom010-preview-v5-fixture` |
+| Política de evidências em ambiente isolado e auditoria de retenção | `evidence-policy-integration`, `evidence-retention-map` |
+
+O teste de impacto existente verifica os comandos declarados, as condições permitidas e o acionamento automático dos próprios workflows e dos scripts identificáveis. A leitura cobre os 18 grupos do mapa consultivo e suas 29 rotas de execução. Isso não comprova cada asserção nem execução hospedada. A análise dos testes, ferramentas e documentos divergentes continua separada.

@@ -2249,9 +2249,10 @@
         },
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1545", "sha": "975d0d5fe2799eb170c4348ac708066427c9e910", "detail": "The stable authorization gate now watches the protected access endpoints and fixture inputs and runs the composed access, local Buyer fixture and Configurator diagnostics. Existing ownership and security tests remain. Other critical workflow families remain open."},
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1548", "sha": "b0bedca337b6b5f287b9c6dad8ea89665ffdc314", "detail": "Buyer and Viewer gates now execute shared V5 and configuration contracts with relevant input filters. Offline migration checks and 51 local tests passed. Other critical workflow families remain under review."},
-        {"source": "Product PR #1550; tests/ci/admin-visual-evidence-contract.test.cjs; .github/workflows/admin-hierarchy-browser.yml", "sha": "e32667878856fc959021359ce22b1935d18d6751", "detail": "Admin visual helper, receipt tests and policy contract now trigger and execute in both destinations. Main #1550 browser passed without full-image upload."}
+        {"source": "Product PR #1550; tests/ci/admin-visual-evidence-contract.test.cjs; .github/workflows/admin-hierarchy-browser.yml", "sha": "e32667878856fc959021359ce22b1935d18d6751", "detail": "Admin visual helper, receipt tests and policy contract now trigger and execute in both destinations. Main #1550 browser passed without full-image upload."},
+        {"source": "tests/ci/test-impact-selector.test.mjs; tools/ci/test-impact-bundles.json", "sha": "79d2b62bae5f6f54e7b8180ebd836ff207b384f6", "detail": "63 local tests passed. All 29 declared execution entries resolve to current workflow commands; automatic workflow and identifiable script triggers and intentional conditions are checked. This is structural reachability on development, not proof of all assertions, main execution or hosted identity."}
       ],
-      "nextAction": "Preservar a cobertura transitiva dos endpoints protegidos, do roteamento público e da navegação. Revisar os demais workflows críticos ainda divergentes."
+      "nextAction": "Preservar os gates e revisar os contratos divergentes de main por execu\u00e7\u00e3o e consumidor. Manter provas hospedadas e autentica\u00e7\u00e3o separadas."
     },
     {
       "order": 22,
@@ -2778,9 +2779,10 @@
           "sha": "4a7fd2aeb8eb750014d3c9dd287db073f544ad39",
           "detail": "VIS-002C scope guard was selectively promoted to main by #1535 at b9413338b02d83a1513e2b9d3ad7a3601880fd77. This development package aligns the readback and fixes two existing audit trigger closures. No runtime code was promoted; other divergent workflow families remain to classify."
         },
-        {"source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md; netlify.toml; DOM-010 fixture scripts", "sha": "91de4934daf85d4ffcd226081d6828af7f56ceb3", "detail": "Classified preview-only plugin, build comparison, DS pin lifecycle and destination-specific hygiene. Preserve the separate production configuration. Remaining divergent test and workflow families still require review."}
+        {"source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md; netlify.toml; DOM-010 fixture scripts", "sha": "91de4934daf85d4ffcd226081d6828af7f56ceb3", "detail": "Classified preview-only plugin, build comparison, DS pin lifecycle and destination-specific hygiene. Preserve the separate production configuration. Remaining divergent test and workflow families still require review."},
+        {"source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md", "sha": "a89529d57b2c550f5c5c1eaee88901caea75d92d", "detail": "Readback classifies all current divergent workflow paths by purpose, consumer and destination, including main-only hygiene and navigation. No workflow was promoted or deleted. Test, tool and documentation divergences remain under review."}
       ],
-      "nextAction": "Preservar a classificação de navegação, acesso, retenção e readiness. Continuar classificando os demais workflows e testes divergentes por contrato e risco."
+      "nextAction": "Preservar a classifica\u00e7\u00e3o dos workflows e concluir a disposi\u00e7\u00e3o dos testes, ferramentas e documentos divergentes por contrato e risco."
     },
     {
       "order": 27,
