@@ -769,7 +769,7 @@ test("confirmation status uses the shared catalog while preserving token and fal
     new Function("document", "window", "history", "fetch", source)(
       { getElementById(id) { return id === "confirmAccess" ? button : status; } }, window,
       { replaceState() { location.hash = ""; } },
-      async (_url, options) => { body = JSON.parse(options.body); return { ok, json: async () => ({ ok }) }; }
+      async (_url, options) => { body = JSON.parse(options.body); return { ok, status: ok ? 200 : 400, json: async () => ok ? ({ ok }) : ({ error: "invalid_or_expired_link" }) }; }
     );
     const initial = status.textContent;
     if (button.click) await button.click();
@@ -813,7 +813,7 @@ test("cached invitation discards its bearer and ignores an in-flight redemption"
   await redeem;
   assert.equal(location.assigned, undefined, "a stale redemption cannot navigate");
   assert.equal(button.hidden, true, "the consumed bearer cannot be submitted again");
-  assert.ok(status.textContent.includes("Solicite um novo acesso"));
+  assert.ok(status.textContent.includes("solicite um novo link"));
 });
 
 

@@ -66,7 +66,8 @@
       found: "Link encontrado. Confirme para resgatar o acesso.",
       validating: "Validando o acesso…",
       confirmed: "Acesso confirmado. Abrindo o configurador…",
-      failed: "Não foi possível validar este link. Solicite um novo acesso à equipe."
+      failed: "Não foi possível validar este link. Solicite um novo acesso à equipe.",
+      unconfirmed: "Não foi possível confirmar o acesso. Verifique sua conexão e solicite um novo link à equipe se necessário."
     }),
     navigation: Object.freeze({
       menu: Object.freeze({

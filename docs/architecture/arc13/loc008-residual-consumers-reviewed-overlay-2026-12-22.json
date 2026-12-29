@@ -47,12 +47,12 @@
   },
   "pinnedSources": {
     "app/access/access.js": {
-      "gitBlob": "4a34b7e202ddf888868e4bea3bf30d9ab5ad5dd5",
-      "sha256": "2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b"
+      "gitBlob": "0e04b5a6b03a1222e37c74844378e6140e2d68dc",
+      "sha256": "6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249"
     },
     "app/access/index.html": {
-      "gitBlob": "cf6eb2022ed3f47ad54a15b624c7f8489fa43e05",
-      "sha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701"
+      "gitBlob": "1202fb2c57c0584a059a44b6345d829fa87e41ee",
+      "sha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b"
     },
     "app/access/manage.html": {
       "gitBlob": "5938b681d34e081c9de883431bcd45d2dd620ff5",
@@ -147,17 +147,17 @@
   "currentSourceReview": {"source":"app/admin/admin.js","previousBlob":"a2831d0b17bdc32f6912896f3457fe7788c3c790","currentBlob":"b13f774a145a029b2d49e22a0742f95f724e720c","scope":"Pricing type and basis labels now check own catalog keys; inherited names use the raw fallback. Other selected source lines remain unchanged.","selectedCount":237},
   "items": [
     {"id":"08761ebb024f2e01","expected":{"source":"app/access/static-copy.js","sourceSha256":"9e4edd2bb105a770c21a4c04a4edd119d2929a79e0fedab4d319d2bb5f446099","line":6,"column":5,"sink":"property:textContent","expression":"theme.getCopy(element.dataset.accessCopy, element.textContent)","owner":"access","routeConsumers":["/access/","/access/manage"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The access binding resolves only declared interface copy keys into textContent. Markup supplies the no-script fallback; no user or service data is translated."}},
-    {"id":"026ffc2719b489a0","expected":{"source":"app/access/access.js","sourceSha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b","line":15,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.invalid\", \"Este link não contém um token válido. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"fa6704b631cc4d02","expected":{"source":"app/access/access.js","sourceSha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b","line":19,"column":3,"sink":"property:textContent","expression":"copy(\"accessConfirmation.found\", \"Link encontrado. Confirme para resgatar o acesso.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"4440c4df763bf680","expected":{"source":"app/access/access.js","sourceSha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b","line":25,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.validating\", \"Validando o acesso…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"62a6ec5ee9617c01","expected":{"source":"app/access/access.js","sourceSha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b","line":37,"column":7,"sink":"property:textContent","expression":"copy(\"accessConfirmation.confirmed\", \"Acesso confirmado. Abrindo o configurador…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"08f467fc0f87dc5f","expected":{"source":"app/access/access.js","sourceSha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b","line":42,"column":7,"sink":"property:textContent","expression":"copy(\"accessConfirmation.failed\", \"Não foi possível validar este link. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"27d0aecbb92e9329","expected":{"source":"app/access/access.js","sourceSha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b","line":58,"column":5,"sink":"property:textContent","expression":"interrupted\n      ? copy(\"accessConfirmation.failed\", \"Não foi possível validar este link. Solicite um novo acesso à equipe.\")\n      : copy(\"accessConfirmation.invalid\", \"Este link não contém um token válido. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"6c3cf006d2a9a0f1","expected":{"source":"app/access/access.js","sourceSha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249","line":16,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.invalid\", \"Este link não contém um token válido. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"b87991b64d45f7d3","expected":{"source":"app/access/access.js","sourceSha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249","line":20,"column":3,"sink":"property:textContent","expression":"copy(\"accessConfirmation.found\", \"Link encontrado. Confirme para resgatar o acesso.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"6952d846ade9c31c","expected":{"source":"app/access/access.js","sourceSha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249","line":28,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.validating\", \"Validando o acesso…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"1e857026bdb789af","expected":{"source":"app/access/access.js","sourceSha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249","line":44,"column":7,"sink":"property:textContent","expression":"copy(\"accessConfirmation.confirmed\", \"Acesso confirmado. Abrindo o configurador…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"9f28c69b2488a791","expected":{"source":"app/access/access.js","sourceSha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249","line":51,"column":7,"sink":"property:textContent","expression":"confirmationOutcome(outcome)","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A bounded confirmation outcome selects fixed copy for a rejected, unconfirmed, confirmed or interrupted redemption. Raw service errors and bearer tokens are never displayed."}},
+    {"id":"d29913012a2bf72a","expected":{"source":"app/access/access.js","sourceSha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249","line":67,"column":5,"sink":"property:textContent","expression":"confirmationOutcome(outcome ?? (interrupted ? \"unconfirmed\" : \"invalid\"))","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A bounded confirmation outcome selects fixed copy for a rejected, unconfirmed, confirmed or interrupted redemption. Raw service errors and bearer tokens are never displayed."}},
     {
       "id": "c4e91fdb9f8072e8",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 9,
         "column": 60,
         "sink": "text:title",
@@ -177,7 +177,7 @@
       "id": "727ad39e5ab4a76f",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 27,
         "column": 5,
         "sink": "attribute:aria-label",
@@ -197,7 +197,7 @@
       "id": "a0196fdae598b55e",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 27,
         "column": 84,
         "sink": "attribute:alt",
@@ -217,7 +217,7 @@
       "id": "817e8baf3822e0a1",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 27,
         "column": 373,
         "sink": "text:span",
@@ -237,7 +237,7 @@
       "id": "40e14d369bcd0cc4",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 29,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -257,7 +257,7 @@
       "id": "1df748b1fe674c8c",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 29,
         "column": 7,
         "sink": "attribute:aria-controls",
@@ -277,7 +277,7 @@
       "id": "aa27a2f3eeb9df5e",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 30,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -297,7 +297,7 @@
       "id": "5143df91c1b29266",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 34,
         "column": 110,
         "sink": "text:button",
@@ -317,7 +317,7 @@
       "id": "1f7db2973a385a44",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 40,
         "column": 24,
         "sink": "text:p",
@@ -337,7 +337,7 @@
       "id": "b02f475574d6b8ad",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 41,
         "column": 61,
         "sink": "text:h1",
@@ -357,7 +357,7 @@
       "id": "6e05c0bb9bb8e87f",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 42,
         "column": 58,
         "sink": "text:p",
@@ -377,7 +377,7 @@
       "id": "4ffefe7f65b7aeda",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 43,
         "column": 105,
         "sink": "text:button",
@@ -397,7 +397,7 @@
       "id": "c928e4cab28b51b7",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 44,
         "column": 111,
         "sink": "text:p",
@@ -417,7 +417,7 @@
       "id": "9fa1cb10106af820",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 45,
         "column": 76,
         "sink": "text:p",
@@ -437,7 +437,7 @@
       "id": "7e3e101ca9dcca77",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 46,
         "column": 79,
         "sink": "text:a",
@@ -3468,6 +3468,8 @@
     }
   ],
   "sourceRevalidations": [
+    {"source":"app/access/access.js","previous":{"gitBlob":"4a34b7e202ddf888868e4bea3bf30d9ab5ad5dd5","sha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b"},"current":{"gitBlob":"0e04b5a6b03a1222e37c74844378e6140e2d68dc","sha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249"},"selectedCount":6,"scope":"Redemption distinguishes an explicit invalid link from an unconfirmed outcome. The page cache key changes only; fixed UI copy and token boundaries were reviewed.","mappedIds":[["026ffc2719b489a0","6c3cf006d2a9a0f1"],["fa6704b631cc4d02","b87991b64d45f7d3"],["4440c4df763bf680","6952d846ade9c31c"],["62a6ec5ee9617c01","1e857026bdb789af"],["08f467fc0f87dc5f","9f28c69b2488a791"],["27d0aecbb92e9329","d29913012a2bf72a"]]},
+    {"source":"app/access/index.html","previous":{"gitBlob":"cf6eb2022ed3f47ad54a15b624c7f8489fa43e05","sha256":"65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701"},"current":{"gitBlob":"1202fb2c57c0584a059a44b6345d829fa87e41ee","sha256":"5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b"},"selectedCount":15,"scope":"Redemption distinguishes an explicit invalid link from an unconfirmed outcome. The page cache key changes only; fixed UI copy and token boundaries were reviewed.","mappedIds":[["c4e91fdb9f8072e8","c4e91fdb9f8072e8"],["727ad39e5ab4a76f","727ad39e5ab4a76f"],["a0196fdae598b55e","a0196fdae598b55e"],["817e8baf3822e0a1","817e8baf3822e0a1"],["40e14d369bcd0cc4","40e14d369bcd0cc4"],["1df748b1fe674c8c","1df748b1fe674c8c"],["aa27a2f3eeb9df5e","aa27a2f3eeb9df5e"],["5143df91c1b29266","5143df91c1b29266"],["1f7db2973a385a44","1f7db2973a385a44"],["b02f475574d6b8ad","b02f475574d6b8ad"],["6e05c0bb9bb8e87f","6e05c0bb9bb8e87f"],["4ffefe7f65b7aeda","4ffefe7f65b7aeda"],["c928e4cab28b51b7","c928e4cab28b51b7"],["9fa1cb10106af820","9fa1cb10106af820"],["7e3e101ca9dcca77","7e3e101ca9dcca77"]]},
     {"source":"app/landing/landing.js","previous":{"gitBlob":"db49ad7886889eb235e0e9b0f77686529dc87b88","sha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d"},"current":{"gitBlob":"4a020604d44eee13556afa35113ec83d47fc834c","sha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f"},"selectedCount":10,"scope":"Only the feature title receives a polite live region. Existing text, locations and reviewed dispositions remain unchanged."},
     {"source":"app/admin.html","previous":{"gitBlob":"8244d16c8b0bef065fb33c891d52199144a79838","sha256":"024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7"},"current":{"gitBlob":"cddcf5550b549e4e0e0f0ccabafcaf3367d88700","sha256":"b2e87eccfa53c54b750a5a3913c2b7f6ba1c74414cc656496dc773fa6967a001"},"selectedCount":17,"scope":"Only the Admin stylesheet cache key changed; exact unchanged HTML text and accessibility occurrences were mapped.","mappedIds":[["7b0753494b736d68","7b0753494b736d68"],["bbf5c710a80c36d6","bbf5c710a80c36d6"],["05dcbdcc4dfd5bd7","05dcbdcc4dfd5bd7"],["c394a3374f73fd61","c394a3374f73fd61"],["34b357f4b8b82539","34b357f4b8b82539"],["42744b3303a51cf3","42744b3303a51cf3"],["51446131d3e37d56","51446131d3e37d56"],["80de0da5a8521d07","80de0da5a8521d07"],["2e2482d5b0686127","2e2482d5b0686127"],["24535a736a4cab10","24535a736a4cab10"],["4cf6c2327e81548e","4cf6c2327e81548e"],["ea3897ccde9d69d2","ea3897ccde9d69d2"],["19d6a232ead1df24","19d6a232ead1df24"],["35f0c4b0a3e0819a","35f0c4b0a3e0819a"],["c9e2f1afa8cd3521","c9e2f1afa8cd3521"],["5b1a1a6eac86ec46","5b1a1a6eac86ec46"],["9dc8f556201c4fcc","9dc8f556201c4fcc"]]},
     {"source":"app/access/access.js","previous":{"gitBlob":"a16c0bf50b606aeb614f4581315a192c10327bca","sha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7"},"current":{"gitBlob":"4a34b7e202ddf888868e4bea3bf30d9ab5ad5dd5","sha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b"},"selectedCount":6,"scope":"Exact unchanged sink expressions mapped after scoped accessible feedback priority changes; text ownership remains unchanged.","mappedIds":[["4667af921413d3d8","026ffc2719b489a0"],["459f423d0a52a10d","fa6704b631cc4d02"],["56a3f12eb91d4769","4440c4df763bf680"],["b50d1c5548bddd2a","62a6ec5ee9617c01"],["4271c0803ae0af62","08f467fc0f87dc5f"],["b052a0a7622c179c","27d0aecbb92e9329"]]},

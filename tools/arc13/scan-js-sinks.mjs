@@ -191,7 +191,7 @@ const boundedCopyTargets = {
 };
 const fixedFailure = (key, evidence) => ({ ...boundedCopyTargets[key], evidence });
 const knownErrorFallbackTargets = new Map([
-  ["app/access/access.js::36", [{ source: "app/access/access.js", line: 42, sink: "property:textContent", expression: 'copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.")', relationship: "error-to-fixed-fallback", evidence: "The catch discards the Error and writes a fixed access-status message." }]],
+  ["app/access/access.js::41", [{ source: "app/access/access.js", line: 51, sink: "property:textContent", expression: "confirmationOutcome(outcome)", relationship: "error-to-fixed-fallback", evidence: "The catch discards the Error and selects bounded confirmation copy using the response outcome." }]],
   ...[24, 32, 35, 39, 45, 52, 63, 73, 80, 85].map((line) => [
     `app/viewer/public-data.js::${line}`,
     [{

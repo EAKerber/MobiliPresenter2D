@@ -4842,6 +4842,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/access/access.js; tests/ci/access-confirmation-copy.test.mjs; tests/access-session-browser.cjs",
+          "sha": "0e04b5a6b03a1222e37c74844378e6140e2d68dc",
+          "detail": "O resgate distingue link explicitamente inválido de resultado não confirmado por falha de rede ou serviço. O token é descartado e não há reenvio automático. Testes de contrato e Chromium local passaram."
+        },
+        {
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/ci/admin-static-copy.test.cjs",
           "sha": "1ff694398bc047c1aba1ad183efe481df821ca68",
           "detail": "Validações locais impeditivas do Admin anunciam alerta assertivo e retornam ao status polido nas mensagens seguintes. Erro visual, regras e permissões permanecem iguais. Testes locais e overlays ARC-13 passaram; revisão assistiva humana segue separada."
@@ -8246,6 +8251,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/access/access.js; tests/ci/access-confirmation-copy.test.mjs; tests/access-session-browser.cjs",
+          "sha": "0e04b5a6b03a1222e37c74844378e6140e2d68dc",
+          "detail": "A confirmação de acesso usa mensagens fixas do catálogo para os resultados confirmado, inválido e não confirmado. O manifesto de páginas e as ocorrências revisadas foram sincronizados e validados."
+        },
+        {
           "source": "app/landing/data.js",
           "sha": "8b5304f5916adbdb7e579bbbc0e391d16404ead6",
           "detail": "PR #1220: ambientes e benef\u00edcios da p\u00e1gina inicial consomem o cat\u00e1logo; paridade dos dados e testes de consumidores passaram."
@@ -8972,6 +8982,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/access/access.js; tests/ci/access-confirmation-copy.test.mjs; tests/access-session-browser.cjs",
+          "sha": "0e04b5a6b03a1222e37c74844378e6140e2d68dc",
+          "detail": "Os testes de localização e do navegador cobrem link inválido, serviço indisponível e falha de rede, com alerta acessível e sem reenvio do token. A revisão humana continua separada."
+        },
           {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/ci/admin-static-copy.test.cjs","sha":"1ff694398bc047c1aba1ad183efe481df821ca68","detail":"Validações locais impeditivas do Admin anunciam alerta assertivo e retornam ao status polido nas mensagens seguintes. Erro visual, regras e permissões permanecem iguais. Testes locais e overlays ARC-13 passaram; revisão assistiva humana segue separada."},
           {"source":"app/admin.html; tests/ci/admin-static-copy.test.cjs; app/tools/test-core.js","sha":"5a2a51b85dd42d669b0e1b91c6b1657aef622cd2","detail":"O Admin invalida o cache do catálogo junto ao bundle de preços, evitando que o fallback de base novo dependa de um catálogo antigo. Contrato local de revisão e ordem passou. Sem homologação hospedada ou mudança de estado global."},
         {"source": "app/admin/admin.js; tests/ci/admin-static-copy.test.cjs; tests/arc13-residual-consumers.test.cjs", "sha": "d6f56473f58df934c399628ef21e5575e16e7a6c", "detail": "Os testes do Admin verificam rótulos conhecidos e desconhecidos sem interpretar propriedades herdadas; os 18 contratos locais e a cobertura dos overlays ARC-13 passaram. A validação hospedada permanece separada."},

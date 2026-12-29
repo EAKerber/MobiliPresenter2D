@@ -41,7 +41,7 @@ test("invalid and failed links retain safe fallback behavior", async () => {
   const missing = run("", null, false);
   assert.equal(missing.status.textContent, catalog.accessConfirmation.invalid);
   assert.equal(missing.button.hidden, true);
-  const failed = run("#token=synthetic", { ok: false, json: async () => ({}) });
+  const failed = run("#token=synthetic", { ok: false, status: 400, json: async () => ({ error: "invalid_or_expired_link" }) });
   await failed.events.click();
   assert.equal(failed.status.textContent, catalog.accessConfirmation.failed);
   assert.equal(failed.button.hidden, true);
@@ -52,17 +52,28 @@ test("unconfirmed redemption responses never navigate to the configurator", asyn
   for (const payload of [null, {}, { ok: "false" }, { ok: 1 }, { ok: false }]) {
     const h = run("#token=synthetic", { ok: true, json: async () => payload });
     await h.events.click();
-    assert.equal(h.status.textContent, catalog.accessConfirmation.failed);
+    assert.equal(h.status.textContent, catalog.accessConfirmation.unconfirmed);
     assert.equal(h.button.hidden, true);
     assert.equal(h.calls.some(([kind]) => kind === "navigate"), false);
   }
+});
+
+test("unconfirmed redemption never retries or exposes a network error", async () => {
+  const h = run("#token=synthetic", null);
+  await h.events.click();
+  assert.equal(h.status.textContent, catalog.accessConfirmation.unconfirmed);
+  assert.equal(h.status.attributes.role, "alert");
+  assert.equal(h.button.hidden, true);
+  await h.events.click();
+  assert.equal(h.calls.filter(([kind]) => kind === "fetch").length, 1);
+  assert.equal(h.calls.some(([kind]) => kind === "navigate"), false);
 });
 
 test("only failed or invalid confirmation uses an assertive alert", async () => {
   const invalid = run("", null);
   assert.equal(invalid.status.attributes.role, "alert");
   assert.equal(invalid.status.attributes["aria-live"], "assertive");
-  const failed = run("#token=synthetic", { ok: false, json: async () => ({}) });
+  const failed = run("#token=synthetic", { ok: false, status: 400, json: async () => ({ error: "invalid_or_expired_link" }) });
   await failed.events.click();
   assert.equal(failed.status.attributes.role, "alert");
   assert.equal(failed.status.attributes["aria-atomic"], "true");
