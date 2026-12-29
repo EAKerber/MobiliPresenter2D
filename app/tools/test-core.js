@@ -1054,7 +1054,7 @@ assert.ok(adminHtml.includes("admin/admin.bundle.js?v=admin-publication-feedback
 assert.ok(adminHtml.includes("/core/ui-copy.js?v=admin-initial-label-name-v1"), "Admin catalog cache includes pricing fallback and selector prefixes");
 const styleRevision = indexHtml.match(/styles\.css\?v=([^"]+)/)?.[1];
 assert.equal(styleRevision === runtimeScriptRevisions[0] ||
-  (runtimeScriptRevisions[0] === "runtime-v58" && styleRevision === "runtime-v59-nav-contrast-1&amp;module-scope=1&amp;scene-focus=1&amp;carousel-target=1&amp;hidden-utility=1"),
+  (runtimeScriptRevisions[0] === "runtime-v58" && styleRevision === "runtime-v59-nav-contrast-1&amp;module-scope=1&amp;scene-focus=1&amp;carousel-target=1&amp;hidden-utility=1&amp;scene-mask=1"),
   true, "styles share the runtime revision or the scoped dark-gold CSS revision");
 assert.equal(appJs.includes("setModuleSelection"), false);
 assert.equal(appJs.includes("refreshMobileSceneDock"), true);
@@ -1113,7 +1113,7 @@ assert.equal(styles.includes(".flow-nav__scene-pin { display: none; }"), true);
 assert.equal(styles.includes("grid-column: 1 / -1;"), true);
 assert.equal(styles.includes("container-name: flow-steps;"), true);
 assert.equal(styles.includes("@container flow-steps (max-width: 500px)"), true);
-assert.equal(styles.includes(".structure-layer--shadow"), true);
+assert.equal(sceneComponentCss.includes(".structure-layer--shadow"), true, "shared scene owns structure shadow geometry");
 assert.equal(styles.includes("background-position: 0 0"), true, "texture origin follows the preview reference");
 assert.equal(styles.includes(".module-detail__selection-toggle.is-selected"), true, "selected detail control is visibly distinct");
 const sharedTagRule = sceneComponentCss.match(/\.scene-hotspot__tag\s*\{([^}]*)\}/)?.[1] || "";
