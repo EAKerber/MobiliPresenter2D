@@ -7,6 +7,18 @@ on:
     paths:
       - 'tests/ci/viewer-price-wire-contract.test.cjs'
       - 'app/viewer/public-data.js'
+      - 'app/viewer/viewer.js'
+      - 'app/viewer/scene-adapters.js'
+      - 'app/viewer/data.js'
+      - 'app/core/scene-component.js'
+      - 'app/core/scene-geometry.js'
+      - 'app/core/finishes.js'
+      - 'app/core/validation.js'
+      - 'app/core/visibility.js'
+      - 'app/core/state.js'
+      - 'app/data/catalog-data.js'
+      - 'app/data/scene-data.js'
+      - 'app/core/ui-copy.js'
       - '.github/workflows/development-viewer-price-gate.yml'
   push:
     branches:
@@ -14,6 +26,18 @@ on:
     paths:
       - 'tests/ci/viewer-price-wire-contract.test.cjs'
       - 'app/viewer/public-data.js'
+      - 'app/viewer/viewer.js'
+      - 'app/viewer/scene-adapters.js'
+      - 'app/viewer/data.js'
+      - 'app/core/scene-component.js'
+      - 'app/core/scene-geometry.js'
+      - 'app/core/finishes.js'
+      - 'app/core/validation.js'
+      - 'app/core/visibility.js'
+      - 'app/core/state.js'
+      - 'app/data/catalog-data.js'
+      - 'app/data/scene-data.js'
+      - 'app/core/ui-copy.js'
       - '.github/workflows/development-viewer-price-gate.yml'
   workflow_dispatch:
 

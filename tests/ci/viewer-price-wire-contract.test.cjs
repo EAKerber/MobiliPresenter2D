@@ -9,6 +9,11 @@ const { runInNewContext } = require("node:vm");
 // A resposta é inteiramente em memória, sem Netlify, banco, deploy ou network.
 const source = readFileSync(resolve(__dirname, "../../app/viewer/public-data.js"), "utf8");
 const viewerSource = readFileSync(resolve(__dirname, "../../app/viewer/viewer.js"), "utf8");
+const adapterSources = [
+  "core/ui-copy.js", "data/scene-data.js", "data/catalog-data.js", "core/state.js",
+  "core/visibility.js", "core/validation.js", "core/finishes.js", "core/scene-geometry.js",
+  "core/scene-component.js", "viewer/data.js", "viewer/public-data.js", "viewer/scene-adapters.js"
+];
 const UNPRICED = "PublicModulePresentation2D 0.1";
 const PRICED = "PublicModulePresentation2D 0.2";
 function fixture(version = UNPRICED) {
@@ -261,11 +266,7 @@ test("every public-data validation failure reaches the localized Viewer alert", 
 test("repository adapter rejects invalid startup contracts before mounting", () => {
   const context = { console, structuredClone };
   context.window = context;
-  for (const pathname of [
-    "core/ui-copy.js", "data/scene-data.js", "data/catalog-data.js", "core/state.js",
-    "core/visibility.js", "core/validation.js", "core/finishes.js", "core/scene-geometry.js",
-    "core/scene-component.js", "viewer/data.js", "viewer/public-data.js", "viewer/scene-adapters.js"
-  ]) runInNewContext(readFileSync(resolve(__dirname, "../../app", pathname), "utf8"), context, { filename: pathname });
+  for (const pathname of adapterSources) runInNewContext(readFileSync(resolve(__dirname, "../../app", pathname), "utf8"), context, { filename: pathname });
   const catalog = context.CASA_EM_MODULOS_CATALOG;
   const dependencies = {
     scene: context.CASA_EM_MODULOS_SCENE, catalog, core: context.CasaModulesCore,
@@ -287,4 +288,19 @@ test("repository adapter rejects invalid startup contracts before mounting", () 
   ];
   for (const [overrides, expected] of cases)
     assert.throws(() => context.CASA_PUBLIC_SCENE_ADAPTERS.createRepositoryAdapter({ ...dependencies, ...overrides }), expected);
+});
+
+test("development Viewer wire gate watches every source exercised by this test", () => {
+  const workflow = readFileSync(resolve(__dirname, "../../.github/workflows/development-viewer-price-gate.yml"), "utf8");
+  const paths = [
+    ...adapterSources.map((source) => "app/" + source),
+    "app/viewer/public-data.js", "app/viewer/viewer.js",
+    "tests/ci/viewer-price-wire-contract.test.cjs",
+    ".github/workflows/development-viewer-price-gate.yml"
+  ];
+  for (const event of ["pull_request", "push"]) {
+    const section = workflow.split("  " + event + ":")[1]?.split(/\n  [a-z_]+:/)[0];
+    assert.ok(section, "missing " + event);
+    for (const path of paths) assert.ok(section.includes("      - '" + path + "'"), event + " must watch " + path);
+  }
 });
