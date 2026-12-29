@@ -2560,12 +2560,12 @@
       "title": "Classificar a divergência `development` versus `main`",
       "chapter": "VII",
       "priority": "P0",
-      "planState": "in_progress",
-      "reconciliation": "partial",
+      "planState": "done",
+      "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
           {"source":"app/admin.html; tests/ci/admin-static-copy.test.cjs; app/tools/test-core.js","sha":"5a2a51b85dd42d669b0e1b91c6b1657aef622cd2","detail":"O Admin invalida o cache do catálogo junto ao bundle de preços, evitando que o fallback de base novo dependa de um catálogo antigo. Contrato local de revisão e ordem passou. Sem homologação hospedada ou mudança de estado global."},
@@ -2789,9 +2789,10 @@
           "detail": "VIS-002C scope guard was selectively promoted to main by #1535 at b9413338b02d83a1513e2b9d3ad7a3601880fd77. This development package aligns the readback and fixes two existing audit trigger closures. No runtime code was promoted; other divergent workflow families remain to classify."
         },
         {"source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md; netlify.toml; DOM-010 fixture scripts", "sha": "91de4934daf85d4ffcd226081d6828af7f56ceb3", "detail": "Classified preview-only plugin, build comparison, DS pin lifecycle and destination-specific hygiene. Preserve the separate production configuration. Remaining divergent test and workflow families still require review."},
-        {"source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md", "sha": "a89529d57b2c550f5c5c1eaee88901caea75d92d", "detail": "Readback classifies all current divergent workflow paths by purpose, consumer and destination, including main-only hygiene and navigation. No workflow was promoted or deleted. Test, tool and documentation divergences remain under review."}
+        {"source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md", "sha": "a89529d57b2c550f5c5c1eaee88901caea75d92d", "detail": "Readback classifies all current divergent workflow paths by purpose, consumer and destination, including main-only hygiene and navigation. No workflow was promoted or deleted. Test, tool and documentation divergences remain under review."},
+        {"source":"docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md","sha":"cd5bf860f70237ecad0d00271529910fc2578495","detail":"Classificacao final das arvores main@78a7496 e development@76123d8 por contrato, incluindo testes, ferramentas, fontes, registros e destinos. 63 testes Node e 6 Python passaram localmente. Nenhum runtime, gate ou ref foi alterado; nao autoriza merge integral nem publicacao."}
       ],
-      "nextAction": "Preservar a classifica\u00e7\u00e3o dos workflows e concluir a disposi\u00e7\u00e3o dos testes, ferramentas e documentos divergentes por contrato e risco."
+      "nextAction": "Reavaliar apenas diferencas materiais novas. Preservar os destinos e promover recortes com contratos e gates proprios."
     },
     {
       "order": 27,

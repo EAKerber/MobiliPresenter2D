@@ -129,3 +129,47 @@ As disposições descrevem finalidade e precedência dos gates. Os testes de cad
 | Política de evidências em ambiente isolado e auditoria de retenção | `evidence-policy-integration`, `evidence-retention-map` |
 
 O teste de impacto existente verifica os comandos declarados, as condições permitidas e o acionamento automático dos próprios workflows e dos scripts identificáveis. A leitura cobre os 18 grupos do mapa consultivo e suas 29 rotas de execução. Isso não comprova cada asserção nem execução hospedada. A análise dos testes, ferramentas e documentos divergentes continua separada.
+
+## Disposição final por contrato — 2026-12-29
+
+Leitura das árvores Product main@78a749689dac63aa7ab83a8af011ffc62f3e05dd e development@76123d883e44affc14cd90f78a416fe1d27b677a. A comparação sem detecção de renome registra 10 caminhos exclusivos de main, 588 exclusivos de development, 89 compartilhados distintos e 856 idênticos. A contagem descreve arquivos, sem equivalência funcional. Os recortes abaixo completam a classificação dos caminhos divergentes. A decisão é preservar os destinos até que um contrato específico justifique promoção seletiva.
+
+### Runtime e fontes
+
+| Caminhos | Contrato e disposição |
+|---|---|
+| app/styles.css, app/config/index.html, app/tools/test-core.js | Development amplia o alvo dos indicadores do carrossel para 24px, preservando o ponto visual e acrescentando foco, movimento reduzido e cores forçadas. A revisão de cache acompanha a mudança. Preservar o conjunto no buffer, com a prova de navegador do carrossel. |
+| app/access/index.html, app/access/manage.html, app/admin.html, app/ui-theme.css | Revisões de recursos e finais de linha dependem do destino. Preservar o cache correspondente aos consumidores, sem promover HTML isolado. |
+| app/core/ui-copy.js, architecture/arc13/ui-text-candidates.json | Catálogo de interface e ocorrências revisadas evoluem juntos. Preservar valores autorais, fallback e recibos por ocorrência. Validar consumidores ARC-13 antes de qualquer recorte. |
+| architecture/fragments/primary-header.fragment.html, scripts/compile-primary-pages.mjs | A diferença normalizada é de formatação. Preservar a autoridade do fragmento e a saída gerada em cada destino. |
+| netlify.toml e netlify/plugins/dom010-preview-v5-fixture | O buffer registra a fixture sintética restrita à prévia. Preservar a configuração de produção e a fronteira de escrita no deploy store. |
+
+### Testes e ferramentas compartilhados
+
+| Caminhos | Contrato e disposição |
+|---|---|
+| tests/admin-hierarchy-browser.cjs, tests/ci/access-surface-boundaries.test.mjs, tests/ui-copy-consumer-contract.test.cjs | Diferenças de formatação ou organização. Preservar os testes de hierarquia, fronteiras e catálogo do destino. |
+| tests/arc13-residual-consumers.test.cjs, tests/arc13_line_ending_normalization_test.py, tools/arc13/README.md, tools/arc13/validate-reviewed-dispositions.py | Cobertura de ocorrências e normalização de finais de linha. O buffer exclui saídas de build do inventário e normaliza a origem revisada. Preservar as provas por árvore. |
+| tests/auth-first-login-recovery.test.mjs, tests/private-menu-logout-browser.cjs | O buffer limita mensagens administrativas e aguarda a conclusão de identidade. Preservar os limites de exposição e o teste de recuperação. |
+| tests/buyer-configuration-endpoint.test.mjs, tests/buyer-v5-browser.cjs, tests/ci/config-unlocked-local-diagnostic.mjs | O buffer cobre falha de inicialização, projeção privada e fixture local sintética. Manter as fronteiras de autorização e o alvo local. |
+| tests/ci/browser-setup-contract.test.cjs, tests/ci/visual-review.cjs, tests/flow-layout-browser.cjs, tests/mobile-pip-main-browser.cjs, tests/stone-browser.cjs, tests/summary-pricing-browser.cjs, tests/exposed-sides-glass.cjs, tools/test_visual_evidence_receipt.py | Captura é opt-in, com máscara de campos sensíveis e contexto de origem. O teste compartilhado do buffer cobre os quatro consumidores do teste visual exclusivo de main. Preservar também os controles próprios de retenção. |
+| tests/ci/config-painted-backdrop.cjs, tests/vis002c-v03-scoped-raster.mjs | Medições de fundo renderizado têm escopo de candidato e mapeamento de superfícies. Preservar as limitações da prova visual. |
+| tests/ci/nav-flow-responsive-crossbrowser.cjs, tests/ci/nav005-trigger-contract.test.cjs, tests/ci/public-navigation-semantic-browser.mjs, tests/public-pages-smoke.cjs | O buffer aguarda o perfil WebKit efetivo e amplia a cobertura de consumidores e rótulos. Preservar os gatilhos e a validação por navegador. |
+| tests/home-hero-phone-geometry-browser.cjs, tests/ui-theme-contract.cjs | Geometria do vídeo, alvo de interação e pares de tema têm contratos próprios. Preservar os limites do player e a verificação de cores por contexto. |
+| tests/ci/viewer-base-price-trigger-contract.test.cjs, tests/ci/viewer-price-wire-contract.test.cjs, tests/viewer-base-price-browser-gate.mjs, tests/viewer-secondary-header-browser-gate.mjs | O buffer verifica alcançabilidade dos contratos de preço e recuperação de foco após retry. Preservar projeção pública e comportamento de erro sem roubar foco. |
+
+O teste exclusivo de main tests/ci/visual-capture-privacy.test.cjs é substituído no buffer pelas asserções em tests/ci/browser-setup-contract.test.cjs. Os quatro fluxos continuam acionados pelo helper compartilhado. Os testes exclusivos de main de classificação ARC-13 e concorrência têm os equivalentes registrados nas seções anteriores. Os workflows de higiene, navegação e seus manifests mantêm a autoridade de cada destino. O workflow buyer-configuration-boundary do buffer reorganiza os testes e inclui ciclo de grant, fixture local e preflight. Preservar seus gatilhos, inclusive a origem do contrato de sessão.
+
+### Registros e ativos
+
+| Caminhos | Contrato e disposição |
+|---|---|
+| ops/branch-dispositions.json, ops/branch-hygiene-batch.json, ops/branch-dispositions-development.json, ops/branch-hygiene-development-batch.json, ops/branch-hygiene-development-retirement.json | Lotes e disposições são autorizações limitadas a refs e provas específicas. Preservar separação por destino e revalidar antes de retirar qualquer ref. |
+| docs/architecture/arc13/inventory-refresh-development-2026-11-21.md, docs/architecture/arc13/*reviewed-overlay*.json, docs/architecture/inventories/dom-001-contract-ownership.json | Recibos de revisão e ownership mantêm proveniência e consumidores. Preservar o vínculo com os blobs revisados e não aplicar overlays de um destino ao outro. |
+| docs/architecture/arc03c-source-authority-and-netlify-build-2026-10-22.md, docs/architecture/vis002c-v03-product-integration-2026-10-24.md | Registros de origem de compilação e integração visual conservam seu destino e limites de prova. |
+| docs/handoffs/ARCHITECTURE-CURRENT-2026-10-22.md, docs/handoffs/HANDOVER-CURRENT-2026-10-26.md, docs/runbooks/evidence-maintenance.md, docs/work/r1-branch-hygiene.md, CURRENT_STATE.md, README.md | Registros e instruções operacionais refletem o destino. Usar o registro v0.9 e os contratos atuais para decisões; preservar recibos históricos. |
+| review-assets/stone-backing, review-assets/stone-cleanplate, review-assets/stone-masks | Fontes e configurações de revisão têm proveniência própria. Preservar os ativos associados à revisão e validar com o gate de fidelidade antes de promover. |
+
+Os caminhos exclusivos de development restantes são registros e testes de reconciliação, contratos de CI, ferramentas M2D Operations, fontes de revisão e fixtures específicas de buffer. Seus consumidores são os gates e a execução do buffer. Preservar esses conjuntos no destino, usando os contratos e recibos individuais para qualquer promoção. Documentos históricos e capturas não constituem autorização de publicação. Os caminhos exclusivos de main são os dez identificados acima e nas seções de higiene e privacidade. Nenhum deles exige copiar a árvore inteira.
+
+A validação local executou 63 testes de contratos ARC-13, acesso, navegação, privacidade, Viewer e prontidão de workflows, além de 6 testes Python de recibos visuais. A leitura não comprova homologação visual nem altera runtime, gates ou autorização de exclusão.
