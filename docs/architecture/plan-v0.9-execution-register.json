@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3972,6 +3972,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1531",
+          "sha": "0e7d45e72baac24d0869b007ecd2dd1ce49fcfad",
+          "detail": "A #1531 publicou a distinção contextual entre status de recuperação e alertas bloqueantes, com validação automatizada. A revisão dos demais estados e a homologação assistiva continuam pendentes."
+        },
           {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/ci/admin-static-copy.test.cjs","sha":"1ff694398bc047c1aba1ad183efe481df821ca68","detail":"Validações locais impeditivas do Admin anunciam alerta assertivo e retornam ao status polido nas mensagens seguintes. Erro visual, regras e permissões permanecem iguais. Testes locais e overlays ARC-13 passaram; revisão assistiva humana segue separada."},
         {
           "source": "app/landing/landing.css",
@@ -4844,6 +4849,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1531",
+          "sha": "0e7d45e72baac24d0869b007ecd2dd1ce49fcfad",
+          "detail": "A PR #1531 integrou o feedback de recuperação do Configurador e Viewer e a prioridade de alertas de publicação do Admin. Os gates de navegador e banco isolado passaram; a revisão assistiva humana continua separada."
+        },
+        {
           "source": "app/access/access.js; tests/ci/access-confirmation-copy.test.mjs; tests/access-session-browser.cjs",
           "sha": "0e04b5a6b03a1222e37c74844378e6140e2d68dc",
           "detail": "O resgate distingue link explicitamente inválido de resultado não confirmado por falha de rede ou serviço. O token é descartado e não há reenvio automático. Testes de contrato e Chromium local passaram."
@@ -5428,6 +5438,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1531",
+          "sha": "0e7d45e72baac24d0869b007ecd2dd1ce49fcfad",
+          "detail": "A #1531 passou os gates de foco, recuperação, movimento reduzido e tela cheia, além do ciclo de acesso em banco isolado. O deploy de produção ficou ready; isto não comprova homologação assistiva humana."
+        },
         {
           "source": "app/app.js; tests/configurator-copy-contract.test.cjs",
           "sha": "b62f767696b8a4c31ee3ca88d5b995b6c96f4ea1",
@@ -8253,6 +8268,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1531",
+          "sha": "0e7d45e72baac24d0869b007ecd2dd1ce49fcfad",
+          "detail": "A PR #1531 publicou os contratos de mensagens de recuperação do Viewer e Configurador, com falhas e novas tentativas testadas. A cobertura de todos os consumidores dinâmicos permanece parcial."
+        },
+        {
           "source": "app/access/access.js; tests/ci/access-confirmation-copy.test.mjs; tests/access-session-browser.cjs",
           "sha": "0e04b5a6b03a1222e37c74844378e6140e2d68dc",
           "detail": "A confirmação de acesso usa mensagens fixas do catálogo para os resultados confirmado, inválido e não confirmado. O manifesto de páginas e as ocorrências revisadas foram sincronizados e validados."
@@ -8980,10 +9000,15 @@
       "reconciliation": "partial",
       "local": "partial",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1531",
+          "sha": "0e7d45e72baac24d0869b007ecd2dd1ce49fcfad",
+          "detail": "O smoke público da #1531 verificou seleção numerada, fallback sem catálogo e navegação em desktop e celular. A execução hospedada passou; a cobertura integral de localização continua aberta."
+        },
         {
           "source": "app/access/access.js; tests/ci/access-confirmation-copy.test.mjs; tests/access-session-browser.cjs",
           "sha": "0e04b5a6b03a1222e37c74844378e6140e2d68dc",

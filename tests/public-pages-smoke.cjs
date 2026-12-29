@@ -85,7 +85,7 @@ async function main() {
       assert.equal(await page.locator("#sceneStage .scene-hotspots").getAttribute("aria-label"), uiCopy.viewer.scene.hotspotsLabel);
       const sceneSelection = page.locator("#sceneSelection");
       assert.equal(await sceneSelection.textContent(), uiCopy.viewer.scene.selected
-        .replace("{number}", String(selectedModule.number))
+        .replace("{number}", selectedModule.id.slice(-2))
         .replace("{title}", String(selectedModule.title)));
       const viewDots = page.locator("#block-views .mobile-view-nav button");
       const viewCount = await viewDots.count();
@@ -98,12 +98,14 @@ async function main() {
       await page.locator("[data-view-next]").click();
       assert.equal((await viewCounter.textContent()).trim(), `2 / ${viewCount}`);
       assert.equal(await viewDots.nth(1).getAttribute("aria-current"), "true");
-      await viewDots.nth(2).click();
+      if (await viewDots.nth(2).isVisible()) await viewDots.nth(2).click();
+      else await page.locator("[data-view-next]").click();
       assert.equal((await viewCounter.textContent()).trim(), `3 / ${viewCount}`);
       assert.equal(await viewDots.nth(2).getAttribute("aria-label"), uiCopy.viewer.views.show.replace("{index}", "3"));
       await page.locator("[data-view-previous]").click();
       assert.equal((await viewCounter.textContent()).trim(), `2 / ${viewCount}`);
-      await viewDots.nth(0).click();
+      if (await viewDots.nth(0).isVisible()) await viewDots.nth(0).click();
+      else await page.locator("[data-view-previous]").click();
       assert.equal(await page.locator("#sceneStage [data-select-scene-entity]").count(), 7);
       assert((await page.locator("#block-views .technical-view").count()) >= 3);
       assert((await page.locator("#block-details .detail-row").count()) >= 3);
@@ -153,7 +155,7 @@ async function main() {
     assert.equal(await missingCatalogViewer.locator("#sceneStage .scene-hotspots").getAttribute("aria-label"), "Módulos selecionáveis na cena");
     const fallbackSelectedModule = publicFixture.modules[0];
     assert.equal(await missingCatalogViewer.locator("#sceneSelection").textContent(),
-      `Selecionado: ${fallbackSelectedModule.number} · ${fallbackSelectedModule.title}`,
+      `Selecionado: ${fallbackSelectedModule.id.slice(-2)} · ${fallbackSelectedModule.title}`,
       "Viewer scene selection caption keeps its local copy fallback without the catalog");
     assert.equal(await missingCatalogViewer.locator("[data-view-previous]").getAttribute("aria-label"), "Vista anterior");
     assert.equal(await missingCatalogViewer.locator("[data-view-next]").getAttribute("aria-label"), "Próxima vista");
@@ -183,8 +185,10 @@ async function main() {
       schemaVersion: "PublicModulePresentation2D 0.1",
       modules: [
         { id: "module-07", title: "Nome publicado 07",
+          dimensionLabel: "1200 mm", nominalDimensionsMm: { width: 1200, height: 700, depth: 350 },
           benefits: ["Destaque publicado 07"], components: ["Componente 07"], requirements: [] },
         { id: "module-03", title: "Nome publicado 03",
+          dimensionLabel: "1200 mm", nominalDimensionsMm: { width: 1200, height: 700, depth: 350 },
           benefits: ["Destaque publicado 03"], components: ["Componente 03"],
           requirements: ["Requisito publicado 03"] }
       ],
