@@ -279,7 +279,7 @@ for (const key of ["restrictedEyebrow", "loginHeading", "loginIntro", "emailLabe
 assert(adminHeaderFallback.includes(`data-admin-shell-copy="documentTitle">${copy.admin.shell.documentTitle}</title>`), "Admin retains its static document title");
 assert.equal((adminHeaderFallback.match(/aria-label="Mostrar senha" title="Mostrar senha">Mostrar<\/button>/g) || []).length, 2,
   "both password reveal controls retain their static accessible name and label");
-assert.match(adminHeaderFallback, /src="admin\/admin\.bundle\.js\?v=[a-zA-Z0-9_-]+"/, "Admin loads a versioned compiled bundle");
+assert.match(adminHeaderFallback, /src="admin\/admin\.bundle\.js\?v=[a-zA-Z0-9_-]+(?:&amp;[a-zA-Z0-9_-]+=[a-zA-Z0-9_-]+)*"/, "Admin loads a versioned compiled bundle");
 assert(adminHeaderFallback.includes(`aria-label="${copy.brand.homeLinkAriaLabel}"`), "Admin keeps the catalog-matched brand-link fallback");
 assert(adminHeaderFallback.includes(`alt="${copy.brand.logoAlt}"`), "Admin keeps the catalog-matched logo alternative fallback");
 assert(adminHeaderFallback.includes(`>${copy.brand.logoAlt}</strong>`), "Admin keeps the catalog-matched hidden brand fallback");
