@@ -473,7 +473,15 @@ test('TST-004 public navigation assertions resolve to exact reachable workflow r
       assert(browserSource.includes(anchor), assertion.assertionId + ' source assertion anchor is missing: ' + anchor);
     }
   }
-  assert.equal(assertionIds.size, 7, 'this slice maps seven meaningful assertion groups');
+  assert.equal(assertionIds.size, 9, 'this slice maps navigation plus separate local zoom and font groups');
+  for (const id of ['public-browser-zoom', 'public-default-font']) {
+    const row = publicNavigationCrosswalk.assertions.find(entry => entry.assertionId === id);
+    assert.deepEqual(row.executionIds, ['development-public-navigation', 'main-nav005-public-header']);
+    assert(row.fixture.includes('excluded from hosted WebKit'));
+  }
+  assert(browserSource.includes('if(HOSTED_WEBKIT || !requestedEngines.includes("chromium"))return;'));
+  assert(browserSource.includes('The tabs.setZoom extension receipt is a separate local Chromium check'));
+  assert.equal(publicNavigationCrosswalk.browserZoomAndFontReadback.pullRequest, 1593);
   const fullscreen = publicNavigationCrosswalk.assertions.find((entry) => entry.assertionId === 'development-public-video-fullscreen');
   assert.deepEqual(fullscreen.executionIds, ['development-public-navigation']);
   assert.equal(fullscreen.source.file, 'tests/ci/public-navigation-semantic-browser.mjs');
