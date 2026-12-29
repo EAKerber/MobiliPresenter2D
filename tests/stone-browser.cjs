@@ -1,3 +1,4 @@
+const {sensitiveFields} = require("./ci/visual-review.cjs");
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -45,7 +46,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   await requirePublishedV5(page, process.env.CI_EXPECT_PUBLISHED_V5 === "1");
 
   const settle = () => page.waitForTimeout(350);
-  const screenshot = name => process.env.M2D_CAPTURE_REVIEW === '1' ? page.screenshot({path: path.join(output, `${name}.png`), fullPage: true, animations: 'disabled'}) : Promise.resolve();
+  const screenshot = name => process.env.M2D_CAPTURE_REVIEW === '1' ? page.screenshot({path: path.join(output, `${name}.png`), fullPage: true, animations: 'disabled', mask: [sensitiveFields(page)]}) : Promise.resolve();
   const state = () => page.evaluate(() => structuredClone(window.CASA_EM_MODULOS_DEBUG.getState()));
   const waitState = predicateSource => page.waitForFunction(source => {
     const current = window.CASA_EM_MODULOS_DEBUG.getState();

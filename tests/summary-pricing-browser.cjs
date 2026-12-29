@@ -1,3 +1,4 @@
+const {sensitiveFields} = require("./ci/visual-review.cjs");
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -237,7 +238,7 @@ function parseBrl(text) {
 
   assert.deepEqual(errors, [], 'browser console must remain clean');
   await go('summary');
-  if (process.env.M2D_CAPTURE_REVIEW === '1') await page.screenshot({ path: path.join(output, 'summary-pricing.png'), fullPage: true, animations: 'disabled' });
+  if (process.env.M2D_CAPTURE_REVIEW === '1') await page.screenshot({ path: path.join(output, 'summary-pricing.png'), fullPage: true, animations: 'disabled', mask: [sensitiveFields(page)] });
   const result = {
     status: 'PASS',
     targetUrl,

@@ -11,6 +11,7 @@ on:
       - 'tests/home-hero-phone-geometry-browser.cjs'
       - 'tests/exposed-sides-glass.cjs'
       - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/visual-capture-privacy.test.cjs'
       - 'tools/test_visual_evidence_receipt.py'
       - 'tests/ui-theme-browser.cjs'
       - 'tests/css-03-module-number-browser.cjs'
@@ -31,6 +32,7 @@ on:
       - 'tests/home-hero-phone-geometry-browser.cjs'
       - 'tests/exposed-sides-glass.cjs'
       - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/visual-capture-privacy.test.cjs'
       - 'tools/test_visual_evidence_receipt.py'
       - 'tests/ui-theme-browser.cjs'
       - 'tests/css-03-module-number-browser.cjs'
@@ -65,6 +67,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify visual capture privacy
+        run: node --test tests/ci/visual-capture-privacy.test.cjs
       - name: Verify visual evidence retention contract
         run: python3 -B -m unittest discover -s tools -p test_visual_evidence_receipt.py
       - name: Verify shared UI theme contract

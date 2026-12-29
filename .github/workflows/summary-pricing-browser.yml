@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/visual-capture-privacy.test.cjs'
       - 'app/**'
       - 'tests/summary-pricing-browser.cjs'
       - 'tests/configurator-scene-fallback.test.cjs'
@@ -18,6 +20,8 @@ on:
       - 'tests/ci/browser-setup-contract.test.cjs'
   pull_request:
     paths:
+      - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/visual-capture-privacy.test.cjs'
       - 'app/**'
       - 'tests/summary-pricing-browser.cjs'
       - 'tests/configurator-scene-fallback.test.cjs'
@@ -54,6 +58,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify visual capture privacy
+        run: node --test tests/ci/visual-capture-privacy.test.cjs
       - name: Static summary ownership gate
         run: |
           test "$(grep -c 'function renderCurrentValue' app/app.js)" -eq 1
