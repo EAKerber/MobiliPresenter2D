@@ -787,4 +787,15 @@ for (const [sheet, owner] of [
 }
 assert.match(read("app/config/index.html"), /class="module-list" id="moduleList"/);
 assert.match(read("architecture/pages/how-it-works.page.html"), /class="module-grid"/);
+// Scene tags share their shape and surface; each renderer retains its text color.
+const sceneCss = read("app/core/scene-component.css");
+const tagRule = sceneCss.match(/\.scene-hotspot__tag\s*\{([^}]+)\}/)?.[1] || "";
+for (const property of ["border:", "border-radius:", "background:", "font-size:", "font-weight:"]) {
+  assert.ok(tagRule.includes(property), "shared scene tag owns " + property);
+}
+for (const sheet of ["app/styles.css", "app/viewer/viewer.css"]) {
+  const rule = read(sheet).match(/\.scene-hotspot__tag\s*\{([^}]+)\}/)?.[1] || "";
+  assert.match(rule, /color:/, sheet + " retains its own tag color");
+  assert.doesNotMatch(rule, /(?:border|background|font-size|font-weight):/, sheet + " does not duplicate tag skin");
+}
 console.log("DS-01 asset hashes, eight shells, catalog-backed theme labels, theme auto/explicit/sync and image switching: PASS");

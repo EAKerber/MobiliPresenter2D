@@ -54,7 +54,7 @@ html[data-theme="light"] .scene-hotspot:focus-visible {
 html[data-theme="dark"] .scene-hotspot:focus-visible {
   box-shadow: inset 0 0 0 8px #111;
 }
-.scene-hotspot__tag { border: 1px solid rgba(226, 201, 145, .8); border-radius: 50%; background: #1b1c1a; color: #d8cbbb; font-size: 11px; font-weight: 800; }
+.scene-hotspot__tag { color: #d8cbbb; }
 .finish-layer { opacity: 0; background-position: center; background-repeat: repeat; -webkit-mask-image: var(--mask-image); mask-image: var(--mask-image); -webkit-mask-position: center; mask-position: center; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-mode: alpha; mask-mode: alpha; }
 .finish-layer.is-color { opacity: var(--finish-opacity, .72); }
 .finish-layer.is-texture { background-blend-mode: luminosity; background-position: 0 0; filter: brightness(var(--finish-brightness, 1)); }

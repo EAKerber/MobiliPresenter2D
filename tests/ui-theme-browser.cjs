@@ -319,6 +319,35 @@ async function assertSceneFocusInset(browser) {
   } finally { await page.close(); }
 }
 
+// Compare the shared tag with the former consumer declarations in the same cascade.
+async function assertSceneTagSkin(browser) {
+  const page = await browser.newPage();
+  const readCss = name => fs.readFileSync(path.join(__dirname, "..", name), "utf8");
+  try {
+    for (const [sheet, color] of [["app/styles.css", "var(--accent-strong)"], ["app/viewer/viewer.css", "#d8cbbb"]]) {
+      for (const theme of ["light", "dark"]) for (const state of ["", "is-selected"]) {
+        await page.setContent('<html data-theme="' + theme + '"><head><style>'
+          + readCss("app/core/scene-component.css") + readCss("app/public-theme.css")
+          + readCss(sheet) + readCss("app/ui-theme.css")
+          + '</style></head><body><button class="scene-hotspot ' + state + '">'
+          + '<span class="scene-hotspot__tag">1</span>'
+          + '<span id="legacy" style="border:1px solid rgba(226,201,145,.8);border-radius:50%;'
+          + 'background:#1b1c1a;font-size:11px;font-weight:800;color:' + color + '">1</span>'
+          + '</button></body></html>');
+        const values = await page.evaluate(() => {
+          const properties = ["borderTopColor", "borderTopWidth", "borderTopStyle", "borderTopLeftRadius",
+            "backgroundColor", "fontSize", "fontWeight", "color"];
+          return [".scene-hotspot__tag", "#legacy"].map(selector => {
+            const style = getComputedStyle(document.querySelector(selector));
+            return properties.map(property => style[property]);
+          });
+        });
+        assert.deepEqual(values[0], values[1], sheet + " " + theme + " " + state + " tag skin");
+      }
+    }
+  } finally { await page.close(); }
+}
+
 async function main() {
   fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch({ headless: true });
@@ -328,6 +357,7 @@ async function main() {
     await assertAdminFocusAlias(browser, origin);
     await assertModuleCardScopes(browser, origin);
     await assertSceneFocusInset(browser);
+    await assertSceneTagSkin(browser);
     await assertBrandSwapDuringSlowLoad(browser, origin);
     await assertCachedThemeRefresh(browser);
     for (const viewport of viewports) {
