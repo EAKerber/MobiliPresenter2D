@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import test from "node:test";
-import { resolve, dirname } from "node:path";
+import { resolve, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as policy from "../../netlify/access/identity-policy.mjs";
 import { cookieValue, hasSameOrigin, internalSecretMatches, jsonResponse, readJson } from "../../netlify/access/http.mjs";
@@ -49,6 +50,14 @@ test("Buyer authorization gate watches the endpoint, DTO projection and route ma
   const testedSources = [
     "netlify/functions/buyer-configuration.mjs",
     "app/core/published-buyer-projection.js",
+    "app/core/private-navigation.js",
+    "app/core/ui-copy.js",
+    "app/core/ui-theme.js",
+    "app/ui-theme.css",
+    "app/config/index.html",
+    "app/admin.html",
+    "tests/private-menu-logout-browser.cjs",
+    "tests/ci/access-surface-boundaries.test.mjs",
     "netlify.toml",
   ];
   for (const source of testedSources) {
@@ -56,6 +65,10 @@ test("Buyer authorization gate watches the endpoint, DTO projection and route ma
     assert.ok(pullRequest.includes(`      - '${source}'`), `pull-request gate watches ${source}`);
   }
 
+  assert.equal((workflow.match(/branches:\n\s+- main\n\s+- development/g) || []).length, 2,
+    "push and pull request both retain main and development coverage");
+  assert.ok(workflow.includes("run: node tests/private-menu-logout-browser.cjs"),
+    "private navigation browser contract runs for both target branches");
   const netlify = await readFile(resolve(ROOT, "netlify.toml"), "utf8");
   const buyerRoute = netlify.match(/\[\[redirects\]\]\s+from = "\/api\/buyer-configuration"[\s\S]*?force = true/);
   assert.ok(buyerRoute, "the Buyer endpoint has an explicit same-origin redirect");
@@ -586,17 +599,17 @@ test("private menu renders authoritative roles and ignores stale asynchronous se
   await new Promise((resolve) => setImmediate(resolve));
   assert.ok(privateHrefs().includes("/access/manage.html"), "late anonymous lookup cannot overwrite a newer admin state");
 
-  assert.ok(copyLookups.some(([key, fallback]) => key === "home.environments.items.cozinha.name" && fallback === "Cozinha"));
   const logoutButton = menu.buttons.find((button) => button.textContent === "Sair");
   assert.ok(copyLookups.some(([key, fallback]) => key === "navigation.logout" && fallback === "Sair"), "private logout uses the canonical copy key and safe fallback");
+  assert.ok(copyLookups.some(([key, fallback]) => key === "home.environments.items.cozinha.name" && fallback === "Cozinha"), "viewer link shares the published environment name");
   const logoutStatus = account.children.find((node) => node.getAttribute("role") === "status");
   logoutEndpointStatus = 503;
   await logoutButton.dispatch("click");
-  assert.equal(logoutStatus.getAttribute("role"), "alert");
-  assert.equal(logoutStatus.getAttribute("aria-live"), "assertive");
   assert.equal(logoutCalls, 0, "a failed session revocation cannot claim logout");
   assert.equal(location.assigned, undefined);
   assert.equal(logoutStatus.hidden, false);
+  assert.equal(logoutStatus.getAttribute("role"), "alert");
+  assert.equal(logoutStatus.getAttribute("aria-live"), "assertive");
   assert.equal(logoutButton.disabled, false);
   logoutEndpointStatus = 200;
   await logoutButton.dispatch("click");
@@ -608,9 +621,9 @@ test("private menu renders authoritative roles and ignores stale asynchronous se
   holdLogout = true;
   const before = fetchCalls.length;
   const pendingLogout = logoutButton.dispatch("click");
-  assert.equal(logoutStatus.getAttribute("role"), "status");
-  assert.equal(logoutStatus.getAttribute("aria-live"), "polite");
   assert.equal(logoutButton.disabled, true);
+  assert.equal(logoutStatus.getAttribute("role"), "status", "retry restores ordinary status");
+  assert.equal(logoutStatus.getAttribute("aria-live"), "polite");
   await logoutButton.dispatch("click");
   assert.equal(fetchCalls.length, before + 1, "concurrent clicks issue one revocation");
   releaseLogout();
@@ -744,7 +757,7 @@ test("confirmation status uses the shared catalog while preserving token and fal
   const keys = ["invalid", "found", "validating", "confirmed", "failed"];
   for (const key of keys) assert.equal(typeof catalog.accessConfirmation[key], "string");
   async function run(hash, ok, withTheme) {
-    const status = { textContent: "", setAttribute() {} };
+    const status = { textContent: "", setAttribute(name, value) { this[name] = value; } };
     const button = { hidden: true, disabled: false, addEventListener(_name, handler) { this.click = handler; } };
     const seen = [];
     const location = { hash, pathname: "/access/", search: "", assign(path) { this.assigned = path; } };
@@ -756,7 +769,7 @@ test("confirmation status uses the shared catalog while preserving token and fal
     new Function("document", "window", "history", "fetch", source)(
       { getElementById(id) { return id === "confirmAccess" ? button : status; } }, window,
       { replaceState() { location.hash = ""; } },
-      async (_url, options) => { body = JSON.parse(options.body); return { ok, json: async () => ({ ok }) }; }
+      async (_url, options) => { body = JSON.parse(options.body); return { ok, status: ok ? 200 : 400, json: async () => ok ? ({ ok }) : ({ error: "invalid_or_expired_link" }) }; }
     );
     const initial = status.textContent;
     if (button.click) await button.click();
@@ -800,5 +813,54 @@ test("cached invitation discards its bearer and ignores an in-flight redemption"
   await redeem;
   assert.equal(location.assigned, undefined, "a stale redemption cannot navigate");
   assert.equal(button.hidden, true, "the consumed bearer cannot be submitted again");
-  assert.ok(status.textContent.includes("Solicite um novo acesso"));
+  assert.ok(status.textContent.includes("solicite um novo link"));
+});
+
+
+test("protected endpoint dependencies remain reachable on both integration branches", async () => {
+  const workflow = (await readFile(resolve(ROOT, ".github/workflows/development-access-dto-boundary.yml"), "utf8"))
+    .replace(/\r\n/g, "\n");
+  const sections = ["pull_request", "push"].map((event) => {
+    const start = workflow.indexOf("  " + event + ":\n");
+    assert.ok(start >= 0, event + " trigger exists");
+    const section = workflow.slice(start + event.length + 4).split(/\n  [a-z_]+:/)[0];
+    assert.match(section, /branches:\s*\n\s+- main\s*\n\s+- development/);
+    const patterns = [...section.matchAll(/^      - '([^']+)'/gm)].map((match) => match[1]);
+    assert.ok(patterns.includes("tests/ci/access-surface-boundaries.test.mjs"), event + " watches this contract");
+    return { event, patterns };
+  });
+  const covers = (patterns, file) => patterns.reduce((matched, pattern) => {
+    const negative = pattern.startsWith("!");
+    const value = negative ? pattern.slice(1) : pattern;
+    const matches = value === file || (value.endsWith("/**") && file.startsWith(value.slice(0, -2)));
+    return matches ? !negative : matched;
+  }, false);
+  const pending = [
+    ...["access-check", "access-grants", "access-redeem", "access-session-logout", "access-session-status",
+      "admin-bootstrap", "buyer-configuration", "configuration"].map((name) => "netlify/functions/" + name + ".mjs"),
+    "netlify/edge-functions/access-gate.mjs"
+  ];
+  const seen = new Set();
+  while (pending.length) {
+    const file = pending.pop();
+    if (seen.has(file)) continue;
+    seen.add(file);
+    for (const { event, patterns } of sections) {
+      assert.ok(covers(patterns, file), event + " must watch protected dependency " + file);
+    }
+    const source = await readFile(resolve(ROOT, file), "utf8");
+    const imports = source.matchAll(/(?:from\s*|import\s*\(?\s*|require\s*\(\s*)["'](\.[^"']+)["']/g);
+    for (const [, specifier] of imports) {
+      const target = resolve(ROOT, dirname(file), specifier);
+      const candidates = [target, ...[".js", ".mjs", ".cjs"].map((ext) => target + ext), resolve(target, "index.js")];
+      const found = candidates.find((candidate) => existsSync(candidate) && /\.(?:mjs|cjs|js)$/.test(candidate));
+      assert.ok(found, "unresolved protected dependency " + file + " -> " + specifier);
+      const local = relative(ROOT, found).replaceAll("\\", "/");
+      assert.ok(!local.startsWith("../"), "dependency outside repository: " + local);
+      pending.push(local);
+    }
+  }
+  assert.ok(seen.has("netlify/access/identity-policy.mjs"), "identity policy is in the protected closure");
+  assert.ok(seen.has("app/core/published-buyer-projection.js"), "Buyer projection is in the protected closure");
+  assert.ok(workflow.includes("node --test tests/ci/access-surface-boundaries.test.mjs"));
 });

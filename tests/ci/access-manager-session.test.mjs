@@ -142,7 +142,7 @@ test("an old grant submission cannot reset or announce in a new session", async 
   h.auth(null);
   h.requests[1].resolve({ ok: true, json: async () => ({}) });
   await pending;
-  assert.equal(resets, 0);
+  assert.equal(resets, 1, "sign-out clears the form once; the old response cannot reset it again");
   assert.equal(h.byId("managerStatus").textContent, "");
   assert.equal(h.byId("managerPanel").hidden, true);
 });
@@ -394,4 +394,65 @@ test("manager failures announce urgently and a subsequent action restores status
   h.respond(3, []);
   await second;
   assert.equal(h.byId("managerStatus").attributes["aria-live"], "polite");
+});
+
+
+test("repeated identity notifications preserve a pending invitation", async () => {
+  const h = harness();
+  const user = { id: "synthetic-admin", roles: ["admin"] };
+  h.auth(user);
+  h.respond(0, []);
+  await tick();
+  h.byId("recipient").value = "buyer@example.test";
+  const submit = () => h.byId("grantForm").listeners.submit({ preventDefault() {} });
+  const pending = submit();
+  h.auth({ ...user, roles: ["admin"] });
+  assert.equal(h.byId("sendButton").disabled, true);
+  await submit();
+  assert.equal(h.requests.length, 2, "an identity refresh cannot duplicate the invitation");
+  h.requests[1].resolve({ ok: true, json: async () => ({ ok: true, grantId: "synthetic" }) });
+  await tick();
+  h.respond(2, [grant("buyer@example.test")]);
+  await pending;
+  assert.equal(h.byId("sendButton").disabled, false);
+});
+
+test("a changed principal or role clears the previous form and ignores its response", async () => {
+  const h = harness();
+  h.auth({ id: "first", roles: ["admin"] });
+  h.respond(0, []);
+  await tick();
+  let resets = 0;
+  h.byId("grantForm").reset = () => { resets++; };
+  h.byId("recipient").value = "buyer@example.test";
+  const pending = h.byId("grantForm").listeners.submit({ preventDefault() {} });
+  h.auth({ id: "second", roles: ["staff"] });
+  assert.equal(resets, 1);
+  h.requests[1].resolve({ ok: true, json: async () => ({ ok: true, grantId: "old" }) });
+  h.respond(2, []);
+  await pending;
+  await tick();
+  assert.equal(resets, 1, "the old response cannot reset the new form");
+  assert.equal(h.byId("managerStatus").textContent, "");
+  h.auth({ id: "second", roles: [] });
+  assert.equal(h.byId("managerPanel").hidden, true);
+  assert.equal(resets, 2, "role changes invalidate the previous view");
+});
+
+test("a cached manager rechecks the same principal before restoring private data", async () => {
+  const h = harness();
+  const user = { id: "synthetic-admin", roles: ["admin"] };
+  h.auth(user);
+  h.respond(0, [grant("buyer@example.test")]);
+  await tick();
+  h.page("pagehide");
+  assert.equal(h.byId("managerPanel").hidden, true);
+  assert.equal(h.byId("grantList").children.length, 0);
+  h.page("pageshow");
+  h.lookups[1].resolve(user);
+  await tick();
+  assert.equal(h.byId("managerPanel").hidden, false);
+  h.respond(1, [grant("new@example.test")]);
+  await tick();
+  assert.equal(recipient(h), "new@example.test");
 });

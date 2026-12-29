@@ -1222,7 +1222,7 @@
     ];
     let currentPage = Math.min(detailPageByEntity.get(entity.id) || 0, pages.length - 1);
     let isTransitioning = false;
-    const isReducedMotion = global.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const motionPreference = shouldReduceMotion;
     const isCollapsed = detailViewsCollapsedByEntity.has(entity.id);
     const navigation = document.createElement("div");
     navigation.className = "module-detail__carousel-navigation";
@@ -1251,16 +1251,16 @@
       clearDetailCarouselTimer();
     };
     const startAutoCycle = () => {
-      if (isReducedMotion || detailInteractionByEntity.has(entity.id) || pages.length < 2 || detailViewsCollapsedByEntity.has(entity.id)) return;
-      detailCarouselTimer = global.setInterval(() => renderPage((currentPage + 1) % pages.length, false), 7000);
+      if (motionPreference() || detailInteractionByEntity.has(entity.id) || pages.length < 2 || detailViewsCollapsedByEntity.has(entity.id)) return;
+      detailCarouselTimer = global.setInterval(() => motionPreference() ? clearDetailCarouselTimer() : renderPage((currentPage + 1) % pages.length, false), 7000);
     };
 
     const renderPage = (nextPage, interacted) => {
       if (interacted) stopAutoCycle();
       if (isTransitioning || nextPage === currentPage) return;
       isTransitioning = true;
-      stage.classList.add("is-fading");
-      detailCarouselTransitionTimer = global.setTimeout(() => {
+      stage.classList.toggle("is-fading", !motionPreference());
+      detailCarouselTransitionTimer = scheduleDetailPage(() => {
         detailCarouselTransitionTimer = null;
         currentPage = nextPage;
         detailPageByEntity.set(entity.id, currentPage);
@@ -1273,7 +1273,7 @@
         updateNavigationLabels();
         stage.classList.remove("is-fading");
         isTransitioning = false;
-      }, 180);
+      });
     };
 
     pages.forEach((page, index) => {
@@ -2037,6 +2037,7 @@
 
   const visibleCount = document.getElementById("visibleCount");
   const totalCount = document.getElementById("totalCount");
+  const visibleCountLabel = document.getElementById("visibleCountLabel");
   const alignmentGrid = document.getElementById("alignmentGrid");
   const restoreButton = document.getElementById("restoreButton");
 
@@ -2262,9 +2263,15 @@
     const visible = visibility.getVisibleControllableEntities(scene, state).filter((entity) => configured.has(entity.id));
     visibleCount.textContent = String(visible.length);
     totalCount.textContent = String(configuredControllable.length);
-    updateVisibleCountLabel(configuredControllable.length);
+    if (visibleCountLabel) {
+      const singular = configuredControllable.length === 1;
+      visibleCountLabel.textContent = singular
+        ? uiCopy("configurator.miniScene.countSingular", "módulo visível")
+        : uiCopy("configurator.miniScene.countPlural", "módulos visíveis");
+    }
     syncFingerprint();
   }
+
   function syncFinishMasks(resolved) {
     if (sceneViewer?.dataset.sceneImageUnavailable === "true") return;
     const updates = [];
@@ -2676,17 +2683,35 @@
     syncLayerVisibility();
   });
 
-  function failClosedPublishedConfiguration(error) {
+  function failClosedPublishedConfiguration(error, retry = null) {
     console.error("Configuração publicada inválida:", error);
     document.documentElement.dataset.publishedConfigurationStatus = "invalid";
-    document.querySelector(".published-config-error")?.remove();
+    const previous = document.querySelector(".published-config-error");
+    const restoreFocus = Boolean(previous?.contains(document.activeElement));
+    previous?.remove();
+    const feedback = document.createElement("div");
+    feedback.className = "published-config-error";
     const message = document.createElement("p");
-    message.className = "published-config-error";
     message.setAttribute("role", "alert");
+    message.tabIndex = -1;
     message.textContent = uiCopy("configurator.feedback.configurationUnavailable", "Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.");
+    feedback.append(message);
+    if (retry) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "button button--secondary";
+      button.textContent = uiCopy("configurator.feedback.retryConfiguration", "Tentar novamente");
+      button.addEventListener("click", () => {
+        if (button.getAttribute("aria-disabled") === "true") return;
+        button.setAttribute("aria-disabled", "true");
+        retry(button);
+      });
+      feedback.append(button);
+    }
     const header = document.querySelector(".topbar");
-    if (header) header.after(message);
-    else document.body.prepend(message);
+    if (header) header.after(feedback);
+    else document.body.prepend(feedback);
+    if (restoreFocus) (feedback.querySelector("button") || message).focus({ preventScroll: true });
     const workspace = document.querySelector(".workspace");
     if (workspace) {
       workspace.inert = true;
@@ -2715,20 +2740,25 @@
       const current = ++generation;
       request?.abort();
       request = new AbortController();
+      let retryable = true;
       document.documentElement.dataset.publishedConfigurationStatus = "loading";
       try {
         const response = await fetch("/api/buyer-configuration", {
           credentials: "same-origin", cache: "no-store", signal: request.signal
         });
+        retryable = response.status === 429 || response.status >= 500;
         if (!response.ok) {
           if (response.status === 422) throw new TypeError("invalid published configuration returned by the server");
           throw new Error("published configuration unavailable or unauthorized");
         }
+        retryable = false;
         const settings = await response.json();
         if (current !== generation) return;
         applyConfiguratorSettings(settings);
         syncBottomDockUi();
-        document.querySelector(".published-config-error")?.remove();
+        const feedback = document.querySelector(".published-config-error");
+        const restoreFocus = feedback?.contains(document.activeElement);
+        feedback?.remove();
         if (suspendedWorkspace && workspace) {
           workspace.hidden = suspendedWorkspace.hidden;
           workspace.inert = suspendedWorkspace.inert;
@@ -2739,8 +2769,12 @@
           syncPinnedSceneUi();
         }
         document.documentElement.dataset.publishedConfigurationStatus = "validated";
+        if (restoreFocus && workspace) {
+          workspace.tabIndex = -1;
+          workspace.focus({ preventScroll: true });
+        }
       } catch (error) {
-        if (current === generation) failClosedPublishedConfiguration(error);
+        if (current === generation) failClosedPublishedConfiguration(error, retryable ? refreshPublishedConfiguration : null);
       } finally {
         if (current === generation) request = null;
       }
@@ -2852,7 +2886,7 @@
     const element = document.activeElement;
     const controls = [
       ["#finishSwatches [data-finish-id]", ["data-finish-id"]],
-      ["#moduleDetail [data-local-finish-id]", ["data-local-finish-id", "data-local-finish-module"]],
+      ["#moduleDetail :is([data-local-finish-id], [data-detail-visibility])", ["data-local-finish-id", "data-local-finish-module", "data-detail-visibility"]],
       ["#stonePackageOptions [data-stone-package-id]", ["data-stone-package-id"]],
       ["#servicesChecklist [data-global-service-id]", ["data-global-service-id"]]
     ];
@@ -2870,14 +2904,6 @@
     if (replacement && !replacement.disabled && replacement.getClientRects().length) {
       replacement.focus({ preventScroll: true });
     }
-  }
-
-  function updateVisibleCountLabel(total) {
-    const label = document.getElementById("visibleCountLabel");
-    if (!label) return;
-    label.textContent = total === 1
-      ? uiCopy("configurator.miniScene.countSingular", "módulo visível")
-      : uiCopy("configurator.miniScene.countPlural", "módulos visíveis");
   }
 
   function ensureRuntimeAvailable() {
@@ -2902,6 +2928,7 @@
     }
     return true;
   }
+
   function finishLabelById(id) {
     return catalog.options.finishes.find((finish) => finish.id === id)?.publicLabel
       || uiCopy("configurator.moduleDetail.finishUnavailable", "Acabamento não informado");
@@ -2919,6 +2946,14 @@
     const names = estimate.moduleEstimates.filter(({ estimate: item }) => item.localCents).map(({ item }) => item.title);
     appendPriceBreakdownRow(composition, uiCopy("configurator.summary.localAdjustments", "Adicionais locais"), "+" + formatCurrency(estimate.breakdown.localCents),
       formatDetailCopy(uiCopy("configurator.summary.localAdjustmentDetail", "Incluídos em: {names}."), { names: names.join(", ") }));
+  }
+
+  function scheduleDetailPage(finishPage) {
+    if (shouldReduceMotion()) {
+      finishPage();
+      return null;
+    }
+    return global.setTimeout(finishPage, 180);
   }
 
 })(window);

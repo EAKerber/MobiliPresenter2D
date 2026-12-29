@@ -66,7 +66,8 @@
       found: "Link encontrado. Confirme para resgatar o acesso.",
       validating: "Validando o acesso…",
       confirmed: "Acesso confirmado. Abrindo o configurador…",
-      failed: "Não foi possível validar este link. Solicite um novo acesso à equipe."
+      failed: "Não foi possível validar este link. Solicite um novo acesso à equipe.",
+      unconfirmed: "Não foi possível confirmar o acesso. Verifique sua conexão e solicite um novo link à equipe se necessário."
     }),
     navigation: Object.freeze({
       menu: Object.freeze({
@@ -425,6 +426,7 @@
     video: Object.freeze({
       presentationTitle: "Casa em Módulos — apresentação institucional",
       youtubeLink: "Assistir no YouTube ↗",
+      playbackFailure: "Não foi possível reproduzir o vídeo. Tente novamente.",
       fullscreen: Object.freeze({
         open: "Abrir vídeo em tela cheia",
         close: "Sair da tela cheia",
@@ -512,6 +514,7 @@
         handlePending: "Puxador será definido depois.",
         applied: "{label} aplicado ao conjunto.",
         reset: "Recomeçar a configuração? Suas escolhas atuais serão removidas.",
+        retryConfiguration: "Tentar novamente",
         configurationUnavailable: "Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível."
       }),
       navigation: Object.freeze({
@@ -558,8 +561,7 @@
       }),
       moduleDetail: Object.freeze({
         emptyScene: "Selecione um módulo na cena para abrir sua ficha.",
-        selected: "Ficha selecionada: {title}",
-        focusAria: "Recorte isolado de {title}",
+        selected: "Ficha selecionada: {title}", focusAria: "Recorte isolado de {title}",
         close: "Fechar detalhes do módulo",
         priceLabel: "Valor atual na simulação",
         panelPrice: "Valor local do painel. Pedra e serviços aparecem uma única vez no resumo.",
@@ -578,14 +580,14 @@
         fronts: "Frentes",
         cabinetry: "Caixaria",
         finishUnavailable: "Acabamento não informado",
+        nominalDimensions: "Medidas nominais",
+        axisWidth: "Largura", axisHeight: "Altura", axisDepth: "Profundidade", axisThickness: "Espessura",
+        dimensionSummary: "Medidas nominais: {measures}{axes}",
         dimensionWidth: "largura",
         dimensionHeight: "altura",
         dimensionDepth: "profundidade",
         dimensionChange: "{dimension} ajustada para {value} mm",
         dimensionRule: "{changes} pela regra de configuração.",
-        nominalDimensions: "Medidas nominais",
-        axisWidth: "Largura", axisHeight: "Altura", axisDepth: "Profundidade", axisThickness: "Espessura",
-        dimensionSummary: "Medidas nominais: {measures}{axes}",
         highlights: "Destaques",
         includedComponents: "Componentes inclusos",
         requirementUnavailable: "Indisponível enquanto o módulo estrutural necessário estiver fora da composição.",

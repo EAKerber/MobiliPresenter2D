@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -115,8 +116,9 @@ test("buyer API denies before Blob and only trusts verified sessions", async () 
   }
 });
 
+
 test("access authorization gate watches shared V5 inputs on push and pull request", async () => {
-  const workflow = readFileSync(new URL("../../.github/workflows/development-access-dto-boundary.yml", import.meta.url), "utf8");
+  const workflow = await readFile(new URL("../../.github/workflows/development-access-dto-boundary.yml", import.meta.url), "utf8");
   const events = ["push", "pull_request"].map(event => {
     const start = workflow.indexOf("  " + event + ":");
     assert.ok(start >= 0, event);

@@ -212,9 +212,11 @@ async function verifyFullscreenFailure(page, buttonSelector, targetSelector) {
       configurable: true, value: () => Promise.reject(new Error("permission denied"))
     });
     try {
+      // Let any native exit and the rejected request settle before inspecting feedback.
+      await new Promise(resolve => setTimeout(resolve, 0));
       button.click();
-      await Promise.resolve();
-      const status = target.querySelector('[role="status"]');
+      await new Promise(resolve => setTimeout(resolve, 0));
+      const status = target.querySelector('.video-fullscreen-status[role="status"]');
       const failure = status.textContent;
       const pressed = button.getAttribute("aria-pressed");
       document.dispatchEvent(new Event("fullscreenchange"));
@@ -304,7 +306,7 @@ async function verifyHeroActionHover(browser, origin) {
           return Math.abs(y - expected) < 0.1;
         }, target, { timeout: 1500 });
         await action.hover();
-        await waitOffset(-2);
+        await waitOffset(motion === "reduce" ? 0 : -2);
         await page.mouse.move(0, 0);
         await waitOffset(0);
         assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), theme);

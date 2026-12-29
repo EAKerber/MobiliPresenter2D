@@ -6,6 +6,7 @@ on:
       - main
       - development
     paths:
+      - 'app/access/**'
       - 'app/core/administration-v5.js'
       - 'app/core/configuration.js'
       - 'app/core/flow-model.js'
@@ -27,10 +28,14 @@ on:
       - 'app/data/scene-data.js'
       - 'app/tools/test-published-buyer-projection.js'
       - 'app/tools/v5-publication-preflight.js'
-      - 'app/access/**'
       - 'app/admin/admin.js'
       - 'app/core/admin-bootstrap-retry.mjs'
       - 'app/core/private-navigation.js'
+      - 'app/config/index.html'
+      - 'app/admin.html'
+      - 'app/core/ui-copy.js'
+      - 'app/core/ui-theme.js'
+      - 'app/ui-theme.css'
       - 'netlify/edge-functions/access-gate.mjs'
       - 'netlify/functions/access-check.mjs'
       - 'netlify/functions/access-grants.mjs'
@@ -44,6 +49,7 @@ on:
       - 'app/tools/test-v5-endpoint-safety.js'
       - 'app/tools/test-access-policy.mjs'
       - 'netlify/access/**'
+      - 'tests/access-postgres-lifecycle.test.mjs'
       - 'tests/ci/access-dto-boundary.test.mjs'
       - 'tests/access-session-browser.cjs'
       - 'tests/private-menu-logout-browser.cjs'
@@ -58,6 +64,7 @@ on:
       - main
       - development
     paths:
+      - 'app/access/**'
       - 'app/core/administration-v5.js'
       - 'app/core/configuration.js'
       - 'app/core/flow-model.js'
@@ -79,10 +86,14 @@ on:
       - 'app/data/scene-data.js'
       - 'app/tools/test-published-buyer-projection.js'
       - 'app/tools/v5-publication-preflight.js'
-      - 'app/access/**'
       - 'app/admin/admin.js'
       - 'app/core/admin-bootstrap-retry.mjs'
       - 'app/core/private-navigation.js'
+      - 'app/config/index.html'
+      - 'app/admin.html'
+      - 'app/core/ui-copy.js'
+      - 'app/core/ui-theme.js'
+      - 'app/ui-theme.css'
       - 'netlify/edge-functions/access-gate.mjs'
       - 'netlify/functions/access-check.mjs'
       - 'netlify/functions/access-grants.mjs'
@@ -96,6 +107,7 @@ on:
       - 'app/tools/test-v5-endpoint-safety.js'
       - 'app/tools/test-access-policy.mjs'
       - 'netlify/access/**'
+      - 'tests/access-postgres-lifecycle.test.mjs'
       - 'tests/ci/access-dto-boundary.test.mjs'
       - 'tests/access-session-browser.cjs'
       - 'tests/private-menu-logout-browser.cjs'
@@ -158,3 +170,31 @@ jobs:
         env:
           NODE_PATH: /tmp/access-session-tools/node_modules
         run: node tests/private-menu-logout-browser.cjs
+
+  access-postgres-lifecycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: synthetic_test_password
+          POSTGRES_DB: m2d_test_access
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d m2d_test_access"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install project dependencies
+        run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund
+      - name: Verify access lifecycle with disposable PostgreSQL
+        env:
+          M2D_TEST_POSTGRES_URL: postgresql://postgres:synthetic_test_password@127.0.0.1:${{ job.services.postgres.ports[5432] }}/m2d_test_access
+        run: node --test tests/access-postgres-lifecycle.test.mjs

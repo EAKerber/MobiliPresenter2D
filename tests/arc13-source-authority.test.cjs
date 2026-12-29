@@ -30,7 +30,7 @@ const families = [
     roles: ["pricebook-disclaimer", "pricebook-label"], linked: ["catalog-commercial"] },
   { source: "app/core/ui-copy.js", authority: "fixed-interface-catalog", roles: [
     "detail-heading", "error-message-source", "fixed-configurator-copy", "fixed-viewer-copy",
-    "public-image-fallback-copy", "technical-drawing-copy", "video-title"
+    "public-image-fallback-copy", "technical-drawing-copy", "video-title", "video-playback-failure"
   ], linked: ["ui-visible", "aria-accessibility", "system-message", "editorial-seo",
     "catalog-commercial", "v5-authorable-content"] }
 ];

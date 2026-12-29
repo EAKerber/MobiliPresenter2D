@@ -85,6 +85,30 @@ async function main() {
     await page.waitForURL("**/config/");
     assert.deepEqual(redemptionBodies, [{ token }], "the token is sent only to the same-origin redemption endpoint");
     assert.equal(new URL(page.url()).hash, "");
+    for (const [scenario, message] of [
+      ["invalid", "Não foi possível validar este link"],
+      ["unavailable", "Não foi possível confirmar o acesso"],
+      ["network", "Não foi possível confirmar o acesso"],
+    ]) {
+      let attempts = 0;
+      await page.route("**/api/access/redeem", async route => {
+        attempts++;
+        if (scenario === "network") return route.abort("failed");
+        return route.fulfill({
+          status: scenario === "invalid" ? 400 : 503,
+          json: { error: scenario === "invalid" ? "invalid_or_expired_link" : "access_service_unavailable" },
+        });
+      });
+      await page.goto("about:blank");
+      await page.goto(`http://127.0.0.1:${address.port}/access/#token=${encodeURIComponent(token)}`);
+      await page.locator("#confirmAccess").click();
+      await page.waitForFunction(text => document.querySelector("#accessStatus").textContent.includes(text), message);
+      assert.equal(await page.locator("#accessStatus").getAttribute("role"), "alert");
+      assert.equal(await page.locator("#confirmAccess").isHidden(), true);
+      assert.equal(new URL(page.url()).hash, "");
+      assert.equal(attempts, 1, "one-time redemption is never retried automatically");
+      await page.unroute("**/api/access/redeem");
+    }
     await page.goto("http://127.0.0.1:" + address.port + "/manager-fixture/");
     await page.locator("#grantList button").waitFor();
     let releaseRefresh;

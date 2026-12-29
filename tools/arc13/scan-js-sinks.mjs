@@ -120,7 +120,7 @@ const knownForEachTextTargets = new Map([
 const boundedCopyTargets = {
   "config": {
     "source": "app/app.js",
-    "line": 2686,
+    "line": 2697,
     "sink": "property:textContent",
     "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
     "relationship": "error-to-fixed-fallback"
@@ -191,7 +191,7 @@ const boundedCopyTargets = {
 };
 const fixedFailure = (key, evidence) => ({ ...boundedCopyTargets[key], evidence });
 const knownErrorFallbackTargets = new Map([
-  ["app/access/access.js::36", [{ source: "app/access/access.js", line: 42, sink: "property:textContent", expression: 'copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.")', relationship: "error-to-fixed-fallback", evidence: "The catch discards the Error and writes a fixed access-status message." }]],
+  ["app/access/access.js::41", [{ source: "app/access/access.js", line: 51, sink: "property:textContent", expression: "confirmationOutcome(outcome)", relationship: "error-to-fixed-fallback", evidence: "The catch discards the Error and selects bounded confirmation copy using the response outcome." }]],
   ...[24, 32, 35, 39, 45, 52, 63, 73, 80, 85].map((line) => [
     `app/viewer/public-data.js::${line}`,
     [{
@@ -202,7 +202,7 @@ const knownErrorFallbackTargets = new Map([
     }],
   ]),
 
-  ...[2724, 2725, 2900].map(line => [`app/app.js::${line}`, [
+  ...[2751, 2752, 2926].map(line => [`app/app.js::${line}`, [
     fixedFailure("config", "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."),
   ]]),
   ["app/core/private-navigation.js::86", [
@@ -219,7 +219,7 @@ const knownErrorFallbackTargets = new Map([
     fixedFailure("list", "The refresh handler selects fixed load or refresh copy without displaying the API error."),
     fixedFailure("send", "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."),
   ]]),
-  ["app/landing/landing.js::255", [
+  ["app/landing/landing.js::263", [
     fixedFailure("image", "The image rejection commits the static unavailable caption without displaying the Error."),
   ]],
   ...[82, 85].map(line => [`app/core/admin-bootstrap-retry.mjs::${line}`, [
@@ -238,7 +238,7 @@ const viewerPublicFailureTarget = {
 };
 const configuratorPublishedFailureTarget = {
   source: "app/app.js",
-  line: 2686,
+  line: 2697,
   sink: "property:textContent",
   expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
   relationship: "error-to-fixed-fallback",
@@ -297,7 +297,7 @@ const knownBoundedServerFailureFlows = new Map([
 ]);
 const knownManualErrorReviews = new Map([
   ["app/core/admin-bootstrap-retry.mjs::78", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The current Admin caller selects an owner before load(); the no-owner guard is a session invariant."], classificationHints: ["session-owner-invariant"] }],
-  ["app/landing/landing.js::98", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The player API rejection restores the poster and removes the iframe; its Error text is never displayed."], classificationHints: ["player-recovery-diagnostic"] }],
+  ["app/landing/landing.js::103", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The player API rejection restores the poster and removes the iframe; its Error text is never displayed."], classificationHints: ["player-recovery-diagnostic"] }],
   ["app/viewer/scene-adapters.js::109", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The missing initial finish is rethrown by renderSurface(), but that function also runs after startup. No single fixed UI fallback is guaranteed for every invocation."], classificationHints: ["conditional-scene-invariant"] }],
   ["app/viewer/scene-adapters.js::197", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["mount() rejects reuse on a different element. The Viewer creates a new adapter during startup; this guard is an adapter lifecycle invariant."], classificationHints: ["adapter-lifecycle-diagnostic"] }],
   ["app/core/administration-v5.js::315", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-error-to-fixed-fallback", consumerEvidence: ["The upgrade() null guard rejects invalid input before normalization. It is shared by server and local callers; no single UI fallback is guaranteed."], classificationHints: ["error-to-generic-admin-status"] }],
@@ -359,9 +359,18 @@ const knownCatalogSourcePaths = new Map([
       path: ["video", "presentationTitle"], role: "video-title", binding: "uiCopy.video",
       evidence: "The fixed title names the institutional video iframe on Home and in the compiled How it works page.",
       target: {
-        source: "app/landing/landing.js", line: 141, sink: "property:title",
+        source: "app/landing/landing.js", line: 147, sink: "property:title",
         expression: "window.CASA_UI_COPY.video.presentationTitle",
         flow: "bounded-catalog-copy-to-video-iframe-title",
+      },
+    },
+    {
+      path: ["video", "playbackFailure"], role: "video-playback-failure", binding: "uiCopy.video",
+      evidence: "The Home player announces a fixed retry message after a failed or stalled playback attempt.",
+      target: {
+        source: "app/landing/landing.js", line: 171, sink: "property:textContent",
+        expression: "window.CASA_UI_COPY.video.playbackFailure",
+        flow: "bounded-catalog-copy-to-video-playback-status",
       },
     },
     ...[
@@ -407,14 +416,15 @@ const knownCatalogSourcePaths = new Map([
       ["controls","lightingUnavailable",1640,"property:title","override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : blocked ? lightingRequirementMessage() : \"\""],
       ["controls","inspect",742,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.controls.inspect\", \"Ver detalhes de {title}\"), { title: product.title })"],
       ["controls","include",718,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.controls.include\", \"Incluir {title}\"), { title: product.title })"],
-      ["feedback","supportAdded",2399,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"Inclusão de suporte necessário: {names}.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"Remoção por dependência deste módulo: {names}.\"), { names: names.join(\", \") })"],
-      ["feedback","supportRemoved",2399,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"Inclusão de suporte necessário: {names}.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"Remoção por dependência deste módulo: {names}.\"), { names: names.join(\", \") })"],
-      ["feedback","detailOpened",2445,"helper:announce","formatDetailCopy(uiCopy(\"configurator.feedback.detailOpened\", \"Ficha de {reference}, {title}, aberta.\"), { reference: product.referenceLabel, title: product.title })"],
-      ["feedback","detailClosed",2500,"helper:announce","uiCopy(\"configurator.feedback.detailClosed\", \"Detalhes do módulo fechados.\")"],
-      ["feedback","handlePending",2638,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
-      ["feedback","applied",2638,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
-      ["feedback","reset",2672,"native-dialog:confirm","uiCopy(\"configurator.feedback.reset\", \"Recomeçar a configuração? Suas escolhas atuais serão removidas.\")"],
-      ["feedback","configurationUnavailable",2686,"property:textContent","uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")"],
+      ["feedback","supportAdded",2406,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"Inclusão de suporte necessário: {names}.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"Remoção por dependência deste módulo: {names}.\"), { names: names.join(\", \") })"],
+      ["feedback","supportRemoved",2406,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"Inclusão de suporte necessário: {names}.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"Remoção por dependência deste módulo: {names}.\"), { names: names.join(\", \") })"],
+      ["feedback","detailOpened",2452,"helper:announce","formatDetailCopy(uiCopy(\"configurator.feedback.detailOpened\", \"Ficha de {reference}, {title}, aberta.\"), { reference: product.referenceLabel, title: product.title })"],
+      ["feedback","detailClosed",2507,"helper:announce","uiCopy(\"configurator.feedback.detailClosed\", \"Detalhes do módulo fechados.\")"],
+      ["feedback","handlePending",2645,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
+      ["feedback","applied",2645,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
+      ["feedback","reset",2679,"native-dialog:confirm","uiCopy(\"configurator.feedback.reset\", \"Recomeçar a configuração? Suas escolhas atuais serão removidas.\")"],
+      ["feedback","configurationUnavailable",2697,"property:textContent","uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")"],
+      ["feedback","retryConfiguration",2703,"property:textContent","uiCopy(\"configurator.feedback.retryConfiguration\", \"Tentar novamente\")"],
       ["navigation","edit",1954,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
       ["navigation","continue",1954,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
       ["valueState","estimate",1690,"property:textContent","uiCopy(\"configurator.valueState.estimate\", \"Estimativa\")"],
@@ -482,8 +492,8 @@ const knownCatalogSourcePaths = new Map([
       ["summary", "globalColorDescription", 1741, "helper:appendPriceBreakdownRow", "formatDetailCopy(uiCopy(\"configurator.summary.globalColorDescription\", \"{label} aplicada aos módulos elegíveis.\"), { label: selectedFrontFinishLabel() })"],
       ["summary", "globalHandle", 1742, "helper:appendPriceBreakdownRow", "uiCopy(\"configurator.summary.globalHandle\", \"Puxador global\")"],
       ["summary", "globalHandleDescription", 1742, "helper:appendPriceBreakdownRow", "formatDetailCopy(uiCopy(\"configurator.summary.globalHandleDescription\", \"{label} rateado nas frentes dos módulos incluídos.\"), { label: selectedHandle().label })"],
-      ["summary","localAdjustments",2920,"helper:appendPriceBreakdownRow","uiCopy(\"configurator.summary.localAdjustments\", \"Adicionais locais\")"],
-      ["summary","localAdjustmentDetail",2920,"helper:appendPriceBreakdownRow","formatDetailCopy(uiCopy(\"configurator.summary.localAdjustmentDetail\", \"Incluídos em: {names}.\"), { names: names.join(\", \") })"],
+      ["summary","localAdjustments",2947,"helper:appendPriceBreakdownRow","uiCopy(\"configurator.summary.localAdjustments\", \"Adicionais locais\")"],
+      ["summary","localAdjustmentDetail",2947,"helper:appendPriceBreakdownRow","formatDetailCopy(uiCopy(\"configurator.summary.localAdjustmentDetail\", \"Incluídos em: {names}.\"), { names: names.join(\", \") })"],
       ["summary", "globalImpact", 1745, "helper:appendPriceBreakdownRow", "uiCopy(\"configurator.summary.globalImpact\", \"Impacto global aplicado uma única vez à composição.\")"],
       ["customStage","description",1772,"property:textContent","uiCopy(\"configurator.customStage.description\", \"Escolha os itens desta etapa.\")"],
       ["customStage","module",1789,"property:textContent","catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")"],

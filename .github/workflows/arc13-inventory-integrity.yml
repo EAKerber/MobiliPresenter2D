@@ -31,6 +31,7 @@ on:
       - 'tests/technical-drawings-copy.test.cjs'
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/arc13_line_ending_normalization_test.py'
+      - 'tests/arc13-public-copy-authority.test.mjs'
       - 'tests/arc03c-source-authority.test.mjs'
       - 'tests/arc13-source-authority.test.cjs'
       - '.github/workflows/arc13-inventory-integrity.yml'
@@ -63,6 +64,7 @@ on:
       - 'tests/technical-drawings-copy.test.cjs'
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/arc13_line_ending_normalization_test.py'
+      - 'tests/arc13-public-copy-authority.test.mjs'
       - 'tests/arc03c-source-authority.test.mjs'
       - 'tests/arc13-source-authority.test.cjs'
       - '.github/workflows/arc13-inventory-integrity.yml'
@@ -100,7 +102,7 @@ jobs:
       - name: Confirm the generated report remains tracked
         run: git ls-files --error-unmatch architecture/arc13/ui-text-candidates.json
       - name: Verify authoritative static-page source and catalog contracts
-        run: node --test tests/arc03c-source-authority.test.mjs
+        run: node --test tests/arc03c-source-authority.test.mjs tests/arc13-public-copy-authority.test.mjs
       - name: Regenerate the candidate inventory
         run: npm run inventory --prefix tools/arc13
       - name: Validate reviewed dispositions against this branch

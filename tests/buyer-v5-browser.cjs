@@ -57,7 +57,7 @@ async function main() {
           return route.abort();
         });
         await page.goto(targetUrl, { waitUntil: "domcontentloaded" });
-        await page.locator(".published-config-error[role=alert]").waitFor();
+        await page.locator(".published-config-error [role=alert]").waitFor();
         assert.equal(await page.locator(".workspace").isHidden(), true);
         assert.equal(await page.locator(".workspace").evaluate(node => node.inert), true);
         assert.equal(await page.evaluate(() => document.documentElement.dataset.publishedConfigurationStatus), "invalid");
@@ -161,7 +161,7 @@ async function main() {
       });
       await page.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "invalid");
       assert.equal(await page.locator(".workspace").isVisible(), false, "revoked access never reveals cached configuration");
-      assert.equal(await page.locator(".published-config-error[role=alert]").isVisible(), true);
+      assert.equal(await page.locator(".published-config-error [role=alert]").isVisible(), true);
       return true;
     });
     const current = await openFixture("v5", v5, async page => {
@@ -751,7 +751,7 @@ async function main() {
     });
     await negativePage.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
     await negativePage.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "invalid", null, { timeout: 12000 });
-    assert.equal(await negativePage.locator(".published-config-error[role=alert]").isVisible(), true,
+    assert.equal(await negativePage.locator(".published-config-error [role=alert]").isVisible(), true,
       "invalid v5 must surface accessible error");
     assert.equal(await negativePage.locator(".workspace").isVisible(), false,
       "invalid v5 must never leave plausible default buyer controls visible");
@@ -784,7 +784,7 @@ async function main() {
     }));
     await invalidFlowPage.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
     await invalidFlowPage.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "invalid", null, { timeout: 12000 });
-    assert.equal(await invalidFlowPage.locator(".published-config-error[role=alert]").isVisible(), true);
+    assert.equal(await invalidFlowPage.locator(".published-config-error [role=alert]").isVisible(), true);
     assert.equal(await invalidFlowPage.locator(".workspace").isVisible(), false);
     result.invalidFlow = "rejected_before_state_mutation";
     await invalidFlowPage.close();
@@ -798,7 +798,7 @@ async function main() {
     }));
     await invalidPricePage.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
     await invalidPricePage.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "invalid", null, { timeout: 12000 });
-    assert.equal(await invalidPricePage.locator(".published-config-error[role=alert]").isVisible(), true);
+    assert.equal(await invalidPricePage.locator(".published-config-error [role=alert]").isVisible(), true);
     assert.equal(await invalidPricePage.locator(".workspace").isVisible(), false);
     result.invalidPrice = "rejected_before_state_mutation";
     await invalidPricePage.close();

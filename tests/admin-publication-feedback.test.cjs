@@ -3,6 +3,11 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
+const configurationCore = require("../app/core/configuration.js");
+const defaults = require("../app/data/configurator-settings.js");
+const catalog = require("../app/data/catalog-data.js");
+const priceBook = require("../app/data/mock-price-book.js");
+const scene = require("../app/data/scene-data.js");
 
 const source = fs.readFileSync(require.resolve("../app/admin/admin.js"), "utf8");
 const start = source.indexOf("class AdminPublicationError extends Error");
@@ -12,9 +17,38 @@ const publicationCopy = {
   publicationOutcomeUnknown: "Resultado não confirmado. Recarregue antes de tentar novamente.",
   configurationReadFailed: "Não foi possível ler a configuração."
 };
-const context = vm.createContext({ publicationCopy, fetch: async () => { throw Error("private network diagnostic"); } });
-vm.runInContext(source.slice(start, end) + "; globalThis.api = { AdminPublicationError, publicationFeedback, publicationPayload, publicationResponseFailure, requestPublication };", context);
+const context = vm.createContext({ publicationCopy, configurationCore, catalog, priceBook, scene, isCurrentPublication: lock => lock === true, fetch: async () => { throw Error("private network diagnostic"); } });
+vm.runInContext(source.slice(start, end) + source.slice(source.indexOf("// A successful response alone")) + "; globalThis.api = { AdminPublicationError, publicationFeedback, publicationPayload, publicationResponseFailure, requestPublication, confirmLegacyPublication };", context);
 const api = context.api;
+
+
+test("legacy publication requires matching response and independent readback", async () => {
+  const candidate = configurationCore.createDefaultAdministration(defaults, catalog, priceBook, scene);
+  const previous = { revision: candidate.revision };
+  const expected = configurationCore.normalizeConfiguratorSettings(candidate, catalog, priceBook, scene);
+  expected.revision = previous.revision + 1;
+  const confirm = payload => api.confirmLegacyPublication(payload, candidate, previous, true);
+  let requests = 0;
+  context.fetch = async (url, options) => {
+    requests++;
+    assert.equal(url, "/api/configuration");
+    assert.equal(options.cache, "no-store");
+    assert.equal(options.credentials, "same-origin");
+    return { ok: true, json: async () => structuredClone(expected) };
+  };
+  assert.deepEqual(await confirm(expected), expected);
+  assert.equal(requests, 1);
+  const unknown = error => api.publicationFeedback(error, "fallback") === publicationCopy.publicationOutcomeUnknown;
+  await assert.rejects(confirm({ ...expected, revision: previous.revision }), unknown);
+  assert.equal(requests, 1, "a mismatched write response must not be confirmed");
+  context.fetch = async () => ({ ok: false, json: async () => null });
+  await assert.rejects(confirm(expected), unknown);
+  context.fetch = async () => ({ ok: true, json: async () => ({ ...expected, revision: previous.revision }) });
+  await assert.rejects(confirm(expected), unknown);
+  context.fetch = async () => { throw Error("private transport failure"); };
+  await assert.rejects(confirm(expected), unknown);
+  context.fetch = async () => { throw Error("private network diagnostic"); };
+});
 
 test("only intentional publication errors can provide visible feedback", () => {
   assert.equal(api.publicationFeedback(new api.AdminPublicationError("Conflito de revisão."), "fallback"), "Conflito de revisão.");
@@ -104,14 +138,14 @@ test("invalid publication candidates use public copy and never write", async () 
     handlesRepairPlan: () => ({ ok: true, needed: true, candidate: {} }),
     legacyStageRepair: { verifyHandlesOnlyDelta: () => ({ ok: true }) },
     validatePricingInputs: () => true, hierarchyErrors: () => [],
-    setMessage: (_, message, kind) => messages.push([message, kind]),
+    setMessage: (_, message, kind, blocking) => messages.push([message, kind, blocking]),
     requestPublication: () => { writes++; throw Error("unexpected write"); }
   };
   vm.runInNewContext(feedback + "\n" + handlers, ctx);
   await handles();
-  assert.deepEqual(messages.at(-1), ["Confira os dados.", "error"]);
+  assert.deepEqual(messages.at(-1), ["Confira os dados.", "error", true]);
   await save();
-  assert.deepEqual(messages.at(-1), ["Hierarquia indisponível.", "error"]);
+  assert.deepEqual(messages.at(-1), ["Hierarquia indisponível.", "error", true]);
   assert.equal(writes, 0);
 });
 test("handle repair failures use bounded UI copy and never write", async () => {
@@ -137,12 +171,12 @@ test("handle repair failures use bounded UI copy and never write", async () => {
       fetch: async () => ({ ok: true, json: async () => original }),
       handlesRepairPlan: () => plan,
       legacyStageRepair: { verifyHandlesOnlyDelta: () => delta },
-      setMessage: (_, message, kind) => messages.push([message, kind]),
+      setMessage: (_, message, kind, blocking) => messages.push([message, kind, blocking]),
       requestPublication: () => { writes++; throw Error("unexpected write"); }
     };
     vm.runInNewContext(source.slice(start, end) + "\n" + handlers, ctx);
     await handles();
-    assert.deepEqual(messages.at(-1), [expected, "error"]);
+    assert.deepEqual(messages.at(-1), [expected, "error", true]);
     assert.equal(writes, 0);
   }
 });
@@ -224,4 +258,36 @@ test("local blocking validation announces urgently and later status returns to p
   for (const key of ["lastMaterialValidation", "lastHandleAvailabilityValidation", "stageLimitValidation", "invalidValueMessage"]) {
     assert.match(source, new RegExp(key + '[^\n]*"error", true'));
   }
+});
+test("invalid pricing drafts survive unrelated renders without crossing rule types", () => {
+  const validation = source.slice(source.indexOf("function pricingInputError("), source.indexOf("function applyPricingInput("));
+  const drafts = source.slice(source.indexOf("// Preserve invalid price text across unrelated editor renders"));
+  const context = { pricingEditorCopy: { invalidAmountValue: "Valor inválido", invalidPercentageValue: "Percentual inválido" } };
+  vm.runInNewContext(validation + drafts + "; globalThis.api = { captureInvalidPricingDrafts, restoreInvalidPricingDrafts, setPricingInputError };", context);
+  function field(type, value, invalid = false) {
+    const attrs = new Map();
+    const note = {};
+    const input = {
+      dataset: { priceRole: "itemBase", priceId: "module-01", priceType: type, priceErrorId: "price-error" },
+      value, validity: { valid: !invalid }, ownerDocument: { getElementById: () => note },
+      getAttribute: key => attrs.get(key) || null,
+      setAttribute: (key, value) => attrs.set(key, value),
+      removeAttribute: key => attrs.delete(key), note
+    };
+    if (invalid) attrs.set("aria-invalid", "true");
+    return input;
+  }
+  const old = field("amount", "", true);
+  const root = fields => ({ querySelectorAll: selector => selector.includes("aria-invalid")
+    ? fields.filter(input => input.getAttribute("aria-invalid") === "true") : fields });
+  const saved = context.api.captureInvalidPricingDrafts(root([old]));
+  const replacement = field("amount", "900.00");
+  context.api.restoreInvalidPricingDrafts(root([replacement]), saved);
+  assert.equal(replacement.value, "");
+  assert.equal(replacement.getAttribute("aria-invalid"), "true");
+  assert.equal(replacement.note.textContent, "Valor inválido");
+  const changedType = field("percentage", "0.00");
+  context.api.restoreInvalidPricingDrafts(root([changedType]), saved);
+  assert.equal(changedType.value, "0.00");
+  assert.equal(changedType.getAttribute("aria-invalid"), null);
 });

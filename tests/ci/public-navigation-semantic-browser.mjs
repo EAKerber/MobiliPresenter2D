@@ -1,12 +1,127 @@
-// Semantic, localhost-only public navigation test.
+// Semantic public navigation test: loopback by default, or one exact hosted preview in explicit WebKit mode.
 // Derived from P-COMP-01 behavioral goals without differential snapshots.
 // No production request, browser auth, grant, external script, or Netlify deploy.
 import assert from "node:assert/strict";
 import {createRequire} from "node:module";
+import {mkdtemp, mkdir, rm, writeFile} from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 const require=createRequire(import.meta.url);
 const {chromium,webkit}=require("playwright");
 
-const BASE=process.env.M2D_PUBLIC_LOOPBACK_URL || "http://127.0.0.1:8123";
+const BASE_URL=new URL(process.env.M2D_PUBLIC_LOOPBACK_URL || "http://127.0.0.1:8123");
+const BASE=BASE_URL.origin;
+const HOSTED_WEBKIT=process.env.M2D_PUBLIC_HOSTED_WEBKIT==="1";
+if(HOSTED_WEBKIT){
+  assert.equal(process.env.M2D_PUBLIC_ENGINES,"webkit","hosted preview mode is WebKit-only");
+  assert.equal(BASE_URL.protocol,"https:","hosted preview must use HTTPS");
+  assert.match(BASE_URL.hostname,/^[a-f0-9]{24}--mobilipresenter2d\.netlify\.app$/,"hosted preview must use one immutable Netlify deploy origin");
+  assert.equal(BASE_URL.username+BASE_URL.password+BASE_URL.search+BASE_URL.hash,"","hosted preview URL must not carry credentials or extra state");
+}else{
+  assert.equal(BASE_URL.protocol,"http:","local mode must use loopback HTTP");
+  assert.ok(["127.0.0.1","localhost","[::1]"].includes(BASE_URL.hostname),"local mode is restricted to loopback");
+}
+const ROUTES=[
+  {path:"/",active:"/#ambientes",kind:"primary"},
+  {path:"/about/",active:"/about/",kind:"primary"},
+  {path:"/how-it-works/",active:"/how-it-works/",kind:"primary"},
+  {path:"/viewer/",active:null,kind:"viewer"}
+];
+const WIDTHS=[390,768,1366],NAV005_HOW_WIDTHS=[275,288,290,291,320,321,486,900,901],THEMES=["light","dark"];
+const NAV005_PUBLIC_NARROW_WIDTHS=[275,288,290,291,320];
+const widthsFor=path=>path==="/viewer/"?WIDTHS:
+  [...new Set([...WIDTHS,...(path==="/how-it-works/"?NAV005_HOW_WIDTHS:NAV005_PUBLIC_NARROW_WIDTHS)])];
+const AVAILABLE_ENGINES=[["chromium",chromium],["webkit",webkit]];
+const requestedEngines=(process.env.M2D_PUBLIC_ENGINES||"chromium,webkit").split(",").map(x=>x.trim()).filter(Boolean);
+assert.ok(requestedEngines.length>0&&requestedEngines.every(name=>AVAILABLE_ENGINES.some(([available])=>available===name)),
+  "M2D_PUBLIC_ENGINES must select chromium and/or webkit");
+const ENGINES=AVAILABLE_ENGINES.filter(([name])=>requestedEngines.includes(name));
+const chromiumExecutable=process.env.M2D_PUBLIC_CHROMIUM_EXECUTABLE;
+let passed=0;
+
+// Keep announcements scoped to the changed title or disclosure state.
+async function verifyPublicDisclosureFeedback(browser,engineName){
+  if(HOSTED_WEBKIT)return;
+  const context=await browser.newContext({viewport:{width:1366,height:900},locale:"pt-BR",reducedMotion:"reduce"});
+  await context.route("**/*",route=>new URL(route.request().url()).origin===BASE
+    ? route.continue() : route.abort("blockedbyclient"));
+  try{
+    const page=await context.newPage();
+    assert.equal((await page.goto(BASE+"/",{waitUntil:"domcontentloaded"}))?.status(),200);
+    const feature=page.locator("#environmentFeature"),title=feature.locator("#featureTitle");
+    await title.waitFor({state:"visible"});
+    assert.equal(await feature.getAttribute("aria-live"),null);
+    assert.equal(await title.getAttribute("aria-live"),"polite");
+    assert.equal(await feature.locator("[aria-live]").count(),1);
+    const candidate=page.locator("#environmentTrack .environment[aria-pressed=false]").first();
+    const id=await candidate.getAttribute("data-environment-id");
+    const card=page.locator(`#environmentTrack [data-environment-id="${id}"]`);
+    const label=await card.locator("strong").textContent();
+    await card.click();
+    await page.waitForFunction(expected=>document.querySelector("#featureTitle")?.textContent===expected,label);
+    assert.equal(await card.getAttribute("aria-pressed"),"true");
+    assert.equal(await feature.locator("#featureDescription").getAttribute("aria-live"),null);
+    assert.equal((await page.goto(BASE+"/how-it-works/",{waitUntil:"domcontentloaded"}))?.status(),200);
+    const cards=page.locator("button[data-economy]"),panel=page.locator("#economyDetail");
+    assert.equal(await cards.count(),6);
+    assert.equal(await panel.getAttribute("aria-live"),null);
+    for(const index of [0,1]){
+      const button=cards.nth(index);
+      await button.focus();await button.press("Enter");
+      assert.equal(await button.getAttribute("aria-expanded"),"true",engineName+" disclosure expanded");
+      assert.equal(await button.getAttribute("aria-controls"),"economyDetail");
+      assert.equal(await panel.isVisible(),true);
+      assert.ok((await panel.locator("p").textContent()).trim());
+    }
+    assert.equal(await cards.nth(0).getAttribute("aria-expanded"),"false");
+    await cards.nth(1).press("Space");
+    assert.equal(await cards.nth(1).getAttribute("aria-expanded"),"false");
+    assert.equal(await panel.isVisible(),false);
+  }finally{await context.close();}
+}
+
+// Verify the shared fullscreen control in the real public shells without loading third-party video.
+async function verifyPublicVideoFullscreen(browser,engineName){
+  if(HOSTED_WEBKIT)return;
+  const context=await browser.newContext({viewport:{width:1366,height:900},locale:"pt-BR"});
+  await context.route("**/*",route=>new URL(route.request().url()).origin===BASE
+    ? route.continue() : route.abort("blockedbyclient"));
+  try{
+    const page=await context.newPage();
+    for(const [path,target] of [["/",".hero-phone-player"],["/how-it-works/",".video-embed"]]){
+      const response=await page.goto(BASE+path,{waitUntil:"domcontentloaded"});
+      assert.equal(response?.status(),200,engineName+" "+path);
+      const open=page.getByRole("button",{name:"Abrir vídeo em tela cheia",exact:true});
+      await open.waitFor({state:"visible",timeout:15000});
+      assert.equal(await open.getAttribute("aria-pressed"),"false");
+      const supported=await page.evaluate(()=>Boolean(document.fullscreenEnabled||document.webkitFullscreenEnabled));
+      if(!supported){
+        assert.notEqual(engineName,"chromium",path+" Chromium fullscreen must be available");
+        continue;
+      }
+      await open.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForFunction(selector=>{
+        const active=document.fullscreenElement||document.webkitFullscreenElement;
+        return active===document.querySelector(selector);
+      },target,{timeout:8000});
+      const close=page.getByRole("button",{name:"Sair da tela cheia",exact:true});
+      assert.equal(await close.getAttribute("aria-pressed"),"true",path+" exit state");
+      assert.equal(await close.isVisible(),true,path+" exit remains visible in fullscreen");
+      assert.equal(await close.evaluate((button,selector)=>document.querySelector(selector).contains(button),target),true);
+      await close.focus();
+      await page.keyboard.press("Space");
+      await page.waitForFunction(()=>!(document.fullscreenElement||document.webkitFullscreenElement));
+      assert.equal(await open.getAttribute("aria-pressed"),"false",path+" exit resets state");
+      await open.click();
+      await page.waitForFunction(()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement));
+      await page.evaluate(()=>document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen());
+      await open.waitFor({state:"visible"});
+      assert.equal(await open.getAttribute("aria-pressed"),"false",path+" external exit synchronizes");
+    }
+  }finally{await context.close();}
+}
+
 // Public navigation CTAs share typography and alignment while retaining their
 // own size, color and destination. Editing and scene controls remain separate.
 async function verifyPublicCtaFamily(page,width,id){
@@ -40,27 +155,212 @@ async function verifyPublicCtaFamily(page,width,id){
   await page.waitForURL(href,{timeout:10000});
 }
 
-const ROUTES=[
-  {path:"/",active:"/#ambientes",kind:"primary"},
-  {path:"/about/",active:"/about/",kind:"primary"},
-  {path:"/how-it-works/",active:"/how-it-works/",kind:"primary"},
-  {path:"/viewer/",active:null,kind:"viewer"}
-];
-const WIDTHS=[390,768,1366],NAV005_HOW_WIDTHS=[275,288,290,291,320,321,486,900,901],THEMES=["light","dark"];
-const NAV005_PUBLIC_NARROW_WIDTHS=[275,288,290,291,320];
-const widthsFor=path=>path==="/viewer/"?WIDTHS:
-  [...new Set([...WIDTHS,...(path==="/how-it-works/"?NAV005_HOW_WIDTHS:NAV005_PUBLIC_NARROW_WIDTHS)])];
-const AVAILABLE_ENGINES=[["chromium",chromium],["webkit",webkit]];
-const requestedEngines=(process.env.M2D_PUBLIC_ENGINES||"chromium,webkit").split(",").map(x=>x.trim()).filter(Boolean);
-assert.ok(requestedEngines.length>0&&requestedEngines.every(name=>AVAILABLE_ENGINES.some(([available])=>available===name)),
-  "M2D_PUBLIC_ENGINES must select chromium and/or webkit");
-const ENGINES=AVAILABLE_ENGINES.filter(([name])=>requestedEngines.includes(name));
-const chromiumExecutable=process.env.M2D_PUBLIC_CHROMIUM_EXECUTABLE;
-let passed=0;
+// The Landing keeps two distinct benefit compositions. Verify their authored
+// order, semantic markup, assets and responsive layout without a universal registry.
+async function verifyLandingBenefits(page,width,id){
+  const result=await page.evaluate(async()=>{
+    const mini=[...document.querySelectorAll("#miniBenefits .mini-benefit")];
+    const strip=[...document.querySelectorAll("#benefits .benefit-item")];
+    const copy=window.CASA_UI_COPY.home.benefits.mini;
+    const data=window.CASA_PUBLIC_LANDING.benefits;
+    const inspect=async nodes=>Promise.all(nodes.map(async node=>{
+      const image=node.querySelector("img"),label=node.lastElementChild;
+      if(!image||!label)throw new Error("Incomplete benefit");
+      await image.decode();
+      return {label:label.textContent,tag:label.tagName,icon:image.getAttribute("src"),
+        alt:image.alt,loaded:image.naturalWidth>0};
+    }));
+    return {mini:await inspect(mini),strip:await inspect(strip),
+      expectedMini:[copy.modular,copy.inteligente,copy.paraSuaVida],
+      expectedStrip:data.map(item=>({label:item.label,icon:item.icon})),
+      columns:getComputedStyle(document.querySelector("#benefits")).gridTemplateColumns.split(" ").length,
+      experimentalScripts:[...document.scripts].filter(script=>/page-composition|benefit-strip/.test(script.src)).length};
+  });
+  // The carousel's editorial labels have one catalog owner. Check the rendered
+  // card names and descriptions without relying on the navigation data as oracle.
+  const cards=await page.evaluate(()=>{
+    const copy=window.CASA_UI_COPY.home.environments.items;
+    return [...document.querySelectorAll("#environmentTrack [data-environment-id]")].map(card=>({
+      id:card.dataset.environmentId,
+      actual:[card.querySelector("strong")?.textContent,card.querySelector("span")?.textContent],
+      expected:[copy[card.dataset.environmentId]?.name,copy[card.dataset.environmentId]?.description]
+    }));
+  });
+  assert.equal(cards.length,5,id+" five catalog-backed environment cards");
+  for(const card of cards){
+    assert.ok(card.expected.every(value=>typeof value==="string"&&value.length>0),id+" copy exists for "+card.id);
+    assert.deepEqual(card.actual,card.expected,id+" catalog copy for "+card.id);
+  }
+  const labels=await page.evaluate(()=>Object.values(window.CASA_UI_COPY.home.environments.benefitLabels));
+  assert.deepEqual(result.strip.map(item=>item.label),labels,id+" canonical benefit labels");
+  assert.deepEqual(result.mini.map(item=>item.label),result.expectedMini,id+" compact benefit order");
+  assert.deepEqual(result.mini.map(item=>item.icon),["modular","inteligente","para-sua-vida"]
+    .map(icon=>"/landing/assets/icons/ui/gold/"+icon+".svg"),id+" compact icons");
+  assert.deepEqual(result.strip.map(({label,icon})=>({label,icon})),result.expectedStrip,id+" strip source and order");
+  assert.equal(result.mini.length,3);
+  assert.equal(result.strip.length,4);
+  assert.ok(result.mini.every(item=>item.tag==="STRONG"&&item.alt===""&&item.loaded));
+  assert.ok(result.strip.every(item=>item.tag==="SPAN"&&item.alt===""&&item.loaded));
+  assert.equal(result.columns,width<=900?2:4,id+" responsive strip columns");
+  assert.equal(result.experimentalScripts,0,id+" experimental framework stays out of runtime");
+}
+
+// Exercise the existing carousel controller with deliberately reordered image work.
+// Run once per engine/target, alongside the existing mobile pagination check.
+async function verifyCarouselOrdering(page,id){
+  let releaseSlow;
+  const slowRelease=new Promise(resolve=>{releaseSlow=resolve;});
+  const slowPath="/landing/assets/icons/large/escritorio.webp";
+  const failedPath="/landing/assets/icons/large/lavanderia.webp";
+  const matches=(request,pathname)=>new URL(request.url()).pathname===pathname;
+  await page.route("**"+slowPath,async route=>{
+    await slowRelease;
+    try { await route.abort("failed"); }
+    catch(error){ if(!page.isClosed()) throw error; }
+  });
+  await page.route("**"+failedPath,route=>route.abort("failed"));
+  await page.evaluate(()=>{
+    const original=HTMLImageElement.prototype.decode;
+    const pending=Object.create(null);
+    window.__m2dCmp012={original,pending};
+    HTMLImageElement.prototype.decode=function(){
+      const pathname=new URL(this.src,location.href).pathname;
+      const match=this.id==="featureImage"&&
+        /^\/landing\/assets\/icons\/large\/(sala|quarto)\.webp$/.exec(pathname);
+      if(!match) return original?original.call(this):Promise.resolve();
+      return new Promise((resolve,reject)=>{pending[match[1]]={resolve,reject};});
+    };
+  });
+  const select=environment=>page.locator('[data-environment-id="'+environment+'"]').evaluate(card=>card.click());
+  const waitDecode=environment=>page.waitForFunction(name=>Boolean(window.__m2dCmp012.pending[name]),environment,{timeout:8000});
+  const settle=(environment,failed=false)=>page.evaluate(({environment,failed})=>{
+    const pending=window.__m2dCmp012.pending;
+    const job=pending[environment];
+    if(!job) throw new Error("Missing controlled decode: "+environment);
+    delete pending[environment];
+    if(failed) job.reject(new Error("Controlled decode failure"));
+    else job.resolve();
+  },{environment,failed});
+  const waitTitle=title=>page.waitForFunction(name=>{
+    const feature=document.querySelector("#environmentFeature");
+    return document.querySelector("#featureTitle").textContent===name&&!feature.hasAttribute("aria-busy");
+  },title,{timeout:8000});
+  const flush=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const state=()=>page.evaluate(()=>{
+    const feature=document.querySelector("#environmentFeature");
+    const image=document.querySelector("#featureImage");
+    const action=document.querySelector("#featureAction");
+    return {title:document.querySelector("#featureTitle").textContent,
+      selected:[...document.querySelectorAll('#environmentTrack [aria-pressed="true"]')].map(card=>card.dataset.environmentId),
+      busy:feature.getAttribute("aria-busy"),imageHidden:image.hidden,alt:image.alt,
+      fallbackHidden:document.querySelector("#featureImageFallback").hidden,
+      error:feature.classList.contains("has-image-error"),actionHidden:action.hidden,
+      href:action.getAttribute("href"),availabilityHidden:document.querySelector("#featureAvailability").hidden};
+  });
+  const assertAvailable=async label=>{
+    const s=await state();
+    assert.equal(s.title,"Cozinha",label);
+    assert.deepEqual(s.selected,["cozinha"],label);
+    assert.equal(s.busy,null,label);
+    assert.equal(s.imageHidden,false,label);
+    assert.equal(s.fallbackHidden,true,label);
+    assert.equal(s.error,false,label);
+    assert.equal(s.actionHidden,false,label);
+    assert.equal(s.href,"/viewer/",label);
+    assert.equal(s.availabilityHidden,true,label);
+  };
+  try{
+    await waitTitle("Cozinha");
+    await select("sala"); await waitDecode("sala");
+    await select("quarto"); await waitDecode("quarto");
+    const loading=await state();
+    assert.deepEqual(loading.selected,["quarto"],id+" latest card owns selection");
+    assert.equal(loading.busy,"true",id+" feature remains busy while decoding");
+    assert.equal(loading.title,"Cozinha",id+" content remains synchronized until commit");
+    await settle("quarto"); await waitTitle("Quarto");
+    const latest=await state();
+    assert.equal(latest.alt,"Quarto modular",id+" latest image commits");
+    assert.equal(latest.actionHidden,true,id+" unavailable destination hides the CTA");
+    assert.equal(latest.href,null,id+" unavailable destination clears the old link");
+    assert.equal(latest.availabilityHidden,false,id+" unavailable state is shown");
+    await settle("sala",true); await flush();
+    assert.deepEqual(await state(),latest,id+" stale rejected decode cannot overwrite the latest selection");
+
+    // A current decode failure must show the fallback and remain retryable.
+    await select("sala"); await waitDecode("sala");
+    await settle("sala",true); await waitTitle("Sala");
+    const decodeFailure=await state();
+    assert.deepEqual(decodeFailure.selected,["sala"],id+" failed decode keeps the selected card");
+    assert.equal(decodeFailure.imageHidden,true,id+" failed decode hides the image");
+    assert.equal(decodeFailure.fallbackHidden,false,id+" failed decode shows the fallback");
+    assert.equal(decodeFailure.error,true,id+" failed decode marks the feature");
+    await select("cozinha"); await waitTitle("Cozinha");
+    await assertAvailable(id+" selection recovers after decode failure");
+
+    const requested=page.waitForRequest(request=>matches(request,slowPath),{timeout:8000});
+    await select("escritorio"); await requested;
+    await select("cozinha"); await waitTitle("Cozinha");
+    const failed=page.waitForEvent("requestfailed",{predicate:request=>matches(request,slowPath),timeout:8000});
+    releaseSlow(); await failed; await flush();
+    await assertAvailable(id+" stale image failure cannot replace the current CTA");
+
+    await select("lavanderia"); await waitTitle("Lavanderia");
+    const fallback=await state();
+    assert.deepEqual(fallback.selected,["lavanderia"],id+" failed image keeps the selected card");
+    assert.equal(fallback.imageHidden,true,id+" failed image is hidden");
+    assert.equal(fallback.fallbackHidden,false,id+" latest image failure shows the fallback");
+    assert.equal(fallback.error,true,id+" failure is reflected in the feature state");
+    assert.equal(fallback.actionHidden,true,id+" failed unavailable destination has no CTA");
+    assert.equal(fallback.href,null,id+" failure clears the previous link");
+    assert.equal(fallback.availabilityHidden,false,id+" availability remains explicit");
+    await select("cozinha"); await waitTitle("Cozinha");
+    await assertAvailable(id+" a later selection recovers from the fallback");
+  } finally {
+    releaseSlow();
+    if(!page.isClosed()) await page.evaluate(()=>{
+      const control=window.__m2dCmp012;
+      if(!control) return;
+      for(const job of Object.values(control.pending)) job.resolve();
+      HTMLImageElement.prototype.decode=control.original;
+      delete window.__m2dCmp012;
+    });
+  }
+}
+
+
+// Spatial hover and selection effects must honor the user's motion preference.
+async function verifyLandingReducedMotion(page,id){
+  const previous=await page.evaluate(()=>matchMedia("(prefers-reduced-motion: reduce)").matches);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  try{
+    const environment=page.locator("#environmentTrack .environment").first();
+    await environment.hover();
+    assert.equal(await environment.evaluate(el=>getComputedStyle(el).transform),"none",
+      id+" environment hover has no spatial movement");
+    const states=await page.evaluate(()=>{
+      const selected=document.querySelector(".environment.is-selected");
+      const feature=document.querySelector(".environment-feature");
+      if(!selected||!feature) throw new Error("Missing landing motion targets");
+      selected.classList.add("wave");feature.classList.add("is-changing");
+      const result=[getComputedStyle(selected).transform,getComputedStyle(selected).animationName,
+        getComputedStyle(feature).transform];
+      selected.classList.remove("wave");feature.classList.remove("is-changing");
+      return result;
+    });
+    assert.deepEqual(states,["none","none","none"],id+" selection and feature avoid spatial movement");
+    await page.locator(".hero-phone-poster").hover();
+    const scale=await page.locator(".hero-phone-poster__play").evaluate(el=>{
+      const matrix=new DOMMatrix(getComputedStyle(el).transform);
+      return [matrix.a,matrix.d];
+    });
+    assert.deepEqual(scale,[1,1],id+" play hover does not scale");
+  }finally{await page.emulateMedia({reducedMotion:previous?"reduce":"no-preference"});}
+}
 
 // The landing hint owns its startup timeout and repeating timer. Exercise both
 // interaction orders using the browser clock without waiting for real timers.
 async function verifyLandingHintLifecycle(browser,engineName){
+  if(HOSTED_WEBKIT)return;
   for(const stopReason of ["early-interaction","interaction","pagehide"]){
     const interactBeforeStart=stopReason==="early-interaction";
     const context=await browser.newContext({viewport:{width:390,height:844},
@@ -68,7 +368,7 @@ async function verifyLandingHintLifecycle(browser,engineName){
     try{
       await context.route("**/*",route=>{
         const url=new URL(route.request().url());
-        return url.protocol==="data:"||url.origin===new URL(BASE).origin
+        return url.protocol==="data:"||url.origin===BASE_URL.origin
           ?route.continue():route.abort("blockedbyclient");
       });
       const page=await context.newPage();
@@ -104,15 +404,76 @@ async function verifyLandingHintLifecycle(browser,engineName){
         return calls;
       });
       assert.deepEqual(motion,["auto","auto"],engineName+" carousel respects reduced motion");
+
+      const card=page.locator(".environment").first();
+      await card.hover({force:true});
+      assert.equal(await card.evaluate(el=>getComputedStyle(el).transform),"none",
+        engineName+" reduced motion keeps environment hover and selection in place");
+      const heroAction=page.locator(".hero-copy .button").first();
+      await heroAction.hover({force:true});
+      assert.equal(await heroAction.evaluate(el=>getComputedStyle(el).transform),"none",
+        engineName+" reduced motion keeps the hero action in place");
     }finally{await context.close();}
   }
+}
+
+// Static public content remains usable without scripts. Private routes only
+// expose their shell and explain the interactive requirement in this local check.
+async function verifyScriptFreeComposition(browser,engineName){
+  if(HOSTED_WEBKIT)return;
+  const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:1366,height:900}});
+  await context.route("**/*",route=>{
+    const url=new URL(route.request().url());
+    return url.origin===BASE ? route.continue() : route.abort("blockedbyclient");
+  });
+  try{
+    const page=await context.newPage();
+    for(const path of ["/","/about/","/how-it-works/"]){
+      const response=await page.goto(BASE+path,{waitUntil:"domcontentloaded"});
+      assert.equal(response?.status(),200,engineName+" "+path+" loads without scripts");
+      assert.equal(await page.locator("main h1").isVisible(),true,path+" retains its heading");
+      assert.equal(await page.locator("header nav a").count()>0,true,path+" retains static navigation");
+    }
+    const interactive=[
+      ["/viewer/","visualizar os módulos",null],
+      ["/config/","usar o Configurador",".workspace"],
+      ["/admin.html","acessar o painel administrativo","#loginForm"],
+      ["/access/","confirmar este acesso","#accessStatus"],
+      ["/access/manage.html","gerenciar os acessos","#loginForm"]
+    ];
+    for(const [path,copy,hidden] of interactive){
+      const response=await page.goto(BASE+path,{waitUntil:"domcontentloaded"});
+      assert.equal(response?.status(),200,engineName+" "+path+" shell loads locally");
+      const notice=page.locator("noscript p");
+      assert.equal(await notice.isVisible(),true,path+" explains the script requirement");
+      assert.ok((await notice.textContent()).includes(copy),path+" explains the specific function");
+      if(hidden)assert.equal(await page.locator(hidden).isVisible(),false,path+" hides unusable controls");
+    }
+    console.log("M2D_SCRIPT_FREE_COMPOSITION_PASS "+engineName);
+  }finally{await context.close();}
+}
+
+// Safari/WebKit can honor a system preference that skips links during Tab navigation.
+// Probe a neutral fixture before testing the menu's native keyboard order.
+async function supportsNativeLinkTabbing(browser){
+  const page=await browser.newPage();
+  try{
+    await page.setContent('<button id="start">Start</button><a href="#target">Link</a><button>End</button>');
+    await page.locator("#start").focus();
+    await page.keyboard.press("Tab");
+    return await page.locator("a").evaluate(el=>document.activeElement===el);
+  }finally{await page.close();}
 }
 
 for(const [engineName,engine] of ENGINES){
   const options={headless:true};
   if(engineName==="chromium"&&chromiumExecutable)options.executablePath=chromiumExecutable;
   const browser=await engine.launch(options);
+  const nativeLinkTabbing=await supportsNativeLinkTabbing(browser);
   try{
+    await verifyScriptFreeComposition(browser,engineName);
+    await verifyPublicVideoFullscreen(browser,engineName);
+    await verifyPublicDisclosureFeedback(browser,engineName);
     await verifyLandingHintLifecycle(browser,engineName);
     for(const {path,active,kind} of ROUTES){
       for(const width of widthsFor(path))for(const theme of THEMES){
@@ -120,10 +481,10 @@ for(const [engineName,engine] of ENGINES){
         const firstClickCase=path==="/"&&width===390&&theme==="light";
         const context=await browser.newContext({viewport:{width,height:844},
           reducedMotion:firstClickCase?"no-preference":"reduce",locale:"pt-BR",serviceWorkers:"block"});
-        // Keep all network traffic on the localhost static fixture.
+        // Allow only the selected loopback fixture or the exact immutable preview origin.
         await context.route("**/*",async route=>{
           const url=new URL(route.request().url());
-          if(url.protocol==="data:" || (url.protocol==="http:" && url.hostname==="127.0.0.1" && url.origin===new URL(BASE).origin))
+          if(url.protocol==="data:" || url.origin===BASE_URL.origin)
             await route.continue();
           else await route.abort("blockedbyclient");
         });
@@ -139,6 +500,7 @@ for(const [engineName,engine] of ENGINES){
           await page.locator("[data-ui-theme-toggle]").first().waitFor({timeout:14000});
           const toggle=page.locator("#menuToggle"),nav=page.locator("#primaryNav");
           assert.equal(await toggle.count(),1,id+" one toggle");
+          assert.equal(await page.locator("[data-ui-theme-toggle]").count(),1,id+" one theme control");
           if(firstClickCase){
             // Sample actual hit testing while the splash is still fading.
             // Playwright's auto-wait alone could silently wait until the overlay disappears.
@@ -171,6 +533,83 @@ for(const [engineName,engine] of ENGINES){
           const themeName=await page.locator("[data-ui-theme-toggle]").first().getAttribute("aria-label");
           assert.match(themeName||"",/^Tema atual: (Claro|Escuro)\. Ativar (Automático|Claro|Escuro)\.$/,
             id+" icon-only and visible theme control keeps its accessible name");
+          const expectedModeLabel={auto:"Auto",light:"Claro",dark:"Escuro"}[theme];
+          const visibleModeLabel=()=>page.locator("[data-ui-theme-toggle] .ui-theme-toggle__label-short").textContent()
+            .then(text=>text?.trim());
+          assert.equal(await visibleModeLabel(),expectedModeLabel,
+            id+" visible theme label matches the selected mode");
+          // Measure the actual target, not just a min-height declaration in CSS.
+          const themeButton=page.locator("[data-ui-theme-toggle]");
+          const themeCopy={auto:"Automático",light:"Claro",dark:"Escuro"};
+          const nextThemeCopy={auto:"Claro",light:"Escuro",dark:"Automático"};
+          const assertThemeAccessibleCopy=async mode=>{
+            const current=themeCopy[mode],next=nextThemeCopy[mode];
+            assert.equal(await themeButton.getAttribute("aria-label"),
+              `Tema atual: ${current}. Ativar ${next}.`,id+` ${mode} theme accessible name`);
+            assert.equal(await themeButton.getAttribute("title"),
+              `Tema: ${current} (próximo: ${next})`,id+` ${mode} theme title`);
+          };
+          await assertThemeAccessibleCopy(theme);
+          // Stylesheets and fonts can finish at different times on hosted WebKit.
+          // Measure the settled layout without changing the geometry contract.
+          await page.waitForFunction(() => [...document.querySelectorAll('link[rel="stylesheet"]')]
+            .every(link => Boolean(link.sheet)), null, {timeout:10000});
+          await page.evaluate(async () => {
+            await document.fonts.ready;
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          });
+          // The shared control is inserted at DOMContentLoaded while the page
+          // stylesheet may still be loading. Wait for its 44px header rule
+          // before measuring the rendered hit target; keep the geometry gate.
+          await page.waitForFunction(() => {
+            const button=document.querySelector("[data-ui-theme-toggle]");
+            return Boolean(button && getComputedStyle(button).minHeight === "44px");
+          },null,{timeout:10000});
+          const themeTarget=await themeButton.boundingBox();
+          const measuredThemeTarget=themeTarget
+            ? `${themeTarget.width.toFixed(2)}x${themeTarget.height.toFixed(2)} CSS px`
+            : "missing";
+          assert.ok(themeTarget&&themeTarget.width>=43.5&&themeTarget.height>=43.5,
+            id+" shared theme touch target is at least 44 by 44 CSS pixels; measured "+measuredThemeTarget);
+          if(width===390&&theme==="dark"){
+            await page.emulateMedia({colorScheme:"light"});
+            const themeState=()=>page.evaluate(()=>({
+              mode:document.documentElement.dataset.themeMode,
+              resolved:document.documentElement.dataset.theme,
+              saved:localStorage.getItem("casa-ui-theme-mode-v1"),
+              brandMatches:[...document.querySelectorAll("header img[data-brand-variant]")].every(
+                image=>image.getAttribute("src")===image.getAttribute("data-src-"+document.documentElement.dataset.theme)),
+              brandCount:document.querySelectorAll("header img[data-brand-variant]").length
+            }));
+            await themeButton.focus();
+            await page.keyboard.press("Space");
+            await page.waitForFunction(()=>document.documentElement.dataset.themeMode==="auto"&&document.documentElement.dataset.theme==="light");
+            const autoLight=await themeState();
+            assert.deepEqual([autoLight.mode,autoLight.resolved,autoLight.saved],["auto","light","auto"],id+" automatic mode follows light system preference and persists");
+            assert.equal(await visibleModeLabel(),"Auto",id+" visible label follows automatic mode when light resolves");
+            await assertThemeAccessibleCopy("auto");
+            assert.ok(autoLight.brandCount>0&&autoLight.brandMatches,id+" light theme selects its approved logo");
+            assert.equal(await themeButton.evaluate(button=>document.activeElement===button),true,id+" keyboard theme activation retains focus");
+            await page.emulateMedia({colorScheme:"dark"});
+            await page.waitForFunction(()=>document.documentElement.dataset.theme==="dark");
+            const autoDark=await themeState();
+            assert.deepEqual([autoDark.mode,autoDark.resolved,autoDark.saved],["auto","dark","auto"]);
+            assert.equal(await visibleModeLabel(),"Auto",id+" visible label remains automatic when dark resolves");
+            await assertThemeAccessibleCopy("auto");
+            assert.ok(autoDark.brandMatches,id+" automatic system change also switches the brand");
+            await page.keyboard.press("Enter");
+            const explicitLight=await themeState();
+            assert.deepEqual([explicitLight.mode,explicitLight.resolved,explicitLight.saved],["light","light","light"],id+" explicit light overrides dark system preference");
+            assert.equal(await visibleModeLabel(),"Claro",id+" visible label updates to explicit light mode");
+            await assertThemeAccessibleCopy("light");
+            await page.keyboard.press("Space");
+            const explicitDark=await themeState();
+            assert.deepEqual([explicitDark.mode,explicitDark.resolved,explicitDark.saved],["dark","dark","dark"],id+" explicit dark restores the original test theme");
+            assert.equal(await visibleModeLabel(),"Escuro",id+" visible label updates to explicit dark mode");
+            await assertThemeAccessibleCopy("dark");
+            assert.ok(explicitDark.brandMatches);
+            assert.equal(await themeButton.count(),1,id+" switching theme never duplicates its control");
+          }
           assert.deepEqual(await nav.locator("[aria-current='page']").evaluateAll(
             elements=>elements.map(e=>{const u=new URL(e.getAttribute("href"),document.baseURI);return u.pathname+u.hash;})),active?[active]:[],
             id+" active nav must match route (Viewer has none)");
@@ -182,6 +621,21 @@ for(const [engineName,engine] of ENGINES){
               id+" public narrow-fit exception is explicitly scoped");
             assert.equal(await page.locator(".viewer-header").count(),0);
             const compact=width<=900;
+            if(compact){
+              await toggle.click();
+              assert.equal(await toggle.getAttribute("aria-expanded"),"true",
+                id+" compact menu opens before checking its visible link copy");
+            }
+            for(const label of ["Ambientes","Como funciona","Quem somos"]){
+              const link=nav.getByRole("link",{name:label,exact:true});
+              assert.equal(await link.count(),1,id+` one primary navigation link named ${label}`);
+              assert.equal(await link.isVisible(),true,id+` primary navigation link ${label} is visibly rendered`);
+            }
+            if(compact){
+              await toggle.click();
+              assert.equal(await toggle.getAttribute("aria-expanded"),"false",
+                id+" compact menu closes after checking its visible link copy");
+            }
             const cta=page.locator(".header-cta");
             assert.equal(await cta.count(),1,id+" one public contact link");
             assert.equal(await cta.getAttribute("aria-label"),"Fale conosco pelo WhatsApp");
@@ -206,7 +660,7 @@ for(const [engineName,engine] of ENGINES){
                 id+" theme control stays immediately before the menu");
             }else{
               assert.ok(Math.abs(controlGeometry.headerRight-controlGeometry.themeRight-controlGeometry.expectedInset)<=2,
-                id+" wide theme control stays at the established right inset");
+                id+" wide theme control stays at the established right inset; "+JSON.stringify(controlGeometry));
             }
             const labelVisible=await page.locator("[data-ui-theme-toggle] .ui-theme-toggle__label-short")
               .evaluate(el=>getComputedStyle(el).display!=="none");
@@ -279,11 +733,24 @@ for(const [engineName,engine] of ENGINES){
               assert.equal(await contact.evaluate(el=>{
                 const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.width>0;
               }),true,id+" contact action fits inside the visible compact menu");
-              await page.keyboard.press("Tab");
-              await page.keyboard.press("Tab");
-              await page.keyboard.press("Tab");
-              assert.equal(await contact.evaluate(el=>document.activeElement===el),true,
-                id+" keyboard order reaches contact after public navigation");
+              if(nativeLinkTabbing){
+                await page.keyboard.press("Tab");
+                await page.keyboard.press("Tab");
+                await page.keyboard.press("Tab");
+                assert.equal(await contact.evaluate(el=>document.activeElement===el),true,
+                  id+" keyboard order reaches contact after public navigation");
+              }else{
+                // The platform skips ordinary links. Check DOM order and focusability.
+                const links=nav.locator("a[href]");
+                assert.equal(await links.count(),4,id+" compact links and contact");
+                assert.equal(await links.last().evaluate(el=>el.classList.contains("header-cta")),true,
+                  id+" contact follows the public links");
+                for(const link of await links.all()){
+                  assert.equal(await link.evaluate(el=>el.tabIndex>=0),true,id+" link is focusable");
+                  await link.focus();
+                  assert.equal(await link.evaluate(el=>document.activeElement===el),true,id+" link accepts focus");
+                }
+              }
             }
             await page.keyboard.press("Escape");
             assert.equal(await toggle.getAttribute("aria-expanded"),"false",
@@ -346,6 +813,68 @@ for(const [engineName,engine] of ENGINES){
             assert.equal(await page.locator("#primaryNav a[href]").first().evaluate(el=>document.activeElement===el),true,
               id+" resize preserves focus within the shared navigation");
           }
+          if(path==="/"&&((width===390&&theme==="dark")||(width===1366&&theme==="light")))
+            await verifyLandingBenefits(page,width,id);
+          if(path==="/"&&width===390&&theme==="dark"){
+            // The editorial carousel owns its own state, independent of the shared header.
+            const controls=page.locator("#carouselControls");
+            const next=page.locator("#nextPage"),previous=page.locator("#previousPage");
+            const dots=page.locator("#pagination .page-dot");
+            assert.equal(await controls.isVisible(),true,id+" mobile carousel controls remain visible");
+            assert.equal(await dots.count(),2,id+" two authored carousel pages");
+            await page.waitForFunction(()=>document.querySelector("#previousPage")?.disabled===true);
+            // Scroll snapping can settle on a card instead of the exact
+            // maximum offset. Check the page boundary and real card visibility.
+            const carouselState=()=>page.evaluate(()=>{
+              const viewport=document.querySelector("#environmentWindow");
+              const bounds=viewport.getBoundingClientRect();
+              const cards=[...viewport.querySelectorAll("[data-environment-id]")];
+              const intersects=card=>{const rect=card.getBoundingClientRect();return rect.right>bounds.left+1&&rect.left<bounds.right-1;};
+              return {offset:viewport.scrollLeft,extent:viewport.scrollWidth-viewport.clientWidth,
+                firstVisible:intersects(cards[0]),lastVisible:intersects(cards[cards.length-1]),
+                nextDisabled:document.querySelector("#nextPage").disabled,
+                previousDisabled:document.querySelector("#previousPage").disabled};
+            });
+            const waitCarousel=async destination=>{
+              try {
+                await page.waitForFunction(destination=>{
+                  const viewport=document.querySelector("#environmentWindow");
+                  const extent=viewport.scrollWidth-viewport.clientWidth;
+                  const cards=viewport.querySelectorAll("[data-environment-id]");
+                  const card=destination===1?cards[cards.length-1]:cards[0];
+                  const bounds=viewport.getBoundingClientRect(),rect=card.getBoundingClientRect();
+                  return extent>0&&rect.right>bounds.left+1&&rect.left<bounds.right-1&&
+                    (destination===1?viewport.scrollLeft>=extent/2:viewport.scrollLeft<extent/2)&&
+                    document.querySelector(destination===1?"#nextPage":"#previousPage").disabled;
+                },destination,{timeout:8000});
+              } catch(error) {
+                throw new Error(id+" carousel page "+destination+" did not settle: "+JSON.stringify(await carouselState()),{cause:error});
+              }
+            };
+            await next.click();
+            await waitCarousel(1);
+            const finalScrollExtent=await page.evaluate(()=>{
+              const viewport=document.querySelector("#environmentWindow");
+              const bounds=viewport.getBoundingClientRect();
+              const cards=[...viewport.querySelectorAll("[data-environment-id]")];
+              const last=cards[cards.length-1].getBoundingClientRect();
+              const lastContentEnd=last.right+viewport.scrollLeft-(bounds.left+viewport.clientLeft);
+              return {scrollWidth:viewport.scrollWidth,lastContentEnd,
+                trailingBlank:viewport.scrollWidth-lastContentEnd};
+            });
+            assert.ok(finalScrollExtent.trailingBlank>=-8&&finalScrollExtent.trailingBlank<=8,
+              id+" final carousel extent must end at the last card without phantom trailing space: "+
+              JSON.stringify(finalScrollExtent));
+            assert.deepEqual(await dots.evaluateAll(items=>items.map(dot=>dot.getAttribute("aria-current"))),
+              ["false","true"],id+" carousel advances independently of header navigation");
+            await previous.click();
+            await waitCarousel(0);
+            assert.deepEqual(await dots.evaluateAll(items=>items.map(dot=>dot.getAttribute("aria-current"))),
+              ["true","false"],id+" carousel returns to the initial page");
+            assert.equal(await toggle.getAttribute("aria-expanded"),"false",id+" carousel leaves the public menu closed");
+            await verifyCarouselOrdering(page,id);
+            await verifyLandingReducedMotion(page,id);
+          }
           if(path==="/about/"){
             assert.equal(await page.locator('a.about-skip[href="#main"]').count(),1,
               id+" skip link");
@@ -353,10 +882,14 @@ for(const [engineName,engine] of ENGINES){
           }
           if(path==="/how-it-works/"){
             const cards=page.locator("[data-economy]");
+            const detail=page.locator("#economyDetail");
             assert.equal(await cards.count(),6,id+" six economy subjects");
+            assert.equal(await page.locator("#economyDetail").count(),1,id+" one shared details panel");
+            assert.equal(await detail.isVisible(),false,id+" details start closed");
             await cards.first().click();
-            assert.equal(await page.locator("#economyDetail").isVisible(),true,
-              id+" one details panel opens");
+            assert.equal(await detail.isVisible(),true,id+" one details panel opens");
+            assert.equal(await detail.locator("h3").innerText(),"Compra em escala",
+              id+" detail content follows the selected card");
             assert.deepEqual(await cards.evaluateAll(items=>items.slice(0,2).map(
               e=>e.getAttribute("aria-expanded"))),["true","false"],
               id+" only selected card is expanded");
@@ -364,7 +897,6 @@ for(const [engineName,engine] of ENGINES){
             assert.deepEqual(await cards.evaluateAll(items=>items.slice(0,2).map(
               e=>e.getAttribute("aria-expanded"))),["false","true"],
               id+" selecting another card collapses previous");
-            const detail=page.locator("#economyDetail");
             if([390,768,1366].includes(width)){
               const detailGeometry=()=>page.evaluate(()=> {
                 const grid=document.querySelector(".economy-grid");
@@ -453,5 +985,158 @@ assert.equal(passed,expected);
 console.log("M2D_PUBLIC_NAV_SEMANTIC_COMPLETE "+JSON.stringify({
   passed,expected,engines:ENGINES.length,routes:ROUTES.length,baseWidths:WIDTHS,
   nav005HowWidths:NAV005_HOW_WIDTHS,nav005PublicNarrowWidths:NAV005_PUBLIC_NARROW_WIDTHS,themes:THEMES.length,
-  scope:"static localhost; generated public headers vs independently authored Viewer"
+  scope:process.env.M2D_PUBLIC_HOSTED_WEBKIT==="1" ? "exact immutable Netlify Deploy Preview; WebKit" : "static localhost; generated public headers vs independently authored Viewer"
 }));
+
+
+// Direct browser-zoom receipt for the three public primary-header routes.
+// Chrome's tabs.setZoom API is used; viewport resizing, CSS zoom and DPR do not simulate this.
+async function runActualBrowserZoomReceipt(){
+  if(process.env.M2D_PUBLIC_HOSTED_WEBKIT==="1"){
+    console.log("M2D_PUBLIC_BROWSER_ZOOM_SKIPPED "+JSON.stringify({
+      reason:"The tabs.setZoom extension receipt is a separate local Chromium check; this hosted job verifies the WebKit scenarios against the exact immutable preview."
+    }));
+    return;
+  }
+  const zoomBase=process.env.M2D_PUBLIC_LOOPBACK_URL||"http://127.0.0.1:8123";
+  const zoomRoutes=["/","/about/","/how-it-works/"];
+  const zoomThemes=["light","dark"];
+  const zoomFactors=[1,2,4];
+  const zoomRoot=await mkdtemp(path.join(os.tmpdir(),"m2d-nav-zoom-"));
+  let zoomCases=0,zoomBaselineWidth=0;
+  try{
+    for(const zoomFactor of zoomFactors){
+      const extensionDir=path.join(zoomRoot,"extension-"+zoomFactor);
+      const profileDir=path.join(zoomRoot,"profile-"+zoomFactor);
+      await mkdir(extensionDir,{recursive:true});
+      await writeFile(path.join(extensionDir,"manifest.json"),JSON.stringify({
+        manifest_version:3,
+        name:"MobiliPresenter public navigation zoom receipt",
+        version:"1.0.0",
+        permissions:["tabs"],
+        host_permissions:[zoomBase+"/*"],
+        background:{service_worker:"service-worker.js"}
+      }));
+      await writeFile(path.join(extensionDir,"service-worker.js"),
+        "chrome.runtime.onInstalled.addListener(()=>{});\n");
+      const zoomContext=await chromium.launchPersistentContext(profileDir,{
+        channel:"chromium",
+        headless:true,
+        viewport:null,
+        args:[
+          "--disable-extensions-except="+extensionDir,
+          "--load-extension="+extensionDir,
+          "--no-first-run",
+          "--no-default-browser-check",
+          "--force-device-scale-factor=1",
+          "--window-size=1366,1000"
+        ]
+      });
+      try{
+        await zoomContext.route("**/*",async route=>{
+          const url=new URL(route.request().url());
+          if(url.protocol==="data:"||(url.protocol==="http:"&&url.hostname==="127.0.0.1"&&url.origin===new URL(zoomBase).origin))
+            await route.continue();
+          else await route.abort("blockedbyclient");
+        });
+        const zoomWorker=zoomContext.serviceWorkers()[0]||
+          await zoomContext.waitForEvent("serviceworker",{timeout:10000});
+        const zoomPage=zoomContext.pages()[0]||await zoomContext.newPage();
+        for(const zoomRoute of zoomRoutes){
+          for(const zoomTheme of zoomThemes){
+            await zoomPage.addInitScript(mode=>localStorage.setItem("casa-ui-theme-mode-v1",mode),zoomTheme);
+            const response=await zoomPage.goto(zoomBase+zoomRoute,{waitUntil:"domcontentloaded",timeout:25000});
+            assert.equal(response?.status(),200,zoomRoute+" must load from the localhost fixture");
+            await zoomPage.locator("[data-ui-theme-toggle]").first().waitFor({timeout:14000});
+            const applied=await zoomWorker.evaluate(async({factor,origin})=>{
+              const tabs=await chrome.tabs.query({});
+              const tab=tabs.find(item=>item.url?.startsWith(origin));
+              if(!tab)throw new Error("No localhost page tab found for zoom application");
+              await chrome.tabs.setZoomSettings(tab.id,{mode:"automatic",scope:"per-origin"});
+              await chrome.tabs.setZoom(tab.id,factor);
+              return await chrome.tabs.getZoom(tab.id);
+            },{factor:zoomFactor,origin:zoomBase});
+            assert.ok(Math.abs(applied-zoomFactor)<0.01,
+              zoomRoute+" Chrome extension API must report the requested zoom factor");
+            await zoomPage.waitForFunction(({factor,baseWidth})=>{
+              return Math.abs(baseWidth/window.innerWidth-factor)<=0.12;
+            },{factor:zoomFactor,baseWidth:zoomBaselineWidth||1366},{timeout:12000});
+            const zoomState=await zoomPage.evaluate(()=>({
+              dpr:window.devicePixelRatio,
+              innerWidth:window.innerWidth,
+              outerWidth:window.outerWidth,
+              scrollWidth:document.documentElement.scrollWidth,
+              theme:document.documentElement.dataset.theme,
+              header:document.querySelector(".site-header--public")?.getBoundingClientRect().toJSON(),
+              toggle:document.querySelector("#menuToggle")?.getBoundingClientRect().toJSON()
+            }));
+            if(zoomFactor===1&&zoomBaselineWidth===0)zoomBaselineWidth=zoomState.innerWidth;
+            assert.equal(zoomState.theme,zoomTheme,zoomRoute+" theme must initialize");
+            assert.ok(zoomState.innerWidth>0&&zoomState.innerWidth<=zoomState.outerWidth+1,
+              zoomRoute+" must expose a real layout viewport");
+            assert.ok(zoomState.scrollWidth<=zoomState.innerWidth+1,
+              zoomRoute+" must not scroll horizontally at "+Math.round(zoomFactor*100)+"% browser zoom");
+            assert.ok(zoomState.header&&zoomState.header.left>=-1&&
+              zoomState.header.right<=zoomState.innerWidth+1,
+              zoomRoute+" public header must remain inside the zoomed viewport");
+            const zoomMenu=zoomPage.locator("#menuToggle");
+            const zoomNav=zoomPage.locator("#primaryNav");
+            assert.equal(await zoomMenu.count(),1,zoomRoute+" one menu control");
+            assert.equal(await zoomNav.count(),1,zoomRoute+" one primary navigation");
+            if(zoomState.innerWidth<=900){
+              assert.ok(zoomState.toggle&&zoomState.toggle.width>0&&
+                zoomState.toggle.right<=zoomState.innerWidth+1,
+                zoomRoute+" menu control remains visible at "+Math.round(zoomFactor*100)+"% zoom");
+              await zoomMenu.click();
+              assert.equal(await zoomMenu.getAttribute("aria-expanded"),"true",
+                zoomRoute+" menu opens at "+Math.round(zoomFactor*100)+"% zoom");
+              assert.equal(await zoomNav.isVisible(),true,zoomRoute+" zoomed menu is visible");
+              for(const label of ["Ambientes","Como funciona","Quem somos"]){
+                const link=zoomNav.getByRole("link",{name:label,exact:true});
+                assert.equal(await link.count(),1,zoomRoute+" one "+label+" link");
+                assert.equal(await link.isVisible(),true,zoomRoute+" "+label+" visible while zoomed");
+                const box=await link.boundingBox();
+                assert.ok(box&&box.x>=-1&&box.x+box.width<=zoomState.innerWidth+1,
+                  zoomRoute+" "+label+" stays in the zoomed viewport");
+              }
+              const zoomCta=zoomPage.locator("#primaryNav > .header-cta");
+              assert.equal(await zoomCta.count(),1,zoomRoute+" compact contact action");
+              assert.equal(await zoomCta.isVisible(),true,zoomRoute+" compact contact action visible");
+              const ctaBox=await zoomCta.boundingBox();
+              assert.ok(ctaBox&&ctaBox.x>=-1&&ctaBox.x+ctaBox.width<=zoomState.innerWidth+1,
+                zoomRoute+" contact action stays in the zoomed viewport");
+              await zoomMenu.click();
+              assert.equal(await zoomMenu.getAttribute("aria-expanded"),"false",
+                zoomRoute+" menu closes at "+Math.round(zoomFactor*100)+"% zoom");
+            }else{
+              assert.equal(await zoomNav.isVisible(),true,zoomRoute+" wide navigation stays visible");
+              assert.equal(await zoomPage.locator(".header-cta").isVisible(),true,
+                zoomRoute+" wide contact action stays visible");
+            }
+            assert.equal(await zoomPage.locator("[data-ui-theme-toggle]").isVisible(),true,
+              zoomRoute+" theme control stays visible at "+Math.round(zoomFactor*100)+"% zoom");
+            zoomCases++;
+            console.log("M2D_PUBLIC_NAV_BROWSER_ZOOM_PASS "+JSON.stringify({
+              route:zoomRoute,theme:zoomTheme,zoomPercent:zoomFactor*100,
+              devicePixelRatio:zoomState.dpr,layoutViewportWidth:zoomState.innerWidth,
+              baselineViewportWidth:zoomBaselineWidth,scrollWidth:zoomState.scrollWidth
+            }));
+          }
+        }
+      }finally{
+        await zoomContext.close();
+      }
+    }
+    assert.equal(zoomCases,zoomRoutes.length*zoomThemes.length*zoomFactors.length);
+    assert.ok(Math.abs(zoomBaselineWidth/1366-1)<0.12,
+      "baseline browser viewport must be close to the declared 1366 CSS px window");
+    console.log("M2D_PUBLIC_NAV_BROWSER_ZOOM_COMPLETE "+JSON.stringify({
+      passed:zoomCases,expected:18,zoomFactors:zoomFactors.map(factor=>factor*100),
+      routes:zoomRoutes,themes:zoomThemes,baselineViewportWidth:zoomBaselineWidth,
+      scope:"real Chromium tab zoom API; localhost static public pages"
+    }));
+  }finally{
+    await rm(zoomRoot,{recursive:true,force:true});
+  }
+}
+await runActualBrowserZoomReceipt();
