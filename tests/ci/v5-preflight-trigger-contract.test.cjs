@@ -74,3 +74,25 @@ test('configuration gate watches the direct local imports of both protected endp
     }
   }
 });
+
+test('Viewer price gate executes shared scene and V5 contracts on changes to their inputs', () => {
+  const source = readFileSync(join(__dirname, '..', '..', '.github', 'workflows',
+    'viewer-base-price-contract-gate.yml'), 'utf8');
+  const lines = source.split(/\r?\n/);
+  const inputs = [
+    'tests/core-configuration-boundaries.test.cjs',
+    'app/core/scene-component.js', 'app/core/scene-geometry.js',
+    'app/core/validation.js', 'app/core/visibility.js',
+    'netlify/functions/buyer-configuration.mjs', 'netlify/functions/configuration.mjs'
+  ];
+  for (const event of ['pull_request', 'push']) {
+    const start = lines.indexOf('  ' + event + ':');
+    assert.notEqual(start, -1);
+    let end = start + 1;
+    while (end < lines.length && !/^  [^\s#]/.test(lines[end]) && !/^[^\s#]/.test(lines[end])) end++;
+    for (const input of inputs) assert(lines.slice(start, end).includes("      - '" + input + "'"),
+      event + ' must watch ' + input);
+  }
+  for (const input of ['tests/ci/v5-preflight-trigger-contract.test.cjs', 'tests/core-configuration-boundaries.test.cjs'])
+    assert(lines.some(line => line.includes('run: node --test') && line.includes(input)), 'missing execution: ' + input);
+});
