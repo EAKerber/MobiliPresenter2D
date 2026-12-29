@@ -79,7 +79,7 @@ test('development Viewer price gate watches every contract input and executes th
   assert(!workflow.includes('npx playwright install --with-deps chromium webkit'),
     'price-contract must not reinstall the pinned browsers');
   assert(workflow.includes('node --test tests/ci/viewer-base-price-trigger-contract.test.cjs'));
-  assert(workflow.includes('node --test tests/ci/viewer-price-wire-contract.test.cjs tests/public-module-projection.test.cjs'));
+  assert(workflow.includes('node --test tests/ci/viewer-price-wire-contract.test.cjs tests/public-module-projection.test.cjs app/viewer/scene-adapters.test.mjs'));
   assert(workflow.includes('npm run build'));
   assert(workflow.includes('node tests/viewer-base-price-browser-gate.mjs'));
 });

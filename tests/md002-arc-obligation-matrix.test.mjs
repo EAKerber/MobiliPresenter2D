@@ -3,6 +3,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { parseEvents } from "../tools/ci/build-workflow-inventory.mjs";
 
 const matrix = JSON.parse(readFileSync(
   new URL("../docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json", import.meta.url),
@@ -421,4 +422,24 @@ test("Each ARC decision has bounded implementation, legacy and open-obligation d
     }
   }
   assert.equal(review.find(row => row.id === "ARC-09").classification, "unknown");
+});
+
+test("Critical public projection and scene assertions reach the integration gate on both destinations", () => {
+  const workflowPath = ".github/workflows/viewer-base-price-contract-gate.yml";
+  const workflow = readFileSync(new URL("../" + workflowPath, import.meta.url), "utf8");
+  const events = parseEvents(workflow).events;
+  for (const eventName of ["pull_request", "push"]) {
+    const event = events.find(item => item.name === eventName);
+    assert.ok(event && event.branches.includes("main") && event.branches.includes("development"));
+    for (const pattern of ["app/viewer/**", "app/core/public-module-projection.js",
+      "netlify/functions/public-modules.mjs", "tests/public-module-projection.test.cjs"]) {
+      assert.ok(event.paths.includes(pattern), eventName + ": " + pattern);
+    }
+  }
+  const ids = ["PUBLIC-ALLOW", "PUBLIC-INVALID", "SCENE-ERROR"];
+  for (const id of ids) {
+    const group = matrix.criticalAssertionGroups.find(item => item.id === id);
+    assert.equal(group.trigger.workflow.path, workflowPath, id);
+    assert.ok(workflow.includes(group.trigger.commandToken), id);
+  }
 });
