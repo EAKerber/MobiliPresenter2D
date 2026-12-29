@@ -61,6 +61,47 @@ for(const engine of [chromium,webkit]){
    assert.equal(attempts,3);
    assert.equal(await page.getByRole("alert").count(),0);
   }finally{await recoveryContext.close()}
+  // A user may move away while a retry is pending. Recovery must not steal focus.
+  for(const outcome of ["success","failure"]){
+   const context=await browser.newContext({reducedMotion:"reduce"});
+   let release;
+   const pending=new Promise(resolve=>{release=resolve});
+   try{
+    const page=await context.newPage(),errors=[];
+    let attempts=0;
+    page.on("pageerror",error=>errors.push(error.message));
+    await page.route("**/api/public-modules",async route=>{
+     attempts++;
+     if(attempts===1)return route.fulfill({status:503,contentType:"application/json",body:'{"error":"private detail"}'});
+     await pending;
+     return route.fulfill(outcome==="success"
+      ? {status:200,contentType:"application/json",body:JSON.stringify(viewerFixture)}
+      : {status:503,contentType:"application/json",body:'{"error":"private detail"}'});
+    });
+    await page.goto(ORIGIN+"/viewer/",{waitUntil:"domcontentloaded"});
+    const alert=page.locator("#viewerLayout").getByRole("alert");
+    await alert.waitFor();
+    const retry=page.getByRole("button",{name:"Tentar novamente"});
+    await retry.click();
+    await page.locator("#viewerLayout").getByRole("status").filter({hasText:"Carregando informações publicadas"}).waitFor();
+    await page.waitForFunction(()=>document.activeElement?.matches("#viewerLayout [role=status]"));
+    const brand=page.locator(".viewer-brand");
+    await brand.focus();
+    release();
+    if(outcome==="success"){
+     await page.locator("#block-overview h2").waitFor();
+     assert.equal(await alert.count(),0);
+    }else{
+     await alert.waitFor();
+     assert.equal(await alert.textContent(),"Informações temporariamente indisponíveis. Tente novamente mais tarde.");
+     assert.equal(await page.getByRole("button",{name:"Tentar novamente"}).count(),1);
+    }
+    assert.equal(await brand.evaluate(node=>document.activeElement===node),true,
+     "a pending retry must preserve focus moved to the header: "+outcome);
+    assert.equal(attempts,2);
+    assert.deepEqual(errors,[]);
+   }finally{release();await context.close();}
+  }
   for(const width of widths)for(const theme of themes){
    const context=await browser.newContext({viewport:{width,height:844},colorScheme:theme,
      reducedMotion:"reduce",deviceScaleFactor:1,locale:"pt-BR"});

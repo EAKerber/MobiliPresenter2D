@@ -5108,7 +5108,8 @@
           "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs; tests/ci/access-surface-boundaries.test.mjs",
           "sha": "8c905993deb39ba4387169e4be26649ac0f09c9c",
           "detail": "O feedback permanece vinculado \u00e0 a\u00e7\u00e3o em curso para o mesmo usu\u00e1rio. Mudan\u00e7as de conta ou papel limpam o formul\u00e1rio e ignoram respostas antigas."
-        }],
+        },
+        {"source":"tests/viewer-secondary-header-browser-gate.mjs","sha":"4406ad7aa15569fc4f81f17edb56a82ceb06792e","detail":"The existing Viewer browser gate now checks that loading is a status, failure is a generic alert with retry, and focus moved to the header during a pending retry is preserved on both success and failure. Chromium and WebKit passed the full 20/20 navigation matrix locally plus both recovery outcomes per engine. Human assistive review and publication remain separate."}],
       "nextAction": "Preservar a distinção entre feedback informativo e erro recuperável no Viewer e Configurador. Revisar os demais consumidores por finalidade; homologação assistiva humana permanece separada."
     },
     {
@@ -5823,7 +5824,8 @@
           "sha": "8c905993deb39ba4387169e4be26649ac0f09c9c",
           "detail": "Testes sint\u00e9ticos verificam notifica\u00e7\u00f5es repetidas, troca de conta ou papel e restaura\u00e7\u00e3o com nova consulta. A revis\u00e3o assistiva hospedada permanece separada."
         },
-        {"source": "app/styles.css; tests/buyer-v5-browser.cjs; app/config/index.html", "sha": "ce6a4f9612ab12ee00006094eca38ef5ec92122c", "detail": "Configurator carousel indicators retain their compact visual shape inside 24px pointer targets. Local Chromium checked non-overlap at 320, 390 and 1366px, forced colors and reduced motion. Full assistive review and hosted publication remain separate."}],
+        {"source": "app/styles.css; tests/buyer-v5-browser.cjs; app/config/index.html", "sha": "ce6a4f9612ab12ee00006094eca38ef5ec92122c", "detail": "Configurator carousel indicators retain their compact visual shape inside 24px pointer targets. Local Chromium checked non-overlap at 320, 390 and 1366px, forced colors and reduced motion. Full assistive review and hosted publication remain separate."},
+        {"source":"tests/viewer-secondary-header-browser-gate.mjs","sha":"4406ad7aa15569fc4f81f17edb56a82ceb06792e","detail":"The existing Viewer browser gate now checks that loading is a status, failure is a generic alert with retry, and focus moved to the header during a pending retry is preserved on both success and failure. Chromium and WebKit passed the full 20/20 navigation matrix locally plus both recovery outcomes per engine. Human assistive review and publication remain separate."}],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },
     {
