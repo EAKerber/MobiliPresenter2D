@@ -1,3 +1,5 @@
+import catalog from "../app/core/ui-copy.js";
+import { escapeHtml } from "../scripts/compile-primary-pages.mjs";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -536,4 +538,28 @@ test("Scene mask and Admin retry contracts follow changes to their runtime consu
       assert.ok(executesToken(parseJobs(workflow).jobs, group.trigger.commandToken), id);
     }
   }
+});
+
+test("ARC-09 separates public editorial metadata from runtime and domain authority", () => {
+  const arc = matrix.entries.find(entry => entry.id === "ARC-09");
+  const boundary = arc.editorialBoundary;
+  assert.equal(arc.state, "unknown", "standalone assignment is not inferred");
+  assert.equal(boundary.pointer, "/publicPages/about/description");
+  const value = boundary.pointer.split("/").slice(1).reduce((node, key) => node[key], catalog);
+  assert.equal(typeof value, "string");
+  const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  assert.ok(read(boundary.template).includes('content="{{copy.publicPages.about.description}}"'));
+  const manifest = JSON.parse(read(boundary.manifest));
+  const page = manifest.pages.find(page => page.route === boundary.route);
+  assert.equal(page.source, boundary.template);
+  assert.equal(page.output, boundary.output);
+  const segments = page.sourceMap.segments.filter(segment =>
+    segment.origin.kind === "catalog-key" && segment.origin.pointer === boundary.pointer);
+  assert.equal(segments.length, 1);
+  assert.equal(segments[0].origin.path, boundary.catalog);
+  assert.equal(segments[0].origin.template.path, boundary.template);
+  const html = read(boundary.output);
+  const rendered = Array.from(html).slice(segments[0].output.start, segments[0].output.end).join("");
+  assert.equal(rendered, escapeHtml(value));
+  assert.ok(html.includes('<meta name="description" content="' + rendered + '">'));
 });

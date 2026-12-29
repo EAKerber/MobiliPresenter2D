@@ -1902,6 +1902,8 @@
       "id": "ARC-09",
       "obligation": "Version editorial content and distinguish it from UI messages, metadata and V5 domain data; classify localization semantically rather than by string count.",
       "sources": [
+        {"path":"architecture/pages/about.page.html","blobSha":"b53e52a2134a5cff3bbe429095284c8c3746fef2"},
+        {"path":"architecture/generated/primary-pages.manifest.json","blobSha":"bf9a899236cb0fc611d683ca3982d3b9e5e06f9b"},
         {
           "path": "app/core/ui-copy.js",
           "blobSha": "f44d3e29168d989cae55d926e95d918549e3e7df"
@@ -1957,6 +1959,15 @@
           "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
         }
       ],
+      "editorialBoundary": {
+        "route": "/about/",
+        "catalog": "app/core/ui-copy.js",
+        "pointer": "/publicPages/about/description",
+        "template": "architecture/pages/about.page.html",
+        "output": "app/about/index.html",
+        "manifest": "architecture/generated/primary-pages.manifest.json",
+        "scope": "Public editorial metadata only; runtime UI messages and published V5 product, price and grant data retain separate authority. Standalone ARC-09 assignment remains unknown."
+      },
       "state": "unknown",
       "gap": "Plan couples ARC-09 with ARC-13 but does not define a standalone ARC-09 contract; current catalog tests do not prove exhaustive text inventory.",
       "next": "Keep standalone ARC-09 assignment UNKNOWN; pin one text family’s source→consumer→catalog key and document editorial/domain exclusions.",
