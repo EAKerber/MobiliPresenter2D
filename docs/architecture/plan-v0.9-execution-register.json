@@ -849,6 +849,10 @@
       "approvalPublication": "not_applicable",
       "evidence": [
         {
+          "source": "tests/md002-arc-obligation-matrix.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+          "detail": "Os 27 grupos críticos verificam a execução do teste em job incondicional e os filtros de origem nos eventos configurados. O gate de autoridade de páginas é explicitamente manual; não conta como execução automática. Casos negativos cobrem menção, checagem sintática, job desativado e exclusão de caminho. Resultados hospedados e encerramento integral permanecem separados."
+        },
+        {
           "source": "docs/architecture/ci/md-005-browser-infrastructure-crosswalk-2026-12-02.md",
           "sha": "3c87c824e85cb0300e99eabef3cd9f85b1058860",
           "detail": "Crosswalk pins Product main@7ed8afca, development@3c87c824 and PR #280 integration. It verifies all five Configurator browser suites require explicit /config/ target, preflight response/readiness and a validated V5 state; their 17 workflow/test/helper blobs in current development match the exact PR #779 source head dee4d7ba, where Flow #46808042230, Keyboard #46808042185, Summary pricing #46808042231, Stone #46808042277 and Mobile #46808042289 all passed. PR #280's reconciled head 1ffeaa0 also passed all five suites and the glass replay now uses loopback /config/, explicit readiness, diagnostics and guaranteed teardown. Current main and development share the preflight contract; no hosted Identity/Blob or production proof is claimed. Test-infrastructure-only; approval/publication is not applicable."
@@ -1494,6 +1498,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/md002-arc-obligation-matrix.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+          "detail": "Os 27 grupos críticos verificam a execução do teste em job incondicional e os filtros de origem nos eventos configurados. O gate de autoridade de páginas é explicitamente manual; não conta como execução automática. Casos negativos cobrem menção, checagem sintática, job desativado e exclusão de caminho. Resultados hospedados e encerramento integral permanecem separados."
+        },
         {"source":"docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json; tests/ci/viewer-base-price-trigger-contract.test.cjs","detail":"The public allowlist, foreign-membership rejection and scene error assertions now reference the existing Viewer integration gate, which executes them on both main and development PR/push. Historical development-only workflows remain historical evidence. The trigger contract asserts the complete executable command. Hosted and human acceptance remain separate."},
         {"source": ".github/workflows/development-viewer-price-gate.yml; tests/ci/viewer-price-wire-contract.test.cjs; tools/ci/test-impact-bundles.json", "sha": "a778c6957dd6c0688753f67bcea432cd9c003356", "detail": "The Viewer wire test source list now drives a check of both development workflow path filters. The viewer-pricing impact bundle names the actual narrow workflow and its executable assertion alongside the full price gate. Local wire, price-trigger and impact-selector suites passed 76/76; broader contract coverage remains partial."},
         {"source": "app/tools/test-public-video-fullscreen.cjs", "sha": "5f0a0d79fd41042f19a94dd238c26afc90dc3f84", "detail": "A deterministic deferred-promise regression reproduces rapid fullscreen transitions and verifies that a changed browser state permits the next action while older promises settle. The shared controller now ignores stale completions. Browser gate remains independently required."},
@@ -1948,6 +1956,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/md002-arc-obligation-matrix.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+          "detail": "Os 27 grupos críticos verificam a execução do teste em job incondicional e os filtros de origem nos eventos configurados. O gate de autoridade de páginas é explicitamente manual; não conta como execução automática. Casos negativos cobrem menção, checagem sintática, job desativado e exclusão de caminho. Resultados hospedados e encerramento integral permanecem separados."
+        },
         {"source":"docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json; tests/ci/viewer-base-price-trigger-contract.test.cjs","detail":"The public allowlist, foreign-membership rejection and scene error assertions now reference the existing Viewer integration gate, which executes them on both main and development PR/push. Historical development-only workflows remain historical evidence. The trigger contract asserts the complete executable command. Hosted and human acceptance remain separate."},
         {"source": ".github/workflows/development-viewer-price-gate.yml; tests/ci/viewer-price-wire-contract.test.cjs; tools/ci/test-impact-bundles.json", "sha": "a778c6957dd6c0688753f67bcea432cd9c003356", "detail": "The development Viewer wire workflow now watches every local source exercised by its test, on both pull_request and push. A regression checks both path filters against the same adapter source list. The wire, price-trigger and impact-selector suites passed 76/76 locally. No hosted browser or production proof is implied."},
         {"source":".github/workflows/development-public-navigation-semantic.yml; tests/ci/nav005-trigger-contract.test.cjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","sha":"421b090073e39a0eaa0bae6a0776e5d0ae7f8a27","detail":"O workflow de navegação em development executa o teste do resolvedor e observa alterações nele em PR e push. O contrato verifica os gatilhos; a matriz ARC preserva os pins atualizados. Prova hospedada permanece pendente."},
