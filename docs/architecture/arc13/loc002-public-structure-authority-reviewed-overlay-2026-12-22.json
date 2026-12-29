@@ -1,5 +1,5 @@
 {
-  "sourceRefreshHistory": [{"path":"app/viewer/index.html","previousGitBlob":"ff3411d46a31f13064f4cbea342cd20b44033774","previousSha256":"4ab29a7a0f314b5e1d2ca4b60af1aed58a70631f3815858ae91152ffa21402b7","currentGitBlob":"4b1c6b63be63b3643ddda30bbae8985a4b57bc6a","currentSha256":"f5f1a531bd721975c84a886b7d1b2cf57a178dee8ff49f03aa9f7a39493dcfb6","reason":"Selective accessible-name and Viewer announcement correction; HTML script cache keys updated. Generated occurrence fields remain unchanged except source and manifest hashes."}],
+  "sourceRefreshHistory": [{"path":"app/viewer/index.html","previousGitBlob":"4b1c6b63be63b3643ddda30bbae8985a4b57bc6a","previousSha256":"f5f1a531bd721975c84a886b7d1b2cf57a178dee8ff49f03aa9f7a39493dcfb6","currentGitBlob":"6f147f3b8b0ef4bb572d590e0c81cd097fc703e8","currentSha256":"5e9e8d069685a98274018c91bed66a5e1e9b902dee113755bc469e4ed7705918","reason":"Viewer recovery cache revisions only. All selected generated occurrences retain source, location, sink, expression, owner and route; only the source hash changes."},{"path":"app/viewer/index.html","previousGitBlob":"ff3411d46a31f13064f4cbea342cd20b44033774","previousSha256":"4ab29a7a0f314b5e1d2ca4b60af1aed58a70631f3815858ae91152ffa21402b7","currentGitBlob":"4b1c6b63be63b3643ddda30bbae8985a4b57bc6a","currentSha256":"f5f1a531bd721975c84a886b7d1b2cf57a178dee8ff49f03aa9f7a39493dcfb6","reason":"Selective accessible-name and Viewer announcement correction; HTML script cache keys updated. Generated occurrence fields remain unchanged except source and manifest hashes."}],
   "promotion": {"sourceRef": "b8d8d35e6481198aeb988629cae963bb76cf5589", "sourceOverlayBlob": "00084b94ea3a956aef184afe9775925b97fc9709", "method": "Exact source, sink, expression, owner and route match. Relocated occurrences matched in source order. The single count-label helper is equivalent to the inline configured-count check."},
   "schema": "ARC13ReviewedDispositionOverlay/1",
   "purpose": "Review structural public-page occurrences left outside the catalog review.",
@@ -28,8 +28,8 @@
       "sha256": "66d2095e1840f04a1f648d9841e4802a512ae6db6527ac2e683c145e8518adc7"
     },
     "app/viewer/index.html": {
-      "gitBlob": "4b1c6b63be63b3643ddda30bbae8985a4b57bc6a",
-      "sha256": "f5f1a531bd721975c84a886b7d1b2cf57a178dee8ff49f03aa9f7a39493dcfb6"
+      "gitBlob": "6f147f3b8b0ef4bb572d590e0c81cd097fc703e8",
+      "sha256": "5e9e8d069685a98274018c91bed66a5e1e9b902dee113755bc469e4ed7705918"
     }
   },
   "taxonomy": [
@@ -1930,7 +1930,7 @@
       "id": "7577644e133d8018",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f5f1a531bd721975c84a886b7d1b2cf57a178dee8ff49f03aa9f7a39493dcfb6",
+        "sourceSha256": "5e9e8d069685a98274018c91bed66a5e1e9b902dee113755bc469e4ed7705918",
         "line": 27,
         "column": 7,
         "sink": "attribute:aria-controls",
