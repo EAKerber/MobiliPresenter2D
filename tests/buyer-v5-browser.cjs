@@ -249,6 +249,39 @@ async function main() {
       assert.equal(await collapse.getAttribute("aria-label"), views.collapse);
       assert.equal(await collapse.getAttribute("aria-expanded"), "true");
       assert.ok(await carousel.locator(".module-detail__carousel-dot").count() >= 4);
+      // Preserve the compact indicators while keeping each pointer target usable.
+      for (const width of [320, 390, 1366]) {
+        await page.setViewportSize({ width, height: 900 });
+        const targets = await carousel.locator(".module-detail__carousel-navigation").evaluate(navigation => {
+          const bounds = navigation.getBoundingClientRect();
+          const buttons = [...navigation.querySelectorAll("button")].map(button => {
+            const rect = button.getBoundingClientRect();
+            return { x: rect.x, y: rect.y, right: rect.right, bottom: rect.bottom,
+              width: rect.width, height: rect.height };
+          });
+          return { bounds: { x: bounds.x, y: bounds.y, right: bounds.right, bottom: bounds.bottom }, buttons };
+        });
+        for (const [index, button] of targets.buttons.entries()) {
+          assert(button.width >= 24 && button.height >= 24, "carousel target at " + width);
+          assert(button.x >= targets.bounds.x - 1 && button.right <= targets.bounds.right + 1 &&
+            button.y >= targets.bounds.y - 1 && button.bottom <= targets.bounds.bottom + 1,
+            "carousel target stays inside navigation at " + width);
+          for (const other of targets.buttons.slice(index + 1)) {
+            assert(button.right <= other.x || other.right <= button.x ||
+              button.bottom <= other.y || other.bottom <= button.y, "carousel targets do not overlap at " + width);
+          }
+        }
+      }
+      await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+      const forcedIndicator = await carousel.locator(".module-detail__carousel-dot").first().evaluate(button => {
+        const indicator = getComputedStyle(button, "::before");
+        return { forced: matchMedia("(forced-colors: active)").matches,
+          border: indicator.borderTopStyle, transition: parseFloat(indicator.transitionDuration) };
+      });
+      assert.equal(forcedIndicator.forced, true);
+      assert.equal(forcedIndicator.border, "solid");
+      assert(forcedIndicator.transition <= 0.001, "reduced motion removes the indicator transition");
+      await page.emulateMedia({ forcedColors: "none", reducedMotion: "no-preference" });
       const secondView = carousel.locator(".module-detail__carousel-dot").nth(1);
       await secondView.focus();
       await secondView.press("ArrowRight");
