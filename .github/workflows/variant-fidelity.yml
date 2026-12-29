@@ -86,4 +86,4 @@ jobs:
           name: variant-fidelity-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/variant-fidelity
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 3

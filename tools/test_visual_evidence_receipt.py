@@ -49,6 +49,17 @@ class UploadPolicyTests(unittest.TestCase):
                 self.assertIn("retention-days:", full)
                 self.assertNotIn("failure() || cancelled()", full)
 
+    def test_requested_variant_and_summary_images_expire(self):
+        root = Path(__file__).resolve().parents[1]
+        for name, marker in (("variant-fidelity", "Upload full visual review when needed"),
+                             ("summary-pricing-browser", "Save interface review")):
+            with self.subTest(workflow=name):
+                workflow = (root / ".github/workflows" / (name + ".yml")).read_text(encoding="utf8")
+                review = workflow.split("- name: " + marker, 1)[1].split(chr(10) + "      - ", 1)[0]
+                self.assertIn("github.event_name == 'workflow_dispatch' && inputs.publish_review", review)
+                self.assertNotIn("failure()", review)
+                self.assertIn("retention-days: 3", review)
+
     def test_viewer_diagnostics_are_bounded(self):
         root = Path(__file__).resolve().parents[1]
         workflow = (root / ".github" / "workflows" / "viewer-base-price-contract-gate.yml").read_text(encoding="utf-8")
