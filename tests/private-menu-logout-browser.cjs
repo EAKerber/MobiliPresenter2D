@@ -233,11 +233,19 @@ async function verifyHeaderSessions(browser, origin) {
       await emit("login", admin);
       await expectState(privateRoutes,null,admin.email);
       assert.equal(await privateGroup.locator('a[aria-current="page"]').getAttribute("href"),shell.route);
+      await page.route("**/api/access/session/logout", route => route.fulfill({ status: 503, body: "{}" }));
+      await page.locator("[data-private-logout]").click();
+      const logoutFeedback = page.locator("[data-private-account] p[aria-atomic=true]");
+      await page.waitForFunction(() => document.querySelector('[data-private-account] p[role=alert]')?.textContent.length > 0);
+      await page.unroute("**/api/access/session/logout");
       await privateGroup.locator('a[href="/config/"]').focus();
       await emit("login",staff);
       assert.equal(await privateGroup.locator('a[href="/config/"]').evaluate(link => document.activeElement === link), true,
         shell.route + " shared private link keeps focus after role update");
       await expectState(["/config/","/access/manage.html"],null,staff.email);
+      assert.equal(await logoutFeedback.getAttribute("role"), "status");
+      assert.equal(await logoutFeedback.getAttribute("aria-live"), "polite");
+      assert.equal(await logoutFeedback.textContent(), "");
       await privateGroup.locator('a[href="/access/manage.html"]').focus();
       await emit("login",denied);
       assert.equal(await toggle.evaluate(button => document.activeElement === button), true,

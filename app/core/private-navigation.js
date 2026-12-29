@@ -102,6 +102,7 @@ if (header) {
       if (activeUser !== user) {
         logoutStatus.className = "visually-hidden";
         logoutStatus.textContent = "";
+        setLogoutPriority(logoutStatus, false);
       }
       activeUser = user;
       privateLinks.replaceChildren();
