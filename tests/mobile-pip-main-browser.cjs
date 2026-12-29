@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("playwright");
-const {sensitiveFields} = require("./ci/visual-review.cjs");
+const {createVisualReview} = require("./ci/visual-review.cjs");
 const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5} = require("./ci/config-target-preflight.cjs");
 
 (async () => {
@@ -11,6 +11,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
 
   const targetUrl = requireConfiguratorTarget(process.env.MOBILE_INTERACTIONS_URL, "MOBILE_INTERACTIONS_URL");
   const browser = await chromium.launch({ headless: true });
+  const captureReview = createVisualReview(browser, output, process.env.M2D_CAPTURE_REVIEW === "1",
+    ["127.0.0.1", "localhost", "[::1]"].includes(new URL(targetUrl).hostname) ? "local Buyer V5 fixture" : "explicit remote target; data not controlled");
 
   // PiP is an alternate presentation of the existing scene. Its controls
   // must not modify the configuration or the commercial value.
@@ -220,9 +222,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   );
   assert.deepEqual(await pipDomain(stackedPage), stackedDomainBeforePin,
     "reduced-motion PiP profile round trip preserves configuration and estimate");
-  if (process.env.M2D_CAPTURE_REVIEW === "1") {
-    await stackedPage.screenshot({ mask: [sensitiveFields(stackedPage)], path: path.join(output, "stacked-pip.png"), fullPage: true, animations: "disabled" });
-  }
+  await captureReview(stackedPage, "stacked-pip.png", "Stacked PiP layout after profile round trip");
   assert.deepEqual(stackedErrors, []);
   await stackedContext.close();
 
@@ -418,9 +418,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   assert.deepEqual(await pipDomain(page), compactDomainWithDetail,
     "touch resize, drag and detail carousel preserve the inspected module and configuration");
 
-  if (process.env.M2D_CAPTURE_REVIEW === "1") {
-    await page.screenshot({ mask: [sensitiveFields(page)], path: path.join(output, "mobile-interactions.png"), fullPage: true, animations: "disabled" });
-  }
+  await captureReview(page, "mobile-interactions.png", "Mobile PiP interaction layout");
   assert.deepEqual(errors, []);
 
   fs.writeFileSync(path.join(output, "result.json"), JSON.stringify({
