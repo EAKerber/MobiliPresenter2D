@@ -2,7 +2,7 @@ name: Configuration endpoint authorization boundaries
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, ready_for_review]
+    types: [opened, reopened, synchronize]
     branches: [main, development]
     paths:
       - 'app/app.js'
@@ -20,6 +20,9 @@ on:
       - 'app/tools/test-v5-endpoint-safety.js'
       - 'app/tools/test-published-configuration.js'
       - 'app/tools/v5-publication-preflight.js'
+      - 'app/tools/test-v5-publication-inspection.js'
+      - 'app/tools/test-v5-publication-migration.js'
+      - 'app/tools/test-legacy-stage-repair.js'
       - 'tests/ci/v5-preflight-trigger-contract.test.cjs'
       - 'app/tools/test-v5-normal-save.js'
       - 'netlify/access/**'
@@ -60,6 +63,9 @@ on:
       - 'app/tools/test-v5-endpoint-safety.js'
       - 'app/tools/test-published-configuration.js'
       - 'app/tools/v5-publication-preflight.js'
+      - 'app/tools/test-v5-publication-inspection.js'
+      - 'app/tools/test-v5-publication-migration.js'
+      - 'app/tools/test-legacy-stage-repair.js'
       - 'tests/ci/v5-preflight-trigger-contract.test.cjs'
       - 'app/tools/test-v5-normal-save.js'
       - 'netlify/access/**'
@@ -105,6 +111,11 @@ jobs:
         run: node --test tests/http-bounded-body.test.mjs
       - name: Verify published configuration read matrix
         run: node app/tools/test-published-configuration.js
+      - name: Verify offline V5 inspection and migration boundaries
+        run: |
+          node app/tools/test-v5-publication-inspection.js
+          node app/tools/test-v5-publication-migration.js
+          node app/tools/test-legacy-stage-repair.js
       - name: Verify V5 conditional save and readback
         run: node app/tools/test-v5-normal-save.js
       - name: Verify administrative configuration endpoint boundary
