@@ -10,6 +10,8 @@ on:
       - 'tests/ci/config-target-preflight.test.cjs'
       - 'tests/home-hero-phone-geometry-browser.cjs'
       - 'tests/exposed-sides-glass.cjs'
+      - 'tests/ci/visual-review.cjs'
+      - 'tools/test_visual_evidence_receipt.py'
       - 'tests/ui-theme-browser.cjs'
       - 'tests/css-03-module-number-browser.cjs'
       - 'tests/ui-theme-contract.cjs'
@@ -28,6 +30,8 @@ on:
       - 'tests/ci/config-target-preflight.test.cjs'
       - 'tests/home-hero-phone-geometry-browser.cjs'
       - 'tests/exposed-sides-glass.cjs'
+      - 'tests/ci/visual-review.cjs'
+      - 'tools/test_visual_evidence_receipt.py'
       - 'tests/ui-theme-browser.cjs'
       - 'tests/css-03-module-number-browser.cjs'
       - 'tests/ui-theme-contract.cjs'
@@ -40,6 +44,10 @@ on:
       - 'tests/ci/browser-setup-contract.test.cjs'
   workflow_dispatch:
     inputs:
+      publish_review:
+        description: Upload full visual review for this run
+        type: boolean
+        default: false
       target_url:
         description: Optional deployed URL for a mobile smoke test
         required: false
@@ -57,6 +65,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify visual evidence retention contract
+        run: python3 -B -m unittest discover -s tools -p test_visual_evidence_receipt.py
       - name: Verify shared UI theme contract
         run: node tests/ui-theme-contract.cjs
       - name: Verify focus token alias contract
@@ -79,10 +89,12 @@ jobs:
       - name: Test mobile PiP and touch interactions
         env:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
+          M2D_CAPTURE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: node tests/mobile-pip-main-browser.cjs /tmp/mobile-browser-review
       - name: Verify home hero phone screen alignment
         env:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
+          M2D_CAPTURE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: node tests/home-hero-phone-geometry-browser.cjs /tmp/mobile-browser-review
       - name: Verify theme controls across all shells
         if: env.CI_LOCAL_V5_BROWSER_TARGET == '1'
@@ -99,9 +111,10 @@ jobs:
         if: ${{ !inputs.target_url }}
         env:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
+          M2D_CAPTURE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: EXPOSED_SIDES_GLASS_URL="$MOBILE_INTERACTIONS_URL" node tests/exposed-sides-glass.cjs /tmp/glass-occlusion-review
       - name: Save structured review results (automatic success)
-        if: ${{ success() && github.event_name != 'workflow_dispatch' }}
+        if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
         uses: actions/upload-artifact@v4
         with:
           name: mobile-browser-${{ github.run_id }}
@@ -110,10 +123,10 @@ jobs:
             /tmp/glass-occlusion-review
             !/tmp/mobile-browser-review/**/*.png
             !/tmp/glass-occlusion-review/**/*.png
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
       - name: Save mobile review
-        if: ${{ failure() || cancelled() || github.event_name == 'workflow_dispatch' }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         uses: actions/upload-artifact@v4
         with:
           name: mobile-browser-${{ github.run_id }}
@@ -121,7 +134,7 @@ jobs:
             /tmp/mobile-browser-review
             /tmp/glass-occlusion-review
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3
       - name: Stop local Buyer V5 fixture
         if: always()
         shell: bash

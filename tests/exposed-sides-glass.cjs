@@ -2,6 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {spawn}=require('node:child_process');
 const {setTimeout:delay}=require('node:timers/promises');
 const {chromium}=require('playwright');
+const {createVisualReview}=require('./ci/visual-review.cjs');
 
 const repoRoot=path.resolve(__dirname,'..');
 const fixtureScript=path.join(__dirname,'ci','local-buyer-config-server.mjs');
@@ -108,7 +109,7 @@ async function startFixture(){
     {name:'glass-module-05-off',visibleIds:all.filter(id=>id!=='module-05')},
     {name:'glass-modules-02-05-on',visibleIds:['module-02','module-05']}
   ];
-  const outputFiles=['test.json',...expectedCaptures.map(({name})=>name+'.png')];
+  const outputFiles=['test.json','visual-captures.json',...expectedCaptures.map(({name})=>name+'.png')];
   for(const file of outputFiles)fs.rmSync(path.join(output,file),{force:true});
   const report={passed:false,source:'validated local defaults fixture; no hosted configuration',viewport,captures:[],errors:[]};
   let fixture,browser;
@@ -118,6 +119,7 @@ async function startFixture(){
     browser=await chromium.launch({headless:true,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{})});
     report.browser=browser.version();
     const page=await browser.newPage({viewport}),captures=report.captures;
+    const review=createVisualReview(browser,output,process.env.M2D_CAPTURE_REVIEW==='1','local V5 defaults');
     page.on('pageerror',error=>report.errors.push({message:error.message,stack:error.stack||null}));
     await page.goto(fixture.configUrl,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>window.CASA_EM_MODULOS_DEBUG&&document.documentElement.dataset.publishedConfigurationStatus==='validated',null,{timeout:30000});
@@ -156,7 +158,7 @@ async function startFixture(){
           renderedGlassVisible:glassLayer?.getAttribute('aria-hidden')==='false'
         };
       },{name,visibleIds,glass});
-      await page.locator('#viewer').screenshot({path:path.join(output,name+'.png'),animations:'disabled'});
+      await review(page,name+'.png','Glass occlusion: '+name,{selector:'#viewer'});
       captures.push(observed);
     };
     for(const expected of expectedCaptures)await capture(expected.name,expected.visibleIds,true);
