@@ -1347,3 +1347,26 @@ test('Buyer lifecycle changes trigger the composed authorization gate on both de
   assert(route && !route.if && !route.jobIf);
   assert(route.command.includes('tests/ci/cp-public-session-contract.test.mjs'));
 });
+
+test('TST-002/TST-004 Buyer carousel styles reach the browser contract', () => {
+  const selection = selectBundles(['app/styles.css'], map);
+  const bundle = selection.selectedBundles.find(entry => entry.id === 'buyer-configuration-boundary');
+  assert(bundle, 'shared styles must select Buyer browser coverage');
+  const workflowPath = '.github/workflows/flow-layout-browser.yml';
+  const command = 'node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review';
+  assert(bundle.execution.some(entry => entry.workflow === workflowPath && entry.commands.includes(command)));
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  for (const name of ['pull_request', 'push']) {
+    const event = workflow.events.find(entry => entry.name === name);
+    assert(event?.paths.includes('app/styles.css'), name);
+    assert(event.paths.includes('tests/buyer-v5-browser.cjs'), name);
+  }
+  assert.deepEqual(workflow.events.find(entry => entry.name === 'push').branches, ['main']);
+  const route = workflow.commands.find(entry => entry.command.includes(command));
+  assert(route && !route.if && !route.jobIf);
+  const browser = readFileSync(path.join(root, 'tests/buyer-v5-browser.cjs'), 'utf8');
+  for (const anchor of ['carousel target at ', 'carousel targets do not overlap at ',
+    'reduced motion removes the indicator transition', 'forcedColors: "active"']) {
+    assert(browser.includes(anchor), anchor);
+  }
+});
