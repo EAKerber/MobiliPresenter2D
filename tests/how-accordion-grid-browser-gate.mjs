@@ -42,7 +42,19 @@ async function captureRegion(page,locator){
  await page.waitForTimeout(40);
  const box=await locator.boundingBox();
  assert.ok(box&&box.width>0&&box.height>0,"screenshot target must have visible bounds");
- return locator.screenshot({animations:"disabled"});
+ // Element screenshots round the crop to device pixels. The page above
+ // this region can place it at a fractional Y in one revision, shifting
+ // otherwise identical text and borders by one pixel. Align the test crop
+ // without changing layout, and restore the element immediately afterwards.
+ const originalStyle=await locator.evaluate(el=>{
+   const original=el.getAttribute("style"),rect=el.getBoundingClientRect();
+   if(getComputedStyle(el).position!=="static")throw new Error("comparison root must be statically positioned");
+   el.style.position="relative";el.style.top=(Math.round(rect.top)-rect.top)+"px";
+   el.style.left=(Math.round(rect.left)-rect.left)+"px";return original;
+ });
+ function screenshot(){return locator.screenshot({animations:"disabled"});}
+ try{return await screenshot();}
+ finally{await locator.evaluate((el,style)=>{if(style===null)el.removeAttribute("style");else el.setAttribute("style",style);},originalStyle);}
 }
 
 async function inspect(browser,origin,width,theme,verifyChanges){
