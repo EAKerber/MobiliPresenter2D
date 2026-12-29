@@ -2286,6 +2286,11 @@
           "source": ".github/workflows/viewer-base-price-contract-gate.yml; tests/ci/viewer-base-price-trigger-contract.test.cjs; MD-002 critical assertion groups",
           "sha": "03e653163ba798e6e445bec50a001869b80fdc35",
           "detail": "O gate de preço/foco do Viewer agora observa a folha compartilhada da cena em PR e push. O teste de gatilhos falhou antes e passou após a correção. Pins do mapa crítico atualizados; execução de navegador no SHA exato ainda é necessária. TST-004 permanece parcial."
+        },
+        {
+          "source": "scripts/verify-design-system-reference-pin.mjs; tests/arc03c-historical-prototype-guards.test.mjs; tests/design-system-reference-pin.test.mjs",
+          "sha": "deb41ab3b2a899bf67aa2e3eeacd7249d9862fb6",
+          "detail": "A suíte local identificou dois falsos negativos causados por CRLF no checkout Windows. A comparação de páginas segue a normalização canônica já usada pelo compilador; o pin VIS-002 preserva o hash Git do texto canônico e rejeita conteúdo alterado. Os oito testes focados passaram. Nenhuma mudança de runtime ou autorização de ativação da paleta."
         }
       ],
       "nextAction": "Preservar os gates e revisar os contratos divergentes de main por execu\u00e7\u00e3o e consumidor. Manter provas hospedadas e autentica\u00e7\u00e3o separadas."
