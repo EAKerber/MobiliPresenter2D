@@ -124,3 +124,41 @@
   left: -8px;
   transform: translate(-100%, -50%);
 }
+
+/* Both renderers use the same mask coordinate system. */
+.finish-layer, .structure-layer {
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+}
+.finish-layer {
+  opacity: 0;
+  background-position: center;
+  background-repeat: repeat;
+  -webkit-mask-image: var(--mask-image);
+  mask-image: var(--mask-image);
+}
+.structure-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: var(--structure-mask-image);
+  mask-image: var(--structure-mask-image);
+}
+.structure-layer--shadow {
+  background: #000;
+  opacity: var(--structure-shadow-opacity, .16);
+  mix-blend-mode: multiply;
+}
+.structure-layer--highlight {
+  background: #fff;
+  opacity: var(--structure-highlight-opacity, 0);
+  mix-blend-mode: screen;
+}
