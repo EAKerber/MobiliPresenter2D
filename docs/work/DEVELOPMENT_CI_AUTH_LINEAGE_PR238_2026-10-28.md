@@ -42,3 +42,7 @@ A fonte `ci-auth-base-20261025@fd61a37a11dd63b3e537d3d76a2303bfdfc4f06a` é **an
 Higiene planejada de lote exato `dev-20261028-ci-auth-base-archive-aa`: apenas `ci-auth-base-20261025@fd61a37a11dd63b3e537d3d76a2303bfdfc4f06a` após tag integral e a auxiliar ancestral `integration/33-ci-auth-pr238-lineage-20261028@555ba8a67a643b876dcb5f8a9130ed1f787810dc`. Executor bounded deve passar AUDIT+APPLY, SHA lease, regras/PRs, readback e integridade dos arquivos. Antes disso, não declarar ref removida.
 
 **Permanecem HOLD:** PR #238 e as outras branches de CI/auth/preview, incluindo `ci/ci-baseline-01-v5-local-diagnostics-20261023`, `ci/ci-baseline-01-isolated-session-fixture-20261023`, `security/oidc-ci-preview235-v0-20261023`. A autorização de banco/fixture não se propaga por ancestralidade Git.
+
+**Escopo temporal do gate**
+
+A verificação offline fixa a auditoria em `440f76670c7ba0fd59194dd2e45f8c46a1c48f91` e exige sua ancestralidade no HEAD. As comparações de código e blobs comprovam aquele bloco histórico. Alterações posteriores continuam sujeitas aos gates atuais de runtime e segurança.
