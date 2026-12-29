@@ -261,7 +261,7 @@
       "id": "V5-ERROR",
       "source": {
         "path": "tests/admin-publication-feedback.test.cjs",
-        "blobSha": "1a90a6ada16aab3c67291c14597c290818c1c820"
+        "blobSha": "5027a10d54dcd8a902e9971f28faacde74395492"
       },
       "assertion": "invalid publication candidates use public copy and never write",
       "contract": "Invalid drafts never write",
@@ -2094,7 +2094,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac"
+          "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2185,7 +2185,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac"
+              "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
             },
             {
               "path": "app/core/public-module-projection.js",
@@ -2279,7 +2279,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac"
+          "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
         },
         {
           "path": "app/access/index.html",
@@ -2366,7 +2366,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac"
+              "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -2461,7 +2461,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac"
+          "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
         }
       ],
       "tests": [
@@ -2604,7 +2604,7 @@
           "route": "/admin runtime",
           "consumer": {
             "path": "app/admin/admin.js",
-            "blobSha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac"
+            "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
           },
           "criterion": "Pricing basis and authored labels preserve their separate authority",
           "assertions": [
@@ -2757,7 +2757,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac"
+          "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
