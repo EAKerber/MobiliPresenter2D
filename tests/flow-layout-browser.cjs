@@ -305,7 +305,7 @@ const flatV3 = configuration.createDefaultAdministration(
   assert.equal(await generatedSummary.getAttribute("data-keyboard-behavior"), "action", "generated Summary behavior comes from normalized flow");
   assert.equal(await generatedSummary.getAttribute("data-render-component"), "action-list", "generated Summary component comes from normalized flow");
   assert.equal(await generatedSummary.locator("h3").textContent(), "Resumo", "generated Summary semantic heading comes from normalized flow label");
-  assert.equal(await generatedSummary.locator("h3").getAttribute("class"), "sr-only", "Summary semantic heading is accessible without duplicating visible stage copy");
+  assert.equal(await generatedSummary.locator("h3").getAttribute("class"), "visually-hidden", "Summary semantic heading is accessible without duplicating visible stage copy");
   assert.equal(await generatedSummary.locator("#summaryContent").count(), 1, "Summary domain content host belongs to the generated semantic section");
   assert.equal(await page.locator("#summaryContent").count(), 1, "Summary domain content host remains unique");
   assert.equal(await page.locator("#summaryHeading").textContent(), "Sua composição", "accepted visible Summary stage heading is preserved");
