@@ -1,44 +1,18 @@
 {
-  "accessPrincipalPageRefresh": {
-    "scope": "Only the access bundle cache key changed; reviewed page text is unchanged.",
-    "path": "app/access/manage.html",
-    "previous": {
-      "gitBlob": "1ffc34c6c5ec59d2c60dbc3b7e1340cd8bb59a2f",
-      "sha256": "880c214147042c63f79696b5914ba07cc734b177c81c63fa8ef2dcccbbf60c94"
-    },
-    "current": {
-      "gitBlob": "5938b681d34e081c9de883431bcd45d2dd620ff5",
-      "sha256": "b4bcfe6d645c24f96c4c233004a3c61ddc3ebaecd3becf3d5476daae38b68237"
-    }
-  },
-  "accessPrincipalSourceRefresh": {
-    "scope": "Repeated identity notifications retain the active grant action for the same principal. Reviewed UI occurrences remain unchanged.",
-    "path": "app/access/manage.js",
-    "previous": {
-      "gitBlob": "5d10817f6de6f7ca1c08763c27d2b1ecf7548f08",
-      "sha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215"
-    },
-    "current": {
-      "gitBlob": "8c905993deb39ba4387169e4be26649ac0f09c9c",
-      "sha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881"
-    }
-  },
-  "adminPublicationSourceRefresh": {
-    "scope": "Publication readback and validation focus preserve reviewed UI occurrences. Exact source pins refreshed after occurrence comparison.",
-    "path": "app/admin/admin.js",
-    "previous": {
-      "gitBlob": "353c829891fe0dd2a888e33ceebc7ac30a257d1d",
-      "sha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"
-    },
-    "current": {
-      "gitBlob": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
-      "sha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"
-    }
-  },
+  "sceneFocusCacheRefresh": {"scope":"Stylesheet cache identity only; reviewed occurrence identities unchanged.","sources":[{"path":"app/config/index.html","previous":{"gitBlob":"90a999613518fde1f2fd54b8035d4029ae3cc79f","sha256":"268beb7a158b6d5c56552520d308dbfaa93264e103aa6f1b3d5e504b7c66efc1"},"current":{"gitBlob":"92d43197bd10c394404aff5653a6c7cee5b428eb","sha256":"c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29"}}]},
+  "moduleCardScopeRefresh": {"scope":"Only stylesheet cache identity changed; reviewed occurrence identities remain unchanged.","sources":[{"path":"app/config/index.html","previous":{"gitBlob":"da07906325162cb3b51199b4232cd41148d8cf65","sha256":"e52c27ebc5b7b984af788225f3cf9487029994ba708d577764edf91e6c350259"},"current":{"gitBlob":"90a999613518fde1f2fd54b8035d4029ae3cc79f","sha256":"268beb7a158b6d5c56552520d308dbfaa93264e103aa6f1b3d5e504b7c66efc1"}}]},
+  "principalBundleRefresh": {"scope":"The access manager bundle cache key changes for principal-session handling. Reviewed markup and text occurrences remain unchanged.","path":"app/access/manage.html","previous":{"gitBlob":"1ffc34c6c5ec59d2c60dbc3b7e1340cd8bb59a2f","sha256":"880c214147042c63f79696b5914ba07cc734b177c81c63fa8ef2dcccbbf60c94"},"current":{"gitBlob":"5938b681d34e081c9de883431bcd45d2dd620ff5","sha256":"b4bcfe6d645c24f96c4c233004a3c61ddc3ebaecd3becf3d5476daae38b68237"}},
+  "identityNotificationRefresh": {"scope":"Identity notification deduplication and form reset preserve reviewed UI occurrences; only the source hash changes.","path":"app/access/manage.js","previous":{"gitBlob":"5d10817f6de6f7ca1c08763c27d2b1ecf7548f08","sha256":"0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215"},"current":{"gitBlob":"8c905993deb39ba4387169e4be26649ac0f09c9c","sha256":"4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881"}},
+  "pricingDraftPreservationRefresh": {"scope":"Blocking Admin feedback changes announcement priority only. Exact reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"769acdc7f8f969657c20943d3cd2813b33fa5344","sha256":"4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"},"current":{"gitBlob":"26690d4fadc9ee3084d7cb36fd122e3dcaa396ac","sha256":"3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"}},
+  "pricingPublicationFocusRefresh": {"scope":"Invalid price publication returns to the visible pricing panel and focuses the field. Reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"f901c08d3187380b4bbe36f477cceeee05e04e7f","sha256":"05aa2678b111103a37885fe7ecad95406b59ce0fcd0d03cf8fda5057e2bf1575"},"current":{"gitBlob":"769acdc7f8f969657c20943d3cd2813b33fa5344","sha256":"4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"}},
+  "publicationFeedbackPriorityRefresh": {"scope":"Blocking Admin feedback changes announcement priority only. Exact reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"8e5eacfa6f789e058c5c20f29ba786387a983b49","sha256":"f80c0a454f20cb4f08ff5a93c4c3bc653658299c643b2949ca80f2aa4a9ffb04"},"current":{"gitBlob":"f901c08d3187380b4bbe36f477cceeee05e04e7f","sha256":"05aa2678b111103a37885fe7ecad95406b59ce0fcd0d03cf8fda5057e2bf1575"}},
+  "legacyPublicationSourceRefresh": {"scope":"Legacy publication readback adds no UI text. Exact generated occurrence fields and reviewed dispositions remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","sha256":"0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"},"current":{"gitBlob":"8e5eacfa6f789e058c5c20f29ba786387a983b49","sha256":"f80c0a454f20cb4f08ff5a93c4c3bc653658299c643b2949ca80f2aa4a9ffb04"}},
+  "recoverySourceRefreshHistory": {"scope":"Viewer published-data recovery and cache queries. Unchanged occurrences mapped by source position and expression; loading and failure remain scoped status messages.","selectedCount":30,"sources":[{"path":"app/viewer/viewer.js","previous":{"gitBlob":"77c0ef92387daf7f16b8431ae18ef06342108ad2","sha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14"},"current":{"gitBlob":"7dc83d1e87733b83e040b38025669738337b8e88","sha256":"1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056"}}]},
   "configFocusSourceRefreshHistory": {"scope":"Configurator detail selection retains focus after rebuilding. The source change updates the focus selector and the HTML cache query only; unchanged text occurrences were mapped by exact line, column, sink and expression.","selectedCount":65,"sources":[{"path":"app/config/index.html","previous":{"gitBlob":"01b78406a335aa9df97b07a559b1d4f534c13cef","sha256":"e4811b67e0361e3112fb63692cd9d6c78916dd6f8ee8d7c07182e9ee68ab28e0"},"current":{"gitBlob":"64eafbd4ea9d826f6648620dcc3542a2908105df","sha256":"646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97"}}]},
   "pagerSourceRefreshHistory": {"scope":"Admin pager focus and live status; cache query only in HTML. Unchanged occurrences mapped by exact source line, column, sink and expression; three pager text sites reviewed for equivalent purpose.","selectedCount":25,"sources":[{"path":"app/admin/admin.js","previous":{"gitBlob":"cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58","sha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf"},"current":{"gitBlob":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","sha256":"0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"}},{"path":"app/admin.html","previous":{"gitBlob":"d4f8bf90292ed69f384a6a23a34b4419147489c5","sha256":"b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1"},"current":{"gitBlob":"2d5b5dbaa5419111e7a7f09b12eeedcb49b7eb99","sha256":"e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b"}}]},
   "viewerSourceRefreshHistory": [{"path":"app/viewer/viewer.js","previousGitBlob":"45fedc0b53af33dc3166fd1fe4682bccb47c4499","previousSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","currentGitBlob":"77c0ef92387daf7f16b8431ae18ef06342108ad2","currentSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","reason":"Viewer removes redundant overview live announcement; HTML changes only its script cache key. All generated occurrence fields were compared and remain unchanged except source and manifest hashes."}],
-  "sourceRefreshHistory": [{"path": "app/admin.html","previousGitBlob": "dcd9a933873601cad1021a4c67a049032a6af640","previousSha256": "1e16d90c784fc7f85a532b8458cb759537fab69b4125c1c25ae92429b25ed73e","currentGitBlob": "d4f8bf90292ed69f384a6a23a34b4419147489c5","currentSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1","reason": "Only the UI catalog cache query changed. All generated candidate fields for this source were independently compared and remain identical except sourceSha256."},
+  "sourceRefreshHistory": [
+    {"path":"app/landing/landing.js","previousGitBlob":"db49ad7886889eb235e0e9b0f77686529dc87b88","previousSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","currentGitBlob":"4a020604d44eee13556afa35113ec83d47fc834c","currentSha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f","reason":"Only the feature title receives a polite live region. Existing text, locations and reviewed dispositions remain unchanged."},{"path": "app/admin.html","previousGitBlob": "dcd9a933873601cad1021a4c67a049032a6af640","previousSha256": "1e16d90c784fc7f85a532b8458cb759537fab69b4125c1c25ae92429b25ed73e","currentGitBlob": "d4f8bf90292ed69f384a6a23a34b4419147489c5","currentSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1","reason": "Only the UI catalog cache query changed. All generated candidate fields for this source were independently compared and remain identical except sourceSha256."},
     {
       "path": "app/config/index.html",
       "previousGitBlob": "06dec1a0dd0b916e4a6c7e9e2ceb95dcba516ed6",
@@ -56,6 +30,8 @@
       "reason": "Preserve the established cache query prefix and append the carousel revision. Markup copy is unchanged."
     }
   ],
+  "retrySourceRevalidations": [{"source":"app/config/index.html","previous":{"gitBlob":"64eafbd4ea9d826f6648620dcc3542a2908105df","sha256":"646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97"},"current":{"gitBlob":"da07906325162cb3b51199b4232cd41148d8cf65","sha256":"e52c27ebc5b7b984af788225f3cf9487029994ba708d577764edf91e6c350259"},"selectedCount":65,"scope":"Scoped configuration retry and cache version; existing text occurrences matched by source, sink, expression and value."}],
+  "videoRecoverySourceRevalidations": [{"source":"app/landing/landing.js","previous":{"gitBlob":"4a020604d44eee13556afa35113ec83d47fc834c","sha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f"},"current":{"gitBlob":"06201382877b059bf06f4c57bcf8d93d9aa25b3f","sha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad"},"selectedCount":10,"scope":"Home video recovery feedback and cache versions; existing occurrences matched by source, sink, expression and value."}],
   "schema": "ARC13ReviewedDispositionOverlay/1",
   "purpose": "Classify remaining ARC-13 consumer families with explicit held flows.",
   "status": "reviewed",
@@ -71,12 +47,12 @@
   },
   "pinnedSources": {
     "app/access/access.js": {
-      "gitBlob": "4a34b7e202ddf888868e4bea3bf30d9ab5ad5dd5",
-      "sha256": "2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b"
+      "gitBlob": "0e04b5a6b03a1222e37c74844378e6140e2d68dc",
+      "sha256": "6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249"
     },
     "app/access/index.html": {
-      "gitBlob": "cf6eb2022ed3f47ad54a15b624c7f8489fa43e05",
-      "sha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701"
+      "gitBlob": "1202fb2c57c0584a059a44b6345d829fa87e41ee",
+      "sha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b"
     },
     "app/access/manage.html": {
       "gitBlob": "5938b681d34e081c9de883431bcd45d2dd620ff5",
@@ -94,10 +70,7 @@
       "gitBlob": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
       "sha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"
     },
-    "app/config/index.html": {
-      "gitBlob": "64eafbd4ea9d826f6648620dcc3542a2908105df",
-      "sha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97"
-    },
+    "app/config/index.html": {"gitBlob":"92d43197bd10c394404aff5653a6c7cee5b428eb","sha256":"c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29"},
     "app/core/image-fallback.js": {
       "gitBlob": "eb53b795b08d1d4ba613e737b6693bbc30287a09",
       "sha256": "58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43"
@@ -126,10 +99,7 @@
       "gitBlob": "e03b79570ed4040110e0b3da7f20f4dafb282f9d",
       "sha256": "ee254fc12695b0be9da35a4e34753791629e4ef66e224081137f7b9ba52c0025"
     },
-    "app/landing/landing.js": {
-      "gitBlob": "db49ad7886889eb235e0e9b0f77686529dc87b88",
-      "sha256": "2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d"
-    },
+    "app/landing/landing.js": {"gitBlob":"06201382877b059bf06f4c57bcf8d93d9aa25b3f","sha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad"},
     "app/viewer/scene-adapters.js": {
       "gitBlob": "eae647c55dfa7d7dfea27691bb45332d70ad3a91",
       "sha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42"
@@ -139,8 +109,8 @@
       "sha256": "e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050"
     },
     "app/viewer/viewer.js": {
-      "gitBlob": "77c0ef92387daf7f16b8431ae18ef06342108ad2",
-      "sha256": "f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14"
+      "gitBlob": "7dc83d1e87733b83e040b38025669738337b8e88",
+      "sha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056"
     },
     "app/config/static-copy.js": {
       "gitBlob": "4828bf8c9b0ae068ad9c5e98093872ab937f3bb2",
@@ -162,22 +132,32 @@
     "unknown",
     "user-or-sensitive-data"
   ],
-  "expectedItemCount": 239,
-  "expectedCounts": {"aria-accessibility":54,"catalog-commercial":23,"decorative-symbol":14,"editorial-seo":14,"identifier-or-reference":14,"system-message":38,"ui-visible":81,"unknown":0,"user-or-sensitive-data":1},
+  "expectedItemCount": 241,
+  "expectedCounts": {
+    "aria-accessibility": 54,
+    "catalog-commercial": 23,
+    "decorative-symbol": 14,
+    "editorial-seo": 14,
+    "identifier-or-reference": 14,
+    "system-message": 38,
+    "ui-visible": 83,
+    "unknown": 0,
+    "user-or-sensitive-data": 1
+  },
   "currentSourceReview": {"source":"app/admin/admin.js","previousBlob":"a2831d0b17bdc32f6912896f3457fe7788c3c790","currentBlob":"b13f774a145a029b2d49e22a0742f95f724e720c","scope":"Pricing type and basis labels now check own catalog keys; inherited names use the raw fallback. Other selected source lines remain unchanged.","selectedCount":237},
   "items": [
     {"id":"08761ebb024f2e01","expected":{"source":"app/access/static-copy.js","sourceSha256":"9e4edd2bb105a770c21a4c04a4edd119d2929a79e0fedab4d319d2bb5f446099","line":6,"column":5,"sink":"property:textContent","expression":"theme.getCopy(element.dataset.accessCopy, element.textContent)","owner":"access","routeConsumers":["/access/","/access/manage"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The access binding resolves only declared interface copy keys into textContent. Markup supplies the no-script fallback; no user or service data is translated."}},
-    {"id":"026ffc2719b489a0","expected":{"source":"app/access/access.js","sourceSha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b","line":15,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.invalid\", \"Este link não contém um token válido. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"fa6704b631cc4d02","expected":{"source":"app/access/access.js","sourceSha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b","line":19,"column":3,"sink":"property:textContent","expression":"copy(\"accessConfirmation.found\", \"Link encontrado. Confirme para resgatar o acesso.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"4440c4df763bf680","expected":{"source":"app/access/access.js","sourceSha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b","line":25,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.validating\", \"Validando o acesso…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"62a6ec5ee9617c01","expected":{"source":"app/access/access.js","sourceSha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b","line":37,"column":7,"sink":"property:textContent","expression":"copy(\"accessConfirmation.confirmed\", \"Acesso confirmado. Abrindo o configurador…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"08f467fc0f87dc5f","expected":{"source":"app/access/access.js","sourceSha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b","line":42,"column":7,"sink":"property:textContent","expression":"copy(\"accessConfirmation.failed\", \"Não foi possível validar este link. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"27d0aecbb92e9329","expected":{"source":"app/access/access.js","sourceSha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b","line":58,"column":5,"sink":"property:textContent","expression":"interrupted\n      ? copy(\"accessConfirmation.failed\", \"Não foi possível validar este link. Solicite um novo acesso à equipe.\")\n      : copy(\"accessConfirmation.invalid\", \"Este link não contém um token válido. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"6c3cf006d2a9a0f1","expected":{"source":"app/access/access.js","sourceSha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249","line":16,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.invalid\", \"Este link não contém um token válido. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"b87991b64d45f7d3","expected":{"source":"app/access/access.js","sourceSha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249","line":20,"column":3,"sink":"property:textContent","expression":"copy(\"accessConfirmation.found\", \"Link encontrado. Confirme para resgatar o acesso.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"6952d846ade9c31c","expected":{"source":"app/access/access.js","sourceSha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249","line":28,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.validating\", \"Validando o acesso…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"1e857026bdb789af","expected":{"source":"app/access/access.js","sourceSha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249","line":44,"column":7,"sink":"property:textContent","expression":"copy(\"accessConfirmation.confirmed\", \"Acesso confirmado. Abrindo o configurador…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"9f28c69b2488a791","expected":{"source":"app/access/access.js","sourceSha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249","line":51,"column":7,"sink":"property:textContent","expression":"confirmationOutcome(outcome)","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A bounded confirmation outcome selects fixed copy for a rejected, unconfirmed, confirmed or interrupted redemption. Raw service errors and bearer tokens are never displayed."}},
+    {"id":"d29913012a2bf72a","expected":{"source":"app/access/access.js","sourceSha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249","line":67,"column":5,"sink":"property:textContent","expression":"confirmationOutcome(outcome ?? (interrupted ? \"unconfirmed\" : \"invalid\"))","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A bounded confirmation outcome selects fixed copy for a rejected, unconfirmed, confirmed or interrupted redemption. Raw service errors and bearer tokens are never displayed."}},
     {
       "id": "c4e91fdb9f8072e8",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 9,
         "column": 60,
         "sink": "text:title",
@@ -197,7 +177,7 @@
       "id": "727ad39e5ab4a76f",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 27,
         "column": 5,
         "sink": "attribute:aria-label",
@@ -217,7 +197,7 @@
       "id": "a0196fdae598b55e",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 27,
         "column": 84,
         "sink": "attribute:alt",
@@ -237,7 +217,7 @@
       "id": "817e8baf3822e0a1",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 27,
         "column": 373,
         "sink": "text:span",
@@ -257,7 +237,7 @@
       "id": "40e14d369bcd0cc4",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 29,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -277,7 +257,7 @@
       "id": "1df748b1fe674c8c",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 29,
         "column": 7,
         "sink": "attribute:aria-controls",
@@ -297,7 +277,7 @@
       "id": "aa27a2f3eeb9df5e",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 30,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -317,7 +297,7 @@
       "id": "5143df91c1b29266",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 34,
         "column": 110,
         "sink": "text:button",
@@ -337,7 +317,7 @@
       "id": "1f7db2973a385a44",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 40,
         "column": 24,
         "sink": "text:p",
@@ -357,7 +337,7 @@
       "id": "b02f475574d6b8ad",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 41,
         "column": 61,
         "sink": "text:h1",
@@ -377,7 +357,7 @@
       "id": "6e05c0bb9bb8e87f",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 42,
         "column": 58,
         "sink": "text:p",
@@ -397,7 +377,7 @@
       "id": "4ffefe7f65b7aeda",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 43,
         "column": 105,
         "sink": "text:button",
@@ -417,7 +397,7 @@
       "id": "c928e4cab28b51b7",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 44,
         "column": 111,
         "sink": "text:p",
@@ -437,7 +417,7 @@
       "id": "9fa1cb10106af820",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 45,
         "column": 76,
         "sink": "text:p",
@@ -457,7 +437,7 @@
       "id": "7e3e101ca9dcca77",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701",
+        "sourceSha256": "5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b",
         "line": 46,
         "column": 79,
         "sink": "text:a",
@@ -1409,7 +1389,7 @@
       "id": "946cdaee2a2cdeac",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 20,
         "column": 5,
         "sink": "meta:description",
@@ -1429,7 +1409,7 @@
       "id": "74408301be7ae582",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 24,
         "column": 12,
         "sink": "text:title",
@@ -1449,7 +1429,7 @@
       "id": "9d663e3db8de55c1",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 54,
         "column": 41,
         "sink": "text:h1",
@@ -1469,7 +1449,7 @@
       "id": "f54d957b0d57a950",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 55,
         "column": 97,
         "sink": "text:p",
@@ -1489,7 +1469,7 @@
       "id": "98179b45d24f407c",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 60,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1509,7 +1489,7 @@
       "id": "2154c5da986226f6",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 61,
         "column": 38,
         "sink": "text:span",
@@ -1529,7 +1509,7 @@
       "id": "650759ade46d5f71",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 62,
         "column": 92,
         "sink": "text:span",
@@ -1549,7 +1529,7 @@
       "id": "69313a5b7a7ca498",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 64,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1569,7 +1549,7 @@
       "id": "a8698879e2f95eb6",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 64,
         "column": 11,
         "sink": "attribute:aria-controls",
@@ -1589,7 +1569,7 @@
       "id": "5c12baa1e23e97cb",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 65,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1609,7 +1589,7 @@
       "id": "acfee075bd630752",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 76,
         "column": 99,
         "sink": "text:p",
@@ -1629,7 +1609,7 @@
       "id": "6866f78fbda41c6c",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 80,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -1649,7 +1629,7 @@
       "id": "3060327ed792dc9e",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 81,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -1669,7 +1649,7 @@
       "id": "bbf3d1d9cd20bc4d",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 82,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1689,7 +1669,7 @@
       "id": "05061c946eefcc84",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 82,
         "column": 11,
         "sink": "attribute:title",
@@ -1709,7 +1689,7 @@
       "id": "21be9c1d5bb2386f",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 82,
         "column": 266,
         "sink": "text:button",
@@ -1729,7 +1709,7 @@
       "id": "8ea37a517afd089e",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 83,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1749,7 +1729,7 @@
       "id": "cd6f37f23372720c",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 83,
         "column": 11,
         "sink": "attribute:title",
@@ -1769,7 +1749,7 @@
       "id": "d4388c3d2848b65b",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 83,
         "column": 298,
         "sink": "text:button",
@@ -1789,7 +1769,7 @@
       "id": "fbe53cb807d95204",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 84,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1809,7 +1789,7 @@
       "id": "73d9ed7283c4db20",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 84,
         "column": 11,
         "sink": "attribute:title",
@@ -1829,7 +1809,7 @@
       "id": "1e06fe1f04700cda",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 84,
         "column": 274,
         "sink": "text:button",
@@ -1849,7 +1829,7 @@
       "id": "6ed4a21ee0fb6e7c",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 88,
         "column": 11,
         "sink": "attribute:alt",
@@ -1869,7 +1849,7 @@
       "id": "e32a4d0aa56df408",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 99,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -1889,7 +1869,7 @@
       "id": "46236e8a5596ed49",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 103,
         "column": 73,
         "sink": "text:span",
@@ -1909,7 +1889,7 @@
       "id": "eb5d27117cde542b",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 104,
         "column": 103,
         "sink": "text:span",
@@ -1929,7 +1909,7 @@
       "id": "17df91f8ce1fa1ad",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 105,
         "column": 113,
         "sink": "text:span",
@@ -1949,7 +1929,7 @@
       "id": "18b47c82dcbab577",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 112,
         "column": 39,
         "sink": "text:strong",
@@ -1969,7 +1949,7 @@
       "id": "5544e7b73c6d6aee",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 112,
         "column": 49,
         "sink": "text:p",
@@ -1989,7 +1969,7 @@
       "id": "744ba04b3d95b723",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 112,
         "column": 75,
         "sink": "text:span",
@@ -2009,7 +1989,7 @@
       "id": "2733fcdee77a5994",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 112,
         "column": 113,
         "sink": "text:span",
@@ -2029,7 +2009,7 @@
       "id": "75eb03ebc9a9e4a9",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 114,
         "column": 86,
         "sink": "text:p",
@@ -2049,7 +2029,7 @@
       "id": "6ce65b4081f9ab3b",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 121,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -2069,7 +2049,7 @@
       "id": "b1adfbf473a796f9",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 122,
         "column": 11,
         "sink": "attribute:aria-label",
@@ -2089,7 +2069,7 @@
       "id": "82ea5ca2d076107a",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 122,
         "column": 137,
         "sink": "text:button",
@@ -2109,7 +2089,7 @@
       "id": "0a96037cfd136bd9",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 125,
         "column": 9,
         "sink": "attribute:aria-labelledby",
@@ -2129,7 +2109,7 @@
       "id": "53b95a8bceb20031",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 128,
         "column": 104,
         "sink": "text:h2",
@@ -2149,7 +2129,7 @@
       "id": "49b0a2bd8281b341",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 129,
         "column": 69,
         "sink": "text:p",
@@ -2169,7 +2149,7 @@
       "id": "45021e89c0c1e8c3",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 134,
         "column": 13,
         "sink": "attribute:aria-label",
@@ -2189,7 +2169,7 @@
       "id": "0093336311c04ee3",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 136,
         "column": 75,
         "sink": "text:strong",
@@ -2209,7 +2189,7 @@
       "id": "4fd1989cad629426",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 137,
         "column": 70,
         "sink": "text:p",
@@ -2229,7 +2209,7 @@
       "id": "d8f6fde234206278",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 139,
         "column": 15,
         "sink": "attribute:aria-label",
@@ -2249,7 +2229,7 @@
       "id": "b9ee161a3a96ed19",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 141,
         "column": 13,
         "sink": "attribute:aria-label",
@@ -2269,7 +2249,7 @@
       "id": "6d5cd4c3e48723c3",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 147,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -2289,7 +2269,7 @@
       "id": "9423b23a15bed56c",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 149,
         "column": 11,
         "sink": "attribute:aria-labelledby",
@@ -2309,7 +2289,7 @@
       "id": "480ab66a76985903",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 151,
         "column": 40,
         "sink": "text:span",
@@ -2329,7 +2309,7 @@
       "id": "001f8fbd43b771e9",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 154,
         "column": 72,
         "sink": "text:p",
@@ -2349,7 +2329,7 @@
       "id": "ff809889df7d6430",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 168,
         "column": 108,
         "sink": "text:p",
@@ -2369,7 +2349,7 @@
       "id": "d988b9fb7fab2a3f",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 174,
         "column": 11,
         "sink": "attribute:aria-labelledby",
@@ -2389,7 +2369,7 @@
       "id": "e39f527a02301a80",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 175,
         "column": 164,
         "sink": "text:p",
@@ -2409,7 +2389,7 @@
       "id": "a08dcd9d45a45693",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 184,
         "column": 19,
         "sink": "attribute:for",
@@ -2429,7 +2409,7 @@
       "id": "f4b24d0514ff362e",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 186,
         "column": 61,
         "sink": "text:strong",
@@ -2449,7 +2429,7 @@
       "id": "c681500876d3d88a",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 186,
         "column": 124,
         "sink": "text:small",
@@ -2469,7 +2449,7 @@
       "id": "f2d937179f0a394d",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 195,
         "column": 9,
         "sink": "attribute:aria-labelledby",
@@ -2489,7 +2469,7 @@
       "id": "fecc8f8de44210f7",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 197,
         "column": 38,
         "sink": "text:span",
@@ -2509,7 +2489,7 @@
       "id": "e30b396415a69377",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 198,
         "column": 109,
         "sink": "text:h2",
@@ -2529,7 +2509,7 @@
       "id": "1ec1d207bfd37f20",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 198,
         "column": 177,
         "sink": "text:p",
@@ -2549,7 +2529,7 @@
       "id": "bf8321fc9d97ad81",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 202,
         "column": 15,
         "sink": "attribute:for",
@@ -2569,7 +2549,7 @@
       "id": "bc3f49b8ad45ebba",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 204,
         "column": 57,
         "sink": "text:strong",
@@ -2589,7 +2569,7 @@
       "id": "95e1329f6a25b367",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 204,
         "column": 124,
         "sink": "text:small",
@@ -2609,7 +2589,7 @@
       "id": "bf5eb5dba0b2bb25",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 211,
         "column": 9,
         "sink": "attribute:aria-labelledby",
@@ -2629,7 +2609,7 @@
       "id": "4791c91963753367",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 213,
         "column": 38,
         "sink": "text:span",
@@ -2649,7 +2629,7 @@
       "id": "3a5dc58eebb5fe6f",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 214,
         "column": 107,
         "sink": "text:h2",
@@ -2669,7 +2649,7 @@
       "id": "e7debbf9381fd3d4",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 214,
         "column": 180,
         "sink": "text:p",
@@ -2689,7 +2669,7 @@
       "id": "5bc05a32dd4d43aa",
       "expected": {
         "source": "app/config/index.html",
-        "sourceSha256": "646f381dfd7b5f7e9bfbc1322c76582494bef3f32fc7b4c347dade2b524c8c97",
+        "sourceSha256": "c5e1f31f33b0ed82f0284e7366d72e04a5a26bd10bd3648254b722605a479b29",
         "line": 225,
         "column": 84,
         "sink": "text:button",
@@ -2733,16 +2713,16 @@
     {"id":"b330f3a52d3ef2c6","expected":{"source":"app/how-it-works/how-it-works.js","sourceSha256":"5f3d294a2d9d918e48d760fff84fb2d291d0f22af6d2b7faee4593ff06ad8e10","line":26,"column":353,"sink":"property:textContent","expression":"title","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/how-it-works/how-it-works.js."}},
     {"id":"de5b96b85474f0ff","expected":{"source":"app/how-it-works/how-it-works.js","sourceSha256":"5f3d294a2d9d918e48d760fff84fb2d291d0f22af6d2b7faee4593ff06ad8e10","line":26,"column":415,"sink":"property:textContent","expression":"description","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/how-it-works/how-it-works.js."}},
     {"id":"272a8ed5143b51b1","expected":{"source":"app/landing/header-menu.js","sourceSha256":"ee254fc12695b0be9da35a4e34753791629e4ef66e224081137f7b9ba52c0025","line":19,"column":5,"sink":"call:setAttribute","expression":"label","owner":"landing","routeConsumers":["/","/about/","/how-it-works/","/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/landing/header-menu.js."}},
-    {"id":"6d42a00661a5147f","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":141,"column":7,"sink":"property:title","expression":"window.CASA_UI_COPY.video.presentationTitle","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"9f0883c0f39739ec","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":231,"column":56,"sink":"property:textContent","expression":"title","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"b068ac693d7c24c4","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":238,"column":52,"sink":"property:textContent","expression":"item.label","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"b33cb6a29bd6813d","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":279,"column":9,"sink":"property:alt","expression":"environment.alt","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"The environment image alternative describes the published editorial image. Preserve the authored description as alternative text."}},
-    {"id":"4cba39fd84660143","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":288,"column":7,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"8ccf8eddc70ba436","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":289,"column":7,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"27ac3240de493337","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":295,"column":9,"sink":"property:textContent","expression":"`${environment.action} `","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"0dad94f539269f87","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":332,"column":55,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"f79d23a5dc343e33","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":333,"column":52,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"9fbad2bc3a10b617","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":341,"column":7,"sink":"call:setAttribute","expression":"window.CASA_UI_COPY.publicPages.home.paginationGroup.replace(\"{number}\", String(index + 1))","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/landing/landing.js."}},
+    {"id":"e369fa9b5967178d","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":147,"column":7,"sink":"property:title","expression":"window.CASA_UI_COPY.video.presentationTitle","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"340767c9ce4dc78c","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":239,"column":56,"sink":"property:textContent","expression":"title","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"f868c38395dac135","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":246,"column":52,"sink":"property:textContent","expression":"item.label","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"3bf3f71f7f5a91c9","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":287,"column":9,"sink":"property:alt","expression":"environment.alt","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"The environment image alternative describes the published editorial image. Preserve the authored description as alternative text."}},
+    {"id":"b6937e310b5ae430","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":296,"column":7,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"32532d8571e90f59","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":297,"column":7,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"978f77213c611ff7","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":303,"column":9,"sink":"property:textContent","expression":"`${environment.action} `","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"847e4ce266c17532","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":340,"column":55,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"4ac4e97f7f6f0371","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":341,"column":52,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"43c9edfcb0a02c5c","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":349,"column":7,"sink":"call:setAttribute","expression":"window.CASA_UI_COPY.publicPages.home.paginationGroup.replace(\"{number}\", String(index + 1))","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/landing/landing.js."}},
     {"id":"398e7abba52c0f40","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":78,"column":7,"sink":"call:setAttribute","expression":"sceneCopy(\"accessibleInstruction\", \"Cena da cozinha. Use as setas para percorrer os módulos ou as teclas de 1 a 7 para selecionar pelo número.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/scene-adapters.js."}},
     {"id":"25987dea44044911","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":80,"column":83,"sink":"property:alt","expression":"sceneCopy(\"imageAlt\", \"Composição da cozinha Casa em Módulos\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/scene-adapters.js."}},
     {"id":"7d00d81fa34913b2","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":82,"column":94,"sink":"call:setAttribute","expression":"sceneCopy(\"hotspotsLabel\", \"Módulos selecionáveis na cena\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/scene-adapters.js."}},
@@ -2758,36 +2738,606 @@
     {"id":"e6c3519ba657d158","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":50,"column":66,"sink":"property:textContent","expression":"copy(\"focusUnavailable\", \"Recorte do módulo indisponível.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/technical-views.js."}},
     {"id":"dabffc6d1ad30c99","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":56,"column":5,"sink":"call:setAttribute","expression":"copy(\"focusAria\", \"Recorte isolado de {title}\").replace(\"{title}\", () => String(module.title))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/technical-views.js."}},
     {"id":"5b1b404bdf1caf69","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":60,"column":69,"sink":"property:textContent","expression":"copy(\"focusDescription\", \"Recorte do módulo selecionado na cena.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/technical-views.js."}},
-    {"id":"262fa820a5dc0e98","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":27,"column":7,"sink":"property:textContent","expression":"viewerCopy(\"empty\", \"Nenhum módulo está visível no viewer neste momento.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
-    {"id":"796d23d4969e6b8e","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":36,"column":29,"sink":"property:textContent","expression":"text","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The Viewer element helper assigns textContent only. Section headings and interface labels come from the copy catalog, while module titles, descriptions, dimensions and lists remain authored public data and prices are formatted public values. Overview and detail consumer tests exercise literal text without HTML interpretation."}},
-    {"id":"36372fbe23cff212","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":43,"column":48,"sink":"helper:element","expression":"title","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"All section headings are supplied by viewerSceneCopy or viewerText, with no title on the overview shell."}},
-    {"id":"2de9b53960a1c75f","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":44,"column":33,"sink":"helper:element","expression":"subtitle","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"All section descriptions are supplied by viewerSceneCopy or viewerText, with no subtitle on the overview shell."}},
-    {"id":"82462608776cd0dd","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":53,"column":19,"sink":"helper:element","expression":"viewerText(\"overview.kicker\", \"{category} · Módulo {number}\")\n      .replace(/\\{(category|number)\\}/g, (_, key) => String(module[key]))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"88f871aff14e6465","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":55,"column":19,"sink":"helper:element","expression":"module.title","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
-    {"id":"4c6c576002ccb958","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":58,"column":59,"sink":"helper:element","expression":"item","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
-    {"id":"54d722dc2f7ca9fc","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":61,"column":43,"sink":"helper:element","expression":"module.description","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
-    {"id":"b1edbcab52f1be88","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":69,"column":48,"sink":"helper:element","expression":"module.dimensionLabel","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
-    {"id":"0a3afbe3828fce3d","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":72,"column":23,"sink":"helper:element","expression":"viewerText(\"overview.basePrice\", \"Valor base do módulo\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"627048fe0818a544","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":73,"column":23,"sink":"helper:element","expression":"new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(basePriceCents / 100)","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
-    {"id":"e2827a60d4439c55","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":94,"column":59,"sink":"call:setAttribute","expression":"viewerViewCopy(\"show\", \"Mostrar vista {index}\").replace(\"{index}\", String(index + 1))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."}},
-    {"id":"ead866bf70235930","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":97,"column":5,"sink":"property:textContent","expression":"viewerCounter(currentView, keys.length)","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"203698a28363258e","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":104,"column":7,"sink":"property:textContent","expression":"viewerCounter(currentView, count)","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"1ba0ae72001ceaf6","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":125,"column":20,"sink":"helper:element","expression":"detailHeadingsCopy[descriptor.id]","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"d4caf5e93c881cbb","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":130,"column":26,"sink":"helper:element","expression":"item","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
-    {"id":"ed44247442e4f9c1","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":138,"column":5,"sink":"property:textContent","expression":"viewerSceneCopy(\"selected\", \"Selecionado: {number} · {title}\")\n      .replace(/\\{(number|title)\\}/g,\n        (_, key) => String(module[key]))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"232589159ba23d75","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":149,"column":21,"sink":"helper:section","expression":"viewerSceneCopy(\"heading\", \"Cena interativa\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"d089679db39f985c","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":149,"column":21,"sink":"helper:section","expression":"viewerSceneCopy(\"instruction\", \"Clique em um módulo ou use ←/→ e as teclas 1–7.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"da29c430bff1ac5c","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":156,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.viewsDescription\", \"Desenhos orientativos a partir das dimensões disponíveis.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"0e2b9a4d5a6a0d0c","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":156,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.viewsTitle\", \"Vistas técnicas\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"5a02d73fc72185be","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":158,"column":24,"sink":"helper:element","expression":"\"←\"","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Consumer in app/viewer/viewer.js."}},
-    {"id":"01731c74a0ef4be1","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":158,"column":114,"sink":"call:setAttribute","expression":"viewerViewCopy(\"previous\", \"Vista anterior\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."}},
-    {"id":"5f0dc7db8fecf823","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":159,"column":23,"sink":"helper:element","expression":"\"1 / 1\"","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"2812383cacfd1c29","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":160,"column":20,"sink":"helper:element","expression":"\"→\"","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Consumer in app/viewer/viewer.js."}},
-    {"id":"267cb31bf5cb6d61","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":160,"column":98,"sink":"call:setAttribute","expression":"viewerViewCopy(\"next\", \"Próxima vista\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."}},
-    {"id":"6a078c74794f3023","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":164,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.detailsDescription\", \"Informações organizadas para consulta rápida.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"332786076da5bc43","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":164,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.detailsTitle\", \"Detalhes do módulo\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
-    {"id":"d16b1ee51f4d8f37","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":181,"column":5,"sink":"property:textContent","expression":"viewerCopy(\"loading\", \"Carregando informações publicadas…\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
-    {"id":"5ab2e3465f18f5a0","expected":{"source":"app/viewer/viewer.js","sourceSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","line":191,"column":9,"sink":"property:textContent","expression":"viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
+    {
+      "id": "262fa820a5dc0e98",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 27,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "viewerCopy(\"empty\", \"Nenhum módulo está visível no viewer neste momento.\")",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "796d23d4969e6b8e",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 36,
+        "column": 29,
+        "sink": "property:textContent",
+        "expression": "text",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "The Viewer element helper assigns textContent only. Section headings and interface labels come from the copy catalog, while module titles, descriptions, dimensions and lists remain authored public data and prices are formatted public values. Overview and detail consumer tests exercise literal text without HTML interpretation."
+      }
+    },
+    {
+      "id": "36372fbe23cff212",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 43,
+        "column": 48,
+        "sink": "helper:element",
+        "expression": "title",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "All section headings are supplied by viewerSceneCopy or viewerText, with no title on the overview shell."
+      }
+    },
+    {
+      "id": "2de9b53960a1c75f",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 44,
+        "column": 33,
+        "sink": "helper:element",
+        "expression": "subtitle",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "All section descriptions are supplied by viewerSceneCopy or viewerText, with no subtitle on the overview shell."
+      }
+    },
+    {
+      "id": "82462608776cd0dd",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 53,
+        "column": 19,
+        "sink": "helper:element",
+        "expression": "viewerText(\"overview.kicker\", \"{category} · Módulo {number}\")\n      .replace(/\\{(category|number)\\}/g, (_, key) => String(module[key]))",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "88f871aff14e6465",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 55,
+        "column": 19,
+        "sink": "helper:element",
+        "expression": "module.title",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "4c6c576002ccb958",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 58,
+        "column": 59,
+        "sink": "helper:element",
+        "expression": "item",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "54d722dc2f7ca9fc",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 61,
+        "column": 43,
+        "sink": "helper:element",
+        "expression": "module.description",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "b1edbcab52f1be88",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 69,
+        "column": 48,
+        "sink": "helper:element",
+        "expression": "module.dimensionLabel",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "0a3afbe3828fce3d",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 72,
+        "column": 23,
+        "sink": "helper:element",
+        "expression": "viewerText(\"overview.basePrice\", \"Valor base do módulo\")",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "627048fe0818a544",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 73,
+        "column": 23,
+        "sink": "helper:element",
+        "expression": "new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(basePriceCents / 100)",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "e2827a60d4439c55",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 94,
+        "column": 59,
+        "sink": "call:setAttribute",
+        "expression": "viewerViewCopy(\"show\", \"Mostrar vista {index}\").replace(\"{index}\", String(index + 1))",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "ead866bf70235930",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 97,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "viewerCounter(currentView, keys.length)",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "203698a28363258e",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 104,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "viewerCounter(currentView, count)",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "1ba0ae72001ceaf6",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 125,
+        "column": 20,
+        "sink": "helper:element",
+        "expression": "detailHeadingsCopy[descriptor.id]",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "d4caf5e93c881cbb",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 130,
+        "column": 26,
+        "sink": "helper:element",
+        "expression": "item",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "ed44247442e4f9c1",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 138,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "viewerSceneCopy(\"selected\", \"Selecionado: {number} · {title}\")\n      .replace(/\\{(number|title)\\}/g,\n        (_, key) => String(module[key]))",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "232589159ba23d75",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 149,
+        "column": 21,
+        "sink": "helper:section",
+        "expression": "viewerSceneCopy(\"heading\", \"Cena interativa\")",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "d089679db39f985c",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 149,
+        "column": 21,
+        "sink": "helper:section",
+        "expression": "viewerSceneCopy(\"instruction\", \"Clique em um módulo ou use ←/→ e as teclas 1–7.\")",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "da29c430bff1ac5c",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 156,
+        "column": 21,
+        "sink": "helper:section",
+        "expression": "viewerText(\"sections.viewsDescription\", \"Desenhos orientativos a partir das dimensões disponíveis.\")",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "0e2b9a4d5a6a0d0c",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 156,
+        "column": 21,
+        "sink": "helper:section",
+        "expression": "viewerText(\"sections.viewsTitle\", \"Vistas técnicas\")",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "5a02d73fc72185be",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 158,
+        "column": 24,
+        "sink": "helper:element",
+        "expression": "\"←\"",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "01731c74a0ef4be1",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 158,
+        "column": 114,
+        "sink": "call:setAttribute",
+        "expression": "viewerViewCopy(\"previous\", \"Vista anterior\")",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "5f0dc7db8fecf823",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 159,
+        "column": 23,
+        "sink": "helper:element",
+        "expression": "\"1 / 1\"",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "2812383cacfd1c29",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 160,
+        "column": 20,
+        "sink": "helper:element",
+        "expression": "\"→\"",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "267cb31bf5cb6d61",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 160,
+        "column": 98,
+        "sink": "call:setAttribute",
+        "expression": "viewerViewCopy(\"next\", \"Próxima vista\")",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "6a078c74794f3023",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 164,
+        "column": 21,
+        "sink": "helper:section",
+        "expression": "viewerText(\"sections.detailsDescription\", \"Informações organizadas para consulta rápida.\")",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "332786076da5bc43",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 164,
+        "column": 21,
+        "sink": "helper:section",
+        "expression": "viewerText(\"sections.detailsTitle\", \"Detalhes do módulo\")",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "ef365a73fd4f69eb",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 184,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "viewerCopy(\"loading\", \"Carregando informações publicadas…\")",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."
+      }
+    },
+    {
+      "id": "434d8ecefbde79dc",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056",
+        "line": 209,
+        "column": 9,
+        "sink": "property:textContent",
+        "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."
+      }
+    },
     {"id":"3bb57899b5974e4d","expected":{"source":"app/config/static-copy.js","sourceSha256":"83656fd56675cc51a799f5d9d7cb4aee2958ce13b535c044335e753de90c2640","line":27,"column":5,"sink":"property:textContent","expression":"theme.getCopy(element.dataset.configCopy, element.textContent)","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The Configurator binds a declared static text key to a leaf element using textContent."}},
     {"id":"3803884eb6784e3f","expected":{"source":"app/config/static-copy.js","sourceSha256":"83656fd56675cc51a799f5d9d7cb4aee2958ce13b535c044335e753de90c2640","line":35,"column":7,"sink":"call:setAttribute:dynamic-attribute","expression":"theme.getCopy(element.dataset[key], element.getAttribute(attribute))","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Declared catalog keys supply accessible names, tooltips and alternative text, with markup fallbacks."}},
     {"id":"b81e23fbc9d3dd23","expected":{"source":"app/access/manage.js","sourceSha256":"4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881","line":147,"column":13,"sink":"property:textContent","expression":"accessCopy(\"revoked\", \"Revogado\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"The successful revocation announces the fixed catalog status to replace a prior failure. Consumer in app/access/manage.js."}},
@@ -2875,8 +3425,52 @@
         "state": "reviewed",
         "rationale": "The pager connects each action to its live status using an element ID. This reference is not user-facing copy."
       }
-    }],
+    },
+    {
+      "id": "61021484b2eb9120",
+      "expected": {
+        "source": "app/viewer/viewer.js",
+        "line": 213,
+        "column": 9,
+        "sink": "property:textContent",
+        "expression": "viewerCopy(\"retry\", \"Tentar novamente\")",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ],
+        "sourceSha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056"
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Canonical action label for retrying the published Viewer request; it never exposes raw errors or falls back to static data."
+      }
+    },
+    {
+      "id": "b2b25ccbc60d5cc9",
+      "expected": {
+        "source": "app/landing/landing.js",
+        "sourceSha256": "cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad",
+        "line": 171,
+        "column": 9,
+        "sink": "property:textContent",
+        "expression": "window.CASA_UI_COPY.video.playbackFailure",
+        "owner": "landing",
+        "routeConsumers": [
+          "/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Home video recovery feedback is announced only after a failed attempt; the poster remains available for retry."
+      }
+    }
+  ],
   "sourceRevalidations": [
+    {"source":"app/access/access.js","previous":{"gitBlob":"4a34b7e202ddf888868e4bea3bf30d9ab5ad5dd5","sha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b"},"current":{"gitBlob":"0e04b5a6b03a1222e37c74844378e6140e2d68dc","sha256":"6cadaba40c03f7fbab025b57f721758340793961c2183666424b581d8f260249"},"selectedCount":6,"scope":"Redemption distinguishes an explicit invalid link from an unconfirmed outcome. The page cache key changes only; fixed UI copy and token boundaries were reviewed.","mappedIds":[["026ffc2719b489a0","6c3cf006d2a9a0f1"],["fa6704b631cc4d02","b87991b64d45f7d3"],["4440c4df763bf680","6952d846ade9c31c"],["62a6ec5ee9617c01","1e857026bdb789af"],["08f467fc0f87dc5f","9f28c69b2488a791"],["27d0aecbb92e9329","d29913012a2bf72a"]]},
+    {"source":"app/access/index.html","previous":{"gitBlob":"cf6eb2022ed3f47ad54a15b624c7f8489fa43e05","sha256":"65daf7abda1fbe441911d1e3cd9e89e485e358a17f1b713aa8817b8bd9a71701"},"current":{"gitBlob":"1202fb2c57c0584a059a44b6345d829fa87e41ee","sha256":"5cd1bcf34fe45e7d2f4905abcef1d4d0d4167f4c7a7eb22d45a5fe7cd13c596b"},"selectedCount":15,"scope":"Redemption distinguishes an explicit invalid link from an unconfirmed outcome. The page cache key changes only; fixed UI copy and token boundaries were reviewed.","mappedIds":[["c4e91fdb9f8072e8","c4e91fdb9f8072e8"],["727ad39e5ab4a76f","727ad39e5ab4a76f"],["a0196fdae598b55e","a0196fdae598b55e"],["817e8baf3822e0a1","817e8baf3822e0a1"],["40e14d369bcd0cc4","40e14d369bcd0cc4"],["1df748b1fe674c8c","1df748b1fe674c8c"],["aa27a2f3eeb9df5e","aa27a2f3eeb9df5e"],["5143df91c1b29266","5143df91c1b29266"],["1f7db2973a385a44","1f7db2973a385a44"],["b02f475574d6b8ad","b02f475574d6b8ad"],["6e05c0bb9bb8e87f","6e05c0bb9bb8e87f"],["4ffefe7f65b7aeda","4ffefe7f65b7aeda"],["c928e4cab28b51b7","c928e4cab28b51b7"],["9fa1cb10106af820","9fa1cb10106af820"],["7e3e101ca9dcca77","7e3e101ca9dcca77"]]},
+    {"source":"app/landing/landing.js","previous":{"gitBlob":"db49ad7886889eb235e0e9b0f77686529dc87b88","sha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d"},"current":{"gitBlob":"4a020604d44eee13556afa35113ec83d47fc834c","sha256":"fcd3cade81fe4ca4f1b1e9a747837ec2d139703181a308405b5a6b03eba74c3f"},"selectedCount":10,"scope":"Only the feature title receives a polite live region. Existing text, locations and reviewed dispositions remain unchanged."},
     {"source":"app/admin.html","previous":{"gitBlob":"8244d16c8b0bef065fb33c891d52199144a79838","sha256":"024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7"},"current":{"gitBlob":"cddcf5550b549e4e0e0f0ccabafcaf3367d88700","sha256":"b2e87eccfa53c54b750a5a3913c2b7f6ba1c74414cc656496dc773fa6967a001"},"selectedCount":17,"scope":"Only the Admin stylesheet cache key changed; exact unchanged HTML text and accessibility occurrences were mapped.","mappedIds":[["7b0753494b736d68","7b0753494b736d68"],["bbf5c710a80c36d6","bbf5c710a80c36d6"],["05dcbdcc4dfd5bd7","05dcbdcc4dfd5bd7"],["c394a3374f73fd61","c394a3374f73fd61"],["34b357f4b8b82539","34b357f4b8b82539"],["42744b3303a51cf3","42744b3303a51cf3"],["51446131d3e37d56","51446131d3e37d56"],["80de0da5a8521d07","80de0da5a8521d07"],["2e2482d5b0686127","2e2482d5b0686127"],["24535a736a4cab10","24535a736a4cab10"],["4cf6c2327e81548e","4cf6c2327e81548e"],["ea3897ccde9d69d2","ea3897ccde9d69d2"],["19d6a232ead1df24","19d6a232ead1df24"],["35f0c4b0a3e0819a","35f0c4b0a3e0819a"],["c9e2f1afa8cd3521","c9e2f1afa8cd3521"],["5b1a1a6eac86ec46","5b1a1a6eac86ec46"],["9dc8f556201c4fcc","9dc8f556201c4fcc"]]},
     {"source":"app/access/access.js","previous":{"gitBlob":"a16c0bf50b606aeb614f4581315a192c10327bca","sha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7"},"current":{"gitBlob":"4a34b7e202ddf888868e4bea3bf30d9ab5ad5dd5","sha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b"},"selectedCount":6,"scope":"Exact unchanged sink expressions mapped after scoped accessible feedback priority changes; text ownership remains unchanged.","mappedIds":[["4667af921413d3d8","026ffc2719b489a0"],["459f423d0a52a10d","fa6704b631cc4d02"],["56a3f12eb91d4769","4440c4df763bf680"],["b50d1c5548bddd2a","62a6ec5ee9617c01"],["4271c0803ae0af62","08f467fc0f87dc5f"],["b052a0a7622c179c","27d0aecbb92e9329"]]},
     {"source":"app/access/manage.js","previous":{"gitBlob":"c3e523dce3f49e42591f07e8e81f33fdfa5dd689","sha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148"},"current":{"gitBlob":"5d10817f6de6f7ca1c08763c27d2b1ecf7548f08","sha256":"0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215"},"selectedCount":15,"scope":"Exact unchanged sink expressions mapped after scoped accessible feedback priority changes; text ownership remains unchanged.","mappedIds":[["22cdd19637a41ef0","4ac0a00f23137e2a"],["c5c290621d6df831","ee1e4990530a64a2"],["928e3bdd82a7acc1","c018b922178a71f6"],["2608811baba7576e","73935945fa681c96"],["86dd7eab644232f2","f35b90bade5e80e5"],["6af2bf6fd455812d","a1e8ec6e935f6b75"],["38d7612ffa0dd8dc","15500239223fc270"],["7e3807b3eb135bdc","d6f6504201e1a6cd"],["1d95da5172354c6b","aa0f867bd7157ddf"],["d5e97301cf1c0be3","dda65cdc87114c83"],["ad4e0e8d6d2f6e33","e8bfac3a9fff699d"],["bf413e10d2398a5a","2cf665c173506437"],["34cfa69817fd9941","b81e23fbc9d3dd23"],["3da4bd010bf27c2f","5f4cf1680e8dbd58"],["403d1334185c8e6d","77752a94a872581e"]]},

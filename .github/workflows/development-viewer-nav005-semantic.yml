@@ -11,6 +11,10 @@ on:
       - 'tests/test_visual_evidence_retention.py'
       - 'app/core/ui-copy.js'
       - 'app/viewer/data.js'
+      - 'app/core/public-module-projection.js'
+      - 'app/data/catalog-data.js'
+      - 'app/data/scene-data.js'
+      - 'tests/ci/nav005-trigger-contract.test.cjs'
       - 'app/viewer/viewer.js'
       - '.github/workflows/development-viewer-nav005-semantic.yml'
       - 'app/viewer/index.html'
@@ -30,6 +34,10 @@ on:
       - 'tests/test_visual_evidence_retention.py'
       - 'app/core/ui-copy.js'
       - 'app/viewer/data.js'
+      - 'app/core/public-module-projection.js'
+      - 'app/data/catalog-data.js'
+      - 'app/data/scene-data.js'
+      - 'tests/ci/nav005-trigger-contract.test.cjs'
       - 'app/viewer/viewer.js'
       - '.github/workflows/development-viewer-nav005-semantic.yml'
       - 'app/viewer/index.html'
@@ -89,6 +97,8 @@ jobs:
           curl --fail http://127.0.0.1:8123/ >/dev/null
           curl --fail http://127.0.0.1:8123/about/ >/dev/null
           curl --fail http://127.0.0.1:8123/how-it-works/ >/dev/null
+      - name: Verify shared navigation trigger coverage
+        run: node --test tests/ci/nav005-trigger-contract.test.cjs
       - name: Check visual evidence retention policy
         run: python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py
       - name: Depth-2 Viewer headings, geometry, links, theme and keyboard contract (20 cases)

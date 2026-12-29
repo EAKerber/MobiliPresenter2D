@@ -24,6 +24,12 @@ on:
       - 'app/data/mock-price-book.js'
       - 'app/data/presentation-policy-defaults.js'
       - 'netlify/functions/configuration.mjs'
+      - 'app/core/legacy-stage-repair.js'
+      - 'app/core/v5-normal-save.js'
+      - 'app/tools/v5-publication-preflight.js'
+      - 'netlify/access/constants.mjs'
+      - 'netlify/access/http.mjs'
+      - 'netlify/access/identity-policy.mjs'
       - 'app/core/scene-component.js'
       - 'app/data/catalog-data.js'
       - 'app/data/scene-data.js'
@@ -34,6 +40,9 @@ on:
       - 'tests/ci/public-routing-trigger-contract.test.cjs'
       - 'tests/public-module-projection.test.cjs'
       - 'tests/public-pages-smoke.cjs'
+      - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/resolve-exact-netlify-preview.mjs'
+      - 'tests/ci/resolve-exact-netlify-preview.test.mjs'
       - 'app/tools/test-public-modules-endpoint.js'
       - 'app/viewer/scene-adapters.test.mjs'
       - '.github/workflows/public-routing-before-clerk.yml'
@@ -60,6 +69,12 @@ on:
       - 'app/data/mock-price-book.js'
       - 'app/data/presentation-policy-defaults.js'
       - 'netlify/functions/configuration.mjs'
+      - 'app/core/legacy-stage-repair.js'
+      - 'app/core/v5-normal-save.js'
+      - 'app/tools/v5-publication-preflight.js'
+      - 'netlify/access/constants.mjs'
+      - 'netlify/access/http.mjs'
+      - 'netlify/access/identity-policy.mjs'
       - 'app/core/scene-component.js'
       - 'app/data/catalog-data.js'
       - 'app/data/scene-data.js'
@@ -68,6 +83,9 @@ on:
       - 'netlify.toml'
       - 'tests/public-cutover-contract.cjs'
       - 'tests/public-pages-smoke.cjs'
+      - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/resolve-exact-netlify-preview.mjs'
+      - 'tests/ci/resolve-exact-netlify-preview.test.mjs'
       - 'tests/ci/public-routing-trigger-contract.test.cjs'
       - 'tests/public-module-projection.test.cjs'
       - 'app/tools/test-public-modules-endpoint.js'
@@ -76,6 +94,7 @@ on:
 
 permissions:
   contents: read
+  checks: read
 
 jobs:
   static-and-contract:
@@ -90,6 +109,8 @@ jobs:
         run: node tests/public-cutover-contract.cjs
       - name: Verify routing input trigger coverage
         run: node --test tests/ci/public-routing-trigger-contract.test.cjs
+      - name: Verify exact preview resolver contracts
+        run: node --test tests/ci/resolve-exact-netlify-preview.test.mjs
       - name: Syntax-check hosted public smoke source
         run: node --check tests/public-pages-smoke.cjs
       - name: Public allowlist / no leak tests
@@ -108,12 +129,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Set preview
+      - name: Resolve exact hosted preview
+        id: preview
         env:
-          PR_ID: ${{ github.event.pull_request.number }}
-        shell: bash
-        run: |
-          echo "PUBLIC_PAGES_URL=https://deploy-preview-${PR_ID}--mobilipresenter2d.netlify.app" >> "$GITHUB_ENV"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          M2D_PUBLIC_REPOSITORY: ${{ github.repository }}
+          M2D_PUBLIC_PR_NUMBER: ${{ github.event.pull_request.number }}
+          M2D_PUBLIC_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          M2D_PUBLIC_BASE_REF: main
+        run: node tests/ci/resolve-exact-netlify-preview.mjs
+      - name: Set verified preview URL
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.base_url }}
+        run: echo "PUBLIC_PAGES_URL=$PREVIEW_URL" >> "$GITHUB_ENV"
       - name: Wait for complete Netlify HTML cutover
         shell: bash
         run: |

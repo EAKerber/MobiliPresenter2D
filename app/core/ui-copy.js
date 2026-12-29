@@ -66,7 +66,8 @@
       found: "Link encontrado. Confirme para resgatar o acesso.",
       validating: "Validando o acesso…",
       confirmed: "Acesso confirmado. Abrindo o configurador…",
-      failed: "Não foi possível validar este link. Solicite um novo acesso à equipe."
+      failed: "Não foi possível validar este link. Solicite um novo acesso à equipe.",
+      unconfirmed: "Não foi possível confirmar o acesso. Verifique sua conexão e solicite um novo link à equipe se necessário."
     }),
     navigation: Object.freeze({
       menu: Object.freeze({
@@ -425,6 +426,7 @@
     video: Object.freeze({
       presentationTitle: "Casa em Módulos — apresentação institucional",
       youtubeLink: "Assistir no YouTube ↗",
+      playbackFailure: "Não foi possível reproduzir o vídeo. Tente novamente.",
       fullscreen: Object.freeze({
         open: "Abrir vídeo em tela cheia",
         close: "Sair da tela cheia",
@@ -512,6 +514,7 @@
         handlePending: "Puxador será definido depois.",
         applied: "{label} aplicado ao conjunto.",
         reset: "Recomeçar a configuração? Suas escolhas atuais serão removidas.",
+        retryConfiguration: "Tentar novamente",
         configurationUnavailable: "Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível."
       }),
       navigation: Object.freeze({
@@ -1027,6 +1030,7 @@
         javascriptRequired: "Ative o JavaScript para visualizar os módulos e suas vistas técnicas.",
         empty: "Nenhum módulo está visível no viewer neste momento.",
         loading: "Carregando informações publicadas…",
+        retry: "Tentar novamente",
         unavailable: "Informações temporariamente indisponíveis. Tente novamente mais tarde."
       }),
       views: Object.freeze({

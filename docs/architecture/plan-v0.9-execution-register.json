@@ -283,7 +283,8 @@
           "detail": "Readback 2026-12-03T18:11:25Z is recorded in docs/architecture/inventories/md-001-post-884-readback-2026-12-03.json. Product GitHub API lists 9 remote branches (main, development and 7 work branches), 0 open PRs and the same 16 open issues. Exact development f432833 / tree eaf80e45; main 03245cd / tree 205aa245; merge base 221b54b2; complete recursive tree comparison (not truncated): 833 main files, 1,383 development files, 6 main-only, 556 development-only, 99 shared paths with different blobs, 728 identical; commit ancestry is dev +1,002/main +68. Netlify development deploy 6b11aaeb is READY on exact f432833. Since prior snapshot d18cdaa, 17 commits were added; two of the 24 issue-map pin expressions changed again: tests/admin-hierarchy-browser.cjs to 41f1372 (#879), tests/admin-v5-save-browser.cjs to 4447b24 (#881); the other six refreshed development pins and all 24 main pins still match. PR #879 and #881 are merged but their source trees differ from squash trees; their one-file intent is documented and their branches remain pending disposition. This updates operational readback only; MD-001 remains partial. Separate local observation: this shared clone has 87 local branch refs, 18 cached origin branch refs plus origin/HEAD and 54 registered worktrees while the focused checkout is clean detached at bc2c53b; those numbers are not GitHub remote branches, and no local cleanup was performed. No main or Production write/deploy."
         },
         {"source": "docs/architecture/inventories/md-001-reference-2026-12-27.json; tests/md002-arc-obligation-matrix.test.mjs","sha": "23c600f0a119123dc4fb771737a02dac2a8988ec","detail": "Leitura GitHub de Produto e Design System, árvores e bases Git completas. O manifesto registra 12 refs do Produto, 0 PRs e 16 issues, além de 2 refs do Design System. Classificação por intenção, vínculos históricos e limites explícitos. O teste local do snapshot passou. Destinos sem PR permanecem desconhecidos."},
-        {"source": "docs/architecture/inventories/md-001-reference-disposition-2026-12-27.json; tests/md002-arc-obligation-matrix.test.mjs","sha": "1dc4483a087210976fa9502cfe2670af50d5e7fc","detail": "Readback remoto comparou as mudanças desde a base comum de dez branches de trabalho às árvores exatas de main e development. Oito PRs associados foram fechados sem merge, um foi integrado e uma branch não tem PR associado. Os nove heads de PR coincidem com os refs. Nenhuma árvore é idêntica aos destinos e nenhuma referência foi removida por esta auditoria. A aceitação semântica segue separada."},
+        {"source": "docs/architecture/inventories/md-001-reference-disposition-2026-12-27.json; tests/md002-arc-obligation-matrix.test.mjs","sha": "1dc4483a087210976fa9502cfe2670af50d5e7fc","detail": "Readback remoto comparou as mudanças desde a base comum de dez branches de trabalho às árvores exatas de main e development. Oito PRs associados foram fechados sem merge, um foi integrado e uma branch não tem PR associado. Os nove heads de PR coincidem com os refs. Nenhuma árvore é idêntica aos destinos e nenhuma referência foi removida por esta auditoria. A aceitação semântica segue separada."}
+      ,{"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50831352013; tools/branch_hygiene_consumption.py; tools/branch_hygiene_merged_pr_cleanup.py","sha":"14babb526ba83a9151de40baf2127aa89c5b9628","detail":"O log histórico confirma exclusão e readback antes da falha do marcador final applied. O stderr do push não foi registrado; a causa original permanece desconhecida. O candidato registra apenas categorias seguras de falha e preserva DELETED_RECEIPT_PENDING. 113 testes locais de higiene passaram em repositórios temporários; nenhuma referência real foi removida neste trabalho."},
         {
           "source": "tools/branch_hygiene_observe.py; tools/branch_hygiene_consumption.py; tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_observe.py",
           "sha": "e975c9179d11e06e1b7de1e921e98fe31c0982be",
@@ -556,7 +557,13 @@
       "source": "netlify/functions/access-grants.mjs; tests/ci/access-surface-boundaries.test.mjs",
       "sha": "dac8bac2f57d5e780841622b1bdd35ad842aa869",
       "detail": "Uma emissão com recibo inconsistente e ID confirmado tenta revogar somente o grant gerado. Falhas de revogação são registradas sem envio de email. Testes locais cobrem ID diferente e falha de rollback. Identidade e entrega hospedadas permanecem separadas."
-    }],
+    },
+    {
+      "source": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json; app/viewer/scene-adapters.test.mjs",
+      "sha": "c5972da80c6eaece535182ae31e5dcb1f516e792",
+      "detail": "ARC-05 verifica que a geometria preparada pelo consumidor não altera a cena compartilhada. O renderizador preserva a ordem e aplica z-index apenas quando solicitado. Teste local e vínculos executáveis; cobertura integral e homologação hospedada permanecem parciais."
+    }
+  ],
       "nextAction": "Preservar os pins e a validação dos consumidores reais. Continuar apenas os vínculos e provas hospedadas ainda pendentes."
     },
     {
@@ -923,7 +930,7 @@
       "source": "netlify/functions/access-grants.mjs; tests/ci/access-surface-boundaries.test.mjs",
       "sha": "dac8bac2f57d5e780841622b1bdd35ad842aa869",
       "detail": "Uma emissão com recibo inconsistente e ID confirmado tenta revogar somente o grant gerado. Falhas de revogação são registradas sem envio de email. Testes locais cobrem ID diferente e falha de rollback. Identidade e entrega hospedadas permanecem separadas."
-    },
+    },{"source":"app/access/manage.js; tests/ci/access-manager-session.test.mjs","sha":"3a5d03fa9af4fd85768f2e5d82be7f6fbc978209","detail":"O gerenciador preserva envios pendentes em notificações repetidas da mesma identidade e invalida formulário e respostas ao mudar conta ou papel. Testes sintéticos de troca, duplicação e restauração passaram; Identity hospedado permanece pendente."},
         {
           "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs; tests/ci/access-surface-boundaries.test.mjs",
           "sha": "8c905993deb39ba4387169e4be26649ac0f09c9c",
@@ -974,7 +981,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "not_present",
+      "main": "not_applicable",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
@@ -1008,8 +1015,14 @@
       "source": "docs/architecture/git/md-008-family-reconciliation-map-2026-12-02.md; app/tools/test-core.js",
       "sha": "b4572f7d89be7b4e71e8dfcd6c1c85c7f25b4946",
       "detail": "Mapa atualizado das 16 diferenças de runtime e teste, com destino, precedência e gates por família. Core passou em cópias isoladas de main ebeecf1 e development b4572f7 com os recursos versionados. A ordem de scripts agora exige a presença de ambos. O mapa não autoriza promoção integral."
-    }],
-      "nextAction": "Revalidar as famílias contra os dois refs antes de cada promoção. O mapa é mantido no buffer de desenvolvimento; mudanças de runtime exigem testes no estado integrado."
+    },
+        {
+          "source": "docs/architecture/git/md-008-family-reconciliation-map-2026-12-02.md",
+          "sha": "016a9ca494f4529a360515963da69f4050b7b0f6",
+          "detail": "DoD de política confirmado no mapa mantido em development. Refs main e development foram comparadas por família em 28/12, incluindo o candidato. Cada família mantém destino, precedência e gate de integração. O mapa operacional não requer publicação na main; as promoções de runtime continuam sujeitas aos gates próprios."
+        }
+      ],
+      "nextAction": "Política concluída no buffer de development. Revalidar refs, precedência e gates da família antes de cada promoção; manter a publicação de runtime sob os IDs correspondentes."
     },
     {
       "order": 12,
@@ -1452,7 +1465,8 @@
       "source": "docs/architecture/ci/tst-001-workflow-readback-2026-12-27.json; tools/ci/build-workflow-inventory.mjs; tests/ci/workflow-inventory.test.mjs",
       "sha": "7d9d227b60fa74247ba2885c462431bf87d65afb",
       "detail": "Duas regenerações locais idênticas sobre main b2553e89 e development 7d9d227b, com 36 e 76 workflows e zero avisos de parsing. O recibo inclui digest e árvores exatas. Os 12 testes do inventário passaram. Os gatilhos e a execução efetiva permanecem contratos separados."
-    }],
+    },
+        {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/workflow-inventory.test.mjs","sha":"9c3dc1d786111a0357d8ba694947d4dbb4797beb","detail":"O inventário continua executado e validado. PRs sem mudanças em CI registram o digest no log; integrações, falhas e mudanças de CI preservam o JSON completo por 3 dias. 72 testes e quatro cenários do shell passaram localmente. A economia futura ainda não foi medida."}],
       "nextAction": "Preservar o snapshot por SHA e regenerar o baseline quando os workflows mudarem. Assertions e alcançabilidade seguem em TST-002 e TST-004."
     },
     {
@@ -1887,9 +1901,21 @@
       "sha": "dac8bac2f57d5e780841622b1bdd35ad842aa869",
       "detail": "Uma emissão com recibo inconsistente e ID confirmado tenta revogar somente o grant gerado. Falhas de revogação são registradas sem envio de email. Testes locais cobrem ID diferente e falha de rollback. Identidade e entrega hospedadas permanecem separadas."
     },
+    {
+      "source": ".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs",
+      "sha": "650df78a43197f5c300d5db4e82258b7d6e4d319",
+      "detail": "Os gatilhos de PR e push cobrem as dependências locais transitivas das funções públicas e de configuração, incluindo autorização e persistência V5. O teste percorre imports estáticos e falha com dependência ausente. Três testes passaram localmente e seis omissões foram verificadas por mutação. Outros workflows e readback hospedado permanecem separados."
+    },
+        {"source":".github/workflows/development-public-navigation-semantic.yml; tests/ci/nav005-trigger-contract.test.cjs","sha":"b7186c85ace447413d7ab0886ada07f5d8ef25d8","detail":"O gate hospedado de navegação exige a prévia exata quando a PR está pronta e não aguarda uma prévia inexistente em rascunho. ready_for_review dispara a verificação; os testes locais permanecem ativos. Contrato e matriz passaram localmente. O teste hospedado continua pendente de prévia exata."},
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; tests/buyer-v5-browser.cjs",
+          "sha": "2c2c7ffc6467bd70c564b51fe3436a28c7b183a8",
+          "detail": "O contrato de recuperação da configuração publicada aponta para o gate de navegador existente. A seleção dos três arquivos e a presença do comando e dos gatilhos reais foram verificadas localmente. O escopo cobre o consumidor local, sem afirmar homologação hospedada."
+        }
+      ,{"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml","sha":"101336f2460c821ae29b2637bc92dd4bd0b7d711","detail":"O candidato conecta o helper de revisão visual aos cinco consumidores de browser e inclui o gatilho de layout em PR e push. A seleção local verifica os cinco workflows; a execução hospedada segue separada."},{"source":"tests/ci/access-surface-boundaries.test.mjs; tests/ci/test-impact-selector.test.mjs","sha":"c919bb4b6d57b52d4a8b3089ea5386dd9a698093","detail":"A matriz de seleção mantém a política visual do Admin ligada ao comando e aos gatilhos reais. O contrato de acesso verifica a cadeia transitiva dos endpoints protegidos; os testes locais passaram."},{"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs","sha":"5dbb6cc9c75dbf9018f58ea950d0d3be32e353d5","detail":"A seleção de impacto associa a projeção pública, o catálogo e a cena aos contratos de navegação pública, navegação secundária do Viewer e preço. O teste verifica os comandos dos gates main e development; a execução hospedada continua independente."},
         {"source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs", "sha": "777ab7a9b8ee14553af475b228dde62ef855e163", "detail": "A seleção de impacto liga a captura visual compartilhada aos consumidores de browser e ao teste executável de retenção do Admin. A seleção local passou; os demais contratos permanecem separados."}
       ],
-      "nextAction": "Preservar os mapas executáveis por contrato e consumidor. Continuar apenas os gatilhos críticos ainda sem vínculo explícito; manter a cobertura por workflow e a execução separadas."
+      "nextAction": "Preservar os vínculos entre contrato, consumidor e assertion, incluindo acesso protegido e retenção visual. Revisar apenas lacunas críticas restantes."
     },
     {
       "order": 21,
@@ -1905,6 +1931,8 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":".github/workflows/development-public-navigation-semantic.yml; tests/ci/nav005-trigger-contract.test.cjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","sha":"421b090073e39a0eaa0bae6a0776e5d0ae7f8a27","detail":"O workflow de navegação em development executa o teste do resolvedor e observa alterações nele em PR e push. O contrato verifica os gatilhos; a matriz ARC preserva os pins atualizados. Prova hospedada permanece pendente."},
+        {"source":"tests/ci/resolve-exact-netlify-preview.mjs; tests/ci/resolve-exact-netlify-preview.test.mjs","sha":"2b0365e9818434c35b3dfef643a8044b35d9db33","detail":"O resolvedor do preview exige sucesso explícito de todos os checks concluídos do deploy exato. Regressões locais cobrem resultados neutro, ignorado, obsoleto e ausente. A validação hospedada permanece separada."},
         {"source":".github/workflows/development-public-menu-legacy-semantic.yml; tests/ci/workflow-inventory.test.mjs","sha":"79675230f2f8b35adcd9ba7061d9bed4299ee7ae","detail":"O gate existente agora observa o teste de navegação e o controlador do menu em push e PR. O teste de inventário verifica ambos os caminhos e os comandos existentes. Doze testes locais passaram. A auditoria integral de alcançabilidade e custo permanece parcial."},
         {"source":"Development parity workflow and selector regression","sha":"05f3305d82c099ba2d6edd0f0d7db4c2a48b00e1","detail":"Shared core assertions now trigger the existing development parity workflow when their test source changes. Selector and exact-tree matrix checks pass locally. Broader workflow reachability remains under review."},
         {
@@ -2196,10 +2224,17 @@
       "sha": "01858fb6b2e32cf08f01ae958cc87e379447b928",
       "detail": "O gate móvel reage a alterações nas fontes canônicas da Home e de Como funciona em push e PR. O teste confirma os dois gatilhos e a execução do contrato de geometria. Onze testes locais passaram."
     },
+    {
+      "source": ".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs",
+      "sha": "650df78a43197f5c300d5db4e82258b7d6e4d319",
+      "detail": "Os gatilhos de PR e push cobrem as dependências locais transitivas das funções públicas e de configuração, incluindo autorização e persistência V5. O teste percorre imports estáticos e falha com dependência ausente. Três testes passaram localmente e seis omissões foram verificadas por mutação. Outros workflows e readback hospedado permanecem separados."
+    },
+          {"source":"tests/ci/resolve-exact-netlify-preview.test.mjs","sha":"e1cd8b75cfaab82e5046ddf71a95d87c964070aa","detail":"O gate hospedado de roteamento resolve o deploy imutável ligado ao SHA e à base exatos. Testes sintéticos cobrem main/development, base ou head divergente, falha e ausência de preview. Sem prova hospedada nova ou publicação."}
+        ,{"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml","sha":"101336f2460c821ae29b2637bc92dd4bd0b7d711","detail":"O candidato conecta o helper de revisão visual aos cinco consumidores de browser e inclui o gatilho de layout em PR e push. A seleção local verifica os cinco workflows; a execução hospedada segue separada."},{"source":"tests/ci/access-surface-boundaries.test.mjs; .github/workflows/development-access-dto-boundary.yml","sha":"c919bb4b6d57b52d4a8b3089ea5386dd9a698093","detail":"O teste percorre os imports locais dos endpoints protegidos e da borda e exige gatilhos em PR e push para main e development. A cobertura local inclui a política de identidade e a projeção Buyer; demais workflows e execução hospedada permanecem separados."},{"source":"tests/ci/nav005-trigger-contract.test.cjs; .github/workflows/nav005-public-header-browser.yml; .github/workflows/development-public-navigation-semantic.yml; .github/workflows/development-viewer-nav005-semantic.yml","sha":"481e3f211ce33e0bcd79c9a3050e175c68d80de8","detail":"Os gatilhos de navegação observam a projeção pública usada pelo teste do Viewer; o gate independente também observa catálogo e cena. O teste local rejeita omissões em cinco mutações e funciona em árvore apenas main. A validação hospedada permanece separada."},
         {"source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml", "sha": "777ab7a9b8ee14553af475b228dde62ef855e163", "detail": "Os testes de seleção verificam os seis workflows de browser associados ao helper visual e os gatilhos de layout em PR e push. A execução de CI fica registrada separadamente."},
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52414398585; tests/how-accordion-grid-browser-gate.mjs", "sha": "fd440c5cb628d799ecdd406777d7a644238f83af", "detail": "O gate do acordeao compara pixels RGBA exatos em origem comum, verifica a paleta aprovada separadamente e preserva DOM, geometria e teclado. Oito combinacoes Chromium/WebKit passaram na execucao 52414398585, com paridade exata."}
       ],
-      "nextAction": "Preserve private-navigation and readiness trigger coverage. Revalidate remaining critical workflow imports and target-specific paths."
+      "nextAction": "Preservar a cobertura transitiva dos endpoints protegidos, do roteamento público e da navegação. Revisar os demais workflows críticos ainda divergentes."
     },
     {
       "order": 22,
@@ -2711,8 +2746,13 @@
       "source": "tests/ci/workflow-readiness-contract.test.cjs; tests/ci/access-surface-boundaries.test.mjs; .github/workflows/arc13-inventory-integrity.yml",
       "sha": "b10b97fff3135dfd75e043485e07e853c94150a1",
       "detail": "A private-navigation browser gate remains covered on main and development by the access boundary workflow. Added trigger and execution contracts for the inspected readiness workflows and private-navigation sources. Local contract tests passed; other divergent workflows and hosted execution remain separate."
-    }],
-      "nextAction": "Private navigation and readiness retain scoped target-branch coverage. Continue classifying remaining divergent tests and workflows by contract and risk."
+    },
+    {
+      "source": ".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs",
+      "sha": "650df78a43197f5c300d5db4e82258b7d6e4d319",
+      "detail": "Os gatilhos de PR e push cobrem as dependências locais transitivas das funções públicas e de configuração, incluindo autorização e persistência V5. O teste percorre imports estáticos e falha com dependência ausente. Três testes passaram localmente e seis omissões foram verificadas por mutação. Outros workflows e readback hospedado permanecem separados."
+    },{"source":"tests/ci/access-surface-boundaries.test.mjs; .github/workflows/admin-hierarchy-browser.yml","sha":"c919bb4b6d57b52d4a8b3089ea5386dd9a698093","detail":"A classificação dos gates de acesso e retenção foi refinada por contrato e risco. A verificação local cobre a cadeia protegida e o gatilho do teste de retenção do Admin. Integração e publicação permanecem separadas."}],
+      "nextAction": "Preservar a classificação de navegação, acesso, retenção e readiness. Continuar classificando os demais workflows e testes divergentes por contrato e risco."
     },
     {
       "order": 27,
@@ -3511,6 +3551,11 @@
           "source": "Main e Production, alias de foco",
           "sha": "109093237ab0e6cb602dcafc700d4c854a65ae0f",
           "detail": "As defini\u00e7\u00f5es e os tr\u00eas consumidores do alias coincidem na \u00e1rvore publicada, main e development. Netlify informa Production ready nesse commit. O contrato local da main passou e o Chromium V5 verificou foco e controles nas oito p\u00e1ginas e duas larguras. A prova hist\u00f3rica #614 compara a declara\u00e7\u00e3o equivalente; n\u00e3o h\u00e1 aprova\u00e7\u00e3o de conformidade visual global."
+        },
+        {
+          "source": "scripts/vis002c-pin-lifecycle.mjs; tests/ci/vis002-context-pin.test.mjs",
+          "sha": "e9abef1265c9265d912be048741a3b2445f176bb",
+          "detail": "A validação existente rejeita ampliação global, rotas privadas, divergência de decisão, contextos duplicados e fundos diferentes do mapeamento medido. A fonte DS fixada e os dez contextos passaram na verificação local. O escopo visual aprovado permanece inalterado."
         }
       ],
       "nextAction": "Alias integrado e validado. A conformidade visual VIS-002 permanece em TST-016 e nos componentes pertinentes."
@@ -3987,6 +4032,13 @@
       "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
       "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
     },
+        {"source":"tests/ci/public-navigation-semantic-browser.mjs; architecture/pages/root.page.html; architecture/pages/how-it-works.page.html","sha":"e4f06fcf1a54287ea658a8077f41583bb7df38ad","detail":"Home announces only the updated feature title, while its selection controls retain pressed state. The How It Works disclosure retains expanded/controls semantics without announcing the entire moved panel. Local Chromium checked selection, keyboard opening/closing and content; real screen-reader review remains pending."},
+        {"source":"tests/ci/public-navigation-semantic-browser.mjs","sha":"e0921e5e2662841c08f9bacc1071685bc32fc5fb","detail":"Chromium e WebKit locais passaram a navegação pública, movimento reduzido e os cenários de divulgação. O teste verifica a ordem nativa de Tab quando links participam dela; quando a preferência da plataforma os omite, verifica ordem DOM e foco programático. Zoom real Chromium 18/18. Leitor de tela humano e preview do SHA continuam separados."},{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-v5-save-browser.cjs","sha":"59764cd27549236dc4f856ebd5c4a019dd39dc28","detail":"O candidato anuncia falhas bloqueantes de acesso e publicação do Admin como alerta assertivo e retorna a status após confirmação. Testes de contrato cobrem a prioridade; o navegador verifica falha incerta e confirmação no fixture V5. Homologação assistiva humana e publicação permanecem separadas."},{"source":"app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/admin-publication-feedback.test.cjs","sha":"4e6ca21cf2d259196ff4bfbee8d4887ecd1f27e4","detail":"A publicação bloqueada retorna à aba de preços e foca o campo inválido. Renders de outros painéis preservam a entrada inválida e sua descrição até correção. Os testes locais de contrato e os overlays ARC-13 passaram; o cenário de navegador está sujeito ao gate do SHA candidato. Sem publicação ou validação assistiva humana."},
+        {
+            "source": "app/styles.css; app/viewer/viewer.css; tests/ui-theme-browser.cjs",
+            "sha": "59d609b61722b1662ccd482cbde41f12346d5771",
+            "detail": "O foco dos módulos na cena permanece dentro dos limites recortados do Configurador e Viewer, com contraste local preservado. Chromium verificou geometria de teclado nos dois temas e em cores forçadas. Homologação assistiva humana e publicação continuam separadas."
+          },
         {
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
           "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
@@ -4052,7 +4104,17 @@
       "detail": "O carrossel respeita a preferência atual de movimento reduzido ao trocar páginas, sem fade ou espera. A rotação automática para quando a preferência muda. Chromium local passou a suíte móvel com fixture V5 sintética e 23 recursos verificados contra os blobs da revisão; publicação e revisão assistiva permanecem separadas."
     },
         {"source":"app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs","sha":"80d2d3c7805896e56c5d3155d3e0acdc8b5be964","detail":"No estado de movimento reduzido, o botão do hero e os controles de ambientes preservam posição e seleção. Chromium local validou hover, seleção e ciclo da página; o movimento normal permanece. Revisão assistiva humana e publicação seguem separadas."},
-        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."}],
+        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."},
+        {"source":"app/landing/landing.css; tests/home-hero-phone-geometry-browser.cjs","sha":"e97efef5d3bfb8a64a26d164483680b51364f925","detail":"A revisão do movimento reduzido cobre também a transição da ficha e o botão de vídeo. Chromium local confirmou hover e estados em ambos os temas e preferências. Revisão assistiva humana e publicação permanecem separadas."},
+        {"source":"app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs","sha":"7ae31131cfdd59badffd3cedbb2aca799dd399b6","detail":"O modo de movimento reduzido remove deslocamento e escala de hover, seleção, onda e transição do painel da página inicial. A cor de seleção permanece. O teste em Chromium local passou; a prova hospedada no SHA exato continua pendente."},
+        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e877ac4491e866fb7c02ef528e38ddf8e8812208","detail":"O gate do hero agora exige deslocamento de hover no modo normal e posição estática com movimento reduzido. O gate completo passou em Chromium local, em temas claro e escuro e quatro larguras. A execução hospedada do SHA exato permanece separada."},
+        {"source":"tests/ci/public-navigation-semantic-browser.mjs","sha":"e0921e5e2662841c08f9bacc1071685bc32fc5fb","detail":"Chromium e WebKit locais passaram a navegação pública, movimento reduzido e os cenários de divulgação. O teste verifica a ordem nativa de Tab quando links participam dela; quando a preferência da plataforma os omite, verifica ordem DOM e foco programático. Zoom real Chromium 18/18. Leitor de tela humano e preview do SHA continuam separados."},
+        {
+            "source": "app/styles.css; app/how-it-works/how-it-works.css; tests/ui-theme-contract.cjs",
+            "sha": "42db88b0da710c34c3e4b2048368485c09187e96",
+            "detail": "Os cartões editoriais e interativos agora limitam os seletores aos contêineres reais de cada consumidor. Cache e proveniência das páginas foram atualizados. O contrato de tema e os 13 testes ARC-03C passaram localmente; a validação de outros estados permanece aberta."
+          }
+      ],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
     {
@@ -4323,7 +4385,8 @@
           "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
           "detail": "Os cenários do Viewer passaram no Chromium local e no gate Chromium/WebKit 51020640750. Os fontes relevantes são idênticos aos do head validado. O runtime app/ e netlify/ é idêntico ao deploy de produção READY 6b2a7cf7a50af16654c9764e, commit 109093237ab0e6cb602dcafc700d4c854a65ae0f. A prova não inclui homologação humana de zoom ou tecnologia assistiva."
         }
-      ],
+      ,
+        {"source":"tests/viewer-secondary-header-browser-gate.mjs","sha":"ae3e13a1a03178397ade846079df3f1cafac2af0","detail":"A revisão exata passou localmente no Chromium e WebKit, 20/20 combinações de largura e tema. O gate verificou foco, recuperação após respostas 503, ausência de dados privados e falha fechada de imagem/máscara. A sessão hospedada e a revisão assistiva humana permanecem separadas."}],
       "nextAction": "Preserve o header secundário do Viewer e sua semântica própria. Revalidar quando o consumidor mudar."
     },
     {
@@ -4780,9 +4843,26 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
-          {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/ci/admin-static-copy.test.cjs","sha":"1ff694398bc047c1aba1ad183efe481df821ca68","detail":"Validações locais impeditivas do Admin anunciam alerta assertivo e retornam ao status polido nas mensagens seguintes. Erro visual, regras e permissões permanecem iguais. Testes locais e overlays ARC-13 passaram; revisão assistiva humana segue separada."},
-        {"source": "app/app.js; tests/configurator-copy-contract.test.cjs", "sha": "b62f767696b8a4c31ee3ca88d5b995b6c96f4ea1", "detail": "A revision guard cancels pending Configurator announcements on explicit clear or replacement. Thirteen local contracts and the scoped ARC-13 review pass. Human assistive review remains open."},
-        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1413", "sha": "6dd3d9b9dd5fe4b0c46b44f383cf8b9e32d49c5b", "detail": "Selective Admin feedback promotion passed 15 checks. Public production bundle matched the ready preview bundle byte for byte. Screen-reader approval remains unverified."},
+        {
+          "source": "app/access/access.js; tests/ci/access-confirmation-copy.test.mjs; tests/access-session-browser.cjs",
+          "sha": "0e04b5a6b03a1222e37c74844378e6140e2d68dc",
+          "detail": "O resgate distingue link explicitamente inválido de resultado não confirmado por falha de rede ou serviço. O token é descartado e não há reenvio automático. Testes de contrato e Chromium local passaram."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/ci/admin-static-copy.test.cjs",
+          "sha": "1ff694398bc047c1aba1ad183efe481df821ca68",
+          "detail": "Validações locais impeditivas do Admin anunciam alerta assertivo e retornam ao status polido nas mensagens seguintes. Erro visual, regras e permissões permanecem iguais. Testes locais e overlays ARC-13 passaram; revisão assistiva humana segue separada."
+        },
+        {
+          "source": "app/app.js; tests/configurator-copy-contract.test.cjs",
+          "sha": "b62f767696b8a4c31ee3ca88d5b995b6c96f4ea1",
+          "detail": "A revision guard cancels pending Configurator announcements on explicit clear or replacement. Thirteen local contracts and the scoped ARC-13 review pass. Human assistive review remains open."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1413",
+          "sha": "6dd3d9b9dd5fe4b0c46b44f383cf8b9e32d49c5b",
+          "detail": "Selective Admin feedback promotion passed 15 checks. Public production bundle matched the ready preview bundle byte for byte. Screen-reader approval remains unverified."
+        },
         {
           "source": "app/app.js",
           "sha": "fee7368e68a9ddf6e5725920a515e2466bb436f6",
@@ -4825,27 +4905,27 @@
         {
           "source": "tests/admin-v5-save-browser.cjs; app/admin/admin.js",
           "sha": "2742402a85a6626705a70d81ec816d9d125d7c56",
-          "detail": "Erros de pre\u00e7o agora mant\u00eam descri\u00e7\u00e3o pr\u00f3pria por campo, preservando descri\u00e7\u00f5es existentes e evitando que avisos de rascunho substituam a mensagem associada. Chromium local confirmou erro, aviso independente e recupera\u00e7\u00e3o sem grava\u00e7\u00e3o."
+          "detail": "Erros de preço agora mantêm descrição própria por campo, preservando descrições existentes e evitando que avisos de rascunho substituam a mensagem associada. Chromium local confirmou erro, aviso independente e recuperação sem gravação."
         },
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1286",
           "sha": "10adfbcc4634e8b5abbc1df9fe8b8f901a66deb5",
-          "detail": "Associa\u00e7\u00e3o espec\u00edfica dos erros de pre\u00e7o no Admin publicada e confirmada por leitura dos arquivos p\u00fablicos. A homologa\u00e7\u00e3o assistiva dos demais consumidores permanece aberta."
+          "detail": "Associação específica dos erros de preço no Admin publicada e confirmada por leitura dos arquivos públicos. A homologação assistiva dos demais consumidores permanece aberta."
         },
         {
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "18caa2e8752a0d8f9ca4795325755963c8cd3ed9",
-          "detail": "Publica\u00e7\u00e3o do Admin preserva mensagens distintas para rejei\u00e7\u00e3o, conflito e resultado incerto. Diagn\u00f3sticos do provedor deixam de aparecer no feedback. Chromium sint\u00e9tico confirmou rejei\u00e7\u00e3o, recupera\u00e7\u00e3o e preserva\u00e7\u00e3o do rascunho."
+          "detail": "Publicação do Admin preserva mensagens distintas para rejeição, conflito e resultado incerto. Diagnósticos do provedor deixam de aparecer no feedback. Chromium sintético confirmou rejeição, recuperação e preservação do rascunho."
         },
         {
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "3a249cd4d78c8787fa85c20296f989b2292eed68",
-          "detail": "Falhas de login, recupera\u00e7\u00e3o e atualiza\u00e7\u00e3o de senha usam mensagens locais por finalidade. Chromium sint\u00e9tico confirmou que diagn\u00f3sticos de identidade n\u00e3o s\u00e3o exibidos."
+          "detail": "Falhas de login, recuperação e atualização de senha usam mensagens locais por finalidade. Chromium sintético confirmou que diagnósticos de identidade não são exibidos."
         },
         {
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "ce5ec8c5839ac9b6b7a36142622bda3611063cf6",
-          "detail": "Respostas de publica\u00e7\u00e3o ileg\u00edveis exigem recarga antes de nova tentativa. Login, recupera\u00e7\u00e3o e atualiza\u00e7\u00e3o de senha usam mensagens locais, sem diagn\u00f3stico bruto do provedor."
+          "detail": "Respostas de publicação ilegíveis exigem recarga antes de nova tentativa. Login, recuperação e atualização de senha usam mensagens locais, sem diagnóstico bruto do provedor."
         },
         {
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-handles-persistence-browser.cjs",
@@ -4853,10 +4933,10 @@
           "detail": "Publication and isolated handles persistence display only intentional local errors. Unexpected failures before a write use bounded feedback; failures after a write require readback. Four local contract tests and the synthetic Chromium Admin save and handles recovery flows passed. Other feedback consumers remain under review."
         },
         {
-            "source": "app/access/manage.js; tests/access-session-browser.cjs",
-            "sha": "1eb81f0a",
-            "detail": "Access management validates response receipts and rereads the grant list after uncertain send or revoke outcomes. Local synthetic Chromium keyboard recovery and session tests pass. No live invitations were issued."
-          },
+          "source": "app/access/manage.js; tests/access-session-browser.cjs",
+          "sha": "1eb81f0a",
+          "detail": "Access management validates response receipts and rereads the grant list after uncertain send or revoke outcomes. Local synthetic Chromium keyboard recovery and session tests pass. No live invitations were issued."
+        },
         {
           "source": "Admin hierarchy validation feedback and native V5 browser save",
           "sha": "3691eb72217cbac115a058a40a0c9ee1b1c76853",
@@ -4882,36 +4962,82 @@
           "sha": "03e2d3bc00caae02a187f1044461604d78f565a8",
           "detail": "Access revocation now requires a matching grant ID in the success receipt. Unknown store results fail closed, and mismatched or missing receipts trigger a list refresh without claiming success. Non-Error invitation failures also recover safely. Local synthetic tests passed; disposable PostgreSQL and browser gates remain separate."
         },
-    {
-      "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
-      "sha": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
-      "detail": "Admin validation remains visible synchronously. Repeated announcements use a separate live region after two frames, and superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. Real assistive-technology approval remains unverified."
-    },
-      {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs","sha":"28cde41f66f4ace1334ddc17b4e9abb22ddaad1f","detail":"Repeated blocking alerts preserve alert priority and atomic announcements; ordinary status remains polite and superseded messages cannot return. Ten local feedback contracts passed. Human assistive approval remains open."},{ "source": "tests/ci/access-manager-session.test.mjs", "sha": "71dd9fcc69904cd781852b0ef40e70d2d3363901", "detail": "Access confirmation and management now distinguish blocking or unconfirmed failures with atomic assertive alerts from ordinary polite status. Synthetic contracts cover failure, recovery and confirmed success. Other consumers and real assistive review remain open." }
-      ,
-        {"source":"Product PR #1466; app/access/access.js; app/access/manage.js; app/admin/admin.js","sha":"7c720bdcee4d3c6cd0d27d252272e416c5515485","detail":"Selective promotion published to production deploy 6b30f32b7b55a039d5163121. Access blocking failures use alert and ordinary status restores polite priority. Admin focus and fullscreen fixes were promoted in the same package. Other feedback consumers remain under review."},{"source":"app/core/private-navigation.js; tests/ci/access-surface-boundaries.test.mjs","sha":"45c41c49dc68655c45f75f17537c33843265814d","detail":"Development candidate shares the kitchen navigation label with the published environment catalog and announces failed logout as an alert; retry restores polite status. Synthetic boundary tests pass. Hosted publication and real assistive review remain separate."},
-        {"source": "Product PR #1475; app/core/private-navigation.js; tests/ci/access-surface-boundaries.test.mjs; tests/private-menu-logout-browser.cjs","sha": "02d2c42dedd28ee751de48a87d12a7ecf8da018b","detail": "A main publicou o rótulo compartilhado do ambiente e a recuperação acessível de falha de logout. O deploy de produção 6b31085c4c317fa30c47edf9 está READY no SHA citado. A prova local cobriu navegação privada e nova tentativa. O recorte não homologa os demais consumidores nem a revisão assistiva humana."}
-      ,
-    {
-      "source": "app/viewer/viewer.js; app/viewer/index.html; tests/viewer-base-price-browser-gate.mjs",
-      "sha": "0fde6c3e1b8259552ac92f6b2e8861f589308dec",
-      "detail": "O Viewer preserva a seleção acessível pelo estado dos controles e a legenda visível, removendo o anúncio integral e redundante da ficha. O gate do Viewer verifica a seleção e a ausência de anúncio integral. Revisão assistiva humana permanece pendente."
-    },
-    {
-      "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1490",
-      "sha": "78148483d039085c6703dd1ff123d0f92040acbf",
-      "detail": "A promoção seletiva integrou os nomes acessíveis dos controles iniciais do Admin e removeu o anúncio integral redundante da ficha do Viewer. Head 671f67bd passou os gates técnicos. O deploy publicado permanece no SHA ebeecf1473166dd1c29a57540785cbc2060de2e2; a integração usou skip netlify e não comprova publicação ou leitor de tela. Os demais estados e consumidores permanecem em revisão."
-    },
-    {
-      "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/ci/admin-static-copy.test.cjs",
-      "sha": "c694a888c5b7642b9fa41431e3704cc2907bdabe",
-      "detail": "Os paginadores do Admin preservam os botões e o estado anunciado. Quando o controle focado fica desabilitado no limite, o foco passa à ação disponível. O paginador interno restaura o foco após reconstruir o cartão. Chromium local, contratos estáticos e teste central passaram com dados sintéticos. Revisão humana e publicação seguem separadas."
-    },
-    {
-      "source": "app/app.js; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
-      "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
-      "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
-    },
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
+          "sha": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
+          "detail": "Admin validation remains visible synchronously. Repeated announcements use a separate live region after two frames, and superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. Real assistive-technology approval remains unverified."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs",
+          "sha": "28cde41f66f4ace1334ddc17b4e9abb22ddaad1f",
+          "detail": "Repeated blocking alerts preserve alert priority and atomic announcements; ordinary status remains polite and superseded messages cannot return. Ten local feedback contracts passed. Human assistive approval remains open."
+        },
+        {
+          "source": "tests/ci/access-manager-session.test.mjs",
+          "sha": "71dd9fcc69904cd781852b0ef40e70d2d3363901",
+          "detail": "Access confirmation and management now distinguish blocking or unconfirmed failures with atomic assertive alerts from ordinary polite status. Synthetic contracts cover failure, recovery and confirmed success. Other consumers and real assistive review remain open."
+        },
+        {
+          "source": "Product PR #1466; app/access/access.js; app/access/manage.js; app/admin/admin.js",
+          "sha": "7c720bdcee4d3c6cd0d27d252272e416c5515485",
+          "detail": "Selective promotion published to production deploy 6b30f32b7b55a039d5163121. Access blocking failures use alert and ordinary status restores polite priority. Admin focus and fullscreen fixes were promoted in the same package. Other feedback consumers remain under review."
+        },
+        {
+          "source": "app/core/private-navigation.js; tests/ci/access-surface-boundaries.test.mjs",
+          "sha": "45c41c49dc68655c45f75f17537c33843265814d",
+          "detail": "Development candidate shares the kitchen navigation label with the published environment catalog and announces failed logout as an alert; retry restores polite status. Synthetic boundary tests pass. Hosted publication and real assistive review remain separate."
+        },
+        {
+          "source": "Product PR #1475; app/core/private-navigation.js; tests/ci/access-surface-boundaries.test.mjs; tests/private-menu-logout-browser.cjs",
+          "sha": "02d2c42dedd28ee751de48a87d12a7ecf8da018b",
+          "detail": "A main publicou o rótulo compartilhado do ambiente e a recuperação acessível de falha de logout. O deploy de produção 6b31085c4c317fa30c47edf9 está READY no SHA citado. A prova local cobriu navegação privada e nova tentativa. O recorte não homologa os demais consumidores nem a revisão assistiva humana."
+        },
+        {
+          "source": "app/viewer/viewer.js; app/viewer/index.html; tests/viewer-base-price-browser-gate.mjs",
+          "sha": "0fde6c3e1b8259552ac92f6b2e8861f589308dec",
+          "detail": "O Viewer preserva a seleção acessível pelo estado dos controles e a legenda visível, removendo o anúncio integral e redundante da ficha. O gate do Viewer verifica a seleção e a ausência de anúncio integral. Revisão assistiva humana permanece pendente."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1490",
+          "sha": "78148483d039085c6703dd1ff123d0f92040acbf",
+          "detail": "A promoção seletiva integrou os nomes acessíveis dos controles iniciais do Admin e removeu o anúncio integral redundante da ficha do Viewer. Head 671f67bd passou os gates técnicos. O deploy publicado permanece no SHA ebeecf1473166dd1c29a57540785cbc2060de2e2; a integração usou skip netlify e não comprova publicação ou leitor de tela. Os demais estados e consumidores permanecem em revisão."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/ci/admin-static-copy.test.cjs",
+          "sha": "c694a888c5b7642b9fa41431e3704cc2907bdabe",
+          "detail": "Os paginadores do Admin preservam os botões e o estado anunciado. Quando o controle focado fica desabilitado no limite, o foco passa à ação disponível. O paginador interno restaura o foco após reconstruir o cartão. Chromium local, contratos estáticos e teste central passaram com dados sintéticos. Revisão humana e publicação seguem separadas."
+        },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
+          "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
+          "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
+        },
+        {
+          "source": "tests/ci/public-navigation-semantic-browser.mjs; architecture/pages/root.page.html; architecture/pages/how-it-works.page.html",
+          "sha": "e4f06fcf1a54287ea658a8077f41583bb7df38ad",
+          "detail": "Home announces only the updated feature title, while its selection controls retain pressed state. The How It Works disclosure retains expanded/controls semantics without announcing the entire moved panel. Local Chromium checked selection, keyboard opening/closing and content; real screen-reader review remains pending."
+        },
+        {
+          "source": "app/viewer/viewer.js; app/viewer/viewer.css; tests/viewer-secondary-header-browser-gate.mjs",
+          "sha": "78bc8c52900c26f9bd203d29cde4bc0c60034435",
+          "detail": "O Viewer anuncia o carregamento e oferece tentativa explícita após falha. Cada tentativa consulta novamente a projeção publicada sem fallback estático. O foco retorna ao botão após nova falha e ao título após sucesso. Chromium local validou duas falhas e recuperação com dados sintéticos; WebKit e publicação permanecem separados."
+        },
+        {
+          "source": "tests/viewer-secondary-header-browser-gate.mjs",
+          "sha": "ae3e13a1a03178397ade846079df3f1cafac2af0",
+          "detail": "A revisão exata passou localmente no Chromium e WebKit, 20/20 combinações de largura e tema. O gate verificou foco, recuperação após respostas 503, ausência de dados privados e falha fechada de imagem/máscara. A sessão hospedada e a revisão assistiva humana permanecem separadas."
+        },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs; tools/arc13/scan-js-sinks.mjs",
+          "sha": "df200ee0a2d9fe4047e6072bd2a052684e593143",
+          "detail": "O Configurador oferece nova tentativa apenas para falha de rede, 429 ou 5xx. A área de trabalho permanece bloqueada até validar a publicação; falhas de autorização e dados inválidos continuam fechadas. Chromium local cobriu duas falhas, recuperação e foco. A revisão hospedada e assistiva permanece separada."
+        },
+        {
+          "source": "app/landing/landing.js; tests/home-hero-phone-geometry-browser.cjs; app/core/ui-copy.js",
+          "sha": "06201382877b059bf06f4c57bcf8d93d9aa25b3f",
+          "detail": "A falha de carregamento ou reprodução do vídeo da Home anuncia uma mensagem canônica e restaura o controle de tentativa. O navegador local verificou falha, nova tentativa, callbacks antigos e tela cheia em quatro larguras. A revisão assistiva humana e a publicação permanecem separadas."
+        }
+      ,{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-v5-save-browser.cjs","sha":"59764cd27549236dc4f856ebd5c4a019dd39dc28","detail":"O candidato anuncia falhas bloqueantes de acesso e publicação do Admin como alerta assertivo e retorna a status após confirmação. Testes de contrato cobrem a prioridade; o navegador verifica falha incerta e confirmação no fixture V5. Homologação assistiva humana e publicação permanecem separadas."},{"source":"app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/admin-publication-feedback.test.cjs","sha":"4e6ca21cf2d259196ff4bfbee8d4887ecd1f27e4","detail":"A publicação bloqueada retorna à aba de preços e foca o campo inválido. Renders de outros painéis preservam a entrada inválida e sua descrição até correção. Os testes locais de contrato e os overlays ARC-13 passaram; o cenário de navegador está sujeito ao gate do SHA candidato. Sem publicação ou validação assistiva humana."},{"source":"app/access/manage.js; tests/ci/access-manager-session.test.mjs","sha":"3a5d03fa9af4fd85768f2e5d82be7f6fbc978209","detail":"O feedback de envio permanece vinculado à ação em curso quando a mesma identidade é notificada novamente. Mudança de conta ou papel limpa o formulário e ignora respostas antigas. Testes sintéticos passaram."},
         {
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
           "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
@@ -4922,7 +5048,7 @@
           "sha": "8c905993deb39ba4387169e4be26649ac0f09c9c",
           "detail": "O feedback permanece vinculado \u00e0 a\u00e7\u00e3o em curso para o mesmo usu\u00e1rio. Mudan\u00e7as de conta ou papel limpam o formul\u00e1rio e ignoram respostas antigas."
         }],
-      "nextAction": "Preservar o feedback seletivo do Viewer integrado pela #1490. Revalidar os demais consumidores por finalidade e urgência; revisão assistiva humana permanece separada."
+      "nextAction": "Preservar a distinção entre feedback informativo e erro recuperável no Viewer e Configurador. Revisar os demais consumidores por finalidade; homologação assistiva humana permanece separada."
     },
     {
       "order": 64,
@@ -5275,10 +5401,18 @@
       "sha": "e6e9fe7895c40cca32355fe0e5d9c6a0ad426501",
       "detail": "Local Chromium verified the 256-case glass model and four rendered states with zero automatic images and four opt-in masked images with context. CSS module-number crops now require explicit review. Temporary images were discarded; no visual approval is claimed."
     },
+          {"source":"tests/test_visual_evidence_retention.py","sha":"7475a9c1f646b0d85b6a7a01dd7e2089e1843e31","detail":"O gate diferencial do menu público mantém diagnóstico JSON e falha de regressão, mas grava e envia PNGs somente por solicitação explícita em workflow_dispatch, com retenção de três dias. Cinco testes locais de política passaram; não há aprovação visual implícita."}
+        ,{"source":"tests/ci/visual-review.cjs; tests/flow-layout-browser.cjs; tests/test_visual_evidence_retention.py; flow-layout-browser, keyboard-browser, stone-browser workflows","sha":"4ce475972be5a68aa1cc70c87ea981960d7743f2","detail":"No candidato local, a revisão opcional do fluxo reutiliza a máscara de campos sensíveis. Imagens opcionais dos três workflows expiram em três dias; recibos estruturados mantêm a retenção anterior. Seis testes locais de política passaram. A revisão visual humana permanece separada."},{"source":"tests/admin-hierarchy-browser.cjs; tests/ci/visual-review.cjs; .github/workflows/admin-hierarchy-browser.yml; tests/test_visual_evidence_retention.py","sha":"ea1ce66ae1ca8d48fb8db18caafdfcc57c5cbc4d","detail":"A revisão visual opt-in do Admin usa a captura compartilhada com máscara de campos sensíveis e metadados de contexto. Imagens expiram em três dias; o recibo compacto mantém 14 dias. Testes locais da política e seleção passaram. O gate de navegador permanece separado da aprovação visual."},{"source":"tests/test_visual_evidence_retention.py; .github/workflows/admin-hierarchy-browser.yml","sha":"c919bb4b6d57b52d4a8b3089ea5386dd9a698093","detail":"O gate do Admin passa a reagir a alterações no teste de retenção visual em PR e push. O contrato verifica a política de capturas solicitadas e a retenção limitada; testes locais passaram."},
+        {
+            "source": "tests/mobile-pip-main-browser.cjs; tests/public-pages-smoke.cjs; tests/keyboard-browser.cjs; tests/test_visual_evidence_retention.py",
+            "sha": "fd51886ea8b9c333e5c5bbd6b87bcb506f34d43a",
+            "detail": "Capturas opcionais de mobile e páginas públicas usam o manifesto contextual e a máscara compartilhada; o diagnóstico de teclado também mascara campos sensíveis. Oito testes de retenção passaram localmente. A revisão visual e a validação hospedada permanecem independentes."
+          },
+        {"source":"https://github.com/EAKerber/MobiliPresenter2D/pull/1521","sha":"52140c803ead9a783c285e42f63dae9ff35ff8e3","detail":"A main recebeu a captura contextual de teclado e Admin com máscara de campos sensíveis, opt-in e retenção de três dias para imagens. Os quatro gates de navegador passaram no candidato e após o squash. Chromium local verificou captura ligada e desligada. O runtime do site não mudou; revisão visual e hospedada permanecem independentes."},
         {"source": "tests/test_visual_evidence_retention.py; tests/ci/visual-review.cjs; .github/workflows/admin-hierarchy-browser.yml", "sha": "777ab7a9b8ee14553af475b228dde62ef855e163", "detail": "Capturas opcionais de Admin e mobile usam máscara de campos sensíveis; a captura pública permanece no candidato hospedado. Imagens solicitadas expiram em três dias; relatórios estruturados permanecem separados. Oito testes locais de retenção passaram. A aprovação visual humana permanece independente."},
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52414398585; tests/how-accordion-grid-browser-gate.mjs", "sha": "fd440c5cb628d799ecdd406777d7a644238f83af", "detail": "A captura historica do acordeao usa origem e largura controladas, sem tolerancia de pixels. Oito combinacoes passaram na execucao 52414398585; imagens continuam opt-in. A aprovacao visual humana permanece separada."}
       ],
-      "nextAction": "Apply the policy to remaining visual consumers without reproducible context. Glass and module-number image crops now require explicit review; preserve approved references."
+      "nextAction": "Aplicar a política aos consumidores visuais restantes sem contexto reproduzível. Preservar referências aprovadas e separar revisão visual de execução."
     },
     {
       "order": 71,
@@ -5294,12 +5428,20 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
-        {"source": "app/app.js; tests/configurator-copy-contract.test.cjs", "sha": "b62f767696b8a4c31ee3ca88d5b995b6c96f4ea1", "detail": "A revision guard cancels pending Configurator announcements on explicit clear or replacement. Thirteen local contracts and the scoped ARC-13 review pass. Human assistive review remains open."},
-        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1413", "sha": "6dd3d9b9dd5fe4b0c46b44f383cf8b9e32d49c5b", "detail": "Selective Admin feedback promotion passed 15 checks. Public production bundle matched the ready preview bundle byte for byte. Screen-reader approval remains unverified."},
+        {
+          "source": "app/app.js; tests/configurator-copy-contract.test.cjs",
+          "sha": "b62f767696b8a4c31ee3ca88d5b995b6c96f4ea1",
+          "detail": "A revision guard cancels pending Configurator announcements on explicit clear or replacement. Thirteen local contracts and the scoped ARC-13 review pass. Human assistive review remains open."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1413",
+          "sha": "6dd3d9b9dd5fe4b0c46b44f383cf8b9e32d49c5b",
+          "detail": "Selective Admin feedback promotion passed 15 checks. Public production bundle matched the ready preview bundle byte for byte. Screen-reader approval remains unverified."
+        },
         {
           "source": "tests/admin-v5-save-browser.cjs",
           "sha": "389e49121d1c21391aae941fc96dcd0524448d2d",
-          "detail": "PR #1219: regress\u00e3o Chromium do foco e restaura\u00e7\u00e3o do editor, com dados sint\u00e9ticos. Revis\u00e3o assistiva humana segue separada."
+          "detail": "PR #1219: regressão Chromium do foco e restauração do editor, com dados sintéticos. Revisão assistiva humana segue separada."
         },
         {
           "source": "tests/viewer-secondary-header-browser-gate.mjs; app/viewer/scene-adapters.js",
@@ -5473,22 +5615,22 @@
         {
           "source": "tests/admin-v5-save-browser.cjs",
           "sha": "2742402a85a6626705a70d81ec816d9d125d7c56",
-          "detail": "Chromium local verificou descri\u00e7\u00e3o espec\u00edfica do erro de pre\u00e7o e sua remo\u00e7\u00e3o ap\u00f3s corre\u00e7\u00e3o. A revis\u00e3o com tecnologia assistiva continua separada."
+          "detail": "Chromium local verificou descrição específica do erro de preço e sua remoção após correção. A revisão com tecnologia assistiva continua separada."
         },
         {
           "source": "tests/admin-v5-save-browser.cjs",
           "sha": "18caa2e8752a0d8f9ca4795325755963c8cd3ed9",
-          "detail": "Chromium sint\u00e9tico verificou que a resposta de erro n\u00e3o exp\u00f5e diagn\u00f3stico do provedor, que o resultado incerto orienta a recarga e que o rascunho permanece dispon\u00edvel. Revis\u00e3o com tecnologia assistiva segue separada."
+          "detail": "Chromium sintético verificou que a resposta de erro não expõe diagnóstico do provedor, que o resultado incerto orienta a recarga e que o rascunho permanece disponível. Revisão com tecnologia assistiva segue separada."
         },
         {
           "source": "tests/admin-v5-save-browser.cjs",
           "sha": "3a249cd4d78c8787fa85c20296f989b2292eed68",
-          "detail": "Chromium com identidade sint\u00e9tica verificou mensagens distintas para login, recupera\u00e7\u00e3o e atualiza\u00e7\u00e3o de senha. A revis\u00e3o assistiva real permanece separada."
+          "detail": "Chromium com identidade sintética verificou mensagens distintas para login, recuperação e atualização de senha. A revisão assistiva real permanece separada."
         },
         {
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "ce5ec8c5839ac9b6b7a36142622bda3611063cf6",
-          "detail": "Chromium sint\u00e9tico cobre falhas de identidade e respostas de publica\u00e7\u00e3o ileg\u00edveis, preservando a mensagem acess\u00edvel e impedindo repeti\u00e7\u00e3o autom\u00e1tica. Revis\u00e3o assistiva real segue separada."
+          "detail": "Chromium sintético cobre falhas de identidade e respostas de publicação ilegíveis, preservando a mensagem acessível e impedindo repetição automática. Revisão assistiva real segue separada."
         },
         {
           "source": "app/core/keyboard-shortcuts.js; tests/ci/keyboard-shortcut-lifecycle.test.cjs",
@@ -5505,52 +5647,102 @@
           "sha": "2b01d3c2643ea420290aa0317e090fd7b82a3f07",
           "detail": "Chromium local verificou nas páginas inicial e Como funciona entrada por teclado, botão de saída visível dentro do elemento em tela cheia, estado aria-pressed e sincronização após saída externa. O teste não comprova uso com leitores de tela ou homologação humana."
         },
-      {
-        "source": "app/app.js; tests/configurator-copy-contract.test.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
-        "sha": "f58aadac179332bc6dc700c1153b5b29ccb7f016",
-        "detail": "O Configurador limpa e reemite mensagens repetidas na região viva após dois frames. Uma mensagem mais recente impede a reemissão antiga. Testes de comportamento locais passaram; leitores de tela reais e homologação continuam pendentes."
-      },
-    {
-      "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
-      "sha": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
-      "detail": "Admin validation remains visible synchronously. Repeated announcements use a separate live region after two frames, and superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. Real assistive-technology approval remains unverified."
-    },
-      {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs","sha":"28cde41f66f4ace1334ddc17b4e9abb22ddaad1f","detail":"Local synthetic checks cover repeated alert/status priority and supersession. Real screen-reader review remains unverified."}
-      ,
-        {"source":"Product PR #1466; tests/ci/access-confirmation-copy.test.mjs; app/tools/test-public-video-fullscreen.cjs","sha":"7c720bdcee4d3c6cd0d27d252272e416c5515485","detail":"Exact-head gates cover access alert/status priority, keyboard focus and fullscreen transitions. Real assistive-technology review remains unverified."}
-      ,
-    {
-      "source": "app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs; tests/ui-theme-contract.cjs; app/admin.html",
-      "sha": "4b9ba6390c824172db3fd6fd7e3d7c792caa28aa",
-      "detail": "O candidato alinha o nome acessível ao rótulo visível das caixas de visibilidade inicial do Configurador e Viewer e de atividade dos serviços. O navegador local sintético e o contrato de tema passaram. A revisão humana com leitor de tela e a publicação ainda não foram demonstradas."
-    },
-    {
-      "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1490",
-      "sha": "78148483d039085c6703dd1ff123d0f92040acbf",
-      "detail": "A promoção seletiva integrou os nomes acessíveis dos controles iniciais do Admin e removeu o anúncio integral redundante da ficha do Viewer. Head 671f67bd passou os gates técnicos. O deploy publicado permanece no SHA ebeecf1473166dd1c29a57540785cbc2060de2e2; a integração usou skip netlify e não comprova publicação ou leitor de tela. Os demais estados e consumidores permanecem em revisão."
-    },
-    {
-      "source": "app/styles.css; tests/mobile-pip-main-browser.cjs",
-      "sha": "2e2bbc70f333e890f6b6b24340a867a9a41ffbf1",
-      "detail": "O Configurador removia a duração das transições, mas ainda deslocava botões, amostras e setas no hover com movimento reduzido. A regra contextual agora preserva a posição nesses controles; o Chromium local verificou a seta com e sem a preferência, mantendo o comportamento normal. As demais famílias continuam abertas."
-    },
-    {
-      "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1504",
-      "sha": "7719b8a4f65b7dbb4b7cf97e1ff3bbbac3729169",
-      "detail": "A promoção seletiva levou à main a correção de movimento reduzido dos controles do Configurador, com o teste de navegador correspondente. Os gates do head b84d8911 passaram. O merge usou skip netlify; a publicação permanece separada e a validação assistiva humana continua pendente."
-    },
-    {
-      "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/ci/admin-static-copy.test.cjs",
-      "sha": "c694a888c5b7642b9fa41431e3704cc2907bdabe",
-      "detail": "Os paginadores do Admin preservam os botões e o estado anunciado. Quando o controle focado fica desabilitado no limite, o foco passa à ação disponível. O paginador interno restaura o foco após reconstruir o cartão. Chromium local, contratos estáticos e teste central passaram com dados sintéticos. Revisão humana e publicação seguem separadas."
-    },
-    {
-      "source": "app/app.js; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
-      "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
-      "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
-    },
-        {"source":"app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs","sha":"80d2d3c7805896e56c5d3155d3e0acdc8b5be964","detail":"No estado de movimento reduzido, o botão do hero e os controles de ambientes preservam posição e seleção. Chromium local validou hover, seleção e ciclo da página; o movimento normal permanece. Revisão assistiva humana e publicação seguem separadas."},
-        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."},
+        {
+          "source": "app/app.js; tests/configurator-copy-contract.test.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
+          "sha": "f58aadac179332bc6dc700c1153b5b29ccb7f016",
+          "detail": "O Configurador limpa e reemite mensagens repetidas na região viva após dois frames. Uma mensagem mais recente impede a reemissão antiga. Testes de comportamento locais passaram; leitores de tela reais e homologação continuam pendentes."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
+          "sha": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
+          "detail": "Admin validation remains visible synchronously. Repeated announcements use a separate live region after two frames, and superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. Real assistive-technology approval remains unverified."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs",
+          "sha": "28cde41f66f4ace1334ddc17b4e9abb22ddaad1f",
+          "detail": "Local synthetic checks cover repeated alert/status priority and supersession. Real screen-reader review remains unverified."
+        },
+        {
+          "source": "Product PR #1466; tests/ci/access-confirmation-copy.test.mjs; app/tools/test-public-video-fullscreen.cjs",
+          "sha": "7c720bdcee4d3c6cd0d27d252272e416c5515485",
+          "detail": "Exact-head gates cover access alert/status priority, keyboard focus and fullscreen transitions. Real assistive-technology review remains unverified."
+        },
+        {
+          "source": "app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs; tests/ui-theme-contract.cjs; app/admin.html",
+          "sha": "4b9ba6390c824172db3fd6fd7e3d7c792caa28aa",
+          "detail": "O candidato alinha o nome acessível ao rótulo visível das caixas de visibilidade inicial do Configurador e Viewer e de atividade dos serviços. O navegador local sintético e o contrato de tema passaram. A revisão humana com leitor de tela e a publicação ainda não foram demonstradas."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1490",
+          "sha": "78148483d039085c6703dd1ff123d0f92040acbf",
+          "detail": "A promoção seletiva integrou os nomes acessíveis dos controles iniciais do Admin e removeu o anúncio integral redundante da ficha do Viewer. Head 671f67bd passou os gates técnicos. O deploy publicado permanece no SHA ebeecf1473166dd1c29a57540785cbc2060de2e2; a integração usou skip netlify e não comprova publicação ou leitor de tela. Os demais estados e consumidores permanecem em revisão."
+        },
+        {
+          "source": "app/styles.css; tests/mobile-pip-main-browser.cjs",
+          "sha": "2e2bbc70f333e890f6b6b24340a867a9a41ffbf1",
+          "detail": "O Configurador removia a duração das transições, mas ainda deslocava botões, amostras e setas no hover com movimento reduzido. A regra contextual agora preserva a posição nesses controles; o Chromium local verificou a seta com e sem a preferência, mantendo o comportamento normal. As demais famílias continuam abertas."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1504",
+          "sha": "7719b8a4f65b7dbb4b7cf97e1ff3bbbac3729169",
+          "detail": "A promoção seletiva levou à main a correção de movimento reduzido dos controles do Configurador, com o teste de navegador correspondente. Os gates do head b84d8911 passaram. O merge usou skip netlify; a publicação permanece separada e a validação assistiva humana continua pendente."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/ci/admin-static-copy.test.cjs",
+          "sha": "c694a888c5b7642b9fa41431e3704cc2907bdabe",
+          "detail": "Os paginadores do Admin preservam os botões e o estado anunciado. Quando o controle focado fica desabilitado no limite, o foco passa à ação disponível. O paginador interno restaura o foco após reconstruir o cartão. Chromium local, contratos estáticos e teste central passaram com dados sintéticos. Revisão humana e publicação seguem separadas."
+        },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
+          "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
+          "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
+        },
+        {
+          "source": "app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "80d2d3c7805896e56c5d3155d3e0acdc8b5be964",
+          "detail": "No estado de movimento reduzido, o botão do hero e os controles de ambientes preservam posição e seleção. Chromium local validou hover, seleção e ciclo da página; o movimento normal permanece. Revisão assistiva humana e publicação seguem separadas."
+        },
+        {
+          "source": "tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "e745a0e95aa8a5f269bb44ff793465867b25bf39",
+          "detail": "O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."
+        },
+        {
+          "source": "app/landing/landing.css; tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "e97efef5d3bfb8a64a26d164483680b51364f925",
+          "detail": "A revisão do movimento reduzido cobre também a transição da ficha e o botão de vídeo. Chromium local confirmou hover e estados em ambos os temas e preferências. Revisão assistiva humana e publicação permanecem separadas."
+        },
+        {
+          "source": "tests/ci/public-navigation-semantic-browser.mjs; architecture/pages/root.page.html; architecture/pages/how-it-works.page.html",
+          "sha": "e4f06fcf1a54287ea658a8077f41583bb7df38ad",
+          "detail": "Home announces only the updated feature title, while its selection controls retain pressed state. The How It Works disclosure retains expanded/controls semantics without announcing the entire moved panel. Local Chromium checked selection, keyboard opening/closing and content; real screen-reader review remains pending."
+        },
+        {
+          "source": "app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "7ae31131cfdd59badffd3cedbb2aca799dd399b6",
+          "detail": "O modo de movimento reduzido remove deslocamento e escala de hover, seleção, onda e transição do painel da página inicial. A cor de seleção permanece. O teste em Chromium local passou; a prova hospedada no SHA exato continua pendente."
+        },
+        {
+          "source": "tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "e877ac4491e866fb7c02ef528e38ddf8e8812208",
+          "detail": "O gate do hero agora exige deslocamento de hover no modo normal e posição estática com movimento reduzido. O gate completo passou em Chromium local, em temas claro e escuro e quatro larguras. A execução hospedada do SHA exato permanece separada."
+        },
+        {
+          "source": "tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "e0921e5e2662841c08f9bacc1071685bc32fc5fb",
+          "detail": "Chromium e WebKit locais passaram a navegação pública, movimento reduzido e os cenários de divulgação. O teste verifica a ordem nativa de Tab quando links participam dela; quando a preferência da plataforma os omite, verifica ordem DOM e foco programático. Zoom real Chromium 18/18. Leitor de tela humano e preview do SHA continuam separados."
+        },
+        {
+          "source": "tests/viewer-secondary-header-browser-gate.mjs",
+          "sha": "ae3e13a1a03178397ade846079df3f1cafac2af0",
+          "detail": "A revisão exata passou localmente no Chromium e WebKit, 20/20 combinações de largura e tema. O gate verificou foco, recuperação após respostas 503, ausência de dados privados e falha fechada de imagem/máscara. A sessão hospedada e a revisão assistiva humana permanecem separadas."
+        }
+      ,{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-v5-save-browser.cjs","sha":"59764cd27549236dc4f856ebd5c4a019dd39dc28","detail":"O candidato anuncia falhas bloqueantes de acesso e publicação do Admin como alerta assertivo e retorna a status após confirmação. Testes de contrato cobrem a prioridade; o navegador verifica falha incerta e confirmação no fixture V5. Homologação assistiva humana e publicação permanecem separadas."},{"source":"app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/admin-publication-feedback.test.cjs","sha":"4e6ca21cf2d259196ff4bfbee8d4887ecd1f27e4","detail":"A publicação bloqueada retorna à aba de preços e foca o campo inválido. Renders de outros painéis preservam a entrada inválida e sua descrição até correção. Os testes locais de contrato e os overlays ARC-13 passaram; o cenário de navegador está sujeito ao gate do SHA candidato. Sem publicação ou validação assistiva humana."},{"source":"app/access/manage.js; tests/ci/access-manager-session.test.mjs","sha":"3a5d03fa9af4fd85768f2e5d82be7f6fbc978209","detail":"Testes de sessão verificam que a troca de conta ou papel remove dados e respostas antigos e que a restauração exige nova consulta. A revisão assistiva humana e a publicação seguem separadas."},
+        {
+            "source": "app/styles.css; app/viewer/viewer.css; tests/ui-theme-browser.cjs",
+            "sha": "59d609b61722b1662ccd482cbde41f12346d5771",
+            "detail": "O foco dos módulos na cena permanece dentro dos limites recortados do Configurador e Viewer, com contraste local preservado. Chromium verificou geometria de teclado nos dois temas e em cores forçadas. Homologação assistiva humana e publicação continuam separadas."
+          },
         {
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
           "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
@@ -5685,8 +5877,9 @@
           "source": "Product #1112 and #1087; V5 save and endpoint behavioral tests",
           "sha": "49103e7bf97f7f21ed577c16144a1f9807ecb765",
           "detail": "CAS, revisão e readback são verificados no código integrado em main e development. Conflitos e releituras não verificadas não são sucesso. Os testes simulam o provedor e não certificam atomicidade real."
-        },
-        {"source":"tests/viewer-price-v5-save.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml","sha":"a362d0f8ab99b8d8881a45677ae89b1cd8691231","detail":"Duas operações V5 simultâneas leem a mesma revisão em um armazenamento sintético com compare-and-set. Uma grava; a outra recebe conflito. Resposta perdida não causa repetição e conteúdo divergente com ETag igual falha no readback. Oito testes locais passaram. A atomicidade do provedor Netlify continua desconhecida."},
+        }
+      ,{"source":"tests/viewer-price-v5-save.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml","sha":"ae3c81c2a1a897802f33276c98d1e5c5265b3048","detail":"Duas operações V5 simultâneas leem a mesma revisão em um armazenamento sintético com compare-and-set. Uma grava; a outra recebe conflito. Resposta perdida não causa repetição e conteúdo divergente com ETag igual falha no readback. Oito testes locais passaram. A atomicidade do provedor Netlify continua desconhecida."},{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs","sha":"156e876a259ac65e9c6a9fd312a2756f9355ebea","detail":"Na alteração proposta, a publicação legada exige resposta e releitura independente sem cache iguais ao documento esperado antes de anunciar sucesso. Testes locais cobrem sucesso, divergência e falhas de transporte; o provedor hospedado permanece separado."},
+        {"source":"https://github.com/EAKerber/MobiliPresenter2D/pull/1522","sha":"de8c8a22231a52bc1fc4a89ea8245d1d818f7d66","detail":"O recorte V5 de concorrência e readback foi integrado em development pela #1522. O gate de preço executou os oito testes V5 e o navegador entre engines; o plano de impacto também passou. A simulação usa compare-and-set sintético e não comprova atomicidade do provedor hospedado."},
         {
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
           "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
@@ -5789,8 +5982,9 @@
           "source": "Product #1112 development and #1113 main; V5 preflight trigger contracts",
           "sha": "c1e6c1f7f88dec55085bfae0443495fee11b9f46",
           "detail": "O digest V5 aciona os gates de configuração e Viewer em PR e push nos dois destinos. Matriz de leitura, save condicional e segurança passaram; o endpoint isolado também aciona seu gate. Simulações não certificam o provedor hospedado."
-        },
-        {"source":"tests/viewer-price-v5-save.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml","sha":"a362d0f8ab99b8d8881a45677ae89b1cd8691231","detail":"Duas operações V5 simultâneas leem a mesma revisão em um armazenamento sintético com compare-and-set. Uma grava; a outra recebe conflito. Resposta perdida não causa repetição e conteúdo divergente com ETag igual falha no readback. Oito testes locais passaram. A atomicidade do provedor Netlify continua desconhecida."},
+        }
+      ,{"source":"tests/viewer-price-v5-save.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml","sha":"ae3c81c2a1a897802f33276c98d1e5c5265b3048","detail":"Duas operações V5 simultâneas leem a mesma revisão em um armazenamento sintético com compare-and-set. Uma grava; a outra recebe conflito. Resposta perdida não causa repetição e conteúdo divergente com ETag igual falha no readback. Oito testes locais passaram. A atomicidade do provedor Netlify continua desconhecida."},{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs","sha":"156e876a259ac65e9c6a9fd312a2756f9355ebea","detail":"Na alteração proposta, a publicação legada exige resposta e releitura independente sem cache iguais ao documento esperado antes de anunciar sucesso. Testes locais cobrem sucesso, divergência e falhas de transporte; o provedor hospedado permanece separado."},
+        {"source":"https://github.com/EAKerber/MobiliPresenter2D/pull/1522","sha":"de8c8a22231a52bc1fc4a89ea8245d1d818f7d66","detail":"O recorte V5 de concorrência e readback foi integrado em development pela #1522. O gate de preço executou os oito testes V5 e o navegador entre engines; o plano de impacto também passou. A simulação usa compare-and-set sintético e não comprova atomicidade do provedor hospedado."},
         {
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
           "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
@@ -6593,7 +6787,8 @@
           "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
           "detail": "Os testes do adapter, projeção pública e endpoint confirmam allowlist, estados inválidos e ausência de regras privadas. A projeção e o Viewer não ampliam a superfície pública. PR #1260 integrou a prova de autoridade sem alterar runtime. O deploy de produção 6b2a7cf7a50af16654c9764e ficou READY em 109093237ab0e6cb602dcafc700d4c854a65ae0f. app/ e netlify/ têm os mesmos blobs na main de #1260."
         }
-      ],
+      ,
+        {"source":"tests/viewer-secondary-header-browser-gate.mjs","sha":"ae3e13a1a03178397ade846079df3f1cafac2af0","detail":"A revisão exata passou localmente no Chromium e WebKit, 20/20 combinações de largura e tema. O gate verificou foco, recuperação após respostas 503, ausência de dados privados e falha fechada de imagem/máscara. A sessão hospedada e a revisão assistiva humana permanecem separadas."}],
       "nextAction": "Preserve o Viewer restrito ao DTO público válido e os gates de projeção. Revalidar quando o consumidor ou endpoint mudar."
     },
     {
@@ -8058,6 +8253,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/access/access.js; tests/ci/access-confirmation-copy.test.mjs; tests/access-session-browser.cjs",
+          "sha": "0e04b5a6b03a1222e37c74844378e6140e2d68dc",
+          "detail": "A confirmação de acesso usa mensagens fixas do catálogo para os resultados confirmado, inválido e não confirmado. O manifesto de páginas e as ocorrências revisadas foram sincronizados e validados."
+        },
+        {
           "source": "app/landing/data.js",
           "sha": "8b5304f5916adbdb7e579bbbc0e391d16404ead6",
           "detail": "PR #1220: ambientes e benef\u00edcios da p\u00e1gina inicial consomem o cat\u00e1logo; paridade dos dados e testes de consumidores passaram."
@@ -8246,12 +8446,28 @@
       "sha": "f84dd233065f3fea3f75f771e84ec54aaeba430a",
       "detail": "Os dois vínculos aria-describedby dos paginadores foram revisados como referências de elementos. O contrato de cobertura do inventário e os vínculos de falha do Admin passaram localmente."
     },
+    {
+      "source": "app/viewer/viewer.js; app/viewer/viewer.css; tests/viewer-secondary-header-browser-gate.mjs",
+      "sha": "78bc8c52900c26f9bd203d29cde4bc0c60034435",
+      "detail": "O Viewer anuncia o carregamento e oferece tentativa explícita após falha. Cada tentativa consulta novamente a projeção publicada sem fallback estático. O foco retorna ao botão após nova falha e ao título após sucesso. Chromium local validou duas falhas e recuperação com dados sintéticos; WebKit e publicação permanecem separados."
+    },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs; tools/arc13/scan-js-sinks.mjs",
+          "sha": "df200ee0a2d9fe4047e6072bd2a052684e593143",
+          "detail": "O Configurador oferece nova tentativa apenas para falha de rede, 429 ou 5xx. A área de trabalho permanece bloqueada até validar a publicação; falhas de autorização e dados inválidos continuam fechadas. Chromium local cobriu duas falhas, recuperação e foco. A revisão hospedada e assistiva permanece separada."
+        },
+        {
+          "source": "app/landing/landing.js; tests/home-hero-phone-geometry-browser.cjs; app/core/ui-copy.js",
+          "sha": "06201382877b059bf06f4c57bcf8d93d9aa25b3f",
+          "detail": "A falha de carregamento ou reprodução do vídeo da Home anuncia uma mensagem canônica e restaura o controle de tentativa. O navegador local verificou falha, nova tentativa, callbacks antigos e tela cheia em quatro larguras. A revisão assistiva humana e a publicação permanecem separadas."
+        }
+      ,{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-v5-save-browser.cjs","sha":"59764cd27549236dc4f856ebd5c4a019dd39dc28","detail":"O candidato anuncia falhas bloqueantes de acesso e publicação do Admin como alerta assertivo e retorna a status após confirmação. Testes de contrato cobrem a prioridade; o navegador verifica falha incerta e confirmação no fixture V5. Homologação assistiva humana e publicação permanecem separadas."},
         {
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
           "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
           "detail": "Mensagens de publica\u00e7\u00e3o usam o cat\u00e1logo de interface e distinguem falha bloqueante de status. Contratos e navegador sint\u00e9tico passaram; publica\u00e7\u00e3o hospedada permanece separada."
         }],
-      "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
+      "nextAction": "Preservar os contratos canônicos do Viewer, incluindo recuperação de publicação. Revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
     {
       "order": 106,
@@ -8768,6 +8984,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/access/access.js; tests/ci/access-confirmation-copy.test.mjs; tests/access-session-browser.cjs",
+          "sha": "0e04b5a6b03a1222e37c74844378e6140e2d68dc",
+          "detail": "Os testes de localização e do navegador cobrem link inválido, serviço indisponível e falha de rede, com alerta acessível e sem reenvio do token. A revisão humana continua separada."
+        },
           {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/ci/admin-static-copy.test.cjs","sha":"1ff694398bc047c1aba1ad183efe481df821ca68","detail":"Validações locais impeditivas do Admin anunciam alerta assertivo e retornam ao status polido nas mensagens seguintes. Erro visual, regras e permissões permanecem iguais. Testes locais e overlays ARC-13 passaram; revisão assistiva humana segue separada."},
           {"source":"app/admin.html; tests/ci/admin-static-copy.test.cjs; app/tools/test-core.js","sha":"5a2a51b85dd42d669b0e1b91c6b1657aef622cd2","detail":"O Admin invalida o cache do catálogo junto ao bundle de preços, evitando que o fallback de base novo dependa de um catálogo antigo. Contrato local de revisão e ordem passou. Sem homologação hospedada ou mudança de estado global."},
         {"source": "app/admin/admin.js; tests/ci/admin-static-copy.test.cjs; tests/arc13-residual-consumers.test.cjs", "sha": "d6f56473f58df934c399628ef21e5575e16e7a6c", "detail": "Os testes do Admin verificam rótulos conhecidos e desconhecidos sem interpretar propriedades herdadas; os 18 contratos locais e a cobertura dos overlays ARC-13 passaram. A validação hospedada permanece separada."},
@@ -8944,6 +9165,22 @@
       "sha": "f84dd233065f3fea3f75f771e84ec54aaeba430a",
       "detail": "Os dois vínculos aria-describedby dos paginadores foram revisados como referências de elementos. O contrato de cobertura do inventário e os vínculos de falha do Admin passaram localmente."
     },
+    {
+      "source": "app/viewer/viewer.js; app/viewer/viewer.css; tests/viewer-secondary-header-browser-gate.mjs",
+      "sha": "78bc8c52900c26f9bd203d29cde4bc0c60034435",
+      "detail": "O Viewer anuncia o carregamento e oferece tentativa explícita após falha. Cada tentativa consulta novamente a projeção publicada sem fallback estático. O foco retorna ao botão após nova falha e ao título após sucesso. Chromium local validou duas falhas e recuperação com dados sintéticos; WebKit e publicação permanecem separados."
+    },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs; tools/arc13/scan-js-sinks.mjs",
+          "sha": "df200ee0a2d9fe4047e6072bd2a052684e593143",
+          "detail": "O Configurador oferece nova tentativa apenas para falha de rede, 429 ou 5xx. A área de trabalho permanece bloqueada até validar a publicação; falhas de autorização e dados inválidos continuam fechadas. Chromium local cobriu duas falhas, recuperação e foco. A revisão hospedada e assistiva permanece separada."
+        },
+        {
+          "source": "app/landing/landing.js; tests/home-hero-phone-geometry-browser.cjs; app/core/ui-copy.js",
+          "sha": "06201382877b059bf06f4c57bcf8d93d9aa25b3f",
+          "detail": "A falha de carregamento ou reprodução do vídeo da Home anuncia uma mensagem canônica e restaura o controle de tentativa. O navegador local verificou falha, nova tentativa, callbacks antigos e tela cheia em quatro larguras. A revisão assistiva humana e a publicação permanecem separadas."
+        }
+      ,{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-v5-save-browser.cjs","sha":"59764cd27549236dc4f856ebd5c4a019dd39dc28","detail":"O candidato anuncia falhas bloqueantes de acesso e publicação do Admin como alerta assertivo e retorna a status após confirmação. Testes de contrato cobrem a prioridade; o navegador verifica falha incerta e confirmação no fixture V5. Homologação assistiva humana e publicação permanecem separadas."},{"source":"app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs","sha":"3a5d03fa9af4fd85768f2e5d82be7f6fbc978209","detail":"A correção de sessão preservou as ocorrências revisadas do catálogo de acessos. A chave de cache do bundle foi atualizada; validação ARC-13 e testes de estado passaram localmente."},
         {
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
           "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
@@ -8954,7 +9191,7 @@
           "sha": "8c905993deb39ba4387169e4be26649ac0f09c9c",
           "detail": "A chave de cache do gerenciador de acesso foi atualizada. A valida\u00e7\u00e3o ARC-13 preserva o texto revisado da p\u00e1gina."
         }],
-      "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
+      "nextAction": "Preservar os contratos de localização e o fluxo de recuperação do Viewer. Revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
     {
       "order": 108,
@@ -9280,7 +9517,12 @@
           "sha": "f103f2edf538a67f635bc40d99c10084f5e8e95c",
           "detail": "PR #914 exact head ae322f26d4e75ed1e56016078339ab1a6a689a89 has the same tree as development integration f103f2edf538a67f635bc40d99c10084f5e8e95c, whose parent was exact development base 5fa10efdd756d5e611473327cf59142782adf007. Current asset gates and pinned historical replay passed in run 47907699359; test-impact plan and generated inventory passed in run 47907699310. Replay passed 10/10 with immutable source d324eb0 and candidate-only builder/test overlays. The package is integrated into development; no Deploy Preview or main/Production mutation. Candidate assets remain REVIEW/PENDING; report/config provenance mismatch unresolved; semanticApproval=PENDING; runtimeInstalled=false. No asset approval or publication."
         },{"source":"Product PR #1470; current-asset-gates and historical-stone-replay, run 52106349762","sha":"b46987aa89a4975ea515e0a9b0674b436d2a5f5f","detail":"The merged main tree equals exact PR head 6a7ef67f315165251244cc5fcbde3e937993422d (tree 39c2925d56e480fcf98a59f2791dbef9d269238d). Current asset gates and immutable d324eb0 historical replay passed independently. Observed job elapsed times 45 s current and 17 s replay; no comparable baseline or savings claim. Runtime assets unchanged; semanticReview remains PENDING and runtimeInstalled=false for review candidates."},{"source":"Product PR #1469; current-asset-gates and historical-stone-replay, run 52105216247","sha":"72898da77cc9531956875fea7ce9215e498b383e","detail":"Development integration tree matches exact head c732dd4d57d18c0169396a1f982b899410553780 (tree abd185cc7c0f628c64fc34a74dbbe10200638fa3). Current asset and historical replay gates passed; observed job elapsed 47 s and 22 s respectively. Historical report/config provenance mismatch remains a review concern and is not visual approval."}
-      ],
+      ,
+        {
+          "source": "app/tools/validate-assets.py; app/tools/validate-r5a-pixelperfect.py; app/tools/test-core.js; tests/ui-theme-contract.cjs",
+          "sha": "528a2a3ffba0b1e8fcb3eb8a20e92dce084f791c",
+          "detail": "Validação local do candidato 528a2a3f em cópia isolada com os assets rastreados. test-core, contrato de tema e páginas passaram. Com Pillow 12.3.0, validate-assets aprovou 32 assets sem diferenças de pixels e validate-r5a-pixelperfect aprovou os gates de reconstrução e máscaras. Os scripts de imagem foram executados diretamente porque python3 não está disponível no shell Windows. Não comprova homologação visual humana nem replay histórico adicional."
+        }],
       "nextAction": "DoD met for current-asset protection and immutable historical replay in development and main. Keep review candidates pending; semantic approval and runtime installation remain outside this closure."
     },
     {
@@ -9390,7 +9632,8 @@
           "sha": "0a47b9dd980793f4ce2ccf7137d9adab77b34168",
           "detail": "A regress\u00e3o de m\u00e1scaras compartilhadas tamb\u00e9m seleciona os contratos reais de cena e Viewer. 49 testes do seletor passaram localmente, incluindo a correspond\u00eancia com o workflow execut\u00e1vel."
         }
-      ],
+      ,
+        {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/workflow-inventory.test.mjs","sha":"9c3dc1d786111a0357d8ba694947d4dbb4797beb","detail":"O inventário continua executado e validado. PRs sem mudanças em CI registram o digest no log; integrações, falhas e mudanças de CI preservam o JSON completo por 3 dias. 72 testes e quatro cenários do shell passaram localmente. A economia futura ainda não foi medida."}],
       "nextAction": "Preservar a seleção consultiva de development, os gatilhos obrigatórios e o fallback conservador para caminhos desconhecidos. A seleção não modifica os gates de main."
     },
     {
@@ -9432,7 +9675,8 @@
           "sha": "e9a295a23830a480afc6d5eee285e54db0d1a6ac",
           "detail": "Development integration: three PR browser gates passed and the development-only CP-PUBLIC browser job also passed after merge (run 50016711421). Compared with #967, setup durations for stone/summary/mobile were approximately 21.1/15.5/18.1s versus 18.0/22.2/20.6s. Single-run measurements vary; no wall-clock guarantee. The full Chromium download was removed, while system dependencies and separate checks remain."
         }
-      ],
+      ,
+        {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/workflow-inventory.test.mjs","sha":"9c3dc1d786111a0357d8ba694947d4dbb4797beb","detail":"O inventário continua executado e validado. PRs sem mudanças em CI registram o digest no log; integrações, falhas e mudanças de CI preservam o JSON completo por 3 dias. 72 testes e quatro cenários do shell passaram localmente. A economia futura ainda não foi medida."}],
       "nextAction": "Retain the shared setup and independent checks. Measure future runs before claiming stable wall-clock savings."
     },
     {
@@ -9563,7 +9807,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "partial",
+      "approvalPublication": "done",
       "evidence": [
         {"source":"Netlify production 6b30775c01b45cc4c2b4731b; Product main #1426; GitHub live refs and public readback","sha":"9c6ee49be4956793c35f4f011bf0c119c022c365","detail":"Main integrated #1426 at 9c6ee49; production READY remains commit 103bae868b22ffc87cd4b93b7ad294d9555cc360, deploy 6b30775c01b45cc4c2b4731b. Git comparison found no differences in app, netlify, scripts, architecture/pages or netlify.toml between these commits. Public home, how-it-works, ui-theme.css and ui-copy.js returned 200 and matched main bytes; public modules returned 0.1 with 7 modules. No protected journey or new deployment is claimed. Open PR readback was empty in both repositories. Remaining ID-specific approvals and hosted validation remain separate."},
         {"source":"Product PRs #1342–#1344; GitHub Actions and Netlify","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Exact candidate, base, applicable local/CI gates, preview and squash were checked per package. Production at this SHA includes both keyboard and summary; #1343's skipped deployment was explicitly resolved. Other hosted and human approvals remain separate."},
@@ -9653,8 +9897,15 @@
         "sha": "bcf01bf96c1de801a9cb7e3f8a6f0f0f8d8b4636",
         "detail": "PR #1406 development squash 2d889a07 passed six applicable checks and skipped Supabase Preview. Selective main candidate #1407 head a2be4e6cede7e8734e495d6679ff9be8320db861 passed three applicable checks and skipped Supabase Preview. Main production deploy READY at this merge SHA, 17 seconds. No real email was sent and no separate preview was built."
       }
+      ,
+          {"source":"tests/ci/resolve-exact-netlify-preview.test.mjs","sha":"e1cd8b75cfaab82e5046ddf71a95d87c964070aa","detail":"O gate hospedado de roteamento resolve o deploy imutável ligado ao SHA e à base exatos. Testes sintéticos cobrem main/development, base ou head divergente, falha e ausência de preview. Sem prova hospedada nova ou publicação."},
+        {
+          "source": "https://app.netlify.com/projects/mobilipresenter2d/deploys/6b30660f72e49eae43395e84",
+          "sha": "bcf01bf96c1de801a9cb7e3f8a6f0f0f8d8b4636",
+          "detail": "Readback de 28/12 confirmou PR #1405 integrada em 077741d9 e deploy de produção 6b3062ef READY no mesmo SHA; PR #1407 integrada em bcf01bf9 e deploy 6b30660f READY no mesmo SHA. Os dois exemplos comprovam o registro separado de integração e publicação do contrato TST-025. Não atribuem publicação ao candidato atual nem homologação a outros fluxos."
+        }
       ],
-      "nextAction": "Continuar verificando integra\u00e7\u00e3o e publica\u00e7\u00e3o por pacote, com motivos de verifica\u00e7\u00f5es n\u00e3o aplic\u00e1veis."
+      "nextAction": "Contrato concluído com readback de releases reais. Para cada novo pacote, registrar separadamente gates, integração e publicação quando aplicável, preservando as exceções de preview."
     },
     {
       "order": 116,
@@ -10096,7 +10347,9 @@
         },
         {"source":"Product PR #1380; cleanup run 52002473478","sha":"fd7677d86efe80663d84d05bda81062d7fba87ba","detail":"The hygiene parity package passed its gates and was integrated at 410df86e. Automatic cleanup returned DELETED with exact tree identity and readback PASS for its own head. PR #1381 adds the scoped mobile browser proof on main."},
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52111973024; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52110523325","sha": "23c600f0a119123dc4fb771737a02dac2a8988ec","detail": "Os recibos pós-merge de #1476 e #1475 registram DELETED e readback PASS após SQUASH_TREE_IDENTICAL, sem drift de outras refs. A inicialização funcionou nesses dois eventos; não implica elegibilidade das demais branches."},
-        {"source": "GitHub Actions run 52119377494; artifact m2d-merged-pr-head-cleanup-52119377494","sha": "1dc4483a087210976fa9502cfe2670af50d5e7fc","detail": "O recibo da #1482 confirmou head exato, árvores idênticas ao squash em development, exclusão da própria branch e readback PASS. Não houve drift de outras refs."},
+        {"source": "GitHub Actions run 52119377494; artifact m2d-merged-pr-head-cleanup-52119377494","sha": "1dc4483a087210976fa9502cfe2670af50d5e7fc","detail": "O recibo da #1482 confirmou head exato, árvores idênticas ao squash em development, exclusão da própria branch e readback PASS. Não houve drift de outras refs."}
+      ,{"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50831352013; tools/branch_hygiene_consumption.py; tools/branch_hygiene_merged_pr_cleanup.py","sha":"14babb526ba83a9151de40baf2127aa89c5b9628","detail":"O log histórico confirma exclusão e readback antes da falha do marcador final applied. O stderr do push não foi registrado; a causa original permanece desconhecida. O candidato registra apenas categorias seguras de falha e preserva DELETED_RECEIPT_PENDING. 113 testes locais de higiene passaram em repositórios temporários; nenhuma referência real foi removida neste trabalho."},
+        {"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52227520800","sha":"52140c803ead9a783c285e42f63dae9ff35ff8e3","detail":"A higiene pós-merge da #1521 verificou o head exato 9bb0ac295fbe4bc39d16efa70359271000aab688, removeu somente sua branch e retornou DELETED, readback PASS e unrelatedRefDrift=false. A falha histórica do marcador continua sem causa comprovada; as demais refs não foram removidas."},
         {
           "source": "tools/branch_hygiene_observe.py; tools/branch_hygiene_consumption.py; tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_observe.py",
           "sha": "e975c9179d11e06e1b7de1e921e98fe31c0982be",
@@ -10155,7 +10408,7 @@
       "source": "https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/ed658c7735becabd66c7da2ebc934e2f78fdbeb9/docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md#anexo-c",
       "sha": "ed658c7735becabd66c7da2ebc934e2f78fdbeb9",
       "detail": "Busca local em 27/12 por SHA-256 dos oito originais do Anexo C: 1.547 arquivos .txt/.md/.zip de até 5 MB e 2.096 entradas .txt/.md em ZIP nas pastas Downloads, anexos e Desktop. Nenhuma correspondência. A preservação literal exige os originais."
-    }],
+    },{"source":"https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/ed658c7735becabd66c7da2ebc934e2f78fdbeb9/docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md#anexo-c","sha":"ed658c7735becabd66c7da2ebc934e2f78fdbeb9","detail":"Em 28/12, a busca adicional por SHA-256 examinou 1.733 blobs locais do Design System e 5.338 do Produto (cópia em 5512992d), até 5 MB por blob, inclusive objetos locais sem nome de arquivo e variantes de quebra de linha LF/CRLF. Nenhum dos oito hashes do Anexo C correspondeu. O resultado cobre somente as bases locais consultadas. Os originais ou uma cópia literal verificável continuam necessários."}],
       "nextAction": "Solicitar os oito originais do Anexo C ou a cópia literal de preservação. A busca local por SHA-256 em Downloads, anexos e Desktop, inclusive textos em ZIP, não encontrou correspondências; conferir os hashes antes de encerrar."
     },
     {

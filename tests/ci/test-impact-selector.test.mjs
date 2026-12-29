@@ -13,6 +13,18 @@ const map = JSON.parse(readFileSync(path.join(root, 'tools/ci/test-impact-bundle
 const ids = (selection) => selection.selectedBundles.map((bundle) => bundle.id);
 const allBundleIds = map.bundles.map((bundle) => bundle.id);
 
+test('shared visual review reaches every browser consumer', () => {
+  const selection = selectBundles(['tests/ci/visual-review.cjs'], map);
+  assert.deepEqual(ids(selection), ['public-video-player', 'admin-hierarchy-editing', 'buyer-summary-pricing', 'configurator-flow-layout', 'shared-scene', 'configurator-keyboard']);
+  assert.equal(selection.fallback.enabled, false);
+  const workflows = selection.selectedBundles.flatMap(bundle => bundle.execution.map(item => item.workflow));
+  for (const name of ['mobile-browser', 'admin-hierarchy-browser', 'summary-pricing-browser', 'flow-layout-browser', 'stone-browser', 'keyboard-browser']) {
+    assert(workflows.includes('.github/workflows/' + name + '.yml'), name);
+  }
+  const flow = readFileSync(path.join(root, '.github/workflows/flow-layout-browser.yml'), 'utf8');
+  assert.equal(flow.split("      - 'tests/ci/visual-review.cjs'").length - 1, 2);
+});
+
 test('public menu source selects the public navigation contract bundle', () => {
   const selection = selectBundles(['app/landing/header-menu.js'], map);
   assert.deepEqual(ids(selection), ['public-navigation', 'viewer-secondary-navigation']);
@@ -1213,16 +1225,33 @@ test('TST-002 shared scene assertions reach the actual Viewer contract workflow'
   }
 });
 
-test('shared visual review reaches every browser consumer', () => {
-  const selection = selectBundles(['tests/ci/visual-review.cjs'], map);
-  assert.deepEqual(ids(selection), ['public-video-player', 'admin-hierarchy-editing', 'buyer-summary-pricing', 'configurator-flow-layout', 'shared-scene', 'configurator-keyboard']);
-  assert.equal(selection.fallback.enabled, false);
-  const workflows = selection.selectedBundles.flatMap(bundle => bundle.execution.map(item => item.workflow));
-  for (const name of ['mobile-browser', 'admin-hierarchy-browser', 'summary-pricing-browser', 'flow-layout-browser', 'stone-browser', 'keyboard-browser']) {
-    assert(workflows.includes('.github/workflows/' + name + '.yml'), name);
+test('published configuration retry selects its reachable browser recovery contract', () => {
+  const bundle = map.bundles.find(entry => entry.id === 'buyer-configuration-boundary');
+  const command = 'node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review';
+  const workflowPath = '.github/workflows/flow-layout-browser.yml';
+  assert(bundle.execution.some(entry => entry.workflow === workflowPath && entry.commands.includes(command)));
+  for (const source of ['app/app.js', 'app/config/index.html', 'tests/buyer-v5-browser.cjs']) {
+    assert(ids(selectBundles([source], map)).includes(bundle.id), source);
   }
-  const flow = readFileSync(path.join(root, '.github/workflows/flow-layout-browser.yml'), 'utf8');
-  assert.equal(flow.split("      - 'tests/ci/visual-review.cjs'").length - 1, 2);
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  for (const eventName of ['pull_request', 'push']) {
+    const event = workflow.events.find(entry => entry.name === eventName);
+    assert(event?.paths.includes('app/app.js'), eventName);
+    assert(event.paths.includes('tests/buyer-v5-browser.cjs'), eventName);
+  }
+  const route = workflow.commands.find(entry => entry.command.includes(command));
+  assert(route && !route.if && !route.jobIf);
+  const browser = readFileSync(path.join(root, 'tests/buyer-v5-browser.cjs'), 'utf8');
+  for (const assertion of ['failed retry retains focus', 'configurationRetry', 'invalidPricePage.locator']) {
+    assert(browser.includes(assertion), assertion);
+  }
+});
+
+test('Home video styles select the existing playback browser contract', () => {
+  const selection = selectBundles(['app/landing/landing.css'], map);
+  const video = selection.selectedBundles.find(bundle => bundle.id === 'public-video-player');
+  assert(video?.execution.some(entry => entry.workflow === '.github/workflows/mobile-browser.yml'
+    && entry.commands.includes('node tests/home-hero-phone-geometry-browser.cjs /tmp/mobile-browser-review')));
 });
 
 test("Admin visual retention policy changes select their executable gate", () => {
@@ -1239,4 +1268,17 @@ test("Admin visual retention policy changes select their executable gate", () =>
   }
   const route = workflow.commands.find(entry => entry.command.includes(command));
   assert(route && !route.if && !route.jobIf);
+});
+
+test('Viewer browser fixture dependencies select both navigation gates and pricing', () => {
+  for (const source of ['app/core/public-module-projection.js', 'app/data/catalog-data.js', 'app/data/scene-data.js']) {
+    const selection = selectBundles([source], map);
+    for (const id of ['public-navigation', 'viewer-pricing', 'viewer-secondary-navigation']) {
+      assert(ids(selection).includes(id), source + ' must select ' + id);
+    }
+    const viewer = selection.selectedBundles.find(bundle => bundle.id === 'viewer-secondary-navigation');
+    assert(viewer.execution.some(entry => entry.workflow === '.github/workflows/nav005-public-header-browser.yml' &&
+      entry.commands.includes('node tests/viewer-secondary-header-browser-gate.mjs')));
+    assert(viewer.execution.some(entry => entry.workflow === '.github/workflows/development-viewer-nav005-semantic.yml'));
+  }
 });

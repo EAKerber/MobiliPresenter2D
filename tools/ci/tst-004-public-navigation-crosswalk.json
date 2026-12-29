@@ -75,6 +75,11 @@
     ],
     "statement": "31 route/width combinations × 2 themes × 2 engines. The Viewer depth-2 20-case contract is separate and is not included in this count. The exact-preview hosted WebKit job reruns the 62 WebKit route/width/theme cases for pull requests."
   },
+  "currentTriggerCorrection": {
+    "implementationCommit": "481e3f211ce33e0bcd79c9a3050e175c68d80de8",
+    "scope": "Shared Viewer browser fixture dependencies are watched by the main NAV-005 gate and both development navigation gates. The original sourcePin remains historical.",
+    "validation": "Trigger contract tests reject removal of the projection from each gate and catalog/scene data from the development Viewer gate. Hosted validation remains separate."
+  },
   "triggerDecision": {
     "excludedPath": "architecture/generated/primary-pages.manifest.json",
     "observedUnnecessaryRun": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/45541550403",
@@ -98,7 +103,12 @@
           "branches": [
             "development"
           ],
-          "types": null,
+          "types": [
+            "opened",
+            "synchronize",
+            "reopened",
+            "ready_for_review"
+          ],
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
             "app/tools/test-public-video-fullscreen.cjs",
@@ -109,6 +119,7 @@
             "app/core/scene-component.css",
             "app/core/scene-component.js",
             "app/core/scene-geometry.js",
+            "app/core/public-module-projection.js",
             "app/core/state.js",
             "app/core/visibility.js",
             "app/core/validation.js",
@@ -122,6 +133,7 @@
             "app/core/technical-drawings.js",
             "tests/viewer-secondary-header-browser-gate.mjs",
             "tests/ci/resolve-exact-netlify-preview.mjs",
+            "tests/ci/resolve-exact-netlify-preview.test.mjs",
             ".github/workflows/development-public-navigation-semantic.yml",
             ".github/workflows/nav005-public-header-browser.yml",
             "architecture/fragments/**",
@@ -167,6 +179,7 @@
             "app/core/scene-component.css",
             "app/core/scene-component.js",
             "app/core/scene-geometry.js",
+            "app/core/public-module-projection.js",
             "app/core/state.js",
             "app/core/visibility.js",
             "app/core/validation.js",
@@ -180,6 +193,7 @@
             "app/core/technical-drawings.js",
             "tests/viewer-secondary-header-browser-gate.mjs",
             "tests/ci/resolve-exact-netlify-preview.mjs",
+            "tests/ci/resolve-exact-netlify-preview.test.mjs",
             ".github/workflows/development-public-navigation-semantic.yml",
             ".github/workflows/nav005-public-header-browser.yml",
             "architecture/fragments/**",
@@ -247,6 +261,7 @@
             "app/core/scene-component.css",
             "app/core/scene-component.js",
             "app/core/scene-geometry.js",
+            "app/core/public-module-projection.js",
             "app/core/state.js",
             "app/core/visibility.js",
             "app/core/validation.js",
@@ -286,15 +301,20 @@
       "job": "hosted-public-webkit",
       "step": "Verify public navigation in WebKit on the exact hosted preview",
       "command": "node tests/ci/public-navigation-semantic-browser.mjs",
-      "jobCondition": "github.event_name == 'pull_request'",
+      "jobCondition": "github.event_name == 'pull_request' && github.event.pull_request.draft == false",
       "stepCondition": null,
-      "scope": "pull_request on development; 62 WebKit scenarios against the immutable Netlify Deploy Preview for the exact PR head",
+      "scope": "Ready pull requests on development; 62 WebKit scenarios against the immutable Netlify Deploy Preview for the exact PR head",
       "routes": {
         "pull_request": {
           "branches": [
             "development"
           ],
-          "types": null,
+          "types": [
+            "opened",
+            "synchronize",
+            "reopened",
+            "ready_for_review"
+          ],
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
             "app/tools/test-public-video-fullscreen.cjs",
@@ -305,6 +325,7 @@
             "app/core/scene-component.css",
             "app/core/scene-component.js",
             "app/core/scene-geometry.js",
+            "app/core/public-module-projection.js",
             "app/core/state.js",
             "app/core/visibility.js",
             "app/core/validation.js",
@@ -318,6 +339,7 @@
             "app/core/technical-drawings.js",
             "tests/viewer-secondary-header-browser-gate.mjs",
             "tests/ci/resolve-exact-netlify-preview.mjs",
+            "tests/ci/resolve-exact-netlify-preview.test.mjs",
             ".github/workflows/development-public-navigation-semantic.yml",
             ".github/workflows/nav005-public-header-browser.yml",
             "architecture/fragments/**",
@@ -363,6 +385,7 @@
             "app/core/scene-component.css",
             "app/core/scene-component.js",
             "app/core/scene-geometry.js",
+            "app/core/public-module-projection.js",
             "app/core/state.js",
             "app/core/visibility.js",
             "app/core/validation.js",
@@ -376,6 +399,7 @@
             "app/core/technical-drawings.js",
             "tests/viewer-secondary-header-browser-gate.mjs",
             "tests/ci/resolve-exact-netlify-preview.mjs",
+            "tests/ci/resolve-exact-netlify-preview.test.mjs",
             ".github/workflows/development-public-navigation-semantic.yml",
             ".github/workflows/nav005-public-header-browser.yml",
             "architecture/fragments/**",

@@ -214,7 +214,7 @@ async function verifyFullscreenFailure(page, buttonSelector, targetSelector) {
     try {
       button.click();
       await Promise.resolve();
-      const status = target.querySelector('[role="status"]');
+      const status = target.querySelector(".video-fullscreen-status");
       const failure = status.textContent;
       const pressed = button.getAttribute("aria-pressed");
       document.dispatchEvent(new Event("fullscreenchange"));
@@ -307,6 +307,19 @@ async function verifyHeroActionHover(browser, origin) {
         await waitOffset(motion === "reduce" ? 0 : -2);
         await page.mouse.move(0, 0);
         await waitOffset(0);
+        const card = page.locator(".environment").first();
+        await card.hover();
+        await page.waitForFunction(expected => {
+          const value = getComputedStyle(document.querySelector(".environment")).transform;
+          return Math.abs((value === "none" ? 0 : new DOMMatrixReadOnly(value).m42) - expected) < .1;
+        }, motion === "reduce" ? 0 : -4);
+        await page.mouse.move(0, 0);
+        await page.locator(".environment-feature").evaluate(element => element.classList.add("is-changing"));
+        await page.waitForFunction(expected => {
+          const value = getComputedStyle(document.querySelector(".environment-feature")).transform;
+          return Math.abs((value === "none" ? 0 : new DOMMatrixReadOnly(value).m42) - expected) < .1;
+        }, motion === "reduce" ? 0 : 4);
+        await page.locator(".environment-feature").evaluate(element => element.classList.remove("is-changing"));
         assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), theme);
       } finally {
         await page.close();
@@ -348,6 +361,7 @@ async function verifyHeroVideoRecovery(browser, origin) {
       if (failFirstLoad) {
         await page.waitForFunction(() => !document.querySelector("#heroPhonePoster").disabled);
         assert.equal(await page.locator("#casaYouTubeIframeApi").count(), 0, "failed API script is removed");
+        assert.equal(await page.getByRole("status").filter({ hasText: "Não foi possível reproduzir o vídeo. Tente novamente." }).count(), 1, "failed load announces recovery");
         await poster.click();
       }
       await page.waitForFunction(() => window.__m2dHeroPlayers?.length === 1);
@@ -366,7 +380,9 @@ async function verifyHeroVideoRecovery(browser, origin) {
         return { playing: media.classList.contains("is-playing"), frames: media.querySelectorAll("iframe").length,
           disabled: poster.disabled, hidden: poster.getAttribute("aria-hidden"), destroyed: window.__m2dHeroPlayers[0].destroyed };
       }), { playing: false, frames: 0, disabled: false, hidden: null, destroyed: true }, "failed playback restores the retry control");
+      assert.equal(await page.locator(".hero-phone-playback-status").textContent(), await page.evaluate(() => window.CASA_UI_COPY.video.playbackFailure));
       await poster.click();
+      assert.equal(await page.locator(".hero-phone-playback-status").textContent(), "", "retry clears old status");
       await page.waitForFunction(() => window.__m2dHeroPlayers?.length === 2);
       await page.evaluate(() => {
         const [oldPlayer, newPlayer] = window.__m2dHeroPlayers;

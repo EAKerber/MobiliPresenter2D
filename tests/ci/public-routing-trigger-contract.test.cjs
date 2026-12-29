@@ -37,3 +37,41 @@ test("public routing checks every local input on both PR and main push", () => {
   const push = workflow.split("  push:")[1].split("permissions:")[0];
   assert.deepEqual(paths(push), paths(pr));
 });
+// Follow local static imports from the deployed functions. A change to an
+// indirect authorization or persistence dependency must rerun this gate too.
+test("public routing watches deployed function dependency closures", () => {
+  const { dirname, resolve, relative, extname } = require("node:path");
+  const { existsSync } = require("node:fs");
+  const root = resolve(__dirname, "../..");
+  const sections = [
+    workflow.split("  pull_request:")[1].split("  push:")[0],
+    workflow.split("  push:")[1].split("permissions:")[0]
+  ];
+  const patterns = sections.map(section =>
+    [...section.matchAll(/^      - '([^']+)'/gm)].map(match => match[1]));
+  const covers = (pattern, file) => pattern.endsWith("/**")
+    ? file.startsWith(pattern.slice(0, -2)) : file === pattern;
+  const pending = ["netlify/functions/public-modules.mjs", "netlify/functions/configuration.mjs"];
+  const visited = new Set();
+  while (pending.length) {
+    const file = pending.pop();
+    if (visited.has(file)) continue;
+    visited.add(file);
+    for (const [index, paths] of patterns.entries()) {
+      assert.ok(paths.some(pattern => covers(pattern, file)),
+        (index ? "push" : "pull_request") + " must watch dependency " + file);
+    }
+    const source = readFileSync(resolve(root, file), "utf8");
+    const imports = source.matchAll(/(?:from\s*|import\s*\(?\s*|require\s*\(\s*)["'](\.[^"']+)["']/g);
+    for (const match of imports) {
+      const target = resolve(root, dirname(file), match[1]);
+      const candidates = [target, ...[".js", ".mjs", ".cjs"].map(ext => target + ext),
+        resolve(target, "index.js")];
+      const found = candidates.find(candidate => existsSync(candidate) && extname(candidate));
+      assert.ok(found, "Unresolved local dependency " + file + " -> " + match[1]);
+      const local = relative(root, found).replaceAll("\\", "/");
+      assert.ok(!local.startsWith("../"), "Dependency outside repository: " + local);
+      pending.push(local);
+    }
+  }
+});

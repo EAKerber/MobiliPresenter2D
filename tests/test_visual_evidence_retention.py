@@ -108,7 +108,7 @@ class VisualEvidenceRetention(unittest.TestCase):
                 self.assertIn("retention-days: 3", step)
 
     def test_mobile_public_and_keyboard_captures_protect_sensitive_fields(self):
-        for name in ["mobile-pip-main-browser.cjs"]:
+        for name in ["mobile-pip-main-browser.cjs", "public-pages-smoke.cjs"]:
             source = (ROOT / "tests" / name).read_text(encoding="utf8")
             self.assertIn('require("./ci/visual-review.cjs")', source)
             self.assertIn("createVisualReview(", source)
@@ -116,6 +116,8 @@ class VisualEvidenceRetention(unittest.TestCase):
             self.assertNotIn("stackedPage.screenshot(", source)
         keyboard = (ROOT / "tests/keyboard-browser.cjs").read_text(encoding="utf8")
         self.assertIn("mask: [sensitiveFields(keyboardDiagnosticPage)]", keyboard)
+        workflow = (ROOT / ".github/workflows/public-routing-before-clerk.yml").read_text(encoding="utf8")
+        self.assertEqual(workflow.count("      - 'tests/ci/visual-review.cjs'"), 2)
 
     def test_browser_images_are_only_written_for_requested_review(self):
         for name in ["how-accordion-grid-browser-gate.mjs", "viewer-secondary-header-browser-gate.mjs"]:

@@ -2,6 +2,7 @@ name: Development public NAV-004 / NAV-005 semantic gate (local browsers)
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - development
     paths:
@@ -14,6 +15,7 @@ on:
       - 'app/core/scene-component.css'
       - 'app/core/scene-component.js'
       - 'app/core/scene-geometry.js'
+      - 'app/core/public-module-projection.js'
       - 'app/core/state.js'
       - 'app/core/visibility.js'
       - 'app/core/validation.js'
@@ -27,6 +29,7 @@ on:
       - 'app/core/technical-drawings.js'
       - 'tests/viewer-secondary-header-browser-gate.mjs'
       - 'tests/ci/resolve-exact-netlify-preview.mjs'
+      - 'tests/ci/resolve-exact-netlify-preview.test.mjs'
       - '.github/workflows/development-public-navigation-semantic.yml'
       - '.github/workflows/nav005-public-header-browser.yml'
       - 'architecture/fragments/**'
@@ -68,6 +71,7 @@ on:
       - 'app/core/scene-component.css'
       - 'app/core/scene-component.js'
       - 'app/core/scene-geometry.js'
+      - 'app/core/public-module-projection.js'
       - 'app/core/state.js'
       - 'app/core/visibility.js'
       - 'app/core/validation.js'
@@ -81,6 +85,7 @@ on:
       - 'app/core/technical-drawings.js'
       - 'tests/viewer-secondary-header-browser-gate.mjs'
       - 'tests/ci/resolve-exact-netlify-preview.mjs'
+      - 'tests/ci/resolve-exact-netlify-preview.test.mjs'
       - '.github/workflows/development-public-navigation-semantic.yml'
       - '.github/workflows/nav005-public-header-browser.yml'
       - 'architecture/fragments/**'
@@ -138,6 +143,7 @@ jobs:
           node --check tests/ci/public-navigation-semantic-browser.mjs
           node --test tests/arc03c-source-authority.test.mjs
           node --test tests/ci/nav005-trigger-contract.test.cjs
+          node --test tests/ci/resolve-exact-netlify-preview.test.mjs
           npm run pages:check
           node tests/public-cutover-contract.cjs
           node tests/ui-theme-focus-token-contract.cjs
@@ -164,7 +170,8 @@ jobs:
         run: node tests/ci/public-navigation-semantic-browser.mjs
 
   hosted-public-webkit:
-    if: github.event_name == 'pull_request'
+    # Drafts use the local browser gate. Ready PRs require the exact hosted preview.
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:

@@ -39,6 +39,47 @@ const ENGINES=AVAILABLE_ENGINES.filter(([name])=>requestedEngines.includes(name)
 const chromiumExecutable=process.env.M2D_PUBLIC_CHROMIUM_EXECUTABLE;
 let passed=0;
 
+// Keep announcements scoped to the changed title or disclosure state.
+async function verifyPublicDisclosureFeedback(browser,engineName){
+  if(HOSTED_WEBKIT)return;
+  const context=await browser.newContext({viewport:{width:1366,height:900},locale:"pt-BR",reducedMotion:"reduce"});
+  await context.route("**/*",route=>new URL(route.request().url()).origin===BASE
+    ? route.continue() : route.abort("blockedbyclient"));
+  try{
+    const page=await context.newPage();
+    assert.equal((await page.goto(BASE+"/",{waitUntil:"domcontentloaded"}))?.status(),200);
+    const feature=page.locator("#environmentFeature"),title=feature.locator("#featureTitle");
+    await title.waitFor({state:"visible"});
+    assert.equal(await feature.getAttribute("aria-live"),null);
+    assert.equal(await title.getAttribute("aria-live"),"polite");
+    assert.equal(await feature.locator("[aria-live]").count(),1);
+    const candidate=page.locator("#environmentTrack .environment[aria-pressed=false]").first();
+    const id=await candidate.getAttribute("data-environment-id");
+    const card=page.locator(`#environmentTrack [data-environment-id="${id}"]`);
+    const label=await card.locator("strong").textContent();
+    await card.click();
+    await page.waitForFunction(expected=>document.querySelector("#featureTitle")?.textContent===expected,label);
+    assert.equal(await card.getAttribute("aria-pressed"),"true");
+    assert.equal(await feature.locator("#featureDescription").getAttribute("aria-live"),null);
+    assert.equal((await page.goto(BASE+"/how-it-works/",{waitUntil:"domcontentloaded"}))?.status(),200);
+    const cards=page.locator("button[data-economy]"),panel=page.locator("#economyDetail");
+    assert.equal(await cards.count(),6);
+    assert.equal(await panel.getAttribute("aria-live"),null);
+    for(const index of [0,1]){
+      const button=cards.nth(index);
+      await button.focus();await button.press("Enter");
+      assert.equal(await button.getAttribute("aria-expanded"),"true",engineName+" disclosure expanded");
+      assert.equal(await button.getAttribute("aria-controls"),"economyDetail");
+      assert.equal(await panel.isVisible(),true);
+      assert.ok((await panel.locator("p").textContent()).trim());
+    }
+    assert.equal(await cards.nth(0).getAttribute("aria-expanded"),"false");
+    await cards.nth(1).press("Space");
+    assert.equal(await cards.nth(1).getAttribute("aria-expanded"),"false");
+    assert.equal(await panel.isVisible(),false);
+  }finally{await context.close();}
+}
+
 // Verify the shared fullscreen control in the real public shells without loading third-party video.
 async function verifyPublicVideoFullscreen(browser,engineName){
   if(HOSTED_WEBKIT)return;
@@ -287,6 +328,35 @@ async function verifyCarouselOrdering(page,id){
 }
 
 
+// Spatial hover and selection effects must honor the user's motion preference.
+async function verifyLandingReducedMotion(page,id){
+  const previous=await page.evaluate(()=>matchMedia("(prefers-reduced-motion: reduce)").matches);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  try{
+    const environment=page.locator("#environmentTrack .environment").first();
+    await environment.hover();
+    assert.equal(await environment.evaluate(el=>getComputedStyle(el).transform),"none",
+      id+" environment hover has no spatial movement");
+    const states=await page.evaluate(()=>{
+      const selected=document.querySelector(".environment.is-selected");
+      const feature=document.querySelector(".environment-feature");
+      if(!selected||!feature) throw new Error("Missing landing motion targets");
+      selected.classList.add("wave");feature.classList.add("is-changing");
+      const result=[getComputedStyle(selected).transform,getComputedStyle(selected).animationName,
+        getComputedStyle(feature).transform];
+      selected.classList.remove("wave");feature.classList.remove("is-changing");
+      return result;
+    });
+    assert.deepEqual(states,["none","none","none"],id+" selection and feature avoid spatial movement");
+    await page.locator(".hero-phone-poster").hover();
+    const scale=await page.locator(".hero-phone-poster__play").evaluate(el=>{
+      const matrix=new DOMMatrix(getComputedStyle(el).transform);
+      return [matrix.a,matrix.d];
+    });
+    assert.deepEqual(scale,[1,1],id+" play hover does not scale");
+  }finally{await page.emulateMedia({reducedMotion:previous?"reduce":"no-preference"});}
+}
+
 // The landing hint owns its startup timeout and repeating timer. Exercise both
 // interaction orders using the browser clock without waiting for real timers.
 async function verifyLandingHintLifecycle(browser,engineName){
@@ -383,13 +453,27 @@ async function verifyScriptFreeComposition(browser,engineName){
   }finally{await context.close();}
 }
 
+// Safari/WebKit can honor a system preference that skips links during Tab navigation.
+// Probe a neutral fixture before testing the menu's native keyboard order.
+async function supportsNativeLinkTabbing(browser){
+  const page=await browser.newPage();
+  try{
+    await page.setContent('<button id="start">Start</button><a href="#target">Link</a><button>End</button>');
+    await page.locator("#start").focus();
+    await page.keyboard.press("Tab");
+    return await page.locator("a").evaluate(el=>document.activeElement===el);
+  }finally{await page.close();}
+}
+
 for(const [engineName,engine] of ENGINES){
   const options={headless:true};
   if(engineName==="chromium"&&chromiumExecutable)options.executablePath=chromiumExecutable;
   const browser=await engine.launch(options);
+  const nativeLinkTabbing=await supportsNativeLinkTabbing(browser);
   try{
     await verifyScriptFreeComposition(browser,engineName);
     await verifyPublicVideoFullscreen(browser,engineName);
+    await verifyPublicDisclosureFeedback(browser,engineName);
     await verifyLandingHintLifecycle(browser,engineName);
     for(const {path,active,kind} of ROUTES){
       for(const width of widthsFor(path))for(const theme of THEMES){
@@ -649,11 +733,24 @@ for(const [engineName,engine] of ENGINES){
               assert.equal(await contact.evaluate(el=>{
                 const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.width>0;
               }),true,id+" contact action fits inside the visible compact menu");
-              await page.keyboard.press("Tab");
-              await page.keyboard.press("Tab");
-              await page.keyboard.press("Tab");
-              assert.equal(await contact.evaluate(el=>document.activeElement===el),true,
-                id+" keyboard order reaches contact after public navigation");
+              if(nativeLinkTabbing){
+                await page.keyboard.press("Tab");
+                await page.keyboard.press("Tab");
+                await page.keyboard.press("Tab");
+                assert.equal(await contact.evaluate(el=>document.activeElement===el),true,
+                  id+" keyboard order reaches contact after public navigation");
+              }else{
+                // The platform skips ordinary links. Check DOM order and focusability.
+                const links=nav.locator("a[href]");
+                assert.equal(await links.count(),4,id+" compact links and contact");
+                assert.equal(await links.last().evaluate(el=>el.classList.contains("header-cta")),true,
+                  id+" contact follows the public links");
+                for(const link of await links.all()){
+                  assert.equal(await link.evaluate(el=>el.tabIndex>=0),true,id+" link is focusable");
+                  await link.focus();
+                  assert.equal(await link.evaluate(el=>document.activeElement===el),true,id+" link accepts focus");
+                }
+              }
             }
             await page.keyboard.press("Escape");
             assert.equal(await toggle.getAttribute("aria-expanded"),"false",
@@ -776,6 +873,7 @@ for(const [engineName,engine] of ENGINES){
               ["true","false"],id+" carousel returns to the initial page");
             assert.equal(await toggle.getAttribute("aria-expanded"),"false",id+" carousel leaves the public menu closed");
             await verifyCarouselOrdering(page,id);
+            await verifyLandingReducedMotion(page,id);
           }
           if(path==="/about/"){
             assert.equal(await page.locator('a.about-skip[href="#main"]').count(),1,

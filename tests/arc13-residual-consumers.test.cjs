@@ -352,7 +352,7 @@ test("Viewer data errors link to the fixed localized startup alert", () => {
     const ref = item.failureFallbackRefs[0], sink = sinks.get(ref.sinkId);
     assert.ok(sink, item.id);
     assert.equal(ref.source, "app/viewer/viewer.js");
-    assert.equal(ref.line, 191);
+    assert.equal(ref.line, 209);
     assert.match(ref.expression, /viewerCopy\("unavailable"/);
     assert.equal(sink.source, ref.source);
     assert.equal(sink.line, ref.line);
@@ -369,7 +369,7 @@ test("Viewer startup adapter errors link to the startup alert only where proven"
   for (const item of linked) {
     assert.equal(item.failureFallbackRefs.length, 1);
     assert.equal(item.failureFallbackRefs[0].source, "app/viewer/viewer.js");
-    assert.equal(item.failureFallbackRefs[0].line, 191);
+    assert.equal(item.failureFallbackRefs[0].line, 209);
     assert.ok(inventory.entries.some(sink => sink.id === item.failureFallbackRefs[0].sinkId));
   }
   for (const line of [109, 197]) {
@@ -383,14 +383,14 @@ test("runtime failure boundaries retain exact localized consumer links", () => {
   const inventory = JSON.parse(fs.readFileSync(path.join(root, "architecture/arc13/ui-text-candidates.json"), "utf8"));
   const sinks = new Map(inventory.entries.map(item => [item.id, item]));
   const cases = [
-    ["app/app.js", [2731, 2732, 2899], ["app/app.js:2693"]],
+    ["app/app.js", [2751, 2752, 2926], ["app/app.js:2697"]],
     ["app/core/private-navigation.js", [86], ["app/core/private-navigation.js:66"]],
     ["app/core/private-navigation.js", [232], ["app/core/private-navigation.js:131"]],
     ["app/core/public-video-fullscreen.js", [52, 61], ["app/core/public-video-fullscreen.js:66"]],
     ["app/access/manage.js", [71, 76], ["app/access/manage.js:153", "app/access/manage.js:172", "app/access/manage.js:223"]],
     ["app/core/admin-bootstrap-retry.mjs", [82, 85], ["app/admin/admin.js:1808", "app/admin/admin.js:2586"]],
-    ["app/core/published-buyer-projection.js", [14, 18, 39, 204], ["app/app.js:2693"]],
-    ["app/landing/landing.js", [255], ["app/index.html:67"]]
+    ["app/core/published-buyer-projection.js", [14, 18, 39, 204], ["app/app.js:2697"]],
+    ["app/landing/landing.js", [263], ["app/index.html:67"]]
   ];
   for (const [source, lines, targets] of cases) for (const line of lines) {
     const item = inventory.sourceEntries.find(entry => entry.source === source && entry.line === line
