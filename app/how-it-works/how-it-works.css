@@ -167,6 +167,7 @@
   .closing-copy { width: min(550px, 65%); }
 }
 @media (max-width: 680px) {
+  .how-page main { overflow-wrap: anywhere; }
   .story-text-section { grid-template-columns: 1fr; gap: 15px; padding: 24px 20px; }
   .story-text-copy { padding: 0; border-left: 0; }
   .story-text-heading h2 { max-width: 560px; font-size: clamp(1.75rem, 8vw, 2.35rem); }
