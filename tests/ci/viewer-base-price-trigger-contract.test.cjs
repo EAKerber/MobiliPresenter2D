@@ -47,7 +47,7 @@ test('development Viewer price gate watches every contract input and executes th
     'app/core/configuration.js', 'app/core/hierarchy-administration.js', 'app/core/item-capabilities.js', 'app/core/layout-profiles.js', 'app/core/legacy-stage-repair.js', 'app/core/presentation-contract.js', 'app/core/published-configuration.js', 'app/core/v5-normal-save.js', 'app/core/v5-publication-inspection.js', 'app/core/v5-publication-migration.js', 'netlify/access/constants.mjs', 'netlify/access/http.mjs', 'netlify/access/tokens.mjs',
     'app/core/browser-compat.js', 'app/core/finishes.js',
     'app/core/pricing-contract.js', 'app/core/flow-model.js',
-    'app/core/scene-component.js', 'app/core/scene-geometry.js',
+    'app/core/scene-component.js', 'app/core/scene-component.css', 'app/core/scene-geometry.js',
     'app/core/state.js', 'app/core/technical-drawings.js',
     'app/core/validation.js', 'app/core/visibility.js',
     'app/core/ui-copy.js', 'app/core/ui-theme.js',
