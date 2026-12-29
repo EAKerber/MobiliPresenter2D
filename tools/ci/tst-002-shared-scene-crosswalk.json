@@ -3,7 +3,40 @@
   "workItem": "TST-002",
   "status": "partial",
   "slice": "shared-scene",
-  "scopeLimit": "Shared scene unit assertions only; does not claim full TST-002 coverage or hosted browser proof.",
+  "scopeLimit": "Shared scene unit and local browser assertions only; does not claim full TST-002 coverage or hosted browser proof.",
+  "browserExecution": {
+    "workflow": ".github/workflows/stone-browser.yml",
+    "command": "node tests/stone-browser.cjs",
+    "events": ["pull_request", "push"],
+    "branches": ["main"],
+    "source": "tests/stone-browser.cjs"
+  },
+  "browserAssertions": [
+    {
+      "assertionId": "SCENE.CSS.MASK",
+      "contract": ["FND-03"],
+      "consumers": ["Configurator", "Viewer"],
+      "risk": "Masks use different coordinates or fail to cover the authored scene.",
+      "anchors": [
+        "assert.equal(mask.hasImage, true",
+        "['50% 50%', 'no-repeat', 'contain', 'alpha']",
+        "assertSceneCssStructure(configuratorSceneCssContract, 'Configurator')",
+        "assertSceneCssStructure(viewerSceneCssContract, 'Viewer')"
+      ]
+    },
+    {
+      "assertionId": "SCENE.CSS.MARKER",
+      "contract": ["FND-03"],
+      "consumers": ["Configurator", "Viewer"],
+      "risk": "Shared marker placement or interaction diverges between renderers.",
+      "anchors": [
+        "assert(Math.abs(marker.alignmentDelta) <= 0.5",
+        "assert(Math.abs(marker.placementGap - 8) <= 0.5",
+        "assert.equal(contract.tag.pointerEvents, 'none'",
+        "assert.equal(contract.hotspot.pointerEvents, 'auto'"
+      ]
+    }
+  ],
   "execution": {
     "workflow": ".github/workflows/viewer-base-price-contract-gate.yml",
     "command": "node --test tests/ci/viewer-price-wire-contract.test.cjs tests/public-module-projection.test.cjs app/viewer/scene-adapters.test.mjs",
