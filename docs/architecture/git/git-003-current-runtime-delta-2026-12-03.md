@@ -88,3 +88,19 @@ O novo workflow exclusivo de main, .github/workflows/private-navigation-main.yml
 | app/viewer/INTEGRATION.md | Documentação de ownership distinta. Preservar os registros dos destinos. |
 
 Os demais caminhos divergentes de testes, ferramentas, workflows e documentação ainda exigem classificação por contrato. Os caminhos exclusivos de higiene e seus manifests são específicos de main. Os testes exclusivos de main de cobertura ARC-13 e concorrência têm correspondentes no buffer descritos acima. O manifesto MD-001 de 27/12 registra as refs observadas sem autorizar exclusões.
+
+
+## Publicação e limites de infraestrutura — 2026-12-29
+
+Leitura seletiva de `main@4aebf6e024c9d6c613d7a03fae193619b4266dbd` e `development@91de4934daf85d4ffcd226081d6828af7f56ceb3`. O destino de produção mantém sua configuração própria. As diferenças abaixo não autorizam promover a árvore inteira.
+
+| Caminhos | Intenção, consumidor e disposição |
+|---|---|
+| `netlify.toml`, `netlify/plugins/dom010-preview-v5-fixture/{index.js,manifest.yml,package.json}` | O buffer registra o plugin de prévia DOM-010. O código exige contexto deploy-preview, branch e número de PR aprovados, site e identificadores válidos. A gravação condicional usa apenas o deploy store e recusa registro existente. Preservar no buffer, sem ativar em main. O marcador não prova uma sessão Identity real. |
+| `scripts/ci/dom010-preview-v5-fixture.mjs`, `scripts/ci/dom010-preview-v5-fixture-attest.mjs`, `.github/workflows/dom010-preview-v5-fixture.yml` | Preparação sintética e atestação do marcador no SHA da prévia autorizada. O workflow é específico de development. Não ampliar a lista de alvos ou promover sem revisão da fronteira. |
+| `scripts/ci/compare-clean-publish-builds.mjs` | Diagnóstico local de equivalência de duas construções limpas, incluindo configuração e plugins. O escopo do buffer depende dos plugins presentes nele. Não executar como publicação. |
+| `scripts/verify-design-system-reference-pin.mjs`, `scripts/vis002c-pin-lifecycle.mjs` | Verificação de proveniência e ciclo de autorização de tokens. O primeiro preserva referências sem uso em runtime. O segundo distingue referência, candidato e integração contextual autorizada. Preservar os contratos específicos e seus testes, sem ativação global. |
+| `.github/workflows/private-navigation-main.yml`, workflows de higiene exclusivos de main | Proteção do destino publicado e retirada de refs mediante prova. Preservar em main. Workflows de auditoria e retirada específicos de development não substituem esses controles. |
+| `tests/ci/visual-review.cjs` e consumidores de captura | Main #1552 passou a mascarar também os caminhos diretos de Flow, Stone e resumo. O buffer usa a mesma máscara diretamente ou pelo helper de revisão. A validação local verifica os quatro consumidores e seus gatilhos. |
+
+O gate `dom010-preview-v5-fixture.yml` é restrito a prévias autorizadas. A diferença de arquivos de teste e auditoria remanescente continua em análise por contrato. Os SHAs acima identificam a leitura, sem afirmar equivalência de publicação ou autorização de exclusão.
