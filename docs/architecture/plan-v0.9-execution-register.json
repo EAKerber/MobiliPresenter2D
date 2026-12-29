@@ -4836,7 +4836,8 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/951",
           "sha": "47eac41e960aef7243c65b7e542a88a878149813",
           "detail": "Selective main promotion of the shared brand loading guard and theme tests passed exact-head gates. Production deploy 6b23786eeebaaea92d57a104 published main at 6914cc6; the public ui-theme.js blob matches 07853c8. The original authenticated screenshot was not reproduced. Slot-specific geometry remains independent."
-        }
+        },
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52534517651; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52532399695", "sha": "0e7d45e72baac24d0869b007ecd2dd1ce49fcfad", "detail": "Production deploy 6b3323853d72d3a8ffedf6c7 was READY. Public HTTP readback matched main bytes for the theme script, stylesheet and four approved logo assets. Main and development browser gates verified themed images including the Configurator header. The original authenticated screenshot and general visual approval remain unverified. The static contract now checks light/dark pairs and intrinsic dimensions."}
       ],
       "nextAction": "The shared theme fix is published. Retain contextual slot geometry and obtain any remaining visual approval for the original authenticated capture before closing the full ID."
     },
