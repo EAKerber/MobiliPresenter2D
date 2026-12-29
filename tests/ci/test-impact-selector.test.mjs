@@ -1400,3 +1400,34 @@ test('TST-004 shared runtime data retains every explicitly triggered existing ga
     }
   }
 });
+
+test('TST-004 asset inputs select the current and historical gates with their receipt checks', () => {
+  const workflowPath = '.github/workflows/candidate-assets.yml';
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  const inputs = [
+    'app/data/technical-data.json', 'app/data/mask-data.js', 'app/data/stone-data.js',
+    'app/data/scene-data.js', 'app/core/state.js', 'app/core/visibility.js',
+    'app/core/validation.js', 'app/core/fingerprint.js', 'app/HOT_SWAP_VALIDATION.json',
+    'app/reports/hot-swap-integration.json', 'tools/visual_evidence_receipt.py',
+    'tools/test_visual_evidence_receipt.py'
+  ];
+  for (const input of inputs) {
+    assert(existsSync(path.join(root, input)), input);
+    const selection = selectBundles([input], map);
+    assert.equal(selection.fallback.enabled, false, input);
+    const bundle = selection.selectedBundles.find(entry => entry.id === 'candidate-assets');
+    assert(bundle, input + ' must select candidate assets');
+    assert(bundle.execution.some(entry => entry.workflow === workflowPath &&
+      entry.commands.includes('python -m unittest tests.test_mask_semantics')), input);
+    for (const name of ['pull_request', 'push']) {
+      const event = workflow.events.find(entry => entry.name === name);
+      assert(event, name);
+      assert(event.paths.includes(input) || (input.startsWith('app/') && event.paths.includes('app/**')),
+        name + ': ' + input);
+      assert(!event.paths.includes('!' + input), name + ': excluded ' + input);
+    }
+  }
+  const receipt = workflow.commands.find(entry =>
+    entry.command.includes('python3 -m unittest discover -s tools -p test_visual_evidence_receipt.py'));
+  assert(receipt && !receipt.if && !receipt.jobIf, 'receipt privacy tests must execute');
+});
