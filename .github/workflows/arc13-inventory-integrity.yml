@@ -24,6 +24,7 @@ on:
       - 'tools/arc13/validate-reviewed-dispositions.py'
       - 'docs/architecture/arc13/**'
       - 'tests/arc13-classification-coverage.test.cjs'
+      - 'tests/ui-copy-consumer-contract.test.cjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/ci/access-static-copy.test.mjs'
       - 'tests/ci/admin-static-copy.test.cjs'
@@ -57,6 +58,7 @@ on:
       - 'tools/arc13/validate-reviewed-dispositions.py'
       - 'docs/architecture/arc13/**'
       - 'tests/arc13-classification-coverage.test.cjs'
+      - 'tests/ui-copy-consumer-contract.test.cjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/ci/access-static-copy.test.mjs'
       - 'tests/ci/admin-static-copy.test.cjs'
@@ -231,6 +233,8 @@ jobs:
           'bootstrap error message catalog sources must resolve through the explicit source mapping');
           console.log(JSON.stringify(summary, null, 2));
           NODE
+      - name: Verify localized controller consumers
+        run: node --test tests/ui-copy-consumer-contract.test.cjs
       - name: Verify source authority classification
         run: node --test tests/arc13-source-authority.test.cjs
       - name: Confirm the tracked report is reproducible
