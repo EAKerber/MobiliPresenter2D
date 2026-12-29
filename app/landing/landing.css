@@ -47,7 +47,7 @@
 .hero-copy > :nth-child(5) { animation-delay: .24s; }
 .hero-copy > :nth-child(6) { animation-delay: .3s; }
 .eyebrow { margin: 0 0 9px; color: var(--public-accent); font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-.hero h1 { margin: 0; font-size: clamp(3.8rem, 7.3vw, 7rem); line-height: .87; letter-spacing: -.075em; }
+.hero h1 { margin: 0; font-size: clamp(3.8rem, 7.3vw, 7rem); line-height: .87; letter-spacing: -.075em; overflow-wrap: anywhere; }
 .hero h1 em { color: var(--public-accent); font-style: normal; }
 .hero-lead { max-width: 440px; margin: 25px 0 0; font-size: clamp(1.2rem, 1.9vw, 1.55rem); font-weight: 700; line-height: 1.25; }
 .hero-description { max-width: 480px; margin: 14px 0 0; color: var(--public-muted); line-height: 1.6; }
