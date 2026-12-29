@@ -332,3 +332,62 @@ test("ARC-05 shared scene responsibilities retain consumer-owned state and execu
       line.includes("node --test ") && line.includes(row.assertion.path)));
   }
 });
+
+
+test("MD-001 active crosswalk binds issue consumers, candidate targets and immutable trees", () => {
+  const receipt = JSON.parse(readFileSync(
+    new URL("../docs/architecture/inventories/md-001-active-crosswalk-2026-12-29.json", import.meta.url), "utf8"
+  ));
+  assert.equal(receipt.schema, "M2DActiveReferenceCrosswalk/1");
+  const {product, designSystem} = receipt;
+  assert.equal(product.openPullRequests.length, 0);
+  assert.equal(designSystem.openPullRequests.length, 0);
+  assert.equal(designSystem.openIssues.length, 0);
+  const trees = {};
+  for (const name of ["main", "development"]) {
+    const ref = product[name];
+    assert.match(ref.sha, /^[a-f0-9]{40}$/);
+    assert.match(ref.tree, /^[a-f0-9]{40}$/);
+    // Historical commits may be unavailable in a shallow checkout.
+    if (spawnSync("git", ["cat-file", "-e", ref.sha + "^{commit}"]).status !== 0) continue;
+    assert.equal(execFileSync("git", ["rev-parse", ref.sha + "^{tree}"], {encoding:"utf8"}).trim(), ref.tree);
+    const listing = execFileSync("git", ["ls-tree", "-r", ref.sha], {encoding:"utf8"});
+    trees[name] = new Map(listing.trim().split(String.fromCharCode(10)).map(line => {
+      const [meta, path] = line.split(String.fromCharCode(9));
+      return [path, meta.split(" ")[2]];
+    }));
+  }
+  assert.equal(new Set(product.issues.map(issue => issue.number)).size, product.issues.length);
+  for (const issue of product.issues) {
+    assert.ok(issue.url.endsWith("/issues/" + issue.number));
+    assert.ok(issue.kind && issue.purpose && issue.relatedContracts.length && issue.sources.length);
+    assert.ok(issue.target && issue.acceptance === "not-inferred");
+    const historical = readFileSync(new URL("../" + issue.historicalMap, import.meta.url), "utf8");
+    const row = historical.split(String.fromCharCode(10)).map(line => line.endsWith(String.fromCharCode(13)) ? line.slice(0, -1) : line).find(line => line.startsWith("| #" + issue.number + " "));
+    assert.ok(row, "historical issue row exists");
+    assert.equal(createHash("sha256").update(row).digest("hex"), issue.historicalRowSha256);
+    for (const source of issue.sources) for (const name of ["main", "development"]) {
+      assert.match(source[name], /^[a-f0-9]{40}$/);
+      if (trees[name]) assert.equal(trees[name].get(source.path), source[name], issue.number + ": " + source.path);
+    }
+  }
+  const branches = [...product.branches, ...designSystem.branches];
+  for (const branch of branches) {
+    assert.match(branch.sha, /^[a-f0-9]{40}$/);
+    assert.equal(typeof branch.protectedApi, "boolean");
+    const prs = branch.pullRequests || (branch.pullRequest ? [branch.pullRequest] : []);
+    for (const pr of prs) {
+      assert.equal(pr.headSha, branch.sha);
+      assert.ok(pr.url && ["main", "development"].includes(pr.base));
+      assert.ok(["closed", "merged"].includes(pr.state));
+      if (branch.pullRequests) {
+        assert.ok(pr.kind && Array.isArray(pr.relatedArchitecture));
+        assert.ok(pr.relatedArchitecture.length || pr.architectureBoundary);
+        for (const arc of pr.relatedArchitecture) assert.match(arc, /^ARC-[0-9]{2}$/);
+      }
+    }
+    if (!prs.length) assert.equal(branch.target, "no PR target assigned");
+  }
+  assert.equal(new Set(product.branches.map(branch => branch.name)).size, product.branches.length);
+  assert.equal(product.treeDelta.mainOnly + product.treeDelta.different + product.treeDelta.identical > 0, true);
+});
