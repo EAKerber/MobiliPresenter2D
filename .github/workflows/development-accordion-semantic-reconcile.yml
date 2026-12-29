@@ -1,6 +1,13 @@
 name: Development 11 — accordion latest-test semantic regression (offline)
 
 on:
+  pull_request:
+    branches:
+      - development
+    paths:
+      - 'tests/how-accordion-grid-browser-gate.mjs'
+      - '.github/workflows/development-accordion-semantic-reconcile.yml'
+      - 'tests/test_visual_evidence_retention.py'
   push:
     branches:
       - development
@@ -47,7 +54,7 @@ jobs:
           grep -q 'const before=await inspect' tests/how-accordion-grid-browser-gate.mjs
           grep -q 'const after=await inspect' tests/how-accordion-grid-browser-gate.mjs
           node --check tests/how-accordion-grid-browser-gate.mjs
-          npm install --no-save --no-package-lock playwright@1.56.0
+          npm install --no-save --no-package-lock playwright@1.56.0 pngjs@7.0.0
       - name: Serve only static local candidate and historical baseline
         run: |
           python3 -m http.server 8123 --bind 127.0.0.1 --directory app >/tmp/how-current.log 2>&1 &
