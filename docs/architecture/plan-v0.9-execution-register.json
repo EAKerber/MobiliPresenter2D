@@ -2245,7 +2245,8 @@
           "source": "VIS-002C #1535 and selective development scope/trigger package",
           "sha": "4a7fd2aeb8eb750014d3c9dd287db073f544ad39",
           "detail": "The public contrast semantic and VIS-002 context-audit workflows now watch the lifecycle validator and their trigger-test helper on their existing events. Seven local tests passed, including the new filter regression. Other workflow families remain open."
-        }
+        },
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1545", "sha": "975d0d5fe2799eb170c4348ac708066427c9e910", "detail": "The stable authorization gate now watches the protected access endpoints and fixture inputs and runs the composed access, local Buyer fixture and Configurator diagnostics. Existing ownership and security tests remain. Other critical workflow families remain open."}
       ],
       "nextAction": "Preservar a cobertura transitiva dos endpoints protegidos, do roteamento público e da navegação. Revisar os demais workflows críticos ainda divergentes."
     },
