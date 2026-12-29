@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const head = "a".repeat(40), deploy = "b".repeat(24);
-function run({ base = "main", linkedBase = base, linkedHead = head, conclusion = "success", absent = false } = {}) {
+function run({ base = "main", linkedBase = base, linkedHead = head, conclusion = "success", otherConclusion = undefined, absent = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "m2d-preview-contract-"));
   try {
     const output = join(dir, "output");
@@ -14,7 +14,8 @@ function run({ base = "main", linkedBase = base, linkedHead = head, conclusion =
       status: "completed", conclusion, external_id: deploy,
       details_url: "https://app.netlify.com/projects/mobilipresenter2d/deploys/" + deploy,
       pull_requests: [{ number: 1517, head: { sha: linkedHead }, base: { ref: linkedBase } }] };
-    const preload = `globalThis.fetch = async () => ({ok:true,json:async()=>({check_runs:${JSON.stringify(absent ? [] : [check])}})});` +
+    const checks = absent ? [] : [check, ...(otherConclusion === undefined ? [] : [{ ...check, name: "Deploy Preview - mobilipresenter2d", conclusion: otherConclusion }])];
+    const preload = `globalThis.fetch = async () => ({ok:true,json:async()=>({check_runs:${JSON.stringify(checks)}})});` +
       (absent ? "let t=0;Date.now=()=>t+=700000;" : "");
     const result = spawnSync(process.execPath, ["--import", "data:text/javascript;base64," + Buffer.from(preload).toString("base64"),
       "tests/ci/resolve-exact-netlify-preview.mjs"], { encoding: "utf8", timeout: 10000,
@@ -54,4 +55,11 @@ test("development drafts retain local coverage without starting hosted validatio
   assert.ok(hosted.includes("github.event.pull_request.draft == false"));
   assert.ok(hosted.includes("run: node tests/ci/resolve-exact-netlify-preview.mjs"));
   assert.ok(workflow.includes("run: node tests/ci/public-navigation-semantic-browser.mjs"));
+});
+
+test("requires successful completed checks for the resolved deploy", () => {
+  assert.equal(run({ otherConclusion: "success" }).status, 0);
+  for (const otherConclusion of ["failure", "neutral", "skipped", "stale", null]) {
+    assert.notEqual(run({ otherConclusion }).status, 0, String(otherConclusion));
+  }
 });
