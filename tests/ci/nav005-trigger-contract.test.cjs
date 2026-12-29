@@ -18,7 +18,7 @@ test("public navigation and Viewer regression sources trigger the browser gate",
     "app/core/ui-theme.js", "app/public-theme.css", "app/ui-theme.css",
     "app/viewer/index.html", "app/viewer/viewer.js", "app/viewer/viewer.css",
     "app/viewer/scene-adapters.js", "app/core/scene-component.js", "app/core/scene-component.css",
-    "app/core/scene-geometry.js", "app/data/catalog-data.js", "app/data/scene-data.js",
+    "app/core/scene-geometry.js", "app/core/public-module-projection.js", "app/data/catalog-data.js", "app/data/scene-data.js",
     "tests/ci/public-navigation-semantic-browser.mjs", "tests/viewer-secondary-header-browser-gate.mjs",
     "tests/ci/nav005-trigger-contract.test.cjs"
   ];
