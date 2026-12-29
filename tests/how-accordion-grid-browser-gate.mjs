@@ -1,5 +1,6 @@
 import { chromium, webkit } from "playwright";
 import assert from "node:assert/strict";
+import {PNG} from "pngjs";
 import {mkdir,writeFile} from "node:fs/promises";
 
 const BASE="http://127.0.0.1:8124",CAND="http://127.0.0.1:8123";
@@ -9,6 +10,30 @@ const artifact="artifacts/how-accordion";
 const publishReview=process.env.PUBLISH_REVIEW==="true";
 await mkdir(artifact,{recursive:true});
 
+// Compare decoded pixels, since PNG compression and metadata can differ.
+function compareRasters(left,right){
+ const a=PNG.sync.read(left),b=PNG.sync.read(right);
+ if(a.width!==b.width||a.height!==b.height)return {equal:false,dimensions:[a.width,a.height,b.width,b.height]};
+ let changedPixels=0,maxChannelDelta=0,minX=a.width,minY=a.height,maxX=-1,maxY=-1;
+ const pairs=new Map();
+ for(let y=0;y<a.height;y++)for(let x=0;x<a.width;x++){
+  const i=(y*a.width+x)*4;let delta=0;
+  for(let c=0;c<4;c++)delta=Math.max(delta,Math.abs(a.data[i+c]-b.data[i+c]));
+  if(!delta)continue;
+  changedPixels++;maxChannelDelta=Math.max(maxChannelDelta,delta);
+  const key=Array.from(a.data.subarray(i,i+4)).join(",")+">"+Array.from(b.data.subarray(i,i+4)).join(",");pairs.set(key,(pairs.get(key)||0)+1);
+  minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+ }
+ return {equal:changedPixels===0,changedPixels,maxChannelDelta,bounds:changedPixels?[minX,minY,maxX,maxY]:null,
+  commonPairs:[...pairs].sort((a,b)=>b[1]-a[1]).slice(0,8)};
+}
+// Exercise the comparator with equivalent encodings and a real pixel change.
+const sample=new PNG({width:2,height:2});sample.data.fill(255);
+const encoded=PNG.sync.write(sample,{deflateLevel:0}),compressed=PNG.sync.write(sample,{deflateLevel:9});
+assert.equal(compareRasters(encoded,compressed).equal,true);
+sample.data[0]=0;
+assert.deepEqual(compareRasters(encoded,PNG.sync.write(sample)),{equal:false,changedPixels:1,maxChannelDelta:255,bounds:[0,0,0,0],commonPairs:[["255,255,255,255>0,255,255,255",1]]});
+
 async function captureRegion(page,locator){
  // Retain the newer serialized capture order, but let Playwright crop the
  // element itself: page.screenshot clip coordinates are viewport-dependent
@@ -17,7 +42,21 @@ async function captureRegion(page,locator){
  await page.waitForTimeout(40);
  const box=await locator.boundingBox();
  assert.ok(box&&box.width>0&&box.height>0,"screenshot target must have visible bounds");
- return locator.screenshot({animations:"disabled"});
+ // Capture each region at the same viewport origin and exact original
+ // width. Fractional page positions otherwise change glyph rasterization.
+ // Restore the original inline style before continuing functional checks.
+ const originalStyle=await locator.evaluate(el=>{
+   const original=el.getAttribute("style"),rect=el.getBoundingClientRect();
+   if(getComputedStyle(el).position!=="static")throw new Error("comparison root must be statically positioned");
+   let parent=el.parentElement,background="transparent";
+   while(parent){const color=getComputedStyle(parent).backgroundColor;
+     if(color!=="rgba(0, 0, 0, 0)" && color!=="transparent"){background=color;break;}parent=parent.parentElement;}
+   el.style.position="fixed";el.style.top="0";el.style.left="0";el.style.width=rect.width+"px";
+   el.style.backgroundColor=background;el.style.zIndex="2147483647";return original;
+ });
+ function screenshot(){return locator.screenshot({animations:"disabled"});}
+ try{return await screenshot();}
+ finally{await locator.evaluate((el,style)=>{if(style===null)el.removeAttribute("style");else el.setAttribute("style",style);},originalStyle);}
 }
 
 async function inspect(browser,origin,width,theme,verifyChanges){
@@ -29,6 +68,15 @@ async function inspect(browser,origin,width,theme,verifyChanges){
  const response=await page.goto(origin+"/how-it-works/",{waitUntil:"domcontentloaded",timeout:30000});
  assert.equal(response?.status(),200);
  await page.evaluate(async()=>{await document.fonts?.ready;});
+ // The fixed pre-grid comparator predates the approved gold palette. Verify
+ // the live palette independently, then normalize only these three tokens
+ // for the historical pixel comparison. All other styles remain real.
+ const historical=theme==="dark"?["#d8bc7c","#e2c991","#d8bc7c"]:["#8b6a40","#6e512e","#d8bc7c"];
+ const approved=theme==="dark"?["#e0c478","#ead18a","#e0c478"]:["#876629","#684d1e","#d8bc7c"];
+ const tokenNames=["--public-accent","--public-accent-dark","--public-accent-highlight"];
+ const actual=await page.evaluate(names=>names.map(name=>getComputedStyle(document.documentElement).getPropertyValue(name).trim().toLowerCase()),tokenNames);
+ assert.deepEqual(actual,verifyChanges?approved:historical,"approved and historical public palette "+theme);
+ if(verifyChanges)await page.addStyleTag({content:"html[data-theme="+theme+"]{"+tokenNames.map((name,i)=>name+":"+historical[i]+" !important").join(";")+"}"});
  const snapshots=[];
  for(const selector of selectors){
    const root=page.locator(selector),details=root.locator("details");
@@ -47,6 +95,11 @@ async function inspect(browser,origin,width,theme,verifyChanges){
          fontSize:css.fontSize,lineHeight:css.lineHeight,overflow:css.overflow};
      });
    });
+   const descendantStyles=await root.evaluate(el=>[el,...el.querySelectorAll("*")].map(node=>{
+     const c=getComputedStyle(node);return {tag:node.tagName,cls:node.className,
+       color:c.color,background:c.backgroundColor,border:c.borderColor,font:c.font,
+       opacity:c.opacity,shadow:c.boxShadow,decoration:c.textDecoration};
+   }));
    const closedScreenshot=await captureRegion(page,root);
    await details.first().locator("summary").click();
    assert.equal(await details.first().evaluate(el=>el.open),true);
@@ -74,7 +127,7 @@ async function inspect(browser,origin,width,theme,verifyChanges){
    assert.deepEqual(await details.evaluateAll(nodes=>nodes.map(n=>n.open)),[true,true,false]);
    await details.first().locator("summary").click();
    await details.nth(1).locator("summary").click();
-   snapshots.push({selector,closedScreenshot,screenshotOpened,closedRects,closedDom,closedMetrics,firstRects});
+   snapshots.push({selector,closedScreenshot,screenshotOpened,closedRects,closedDom,closedMetrics,descendantStyles,firstRects});
  }
  assert.deepEqual(errors,[],"uncaught browser errors: "+JSON.stringify(errors));
  await context.close();
@@ -95,12 +148,16 @@ for(const engine of [chromium,webkit]){
      assert.equal(after[i].closedDom,before[i].closedDom,"closed-state DOM changed");
      assert.deepEqual(after[i].closedMetrics,before[i].closedMetrics,
        "closed-state CSS and geometry changed in "+selectors[i]+" "+engine.name()+" "+width+" "+theme);
-     const closedPixelsEqual=after[i].closedScreenshot.equals(before[i].closedScreenshot);
+     const raster=compareRasters(after[i].closedScreenshot,before[i].closedScreenshot);
+     const closedPixelsEqual=raster.equal;
      if(!closedPixelsEqual) allClosedPixelEqual=false;
      if(!closedPixelsEqual) {
        if(publishReview) await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-closed-main-"+i+".png",before[i].closedScreenshot);
        if(publishReview) await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-closed-candidate-"+i+".png",after[i].closedScreenshot);
-       console.log("HOW_ACCORDION_CLOSED_PIXEL_REVIEW "+JSON.stringify({engine:engine.name(),width,theme,selector:selectors[i],domEqual:true,computedAndGeometryEqual:true}));
+       const styleDifferences=after[i].descendantStyles.flatMap((style,n)=>{
+         const previous=before[i].descendantStyles[n];return JSON.stringify(style)===JSON.stringify(previous)?[]:[{index:n,before:previous,after:style}];
+       }).slice(0,8);
+       console.log("HOW_ACCORDION_CLOSED_PIXEL_REVIEW "+JSON.stringify({engine:engine.name(),width,theme,selector:selectors[i],domEqual:true,computedAndGeometryEqual:true,raster,styleDifferences}));
        // Non-deterministic WebKit capture must be reviewed separately; never report pixel parity.
        assert.equal(engine.name(),"webkit","Chromium closed pixel regression");
      }
