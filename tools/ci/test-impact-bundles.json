@@ -256,6 +256,10 @@
         "app/core/technical-drawings.js",
         "app/core/validation.js",
         "app/core/visibility.js",
+        "app/core/ui-copy.js",
+        "app/core/scene-geometry.js",
+        "app/core/scene-component.js",
+        ".github/workflows/development-viewer-price-gate.yml",
         "app/data/hierarchy-defaults.js"
       ],
       "execution": [
@@ -272,6 +276,12 @@
             "node tests/viewer-base-price-browser-gate.mjs"
           ],
           "assertion": "typed price publication, save/ETag contract, endpoint safety, public projection, and local cross-browser Viewer behavior"
+        },
+        {
+          "workflow": ".github/workflows/development-viewer-price-gate.yml",
+          "scope": "pull_request and push on development; path filtered",
+          "commands": ["node --test tests/ci/viewer-price-wire-contract.test.cjs"],
+          "assertion": "Viewer wire allowlist, price validation, startup recovery and repository adapter contracts"
         }
       ]
     },
