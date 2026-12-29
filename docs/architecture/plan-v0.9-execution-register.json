@@ -1039,12 +1039,12 @@
       "chapter": "I",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "development": "done",
+      "main": "not_applicable",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "docs/architecture/metrics/md-009-config-painted-backdrop-2026-12-17.json.gz",
@@ -1076,8 +1076,9 @@
       "source": "tests/ci/config-painted-backdrop.cjs",
       "sha": "e603077287b5ab1b554a00f6e8273e1a004511d5",
       "detail": "A medição local de pintura cobre 48 estados com política padrão e dock desativado, 368 ocorrências, menores razões 4,59:1 e 4,89:1 em duas execuções e nenhuma abaixo do limiar. O dock desativado é verificado após validação da configuração. Cadeias filtradas ou não opacas e estados hospedados continuam fora do recorte."
-    }],
-      "nextAction": "Preservar a prova de pintura de navegação e dock nas duas políticas. Reavaliar cadeias filtradas, não opacas ou fora da amostragem quando houver consumidor afetado; homologação hospedada e humana permanecem separadas."
+    },
+        {"source": "docs/architecture/metrics/md-009-current-config-backdrop-uncertainty-2026-12-02.md", "sha": "5c9703ac811fe1cc37e6917f5043b67b1dd179c1", "detail": "Full local audit with exact main 78a749689dac63aa7ab83a8af011ffc62f3e05dd and development application tree 2510d90e7b9e4d03054254309ac2f7f56e3b3efb. Harness fe447443963ecefca27a478acb7cfc04d8536717: 240 candidate states, 2496 occurrences, 160 paint states, 1664 text samples including 384 generated labels. Minimum 4.59:1, zero sampled failures on both. Scope excludes obscured or filtered chains, arbitrary content and hosted approval. Main requires no runtime change for this audit."}],
+      "nextAction": "Revalidate the localized navigation and dock subgates when relevant content, composition or policy changes. Hosted and human approval remain separate."
     },
     {
       "order": 13,

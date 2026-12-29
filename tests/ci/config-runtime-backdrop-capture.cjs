@@ -6,6 +6,7 @@ const fs = require("node:fs");
 const assert = require("node:assert/strict");
 
 const output = process.argv[2];
+const fullAudit = process.argv.includes("--full-audit");
 assert.ok(output, "Pass a .json.gz output path");
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const paths = [
@@ -14,7 +15,7 @@ const paths = [
   "app/core/published-buyer-projection.js", "tests/ci/local-buyer-config-server.mjs",
   "tests/ci/local-buyer-config-fixture.mjs"
 ];
-const source = { commit: git("rev-parse", "HEAD"),
+const source = { commit: git("rev-parse", "HEAD"), runnerBlob: git("hash-object", __filename),
   blobs: Object.fromEntries(paths.map(p => [p, git("rev-parse", "HEAD:" + p)])) };
 const server = spawn(process.execPath, ["tests/ci/local-buyer-config-server.mjs"], {
   env: { ...process.env, CI_LOCAL_CONFIG_PORT: "0" }, stdio: ["ignore", "pipe", "pipe"]
@@ -33,8 +34,8 @@ const ready = new Promise((resolve, reject) => {
   server.once("exit", code => { clearTimeout(timeout); reject(Error("fixture exit " + code)); });
 });
 
-async function capture(page) {
-  return page.evaluate(() => {
+async function capture(page, fullAudit) {
+  return page.evaluate(fullAudit => {
     const selector = el => {
       if (el === document.documentElement) return "html";
       if (el === document.body) return "body";
@@ -77,7 +78,11 @@ async function capture(page) {
       if (!ancestors.some(a => a.backdropFilter !== "none")) continue;
       const surface = el.closest(".flow-nav") ? "navigation" : el.closest(".flow-actions") ? "dock" : "unclassified";
       const composition = ancestors.find(a => a.backdropFilter !== "none");
-      candidates.push({ path: selector(el), text, bounds: bounds(el), surface,
+      const after = getComputedStyle(el, "::after");
+      const generatedText = fullAudit && el.matches(".flow-step__label") && after.content !== "none" &&
+        after.content !== "normal" && parseFloat(after.fontSize) > 0
+        ? { content: after.content, fontSize: after.fontSize, color: after.color } : null;
+      candidates.push({ path: selector(el), text, generatedText, bounds: bounds(el), surface,
         cause: "backdrop-filter", compositionAncestor: composition.path, ancestors });
     }
     const dock = document.querySelector(".flow-actions");
@@ -90,7 +95,7 @@ async function capture(page) {
           text: el.textContent.trim().slice(0, 120) })) : [] },
       candidates
     };
-  });
+  }, fullAudit);
 }
 
 async function main() {
@@ -99,7 +104,7 @@ async function main() {
     const port = await ready;
     browser = await chromium.launch({ headless: true });
     const states = [];
-    for (const width of [320, 768, 1366]) for (const theme of ["light", "dark"])
+    for (const width of (fullAudit ? [320, 390, 768, 1050, 1366] : [320, 768, 1366])) for (const theme of ["light", "dark"])
       for (const policy of ["default", "dock-disabled"]) {
         const context = await browser.newContext({ viewport: { width, height: 700 },
           colorScheme: theme, reducedMotion: "reduce", serviceWorkers: "block" });
@@ -121,16 +126,16 @@ async function main() {
           await page.waitForFunction(() => document.documentElement.dataset.theme &&
             document.documentElement.dataset.layoutProfile && document.documentElement.dataset.publishedConfigurationStatus === "validated" && document.querySelector(".flow-nav [data-step]"),
             null, { timeout: 15000 });
-          for (const step of ["modules", "services"]) {
+          for (const step of (fullAudit ? ["modules", "finishes", "services", "summary"] : ["modules", "services"])) {
             if (step !== "modules") {
-              await page.locator('.flow-nav [data-step="services"]').click();
-              await page.waitForFunction(() => document.querySelector('.flow-nav [data-step="services"]')?.getAttribute("aria-current") === "step",
-                null, { timeout: 10000 });
+              await page.locator('.flow-nav [data-step="' + step + '"]').click();
+              await page.waitForFunction(id => document.querySelector('.flow-nav [data-step="' + id + '"]')?.getAttribute("aria-current") === "step",
+                step, { timeout: 10000 });
             }
             for (const fraction of [0, 0.5, 1]) {
               await page.evaluate(f => window.scrollTo(0, Math.max(0, document.documentElement.scrollHeight - innerHeight) * f), fraction);
               await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-              const state = await capture(page);
+              const state = await capture(page, fullAudit);
               assert.equal(state.theme, theme);
               assert.equal(state.dock.enabled, String(policy === "default"));
               states.push({ width, requestedTheme: theme, fixturePolicy: policy, step, scrollFraction: fraction, ...state });
@@ -138,9 +143,13 @@ async function main() {
           }
         } finally { await context.close(); }
       }
-    assert.equal(states.length, 72);
+    assert.equal(states.length, fullAudit ? 240 : 72);
     assert.deepEqual(new Set(states.map(s => s.profile)), new Set(["compact", "stacked", "side-rail"]));
     assert.ok(states.some(s => s.candidates.length));
+    if (fullAudit) {
+      const labels = states.flatMap(s => s.candidates.map(c => c.generatedText?.content).filter(Boolean));
+      assert.ok(new Set(labels).size >= 4, "Compact navigation labels must be recorded");
+    }
     const groups = new Map();
     for (const state of states) for (const candidate of state.candidates) {
       assert.ok(["navigation", "dock"].includes(candidate.surface), "Every candidate needs a consumer surface");
@@ -150,7 +159,7 @@ async function main() {
     }
     assert.ok([...groups.keys()].some(k => k.startsWith("navigation/")), "Navigation coverage is required");
     assert.ok([...groups.keys()].some(k => k.startsWith("dock/")), "Dock coverage is required");
-    const report = { schema: "M2DConfigRuntimeCSSOM/1", source,
+    const report = { mode: fullAudit ? "full-audit" : "gate", schema: "M2DConfigRuntimeCSSOM/1", source,
       scope: "Local Chromium and synthetic V5 fixture; dock-disabled is a local policy variation. Computed candidates only. No painted contrast, hosted authentication or production approval.",
       states };
     fs.writeFileSync(output, gzipSync(Buffer.from(JSON.stringify(report) + "\n")));
