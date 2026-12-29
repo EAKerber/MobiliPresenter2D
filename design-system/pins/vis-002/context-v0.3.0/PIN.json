@@ -58,11 +58,11 @@
   "runtimeVerification": {
     "environment": "production",
     "siteUrl": "https://casaemmodulos.casa",
-    "deployId": "6b087a681f3c99dd67c32fb9",
+    "deployId": "6b3323853d72d3a8ffedf6c7",
     "deployState": "ready",
-    "deployedProductCommit": "9f422ffe2112c06efd296425adb84dcb607bb563",
-    "observedAt": "2026-11-26",
-    "method": "anonymous production DOM/CSSOM readback in an isolated Chromium context; deploy identity cross-checked with Netlify",
+    "deployedProductCommit": "0e7d45e72baac24d0869b007ecd2dd1ce49fcfad",
+    "observedAt": "2026-12-29",
+    "method": "anonymous public DOM/CSSOM readback in isolated Chromium at 1366px in light and dark themes; deploy identity cross-checked with Netlify",
     "stylesheetImport": "https://casaemmodulos.casa/design-system/vis002c-long-copy-light-v0.3.0.css?v=vis002c-0.3.0",
     "tokenValue": "#292723",
     "computedColor": "rgb(41, 39, 35)",
@@ -129,7 +129,7 @@
         "effectiveBackground": "rgb(240, 237, 232)"
       }
     ],
-    "backgroundResolution": "All ten contexts resolved to the mapped opaque background; no background image or filter was observed in their ancestor chains.",
+    "backgroundResolution": "All ten mapped light contexts resolved to their expected opaque backgrounds; ancestor opacity, filter and blend mode were checked in the observed Chromium session.",
     "darkThemeControl": {
       "theme": "dark",
       "contexts": [
@@ -184,7 +184,7 @@
           "computedColor": "rgb(196, 188, 178)"
         }
       ],
-      "note": "All ten mapped targets reverted to the existing dark-theme computed color; the candidate remains scoped to light theme."
+      "note": "All ten mapped targets matched the previously recorded dark-theme computed color in this readback; no other contexts are claimed."
     }
   }
 }

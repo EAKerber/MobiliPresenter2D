@@ -24,7 +24,7 @@ function contrast(a,b){
   return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);
 }
 test("Git blob hashing is stable for Windows CRLF checkouts",async()=>{
-  const lf=await readFile(resolve(root+"PIN.json"),"utf8");
+  const lf=(await readFile(resolve(root+"PIN.json"),"utf8")).replaceAll(String.fromCharCode(13,10),String.fromCharCode(10));
   const crlf=lf.replace(/\n/g,"\r\n");
   assert.equal(blobText(crlf),blobText(lf));
 });

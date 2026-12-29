@@ -6,6 +6,9 @@ on:
     paths:
       - 'tests/ci/public-text-contrast-semantic.mjs'
       - 'tests/ci/vis002-context-pin.test.mjs'
+      - 'scripts/vis002c-pin-lifecycle.mjs'
+      - 'tools/ci/build-workflow-inventory.mjs'
+      - 'tests/ci/vis002-workflow-trigger.test.mjs'
       - 'design-system/pins/vis-002/context-v0.3.0/**'
       - 'app/design-system/vis002c-long-copy-light-v0.3.0.css'
       - 'app/index.html'
@@ -34,6 +37,9 @@ on:
     paths:
       - 'tests/ci/public-text-contrast-semantic.mjs'
       - 'tests/ci/vis002-context-pin.test.mjs'
+      - 'scripts/vis002c-pin-lifecycle.mjs'
+      - 'tools/ci/build-workflow-inventory.mjs'
+      - 'tests/ci/vis002-workflow-trigger.test.mjs'
       - 'design-system/pins/vis-002/context-v0.3.0/**'
       - 'app/design-system/vis002c-long-copy-light-v0.3.0.css'
       - 'app/index.html'
@@ -74,7 +80,7 @@ jobs:
       - name: Pin gate, static generation, syntax
         run: |
           node --check tests/ci/public-text-contrast-semantic.mjs
-          node --test tests/ci/vis002-context-pin.test.mjs
+          node --test tests/ci/vis002-context-pin.test.mjs tests/ci/vis002-workflow-trigger.test.mjs
           npm run pages:check
       - name: Install matching browser client only
         run: |
