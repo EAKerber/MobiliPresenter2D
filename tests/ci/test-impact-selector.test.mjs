@@ -523,7 +523,7 @@ test('Admin and temporary-session access changes select their authorization boun
     'tests/private-menu-logout-browser.cjs'
   ];
   const selection = selectBundles(focusedPaths, map);
-  assert.deepEqual(ids(selection), ['access-surface']);
+  assert.deepEqual(ids(selection), ['buyer-configuration-boundary', 'access-surface']);
   assert.equal(selection.fallback.enabled, false);
   assert.deepEqual(selection.unknownPaths, []);
 
@@ -544,7 +544,7 @@ test('Admin and temporary-session access changes select their authorization boun
     ['access-session-browser', 'node tests/private-menu-logout-browser.cjs']
   ];
   for (const [jobId, command] of routes) {
-    assert(selection.selectedBundles[0].execution.some((entry) =>
+    assert(selection.selectedBundles.find(bundle => bundle.id === 'access-surface').execution.some((entry) =>
       entry.workflow === workflowPath && entry.commands.includes(command)
     ), 'impact map must preserve the exact command for ' + jobId);
     assert(workflow.commands.some((entry) => entry.jobId === jobId && entry.command.includes(command)),
@@ -1321,4 +1321,29 @@ test('Every declared impact command remains executable in its current workflow',
       if (condition) assert.equal(condition, conditional.get(file + '|' + command), file + ': ' + command);
     }
   }
+});
+
+test('Buyer lifecycle changes trigger the composed authorization gate on both destinations', () => {
+  const workflowPath = '.github/workflows/buyer-configuration-boundary.yml';
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  const sources = [
+    'netlify/functions/access-grants.mjs',
+    'netlify/functions/access-redeem.mjs',
+    'netlify/functions/access-session-status.mjs',
+    'tests/access-buyer-grant-lifecycle.test.mjs',
+    'tests/ci/cp-public-session-contract.test.mjs',
+    'docs/reconciliation/cp-public/legacy/email/netlify/lib/buyer-session-core.cjs'
+  ];
+  for (const source of sources) {
+    assert(ids(selectBundles([source], map)).includes('buyer-configuration-boundary'), source);
+    assert(existsSync(path.join(root, source)), source);
+    for (const name of ['pull_request', 'push']) {
+      const event = workflow.events.find(entry => entry.name === name);
+      assert(event?.paths.includes(source), name + ': ' + source);
+      assert.deepEqual([...event.branches].sort(), ['development', 'main']);
+    }
+  }
+  const route = workflow.commands.find(entry => entry.command.includes('node --test tests/access-buyer-grant-lifecycle.test.mjs'));
+  assert(route && !route.if && !route.jobIf);
+  assert(route.command.includes('tests/ci/cp-public-session-contract.test.mjs'));
 });
