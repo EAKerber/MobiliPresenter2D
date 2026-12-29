@@ -913,7 +913,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "bfe77d6b0c6e58d52c0d396744cc8702b74c40c8"
+          "blobSha": "961349b076d425051b08ba970b0821e8a9b69862"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -979,7 +979,7 @@
           "assertions": [
             {
               "path": "app/tools/test-core.js",
-              "blobSha": "bfe77d6b0c6e58d52c0d396744cc8702b74c40c8",
+              "blobSha": "961349b076d425051b08ba970b0821e8a9b69862",
               "scope": "Core/source/CSS assertions; not a full Configurator browser or visual-equivalence proof."
             }
           ]
@@ -1349,7 +1349,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "bfe77d6b0c6e58d52c0d396744cc8702b74c40c8"
+          "blobSha": "961349b076d425051b08ba970b0821e8a9b69862"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -2151,7 +2151,7 @@
         },
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "bfe77d6b0c6e58d52c0d396744cc8702b74c40c8"
+          "blobSha": "961349b076d425051b08ba970b0821e8a9b69862"
         }
       ],
       "workflows": [
@@ -3585,6 +3585,7 @@
     {"scope":"Reuse the existing shared visually-hidden utility for Configurator headings and live announcements.","previousPins":{"app/config/index.html":"556b357e891881eedd15a70eb68d11ae6a70187f","app/styles.css":"fa70b7ead16eea84de64cfdf9bb4788e7c56a60f","app/tools/test-core.js":"0707f86823a484a4179cdba98b304d06596d0a6a","tests/flow-layout-browser.cjs":"3490bcc67d56a991a3e9b8b2149754b5cc082c9d","tests/ui-theme-contract.cjs":"111e1a50eee9b0e3105160a4453614eaf6b23c5d"},"currentPins":{"app/config/index.html":"8b47db1d221bf5e44ed678c1918a309cbcf02d2e","app/styles.css":"0620315dfa24b0dff9c7bcb18c8cb024f9d47491","app/tools/test-core.js":"ac3cfd3676b4e2a2ee51fcb057f3132ada31a507","tests/flow-layout-browser.cjs":"2964460aef13ebe6052e36ecd7d411a20d6b343f","tests/ui-theme-contract.cjs":"d361b84f30ad36a15929ff2085881f3fe089ce69"},"sourceCommit":"9dd358f28801042fed0138f34022fc4e850c5b9a","validation":"Local Chromium and WebKit passed three widths in both themes. Static theme, core and copy contracts passed. Hosted gates and human assistive review remain separate."},
     {"scope":"Remove superseded light-copy declarations while retaining the pinned VIS-002C consumers.","previousPins":{"app/landing/landing.css":"84e4d0a8840fe80d83c6c1e984407fce8657d8ef"},"currentPins":{"app/landing/landing.css":"86b26dcefe5ff5c7cd0aeac7cfa2d833624a0b00"},"sourceCommit":"8cf6e6a5bd2fab252d1665e47ba757ac1d2c9e75","validation":"Local Chromium and WebKit passed 24 route, theme and width cases; pin verifier passed. Exact-head gates remain required."},
     {"scope":"Watch shared scene CSS in the Viewer price/focus gate on PR and push; preserve prior execution receipts.","previousPins":{".github/workflows/viewer-base-price-contract-gate.yml":"a670c9f929f487131aa002b172cf089e2b555436"},"currentPins":{".github/workflows/viewer-base-price-contract-gate.yml":"46575afc508eabd504924331d5a9fb85fee260aa"},"sourceCommit":"03e653163ba798e6e445bec50a001869b80fdc35","validation":"Trigger contract failed before the workflow fix and passed after it. Browser gate remains required on exact head."},
-    {"scope":"Canonical Git text verification for ARC-03C and the VIS-002 reference pin.","previousPins":{"scripts/verify-design-system-reference-pin.mjs":"de26059dbf92dfea2d334dbc7a6d5cadf66a0901","tests/arc03c-historical-prototype-guards.test.mjs":"0e00085c8713f4f5ca22403b6c0e296048d0850b","tests/design-system-reference-pin.test.mjs":"5a7262b95dd7e207ed70cf7f9f2408f018083108"},"currentPins":{"scripts/verify-design-system-reference-pin.mjs":"d229f5de0ae36f3705b3d35c1cad93ccfc9472ff","tests/arc03c-historical-prototype-guards.test.mjs":"807f527db1622775a3ee3fe2a858b664a6ea7f0e","tests/design-system-reference-pin.test.mjs":"8ffbb38c235a68d9e9d6dbfdb9a5834a336ef7df"},"sourceCommit":"b0bded8603446b02cf3425866f818b411155230d","validation":"Windows CRLF checkout previously failed two tests; canonical text, committed-blob and tampered-content checks now pass. Prior receipts retain their original identities."}
+    {"scope":"Canonical Git text verification for ARC-03C and the VIS-002 reference pin.","previousPins":{"scripts/verify-design-system-reference-pin.mjs":"de26059dbf92dfea2d334dbc7a6d5cadf66a0901","tests/arc03c-historical-prototype-guards.test.mjs":"0e00085c8713f4f5ca22403b6c0e296048d0850b","tests/design-system-reference-pin.test.mjs":"5a7262b95dd7e207ed70cf7f9f2408f018083108"},"currentPins":{"scripts/verify-design-system-reference-pin.mjs":"d229f5de0ae36f3705b3d35c1cad93ccfc9472ff","tests/arc03c-historical-prototype-guards.test.mjs":"807f527db1622775a3ee3fe2a858b664a6ea7f0e","tests/design-system-reference-pin.test.mjs":"8ffbb38c235a68d9e9d6dbfdb9a5834a336ef7df"},"sourceCommit":"b0bded8603446b02cf3425866f818b411155230d","validation":"Windows CRLF checkout previously failed two tests; canonical text, committed-blob and tampered-content checks now pass. Prior receipts retain their original identities."},
+    {"scope":"Align core assertions with shared scene mask ownership and its CSS cache revision.","previousPins":{"app/tools/test-core.js":"bfe77d6b0c6e58d52c0d396744cc8702b74c40c8"},"currentPins":{"app/tools/test-core.js":"961349b076d425051b08ba970b0821e8a9b69862"},"validation":"Core contract passes locally; shared mask geometry remains covered by the scene CSS contract."}
   ]
 }
