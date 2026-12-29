@@ -2196,7 +2196,8 @@
       "sha": "01858fb6b2e32cf08f01ae958cc87e379447b928",
       "detail": "O gate móvel reage a alterações nas fontes canônicas da Home e de Como funciona em push e PR. O teste confirma os dois gatilhos e a execução do contrato de geometria. Onze testes locais passaram."
     },
-        {"source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml", "sha": "777ab7a9b8ee14553af475b228dde62ef855e163", "detail": "Os testes de seleção verificam os seis workflows de browser associados ao helper visual e os gatilhos de layout em PR e push. A execução de CI fica registrada separadamente."}
+        {"source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml", "sha": "777ab7a9b8ee14553af475b228dde62ef855e163", "detail": "Os testes de seleção verificam os seis workflows de browser associados ao helper visual e os gatilhos de layout em PR e push. A execução de CI fica registrada separadamente."},
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52414398585; tests/how-accordion-grid-browser-gate.mjs", "sha": "fd440c5cb628d799ecdd406777d7a644238f83af", "detail": "O gate do acordeao compara pixels RGBA exatos em origem comum, verifica a paleta aprovada separadamente e preserva DOM, geometria e teclado. Oito combinacoes Chromium/WebKit passaram na execucao 52414398585, com paridade exata."}
       ],
       "nextAction": "Preserve private-navigation and readiness trigger coverage. Revalidate remaining critical workflow imports and target-specific paths."
     },
@@ -5274,7 +5275,8 @@
       "sha": "e6e9fe7895c40cca32355fe0e5d9c6a0ad426501",
       "detail": "Local Chromium verified the 256-case glass model and four rendered states with zero automatic images and four opt-in masked images with context. CSS module-number crops now require explicit review. Temporary images were discarded; no visual approval is claimed."
     },
-        {"source": "tests/test_visual_evidence_retention.py; tests/ci/visual-review.cjs; .github/workflows/admin-hierarchy-browser.yml", "sha": "777ab7a9b8ee14553af475b228dde62ef855e163", "detail": "Capturas opcionais de Admin e mobile usam máscara de campos sensíveis; a captura pública permanece no candidato hospedado. Imagens solicitadas expiram em três dias; relatórios estruturados permanecem separados. Oito testes locais de retenção passaram. A aprovação visual humana permanece independente."}
+        {"source": "tests/test_visual_evidence_retention.py; tests/ci/visual-review.cjs; .github/workflows/admin-hierarchy-browser.yml", "sha": "777ab7a9b8ee14553af475b228dde62ef855e163", "detail": "Capturas opcionais de Admin e mobile usam máscara de campos sensíveis; a captura pública permanece no candidato hospedado. Imagens solicitadas expiram em três dias; relatórios estruturados permanecem separados. Oito testes locais de retenção passaram. A aprovação visual humana permanece independente."},
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52414398585; tests/how-accordion-grid-browser-gate.mjs", "sha": "fd440c5cb628d799ecdd406777d7a644238f83af", "detail": "A captura historica do acordeao usa origem e largura controladas, sem tolerancia de pixels. Oito combinacoes passaram na execucao 52414398585; imagens continuam opt-in. A aprovacao visual humana permanece separada."}
       ],
       "nextAction": "Apply the policy to remaining visual consumers without reproducible context. Glass and module-number image crops now require explicit review; preserve approved references."
     },
