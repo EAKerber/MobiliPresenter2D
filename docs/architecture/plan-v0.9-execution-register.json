@@ -7224,9 +7224,9 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "tests/admin-v5-save-browser.cjs; app/admin/admin.js",
@@ -7458,8 +7458,13 @@
       "source": "app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs; tests/ui-theme-contract.cjs; app/admin.html",
       "sha": "4b9ba6390c824172db3fd6fd7e3d7c792caa28aa",
       "detail": "O candidato alinha o nome acessível ao rótulo visível das caixas de visibilidade inicial do Configurador e Viewer e de atividade dos serviços. O navegador local sintético e o contrato de tema passaram. A revisão humana com leitor de tela e a publicação ainda não foram demonstradas."
-    }],
-      "nextAction": "Preservar a distinção dos controles de estado inicial. Os nomes acessíveis incluem o rótulo visível e o item; a revisão com leitor de tela e a promoção seletiva permanecem separadas."
+    },
+        {
+          "source": "Admin native V5 browser readback; Product main b9413338 and Netlify production 6b3323853d72d3a8ffedf6c7",
+          "sha": "0e7d45e72baac24d0869b007ecd2dd1ce49fcfad",
+          "detail": "The published Admin, shared UI copy and V5 runtime sources match the tested main tree. Local Chromium passed the native hierarchy and V5 Save/readback suites with synthetic data, including distinct initial Configurator/Viewer/service controls, stage and finish availability, disabled publication guidance, explicit Save and reload. The initial local timeout was caused by omitted sparse-checkout images; both suites passed after restoring tracked app assets. No production writes or new visual approval. Human assistive review remains under TST-021."
+        }],
+      "nextAction": "DoD de CMP-017 comprovado nas duas linhas e no código publicado. Preservar os contratos específicos de visibilidade, disponibilidade e publicação; a revisão assistiva humana permanece em TST-021."
     },
     {
       "order": 92,
