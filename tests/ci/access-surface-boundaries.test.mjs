@@ -619,6 +619,11 @@ test("private menu renders authoritative roles and ignores stale asynchronous se
   assert.equal(location.assigned, undefined, "Identity failure does not redirect");
   assert.equal(logoutStatus.textContent, "Não foi possível encerrar o acesso. Verifique a conexão e tente novamente.");
   assert.equal(logoutButton.disabled, false);
+  authCallback("login", { id: "admin-2", roles: ["admin"], email: "other@example.test" });
+  assert.equal(logoutStatus.className, "visually-hidden", "a new account clears the previous logout failure");
+  assert.equal(logoutStatus.textContent, "");
+  assert.equal(logoutStatus.getAttribute("role"), "status", "a new account restores ordinary status");
+  assert.equal(logoutStatus.getAttribute("aria-live"), "polite");
   failIdentityLogout = false;
   holdLogout = true;
   const before = fetchCalls.length;
