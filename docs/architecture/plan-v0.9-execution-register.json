@@ -4150,6 +4150,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/core/scene-component.css; app/styles.css; app/viewer/viewer.css; tests/ui-theme-browser.cjs; tests/ui-theme-contract.cjs",
+          "sha": "986de0997bc561e44b260e4a77918c78d60888b3",
+          "detail": "FND-03 scene family: the shared hotspot tag now owns identical border, surface, radius and typography in Configurator and Viewer; each retains its color and focus behavior. Local Chromium compared the former and current computed skin for both consumers, themes and selection states. The eight-shell browser suite, static contracts, page provenance and critical inventory tests passed. This scoped extraction does not certify scene geometry, hosted deployment or human assistive review."
+        },
+        {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1577",
           "sha": "c4a38b0ca5f4a07a0c6712ddee4a0bc6195b3d96",
           "detail": "A família neutra reutiliza visually-hidden e o carrossel do Configurador preserva indicadores compactos em alvos de 24px. Deploy 6b33f3e0cc298ea0cdae4bca READY. #1576 também removeu três declarações de texto superadas e publicou a correção de ícones. As demais famílias conservam suas avaliações contextuais."
@@ -4216,7 +4221,7 @@
         {"source": "app/styles.css; tests/buyer-v5-browser.cjs; app/config/index.html", "sha": "ce6a4f9612ab12ee00006094eca38ef5ec92122c", "detail": "Configurator carousel indicators retain their compact visual shape inside 24px pointer targets. Local Chromium checked non-overlap at 320, 390 and 1366px, forced colors and reduced motion. Full assistive review and hosted publication remain separate."},
         {"source":"app/config/index.html; app/styles.css; tests/ui-theme-contract.cjs; tests/flow-layout-browser.cjs","sha":"9dd358f28801042fed0138f34022fc4e850c5b9a","detail":"A fam\u00edlia neutra reutiliza a classe visually-hidden j\u00e1 compartilhada por Admin e Configurador. Remove a regra local duplicada e preserva an\u00fancio polite, t\u00edtulo sem\u00e2ntico e aus\u00eancia de foco. Chromium e WebKit passaram em 320, 390 e 1366px nos dois temas. Homologa\u00e7\u00e3o assistiva humana permanece separada."}
       ],
-      "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
+      "nextAction": "Preserve scoped scene-tag ownership in both renderers. Continue FND-03 family 7 geometry/mask/order validation and family 8 protected feedback only where justified; preserve contextual variants and record rejected extractions. Human and hosted review remain separate."
     },
     {
       "order": 51,
