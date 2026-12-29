@@ -1767,7 +1767,7 @@ pricingList.addEventListener("change", (event) => {
   if (!input) return;
   const error = applyPricingInput(input);
   if (error) {
-    setMessage(saveMessage, error, "error");
+    setMessage(saveMessage, error, "error", true);
     return;
   }
   if (

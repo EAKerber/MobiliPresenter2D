@@ -317,7 +317,9 @@ for (const file of shells) {
     assert.doesNotMatch(tag.tag, /\s(?:async|defer)(?=[\s=>])|\stype="module"/i,
       file + " must load the preference bootstrap synchronously");
   }
-  if (file === "app/access/index.html") continue;
+  assert(html.includes('sizes="32x32" href="/branding/favicon-32.png"'), file + " 32px favicon");
+  assert(html.includes('sizes="192x192" href="/branding/android-chrome-192.png"'), file + " Android icon");
+  assert(html.includes('sizes="180x180" href="/branding/apple-touch-icon.png"'), file + " Apple icon size");
   assert(html.includes('href="/branding/favicon.ico"'), file + " favicon");
   assert(html.includes('href="/branding/apple-touch-icon.png"'), file + " apple touch icon");
   if (file === "app/config/index.html") {
@@ -540,6 +542,28 @@ for (const [file, expected] of Object.entries(expectedBlobs)) {
   const hash = crypto.createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
   assert.equal(hash, expected, "homologated asset unchanged: " + file);
 }
+// Intrinsic PNG dimensions must agree with the declared icon and logo sizes.
+for (const [file, width, height] of [
+  ["favicon-32.png", 32, 32], ["apple-touch-icon.png", 180, 180], ["android-chrome-192.png", 192, 192],
+  ["logo-light-380.png", 380, 136], ["logo-dark-380.png", 380, 136],
+  ["logo-light-splash-1548.png", 1548, 553], ["logo-dark-splash-1548.png", 1548, 553]
+]) {
+  const bytes = fs.readFileSync(path.join(root, "app/branding", file));
+  assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", file + " PNG signature");
+  assert.equal(bytes.toString("ascii", 12, 16), "IHDR", file + " PNG header");
+  assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [width, height], file + " intrinsic size");
+}
+const iconBytes = fs.readFileSync(path.join(root, "app/branding/favicon.ico"));
+assert.equal(iconBytes.readUInt16LE(0), 0, "ICO reserved header");
+assert.equal(iconBytes.readUInt16LE(2), 1, "ICO image type");
+const iconCount = iconBytes.readUInt16LE(4);
+assert.ok(iconCount > 0 && 6 + 16 * iconCount <= iconBytes.length, "ICO directory");
+for (let index = 0; index < iconCount; index++) {
+  const entry = 6 + 16 * index;
+  const length = iconBytes.readUInt32LE(entry + 8), offset = iconBytes.readUInt32LE(entry + 12);
+  assert.ok(length > 0 && offset >= 6 + 16 * iconCount && offset + length <= iconBytes.length, "ICO image bounds");
+}
+
 function harness(osDark, initialMode, copyOverride) {
   const selectedCopy = arguments.length >= 3 ? copyOverride : copy;
   const saved = initialMode ? { "casa-ui-theme-mode-v1": initialMode } : {};

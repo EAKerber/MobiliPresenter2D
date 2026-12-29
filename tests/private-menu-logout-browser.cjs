@@ -310,6 +310,10 @@ async function verifyPageLogoutOwnership(browser, origin) {
     const button = page.locator("#logoutButton");
     const status = page.locator("[data-private-account] [role=alert]");
     await button.waitFor({ state: "visible" });
+    const liveStatus = page.locator("[data-private-account] p[role=status][aria-atomic=true]");
+    await liveStatus.waitFor({ state: "attached" });
+    assert.equal(await liveStatus.getAttribute("hidden"), null, "the live region stays mounted");
+    assert.equal(await liveStatus.textContent(), "", "no logout message before failure");
     await button.click();
     await status.waitFor({ state: "visible" });
     assert.equal(requests, 1, route + " one owner on session failure");

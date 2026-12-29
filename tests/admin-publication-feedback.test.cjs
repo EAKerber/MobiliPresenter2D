@@ -291,3 +291,21 @@ test("invalid pricing drafts survive unrelated renders without crossing rule typ
   assert.equal(changedType.value, "0.00");
   assert.equal(changedType.getAttribute("aria-invalid"), null);
 });
+
+test("invalid pricing announces a blocking error and recovery restores ordinary status", () => {
+  const handler = source.slice(source.indexOf('pricingList.addEventListener("change"'), source.indexOf("async function showUser("));
+  let change;
+  const messages = [];
+  const ctx = {
+    pricingList: { addEventListener: (_, callback) => { change = callback; }, querySelector: () => null },
+    applyPricingInput: input => input.error,
+    saveMessage: { textContent: "Valor inválido" },
+    pricingEditorCopy: { invalidAmountValue: "Valor inválido", invalidPercentageValue: "Percentual inválido" },
+    setMessage: (_, message, kind = "", blocking = false) => messages.push([message, kind, blocking])
+  };
+  vm.runInNewContext(handler, ctx);
+  const event = error => ({ target: { closest: selector => selector === "input[data-price-role]" ? { error } : null } });
+  change(event("Valor inválido"));
+  change(event(null));
+  assert.deepEqual(messages, [["Valor inválido", "error", true], ["", "", false]]);
+});
