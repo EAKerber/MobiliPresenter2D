@@ -1071,6 +1071,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await module01Price.getAttribute("aria-describedby"), "pricing-error-itemBase:module-01", "empty amount points to its field error");
   assert.equal(await module01Price.evaluate(el => el.ownerDocument.getElementById(el.getAttribute("aria-describedby"))?.textContent), pricingEditorCopy.invalidAmountValue, "field error remains associated");
   assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "empty amount uses the catalog validation message");
+  assert.equal(await page.locator("#saveMessage").getAttribute("role"), "alert", "invalid price announces a blocking error immediately");
   await page.locator('[data-admin-tab="finishes"]').click();
   const materialName = page.locator('[data-material-id="base-light"] [data-material-label]');
   const originalMaterialName = await materialName.inputValue();
@@ -1092,6 +1093,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await module01Price.press("Tab");
   assert.equal(await module01Price.getAttribute("aria-invalid"), null, "valid amount recovery clears the invalid state");
   assert.equal(await page.locator("#saveMessage").textContent(), "", "valid amount recovery clears the validation message");
+  assert.equal(await page.locator("#saveMessage").getAttribute("role"), "status", "recovery restores polite status");
 
   await module01Price.fill("1000000.01");
   await module01Price.press("Tab");

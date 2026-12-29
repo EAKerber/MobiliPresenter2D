@@ -55,16 +55,16 @@ if (header) {
     logoutButton.textContent = copy("navigation.logout", "Sair");
     if (!account.contains(logoutButton)) account.append(logoutButton);
     const logoutStatus = document.createElement("p");
-    logoutStatus.className = "private-menu__note";
+    logoutStatus.className = "visually-hidden";
     logoutStatus.setAttribute("role", "status");
     logoutStatus.setAttribute("aria-live", "polite");
-    logoutStatus.hidden = true;
+    logoutStatus.setAttribute("aria-atomic", "true");
     account.append(logoutStatus);
     let activeUser = null;
     let logoutPending = false; let logoutPageEpoch = 0;
     const showLogoutFailure = () => { setLogoutPriority(logoutStatus, true);
       logoutStatus.textContent = copy("navigation.logoutFailure", "Não foi possível encerrar o acesso. Verifique a conexão e tente novamente.");
-      logoutStatus.hidden = false;
+      logoutStatus.className = "private-menu__note";
       logoutButton.disabled = false;
     };
     logoutButton.classList.add("private-menu__logout");
@@ -72,7 +72,7 @@ if (header) {
       if (logoutPending) return;
       logoutPending = true; logoutPageEpoch = pageEpoch;
       logoutButton.disabled = true;
-      logoutStatus.hidden = true;
+      logoutStatus.className = "visually-hidden";
       logoutStatus.textContent = ""; setLogoutPriority(logoutStatus, false);
       try {
         const response = await fetch("/api/access/session/logout", {
@@ -100,7 +100,7 @@ if (header) {
       const focusedLink = privateLinks.contains(document.activeElement) ? document.activeElement : null;
       const focusedHref = focusedLink?.getAttribute("href");
       if (activeUser !== user) {
-        logoutStatus.hidden = true;
+        logoutStatus.className = "visually-hidden";
         logoutStatus.textContent = "";
       }
       activeUser = user;

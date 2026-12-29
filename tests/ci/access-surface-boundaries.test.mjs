@@ -603,6 +603,8 @@ test("private menu renders authoritative roles and ignores stale asynchronous se
   assert.ok(copyLookups.some(([key, fallback]) => key === "navigation.logout" && fallback === "Sair"), "private logout uses the canonical copy key and safe fallback");
   assert.ok(copyLookups.some(([key, fallback]) => key === "home.environments.items.cozinha.name" && fallback === "Cozinha"), "viewer link shares the published environment name");
   const logoutStatus = account.children.find((node) => node.getAttribute("role") === "status");
+  assert.equal(logoutStatus.className, "visually-hidden");
+  assert.equal(logoutStatus.getAttribute("aria-atomic"), "true");
   logoutEndpointStatus = 503;
   await logoutButton.dispatch("click");
   assert.equal(logoutCalls, 0, "a failed session revocation cannot claim logout");
@@ -629,7 +631,9 @@ test("private menu renders authoritative roles and ignores stale asynchronous se
   releaseLogout();
   await pendingLogout;
   assert.equal(logoutCalls, 2);
-  assert.equal(logoutStatus.hidden, true);
+  assert.equal(logoutStatus.hidden, false);
+  assert.equal(logoutStatus.className, "visually-hidden");
+  assert.equal(logoutStatus.textContent, "");
   assert.equal(location.assigned, "/");
   assert.equal(listeners.length, 2, "document-level close handlers are installed once");
   location.assigned = undefined;
@@ -706,6 +710,8 @@ test("static /access/ logout control receives the shared temporary-session logou
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(logoutButton.hidden, false, "a verified temporary session reveals the existing static control");
   const logoutStatus = account.children.find((node) => node.getAttribute("role") === "status");
+  assert.equal(logoutStatus.className, "visually-hidden");
+  assert.equal(logoutStatus.getAttribute("aria-atomic"), "true");
   for (const failure of ["network", 503, 403]) {
     await logoutButton.dispatch("click");
     assert.equal(logoutStatus.hidden, false, `${failure} leaves a generic live message visible`);
@@ -716,7 +722,9 @@ test("static /access/ logout control receives the shared temporary-session logou
     assert.equal(location.assigned, undefined, `${failure} does not claim logout succeeded`);
   }
   await logoutButton.dispatch("click");
-  assert.equal(logoutStatus.hidden, true, "retry clears the previous failure message");
+  assert.equal(logoutStatus.hidden, false, "the live region remains mounted");
+  assert.equal(logoutStatus.className, "visually-hidden");
+  assert.equal(logoutStatus.textContent, "", "retry clears the previous failure message");
   assert.ok(fetchCalls.some((call) => call.url === "/api/access/session/logout" && call.options.method === "POST"), "static control revokes the temporary session");
   assert.equal(logoutCalls, 1, "static control also closes Identity when present");
   assert.equal(location.assigned, "/", "the static access route returns to the public entry point");

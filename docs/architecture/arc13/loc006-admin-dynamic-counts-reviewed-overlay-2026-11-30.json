@@ -19,8 +19,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
-      "sha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"
+      "gitBlob": "1738543c63f145a9cb46172f6e787c5debc36aac",
+      "sha256": "9808894dd9c6133e90ca98cdbdf4d74cf1b46d8d52eccfe322b60040c6cfd1cd"
     }
   },
   "taxonomy": [
@@ -36,7 +36,7 @@
       "id": "096b17a6b01e1fc1",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b",
+        "sourceSha256": "9808894dd9c6133e90ca98cdbdf4d74cf1b46d8d52eccfe322b60040c6cfd1cd",
         "line": 1199,
         "column": 54,
         "sink": "property:textContent",
@@ -56,7 +56,7 @@
       "id": "a63b94f9c02bc505",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b",
+        "sourceSha256": "9808894dd9c6133e90ca98cdbdf4d74cf1b46d8d52eccfe322b60040c6cfd1cd",
         "line": 1179,
         "column": 49,
         "sink": "property:textContent",
@@ -79,6 +79,7 @@
     "scope": "As linhas selecionadas, expressões, proprietários e rotas permanecem idênticos após a revalidação do histórico do Admin."
   },
   "sourceRevalidations": [
+    {"source":"app/admin/admin.js","previous":{"gitBlob":"26690d4fadc9ee3084d7cb36fd122e3dcaa396ac","sha256":"3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"},"current":{"gitBlob":"1738543c63f145a9cb46172f6e787c5debc36aac","sha256":"9808894dd9c6133e90ca98cdbdf4d74cf1b46d8d52eccfe322b60040c6cfd1cd"},"selectedCount":2,"scope":"Only scoped accessibility behavior or favicon declarations changed; existing copy and its ownership remain unchanged.","mappedIds":[]},
     {
       "source": "app/admin/admin.js",
       "previous": {
