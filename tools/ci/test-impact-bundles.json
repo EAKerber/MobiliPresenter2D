@@ -53,7 +53,9 @@
         "app/core/state.js",
         "app/core/technical-drawings.js",
         "app/core/validation.js",
-        "app/core/visibility.js"
+        "app/core/visibility.js",
+        "app/data/configurator-settings.js",
+        "app/data/mask-data.js"
       ],
       "execution": [
         {
@@ -84,6 +86,16 @@
             "node tests/ci/public-navigation-semantic-browser.mjs"
           ],
           "assertion": "62 NAV-004/NAV-005 WebKit behavior scenarios on the exact immutable Deploy Preview; the local Chromium zoom receipt remains in the local gate."
+        },
+        {
+          "workflow": ".github/workflows/public-routing-before-clerk.yml",
+          "scope": "pull_request and push static routing; hosted browser remains separately gated on main PRs",
+          "commands": [
+            "node tests/public-cutover-contract.cjs",
+            "node --test tests/ci/public-routing-trigger-contract.test.cjs",
+            "node --test tests/ci/resolve-exact-netlify-preview.test.mjs"
+          ],
+          "assertion": "Public routing invariants, input trigger coverage and exact preview resolver contracts; hosted smoke has separate authorization."
         }
       ]
     },
@@ -260,7 +272,9 @@
         "app/core/scene-geometry.js",
         "app/core/scene-component.js",
         ".github/workflows/development-viewer-price-gate.yml",
-        "app/data/hierarchy-defaults.js"
+        "app/data/hierarchy-defaults.js",
+        "app/data/configurator-settings.js",
+        "app/data/mask-data.js"
       ],
       "execution": [
         {
@@ -318,7 +332,8 @@
         "app/core/browser-compat.js",
         "app/core/item-capabilities.js",
         "app/core/runtime-contracts.js",
-        "app/data/hierarchy-defaults.js"
+        "app/data/hierarchy-defaults.js",
+        "app/data/configurator-settings.js"
       ],
       "execution": [
         {
@@ -434,7 +449,10 @@
         "app/app.js",
         "app/config/index.html",
         "app/styles.css",
-        "tests/buyer-v5-browser.cjs"
+        "tests/buyer-v5-browser.cjs",
+        "app/data/configurator-settings.js",
+        "app/data/mask-data.js",
+        "app/data/stone-data.js"
       ],
       "execution": [
         {
@@ -519,7 +537,8 @@
         "app/admin.html",
         "app/core/ui-copy.js",
         "app/core/ui-theme.js",
-        "app/ui-theme.css"
+        "app/ui-theme.css",
+        "app/data/configurator-settings.js"
       ],
       "execution": [
         {
@@ -629,7 +648,10 @@
         "tests/admin-v5-save-browser.cjs",
         "tests/buyer-v5-browser.cjs",
         "app/core/configuration.js",
-        "app/data/hierarchy-defaults.js"
+        "app/data/hierarchy-defaults.js",
+        "app/data/configurator-settings.js",
+        "app/data/mask-data.js",
+        "app/data/stone-data.js"
       ],
       "execution": [
         {
@@ -721,7 +743,10 @@
         "app/core/technical-drawings.js",
         "app/core/validation.js",
         "app/core/visibility.js",
-        "app/data/hierarchy-defaults.js"
+        "app/data/hierarchy-defaults.js",
+        "app/data/configurator-settings.js",
+        "app/data/mask-data.js",
+        "app/data/stone-data.js"
       ],
       "execution": [
         {
@@ -764,7 +789,8 @@
         "app/ui-theme.css",
         "app/public-theme.css",
         "architecture/fragments/primary-header.routes.json",
-        "tests/ui-theme-contract.cjs"
+        "tests/ui-theme-contract.cjs",
+        "app/data/mask-data.js"
       ],
       "execution": [
         {
@@ -810,7 +836,10 @@
         "app/app.js",
         "app/core/configuration.js",
         "app/viewer/scene-adapters.test.mjs",
-        "app/data/hierarchy-defaults.js"
+        "app/data/hierarchy-defaults.js",
+        "app/data/configurator-settings.js",
+        "app/data/mask-data.js",
+        "app/data/stone-data.js"
       ],
       "execution": [
         {
@@ -901,7 +930,10 @@
         "app/core/technical-drawings.js",
         "app/core/validation.js",
         "app/core/visibility.js",
-        "app/data/hierarchy-defaults.js"
+        "app/data/hierarchy-defaults.js",
+        "app/data/configurator-settings.js",
+        "app/data/mask-data.js",
+        "app/data/stone-data.js"
       ],
       "execution": [
         {

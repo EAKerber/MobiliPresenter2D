@@ -388,9 +388,12 @@ test('TST-004 public navigation assertions resolve to exact reachable workflow r
 
   const bundle = map.bundles.find((candidate) => candidate.id === publicNavigationCrosswalk.slice);
   assert(bundle, 'the public navigation slice must resolve to an impact bundle');
+  const browserExecutions = bundle.execution.filter((entry) => entry.commands.some((command) =>
+    command.includes('tests/ci/public-navigation-semantic-browser.mjs') ||
+    command.includes('tests/viewer-secondary-header-browser-gate.mjs')));
   assert.deepEqual(publicNavigationCrosswalk.executions.map((entry) => entry.workflow),
-    bundle.execution.map((entry) => entry.workflow),
-    'crosswalk routes must match the existing impact bundle routes');
+    browserExecutions.map((entry) => entry.workflow),
+    'crosswalk routes must match the browser routes in the impact bundle');
   assert.equal(publicNavigationCrosswalk.executions.length, 3);
   assert.equal(publicNavigationCrosswalk.scenarioModel.count, 124);
   assert(publicNavigationCrosswalk.scenarioModel.statement.includes('Viewer depth-2 20-case contract is separate'));
@@ -1368,5 +1371,32 @@ test('TST-002/TST-004 Buyer carousel styles reach the browser contract', () => {
   for (const anchor of ['carousel target at ', 'carousel targets do not overlap at ',
     'reduced motion removes the indicator transition', 'forcedColors: "active"']) {
     assert(browser.includes(anchor), anchor);
+  }
+});
+
+
+test('TST-004 shared runtime data retains every explicitly triggered existing gate', () => {
+  const cases = {
+    'app/data/configurator-settings.js': [
+      'admin-hierarchy-browser', 'development-access-dto-boundary', 'flow-layout-browser',
+      'keyboard-browser', 'public-routing-before-clerk', 'viewer-base-price-contract-gate'
+    ],
+    'app/data/mask-data.js': [
+      'development-public-navigation-semantic', 'flow-layout-browser', 'keyboard-browser',
+      'nav005-public-header-browser', 'viewer-base-price-contract-gate'
+    ],
+    'app/data/stone-data.js': ['flow-layout-browser', 'keyboard-browser']
+  };
+  for (const [source, workflows] of Object.entries(cases)) {
+    const selection = selectBundles([source], map);
+    assert.equal(selection.fallback.enabled, false, source);
+    const selected = new Set(selection.selectedBundles.flatMap(bundle => bundle.execution.map(entry => entry.workflow)));
+    for (const name of workflows) {
+      const workflowPath = '.github/workflows/' + name + '.yml';
+      assert(selected.has(workflowPath), source + ' must retain ' + name);
+      const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+      assert(workflow.events.some(event => ['pull_request', 'push'].includes(event.name) &&
+        event.paths?.includes(source)), name + ' must explicitly watch ' + source);
+    }
   }
 });
