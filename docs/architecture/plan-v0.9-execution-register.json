@@ -4165,6 +4165,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "tests/stone-browser.cjs",
+          "sha": "e41f8b6faa8bc11ab94331b162f64712a8b4a225",
+          "detail": "O navegador local verificou os estilos computados das máscaras em Configurador e Viewer. Cada consumidor renderizou 7 máscaras de acabamento e 14 de estrutura com imagem ativa, posição central, tamanho contain, sem repetição e modo alpha. A regressão completa da cena passou sem erros de página. A revisão humana e a publicação permanecem separadas."
+        },
+        {
           "source": "app/core/scene-component.css; app/styles.css; app/viewer/viewer.css; tests/ui-theme-contract.cjs; tests/stone-browser.cjs",
           "sha": "b602d1d79af2a3e9be389a583b43a355784d6582",
           "detail": "Configurador e Viewer reutilizam a geometria das m\u00e1scaras e das camadas de estrutura. Opacidade e tratamento de acabamento permanecem nos consumidores. Contratos CSS, 28 testes de matriz e c\u00f3pia e a regress\u00e3o Chromium da cena passaram localmente. A revis\u00e3o assistiva humana permanece separada."
