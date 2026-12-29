@@ -336,6 +336,12 @@ for (const file of shells) {
   assert(brandImages.length > 0, file + " has a theme-aware brand image");
   for (const [index, [tag]] of brandImages.entries()) {
     const lightSource = tag.match(/\bdata-src-light="([^"]+)"/i)?.[1];
+    const darkSource = tag.match(/\bdata-src-dark="([^"]+)"/i)?.[1];
+    assert.equal(darkSource, lightSource?.replace("/logo-light-", "/logo-dark-"),
+      file + " brand image " + index + " pairs the approved light and dark assets");
+    const size = lightSource?.includes("-splash-1548") ? [1548, 553] : [380, 136];
+    assert.equal(tag.match(/\bwidth="(\d+)"/i)?.[1], String(size[0]), file + " brand width");
+    assert.equal(tag.match(/\bheight="(\d+)"/i)?.[1], String(size[1]), file + " brand height");
     const initialSource = tag.match(/\bsrc="([^"]+)"/i)?.[1];
     assert.ok(lightSource, file + " brand image " + index + " has an approved light asset");
     assert.equal(initialSource, lightSource,
