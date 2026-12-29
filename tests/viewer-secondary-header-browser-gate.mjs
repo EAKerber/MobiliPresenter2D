@@ -8,6 +8,7 @@ const {project}=require("../app/core/public-module-projection.js");
 const catalog=require("../app/data/catalog-data.js");
 const scene=require("../app/data/scene-data.js");
 const ORIGIN="http://127.0.0.1:8123", artifact="artifacts/viewer-secondary-header";
+const publishReview=process.env.PUBLISH_REVIEW==="true";
 const widths=[320,390,486,768,1366],themes=["light","dark"];
 await mkdir(artifact,{recursive:true});
 const results=[];
@@ -31,6 +32,35 @@ const viewerFixture=project(published,catalog,scene);
 for(const engine of [chromium,webkit]){
  const browser=await engine.launch({headless:true});
  try{
+  // A failed publication must remain closed until a fresh, valid response.
+  const recoveryContext=await browser.newContext({reducedMotion:"reduce"});
+  try{
+   const page=await recoveryContext.newPage();
+   let attempts=0,release;
+   const firstResponse=new Promise(resolve=>{release=resolve});
+   await page.route("**/api/public-modules",async route=>{
+    attempts++;
+    if(attempts===1)await firstResponse;
+    return route.fulfill(attempts<3
+      ? {status:503,contentType:"application/json",body:'{"error":"private detail"}'}
+      : {status:200,contentType:"application/json",body:JSON.stringify(viewerFixture)});
+   });
+   await page.goto(ORIGIN+"/viewer/",{waitUntil:"domcontentloaded"});
+   await page.getByRole("status").filter({hasText:"Carregando informações publicadas"}).waitFor();
+   release();
+   await page.getByRole("alert").filter({hasText:"Informações temporariamente indisponíveis"}).waitFor();
+   assert.equal(await page.locator("#block-overview").count(),0);
+   const retry=page.getByRole("button",{name:"Tentar novamente"});
+   await retry.click();
+   await retry.waitFor();
+   await page.waitForFunction(()=>document.activeElement?.classList.contains("viewer-retry"));
+   assert.equal(await page.locator("#block-overview").count(),0);
+   await retry.press("Enter");
+   await page.locator("#block-overview h2").waitFor();
+   await page.waitForFunction(()=>document.activeElement?.matches("#block-overview h2"));
+   assert.equal(attempts,3);
+   assert.equal(await page.getByRole("alert").count(),0);
+  }finally{await recoveryContext.close()}
   for(const width of widths)for(const theme of themes){
    const context=await browser.newContext({viewport:{width,height:844},colorScheme:theme,
      reducedMotion:"reduce",deviceScaleFactor:1,locale:"pt-BR"});
@@ -194,7 +224,7 @@ for(const engine of [chromium,webkit]){
    const scenario={engine:engine.name(),width,theme,nav:true,secondary:true,themeInside:true,detailHeadings:true,
      singleRow:true,keyboard:true,viewKeyboard:true,viewDotNavigationVisible,outsideClick:true,errors:0};
    results.push(scenario);
-   if(width===320||width===1366){
+   if(publishReview&&(width===320||width===1366)){
      await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-closed.png",closed);
      await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-open.png",open);
    }
