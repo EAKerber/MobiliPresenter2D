@@ -17,7 +17,7 @@ let authRevision = 0; let pageSuspended = false;
 let grantsRevision = 0;
 let pendingSend = null;
 const pendingRevocations = new Map();
-let grantsLoaded = false;
+let grantsLoaded = false, activePrincipal = null;
 let grantsStale = false;
 let revokeButtons = [];
 
@@ -34,10 +34,10 @@ function rolesFor(user) {
 }
 
 async function renderUser(user) {
-  authRevision += 1;
-  grantsRevision += 1;
+  if (retainAccessPrincipal(user)) return;
+  authRevision += 1; grantsRevision += 1;
   clearPendingActions();
-  grantList.replaceChildren();
+  byId("grantForm").reset(); grantList.replaceChildren();
   grantsLoaded = grantsStale = false;
   revokeButtons = [];
   byId("grantsRefreshStatus").textContent = "";
@@ -244,7 +244,7 @@ onAuthChange((_event, user) => {
 });
 window.addEventListener?.("pagehide", (event) => {
   if (!event.persisted) return;
-  pageSuspended = true;
+  pageSuspended = true; activePrincipal = null;
   ++authRevision; ++grantsRevision;
   clearPendingActions();
   loginPanel.hidden = deniedPanel.hidden = managerPanel.hidden = true;
@@ -284,4 +284,15 @@ function validGrantList(grants) {
     ids.add(grant.id);
     return true;
   });
+}
+
+
+// A repeated Identity notification for the same account must not unlock an
+// in-flight write. A changed account or role invalidates the old view.
+function retainAccessPrincipal(user) {
+  const identifier = [user?.id, user?.email].find(value => typeof value === "string" && value.trim());
+  const principal = identifier ? JSON.stringify([identifier, [...rolesFor(user)].sort()]) : null;
+  if (principal && principal === activePrincipal) return true;
+  activePrincipal = principal;
+  return false;
 }

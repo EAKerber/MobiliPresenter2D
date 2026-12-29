@@ -4,6 +4,7 @@ const http = require("node:http");
 const path = require("node:path");
 const vm = require("node:vm");
 const { chromium } = require("playwright");
+const { createVisualReview } = require("./ci/visual-review.cjs");
 let browser = null;
 
 const repoRoot = path.resolve(__dirname, "..");
@@ -1070,7 +1071,21 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await module01Price.getAttribute("aria-describedby"), "pricing-error-itemBase:module-01", "empty amount points to its field error");
   assert.equal(await module01Price.evaluate(el => el.ownerDocument.getElementById(el.getAttribute("aria-describedby"))?.textContent), pricingEditorCopy.invalidAmountValue, "field error remains associated");
   assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "empty amount uses the catalog validation message");
+  await page.locator('[data-admin-tab="finishes"]').click();
+  const materialName = page.locator('[data-material-id="base-light"] [data-material-label]');
+  const originalMaterialName = await materialName.inputValue();
+  await materialName.fill(originalMaterialName + " revisado");
+  await materialName.fill(originalMaterialName);
+  await page.locator('[data-admin-tab="stages"]').click();
   await page.locator("#saveButton").click();
+  assert.equal(await module01Price.inputValue(), "", "invalid price draft survives material-label rendering");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), "true", "invalid price stays marked after rendering");
+  assert.equal(await page.locator('[data-admin-tab="pricing"]').getAttribute("aria-selected"), "true",
+    "saving reveals the tab containing the invalid price");
+  assert.equal(await module01Price.evaluate(el => el === el.ownerDocument.activeElement), true,
+    "focus returns to the invalid price in the visible panel");
+  assert.equal(await page.locator("#saveMessage").getAttribute("role"), "alert",
+    "a blocked publication is announced as an alert");
   assert.equal(putCount, 0, "empty amount cannot save the previous valid model value");
   assert.equal(await module01Price.inputValue(), "", "empty text remains visible until corrected");
   await module01Price.fill("900.00");
@@ -1560,7 +1575,8 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.ok(lastPut.stages.find((stage) => stage.id === "finishes").items.includes("handles-all"), "isolated handle persistence adds the item to Acabamentos");
 
   if (process.env.M2D_ADMIN_CAPTURE_REVIEW === "1") {
-    await page.screenshot({ path: path.join(reviewDir, "admin-hierarchy.png"), fullPage: true });
+    const review = createVisualReview(browser, reviewDir, true, "synthetic-admin-fixture");
+    await review(page, "admin-hierarchy.png", "Admin hierarchy and isolated handle persistence");
   }
   fs.writeFileSync(path.join(reviewDir, "result.json"), JSON.stringify({
     putCount,

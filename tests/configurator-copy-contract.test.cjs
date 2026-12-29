@@ -4,6 +4,18 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const catalog = require("../app/core/ui-copy.js").configurator;
 const source = fs.readFileSync(require.resolve("../app/app.js"), "utf8");
+
+test("literal runtime copy fallbacks match the shared pt-BR catalog", () => {
+  const shared = require("../app/core/ui-copy.js");
+  const calls = [...source.matchAll(/uiCopy\(\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")\s*\)/g)];
+  assert.ok(calls.length > 0, "runtime copy calls must be inspected");
+  for (const [, keyLiteral, fallbackLiteral] of calls) {
+    const key = JSON.parse(keyLiteral);
+    const value = key.split(".").reduce((entry, part) => entry?.[part], shared);
+    assert.equal(typeof value, "string", key + " must resolve to text");
+    assert.equal(value, JSON.parse(fallbackLiteral), key);
+  }
+});
 test("configurator detail, selection, summary and custom stage preserve catalog fallbacks", () => {
   const calls = [...source.matchAll(/uiCopy\(("(?:[^"\\]|\\.)*"),\s*("(?:[^"\\]|\\.)*")\)/g)]
     .map(match => [JSON.parse(match[1]), JSON.parse(match[2])]);
@@ -46,6 +58,21 @@ test("persistent estimate renders authored labels as text in both states", () =>
     ["span", "Valor do conjunto"], ["strong", "Em configuração"]
   ]);
   assert.equal(target.title, "");
+});
+
+test("runtime review covers exactly the current configurator occurrences", () => {
+  const inventory = require("../architecture/arc13/ui-text-candidates.json");
+  const review = require("../docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json");
+  const actual = inventory.entries.filter(entry => entry.source === "app/app.js");
+  const reviewed = new Map(review.items.map(item => [item.id, item]));
+  assert.equal(reviewed.size, actual.length);
+  for (const entry of actual) {
+    const item = reviewed.get(entry.id);
+    assert.ok(item, entry.id);
+    assert.equal(item.expected.sourceSha256, entry.sourceSha256);
+    assert.deepEqual(item.expected.routeConsumers, ["/config/"]);
+    assert.equal(item.disposition.state, item.disposition.classification === "unknown" ? "held" : "reviewed");
+  }
 });
 
 test("configurator brand images are decorative beside the accessible heading", () => {
@@ -122,80 +149,6 @@ test("configurator helper flows preserve interface, commercial and accessible ow
   }
 });
 
-
-test("scene count uses the total to agree singular and plural labels", () => {
-  const vm = require("node:vm");
-  const start = source.indexOf("  function updateVisibleCount()");
-  const end = source.indexOf("  function syncFinishMasks(", start);
-  assert.ok(start >= 0 && end > start);
-  const update = source.slice(start, end);
-  for (const [total, expected] of [[0, "módulos visíveis"], [1, "módulo visível"], [2, "módulos visíveis"]]) {
-    const entities = Array.from({ length: total }, (_, id) => ({ id, controllable: true }));
-    const sandbox = {
-      configuredModuleIds: () => new Set(entities.map(entity => entity.id)),
-      scene: { entities }, state: {},
-      visibility: { getVisibleControllableEntities: () => entities.slice(0, 1) },
-      visibleCount: {}, totalCount: {}, visibleCountLabel: {},
-      document: { getElementById: () => sandbox.visibleCountLabel },
-      uiCopy: (key, fallback) => {
-        assert.equal(catalog.miniScene[key.split(".").at(-1)], fallback);
-        return fallback;
-      },
-      syncFingerprint() {}
-    };
-    const labelHelper = source.slice(source.indexOf("  function updateVisibleCountLabel("), source.indexOf("})(window);"));
-    vm.runInNewContext(update + labelHelper + "\nupdateVisibleCount();", sandbox);
-    assert.equal(sandbox.visibleCount.textContent, String(Math.min(total, 1)));
-    assert.equal(sandbox.totalCount.textContent, String(total));
-    assert.equal(sandbox.visibleCountLabel.textContent, expected);
-  }
-});
-
-test("dependency announcements preserve authored names for one or multiple modules", () => {
-  const vm = require("node:vm");
-  const a = source.indexOf("  function setEntityVisibility(");
-  const b = source.indexOf("  function selectAdjacentModule(", a);
-  assert.ok(a >= 0 && b > a);
-  for (const count of [1, 2]) for (const visible of [true, false]) {
-    const names = Array.from({ length: count }, (_, i) => "Módulo <" + i + ">");
-    const ids = names.map((_, i) => "dep-" + i);
-    const state = { visibilityByEntity: { root: !visible } };
-    ids.forEach(id => { state.visibilityByEntity[id] = !visible; });
-    const entities = ["root", ...ids].map(id => ({ id }));
-    const announcements = [];
-    const ctx = {
-      state, scene: { entities },
-      core: { setEntityVisibility(s, id, value) {
-        if (s.visibilityByEntity[id] === value) return false;
-        s.visibilityByEntity[id] = value; return true;
-      } },
-      requirementsForEntity: id => visible ? (id === "root" ? ids : []) : (ids.includes(id) ? ["root"] : []),
-      catalogByEntityId: new Map(ids.map((id, i) => [id, { title: names[i] }])),
-      catalog: { accessories: [] }, syncLayerVisibility() {},
-      announce: message => announcements.push(message),
-      uiCopy: (key, fallback) => {
-        const value = key.split(".").reduce((part, segment) => part?.[segment], require("../app/core/ui-copy.js"));
-        assert.equal(value, fallback); return value;
-      }
-    };
-    vm.runInNewContext(source.slice(source.indexOf("  function formatDetailCopy("), source.indexOf("  function finishCopy("))
-      + source.slice(a, b) + "; setEntityVisibility('root', " + visible + ");", ctx);
-    assert.deepEqual(announcements, [(visible ? "Inclusão de suporte necessário: " : "Remoção por dependência deste módulo: ") + names.join(", ") + "."]);
-  }
-});
-
-test("literal runtime copy fallbacks match the shared pt-BR catalog", () => {
-  const shared = require("../app/core/ui-copy.js");
-  const calls = [...source.matchAll(/uiCopy\(\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")\s*\)/g)];
-  assert.ok(calls.length > 0, "runtime copy calls must be inspected");
-  for (const [, keyLiteral, fallbackLiteral] of calls) {
-    const key = JSON.parse(keyLiteral);
-    const value = key.split(".").reduce((entry, part) => entry?.[part], shared);
-    assert.equal(typeof value, "string", key + " must resolve to text");
-    assert.equal(value, JSON.parse(fallbackLiteral), key);
-  }
-});
-
 test("price breakdown keeps interface copy separate from authored option labels", () => {
   const vm = require("node:vm");
   const between = (start, end) => {
@@ -251,6 +204,7 @@ test("price breakdown keeps interface copy separate from authored option labels"
   }
 });
 
+
 test("summary breakdown preserves catalog names and localized explanations", () => {
   const vm = require("node:vm");
   const slice = (start, end) => {
@@ -298,6 +252,66 @@ test("summary breakdown preserves catalog names and localized explanations", () 
     ["Adicionais locais", "+R$ 100", "Incluídos em: <Módulo editado>."],
     ["<Pedra editada>", "+R$ 100", "Impacto global aplicado uma única vez à composição."]
   ]);
+});
+
+test("scene count uses the total to agree singular and plural labels", () => {
+  const vm = require("node:vm");
+  const start = source.indexOf("  function updateVisibleCount()");
+  const end = source.indexOf("  function syncFinishMasks(", start);
+  assert.ok(start >= 0 && end > start);
+  const update = source.slice(start, end);
+  for (const [total, expected] of [[0, "módulos visíveis"], [1, "módulo visível"], [2, "módulos visíveis"]]) {
+    const entities = Array.from({ length: total }, (_, id) => ({ id, controllable: true }));
+    const sandbox = {
+      configuredModuleIds: () => new Set(entities.map(entity => entity.id)),
+      scene: { entities }, state: {},
+      visibility: { getVisibleControllableEntities: () => entities.slice(0, 1) },
+      visibleCount: {}, totalCount: {}, visibleCountLabel: {},
+      uiCopy: (key, fallback) => {
+        assert.equal(catalog.miniScene[key.split(".").at(-1)], fallback);
+        return fallback;
+      },
+      syncFingerprint() {}
+    };
+    vm.runInNewContext(update + "\nupdateVisibleCount();", sandbox);
+    assert.equal(sandbox.visibleCount.textContent, String(Math.min(total, 1)));
+    assert.equal(sandbox.totalCount.textContent, String(total));
+    assert.equal(sandbox.visibleCountLabel.textContent, expected);
+  }
+});
+
+
+test("dependency announcements preserve authored names for one or multiple modules", () => {
+  const vm = require("node:vm");
+  const a = source.indexOf("  function setEntityVisibility(");
+  const b = source.indexOf("  function selectAdjacentModule(", a);
+  assert.ok(a >= 0 && b > a);
+  for (const count of [1, 2]) for (const visible of [true, false]) {
+    const names = Array.from({ length: count }, (_, i) => "Módulo <" + i + ">");
+    const ids = names.map((_, i) => "dep-" + i);
+    const state = { visibilityByEntity: { root: !visible } };
+    ids.forEach(id => { state.visibilityByEntity[id] = !visible; });
+    const entities = ["root", ...ids].map(id => ({ id }));
+    const announcements = [];
+    const ctx = {
+      state, scene: { entities },
+      core: { setEntityVisibility(s, id, value) {
+        if (s.visibilityByEntity[id] === value) return false;
+        s.visibilityByEntity[id] = value; return true;
+      } },
+      requirementsForEntity: id => visible ? (id === "root" ? ids : []) : (ids.includes(id) ? ["root"] : []),
+      catalogByEntityId: new Map(ids.map((id, i) => [id, { title: names[i] }])),
+      catalog: { accessories: [] }, syncLayerVisibility() {},
+      announce: message => announcements.push(message),
+      uiCopy: (key, fallback) => {
+        const value = key.split(".").reduce((part, segment) => part?.[segment], require("../app/core/ui-copy.js"));
+        assert.equal(value, fallback); return value;
+      }
+    };
+    vm.runInNewContext(source.slice(source.indexOf("  function formatDetailCopy("), source.indexOf("  function finishCopy("))
+      + source.slice(a, b) + "; setEntityVisibility('root', " + visible + ");", ctx);
+    assert.deepEqual(announcements, [(visible ? "Inclusão de suporte necessário: " : "Remoção por dependência deste módulo: ") + names.join(", ") + "."]);
+  }
 });
 
 test("finish labels follow commercial catalog data and never invent a missing finish", () => {
@@ -448,4 +462,44 @@ test("local adjustment summary names the actual contributing modules", () => {
   assert.equal(rows[0][1], "Adicionais locais");
   assert.equal(rows[0][2], "+300");
   assert.equal(rows[0][3], "Incluídos em: B, C.");
+});
+test("stage navigation localizes built-in compact labels and preserves authored custom labels", () => {
+  const vm = require("node:vm");
+  const start = source.indexOf("  function renderStageNavigation()");
+  const end = source.indexOf("  function applyConfiguratorSettings(", start);
+  assert.ok(start >= 0 && end > start);
+  const stages = [
+    ...["modules", "finishes", "services", "summary"].map(kind => ({ id: kind, kind, label: "Long " + kind })),
+    { id: "custom-care", kind: "custom", label: "Cuidados <autorais>" }
+  ];
+  const buttons = [];
+  const keys = [];
+  const repin = {};
+  const ctx = {
+    mobileSceneRepin: repin, normalizedFlow: {},
+    stageKind: stage => stage.kind || stage.id,
+    flowLayout: { stageNavigation: () => stages },
+    stagePanelFor: stage => ({ id: stage.id + "-panel" }),
+    flowNav: { style: {}, querySelectorAll: () => [], insertBefore: (button, ref) => {
+      assert.equal(ref, repin); buttons.push(button);
+    } },
+    document: { createElement: tag => ({
+      tag, dataset: {}, attrs: {}, children: [],
+      setAttribute(name, value) { this.attrs[name] = value; },
+      append(...children) { this.children.push(...children); }
+    }) },
+    uiCopy(key, fallback) {
+      keys.push(key);
+      const value = key.split(".").reduce((item, part) => item?.[part], require("../app/core/ui-copy.js"));
+      return value ?? fallback;
+    }
+  };
+  vm.runInNewContext(source.slice(start, end) + "; renderStageNavigation();", ctx);
+  assert.equal(ctx.flowNav.style.gridTemplateColumns, "repeat(5, minmax(0, 1fr))");
+  assert.deepEqual(keys, ["modules", "finishes", "services", "summary"].map(kind =>
+    "configurator.stageNavigation.compactLabels." + kind));
+  assert.deepEqual(buttons.map(button => button.children[1].dataset.compactLabel),
+    ["Módulos", "Acab.", "Serv.", "Resumo", "Cuidados <autorais>"]);
+  assert.deepEqual(buttons.map(button => button.attrs["aria-label"]), stages.map(stage => stage.label));
+  assert.deepEqual(buttons.map(button => button.attrs["aria-controls"]), stages.map(stage => stage.id + "-panel"));
 });

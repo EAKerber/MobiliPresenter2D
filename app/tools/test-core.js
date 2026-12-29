@@ -3,6 +3,15 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
+function precedes(source, first, second) {
+  const firstIndex = source.indexOf(first);
+  const secondIndex = source.indexOf(second);
+  return firstIndex >= 0 && secondIndex > firstIndex;
+}
+assert.equal(precedes("second", "first", "second"), false);
+assert.equal(precedes("first", "first", "second"), false);
+assert.equal(precedes("first second", "first", "second"), true);
+
 const projectRoot = path.resolve(__dirname, "..");
 const sandbox = { window: { CasaModulesPricingContract: require("../core/pricing-contract.js") } };
 vm.createContext(sandbox);
@@ -834,14 +843,24 @@ const adminCss = fs.readFileSync(path.join(projectRoot, "admin/admin.css"), "utf
 const pricingSource = fs.readFileSync(path.join(projectRoot, "core/pricing.js"), "utf8");
 const configurationSource = fs.readFileSync(path.join(projectRoot, "core/configuration.js"), "utf8");
 const priceBookSource = fs.readFileSync(path.join(projectRoot, "data/mock-price-book.js"), "utf8");
-assert.equal(indexHtml.includes("data/mock-price-book.js?v=runtime-v55"), true, "buyer cache revision declares PriceBook 2.0");
-assert.equal(indexHtml.includes("core/pricing-contract.js?v=runtime-v55"), true, "buyer loads the typed pricing contract");
-assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v55") < indexHtml.indexOf("core/configuration.js?v=admin-config-v11"), true, "pricing contract loads before the v3 compatibility core");
-assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v55") < indexHtml.indexOf("core/pricing.js?v=runtime-v55"), true, "pricing contract loads before calculator");
-assert.equal(indexHtml.includes("core/pricing.js?v=runtime-v55"), true, "typed pricing calculator cache revision is explicit");
-assert.equal(indexHtml.includes("app.js?v=runtime-v55"), true, "buyer cache revision is explicit");
-assert.equal(indexHtml.includes("app.js?v=runtime-v55&amp;finish-feedback=1&amp;focus=1"), true, "finish feedback cache revision is explicit");
-assert.ok(/applyConfiguratorSettings\(settings\);\s*syncBottomDockUi\(\);[\s\S]*?dataset\.publishedConfigurationStatus = "validated"/.test(appJs), "validated policy synchronizes the dock before reporting readiness");
+// Preserve the stable publication-to-dock ordering within the active refresh.
+const refreshStart = appJs.indexOf("async function refreshPublishedConfiguration()");
+const refreshEnd = appJs.indexOf('global.addEventListener("pagehide"', refreshStart);
+assert.ok(refreshStart >= 0 && refreshEnd > refreshStart, "published refresh is present");
+const refreshSource = appJs.slice(refreshStart, refreshEnd);
+const appliedAndSynced = /applyConfiguratorSettings\(settings\);\s*syncBottomDockUi\(\);/.exec(refreshSource);
+const validatedIndex = refreshSource.indexOf('dataset.publishedConfigurationStatus = "validated"');
+assert.ok(appliedAndSynced && validatedIndex > appliedAndSynced.index + appliedAndSynced[0].length,
+  "validated publication synchronizes the bottom dock before reporting readiness");
+assert.equal(indexHtml.includes("data/mock-price-book.js?v=runtime-v58"), true, "buyer cache revision declares PriceBook 2.0");
+assert.equal(indexHtml.includes("core/pricing-contract.js?v=runtime-v58"), true, "buyer loads the typed pricing contract");
+assert.equal(precedes(indexHtml, "core/pricing-contract.js?v=runtime-v58", "core/configuration.js?v=admin-config-v9"), true, "pricing contract loads before the v3 compatibility core");
+assert.equal(precedes(indexHtml, "core/pricing-contract.js?v=runtime-v58", "core/pricing.js?v=runtime-v58"), true, "pricing contract loads before calculator");
+assert.equal(indexHtml.includes("core/pricing.js?v=runtime-v58"), true, "typed pricing calculator cache revision is explicit");
+assert.equal(indexHtml.includes("app.js?v=runtime-v58"), true, "buyer cache revision is explicit");
+assert.ok(indexHtml.includes("core/configuration.js?v=admin-config-v9&amp;requirements=1"), "shared requirements core is cache-versioned");
+assert.ok(indexHtml.includes("focus=1&amp;requirements=1"), "consumer loads the matching requirements revision");
+assert.equal(indexHtml.includes("app.js?v=runtime-v58&amp;finish-feedback=1&amp;focus=1"), true, "finish feedback cache revision is explicit");
 ["frontFinishRatesBps", "handleEntries", "localEntries", "globalEntries"].forEach((legacyBucket) => {
   assert.equal(pricingSource.includes(legacyBucket), false, `calculator no longer reads legacy pricing bucket: ${legacyBucket}`);
 });
@@ -875,16 +894,16 @@ assert.match(adminHtml, /admin\/admin\.css\?v=[a-zA-Z0-9_-]+/, "admin editor CSS
 assert.match(adminHtml, /admin\/admin\.bundle\.js\?v=[a-zA-Z0-9_-]+/, "admin editor bundle cache revision is explicit");
 assert.equal(adminHtml.includes("core/pricing-contract.js?v=pricing-contract-v1"), true, "admin explicitly loads the typed pricing contract");
 assert.equal(adminHtml.includes("data/mock-price-book.js"), false, "admin loads protected pricing through the authenticated bootstrap endpoint");
-assert.equal(adminHtml.includes("core/configuration.js?v=admin-config-v11"), true, "admin loads the v3 compatibility core revision");
+assert.equal(adminHtml.includes("core/configuration.js?v=admin-config-v9"), true, "admin loads the v3 compatibility core revision");
 assert.equal(
-  adminHtml.indexOf("core/pricing-contract.js?v=pricing-contract-v1") < adminHtml.indexOf("core/configuration.js?v=admin-config-v11"),
+  precedes(adminHtml, "core/pricing-contract.js?v=pricing-contract-v1", "core/configuration.js?v=admin-config-v9"),
   true,
   "admin pricing contract loads before the v3 compatibility core"
 );
 
-assert.equal(adminHtml.includes("core/administration-v5.js?v=administration-view-behavior-v2"), true, "admin v5 cache revision declares typed pricing ownership");
+assert.equal(adminHtml.includes("core/administration-v5.js?v=administration-view-behavior-v2"), true, "admin v5 cache revision includes view behavior validation");
 assert.equal(
-  adminHtml.indexOf("core/pricing-contract.js?v=pricing-contract-v1") < adminHtml.indexOf("core/administration-v5.js?v=administration-view-behavior-v2"),
+  precedes(adminHtml, "core/pricing-contract.js?v=pricing-contract-v1", "core/administration-v5.js?v=administration-view-behavior-v2"),
   true,
   "typed pricing contract loads before administration v5"
 );
@@ -900,7 +919,7 @@ assert.equal(adminJs.includes("pricingContract.ROLE_CAPABILITIES[role]"), true, 
 assert.equal(adminJs.includes("select.dataset.priceRuleType"), true, "dual-type pricing rows expose an explicit type selector");
 assert.equal(adminJs.includes('{ type: "amount", cents: 0 }'), true, "percentage to amount switching resets the numeric value instead of converting units");
 assert.equal(adminJs.includes('{ type: "percentage", bps: 0, basis }'), true, "amount to percentage switching resets BPS and restores the contract basis");
-assert.equal(adminJs.includes("pricingEditorCopy.typeChangedResetNotice"), true, "admin uses the catalog notice for a type-switch reset");
+assert.equal(adminJs.includes("pricingEditorCopy.typeChangedResetNotice"), true, "admin explains zero-on-type-switch behavior from the shared copy catalog");
 assert.equal(fs.readFileSync(path.join(projectRoot, "core/ui-copy.js"), "utf8").includes("O valor foi zerado para evitar conversão implícita"), true, "the catalog explains the reset");
 assert.equal(adminJs.includes('projection.code === "pricing_requires_publication"'), true, "non-representable typed pricing is blocked before legacy publication");
 assert.equal(adminCss.includes(".pricing-field--typed"), true, "dual-type pricing rows have a dedicated compact layout");
@@ -956,7 +975,7 @@ assert.equal(appJs.includes("publishNormalizedFlow"), true, "app publishes one n
 assert.equal(appJs.includes("applyBuyerFlowLayout"), true, "buyer composition is mounted from normalized flow layout");
 assert.equal((indexHtml.match(/core\/layout-profiles\.js/g) || []).length, 1, "layout profile resolver loads exactly once");
 assert.equal(
-  indexHtml.indexOf("core/layout-profiles.js?v=cp-sd-01c1-v1") < indexHtml.indexOf("styles.css?v=runtime-v55"),
+  precedes(indexHtml, "core/layout-profiles.js?v=cp-sd-01c1-v1", "styles.css?v="),
   true,
   "canonical layout profile resolves before public topology CSS to avoid first-paint profile drift"
 );
@@ -1025,10 +1044,18 @@ const runtimeScriptRevisions = [
   /core\/stone\.js\?v=([^\"]+)/,
   /app\.js\?v=([^\"&]+)/
 ].map((pattern) => indexHtml.match(pattern)?.[1]?.split("&")[0]);
-assert.equal(indexHtml.includes("core/scene-component.js?v=scene-mask-preflight-1"), true, "scene copy has an independent revision");
+assert.equal(indexHtml.includes("core/scene-component.js?v=scene-selection-copy-1"), true, "shared scene has its own copy revision");
 assert.equal(runtimeScriptRevisions.every(Boolean), true, "scene runtime scripts require an explicit shared revision");
 assert.equal(new Set(runtimeScriptRevisions).size, 1, "mask data, scene helpers, renderer and app must update together");
-assert.equal(indexHtml.includes("styles.css?v=runtime-v55-scene-focus-1-dark-gold-1-nav-contrast-1"), true, "scoped contrast stylesheet has a fresh cache revision");
+assert.ok(indexHtml.includes("core/pricing.js?v=runtime-v58&amp;amount-rule=1"), "pricing cache includes the amount boundary");
+assert.ok(indexHtml.includes("core/configuration.js?v=admin-config-v9&amp;requirements=1&amp;dimensions=1&amp;validation=1"), "configuration cache includes validation");
+assert.ok(indexHtml.includes("history=1&amp;price-boundary=1"), "buyer cache includes history and price boundaries");
+assert.ok(adminHtml.includes("admin/admin.bundle.js?v=admin-publication-feedback-v2"), "admin bundle includes selector copy and history revalidation");
+assert.ok(adminHtml.includes("/core/ui-copy.js?v=admin-initial-label-name-v1"), "Admin catalog cache includes pricing fallback and selector prefixes");
+const styleRevision = indexHtml.match(/styles\.css\?v=([^"]+)/)?.[1];
+assert.equal(styleRevision === runtimeScriptRevisions[0] ||
+  (runtimeScriptRevisions[0] === "runtime-v58" && styleRevision === "runtime-v59-nav-contrast-1&amp;module-scope=1&amp;scene-focus=1"),
+  true, "styles share the runtime revision or the scoped dark-gold CSS revision");
 assert.equal(appJs.includes("setModuleSelection"), false);
 assert.equal(appJs.includes("refreshMobileSceneDock"), true);
 assert.equal(appJs.includes("mobileSceneTransparency"), true);

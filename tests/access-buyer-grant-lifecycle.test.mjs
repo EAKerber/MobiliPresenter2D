@@ -444,3 +444,48 @@ test("Gmail delivery requires an affirmative message receipt", async (t) => {
   await assert.rejects(send, /gmail_send_failed/);
   assert.equal(sent, 6);
 });
+
+test("grant management enforces the real role policy for list, issue and revoke", async () => {
+  let actor = null;
+  const calls = [];
+  const handler = await loadHandler("netlify/functions/access-grants.mjs", {
+    getUser: async () => actor,
+    canIssueOrRevokeGrants: identityPolicy.canIssueOrRevokeGrants,
+    hasSameOrigin: accessHttp.hasSameOrigin, jsonResponse: accessHttp.jsonResponse,
+    readJson: accessHttp.readJson, env: () => "synthetic-configured",
+    accessMailIsConfigured: () => true,
+    sendAccessLink: async ({ recipientEmail }) => { calls.push("mail"); assert.equal(recipientEmail, "buyer@example.test"); },
+    listRecentGrants: async ({ limit }) => { calls.push("list"); assert.equal(limit, 100); return []; },
+    issueGrant: async ({ id, recipientEmail, expiresAt, issuedBy }) => {
+      calls.push("issue");
+      assert.equal(issuedBy, actor.id);
+      return { id, recipient_email: recipientEmail, scope: accessTokens.ACCESS_SCOPE, expires_at: expiresAt };
+    },
+    revokeGrant: async ({ grantId, revokedBy }) => {
+      calls.push("revoke"); assert.equal(grantId, "synthetic-grant"); assert.equal(revokedBy, actor.id); return true;
+    },
+    ACCESS_SCOPE: accessTokens.ACCESS_SCOPE, ACCESS_TTL_SECONDS: 60,
+    createId: () => "synthetic-grant", createOpaqueToken: accessTokens.createOpaqueToken,
+    hashOpaqueToken: accessTokens.hashOpaqueToken, normalizeRecipientEmail: accessTokens.normalizeRecipientEmail,
+  });
+  const cases = [
+    [null, 401], [{ id: "viewer", roles: ["buyer"] }, 403],
+    [{ roles: ["admin"] }, 403], [{ id: "admin", roles: ["admin"] }, null],
+    [{ id: "staff", app_metadata: { roles: ["staff"] } }, null],
+  ];
+  for (const [user, denied] of cases) {
+    actor = user;
+    for (const [method, success, expectedCalls, body] of [
+      ["GET", 200, ["list"]], ["POST", 201, ["issue", "mail"], { email: "buyer@example.test" }],
+      ["DELETE", 200, ["revoke"], { grantId: "synthetic-grant" }],
+    ]) {
+      calls.length = 0;
+      const response = await handler.default(new Request("https://site.test/api/access/grants", {
+        method, headers: { origin: "https://site.test", "content-type": "application/json" },
+        ...(body ? { body: JSON.stringify(body) } : {}),
+      }));
+      assert.equal(response.status, denied ?? success, method + " " + (user?.id || "anonymous"));
+      assert.deepEqual(calls, denied ? [] : expectedCalls, "authorization precedes storage and mail");
+    }
+  }
+});

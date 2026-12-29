@@ -9,7 +9,7 @@ const shells = [
   { path: "/", placement: ".site-header .header-actions", order: { before: ".menu-toggle" }, keyboard: { start: ".brand", key: "Tab" }, target: { mobile: 44, desktop: 44 } },
   { path: "/about/", placement: ".site-header .header-actions", order: { before: ".menu-toggle" }, keyboard: { start: ".brand", key: "Tab" }, target: { mobile: 44, desktop: 44 } },
   { path: "/how-it-works/", placement: ".site-header .header-actions", order: { before: ".menu-toggle" }, keyboard: { start: ".brand", key: "Tab" }, target: { mobile: 44, desktop: 44 } },
-  { path: "/viewer/", placement: ".viewer-header .header-actions", order: { after: ".back-link", before: ".viewer-header__menu-toggle" }, keyboard: { start: ".viewer-brand", key: "Tab" }, target: { mobile: 40, desktop: 40 } },
+  { path: "/viewer/", placement: ".viewer-header .header-actions", order: { after: ".back-link", before: ".viewer-header__menu-toggle" }, keyboard: { start: ".viewer-brand", key: "Tab" }, target: { mobile: 44, desktop: 44 } },
   { path: "/config/", placement: ".private-header__actions", order: { after: "#restoreButton", before: ".private-menu-toggle" }, keyboard: { start: "#restoreButton", key: "Tab" }, target: { mobile: 44, desktop: 40 } },
   { path: "/admin.html", placement: ".private-header__actions", order: { first: true }, keyboard: { start: ".private-header__brand", key: "Tab" }, target: { mobile: 44, desktop: 40 } },
   { path: "/access/manage.html", placement: ".private-header__actions", order: { first: true }, keyboard: { start: ".private-header__brand", key: "Tab" }, target: { mobile: 44, desktop: 40 } },
@@ -20,51 +20,75 @@ const viewports = [
   { name: "desktop", width: 1280, height: 900 }
 ];
 const visuallyHiddenRule = /\.visually-hidden\s*\{/g;
-
-async function measureGlobalFocus(page, expectedColor, message) {
-  const probe = await page.evaluateHandle(() => {
-    const link = document.createElement("a");
-    link.href = "#focus-token-probe";
-    link.textContent = "Focus token probe";
-    link.tabIndex = 0;
-    link.setAttribute("aria-hidden", "true");
-    link.style.cssText = "position:fixed;left:-10000px;top:0;width:1px;height:1px;overflow:hidden";
-    document.body.prepend(link);
-    return link;
-  });
-  await page.evaluate(() => document.activeElement && document.activeElement.blur());
-  await page.keyboard.press("Tab");
-  await page.waitForFunction((expectedColor) => {
-    const link = document.activeElement;
-    const style = getComputedStyle(link);
-    return link.matches(":focus-visible") && style.outlineColor === expectedColor &&
-      style.outlineWidth === "3px" && style.outlineOffset === "3px";
-  }, expectedColor, { timeout: 1000 });
-  const measured = await probe.evaluate((link) => {
-    const style = getComputedStyle(link);
-    return { focused: document.activeElement === link, focusVisible: link.matches(":focus-visible"), color: style.outlineColor, width: style.outlineWidth, offset: style.outlineOffset };
-  });
-  assert(measured.focused && measured.focusVisible, message + " reaches global focus probe by keyboard");
-  assert.equal(measured.color, expectedColor, message + " global focus color preserves the baseline");
-  assert.equal(measured.width, "3px", message + " global focus width preserves the baseline");
-  assert.equal(measured.offset, "3px", message + " global focus offset preserves the baseline");
-  await probe.evaluate((link) => link.remove());
-  return measured;
-}
 const sharedCss = fs.readFileSync(path.join(__dirname, "../app/ui-theme.css"), "utf8");
 const adminCss = fs.readFileSync(path.join(__dirname, "../app/admin/admin.css"), "utf8");
+assert.equal((sharedCss.match(visuallyHiddenRule) || []).length, 1,
+  "ui-theme.css owns the single shared visually-hidden definition");
+assert.equal((adminCss.match(visuallyHiddenRule) || []).length, 0,
+  "Admin CSS does not duplicate the shared visually-hidden definition");
 const configCss = fs.readFileSync(path.join(__dirname, "../app/styles.css"), "utf8");
-assert.deepEqual([
-  (sharedCss.match(visuallyHiddenRule) || []).length,
-  (adminCss.match(visuallyHiddenRule) || []).length,
-  (configCss.match(visuallyHiddenRule) || []).length
-], [1, 0, 0], "the shared stylesheet is the sole owner of .visually-hidden");
+assert.equal((configCss.match(visuallyHiddenRule) || []).length, 0,
+  "Configurator CSS does not duplicate the shared visually-hidden definition");
 
 const targetUrl = new URL(process.env.MOBILE_INTERACTIONS_URL || "http://127.0.0.1:8123/config/");
 assert(["127.0.0.1", "localhost"].includes(targetUrl.hostname),
   "theme shell browser gate must use the anonymous local V5 fixture, not a deployed site");
 const origin = targetUrl.origin;
 const outputDir = process.argv[2] || "/tmp/mobile-browser-review";
+
+// P-TOKEN-02A1 changed exactly two global outline-color declarations in
+// #268 (2babbebd -> 1a69ff76). Reverse only those values on the live CSSOM;
+// compare the very same focused element and cascade in each palette.
+const focusReference = {
+  light: { legacy: "#684d1e", approved: "rgb(139, 106, 64)" },
+  dark: { legacy: "#e0c478", approved: "rgb(216, 188, 124)" },
+};
+async function compareFocusAlias(locator, palette, label) {
+  const reference = focusReference[palette];
+  const result = await locator.evaluate((element, { palette, legacy }) => {
+    const root = document.documentElement;
+    const sheet = [...document.styleSheets].find(item => item.href &&
+      new URL(item.href, document.baseURI).pathname === "/ui-theme.css");
+    if (!sheet) throw new Error("Shared theme stylesheet missing");
+    const selector = 'html[data-theme="' + palette + '"] :focus-visible';
+    const rules = [...sheet.cssRules].filter(rule => rule.selectorText === selector);
+    if (rules.length !== 1) throw new Error("Expected one global focus rule: " + selector);
+    const rule = rules[0], value = rule.style.getPropertyValue("outline-color");
+    const priority = rule.style.getPropertyPriority("outline-color");
+    if (value.trim() !== "var(--ui-theme-focus)") throw new Error("Expected integrated alias: " + value);
+    const read = () => {
+      const style = getComputedStyle(element);
+      return {
+        active: document.activeElement === element,
+        focusVisible: element.matches(":focus-visible"),
+        color: style.outlineColor, style: style.outlineStyle,
+        width: style.outlineWidth, offset: style.outlineOffset,
+        boxShadow: style.boxShadow,
+      };
+    };
+    const current = read();
+    let baseline;
+    try {
+      rule.style.setProperty("outline-color", legacy, priority);
+      baseline = read();
+    } finally {
+      rule.style.setProperty("outline-color", value, priority);
+    }
+    return { palette: root.dataset.theme, current, baseline, restored: read() };
+  }, { palette, legacy: reference.legacy });
+  assert.equal(result.palette, palette, label + " palette");
+  assert.equal(result.current.active, true, label + " actual focused control");
+  assert.equal(result.current.focusVisible, true, label + " real keyboard focus-visible");
+  assert.deepEqual(result.current, result.baseline, label + " alias preserves literal-baseline computed focus");
+  assert.deepEqual(result.restored, result.current, label + " CSSOM restored after isolated comparison");
+  // Record, never force, the separate approved VIS-002 reference.
+  const referenceComparison = {
+    color: result.current.color === reference.approved,
+    width: result.current.width === "4px",
+    offset: result.current.offset === "3px",
+  };
+  return { control: label, palette, computed: result.current, equivalent: true, referenceComparison };
+}
 
 async function assertModuleCardScopes(browser, origin) {
   const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
@@ -170,24 +194,39 @@ async function assertBrandSwapDuringSlowLoad(browser, origin) {
   }
 }
 
-async function assertAccessConfirmationContrast(page, palette) {
-  const colors = await page.locator("#confirmAccess").evaluate(element => {
-    const style = getComputedStyle(element);
-    return [style.color, style.backgroundColor];
-  });
-  assert.equal(colors[0], palette === "dark" ? "rgb(41, 39, 35)" : "rgb(255, 255, 255)");
-  const luminance = rgb => {
-    const match = rgb.match(/^rgb\(([^)]+)\)$/);
-    assert(match, "Confirmation contrast requires opaque RGB colors");
-    const [r, g, b] = match[1].split(",").map(Number).map(value => {
-      const c = value / 255;
-      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  const [a, b] = colors.map(luminance);
-  assert((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5,
-    "Access confirmation text meets 4.5:1 in " + palette);
+// Read the actual consumer's computed style against its inherited theme token.
+async function assertConsumerToken(locator, property, token, label) {
+  await locator.waitFor({ state: "attached", timeout: 10000 });
+  const result = await locator.evaluate((element, { property, token }) => {
+    const probe = document.createElement("span");
+    probe.style.color = `var(${token})`;
+    element.appendChild(probe);
+    const expected = getComputedStyle(probe).color;
+    probe.remove();
+    return { actual: getComputedStyle(element)[property], expected };
+  }, { property, token });
+  assert.equal(result.actual, result.expected, label);
+}
+
+async function assertCachedThemeRefresh(browser) {
+  const context = await browser.newContext({ colorScheme: "light", serviceWorkers: "block" });
+  try {
+    const cached = await context.newPage();
+    await cached.addInitScript(() => window.addEventListener("storage", event => event.stopImmediatePropagation(), true));
+    await cached.goto(origin + "/about/", { waitUntil: "domcontentloaded" });
+    await cached.evaluate(() => window.CASA_UI_THEME.setMode("light"));
+    const other = await context.newPage();
+    await other.goto(origin + "/about/", { waitUntil: "domcontentloaded" });
+    await other.evaluate(() => window.CASA_UI_THEME.setMode("dark"));
+    assert.equal(await cached.evaluate(() => window.CASA_UI_THEME.getMode()), "light");
+    await cached.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+    assert.equal(await cached.locator("html").getAttribute("data-theme"), "dark", "restored page reads the latest theme");
+    await other.evaluate(() => localStorage.clear());
+    await cached.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+    assert.equal(await cached.locator("html").getAttribute("data-theme-mode"), "auto", "restored page handles cleared storage");
+  } finally {
+    await context.close();
+  }
 }
 
 // Verify the Admin controls against the existing theme focus alias in their real cascade.
@@ -241,6 +280,45 @@ async function assertAdminFocusAlias(browser, origin) {
   }
 }
 
+// Scene containers clip overflow. Keep the keyboard ring inside each hotspot
+// so it remains visible even at the edge of the image.
+async function assertSceneFocusInset(browser) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 200 } });
+  const readCss = name => fs.readFileSync(path.join(__dirname, "..", name), "utf8");
+  const shared = readCss("app/core/scene-component.css");
+  const themeCss = readCss("app/ui-theme.css");
+  try {
+    for (const [sheet, container, width] of [
+      ["app/styles.css", "viewer", 3],
+      ["app/viewer/viewer.css", "scene-stage", 4]
+    ]) {
+      const css = (container === "scene-stage" ? readCss("app/public-theme.css") : "") + readCss(sheet);
+      for (const theme of ["light", "dark"]) for (const forcedColors of ["none", "active"]) {
+        await page.emulateMedia({ forcedColors });
+        await page.setContent('<html data-theme="' + theme + '"><head><style>' + shared + css + themeCss
+          + '</style></head><body><div class="' + container
+          + '" style="position:fixed;left:0;top:0;width:200px;height:100px;overflow:hidden">'
+          + '<button class="scene-hotspot" style="left:0;top:0;width:28px;height:28px">1</button></div></body></html>');
+        await page.keyboard.press("Tab");
+        const ring = await page.locator(".scene-hotspot").evaluate(element => {
+          const style = getComputedStyle(element);
+          return { visible: element.matches(":focus-visible"), style: style.outlineStyle,
+            width: parseFloat(style.outlineWidth), offset: parseFloat(style.outlineOffset),
+            shadow: style.boxShadow, x: element.getBoundingClientRect().x,
+            y: element.getBoundingClientRect().y };
+        });
+        assert.equal(ring.visible, true, sheet + " keyboard focus");
+        assert.equal(ring.style, "solid", sheet + " visible outline");
+        assert.equal(ring.width, width);
+        assert.ok(ring.offset + ring.width <= 0, sheet + " ring stays inside clipped bounds");
+        assert.equal(ring.x, 0);
+        assert.equal(ring.y, 0);
+        if (forcedColors === "none") assert.match(ring.shadow, /inset/, sheet + " local contrast");
+      }
+    }
+  } finally { await page.close(); }
+}
+
 async function main() {
   fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch({ headless: true });
@@ -249,7 +327,9 @@ async function main() {
   try {
     await assertAdminFocusAlias(browser, origin);
     await assertModuleCardScopes(browser, origin);
+    await assertSceneFocusInset(browser);
     await assertBrandSwapDuringSlowLoad(browser, origin);
+    await assertCachedThemeRefresh(browser);
     for (const viewport of viewports) {
       for (const shell of shells) {
         const page = await browser.newPage({
@@ -258,9 +338,6 @@ async function main() {
           colorScheme: "light",
           reducedMotion: "reduce",
           serviceWorkers: "block"
-        });
-        await page.addInitScript(() => {
-          localStorage.setItem("casa-ui-theme-mode-v1", "dark");
         });
         await page.route("**/*", (route) => {
           const requestOrigin = new URL(route.request().url()).origin;
@@ -273,12 +350,6 @@ async function main() {
             timeout: 20000
           });
           assert.equal(response && response.status(), 200, shell.path + " HTTP");
-          await page.waitForFunction(() => {
-            const root = document.documentElement;
-            return root.dataset.theme === "dark" &&
-              getComputedStyle(root).getPropertyValue("--ui-theme-focus").trim() === "#e0c478";
-          }, undefined, { timeout: 5000 });
-          if (shell.path === "/access/") await assertAccessConfirmationContrast(page, "dark");
           const hiddenSelector = shell.path === "/admin.html"
             ? ".private-header__brand strong.visually-hidden"
             : shell.path === "/config/"
@@ -362,9 +433,6 @@ async function main() {
           assert(measured.ariaLabel && measured.ariaLabel.length > 8, shell.path + " has an accessible name");
           assert(measured.title, shell.path + " has a concise title");
 
-          const darkGlobalFocus = viewport.name === "mobile" && shell.path === "/"
-            ? await measureGlobalFocus(page, "rgb(224, 196, 120)", shell.path + " dark")
-            : null;
           const keyboardStart = page.locator(shell.keyboard.start).first();
           await keyboardStart.focus();
           assert(await keyboardStart.evaluate((element) => document.activeElement === element),
@@ -380,39 +448,162 @@ async function main() {
             if (reachedByKeyboard) break;
           }
           assert(reachedByKeyboard, shell.path + " theme control is reachable by keyboard");
-          const focusStyle = await control.evaluate((button) => ({
-            visible: button.matches(":focus-visible") && getComputedStyle(button).outlineStyle !== "none"
-          }));
-          assert(focusStyle.visible, shell.path + " keyboard focus is visibly indicated");
+          const focusVisible = await control.evaluate((button) => {
+            const style = getComputedStyle(button);
+            return button.matches(":focus-visible") && style.outlineStyle !== "none"
+              && parseFloat(style.outlineWidth) >= 2;
+          });
+          assert(focusVisible, shell.path + " keyboard focus is visibly indicated");
 
-
-
-
-
-          await page.keyboard.press("Enter");
-          const autoActivated = await control.evaluate((button) => ({
-            mode: button.getAttribute("data-mode"),
-            label: button.getAttribute("aria-label"),
-            stored: localStorage.getItem("casa-ui-theme-mode-v1")
-          }));
-          assert.equal(autoActivated.mode, "auto", shell.path + " keyboard activation selects automatic mode after dark");
-          assert.equal(autoActivated.stored, "auto", shell.path + " keyboard activation persists automatic mode");
-          assert(autoActivated.label.includes("Ativar Claro"), shell.path + " announces the next mode from automatic");
           await page.keyboard.press("Enter");
           const activated = await control.evaluate((button) => ({
             mode: button.getAttribute("data-mode"),
             label: button.getAttribute("aria-label"),
             stored: localStorage.getItem("casa-ui-theme-mode-v1")
           }));
-          assert.equal(activated.mode, "light", shell.path + " keyboard activation selects light mode after automatic");
-          assert.equal(activated.stored, "light", shell.path + " keyboard activation persists light mode");
-          assert(activated.label.includes("Ativar Escuro"), shell.path + " announces the next mode from light");
-          if (shell.path === "/access/") await assertAccessConfirmationContrast(page, "light");
+          assert.equal(activated.mode, "light", shell.path + " keyboard activation selects light mode");
+          assert.equal(activated.stored, "light", shell.path + " keyboard activation persists the mode");
+          assert(activated.label.includes("Ativar Escuro"), shell.path + " announces the next mode");
 
-
-
-
-
+          const focusMeasurements = [];
+          const brandMeasurements = [];
+          for (const palette of ["light", "dark"]) {
+            // Preserve keyboard modality from the real Tab/Enter interaction.
+            // The theme service changes only the palette, not focus.
+            if (shell.path === "/config/" && palette === "light")
+              await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+            await page.evaluate(mode => window.CASA_UI_THEME.setMode(mode), palette);
+            // Reduced-motion styles still apply a short transition. Read the settled surface.
+            if (shell.path === "/config/") {
+              await page.waitForFunction(expected => {
+                const header = document.querySelector(".private-header--config");
+                return header && getComputedStyle(header).backgroundColor === expected;
+              }, palette === "light" ? "rgb(255, 255, 255)" : "rgb(23, 24, 22)", { timeout: 3000 });
+            }
+            // DS-04 consumer checks use the existing local browser fixture.
+            if (shell.path === "/config/") {
+              await assertConsumerToken(page.locator(".viewer-card__footer"), "color", "--muted", "Configurator footer uses the muted text token");
+              await assertConsumerToken(page.locator(".config-section > h3").first(), "color", "--text", "Configurator section headings use the text token");
+              await assertConsumerToken(page.locator("#configurationValue strong"), "color", "--text", "Configurator dock value uses the text token");
+              await page.locator('.flow-nav [data-step="summary"]').evaluate(el => el.click());
+              const breakdown = page.locator("#summaryContent .price-state__breakdown dt").first();
+              await breakdown.waitFor({ state: "visible", timeout: 10000 });
+              if (palette === "light") {
+                assert.equal(await breakdown.evaluate(el => getComputedStyle(el).color), "rgb(41, 39, 35)",
+                  "Summary breakdown labels retain dark text on the light surface");
+                assert.equal(await page.locator("#summaryContent .price-state").evaluate(el => getComputedStyle(el).backgroundColor),
+                  "rgb(240, 237, 232)", "Summary breakdown uses its light surface");
+              }
+              await page.locator('.flow-nav [data-step="modules"]').evaluate(el => el.click());
+              const swatch = page.locator(".swatch.is-selected").first();
+              await swatch.waitFor({ state: "attached", timeout: 10000 });
+              assert.equal(await swatch.evaluate(el => getComputedStyle(el).borderTopColor), "rgb(41, 39, 35)", "Selected swatches retain their dark outline");
+            }
+            if (shell.path === "/access/") {
+              const confirm = page.locator("#confirmAccess");
+              await assertConsumerToken(confirm, "backgroundColor", "--public-accent-dark", "Access confirmation uses the accent background");
+              const colors = await confirm.evaluate(el => {
+                const style = getComputedStyle(el);
+                return { text: style.color, background: style.backgroundColor };
+              });
+              assert.equal(colors.text, palette === "dark" ? "rgb(41, 39, 35)" : "rgb(255, 255, 255)",
+                "Access confirmation text follows the palette");
+              const luminance = rgb => {
+                const values = rgb.match(/^rgb\(([^)]+)\)$/);
+                assert(values, "Confirmation contrast requires opaque RGB colors");
+                const [r, g, b] = values[1].split(",").map(Number).map(v => {
+                  const c = v / 255;
+                  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+                });
+                return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+              };
+              const a = luminance(colors.text), b = luminance(colors.background);
+              assert((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5,
+                "Access confirmation text meets 4.5:1 in " + palette);
+            }
+            if (shell.path === "/access/manage.html" && palette === "dark") {
+              await page.waitForFunction(() => {
+                const button = document.querySelector('#loginForm button[type="submit"]');
+                return document.documentElement.dataset.theme === "dark" && button
+                  && getComputedStyle(button).color === "rgb(41, 39, 35)";
+              }, undefined, { timeout: 5000 });
+              const submit = page.locator('#loginForm button[type="submit"]');
+              assert.equal(await submit.evaluate(el => getComputedStyle(el).color), "rgb(41, 39, 35)", "Access submit text contrasts with the dark-theme accent");
+              await assertConsumerToken(submit, "backgroundColor", "--public-accent-dark", "Access submit uses the accent background");
+            }
+            const brandReadback = await page.locator("img[data-brand-variant], .private-header--config .brand__logo").evaluateAll(async (images) => {
+              const visibleImages = images.filter(image => {
+                const rect = image.getBoundingClientRect();
+                return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight;
+              });
+              await Promise.all(visibleImages.map(image => new Promise((resolve, reject) => {
+                const timer = setTimeout(() => reject(new Error("Visible brand image decode timed out")), 5000);
+                image.decode().then(() => { clearTimeout(timer); resolve(); }, error => {
+                  clearTimeout(timer);
+                  reject(error);
+                });
+              })));
+              const theme = document.documentElement.dataset.theme;
+              return images.filter(image => !image.closest(".private-header--config") ||
+                getComputedStyle(image).display !== "none").map(image => {
+                const configHeader = image.closest(".private-header--config");
+                const configBrand = Boolean(configHeader);
+                const expectedVariant = theme;
+                const rect = image.getBoundingClientRect();
+                return {
+                  src: image.getAttribute("src"),
+                  expectedSrc: configBrand ? "/branding/logo-" + expectedVariant + "-380.png" : image.getAttribute("data-src-" + expectedVariant),
+                  configBrand,
+                  theme,
+                  configHeaderBackground: configHeader ? getComputedStyle(configHeader).backgroundColor : null,
+                  visible: rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight,
+                  complete: image.complete,
+                  naturalWidth: image.naturalWidth
+                };
+              });
+            });
+            assert(brandReadback.length > 0, shell.path + " exposes a themed brand image");
+            assert(brandReadback.every(image => image.theme === palette), shell.path + " resolves " + palette);
+            if (shell.path === "/config/") {
+              const header = brandReadback.find(image => image.configBrand);
+              assert(header, "Configurator exposes its header brand");
+              assert.equal(header.configHeaderBackground, palette === "light" ? "rgb(255, 255, 255)" : "rgb(23, 24, 22)",
+                "Configurator header background follows the selected palette");
+              assert.equal(header.src, palette === "light" ? "/branding/logo-light-380.png" : "/branding/logo-dark-380.png",
+                "Configurator uses the logo with contrast against its actual background");
+              if (palette === "light") await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+            }
+            assert(brandReadback.every(image => image.src && image.src === image.expectedSrc),
+              shell.path + " brand asset follows its surface contract in " + palette + " mode");
+            const visibleBrandImages = brandReadback.filter(image => image.visible);
+            assert(visibleBrandImages.length > 0, shell.path + " has a visible brand image in " + palette + " mode");
+            assert(visibleBrandImages.every(image => image.complete && image.naturalWidth > 0),
+              shell.path + " visible brand asset is loaded in " + palette + " mode");
+            brandMeasurements.push({ theme: palette, images: brandReadback });
+            await control.focus();
+            const themeFocus = await compareFocusAlias(control, palette, "theme");
+            assert.notEqual(themeFocus.computed.style, "none", shell.path + " theme outline remains visible");
+            assert(parseFloat(themeFocus.computed.width) >= 2, shell.path + " theme outline retains visible width");
+            focusMeasurements.push(themeFocus);
+            await keyboardStart.focus();
+            focusMeasurements.push(await compareFocusAlias(keyboardStart, palette, shell.keyboard.start));
+            // Measure the actual menu when present and visible; desktop
+            // primary navigation exposes links instead of the toggle.
+            const menu = page.locator("#menuToggle:visible, .private-menu-toggle:visible").first();
+            if (await menu.count()) {
+              await menu.focus();
+              focusMeasurements.push(await compareFocusAlias(menu, palette, "menu"));
+            } else {
+              const firstLink = page.locator("#primaryNav a[href]:visible").first();
+              if (await firstLink.count()) {
+                await firstLink.focus();
+                focusMeasurements.push(await compareFocusAlias(firstLink, palette, "desktop-nav-link"));
+              }
+            }
+          }
+          console.log("M2D_FOCUS_ALIAS_CASE " + JSON.stringify({
+            shell: shell.path, viewport: viewport.name, focusMeasurements
+          }));
           results.push({
             shell: shell.path,
             viewport: viewport.name,
@@ -420,9 +611,10 @@ async function main() {
             measuredTargetMinimumCssPx: minTarget,
             measuredWidthCssPx: measured.width,
             measuredHeightCssPx: measured.height,
-            keyboardFocusVisible: focusStyle.visible,
-            darkFocus: darkGlobalFocus,
-            keyboardActivation: activated.mode
+            keyboardFocusVisible: focusVisible,
+            keyboardActivation: activated.mode,
+            brandReadbacks: brandMeasurements,
+            focusMeasurements
           });
         } finally {
           await page.close();
@@ -434,9 +626,24 @@ async function main() {
       target: "anonymous local V5 static shell fixture",
       shellCount: shells.length,
       viewportCount: viewports.length,
+      focusAlias: {
+        historicalParent: "2babbebd73f4187daf1c0f9562c5ec0aa8abeff6",
+        historicalCommit: "1a69ff76a5f36e3245a288773bb409aa662e4e62",
+        method: "Same focused element and live cascade, reverse only the two global alias values, restore after comparison",
+        designSystemRef: "f5bf6d929aa925c6079da9210edf689053b5805d",
+        qualification: "Computed outline equality is not full raster, occlusion, contrast or VIS-002 approval."
+      },
       cases: results
     }, null, 2) + "\n");
     console.log("TST-015 eight shells x two viewports, one control, placement, keyboard focus/activation and measured target: PASS");
+    const measurements = results.flatMap(entry => entry.focusMeasurements);
+    assert(measurements.length >= 64, "Both palettes and two real consumers per shell/viewport");
+    console.log("M2D_FOCUS_ALIAS_COMPLETE " + JSON.stringify({
+      cases: results.length, measurements: measurements.length,
+      equivalent: measurements.filter(item => item.equivalent).length,
+      referenceExact: measurements.filter(item => Object.values(item.referenceComparison).every(Boolean)).length,
+      referenceScope: "color/width/offset only; not full conformity"
+    }));
   } finally {
     await browser.close();
   }

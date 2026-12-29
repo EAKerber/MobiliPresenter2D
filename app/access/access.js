@@ -3,6 +3,7 @@
   const status = document.getElementById("accessStatus");
   let generation = 0;
   let interrupted = false;
+  let outcome = null;
   let token = new URLSearchParams(window.location.hash.slice(1)).get("token");
 
   // Keep the bearer token out of the address bar/history before any interaction.
@@ -19,6 +20,8 @@
   status.textContent = copy("accessConfirmation.found", "Link encontrado. Confirme para resgatar o acesso.");
   button.hidden = false;
   button.addEventListener("click", async () => {
+    if (!token || button.disabled) return;
+    let rejected = false;
     const requestGeneration = generation;
     button.disabled = true;
     setStatusPriority(false);
@@ -33,19 +36,25 @@
       });
       const result = await response.json().catch(() => ({}));
       if (requestGeneration !== generation) return;
-      if (!response.ok || result?.ok !== true) throw new Error("invalid_or_expired_link");
+      token = null;
+      rejected = response.status === 400 && result?.error === "invalid_or_expired_link";
+      if (!response.ok || result?.ok !== true) throw new Error("redemption_unconfirmed");
+      outcome = "confirmed";
+      button.hidden = true;
       status.textContent = copy("accessConfirmation.confirmed", "Acesso confirmado. Abrindo o configurador…");
       window.location.assign("/config/");
     } catch {
       if (requestGeneration !== generation) return;
       setStatusPriority(true);
-      status.textContent = copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.");
+      token = null;
+      outcome = rejected ? "failed" : "unconfirmed";
+      status.textContent = confirmationOutcome(outcome);
       button.hidden = true;
     }
   });
   window.addEventListener?.("pagehide", (event) => {
     if (!event.persisted) return;
-    interrupted = button.disabled;
+    interrupted = button.disabled && !button.hidden;
     ++generation;
     token = null;
     button.hidden = true;
@@ -54,11 +63,17 @@
   });
   window.addEventListener?.("pageshow", (event) => {
     if (!event.persisted) return;
-    setStatusPriority(true);
-    status.textContent = interrupted
-      ? copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.")
-      : copy("accessConfirmation.invalid", "Este link não contém um token válido. Solicite um novo acesso à equipe.");
+    setStatusPriority(outcome !== "confirmed");
+    status.textContent = confirmationOutcome(outcome ?? (interrupted ? "unconfirmed" : "invalid"));
   });
+  function confirmationOutcome(key) {
+    switch (key) {
+      case "confirmed": return copy("accessConfirmation.confirmed", "Acesso confirmado. Abrindo o configurador…");
+      case "failed": return copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.");
+      case "unconfirmed": return copy("accessConfirmation.unconfirmed", "Não foi possível confirmar o acesso. Verifique sua conexão e solicite um novo link à equipe se necessário.");
+      default: return copy("accessConfirmation.invalid", "Este link não contém um token válido. Solicite um novo acesso à equipe.");
+    }
+  }
   function setStatusPriority(blocking) {
     status.setAttribute("role", blocking ? "alert" : "status");
     status.setAttribute("aria-live", blocking ? "assertive" : "polite");
