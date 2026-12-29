@@ -15,14 +15,17 @@ function compareRasters(left,right){
  const a=PNG.sync.read(left),b=PNG.sync.read(right);
  if(a.width!==b.width||a.height!==b.height)return {equal:false,dimensions:[a.width,a.height,b.width,b.height]};
  let changedPixels=0,maxChannelDelta=0,minX=a.width,minY=a.height,maxX=-1,maxY=-1;
+ const pairs=new Map();
  for(let y=0;y<a.height;y++)for(let x=0;x<a.width;x++){
   const i=(y*a.width+x)*4;let delta=0;
   for(let c=0;c<4;c++)delta=Math.max(delta,Math.abs(a.data[i+c]-b.data[i+c]));
   if(!delta)continue;
   changedPixels++;maxChannelDelta=Math.max(maxChannelDelta,delta);
+  const key=Array.from(a.data.subarray(i,i+4)).join(",")+">"+Array.from(b.data.subarray(i,i+4)).join(",");pairs.set(key,(pairs.get(key)||0)+1);
   minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
  }
- return {equal:changedPixels===0,changedPixels,maxChannelDelta,bounds:changedPixels?[minX,minY,maxX,maxY]:null};
+ return {equal:changedPixels===0,changedPixels,maxChannelDelta,bounds:changedPixels?[minX,minY,maxX,maxY]:null,
+  commonPairs:[...pairs].sort((a,b)=>b[1]-a[1]).slice(0,8)};
 }
 // Exercise the comparator with equivalent encodings and a real pixel change.
 const sample=new PNG({width:2,height:2});sample.data.fill(255);
@@ -78,6 +81,11 @@ async function inspect(browser,origin,width,theme,verifyChanges){
          fontSize:css.fontSize,lineHeight:css.lineHeight,overflow:css.overflow};
      });
    });
+   const descendantStyles=await root.evaluate(el=>[el,...el.querySelectorAll("*")].map(node=>{
+     const c=getComputedStyle(node);return {tag:node.tagName,cls:node.className,
+       color:c.color,background:c.backgroundColor,border:c.borderColor,font:c.font,
+       opacity:c.opacity,shadow:c.boxShadow,decoration:c.textDecoration};
+   }));
    const closedScreenshot=await captureRegion(page,root);
    await details.first().locator("summary").click();
    assert.equal(await details.first().evaluate(el=>el.open),true);
@@ -105,7 +113,7 @@ async function inspect(browser,origin,width,theme,verifyChanges){
    assert.deepEqual(await details.evaluateAll(nodes=>nodes.map(n=>n.open)),[true,true,false]);
    await details.first().locator("summary").click();
    await details.nth(1).locator("summary").click();
-   snapshots.push({selector,closedScreenshot,screenshotOpened,closedRects,closedDom,closedMetrics,firstRects});
+   snapshots.push({selector,closedScreenshot,screenshotOpened,closedRects,closedDom,closedMetrics,descendantStyles,firstRects});
  }
  assert.deepEqual(errors,[],"uncaught browser errors: "+JSON.stringify(errors));
  await context.close();
@@ -132,7 +140,10 @@ for(const engine of [chromium,webkit]){
      if(!closedPixelsEqual) {
        if(publishReview) await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-closed-main-"+i+".png",before[i].closedScreenshot);
        if(publishReview) await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-closed-candidate-"+i+".png",after[i].closedScreenshot);
-       console.log("HOW_ACCORDION_CLOSED_PIXEL_REVIEW "+JSON.stringify({engine:engine.name(),width,theme,selector:selectors[i],domEqual:true,computedAndGeometryEqual:true,raster}));
+       const styleDifferences=after[i].descendantStyles.flatMap((style,n)=>{
+         const previous=before[i].descendantStyles[n];return JSON.stringify(style)===JSON.stringify(previous)?[]:[{index:n,before:previous,after:style}];
+       }).slice(0,8);
+       console.log("HOW_ACCORDION_CLOSED_PIXEL_REVIEW "+JSON.stringify({engine:engine.name(),width,theme,selector:selectors[i],domEqual:true,computedAndGeometryEqual:true,raster,styleDifferences}));
        // Non-deterministic WebKit capture must be reviewed separately; never report pixel parity.
        assert.equal(engine.name(),"webkit","Chromium closed pixel regression");
      }
