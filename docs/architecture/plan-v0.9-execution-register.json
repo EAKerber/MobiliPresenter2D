@@ -4123,6 +4123,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "scripts/verify-vis002c-product-pin-v03.mjs",
+          "sha": "ea72b8ba9e981a6e54414edbb86f7ac955482ffe",
+          "detail": "Scoped cascade cleanup: removed three superseded light-copy literals from Home, About and How it works. The approved VIS-002C selectors and pinned value remain unchanged. The existing pin verifier rejects reintroduction of the superseded literal; this does not establish global CSS-family approval."
+        },
+        {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1091",
           "sha": "6f0d416e5234533740ab2a472c3a989c6e011f89",
           "detail": "O dourado escuro foi promovido seletivamente com contraste igual ou superior nas superfícies testadas. O gate de navegador e as verificações de matiz passaram. Netlify 6b289cd053397e161ed18e7d está READY neste SHA. A prova é contextual e não encerra a revisão de todas as famílias visuais."
