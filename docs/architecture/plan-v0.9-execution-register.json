@@ -4424,12 +4424,13 @@
       "priority": "P0",
       "planState": "not_started",
       "reconciliation": "partial",
-      "local": "unknown",
+      "local": "partial",
       "development": "partial",
       "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tests/ci/public-navigation-semantic-browser.mjs; M2D_PUBLIC_DEFAULT_FONT_COMPLETE","sha":"635d0714db9906bbf3f40f697466ca39545b2df3","detail":"Local Chromium default-font setting 32px exposed horizontal overflow at 320/390px on Home and How It Works. Scoped wrapping corrected the affected public content; 24/24 route/width/theme cases passed, alongside 18/18 real tab-zoom cases. CSS blobs 3363478cc27f208543e21cce14d0481ef4f630a9 and cfc85125a8a5ac67074fa57c7cc653c9377035c3. Local automated proof only; human visual approval and publication remain separate."},
         {
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
           "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
@@ -4451,7 +4452,7 @@
           "detail": "PR #850 head d6653487625c2c667332a316e8ba197ef6bac5dd passed Development public NAV gate run 47013543696; the existing 124 behavioral scenarios passed in Chromium and WebKit. The added actual-Chromium-zoom receipt passed 18/18: 100%, 200%, and 400% across /, /about/, and /how-it-works/ in light/dark. At 200% the CSS viewport was 683px and at 400% 341px from a 1366px baseline; DPR tracked 1/2/4; no horizontal overflow, header, nav links, contact action, or theme control left the viewport. Advisory impact run 47013543686 passed. Static localhost only; no hosted data, Viewer or Production behavior tested."
         }
       ],
-      "nextAction": "A prova automatizada de zoom real agora passa nos três percursos. Manter parcial até homologação humana explícita dos estados 200%/400% em Início, Sobre e Como funciona e até os demais critérios do DoD estarem atendidos; sem promoção a main por esta evidência."
+      "nextAction": "Manter parcial até a homologação visual humana explícita dos estados 200%/400% e de fonte ampliada nas três rotas. A regressão local de fonte e zoom passou; verificar o restante do DoD antes de encerrar ou promover."
     },
     {
       "order": 55,

@@ -1140,3 +1140,50 @@ async function runActualBrowserZoomReceipt(){
   }
 }
 await runActualBrowserZoomReceipt();
+
+// Browser default font enlargement is independent of tab zoom. Check the
+// primary public routes using Chromium's actual default-font setting.
+async function verifyPublicDefaultFontEnlargement(){
+  if(HOSTED_WEBKIT || !requestedEngines.includes("chromium"))return;
+  const options={headless:true,args:["--blink-settings=defaultFontSize=32"]};
+  if(chromiumExecutable)options.executablePath=chromiumExecutable;
+  const browser=await chromium.launch(options);
+  let cases=0;
+  try{
+    for(const width of [320,390,768,1366])for(const theme of ["light","dark"]){
+      const context=await browser.newContext({viewport:{width,height:900},locale:"pt-BR",reducedMotion:"reduce"});
+      await context.addInitScript(mode=>localStorage.setItem("casa-ui-theme-mode-v1",mode),theme);
+      await context.route("**/*",route=>new URL(route.request().url()).origin===BASE
+        ? route.continue() : route.abort("blockedbyclient"));
+      try{
+        const page=await context.newPage();
+        for(const route of ["/","/about/","/how-it-works/"]){
+          assert.equal((await page.goto(BASE+route,{waitUntil:"domcontentloaded"}))?.status(),200);
+          await page.locator("[data-ui-theme-toggle]").first().waitFor();
+          const layout=await page.evaluate(()=>{
+            const title=document.querySelector("main h1");
+            const walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT);
+            const textBounds=[];
+            while(walker.nextNode()){
+              const range=document.createRange();range.selectNodeContents(walker.currentNode);
+              for(const rect of range.getClientRects())if(rect.width>0)textBounds.push([rect.left,rect.right]);
+            }
+            return {font:parseFloat(getComputedStyle(document.documentElement).fontSize),
+              viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,
+              textBounds,theme:document.documentElement.dataset.theme};
+          });
+          const id=route+" "+width+"px "+theme+" enlarged default font";
+          assert.equal(layout.font,32,id+" browser font preference applied");
+          assert.equal(layout.theme,theme,id+" theme applied");
+          assert.ok(layout.scroll<=layout.viewport+1,id+" no horizontal page overflow");
+          assert.ok(layout.textBounds.length>0&&layout.textBounds.every(([left,right])=>
+            left>=-1&&right<=layout.viewport+1),id+" title text remains in viewport");
+          cases++;
+        }
+      }finally{await context.close();}
+    }
+    assert.equal(cases,24);
+    console.log("M2D_PUBLIC_DEFAULT_FONT_COMPLETE "+JSON.stringify({passed:cases,fontSize:32,scope:"local Chromium default font setting"}));
+  }finally{await browser.close();}
+}
+await verifyPublicDefaultFontEnlargement();
