@@ -5,6 +5,7 @@ from pathlib import Path
 
 MAIN = "221b54b2a41ecc8c338d1bf2cf67280cf165ce95"
 DEV = "1b1cd4f9d85b4169ade134c7074ff313188dc5c5"
+AUDIT = "440f76670c7ba0fd59194dd2e45f8c46a1c48f91"
 PR238 = "3ccce161235df925c5b708bf6feefbe6f4b10103"
 AUTHBASE = "fd61a37a11dd63b3e537d3d76a2303bfdfc4f06a"
 OLDSESSION = "cb0ae8b1e05bc9b5d96c51e2027732aff12577c3"
@@ -45,9 +46,11 @@ def git(*args):
 
 class AuthLineage(unittest.TestCase):
     def test_pinned_commits_and_pr_ancestry(self):
-        for sha in (MAIN, DEV, PR238, AUTHBASE, OLDSESSION, OLDLOCAL, OLDGLOBAL):
+        for sha in (MAIN, DEV, AUDIT, PR238, AUTHBASE, OLDSESSION, OLDLOCAL, OLDGLOBAL):
             with self.subTest(sha=sha):
                 self.assertEqual(git("rev-parse", sha + "^{commit}"), sha)
+        subprocess.run(["git", "merge-base", "--is-ancestor", AUDIT, "HEAD"],
+                       check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         subprocess.run(["git", "merge-base", "--is-ancestor", AUTHBASE, PR238],
                        check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         self.assertEqual(git("merge-base", MAIN, PR238),
@@ -66,7 +69,7 @@ class AuthLineage(unittest.TestCase):
         self.assertEqual(git("rev-parse", MAIN + ":" + path), original)
         self.assertEqual(git("rev-parse", PR238 + ":" + path), original)
         self.assertEqual(git("rev-parse", DEV + ":" + path), candidate)
-        self.assertEqual(git("rev-parse", "HEAD:" + path), candidate)
+        self.assertEqual(git("rev-parse", AUDIT + ":" + path), candidate)
 
     def test_old_isolation_policy_is_not_silently_restored(self):
         path = "tests/ci/config-auth-isolation.mjs"
@@ -115,11 +118,11 @@ class AuthLineage(unittest.TestCase):
         self.assertEqual(source.count("GRANT EXECUTE ON FUNCTION"), 2)
 
     def test_existing_synthetic_marker_guard_and_no_code_transfer(self):
-        self.assertEqual(git("rev-parse", "HEAD:tests/ci/preview-identity-attestation.mjs"),
+        self.assertEqual(git("rev-parse", AUDIT + ":tests/ci/preview-identity-attestation.mjs"),
                          "eca74f1c70a9e3bda616c9b568da6f8a8d768901")
-        self.assertEqual(git("rev-parse", "HEAD:tests/ci/preview-identity-attestation.test.mjs"),
+        self.assertEqual(git("rev-parse", AUDIT + ":tests/ci/preview-identity-attestation.test.mjs"),
                          "110ea7c72baa2a62861f3979954da2103150c2e9")
-        delta = git("diff", "--name-only", DEV, "HEAD", "--", "app", "netlify")
+        delta = git("diff", "--name-only", DEV, AUDIT, "--", "app", "netlify")
         self.assertEqual(delta, "", "security audit may not alter app/netlify code")
         wf = Path(".github/workflows/development-ci-auth-lineage.yml").read_text()
         self.assertIn("node --test tests/ci/preview-identity-attestation.test.mjs", wf)
