@@ -1,4 +1,5 @@
 {
+  "privateLogoutStatusRefresh": {"path":"app/core/private-navigation.js","previous":{"gitBlob":"6651c48cb57254661885f5f2b9f24b6d139db4e3","sha256":"3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21"},"current":{"gitBlob":"bea3073098009a36f584a73dc75bd3c8ae5c723e","sha256":"8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7"},"scope":"Account-change logout status priority reset only; reviewed text, owners and routes unchanged."},
   "pricingDraftPreservationRefresh": {"scope":"Blocking Admin feedback changes announcement priority only. Exact reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"769acdc7f8f969657c20943d3cd2813b33fa5344","sha256":"4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"},"current":{"gitBlob":"26690d4fadc9ee3084d7cb36fd122e3dcaa396ac","sha256":"3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"}},
   "pricingPublicationFocusRefresh": {"scope":"Invalid price publication returns to the visible pricing panel and focuses the field. Reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"f901c08d3187380b4bbe36f477cceeee05e04e7f","sha256":"05aa2678b111103a37885fe7ecad95406b59ce0fcd0d03cf8fda5057e2bf1575"},"current":{"gitBlob":"769acdc7f8f969657c20943d3cd2813b33fa5344","sha256":"4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"}},
   "publicationFeedbackPriorityRefresh": {"scope":"Blocking Admin feedback changes announcement priority only. Exact reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"8e5eacfa6f789e058c5c20f29ba786387a983b49","sha256":"f80c0a454f20cb4f08ff5a93c4c3bc653658299c643b2949ca80f2aa4a9ffb04"},"current":{"gitBlob":"f901c08d3187380b4bbe36f477cceeee05e04e7f","sha256":"05aa2678b111103a37885fe7ecad95406b59ce0fcd0d03cf8fda5057e2bf1575"}},
@@ -28,8 +29,8 @@
       "sha256": "313fb7cc83bbeb965eb7e72de0d07ae712c2f97a5a2bcf2df3a80fe4a9a3d5e0"
     },
     "app/core/private-navigation.js": {
-      "gitBlob": "6651c48cb57254661885f5f2b9f24b6d139db4e3",
-      "sha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21"
+      "gitBlob": "bea3073098009a36f584a73dc75bd3c8ae5c723e",
+      "sha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7"
     },
     "app/core/ui-theme.js": {
       "gitBlob": "adeb2853d5dd6b53db252c4f427367f7d7107d0c",
@@ -2233,7 +2234,7 @@
       "id": "d49834399afb3aa2",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 18,
         "column": 7,
         "sink": "property:textContent",
@@ -2256,7 +2257,7 @@
       "id": "f290be0c31e40331",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 29,
         "column": 7,
         "sink": "property:textContent",
@@ -2279,7 +2280,7 @@
       "id": "f431fd90c75c398f",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 112,
         "column": 28,
         "sink": "helper:addGroup",
@@ -2302,7 +2303,7 @@
       "id": "1952e416013f806f",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 115,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2325,7 +2326,7 @@
       "id": "4b8f75b5274c4963",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 116,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2348,7 +2349,7 @@
       "id": "fbb10db349799c37",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 117,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2371,7 +2372,7 @@
       "id": "c7e84e8b8e185f0e",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 119,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2394,7 +2395,7 @@
       "id": "d97b5e2a41aa32a9",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 120,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2417,7 +2418,7 @@
       "id": "c91c2735f986e33e",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 122,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2440,7 +2441,7 @@
       "id": "487aa49b71e50c74",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 126,
         "column": 9,
         "sink": "property:textContent",
@@ -2463,7 +2464,7 @@
       "id": "5c783aa0523e3203",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 131,
         "column": 9,
         "sink": "property:textContent",
@@ -2486,7 +2487,7 @@
       "id": "23d6635a319cfe72",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 134,
         "column": 29,
         "sink": "helper:makeLink",
@@ -2509,7 +2510,7 @@
       "id": "319eb06f793188fb",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 138,
         "column": 9,
         "sink": "property:textContent",
@@ -2532,7 +2533,7 @@
       "id": "ff3ebfdf85f08c2d",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 141,
         "column": 27,
         "sink": "helper:addGroup",
@@ -2555,7 +2556,7 @@
       "id": "7b2892366f1c1353",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 142,
         "column": 67,
         "sink": "helper:makeLink",
@@ -2578,7 +2579,7 @@
       "id": "f2f493cb4c1558bd",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
+        "sourceSha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7",
         "line": 156,
         "column": 7,
         "sink": "call:setAttribute",
