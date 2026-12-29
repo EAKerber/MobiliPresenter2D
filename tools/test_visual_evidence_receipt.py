@@ -39,6 +39,18 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("retention-days: 3", review)
 
 
+    def test_variant_images_require_explicit_review(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github/workflows/variant-fidelity.yml").read_text(encoding="utf8")
+        receipt = workflow.split("- name: Upload compact evidence receipt")[1].split("- name: Upload full visual review")[0]
+        review = workflow.split("- name: Upload full visual review")[1]
+        self.assertIn("variant-fidelity-receipt.json", receipt)
+        self.assertIn("retention-days: 14", receipt)
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.publish_review", review)
+        self.assertNotIn("failure()", review)
+        self.assertIn("retention-days: 3", review)
+
+
 
 if __name__ == "__main__":
     unittest.main()

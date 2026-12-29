@@ -68,10 +68,10 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload full visual review when needed
-        if: ${{ failure() || (github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         uses: actions/upload-artifact@v4
         with:
           name: variant-fidelity-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/variant-fidelity
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 3
