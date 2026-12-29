@@ -2289,7 +2289,7 @@
         },
         {
           "source": "scripts/verify-design-system-reference-pin.mjs; tests/arc03c-historical-prototype-guards.test.mjs; tests/design-system-reference-pin.test.mjs",
-          "sha": "deb41ab3b2a899bf67aa2e3eeacd7249d9862fb6",
+          "sha": "b0bded8603446b02cf3425866f818b411155230d",
           "detail": "A suíte local identificou dois falsos negativos causados por CRLF no checkout Windows. A comparação de páginas segue a normalização canônica já usada pelo compilador; o pin VIS-002 preserva o hash Git do texto canônico e rejeita conteúdo alterado. Os oito testes focados passaram. Nenhuma mudança de runtime ou autorização de ativação da paleta."
         }
       ],
