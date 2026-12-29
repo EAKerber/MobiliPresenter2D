@@ -1276,6 +1276,14 @@ async function main() {
     const retryButton = page.locator("#adminServiceError button");
     assert.equal(await retryButton.textContent(), loadStateCopy.retryLoad,
       "retry control label comes from the shared Admin load-state catalog");
+    await retryButton.focus();
+    await retryButton.press("Enter");
+    await page.waitForFunction(() => {
+      const button = document.querySelector("#adminServiceError button");
+      return button && !button.disabled && document.activeElement === button;
+    });
+    assert.equal(await retryButton.evaluate(button => button === document.activeElement), true,
+      "a repeated failed retry returns keyboard focus to the replacement retry");
     configurationGetStatus = null;
     await retryButton.click();
     await page.waitForFunction((copy) => document.getElementById("adminServiceError")?.hidden

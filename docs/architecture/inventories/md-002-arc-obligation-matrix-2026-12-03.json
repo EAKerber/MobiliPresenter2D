@@ -1515,7 +1515,7 @@
         }
       ,
           {"path": "app/about/index.html", "blobSha": "e33c3c8753e1b086ddfdefcf679842bd2595c469"},
-          {"path": "app/admin.html", "blobSha": "b657787b1f60384926ec6d79e5ef84537b922e46"}
+          {"path": "app/admin.html", "blobSha": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0"}
         ],
       "tests": [
         {
@@ -1621,7 +1621,7 @@
           "owner": "Private header owns auth revision and page epoch; a suspended document clears private data and rechecks on restore.",
           "consumer": {
             "path": "app/admin.html",
-            "blobSha": "b657787b1f60384926ec6d79e5ef84537b922e46"
+            "blobSha": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0"
           },
           "source": {
             "path": "app/core/private-navigation.js",
@@ -1796,7 +1796,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "b657787b1f60384926ec6d79e5ef84537b922e46"
+          "blobSha": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0"
         }
       ],
       "tests": [
@@ -1806,7 +1806,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "d37a19dab60dbaced92468e200ff4cd52456308d"
+          "blobSha": "16b15a092a761b6ffc2e339887dc44fd1666caaa"
         },
         {
           "path": "tests/ui-theme-focus-token-contract.cjs",
@@ -1879,7 +1879,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "d37a19dab60dbaced92468e200ff4cd52456308d"
+          "blobSha": "16b15a092a761b6ffc2e339887dc44fd1666caaa"
         }
       ],
       "workflows": [
@@ -2095,7 +2095,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
+          "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2117,7 +2117,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "b657787b1f60384926ec6d79e5ef84537b922e46"
+          "blobSha": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0"
         }
       ],
       "tests": [
@@ -2139,7 +2139,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "9e71860d34adfef9a8cb7697ae3ad50a1dfe29d6"
+          "blobSha": "5cc5e20d79980dc6a7322326ab3f44b1c2a197f4"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -2186,7 +2186,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
+              "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
             },
             {
               "path": "app/core/public-module-projection.js",
@@ -2212,7 +2212,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "9e71860d34adfef9a8cb7697ae3ad50a1dfe29d6",
+              "blobSha": "5cc5e20d79980dc6a7322326ab3f44b1c2a197f4",
               "scope": "Local Admin browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -2276,11 +2276,11 @@
       "consumers": [
         {
           "path": "app/admin.html",
-          "blobSha": "b657787b1f60384926ec6d79e5ef84537b922e46"
+          "blobSha": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
+          "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
         },
         {
           "path": "app/access/index.html",
@@ -2314,7 +2314,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "9e71860d34adfef9a8cb7697ae3ad50a1dfe29d6",
+          "blobSha": "5cc5e20d79980dc6a7322326ab3f44b1c2a197f4",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         },
         {
@@ -2367,7 +2367,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
+              "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -2388,7 +2388,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "9e71860d34adfef9a8cb7697ae3ad50a1dfe29d6",
+              "blobSha": "5cc5e20d79980dc6a7322326ab3f44b1c2a197f4",
               "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
             },
             {
@@ -2458,11 +2458,11 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "b657787b1f60384926ec6d79e5ef84537b922e46"
+          "blobSha": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
+          "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
         }
       ],
       "tests": [
@@ -2475,7 +2475,7 @@
           "blobSha": "d58ce143a28e0720921126643eb678032ec74f93"
         },
         {"path": "tests/arc13-residual-consumers.test.cjs","blobSha": "dd8b92e39ed4f614c59cc52912778694985f4207"},
-        {"path": "tests/ci/admin-static-copy.test.cjs","blobSha": "567e10d45e3974f6836c380c7684ec8bdcf12e33"},
+        {"path": "tests/ci/admin-static-copy.test.cjs","blobSha": "9bd6bb23aca51e000585b50b835b25d58699469c"},
         {"path": "tests/configurator-static-copy.test.cjs","blobSha": "911b86139385dceb2b60ed59e9e776253c9ce6ac"},
         {"path": "tests/configurator-copy-contract.test.cjs","blobSha": "bb89703a1939cd613c83092eb073939e81084017"}
       ],
@@ -2587,13 +2587,13 @@
           "route": "/admin",
           "consumer": {
             "path": "app/admin.html",
-            "blobSha": "b657787b1f60384926ec6d79e5ef84537b922e46"
+            "blobSha": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0"
           },
           "criterion": "Static bindings resolve through Admin catalog handlers",
           "assertions": [
             {
               "path": "tests/ci/admin-static-copy.test.cjs",
-              "blobSha": "567e10d45e3974f6836c380c7684ec8bdcf12e33",
+              "blobSha": "9bd6bb23aca51e000585b50b835b25d58699469c",
               "anchor": "Admin static copy resolves every declared binding through the real handlers"
             }
           ],
@@ -2605,13 +2605,13 @@
           "route": "/admin runtime",
           "consumer": {
             "path": "app/admin/admin.js",
-            "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
+            "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
           },
           "criterion": "Pricing basis and authored labels preserve their separate authority",
           "assertions": [
             {
               "path": "tests/ci/admin-static-copy.test.cjs",
-              "blobSha": "567e10d45e3974f6836c380c7684ec8bdcf12e33",
+              "blobSha": "9bd6bb23aca51e000585b50b835b25d58699469c",
               "anchor": "Admin pricing basis keeps known labels and formats unknown values through the catalog"
             },
             {
@@ -2758,7 +2758,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "1738543c63f145a9cb46172f6e787c5debc36aac"
+          "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -3586,6 +3586,9 @@
     {"scope":"Remove superseded light-copy declarations while retaining the pinned VIS-002C consumers.","previousPins":{"app/landing/landing.css":"84e4d0a8840fe80d83c6c1e984407fce8657d8ef"},"currentPins":{"app/landing/landing.css":"86b26dcefe5ff5c7cd0aeac7cfa2d833624a0b00"},"sourceCommit":"8cf6e6a5bd2fab252d1665e47ba757ac1d2c9e75","validation":"Local Chromium and WebKit passed 24 route, theme and width cases; pin verifier passed. Exact-head gates remain required."},
     {"scope":"Watch shared scene CSS in the Viewer price/focus gate on PR and push; preserve prior execution receipts.","previousPins":{".github/workflows/viewer-base-price-contract-gate.yml":"a670c9f929f487131aa002b172cf089e2b555436"},"currentPins":{".github/workflows/viewer-base-price-contract-gate.yml":"46575afc508eabd504924331d5a9fb85fee260aa"},"sourceCommit":"03e653163ba798e6e445bec50a001869b80fdc35","validation":"Trigger contract failed before the workflow fix and passed after it. Browser gate remains required on exact head."},
     {"scope":"Canonical Git text verification for ARC-03C and the VIS-002 reference pin.","previousPins":{"scripts/verify-design-system-reference-pin.mjs":"de26059dbf92dfea2d334dbc7a6d5cadf66a0901","tests/arc03c-historical-prototype-guards.test.mjs":"0e00085c8713f4f5ca22403b6c0e296048d0850b","tests/design-system-reference-pin.test.mjs":"5a7262b95dd7e207ed70cf7f9f2408f018083108"},"currentPins":{"scripts/verify-design-system-reference-pin.mjs":"d229f5de0ae36f3705b3d35c1cad93ccfc9472ff","tests/arc03c-historical-prototype-guards.test.mjs":"807f527db1622775a3ee3fe2a858b664a6ea7f0e","tests/design-system-reference-pin.test.mjs":"8ffbb38c235a68d9e9d6dbfdb9a5834a336ef7df"},"sourceCommit":"b0bded8603446b02cf3425866f818b411155230d","validation":"Windows CRLF checkout previously failed two tests; canonical text, committed-blob and tampered-content checks now pass. Prior receipts retain their original identities."},
-    {"scope":"Align core assertions with shared scene mask ownership and its CSS cache revision.","previousPins":{"app/tools/test-core.js":"bfe77d6b0c6e58d52c0d396744cc8702b74c40c8"},"currentPins":{"app/tools/test-core.js":"961349b076d425051b08ba970b0821e8a9b69862"},"validation":"Core contract passes locally; shared mask geometry remains covered by the scene CSS contract."}
+    {"scope":"Align core assertions with shared scene mask ownership and its CSS cache revision.","previousPins":{"app/tools/test-core.js":"bfe77d6b0c6e58d52c0d396744cc8702b74c40c8"},"currentPins":{"app/tools/test-core.js":"961349b076d425051b08ba970b0821e8a9b69862"},"validation":"Core contract passes locally; shared mask geometry remains covered by the scene CSS contract."},
+    {"scope":"Preserve Admin keyboard focus across repeated load retries without changing identity or publication boundaries.","previousPins":{"app/admin.html":"b657787b1f60384926ec6d79e5ef84537b922e46","app/admin/admin.js":"1738543c63f145a9cb46172f6e787c5debc36aac","tests/admin-v5-save-browser.cjs":"9e71860d34adfef9a8cb7697ae3ad50a1dfe29d6"},"currentPins":{"app/admin.html":"b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0","app/admin/admin.js":"9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330","tests/admin-v5-save-browser.cjs":"5cc5e20d79980dc6a7322326ab3f44b1c2a197f4"},"sourceCommit":"fbd6cf1caac4c8d0ddde6a13ecb3ce0ce003b507","validation":"Local native V5 browser passed repeated failure and successful retry, along with identity race and publication controls."},
+    {"scope":"Align Admin static cache assertion with the retry-focus revision.","previousPins":{"tests/ci/admin-static-copy.test.cjs":"567e10d45e3974f6836c380c7684ec8bdcf12e33"},"currentPins":{"tests/ci/admin-static-copy.test.cjs":"9bd6bb23aca51e000585b50b835b25d58699469c"},"validation":"All five Admin static copy tests pass locally."},
+    {"scope":"Allow valid escaped cache parameters in the Admin bundle contract.","previousPins":{"tests/ui-theme-contract.cjs":"d37a19dab60dbaced92468e200ff4cd52456308d"},"currentPins":{"tests/ui-theme-contract.cjs":"16b15a092a761b6ffc2e339887dc44fd1666caaa"},"validation":"Theme and Admin static copy contracts pass locally."}
   ]
 }

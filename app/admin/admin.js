@@ -1812,13 +1812,13 @@ async function showUser(user) {
     retry.className = "button button--secondary";
     retry.textContent = adminLoadCopy.retryLoad;
     retry.addEventListener("click", async () => {
-      retry.disabled = true;
+      const restoreFocus = document.activeElement === retry; retry.disabled = true;
       let currentUser = null;
       try { currentUser = await getUser(); } catch { /* Session requires a fresh check. */ }
       if (runId !== adminViewRun) return;
       await showUser(currentUser);
-      if (!editorPanel.hidden && document.activeElement === document.body) {
-        byId("adminEditorHeading")?.focus();
+      if (runId + 1 === adminViewRun) {
+        restoreAdminRetryFocus(restoreFocus, runId + 1);
       }
     }, { once: true });
     adminServiceError.append(document.createTextNode(" "), retry);
@@ -2590,10 +2590,10 @@ function showAdminLoadError(error, runId) {
   retry.className = "button button--secondary";
   retry.textContent = adminLoadCopy.retryLoad;
   retry.addEventListener("click", async () => {
-    retry.disabled = true;
+    const restoreFocus = document.activeElement === retry; retry.disabled = true;
     let currentUser = null;
     try { currentUser = await getUser(); } catch { /* Session requires a fresh check. */ }
-    if (runId === adminViewRun) await showUser(currentUser);
+    if (runId === adminViewRun) { await showUser(currentUser); restoreAdminRetryFocus(restoreFocus, runId + 1); }
   }, { once: true });
   adminServiceError.append(document.createTextNode(" "), retry);
 }
@@ -2724,5 +2724,19 @@ function restoreInvalidPricingDrafts(root, drafts) {
     if (!drafts.has(key)) continue;
     input.value = drafts.get(key);
     setPricingInputError(input, pricingInputError(input));
+  }
+}
+
+function restoreAdminRetryFocus(restoreFocus, runId) {
+  if (!restoreFocus || runId !== adminViewRun || document.activeElement !== document.body) return;
+  if (!adminServiceError.hidden) {
+    const retry = adminServiceError.querySelector("button");
+    if (retry) retry.focus();
+    else {
+      adminServiceError.tabIndex = -1;
+      adminServiceError.focus();
+    }
+  } else if (!editorPanel.hidden) {
+    byId("adminEditorHeading")?.focus();
   }
 }
