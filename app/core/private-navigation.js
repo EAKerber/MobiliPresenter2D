@@ -101,8 +101,7 @@ if (header) {
       const focusedHref = focusedLink?.getAttribute("href");
       if (activeUser !== user) {
         logoutStatus.className = "visually-hidden";
-        logoutStatus.textContent = "";
-        setLogoutPriority(logoutStatus, false);
+        logoutStatus.textContent = ""; setLogoutPriority(logoutStatus, false);
       }
       activeUser = user;
       privateLinks.replaceChildren();
