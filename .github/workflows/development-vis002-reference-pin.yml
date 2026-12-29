@@ -10,6 +10,7 @@ on:
       - 'scripts/verify-design-system-reference-pin.mjs'
       - 'tests/design-system-reference-pin.test.mjs'
       - 'tools/development_vis002_reference_pin_audit.py'
+      - 'tests/test_development_vis002_reference_pin_audit.py'
   workflow_dispatch:
 
 permissions:
@@ -37,6 +38,7 @@ jobs:
           git fetch --no-tags origin 854cc05896523567e503f42af2b8e209c7591b31
           mkdir -p artifacts/development-vis002-reference
           python3 -m py_compile tools/development_vis002_reference_pin_audit.py
+          python3 -B -m unittest discover -s tests -p test_development_vis002_reference_pin_audit.py
           python3 tools/development_vis002_reference_pin_audit.py | tee artifacts/development-vis002-reference/source.json
           node --check scripts/verify-design-system-reference-pin.mjs
           node --check tests/design-system-computed-style-readonly-audit.mjs
