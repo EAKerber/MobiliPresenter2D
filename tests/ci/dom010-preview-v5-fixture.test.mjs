@@ -63,6 +63,20 @@ test("only the exact approved preview branch, PR and site may seed", () => {
   });
 });
 
+test("v0.9 Viewer recovery proof is restricted to its exact preview", () => {
+  const head = "codex/v09-viewer-recovery-20261227";
+  const target = { branch: head, reviewId: "1519", siteId: "20c0dc08-2490-4418-8eec-b298c90cfcce" };
+  assert.deepEqual(previewTarget(env({ HEAD: head, REVIEW_ID: "1519" })), target);
+  for (const overrides of [
+    { HEAD: head, REVIEW_ID: "1520" },
+    { HEAD: "codex/other", REVIEW_ID: "1519" },
+    { HEAD: head, REVIEW_ID: "1519", CONTEXT: "production" },
+    { HEAD: head, REVIEW_ID: "1519", CONTEXT: "branch-deploy" }
+  ]) assert.equal(previewTarget(env(overrides)), null);
+  assert.throws(() => validateTargetEnvironment(env({ HEAD: head, REVIEW_ID: "1519", SITE_ID: "other" }), target),
+    /DOM010_FIXTURE_SITE_MISMATCH/);
+});
+
 test("Netlify fixture plugin is scoped only to Deploy Preview", async () => {
   const config = await readFile(new URL("../../netlify.toml", import.meta.url), "utf8");
   const previewPlugin = config.match(/\[\[context\.deploy-preview\.plugins\]\]\s*package\s*=\s*"([^"]+)"/);
