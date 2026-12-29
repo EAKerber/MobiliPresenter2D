@@ -1950,12 +1950,17 @@
       "priority": "P0",
       "planState": "in_progress",
       "reconciliation": "partial",
-      "local": "unknown",
+      "local": "partial",
       "development": "partial",
       "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1575",
+          "sha": "d44341b038c12bafd0f0eda03729e559f33a86d4",
+          "detail": "A verificação de alcançabilidade usa filtros e comandos efetivos dos 27 grupos críticos, com exceção manual explícita. A correção de compatibilidade usa padrões literais, * e ** sem depender de API Node 22. O teste local preserva controles negativos; cobertura integral e prova hospedada permanecem separadas."
+        },
         {
           "source": "tests/md002-arc-obligation-matrix.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
           "detail": "Os 27 grupos críticos verificam a execução do teste em job incondicional e os filtros de origem nos eventos configurados. O gate de autoridade de páginas é explicitamente manual; não conta como execução automática. Casos negativos cobrem menção, checagem sintática, job desativado e exclusão de caminho. Resultados hospedados e encerramento integral permanecem separados."
@@ -4040,6 +4045,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1576",
+          "sha": "def2ac1e1ba778cda368fb88bf9a0b483bc84f3e",
+          "detail": "Logout privado mantém região viva montada e alerta falhas; deploy de produção 6b33f238bb9e68b000265ed7. Revisão assistiva humana permanece pendente."
+        },
+        {
           "source": "tests/private-menu-logout-browser.cjs",
           "sha": "135762b53edb4647e8a060b2390712604e730329",
           "detail": "Private logout keeps its live region mounted before failure, visually hidden when empty and visible as an assertive alert on failure. Local Chromium verified retry and session ownership on Access, Admin and Configurator; human assistive approval remains separate."
@@ -4135,10 +4145,15 @@
       "reconciliation": "partial",
       "local": "partial",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1577",
+          "sha": "c4a38b0ca5f4a07a0c6712ddee4a0bc6195b3d96",
+          "detail": "A família neutra reutiliza visually-hidden e o carrossel do Configurador preserva indicadores compactos em alvos de 24px. Deploy 6b33f3e0cc298ea0cdae4bca READY. #1576 também removeu três declarações de texto superadas e publicou a correção de ícones. As demais famílias conservam suas avaliações contextuais."
+        },
         {
           "source": "scripts/verify-vis002c-product-pin-v03.mjs",
           "sha": "ea72b8ba9e981a6e54414edbb86f7ac955482ffe",
@@ -4837,6 +4852,11 @@
       "approvalPublication": "partial",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1576",
+          "sha": "def2ac1e1ba778cda368fb88bf9a0b483bc84f3e",
+          "detail": "Ícones compartilhados da confirmação de acesso publicados no deploy 6b33f238bb9e68b000265ed7. A validação dos tamanhos declarados e dos oito shells passou; geometria e aprovação visual autenticada permanecem separadas."
+        },
+        {
           "source": "tests/ui-theme-contract.cjs",
           "sha": "ee7bf3f409908c1f2a4a0fb24bb5e2f80ce2a364",
           "detail": "The access confirmation shell now declares the shared favicon, Android and Apple icons. The existing theme contract checks all eight shells and intrinsic PNG sizes plus ICO directory bounds. Visual approval of authenticated branding remains separate."
@@ -4935,6 +4955,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1576",
+          "sha": "def2ac1e1ba778cda368fb88bf9a0b483bc84f3e",
+          "detail": "O alerta de falha de logout e a validação bloqueante de preço foram publicados no deploy 6b33f238bb9e68b000265ed7. Os gates locais e hospedados aplicáveis passaram; a revisão assistiva humana continua aberta."
+        },
         {
           "source": "tests/private-menu-logout-browser.cjs",
           "sha": "135762b53edb4647e8a060b2390712604e730329",
@@ -5536,6 +5561,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1577",
+          "sha": "c4a38b0ca5f4a07a0c6712ddee4a0bc6195b3d96",
+          "detail": "O deploy 6b33f3e0cc298ea0cdae4bca publicou os alvos do carrossel e o utilitário acessível. O gate de navegador passou; a evidência automatizada não substitui homologação assistiva humana."
+        },
         {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs","detail":"Invalid price drafts now announce a blocking alert immediately; valid recovery restores polite status. Local synthetic contract and Admin browser passed. Human assistive review and hosted publication remain separate."},
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1531",
