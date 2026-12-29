@@ -13,9 +13,9 @@ const paths = [
   "app/styles.css", "app/app.js", "app/config/index.html",
   "app/data/presentation-policy-defaults.js", "app/core/presentation-contract.js",
   "app/core/published-buyer-projection.js", "tests/ci/local-buyer-config-server.mjs",
-  "tests/ci/local-buyer-config-fixture.mjs", "tests/ci/config-runtime-backdrop-capture.cjs"
+  "tests/ci/local-buyer-config-fixture.mjs"
 ];
-const source = { commit: git("rev-parse", "HEAD"),
+const source = { commit: git("rev-parse", "HEAD"), runnerBlob: git("hash-object", __filename),
   blobs: Object.fromEntries(paths.map(p => [p, git("rev-parse", "HEAD:" + p)])) };
 const server = spawn(process.execPath, ["tests/ci/local-buyer-config-server.mjs"], {
   env: { ...process.env, CI_LOCAL_CONFIG_PORT: "0" }, stdio: ["ignore", "pipe", "pipe"]

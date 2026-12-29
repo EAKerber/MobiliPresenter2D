@@ -94,7 +94,7 @@ const ready=new Promise((resolve,reject)=>{let b="";const t=setTimeout(()=>rejec
   }
   const paths=["app/styles.css","app/app.js","app/config/index.html","app/data/presentation-policy-defaults.js","app/core/presentation-contract.js","app/core/published-buyer-projection.js","tests/ci/local-buyer-config-server.mjs","tests/ci/config-painted-backdrop.cjs"];
   const git=(...args)=>execFileSync("git",["-c","safe.directory="+process.cwd(),...args],{encoding:"utf8"}).trim();
-  const report={mode:fullAudit?"full-audit":"gate",source:{commit:git("rev-parse","HEAD"),blobs:Object.fromEntries(paths.map(p=>[p,git("rev-parse","HEAD:"+p)]))},scope:"Local Chromium synthetic published configuration; sampled painted backdrop under text bounding rectangles, 2px grid. Text fill hidden for backdrop capture. Conservative geometric samples, not WCAG certification.",states};
+  const report={mode:fullAudit?"full-audit":"gate",source:{commit:git("rev-parse","HEAD"),runnerBlob:git("hash-object",__filename),blobs:Object.fromEntries(paths.map(p=>[p,git("rev-parse","HEAD:"+p)]))},scope:"Local Chromium synthetic published configuration; sampled painted backdrop under text bounding rectangles, 2px grid. Text fill hidden for backdrop capture. Conservative geometric samples, not WCAG certification.",states};
   const path=process.argv[2]; if(!path)throw Error("Pass a .json.gz output path");
   require("node:fs").writeFileSync(path,require("node:zlib").gzipSync(Buffer.from(JSON.stringify(report)+"\n")));
   const rows=states.flatMap(s=>s.measured.map(m=>({...m,width:s.width,theme:s.theme,policy:s.policy,step:s.step,scroll:s.scroll})));
