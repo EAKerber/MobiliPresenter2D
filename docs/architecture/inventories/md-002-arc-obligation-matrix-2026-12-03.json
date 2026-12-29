@@ -192,7 +192,7 @@
       "id": "AUTH-LINK",
       "source": {
         "path": "tests/ci/access-confirmation-copy.test.mjs",
-        "blobSha": "e80d79fd9550c821743d165d99d2b398ceacc3cd"
+        "blobSha": "76fff5a84b790a87a573c2b4726553af467d5393"
       },
       "assertion": "confirmation removes the token from the address and redeems only on click",
       "contract": "Explicit redemption removes URL token",
@@ -1348,7 +1348,7 @@
       ,
           {"path": "tests/viewer-secondary-header-browser-gate.mjs", "blobSha": "726308453c2dbca8eee38398d84af29b069dcd6d"},
           {"path": "tests/ci/public-navigation-semantic-browser.mjs", "blobSha": "c1c9457896bc54ff797ee55111c475b072bec068"},
-          {"path": "tests/ci/access-surface-boundaries.test.mjs", "blobSha": "9233052ef53f2dedbb5683490cb34c9bcdb04ce8"},
+          {"path": "tests/ci/access-surface-boundaries.test.mjs", "blobSha": "02058c1ef950de06f2d65162050ed68d6daccd1c"},
           {"path": "tests/ui-theme-browser.cjs", "blobSha": "e8fae48207aba5038b13072e7957793c4b23be78"}
         ],
       "workflows": [
@@ -1445,7 +1445,7 @@
           "assertions": [
             {
               "path": "tests/ci/access-surface-boundaries.test.mjs",
-              "blobSha": "9233052ef53f2dedbb5683490cb34c9bcdb04ce8",
+              "blobSha": "02058c1ef950de06f2d65162050ed68d6daccd1c",
               "anchor": "auth callbacks cannot reopen a suspended menu"
             }
           ],
@@ -1650,7 +1650,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "6758c0dcbc6d2f87f8670fc5918502e1c2328049"
+          "blobSha": "f44d3e29168d989cae55d926e95d918549e3e7df"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -1719,7 +1719,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "52fabd29049b07b04b255b6a21a3d0f14176c854"
+          "blobSha": "dcc280143a10d435f2c8d6a36641764df2abefa4"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -2099,7 +2099,7 @@
         },
         {
           "path": "app/access/index.html",
-          "blobSha": "cf6eb2022ed3f47ad54a15b624c7f8489fa43e05"
+          "blobSha": "1202fb2c57c0584a059a44b6345d829fa87e41ee"
         },
         {
           "path": "app/access/manage.html",
@@ -2221,7 +2221,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "6758c0dcbc6d2f87f8670fc5918502e1c2328049"
+          "blobSha": "f44d3e29168d989cae55d926e95d918549e3e7df"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -2229,7 +2229,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "532ba57ec111a3414cf7be6cf6fa82e5b5894bed"
+          "blobSha": "52fa340d81255b5d20a0c7141da201bcc4e3511b"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -2585,7 +2585,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "6758c0dcbc6d2f87f8670fc5918502e1c2328049"
+          "blobSha": "f44d3e29168d989cae55d926e95d918549e3e7df"
         },
         {
           "path": "app/core/scene-component.js",
@@ -2700,6 +2700,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Temporary-access redemption distinguishes invalid and unconfirmed outcomes; catalog, page provenance, reviewed copy and executable tests are pinned to the cumulative candidate.","previousPins":{"tests/ci/access-confirmation-copy.test.mjs":"e80d79fd9550c821743d165d99d2b398ceacc3cd","tests/ci/access-surface-boundaries.test.mjs":"9233052ef53f2dedbb5683490cb34c9bcdb04ce8","app/core/ui-copy.js":"6758c0dcbc6d2f87f8670fc5918502e1c2328049","architecture/generated/primary-pages.manifest.json":"52fabd29049b07b04b255b6a21a3d0f14176c854","app/access/index.html":"cf6eb2022ed3f47ad54a15b624c7f8489fa43e05","tools/arc13/scan-js-sinks.mjs":"532ba57ec111a3414cf7be6cf6fa82e5b5894bed"},"currentPins":{"tests/ci/access-confirmation-copy.test.mjs":"76fff5a84b790a87a573c2b4726553af467d5393","tests/ci/access-surface-boundaries.test.mjs":"02058c1ef950de06f2d65162050ed68d6daccd1c","app/core/ui-copy.js":"f44d3e29168d989cae55d926e95d918549e3e7df","architecture/generated/primary-pages.manifest.json":"dcc280143a10d435f2c8d6a36641764df2abefa4","app/access/index.html":"1202fb2c57c0584a059a44b6345d829fa87e41ee","tools/arc13/scan-js-sinks.mjs":"52fa340d81255b5d20a0c7141da201bcc4e3511b"},"sourceCommit":"36b887b2206d39df11322a6d6edfd58f4c810aae","validation":"Local access contracts and Chromium cases passed; the current PR gate verifies all matrix pins."},
     {
       "scope": "Bind Configurator static commercial controls to catalog identities.",
       "previousPins": {
