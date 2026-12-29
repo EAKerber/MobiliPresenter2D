@@ -873,7 +873,7 @@
         },
         {
           "path": "app/core/scene-component.css",
-          "blobSha": "5c1fff1e06bc2bf4845affef5474a8b1b65db092"
+          "blobSha": "7372a493650528be25d066d6d4326219c5e22863"
         },
         {
           "path": "app/app.js",
@@ -903,11 +903,11 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+          "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+          "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
         }
       ],
       "tests": [
@@ -949,7 +949,7 @@
           "id": "ARC-01-configurator",
           "consumer": {
             "path": "app/config/index.html",
-            "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+            "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
           },
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
@@ -965,7 +965,7 @@
             },
             {
               "path": "app/core/scene-component.css",
-              "blobSha": "5c1fff1e06bc2bf4845affef5474a8b1b65db092"
+              "blobSha": "7372a493650528be25d066d6d4326219c5e22863"
             },
             {
               "path": "app/data/scene-data.js",
@@ -988,7 +988,7 @@
           "id": "ARC-01-viewer",
           "consumer": {
             "path": "app/viewer/index.html",
-            "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+            "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
           },
           "runtimeOwner": "Product public Viewer page and rendering in app/viewer/viewer.js; shared scene geometry/rendering remains in app/core/scene-component.js.",
           "adapter": {
@@ -1004,7 +1004,7 @@
             },
             {
               "path": "app/core/scene-component.css",
-              "blobSha": "5c1fff1e06bc2bf4845affef5474a8b1b65db092"
+              "blobSha": "7372a493650528be25d066d6d4326219c5e22863"
             },
             {
               "path": "app/data/scene-data.js",
@@ -1109,7 +1109,7 @@
         },
         {
           "path": "architecture/pages/viewer.page.html",
-          "blobSha": "9366fe207a4bf2cb4a800d1d2cb1aa6b18c4bc6f"
+          "blobSha": "5c76ddf50b992ee626ff88bad60bc7aba87fe1e0"
         },
         {
           "path": "app/index.html",
@@ -1125,7 +1125,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+          "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
         }
       ],
       "consumers": [
@@ -1143,7 +1143,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+          "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
         }
       ],
       "tests": [
@@ -1236,7 +1236,7 @@
           "route": "/viewer/",
           "consumer": {
             "path": "app/viewer/index.html",
-            "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+            "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
           },
           "criterion": "Viewer keeps its separately authored navigation",
           "assertions": [
@@ -1325,7 +1325,7 @@
         },
         {
           "path": "app/core/scene-component.css",
-          "blobSha": "5c1fff1e06bc2bf4845affef5474a8b1b65db092"
+          "blobSha": "7372a493650528be25d066d6d4326219c5e22863"
         },
         {
           "path": "app/app.js",
@@ -1339,11 +1339,11 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+          "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+          "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
         }
       ],
       "tests": [
@@ -1389,11 +1389,11 @@
           "consumers": [
             {
               "path": "app/config/index.html",
-              "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+              "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
             },
             {
               "path": "app/viewer/index.html",
-              "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+              "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
             }
           ],
           "assertion": {
@@ -1424,11 +1424,11 @@
           "consumers": [
             {
               "path": "app/config/index.html",
-              "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+              "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
             },
             {
               "path": "app/viewer/index.html",
-              "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+              "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
             }
           ],
           "assertion": {
@@ -1456,11 +1456,11 @@
           "consumers": [
             {
               "path": "app/config/index.html",
-              "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+              "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
             },
             {
               "path": "app/viewer/index.html",
-              "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+              "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
             }
           ],
           "assertion": {
@@ -1507,7 +1507,7 @@
       "consumers": [
         {
           "path": "app/viewer/index.html",
-          "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+          "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -1571,7 +1571,7 @@
           "owner": "Viewer scene adapter owns keyboard and image-error listeners; the shared renderer owns drawing.",
           "consumer": {
             "path": "app/viewer/index.html",
-            "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+            "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
           },
           "source": {
             "path": "app/viewer/scene-adapters.js",
@@ -1689,11 +1689,11 @@
         },
         {
           "path": "architecture/pages/viewer.page.html",
-          "blobSha": "9366fe207a4bf2cb4a800d1d2cb1aa6b18c4bc6f"
+          "blobSha": "5c76ddf50b992ee626ff88bad60bc7aba87fe1e0"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+          "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
         },
         {
           "path": "app/app.js",
@@ -1719,11 +1719,11 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+          "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+          "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
         }
       ],
       "tests": [
@@ -1766,7 +1766,7 @@
         },
         {
           "path": "app/core/scene-component.css",
-          "blobSha": "5c1fff1e06bc2bf4845affef5474a8b1b65db092"
+          "blobSha": "7372a493650528be25d066d6d4326219c5e22863"
         },
         {
           "path": "docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json",
@@ -1788,11 +1788,11 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+          "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+          "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
         },
         {
           "path": "app/admin.html",
@@ -1806,7 +1806,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "abcd4ce3f37adbdbaf518a9c9a3a1ef8c0e2a50f"
+          "blobSha": "d37a19dab60dbaced92468e200ff4cd52456308d"
         },
         {
           "path": "tests/ui-theme-focus-token-contract.cjs",
@@ -1865,11 +1865,11 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+          "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+          "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
         }
       ],
       "tests": [
@@ -1879,7 +1879,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "abcd4ce3f37adbdbaf518a9c9a3a1ef8c0e2a50f"
+          "blobSha": "d37a19dab60dbaced92468e200ff4cd52456308d"
         }
       ],
       "workflows": [
@@ -1904,7 +1904,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "6a11229432e29a66e5ebf3fdeb97de8c96199319"
+          "blobSha": "f11ab562d19229b6a0f6a28c15ad5b5f6911cd52"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1920,7 +1920,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+          "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
         }
       ],
       "consumers": [
@@ -1938,11 +1938,11 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+          "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+          "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
         }
       ],
       "tests": [
@@ -2027,7 +2027,7 @@
           "route": "/viewer/",
           "consumer": {
             "path": "app/viewer/index.html",
-            "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+            "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
           },
           "criterion": "Viewer shell retains its independent source and is included in generated output",
           "assertions": [
@@ -2109,11 +2109,11 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+          "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+          "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
         },
         {
           "path": "app/admin.html",
@@ -2292,7 +2292,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+          "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
         }
       ],
       "tests": [
@@ -2450,11 +2450,11 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+          "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+          "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
         },
         {
           "path": "app/admin.html",
@@ -2551,7 +2551,7 @@
           "route": "/viewer/",
           "consumer": {
             "path": "app/viewer/index.html",
-            "blobSha": "590c906a76579fe5813eaa58a3bc8a1b7d4c0680"
+            "blobSha": "42873ac2671463aa7b77139c37c572f3f8abd10b"
           },
           "criterion": "Generated Viewer retains catalog provenance for page copy",
           "assertions": [
@@ -2628,7 +2628,7 @@
           "route": "/config/",
           "consumer": {
             "path": "app/config/index.html",
-            "blobSha": "f1dc441fb01dd9308ae1ddd2bca02211097994b1"
+            "blobSha": "defc31f7033a64f88cf455d9f8731ff2652e83a6"
           },
           "criterion": "Static copy and accessible names resolve through semantic keys",
           "assertions": [
@@ -2705,7 +2705,7 @@
         },
         {
           "path": "app/styles.css",
-          "blobSha": "7579eb437eae5fbd3a4d595f5b68b0e710921bfe"
+          "blobSha": "e71644f7631f7bcd2e70175ebdf3ff80255134c4"
         },
         {
           "path": "app/public-theme.css",
@@ -2885,7 +2885,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
-    {"scope":"Share the identical scene hotspot tag skin; preserve consumer colors and refresh page/cache provenance.","previousPins":{"app/config/index.html":"8b47db1d221bf5e44ed678c1918a309cbcf02d2e","app/core/scene-component.css":"7bbc0b8014346a981b9135e73dba884cc720f7e9","app/styles.css":"0620315dfa24b0dff9c7bcb18c8cb024f9d47491","app/tools/test-core.js":"ac3cfd3676b4e2a2ee51fcb057f3132ada31a507","app/viewer/index.html":"b4322098aedbf56577f830eaa2c241e652dd7a40","architecture/generated/primary-pages.manifest.json":"1c870e6e9827d1638c133a2c3be11b87d42fae72","architecture/pages/viewer.page.html":"19a1245734c73eec8b7e38d73db0112d6df2cae6","tests/ui-theme-browser.cjs":"e8fae48207aba5038b13072e7957793c4b23be78","tests/ui-theme-contract.cjs":"2fb2db739ebe500e1c08e34d0a9d341d050a593f"},"currentPins":{"app/config/index.html":"f1dc441fb01dd9308ae1ddd2bca02211097994b1","app/core/scene-component.css":"5c1fff1e06bc2bf4845affef5474a8b1b65db092","app/styles.css":"7579eb437eae5fbd3a4d595f5b68b0e710921bfe","app/tools/test-core.js":"bfe77d6b0c6e58d52c0d396744cc8702b74c40c8","app/viewer/index.html":"590c906a76579fe5813eaa58a3bc8a1b7d4c0680","architecture/generated/primary-pages.manifest.json":"6a11229432e29a66e5ebf3fdeb97de8c96199319","architecture/pages/viewer.page.html":"9366fe207a4bf2cb4a800d1d2cb1aa6b18c4bc6f","tests/ui-theme-browser.cjs":"164dbdee2a93104f9e1636be913b1fe2202ee898","tests/ui-theme-contract.cjs":"abcd4ce3f37adbdbaf518a9c9a3a1ef8c0e2a50f"},"sourceCommit":"986de0997bc561e44b260e4a77918c78d60888b3","validation":"Local Chromium compares the prior and shared tag skin in both consumers, themes and states; exact-head gates required."},
+    {"scope":"Share the identical scene hotspot tag skin; preserve consumer colors and refresh page/cache provenance.","previousPins":{"app/config/index.html":"8b47db1d221bf5e44ed678c1918a309cbcf02d2e","app/core/scene-component.css":"7bbc0b8014346a981b9135e73dba884cc720f7e9","app/styles.css":"0620315dfa24b0dff9c7bcb18c8cb024f9d47491","app/tools/test-core.js":"ac3cfd3676b4e2a2ee51fcb057f3132ada31a507","app/viewer/index.html":"b4322098aedbf56577f830eaa2c241e652dd7a40","architecture/generated/primary-pages.manifest.json":"1c870e6e9827d1638c133a2c3be11b87d42fae72","architecture/pages/viewer.page.html":"19a1245734c73eec8b7e38d73db0112d6df2cae6","tests/ui-theme-browser.cjs":"e8fae48207aba5038b13072e7957793c4b23be78","tests/ui-theme-contract.cjs":"2fb2db739ebe500e1c08e34d0a9d341d050a593f"},"currentPins":{"app/config/index.html":"defc31f7033a64f88cf455d9f8731ff2652e83a6","app/core/scene-component.css":"7372a493650528be25d066d6d4326219c5e22863","app/styles.css":"e71644f7631f7bcd2e70175ebdf3ff80255134c4","app/tools/test-core.js":"bfe77d6b0c6e58d52c0d396744cc8702b74c40c8","app/viewer/index.html":"42873ac2671463aa7b77139c37c572f3f8abd10b","architecture/generated/primary-pages.manifest.json":"f11ab562d19229b6a0f6a28c15ad5b5f6911cd52","architecture/pages/viewer.page.html":"5c76ddf50b992ee626ff88bad60bc7aba87fe1e0","tests/ui-theme-browser.cjs":"164dbdee2a93104f9e1636be913b1fe2202ee898","tests/ui-theme-contract.cjs":"d37a19dab60dbaced92468e200ff4cd52456308d"},"sourceCommit":"986de0997bc561e44b260e4a77918c78d60888b3","validation":"Local Chromium compares the prior and shared tag skin in both consumers, themes and states; exact-head gates required."},
     {"scope":"Align development cache references with the already published fullscreen and admin bundles. Exact source occurrences and reviewed copy remain unchanged.","previousPins":{"app/admin.html":"2d5b5dbaa5419111e7a7f09b12eeedcb49b7eb99","app/how-it-works/index.html":"c6580e20314d03b0064fd90b34181b2a0bd916e4","app/index.html":"f0f8bfefbb15c8f7a80fcb78b8184487d31368a8","app/tools/test-core.js":"249031d3696510f1386f6f9ac0650805e081f433","architecture/generated/primary-pages.manifest.json":"dcc280143a10d435f2c8d6a36641764df2abefa4","architecture/pages/how-it-works.page.html":"89d6f81ca9fbeb77358e7241f205f4eb8b014899","architecture/pages/root.page.html":"63ad88e2f8100047690340db789b837dcfe075ed","tests/ci/admin-static-copy.test.cjs":"589ac82fcdcb2f477d49c211e5a496a5075fdb54","tests/home-hero-phone-geometry-browser.cjs":"cf2e0a75b728e28af6a9b1d5ca0bd9b76cb36bcb"},"currentPins":{"app/admin.html":"b657787b1f60384926ec6d79e5ef84537b922e46","app/how-it-works/index.html":"db47e7de9279a4626527910e80acae062ddb831a","app/index.html":"cbb0380238f5273a90b435ed4f8afc34205c2ee7","app/tools/test-core.js":"f23834f0b6309082f5275439e60f5c6efb24a5c7","architecture/generated/primary-pages.manifest.json":"1c870e6e9827d1638c133a2c3be11b87d42fae72","architecture/pages/how-it-works.page.html":"be41e43c374af5cbf6de527f2401fcaa3fccf643","architecture/pages/root.page.html":"644fd4c0fccbb0675caccdbf9b82d15c2f030bac","tests/ci/admin-static-copy.test.cjs":"567e10d45e3974f6836c380c7684ec8bdcf12e33","tests/home-hero-phone-geometry-browser.cjs":"6f63fe73b113f3ab91adb9f3ce9e09109c8059f2"},"validation":"Local page compilation, inventory and reviewed overlays, browser geometry and admin contracts."},
     {"scope":"Temporary-access redemption distinguishes invalid and unconfirmed outcomes; catalog, page provenance, reviewed copy and executable tests are pinned to the cumulative candidate.","previousPins":{"tests/ci/access-confirmation-copy.test.mjs":"e80d79fd9550c821743d165d99d2b398ceacc3cd","tests/ci/access-surface-boundaries.test.mjs":"9233052ef53f2dedbb5683490cb34c9bcdb04ce8","app/core/ui-copy.js":"6758c0dcbc6d2f87f8670fc5918502e1c2328049","architecture/generated/primary-pages.manifest.json":"52fabd29049b07b04b255b6a21a3d0f14176c854","app/access/index.html":"cf6eb2022ed3f47ad54a15b624c7f8489fa43e05","tools/arc13/scan-js-sinks.mjs":"532ba57ec111a3414cf7be6cf6fa82e5b5894bed"},"currentPins":{"tests/ci/access-confirmation-copy.test.mjs":"76fff5a84b790a87a573c2b4726553af467d5393","tests/ci/access-surface-boundaries.test.mjs":"02058c1ef950de06f2d65162050ed68d6daccd1c","app/core/ui-copy.js":"f44d3e29168d989cae55d926e95d918549e3e7df","architecture/generated/primary-pages.manifest.json":"dcc280143a10d435f2c8d6a36641764df2abefa4","app/access/index.html":"1202fb2c57c0584a059a44b6345d829fa87e41ee","tools/arc13/scan-js-sinks.mjs":"52fa340d81255b5d20a0c7141da201bcc4e3511b"},"sourceCommit":"36b887b2206d39df11322a6d6edfd58f4c810aae","validation":"Local access contracts and Chromium cases passed; the current PR gate verifies all matrix pins."},
     {

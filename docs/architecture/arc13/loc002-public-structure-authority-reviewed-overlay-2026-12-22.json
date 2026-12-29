@@ -1,4 +1,5 @@
 {
+  "sceneMaskSourceRefresh": {"scope":"Only stylesheet cache identities changed; reviewed copy and positions remain unchanged.","sources":[{"path":"app/viewer/index.html","previous":{"gitBlob":"590c906a76579fe5813eaa58a3bc8a1b7d4c0680","sha256":"3dd4ab0e5c0585373d4cbf0108b46e82941dd4925fa84cd6900a04a729d99353"},"current":{"gitBlob":"42873ac2671463aa7b77139c37c572f3f8abd10b","sha256":"679f8d71792d8f060899838ebef5fa24d2c7a57e54e45546e3c73c7707ee9350"}}]},
   "sceneFocusCacheRefresh": {"scope":"Stylesheet cache identity only; reviewed occurrence identities unchanged.","sources":[{"path":"app/viewer/index.html","previous":{"gitBlob":"3a80330aff6268a135614fb4492e340b61252fdd","sha256":"0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648"},"current":{"gitBlob":"590c906a76579fe5813eaa58a3bc8a1b7d4c0680","sha256":"3dd4ab0e5c0585373d4cbf0108b46e82941dd4925fa84cd6900a04a729d99353"}}]},
   "moduleCardScopeRefresh": {"scope":"Only stylesheet cache identity changed; reviewed occurrence identities remain unchanged.","sources":[{"path":"app/how-it-works/index.html","previous":{"gitBlob":"8321d4de5231410ae51f4917773fe830fe16fdec","sha256":"24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b"},"current":{"gitBlob":"db47e7de9279a4626527910e80acae062ddb831a","sha256":"d3aed214015b9f724135ce0afa3df684e02459aea8a42063d354cd5e434ecd48"}}]},
   "semanticSourceRefresh": [{"path":"app/how-it-works/index.html","previousGitBlob":"6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7","previousSha256":"fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224","currentGitBlob":"cd95ca47eec9af4fdc7380df4d722bed715c8c98","currentSha256":"0b1f2c460c15476ce7aff0a2193d63aa202440fdae7ccf476e134e40239d0805","reason":"Scoped live-region semantics only; occurrence identity, text, ownership and routes independently compared unchanged."},{"path":"app/index.html","previousGitBlob":"b72028950237c93d5a3095d03b82699b41606ea8","previousSha256":"3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585","currentGitBlob":"183d64dd300f2be19c6a3b855e70d60cfc80b669","currentSha256":"733cf97bd413ad97a6bacfb32c244a6156e74a59907e1caf779755e80d59626d","reason":"Scoped live-region semantics only; occurrence identity, text, ownership and routes independently compared unchanged."}],
@@ -19,7 +20,7 @@
     "generator": "tools/arc13/scan-ui-inventory.py",
     "validationPolicy": "Match exact occurrence identity and pinned source. Other occurrences remain unreviewed."
   },
-  "pinnedSources": {"app/about/index.html":{"gitBlob":"e33c3c8753e1b086ddfdefcf679842bd2595c469","sha256":"427793ec469899d9173dec763a353ac38d98fc87eab68fccdcb764cb9fae2181"},"app/how-it-works/index.html":{"gitBlob":"db47e7de9279a4626527910e80acae062ddb831a","sha256":"d3aed214015b9f724135ce0afa3df684e02459aea8a42063d354cd5e434ecd48"},"app/index.html":{"gitBlob":"cbb0380238f5273a90b435ed4f8afc34205c2ee7","sha256":"08ce3a0d0a7e9d578292b53faa754370d27718a5bf55cc0ec9d8213b5139bdc0"},"app/viewer/index.html":{"gitBlob":"590c906a76579fe5813eaa58a3bc8a1b7d4c0680","sha256":"3dd4ab0e5c0585373d4cbf0108b46e82941dd4925fa84cd6900a04a729d99353"}},
+  "pinnedSources": {"app/about/index.html":{"gitBlob":"e33c3c8753e1b086ddfdefcf679842bd2595c469","sha256":"427793ec469899d9173dec763a353ac38d98fc87eab68fccdcb764cb9fae2181"},"app/how-it-works/index.html":{"gitBlob":"db47e7de9279a4626527910e80acae062ddb831a","sha256":"d3aed214015b9f724135ce0afa3df684e02459aea8a42063d354cd5e434ecd48"},"app/index.html":{"gitBlob":"cbb0380238f5273a90b435ed4f8afc34205c2ee7","sha256":"08ce3a0d0a7e9d578292b53faa754370d27718a5bf55cc0ec9d8213b5139bdc0"},"app/viewer/index.html":{"gitBlob":"42873ac2671463aa7b77139c37c572f3f8abd10b","sha256":"679f8d71792d8f060899838ebef5fa24d2c7a57e54e45546e3c73c7707ee9350"}},
   "taxonomy": [
     "decorative-symbol",
     "editorial-seo",
@@ -1918,7 +1919,7 @@
       "id": "7577644e133d8018",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "3dd4ab0e5c0585373d4cbf0108b46e82941dd4925fa84cd6900a04a729d99353",
+        "sourceSha256": "679f8d71792d8f060899838ebef5fa24d2c7a57e54e45546e3c73c7707ee9350",
         "line": 27,
         "column": 7,
         "sink": "attribute:aria-controls",
