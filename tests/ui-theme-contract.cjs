@@ -359,8 +359,9 @@ const hiddenRuleCount = (themeCSS.match(/\.visually-hidden\s*\{/g) || []).length
 assert.equal(hiddenRuleCount, 1, "shared theme owns one visually-hidden utility");
 assert(!adminCSS.includes(".visually-hidden {") && !configCSS.includes(".visually-hidden {"),
   "route stylesheets do not duplicate the shared utility");
-assert(configCSS.includes(".sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }"),
-  "Config-only sr-only utility remains intact");
+assert(!configCSS.includes(".sr-only {"), "Config does not own a duplicate hidden utility");
+assert(read("app/config/index.html").includes('class="visually-hidden" id="configurationAnnouncement" aria-live="polite"'),
+  "Config announcements retain their live region using the shared utility");
 assert(read("app/admin.html").includes('<strong class="visually-hidden" data-admin-shell-copy="brand.logoAlt">Casa em Módulos</strong>'),
   "Admin keeps its visually-hidden brand text");
 assert(read("app/config/index.html").includes('<h1 class="visually-hidden">Casa em Módulos</h1>'),
