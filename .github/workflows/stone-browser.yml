@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/visual-capture-privacy.test.cjs'
       - 'app/**'
       - 'tests/stone-browser.cjs'
       - 'tests/ci/config-target-preflight.cjs'
@@ -15,6 +17,8 @@ on:
       - 'tests/ci/browser-setup-contract.test.cjs'
   pull_request:
     paths:
+      - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/visual-capture-privacy.test.cjs'
       - 'app/**'
       - 'tests/stone-browser.cjs'
       - 'tests/ci/config-target-preflight.cjs'
@@ -47,6 +51,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify visual capture privacy
+        run: node --test tests/ci/visual-capture-privacy.test.cjs
       - name: Test runtime configuration contracts
         run: node app/tools/test-runtime-contracts.js
       - name: Resolve browser target (validated V5 loopback by default)

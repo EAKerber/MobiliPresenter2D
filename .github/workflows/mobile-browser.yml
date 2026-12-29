@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/visual-capture-privacy.test.cjs'
       - 'app/**'
       - 'tests/mobile-pip-main-browser.cjs'
       - 'tests/ci/config-target-preflight.cjs'
@@ -22,6 +24,8 @@ on:
       - 'tests/ci/browser-setup-contract.test.cjs'
   pull_request:
     paths:
+      - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/visual-capture-privacy.test.cjs'
       - 'app/**'
       - 'tests/mobile-pip-main-browser.cjs'
       - 'tests/ci/config-target-preflight.cjs'
@@ -57,6 +61,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify visual capture privacy
+        run: node --test tests/ci/visual-capture-privacy.test.cjs
       - name: Verify shared UI theme contract
         run: node tests/ui-theme-contract.cjs
       - name: Verify focus token alias contract
