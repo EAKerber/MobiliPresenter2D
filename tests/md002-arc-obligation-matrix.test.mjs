@@ -3,11 +3,24 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { matchesGlob } from "node:path";
 import { parseEvents, parseJobs } from "../tools/ci/build-workflow-inventory.mjs";
 
+// Workflow filters used by these gates contain literal segments, * and **.
+// Reject unsupported syntax so an unrecognized filter cannot pass as coverage.
 function matchesPath(path, pattern) {
-  return pattern.includes("*") ? matchesGlob(path, pattern) : path === pattern;
+  assert.match(pattern, /^[a-zA-Z0-9_./*:-]+$/, "unsupported workflow path pattern");
+  const parts = path.split("/"), filters = pattern.split("/");
+  function match(i, j) {
+    if (j === filters.length) return i === parts.length;
+    if (filters[j] === "**") {
+      return match(i, j + 1) || i < parts.length && match(i + 1, j);
+    }
+    if (i === parts.length) return false;
+    const segment = new RegExp("^" + filters[j].split("*").map(value =>
+      value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[^/]*") + "$");
+    return segment.test(parts[i]) && match(i + 1, j + 1);
+  }
+  return match(0, 0);
 }
 
 function watchesPath(event, path) {
@@ -33,6 +46,10 @@ test("Critical gate reachability rejects mentions and excluded inputs", () => {
   const event = { paths: ["tests/**", "!tests/private/**"], pathIgnores: null };
   assert.ok(watchesPath(event, "tests/public/example.cjs"));
   assert.ok(!watchesPath(event, "tests/private/example.cjs"));
+  assert.ok(matchesPath("app/example.js", "app/**/*.js"));
+  assert.ok(matchesPath("app/core/example.js", "app/**/*.js"));
+  assert.ok(!matchesPath("app/core/example.css", "app/**/*.js"));
+  assert.throws(() => matchesPath("app/example.js", "app/[ab].js"));
   assert.ok(!executesToken([{ steps: [{ run: "echo example.cjs" }] }], "example.cjs"));
   assert.ok(!executesToken([{ steps: [{ run: "node --check example.cjs" }] }], "example.cjs"));
   assert.ok(!executesToken([{ if: "false", steps: [{ run: "node example.cjs" }] }], "example.cjs"));
