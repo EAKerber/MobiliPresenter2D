@@ -4027,6 +4027,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/private-menu-logout-browser.cjs",
+          "sha": "135762b53edb4647e8a060b2390712604e730329",
+          "detail": "Private logout keeps its live region mounted before failure, visually hidden when empty and visible as an assertive alert on failure. Local Chromium verified retry and session ownership on Access, Admin and Configurator; human assistive approval remains separate."
+        },
         {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs","detail":"Invalid price drafts now announce a blocking alert immediately; valid recovery restores polite status. Local synthetic contract and Admin browser passed. Human assistive review and hosted publication remain separate."},
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1531",
@@ -4918,6 +4923,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/private-menu-logout-browser.cjs",
+          "sha": "135762b53edb4647e8a060b2390712604e730329",
+          "detail": "Private logout keeps its live region mounted before failure, visually hidden when empty and visible as an assertive alert on failure. Local Chromium verified retry and session ownership on Access, Admin and Configurator; human assistive approval remains separate."
+        },
         {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs","detail":"Invalid price drafts now announce a blocking alert immediately; valid recovery restores polite status. Local synthetic contract and Admin browser passed. Human assistive review and hosted publication remain separate."},
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1531",

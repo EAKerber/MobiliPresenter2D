@@ -31,8 +31,8 @@
       "sha256": "0eab41427aea9684c52d8ea2b3c1f5e4019a527a7ab37f444ccf61372fed1926"
     },
     "app/core/private-navigation.js": {
-      "gitBlob": "45c41c49dc68655c45f75f17537c33843265814d",
-      "sha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d"
+      "gitBlob": "6651c48cb57254661885f5f2b9f24b6d139db4e3",
+      "sha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21"
     }
   },
   "taxonomy": [
@@ -645,7 +645,7 @@
       "id": "4ce3af6833776ec2",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d",
+        "sourceSha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21",
         "line": 110,
         "column": 7,
         "sink": "property:textContent",
@@ -672,6 +672,7 @@
     "scope": "Linhas, expressões, proprietários e rotas revisados permanecem iguais; mudanças de sessão e versões de cache foram verificadas fora dos textos selecionados."
   },
   "sourceRevalidations": [
+    {"source":"app/core/private-navigation.js","previous":{"gitBlob":"45c41c49dc68655c45f75f17537c33843265814d","sha256":"06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d"},"current":{"gitBlob":"6651c48cb57254661885f5f2b9f24b6d139db4e3","sha256":"3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21"},"scope":"Keep the logout live region mounted and visually hide it when empty. Reviewed text, source positions and consumers remain unchanged."},
     {"source":"app/admin.html","previous":{"gitBlob":"8244d16c8b0bef065fb33c891d52199144a79838","sha256":"024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7"},"current":{"gitBlob":"cddcf5550b549e4e0e0f0ccabafcaf3367d88700","sha256":"b2e87eccfa53c54b750a5a3913c2b7f6ba1c74414cc656496dc773fa6967a001"},"selectedCount":5,"scope":"Only the Admin stylesheet cache key changed; exact unchanged HTML text and accessibility occurrences were mapped.","mappedIds":[["ff6bef0e24842a23","ff6bef0e24842a23"],["31841ccf46a2a89c","31841ccf46a2a89c"],["fe36632025cec163","fe36632025cec163"],["622833e234728bb4","622833e234728bb4"],["856d910364d6c4b6","856d910364d6c4b6"]]},
     {
       "source": "app/admin.html",

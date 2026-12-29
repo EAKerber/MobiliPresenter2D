@@ -1500,7 +1500,7 @@
           "blobSha": "a547ce6a3e8ab01c5caa5c7d6350e2b7f0d53b82"
         }
       ,
-          {"path": "app/core/private-navigation.js", "blobSha": "45c41c49dc68655c45f75f17537c33843265814d"},
+          {"path": "app/core/private-navigation.js", "blobSha": "6651c48cb57254661885f5f2b9f24b6d139db4e3"},
           {"path": "app/core/ui-theme.js", "blobSha": "adeb2853d5dd6b53db252c4f427367f7d7107d0c"}
         ],
       "consumers": [
@@ -1532,7 +1532,7 @@
       ,
           {"path": "tests/viewer-secondary-header-browser-gate.mjs", "blobSha": "4406ad7aa15569fc4f81f17edb56a82ceb06792e"},
           {"path": "tests/ci/public-navigation-semantic-browser.mjs", "blobSha": "c1c9457896bc54ff797ee55111c475b072bec068"},
-          {"path": "tests/ci/access-surface-boundaries.test.mjs", "blobSha": "02058c1ef950de06f2d65162050ed68d6daccd1c"},
+          {"path": "tests/ci/access-surface-boundaries.test.mjs", "blobSha": "2c1c84ba5747d0cf22c229dc54a510055bd6e54d"},
           {"path": "tests/ui-theme-browser.cjs", "blobSha": "e8fae48207aba5038b13072e7957793c4b23be78"}
         ],
       "workflows": [
@@ -1624,12 +1624,12 @@
           },
           "source": {
             "path": "app/core/private-navigation.js",
-            "blobSha": "45c41c49dc68655c45f75f17537c33843265814d"
+            "blobSha": "6651c48cb57254661885f5f2b9f24b6d139db4e3"
           },
           "assertions": [
             {
               "path": "tests/ci/access-surface-boundaries.test.mjs",
-              "blobSha": "02058c1ef950de06f2d65162050ed68d6daccd1c",
+              "blobSha": "2c1c84ba5747d0cf22c229dc54a510055bd6e54d",
               "anchor": "auth callbacks cannot reopen a suspended menu"
             }
           ],
