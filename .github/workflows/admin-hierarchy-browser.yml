@@ -32,6 +32,8 @@ on:
       - 'tools/visual_evidence_receipt.py'
       - 'tests/admin-hierarchy-browser.cjs'
       - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/admin-visual-evidence-contract.test.cjs'
+      - 'tools/test_visual_evidence_receipt.py'
       - 'tests/test_visual_evidence_retention.py'
       - 'tests/admin-handles-persistence-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
@@ -70,6 +72,8 @@ on:
       - 'tools/visual_evidence_receipt.py'
       - 'tests/admin-hierarchy-browser.cjs'
       - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/admin-visual-evidence-contract.test.cjs'
+      - 'tools/test_visual_evidence_receipt.py'
       - 'tests/test_visual_evidence_retention.py'
       - 'tests/admin-handles-persistence-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
@@ -113,6 +117,10 @@ jobs:
         env:
           NODE_PATH: /tmp/admin-hierarchy-tools/node_modules
         run: node tests/admin-v5-save-browser.cjs
+      - name: Verify Admin visual evidence contract
+        run: |
+          node --test tests/ci/admin-visual-evidence-contract.test.cjs
+          python3 -B -m unittest discover -s tools -p test_visual_evidence_receipt.py
       - name: Verify visual evidence retention policy
         run: python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py
       - name: Record compact admin evidence receipt
