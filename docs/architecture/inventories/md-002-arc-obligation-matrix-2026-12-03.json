@@ -672,7 +672,76 @@
       "negative": false,
       "owner": "Technical drawings"
     },
-    {"id": "COPY-FALLBACK","source": {"path": "tests/ui-copy-consumer-contract.test.cjs","blobSha": "385b812d5aa1b5ec28b071535c054398df7732b9"},"assertion": "assert.equal(value, JSON.parse(fallbackLiteral)","contract": "Literal consumer fallback equals canonical pt-BR text","risk": "A missing or stale key silently changes visible or accessible text","consumer": "Configurator, private navigation, theme, Access, Viewer and technical drawings","state": "Literal copy lookup without or with catalog","fixture": "Checked-in source and canonical catalog","evidenceLevel": "E1","trigger": {"workflow": {"path": ".github/workflows/arc13-inventory-integrity.yml","blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"},"commandToken": "tests/ui-copy-consumer-contract.test.cjs"},"negative": false,"owner": "Product UI copy"}
+    {"id": "COPY-FALLBACK","source": {"path": "tests/ui-copy-consumer-contract.test.cjs","blobSha": "385b812d5aa1b5ec28b071535c054398df7732b9"},"assertion": "assert.equal(value, JSON.parse(fallbackLiteral)","contract": "Literal consumer fallback equals canonical pt-BR text","risk": "A missing or stale key silently changes visible or accessible text","consumer": "Configurator, private navigation, theme, Access, Viewer and technical drawings","state": "Literal copy lookup without or with catalog","fixture": "Checked-in source and canonical catalog","evidenceLevel": "E1","trigger": {"workflow": {"path": ".github/workflows/arc13-inventory-integrity.yml","blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"},"commandToken": "tests/ui-copy-consumer-contract.test.cjs"},"negative": false,"owner": "Product UI copy"},
+    {
+      "id": "ADMIN-RETRY-FOCUS",
+      "source": {
+        "path": "tests/admin-v5-save-browser.cjs",
+        "blobSha": "5cc5e20d79980dc6a7322326ab3f44b1c2a197f4"
+      },
+      "assertion": "a repeated failed retry returns keyboard focus to the replacement retry",
+      "contract": "Admin retry preserves keyboard focus",
+      "risk": "Repeated failure drops focus",
+      "consumer": "Admin",
+      "state": "Repeated load failure and recovery",
+      "fixture": "Synthetic native V5 browser",
+      "evidenceLevel": "E3",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/admin-hierarchy-browser.yml",
+          "blobSha": "fe35a213cf2780f13952dd87bd02acd0aaa346e3"
+        },
+        "commandToken": "tests/admin-v5-save-browser.cjs"
+      },
+      "negative": true,
+      "owner": "Admin load feedback"
+    },
+    {
+      "id": "ADMIN-RETRY-IDENTITY",
+      "source": {
+        "path": "tests/admin-v5-save-browser.cjs",
+        "blobSha": "5cc5e20d79980dc6a7322326ab3f44b1c2a197f4"
+      },
+      "assertion": "a stale retry cannot reopen the editor",
+      "contract": "Retry respects the current identity",
+      "risk": "A stale retry exposes the editor",
+      "consumer": "Admin",
+      "state": "Sign-out during retry",
+      "fixture": "Synthetic identity race",
+      "evidenceLevel": "E3",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/admin-hierarchy-browser.yml",
+          "blobSha": "fe35a213cf2780f13952dd87bd02acd0aaa346e3"
+        },
+        "commandToken": "tests/admin-v5-save-browser.cjs"
+      },
+      "negative": true,
+      "owner": "Admin authentication boundary"
+    },
+    {
+      "id": "SCENE-MASK-COORDINATES",
+      "source": {
+        "path": "tests/stone-browser.cjs",
+        "blobSha": "335eed35ee304fe3ae103f430655ca9e1f5af841"
+      },
+      "assertion": "uses shared mask coordinates",
+      "contract": "Both renderers use the same scene mask coordinates",
+      "risk": "Mask geometry drifts between consumers",
+      "consumer": "Configurator and Viewer",
+      "state": "Rendered finish and structure masks",
+      "fixture": "Synthetic local V5 scene",
+      "evidenceLevel": "E3",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/stone-browser.yml",
+          "blobSha": "f676e1b79cdf4779ba6bc4fbe087064623fa2184"
+        },
+        "commandToken": "tests/stone-browser.cjs"
+      },
+      "negative": true,
+      "owner": "Shared scene CSS"
+    }
   ],
   "denominatorDisposition": {
     "canonicalPlanIdsChanged": false,

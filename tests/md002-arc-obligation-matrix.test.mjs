@@ -504,3 +504,36 @@ test("Critical public projection and scene assertions reach the integration gate
     assert.ok(workflow.includes(group.trigger.commandToken), id);
   }
 });
+
+test("Scene mask and Admin retry contracts follow changes to their runtime consumers", () => {
+  const contracts = [
+    {
+      ids: ["SCENE-MASK-COORDINATES"],
+      workflow: ".github/workflows/stone-browser.yml",
+      paths: ["app/core/scene-component.css", "app/core/scene-component.js",
+        "app/styles.css", "app/viewer/viewer.css", "tests/stone-browser.cjs"]
+    },
+    {
+      ids: ["ADMIN-RETRY-FOCUS", "ADMIN-RETRY-IDENTITY"],
+      workflow: ".github/workflows/admin-hierarchy-browser.yml",
+      paths: ["app/admin.html", "app/admin/admin.js", "tests/admin-v5-save-browser.cjs"]
+    }
+  ];
+  for (const contract of contracts) {
+    const workflow = readFileSync(new URL("../" + contract.workflow, import.meta.url), "utf8");
+    const events = parseEvents(workflow).events;
+    for (const name of ["pull_request", "push"]) {
+      const event = events.find(item => item.name === name);
+      assert.ok(event, contract.workflow + ": " + name);
+      if (name === "push") assert.ok(event.branches.includes("main"));
+      for (const path of contract.paths) {
+        assert.ok(watchesPath(event, path), contract.workflow + ": " + name + " " + path);
+      }
+    }
+    for (const id of contract.ids) {
+      const group = matrix.criticalAssertionGroups.find(item => item.id === id);
+      assert.equal(group?.trigger.workflow.path, contract.workflow, id);
+      assert.ok(executesToken(parseJobs(workflow).jobs, group.trigger.commandToken), id);
+    }
+  }
+});
