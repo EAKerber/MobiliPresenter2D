@@ -8293,13 +8293,13 @@
       "title": "Extrair textos de controladores e componentes JS",
       "chapter": "V",
       "priority": "P1",
-      "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "planState": "done",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1531",
@@ -8520,8 +8520,11 @@
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
           "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
           "detail": "Mensagens de publica\u00e7\u00e3o usam o cat\u00e1logo de interface e distinguem falha bloqueante de status. Contratos e navegador sint\u00e9tico passaram; publica\u00e7\u00e3o hospedada permanece separada."
-        }],
-      "nextAction": "Preservar os contratos canônicos do Viewer, incluindo recuperação de publicação. Revisar os demais consumidores dinâmicos e a promoção seletiva."
+        },
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1541", "sha": "73dbb23a9c9c61bbb7923c25bc5d4e48d465caa7", "detail": "Canonical theme, public menu, video fullscreen and Viewer sources are identical in main and development. The promoted catalog contract verifies literal fallbacks and accessible menu/fullscreen states; local Chromium checked theme and video behavior. Existing Viewer tests preserve data-safe rendering. Assistive human review remains separate."}
+      ],
+      "nextAction": "DoD met for migrated dynamic interface components in both branches. Preserve catalog, accessible state and fallback contracts. Human assistive review remains tracked separately."
+
     },
     {
       "order": 106,
@@ -9249,7 +9252,9 @@
           "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs; tests/ci/access-surface-boundaries.test.mjs",
           "sha": "8c905993deb39ba4387169e4be26649ac0f09c9c",
           "detail": "A chave de cache do gerenciador de acesso foi atualizada. A valida\u00e7\u00e3o ARC-13 preserva o texto revisado da p\u00e1gina."
-        }],
+        },
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1541", "sha": "73dbb23a9c9c61bbb7923c25bc5d4e48d465caa7", "detail": "The existing ARC-13 gate now runs 11 catalog and consumer contracts on main, including menu and fullscreen state transitions. Local Chromium checked theme and video. This does not establish complete localization coverage or human assistive approval."}
+      ],
       "nextAction": "Preservar os contratos de localização e o fluxo de recuperação do Viewer. Revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
     {
