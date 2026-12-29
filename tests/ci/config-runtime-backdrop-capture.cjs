@@ -13,7 +13,7 @@ const paths = [
   "app/styles.css", "app/app.js", "app/config/index.html",
   "app/data/presentation-policy-defaults.js", "app/core/presentation-contract.js",
   "app/core/published-buyer-projection.js", "tests/ci/local-buyer-config-server.mjs",
-  "tests/ci/local-buyer-config-fixture.mjs"
+  "tests/ci/local-buyer-config-fixture.mjs", "tests/ci/config-runtime-backdrop-capture.cjs"
 ];
 const source = { commit: git("rev-parse", "HEAD"),
   blobs: Object.fromEntries(paths.map(p => [p, git("rev-parse", "HEAD:" + p)])) };
@@ -34,8 +34,8 @@ const ready = new Promise((resolve, reject) => {
   server.once("exit", code => { clearTimeout(timeout); reject(Error("fixture exit " + code)); });
 });
 
-async function capture(page) {
-  return page.evaluate(() => {
+async function capture(page, fullAudit) {
+  return page.evaluate(fullAudit => {
     const selector = el => {
       if (el === document.documentElement) return "html";
       if (el === document.body) return "body";
@@ -78,7 +78,11 @@ async function capture(page) {
       if (!ancestors.some(a => a.backdropFilter !== "none")) continue;
       const surface = el.closest(".flow-nav") ? "navigation" : el.closest(".flow-actions") ? "dock" : "unclassified";
       const composition = ancestors.find(a => a.backdropFilter !== "none");
-      candidates.push({ path: selector(el), text, bounds: bounds(el), surface,
+      const after = getComputedStyle(el, "::after");
+      const generatedText = fullAudit && el.matches(".flow-step__label") && after.content !== "none" &&
+        after.content !== "normal" && parseFloat(after.fontSize) > 0
+        ? { content: after.content, fontSize: after.fontSize, color: after.color } : null;
+      candidates.push({ path: selector(el), text, generatedText, bounds: bounds(el), surface,
         cause: "backdrop-filter", compositionAncestor: composition.path, ancestors });
     }
     const dock = document.querySelector(".flow-actions");
@@ -91,7 +95,7 @@ async function capture(page) {
           text: el.textContent.trim().slice(0, 120) })) : [] },
       candidates
     };
-  });
+  }, fullAudit);
 }
 
 async function main() {
@@ -131,7 +135,7 @@ async function main() {
             for (const fraction of [0, 0.5, 1]) {
               await page.evaluate(f => window.scrollTo(0, Math.max(0, document.documentElement.scrollHeight - innerHeight) * f), fraction);
               await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-              const state = await capture(page);
+              const state = await capture(page, fullAudit);
               assert.equal(state.theme, theme);
               assert.equal(state.dock.enabled, String(policy === "default"));
               states.push({ width, requestedTheme: theme, fixturePolicy: policy, step, scrollFraction: fraction, ...state });
@@ -142,6 +146,10 @@ async function main() {
     assert.equal(states.length, fullAudit ? 240 : 72);
     assert.deepEqual(new Set(states.map(s => s.profile)), new Set(["compact", "stacked", "side-rail"]));
     assert.ok(states.some(s => s.candidates.length));
+    if (fullAudit) {
+      const labels = states.flatMap(s => s.candidates.map(c => c.generatedText?.content).filter(Boolean));
+      assert.ok(new Set(labels).size >= 4, "Compact navigation labels must be recorded");
+    }
     const groups = new Map();
     for (const state of states) for (const candidate of state.candidates) {
       assert.ok(["navigation", "dock"].includes(candidate.surface), "Every candidate needs a consumer surface");

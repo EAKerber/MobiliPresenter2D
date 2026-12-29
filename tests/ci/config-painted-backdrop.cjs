@@ -34,7 +34,7 @@ const ready=new Promise((resolve,reject)=>{let b="";const t=setTimeout(()=>rejec
     for(const scroll of [0,1]){
      await page.evaluate(f=>window.scrollTo(0,Math.max(0,document.documentElement.scrollHeight-innerHeight)*f),scroll);
      await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
-     const candidates=await page.evaluate(()=>{
+     const candidates=await page.evaluate(fullAudit=>{
       const cv=document.createElement("canvas").getContext("2d");
       const out=[];
       for(const el of document.querySelectorAll(".flow-nav *, .flow-actions *")){
@@ -44,22 +44,32 @@ const ready=new Promise((resolve,reject)=>{let b="";const t=setTimeout(()=>rejec
        if(!chain.some(s=>(s.backdropFilter||s.webkitBackdropFilter||"none")!=="none"))continue;
        if(chain.some(s=>s.display==="none"||s.visibility!=="visible"||s.opacity!=="1"||s.filter!=="none"||s.mixBlendMode!=="normal"))continue;
        const s=getComputedStyle(el);
-       cv.clearRect(0,0,1,1);cv.fillStyle=s.webkitTextFillColor||s.color;cv.fillRect(0,0,1,1);
-       const rgba=[...cv.getImageData(0,0,1,1).data];
-       for(const n of nodes){
+       const after=getComputedStyle(el,"::after");
+       const pseudo=fullAudit && el.matches(".flow-step__label") && after.content!=="none" && after.content!=="normal" && parseFloat(after.fontSize)>0;
+       const fragments=[];
+       if(pseudo){
+        const content=after.content; const text=content.startsWith('"')&&content.endsWith('"')?content.slice(1,-1):content;
+        fragments.push({text,style:after,rects:[el.getBoundingClientRect()],kind:"pseudo-after"});
+       }else for(const n of nodes){
         const range=document.createRange();range.selectNodeContents(n);
-        for(const r of range.getClientRects()){
+        fragments.push({text:n.textContent.trim().slice(0,100),style:s,rects:range.getClientRects(),kind:"text"});
+       }
+       for(const fragment of fragments){
+        const style=fragment.style;
+        cv.clearRect(0,0,1,1);cv.fillStyle=style.webkitTextFillColor||style.color;cv.fillRect(0,0,1,1);
+        const rgba=[...cv.getImageData(0,0,1,1).data];
+        for(const r of fragment.rects){
          const x=Math.max(0,Math.ceil(r.left)),y=Math.max(0,Math.ceil(r.top)),right=Math.min(innerWidth,Math.floor(r.right)),bottom=Math.min(innerHeight,Math.floor(r.bottom));
          if(right<=x||bottom<=y)continue;
          const hit=document.elementFromPoint((x+right)/2,(y+bottom)/2);
          if(hit!==el&&!el.contains(hit))continue;
-         out.push({text:n.textContent.trim().slice(0,100),surface:el.closest(".flow-nav")?"navigation":"dock",rect:{x,y,right,bottom},rgba,fontSize:parseFloat(s.fontSize),weight:parseInt(s.fontWeight)||400});
+         out.push({text:fragment.text,kind:fragment.kind,surface:el.closest(".flow-nav")?"navigation":"dock",rect:{x,y,right,bottom},rgba,fontSize:parseFloat(style.fontSize),weight:parseInt(style.fontWeight)||400});
         }
        }
       }
       return out;
-     });
-     const style=await page.addStyleTag({content:".flow-nav,.flow-nav *,.flow-actions,.flow-actions *{-webkit-text-fill-color:transparent!important;text-shadow:none!important}"});
+     },fullAudit);
+     const style=await page.addStyleTag({content:".flow-nav,.flow-nav *,.flow-nav *::after,.flow-actions,.flow-actions *,.flow-actions *::after{-webkit-text-fill-color:transparent!important;text-shadow:none!important}"});
      const png=await page.screenshot({scale:"css",animations:"disabled"});
      await style.evaluate(n=>n.remove());
      const measured=await page.evaluate(async({data,candidates})=>{
@@ -88,6 +98,11 @@ const ready=new Promise((resolve,reject)=>{let b="";const t=setTimeout(()=>rejec
   const path=process.argv[2]; if(!path)throw Error("Pass a .json.gz output path");
   require("node:fs").writeFileSync(path,require("node:zlib").gzipSync(Buffer.from(JSON.stringify(report)+"\n")));
   const rows=states.flatMap(s=>s.measured.map(m=>({...m,width:s.width,theme:s.theme,policy:s.policy,step:s.step,scroll:s.scroll})));
+  if(fullAudit){
+   const generated=rows.filter(r=>r.kind==="pseudo-after");
+   if(new Set(generated.map(r=>r.text)).size<4)throw Error("Missing compact navigation labels");
+   for(const theme of ["light","dark"])if(!generated.some(r=>r.theme===theme))throw Error("Missing compact labels: "+theme);
+  }
   if(!rows.length || states.length!==(fullAudit?160:48))throw Error("Incomplete painted sample");
   for(const theme of ["light","dark"])for(const policy of ["default","dock-disabled"]){
    for(const surface of (policy==="default"?["navigation","dock"]:["navigation"])){
