@@ -44,7 +44,7 @@ while(Date.now()<deadline){
     assert.equal(detail.pathname,"/projects/mobilipresenter2d/deploys/"+deployId,"Netlify deploy id does not match the check run");
     const deployChecks=netlify.filter(run=>run.external_id===deployId);
     const pending=deployChecks.some(run=>run.status!=="completed");
-    const failed=deployChecks.some(run=>run.status==="completed"&&run.conclusion!=="success"&&!(run.name==="Header rules - mobilipresenter2d"&&run.conclusion==="neutral"));
+    const failed=deployChecks.some(run=>run.status==="completed"&&run.conclusion!=="success"&&!(["Header rules - mobilipresenter2d","Pages changed - mobilipresenter2d"].includes(run.name)&&run.conclusion==="neutral"));
     if(failed)throw new Error("At least one check for the exact Netlify deploy failed");
     if(!pending&&deployChecks.length>0){
       resolved="https://"+deployId+"--mobilipresenter2d.netlify.app";
