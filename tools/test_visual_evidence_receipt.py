@@ -21,6 +21,36 @@ class InventoryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 inventory(directory)
 
+    def test_mobile_images_require_explicit_review(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github/workflows/mobile-browser.yml").read_text(encoding="utf8")
+        glass = (root / "tests/exposed-sides-glass.cjs").read_text(encoding="utf8")
+        self.assertIn("default: false", workflow)
+        self.assertEqual(workflow.count("M2D_CAPTURE_REVIEW:"), 3)
+        self.assertIn("createVisualReview(browser,output,process.env.M2D_CAPTURE_REVIEW===", glass)
+        self.assertNotIn(".screenshot(", glass)
+        mobile = (root / "tests/mobile-pip-main-browser.cjs").read_text(encoding="utf8")
+        self.assertEqual(mobile.count("mask: [sensitiveFields("), 2)
+        automatic = workflow.split("- name: Save structured review results")[1].split("- name: Save mobile review")[0]
+        review = workflow.split("- name: Save mobile review")[1].split("- name: Stop local")[0]
+        self.assertIn("!/tmp/mobile-browser-review/**/*.png", automatic)
+        self.assertIn("!/tmp/glass-occlusion-review/**/*.png", automatic)
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.publish_review", review)
+        self.assertIn("retention-days: 3", review)
+
+
+    def test_variant_images_require_explicit_review(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github/workflows/variant-fidelity.yml").read_text(encoding="utf8")
+        receipt = workflow.split("- name: Upload compact evidence receipt")[1].split("- name: Upload full visual review")[0]
+        review = workflow.split("- name: Upload full visual review")[1]
+        self.assertIn("variant-fidelity-receipt.json", receipt)
+        self.assertIn("retention-days: 14", receipt)
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.publish_review", review)
+        self.assertNotIn("failure()", review)
+        self.assertIn("retention-days: 3", review)
+
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -31,6 +31,23 @@ on:
       - 'app/tools/test-administration-v5.js'
       - 'app/tools/v5-publication-preflight.js'
       - 'tests/ci/v5-preflight-trigger-contract.test.cjs'
+      - 'tests/core-configuration-boundaries.test.cjs'
+      - 'app/core/scene-component.js'
+      - 'app/core/scene-geometry.js'
+      - 'app/core/state.js'
+      - 'app/core/technical-drawings.js'
+      - 'app/core/validation.js'
+      - 'app/core/visibility.js'
+      - 'app/core/finishes.js'
+      - 'app/core/browser-compat.js'
+      - 'app/core/ui-copy.js'
+      - 'app/core/ui-theme.js'
+      - 'app/data/mask-data.js'
+      - 'app/public-theme.css'
+      - 'app/ui-theme.css'
+      - 'netlify/functions/buyer-configuration.mjs'
+      - 'netlify/functions/configuration.mjs'
+      - 'netlify/access/identity-policy.mjs'
       - 'app/tools/test-v5-normal-save.js'
       - 'app/tools/test-v5-endpoint-safety.js'
       - 'app/tools/test-public-modules-endpoint.js'
@@ -76,6 +93,23 @@ on:
       - 'app/tools/test-administration-v5.js'
       - 'app/tools/v5-publication-preflight.js'
       - 'tests/ci/v5-preflight-trigger-contract.test.cjs'
+      - 'tests/core-configuration-boundaries.test.cjs'
+      - 'app/core/scene-component.js'
+      - 'app/core/scene-geometry.js'
+      - 'app/core/state.js'
+      - 'app/core/technical-drawings.js'
+      - 'app/core/validation.js'
+      - 'app/core/visibility.js'
+      - 'app/core/finishes.js'
+      - 'app/core/browser-compat.js'
+      - 'app/core/ui-copy.js'
+      - 'app/core/ui-theme.js'
+      - 'app/data/mask-data.js'
+      - 'app/public-theme.css'
+      - 'app/ui-theme.css'
+      - 'netlify/functions/buyer-configuration.mjs'
+      - 'netlify/functions/configuration.mjs'
+      - 'netlify/access/identity-policy.mjs'
       - 'app/tools/test-v5-normal-save.js'
       - 'app/tools/test-v5-endpoint-safety.js'
       - 'app/tools/test-public-modules-endpoint.js'
@@ -113,7 +147,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - name: Verify V5 preflight gate triggers
-        run: node --test tests/ci/v5-preflight-trigger-contract.test.cjs
+        run: node --test tests/ci/v5-preflight-trigger-contract.test.cjs tests/core-configuration-boundaries.test.cjs
       - name: Playwright cross-engine (without Netlify)
         env:
           PUBLISH_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review }}

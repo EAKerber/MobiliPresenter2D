@@ -1,10 +1,10 @@
 "use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+
 function sensitiveFields(page) {
   return page.locator('input[type="password"], input[type="email"], input[type="tel"], input[autocomplete*="password" i], input[autocomplete="email" i], textarea, [contenteditable="true"], [data-sensitive]');
 }
-
-const fs = require("node:fs");
-const path = require("node:path");
 
 // Review images are opt-in. A capture describes a rendered state, not approval.
 function createVisualReview(browser, output, enabled, dataSource) {

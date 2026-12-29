@@ -24,7 +24,7 @@ function contrast(a,b){
   return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);
 }
 test("Git blob hashing is stable for Windows CRLF checkouts",async()=>{
-  const lf=await readFile(resolve(root+"PIN.json"),"utf8");
+  const lf=(await readFile(resolve(root+"PIN.json"),"utf8")).replaceAll(String.fromCharCode(13,10),String.fromCharCode(10));
   const crlf=lf.replace(/\n/g,"\r\n");
   assert.equal(blobText(crlf),blobText(lf));
 });
@@ -120,4 +120,38 @@ test("VIS-002C lifecycle distinguishes reference, candidate, and authorized runt
   assert.throws(()=>validateVis002cPinLifecycle(incomplete,{
     environment:"production",consumerImported:true,manifest,mappingContexts:mapping.contexts
   }),/cover every mapped context/);
+});
+
+
+test("VIS-002C rejects widened scope and mismatched measured backgrounds", async () => {
+  const [pin, mapping, manifest] = await Promise.all([
+    json(root + "PIN.json"), json(root + "contextual-mapping.json"), json(root + "manifest.json")
+  ]);
+  const options = {environment: "production", consumerImported: true, manifest, mappingContexts: mapping.contexts};
+  assert.equal(validateVis002cPinLifecycle(pin, options), "runtime-authorized");
+  for (const [key, value] of [
+    ["allowsGlobalUsage", true], ["productUseRequiresExactSelectors", false], ["onlyMeasuredContexts", false],
+    ["darkThemeUnchanged", false], ["changesCanonicalDecision", true]
+  ]) {
+    const changed = structuredClone(manifest);
+    changed.constraints[key] = value;
+    assert.throws(() => validateVis002cPinLifecycle(pin, {...options, manifest: changed}), /public light-only constraints/, key);
+  }
+  const wrongDecision = structuredClone(manifest);
+  wrongDecision.source.gitBlobSha = "0".repeat(40);
+  assert.throws(() => validateVis002cPinLifecycle(pin, {...options, manifest: wrongDecision}), /pinned decision or theme/);
+  assert.throws(() => validateVis002cPinLifecycle({...pin, allowedRoutes: ["/", "/about/", "/config/"]}, options), /allowed routes/);
+  const duplicate = structuredClone(mapping.contexts);
+  duplicate[1] = duplicate[0];
+  assert.throws(() => validateVis002cPinLifecycle(pin, {...options, mappingContexts: duplicate}), /allowed routes/);
+  const privateMapping = structuredClone(mapping.contexts);
+  const privateManifest = structuredClone(manifest);
+  privateMapping[0].route = "/config/";
+  privateManifest.contexts[0].route = "/config/";
+  assert.throws(() => validateVis002cPinLifecycle(pin, {
+    ...options, manifest: privateManifest, mappingContexts: privateMapping
+  }), /allowed routes/);
+  const wrongBackground = structuredClone(pin);
+  wrongBackground.runtimeVerification.contexts[0].effectiveBackground = "rgb(0, 0, 0)";
+  assert.throws(() => validateVis002cPinLifecycle(wrongBackground, options), /backgrounds do not match/);
 });
