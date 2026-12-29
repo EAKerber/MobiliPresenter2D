@@ -32,7 +32,7 @@ const sample=new PNG({width:2,height:2});sample.data.fill(255);
 const encoded=PNG.sync.write(sample,{deflateLevel:0}),compressed=PNG.sync.write(sample,{deflateLevel:9});
 assert.equal(compareRasters(encoded,compressed).equal,true);
 sample.data[0]=0;
-assert.deepEqual(compareRasters(encoded,PNG.sync.write(sample)),{equal:false,changedPixels:1,maxChannelDelta:255,bounds:[0,0,0,0]});
+assert.deepEqual(compareRasters(encoded,PNG.sync.write(sample)),{equal:false,changedPixels:1,maxChannelDelta:255,bounds:[0,0,0,0],commonPairs:[["255,255,255,255>0,255,255,255",1]]});
 
 async function captureRegion(page,locator){
  // Retain the newer serialized capture order, but let Playwright crop the
