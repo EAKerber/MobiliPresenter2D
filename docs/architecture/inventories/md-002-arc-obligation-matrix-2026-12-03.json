@@ -2475,7 +2475,7 @@
           "blobSha": "d58ce143a28e0720921126643eb678032ec74f93"
         },
         {"path": "tests/arc13-residual-consumers.test.cjs","blobSha": "dd8b92e39ed4f614c59cc52912778694985f4207"},
-        {"path": "tests/ci/admin-static-copy.test.cjs","blobSha": "567e10d45e3974f6836c380c7684ec8bdcf12e33"},
+        {"path": "tests/ci/admin-static-copy.test.cjs","blobSha": "9bd6bb23aca51e000585b50b835b25d58699469c"},
         {"path": "tests/configurator-static-copy.test.cjs","blobSha": "911b86139385dceb2b60ed59e9e776253c9ce6ac"},
         {"path": "tests/configurator-copy-contract.test.cjs","blobSha": "bb89703a1939cd613c83092eb073939e81084017"}
       ],
@@ -2593,7 +2593,7 @@
           "assertions": [
             {
               "path": "tests/ci/admin-static-copy.test.cjs",
-              "blobSha": "567e10d45e3974f6836c380c7684ec8bdcf12e33",
+              "blobSha": "9bd6bb23aca51e000585b50b835b25d58699469c",
               "anchor": "Admin static copy resolves every declared binding through the real handlers"
             }
           ],
@@ -2611,7 +2611,7 @@
           "assertions": [
             {
               "path": "tests/ci/admin-static-copy.test.cjs",
-              "blobSha": "567e10d45e3974f6836c380c7684ec8bdcf12e33",
+              "blobSha": "9bd6bb23aca51e000585b50b835b25d58699469c",
               "anchor": "Admin pricing basis keeps known labels and formats unknown values through the catalog"
             },
             {
@@ -3587,6 +3587,7 @@
     {"scope":"Watch shared scene CSS in the Viewer price/focus gate on PR and push; preserve prior execution receipts.","previousPins":{".github/workflows/viewer-base-price-contract-gate.yml":"a670c9f929f487131aa002b172cf089e2b555436"},"currentPins":{".github/workflows/viewer-base-price-contract-gate.yml":"46575afc508eabd504924331d5a9fb85fee260aa"},"sourceCommit":"03e653163ba798e6e445bec50a001869b80fdc35","validation":"Trigger contract failed before the workflow fix and passed after it. Browser gate remains required on exact head."},
     {"scope":"Canonical Git text verification for ARC-03C and the VIS-002 reference pin.","previousPins":{"scripts/verify-design-system-reference-pin.mjs":"de26059dbf92dfea2d334dbc7a6d5cadf66a0901","tests/arc03c-historical-prototype-guards.test.mjs":"0e00085c8713f4f5ca22403b6c0e296048d0850b","tests/design-system-reference-pin.test.mjs":"5a7262b95dd7e207ed70cf7f9f2408f018083108"},"currentPins":{"scripts/verify-design-system-reference-pin.mjs":"d229f5de0ae36f3705b3d35c1cad93ccfc9472ff","tests/arc03c-historical-prototype-guards.test.mjs":"807f527db1622775a3ee3fe2a858b664a6ea7f0e","tests/design-system-reference-pin.test.mjs":"8ffbb38c235a68d9e9d6dbfdb9a5834a336ef7df"},"sourceCommit":"b0bded8603446b02cf3425866f818b411155230d","validation":"Windows CRLF checkout previously failed two tests; canonical text, committed-blob and tampered-content checks now pass. Prior receipts retain their original identities."},
     {"scope":"Align core assertions with shared scene mask ownership and its CSS cache revision.","previousPins":{"app/tools/test-core.js":"bfe77d6b0c6e58d52c0d396744cc8702b74c40c8"},"currentPins":{"app/tools/test-core.js":"961349b076d425051b08ba970b0821e8a9b69862"},"validation":"Core contract passes locally; shared mask geometry remains covered by the scene CSS contract."},
-    {"scope":"Preserve Admin keyboard focus across repeated load retries without changing identity or publication boundaries.","previousPins":{"app/admin.html":"b657787b1f60384926ec6d79e5ef84537b922e46","app/admin/admin.js":"1738543c63f145a9cb46172f6e787c5debc36aac","tests/admin-v5-save-browser.cjs":"9e71860d34adfef9a8cb7697ae3ad50a1dfe29d6"},"currentPins":{"app/admin.html":"b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0","app/admin/admin.js":"9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330","tests/admin-v5-save-browser.cjs":"5cc5e20d79980dc6a7322326ab3f44b1c2a197f4"},"sourceCommit":"fbd6cf1caac4c8d0ddde6a13ecb3ce0ce003b507","validation":"Local native V5 browser passed repeated failure and successful retry, along with identity race and publication controls."}
+    {"scope":"Preserve Admin keyboard focus across repeated load retries without changing identity or publication boundaries.","previousPins":{"app/admin.html":"b657787b1f60384926ec6d79e5ef84537b922e46","app/admin/admin.js":"1738543c63f145a9cb46172f6e787c5debc36aac","tests/admin-v5-save-browser.cjs":"9e71860d34adfef9a8cb7697ae3ad50a1dfe29d6"},"currentPins":{"app/admin.html":"b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0","app/admin/admin.js":"9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330","tests/admin-v5-save-browser.cjs":"5cc5e20d79980dc6a7322326ab3f44b1c2a197f4"},"sourceCommit":"fbd6cf1caac4c8d0ddde6a13ecb3ce0ce003b507","validation":"Local native V5 browser passed repeated failure and successful retry, along with identity race and publication controls."},
+    {"scope":"Align Admin static cache assertion with the retry-focus revision.","previousPins":{"tests/ci/admin-static-copy.test.cjs":"567e10d45e3974f6836c380c7684ec8bdcf12e33"},"currentPins":{"tests/ci/admin-static-copy.test.cjs":"9bd6bb23aca51e000585b50b835b25d58699469c"},"validation":"All five Admin static copy tests pass locally."}
   ]
 }
