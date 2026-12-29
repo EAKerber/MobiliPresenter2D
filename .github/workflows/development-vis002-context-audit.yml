@@ -6,6 +6,9 @@ on:
       - development
     paths:
       - 'tests/ci/vis002-context-pin.test.mjs'
+      - 'scripts/vis002c-pin-lifecycle.mjs'
+      - 'tools/ci/build-workflow-inventory.mjs'
+      - 'tests/ci/vis002-workflow-trigger.test.mjs'
       - 'tests/ci/vis002-context-browser.mjs'
       - '.github/workflows/development-vis002-context-audit.yml'
       - 'app/design-system/vis002c-long-copy-light-v0.3.0.css'
@@ -38,7 +41,7 @@ jobs:
       - name: Source, provenance, strict contrast and generated pages
         run: |
           node --check tests/ci/vis002-context-browser.mjs
-          node --test tests/ci/vis002-context-pin.test.mjs
+          node --test tests/ci/vis002-context-pin.test.mjs tests/ci/vis002-workflow-trigger.test.mjs
           npm run pages:check
       - name: Install matching Playwright npm package only
         run: |
