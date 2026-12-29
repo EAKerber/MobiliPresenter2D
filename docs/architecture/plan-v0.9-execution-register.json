@@ -4976,6 +4976,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/core/private-navigation.js; tests/private-menu-logout-browser.cjs",
+          "sha": "470a3a8171f00ed446732f52e6cec16224a1518d4",
+          "detail": "A troca de identidade limpa a mensagem de sa\u00edda anterior e restaura status/polite. O navegador local verificou falha de sa\u00edda seguida de troca de conta nas tr\u00eas p\u00e1ginas privadas, preservando os testes de recupera\u00e7\u00e3o. A revis\u00e3o assistiva humana permanece pendente."
+        },
+        {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1576",
           "sha": "def2ac1e1ba778cda368fb88bf9a0b483bc84f3e",
           "detail": "O alerta de falha de logout e a validação bloqueante de preço foram publicados no deploy 6b33f238bb9e68b000265ed7. Os gates locais e hospedados aplicáveis passaram; a revisão assistiva humana continua aberta."
