@@ -4060,6 +4060,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "fbd6cf1caac4c8d0ddde6a13ecb3ce0ce003b507",
+          "detail": "A recuperação do Admin mantém foco no novo botão após falha repetida, sem mover foco que já mudou de contexto. O teste de navegador V5 passou. A validação assistiva humana continua pendente."
+        },
+        {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1576",
           "sha": "def2ac1e1ba778cda368fb88bf9a0b483bc84f3e",
           "detail": "Logout privado mantém região viva montada e alerta falhas; deploy de produção 6b33f238bb9e68b000265ed7. Revisão assistiva humana permanece pendente."
@@ -4164,6 +4169,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "fbd6cf1caac4c8d0ddde6a13ecb3ce0ce003b507",
+          "detail": "A família de feedback mantém a apresentação contextual de erro recuperável e as fronteiras de autorização. A correção de foco na nova tentativa passou no navegador V5 sintético. Não foi criada uma primitiva global de mensagens."
+        },
         {
           "source": "tests/stone-browser.cjs",
           "sha": "e41f8b6faa8bc11ab94331b162f64712a8b4a225",
@@ -4986,6 +4996,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "fbd6cf1caac4c8d0ddde6a13ecb3ce0ce003b507",
+          "detail": "A nova tentativa de carregamento do Admin preserva o foco do teclado após falha repetida e retorna ao título após sucesso. O navegador V5 sintético confirmou os dois caminhos e as corridas de identidade. A revisão assistiva humana permanece separada."
+        },
+        {
           "source": "app/core/private-navigation.js; tests/private-menu-logout-browser.cjs",
           "sha": "fb70a9219a4d984d3f2366d79f5e2a909ad08d20",
           "detail": "A troca de identidade limpa a mensagem de sa\u00edda anterior e restaura status/polite. O navegador local verificou falha de sa\u00edda seguida de troca de conta nas tr\u00eas p\u00e1ginas privadas, preservando os testes de recupera\u00e7\u00e3o. A revis\u00e3o assistiva humana permanece pendente."
@@ -5596,6 +5611,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "fbd6cf1caac4c8d0ddde6a13ecb3ce0ce003b507",
+          "detail": "O teste existente do Admin agora exercita nova tentativa por teclado após falha repetida, verificando o foco no botão substituto e no título após sucesso. A homologação com tecnologia assistiva permanece separada."
+        },
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1577",
           "sha": "c4a38b0ca5f4a07a0c6712ddee4a0bc6195b3d96",
