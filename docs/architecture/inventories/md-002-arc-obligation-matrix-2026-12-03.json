@@ -20,7 +20,7 @@
     "partial": "Current source and scoped assertions are mapped, but the explicit gap/next slice remains open.",
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
-  "sourcePinRefresh": {"scope":"Header theme and brand source revalidation","previousPins":{"app/config/index.html":"e2ff008225108d8643da2627aee01a438331e66e","app/ui-theme.css":"851ab7cf8a6695a2a70e1549fc3a116174fa7f57","tests/configurator-copy-contract.test.cjs":"60f64b1038ba8a6917e7c521d5aa5455353589ed","tests/ui-theme-browser.cjs":"6dca142fd1b104c9d69c7e2a94a889ef332bd44e","tests/ui-theme-contract.cjs":"a033595e70f85992766d40582b81e2b71746c697"},"currentPins":{"app/config/index.html":"9a1bb3c49f9a5d2bde179ab198ec2250cdb2c59e","app/ui-theme.css":"d421689212b0d1f6b7b84806bd88a5a96f051b97","tests/configurator-copy-contract.test.cjs":"bb89703a1939cd613c83092eb073939e81084017","tests/ui-theme-browser.cjs":"a84467817f14b26a39aff9ed74904c4bb739698f","tests/ui-theme-contract.cjs":"46cfb0e94159ce6f914e29c2c4e8017c1cd4fc3b"},"sourceCommit":"0a33a78e7ac3f618e384dfbbf7faf459fec57d18","validation":"Reviewed source pins and header contracts"},
+  "sourcePinRefresh": {"scope":"Header theme and brand source revalidation","previousPins":{"app/config/index.html":"e2ff008225108d8643da2627aee01a438331e66e","app/ui-theme.css":"851ab7cf8a6695a2a70e1549fc3a116174fa7f57","tests/configurator-copy-contract.test.cjs":"60f64b1038ba8a6917e7c521d5aa5455353589ed","tests/ui-theme-browser.cjs":"6dca142fd1b104c9d69c7e2a94a889ef332bd44e","tests/ui-theme-contract.cjs":"a033595e70f85992766d40582b81e2b71746c697"},"currentPins":{"app/config/index.html":"9a1bb3c49f9a5d2bde179ab198ec2250cdb2c59e","app/ui-theme.css":"d421689212b0d1f6b7b84806bd88a5a96f051b97","tests/configurator-copy-contract.test.cjs":"bb89703a1939cd613c83092eb073939e81084017","tests/ui-theme-browser.cjs":"a84467817f14b26a39aff9ed74904c4bb739698f","tests/ui-theme-contract.cjs":"4dd42a4157e7c6c5c67ea10d9a97bf7c925ea0e2"},"sourceCommit":"0a33a78e7ac3f618e384dfbbf7faf459fec57d18","validation":"Reviewed source pins and header contracts"},
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
     "observedRuns": [
@@ -1863,7 +1863,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "46cfb0e94159ce6f914e29c2c4e8017c1cd4fc3b"
+          "blobSha": "4dd42a4157e7c6c5c67ea10d9a97bf7c925ea0e2"
         },
         {
           "path": "tests/ui-theme-focus-token-contract.cjs",
@@ -1938,7 +1938,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "46cfb0e94159ce6f914e29c2c4e8017c1cd4fc3b"
+          "blobSha": "4dd42a4157e7c6c5c67ea10d9a97bf7c925ea0e2"
         }
       ],
       "workflows": [
