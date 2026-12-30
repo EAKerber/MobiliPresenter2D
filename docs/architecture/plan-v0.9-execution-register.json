@@ -4193,6 +4193,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tests/ui-theme-browser.cjs","sha":"5f0ff146eec2c4424a132cb55c2502680aef9fe8","detail":"Chromium local com fixture anônimo verificou nomes acessíveis expostos para botões, links, caixas de seleção e campos em oito páginas e dois tamanhos. Não comprova navegação com tecnologia assistiva humana nem estados autenticados."},
         {
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
           "sha": "1e589fce75f8c134ec01417d141dca7b4d0dd77d",
@@ -5866,6 +5867,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tests/ui-theme-browser.cjs","sha":"5f0ff146eec2c4424a132cb55c2502680aef9fe8","detail":"Chromium local com fixture anônimo verificou nomes acessíveis expostos para botões, links, caixas de seleção e campos em oito páginas e dois tamanhos. Não comprova navegação com tecnologia assistiva humana nem estados autenticados."},
         {
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
           "sha": "1e589fce75f8c134ec01417d141dca7b4d0dd77d",

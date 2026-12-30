@@ -463,6 +463,21 @@ async function main() {
           assert(measured.ariaLabel && measured.ariaLabel.length > 8, shell.path + " has an accessible name");
           assert(measured.title, shell.path + " has a concise title");
 
+          // Check the names exposed by Chromium, including controls whose names
+          // come from labels or descendant text rather than aria-label.
+          const cdp = await page.context().newCDPSession(page);
+          let accessibleControls;
+          try {
+            const { nodes } = await cdp.send("Accessibility.getFullAXTree");
+            const interactiveRoles = new Set(["button", "link", "checkbox", "combobox", "textbox", "switch"]);
+            accessibleControls = nodes.filter(node => !node.ignored && interactiveRoles.has(node.role?.value));
+            const unnamed = accessibleControls.filter(node => !String(node.name?.value || "").trim());
+            assert.equal(unnamed.length, 0, shell.path + " exposed controls have accessible names: " +
+              JSON.stringify(unnamed.map(node => ({ role: node.role?.value, nodeId: node.nodeId }))));
+          } finally {
+            await cdp.detach();
+          }
+
           const keyboardStart = page.locator(shell.keyboard.start).first();
           await keyboardStart.focus();
           assert(await keyboardStart.evaluate((element) => document.activeElement === element),
@@ -643,6 +658,7 @@ async function main() {
             measuredHeightCssPx: measured.height,
             keyboardFocusVisible: focusVisible,
             keyboardActivation: activated.mode,
+            exposedNamedControls: accessibleControls.length,
             brandReadbacks: brandMeasurements,
             focusMeasurements
           });
