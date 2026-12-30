@@ -4543,14 +4543,18 @@
       "chapter": "IV",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "done",
       "evidence": [
-        {"source":"tests/ci/public-navigation-semantic-browser.mjs; M2D_PUBLIC_DEFAULT_FONT_COMPLETE","sha":"635d0714db9906bbf3f40f697466ca39545b2df3","detail":"Local Chromium default-font setting 32px exposed horizontal overflow at 320/390px on Home and How It Works. Scoped wrapping corrected the affected public content; 24/24 route/width/theme cases passed, alongside 18/18 real tab-zoom cases. CSS blobs 3363478cc27f208543e21cce14d0481ef4f630a9 and cfc85125a8a5ac67074fa57c7cc653c9377035c3. Local automated proof only; human visual approval and publication remain separate."},
+        {
+          "source": "tests/ci/public-navigation-semantic-browser.mjs; M2D_PUBLIC_DEFAULT_FONT_COMPLETE",
+          "sha": "635d0714db9906bbf3f40f697466ca39545b2df3",
+          "detail": "Local Chromium default-font setting 32px exposed horizontal overflow at 320/390px on Home and How It Works. Scoped wrapping corrected the affected public content; 24/24 route/width/theme cases passed, alongside 18/18 real tab-zoom cases. CSS blobs 3363478cc27f208543e21cce14d0481ef4f630a9 and cfc85125a8a5ac67074fa57c7cc653c9377035c3. Local automated proof only; human visual approval and publication remain separate."
+        },
         {
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
           "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
@@ -4571,14 +4575,23 @@
           "sha": "d6653487625c2c667332a316e8ba197ef6bac5dd",
           "detail": "PR #850 head d6653487625c2c667332a316e8ba197ef6bac5dd passed Development public NAV gate run 47013543696; the existing 124 behavioral scenarios passed in Chromium and WebKit. The added actual-Chromium-zoom receipt passed 18/18: 100%, 200%, and 400% across /, /about/, and /how-it-works/ in light/dark. At 200% the CSS viewport was 683px and at 400% 341px from a 1366px baseline; DPR tracked 1/2/4; no horizontal overflow, header, nav links, contact action, or theme control left the viewport. Advisory impact run 47013543686 passed. Static localhost only; no hosted data, Viewer or Production behavior tested."
         },
-        {"source":"Product PR #1593, prévia 6b3433793b403b8a25eca14b, aprovação visual explícita do usuário nesta conversa","sha":"75f39e19c76bb1e2a89dff7e7955bd8dd8dccda7","detail":"O usuário aprovou leitura e controles nas três páginas públicas com zoom de 200%/400% e fonte ampliada. A validação local Chromium e o WebKit hospedado passaram para a #1593. A aprovação é restrita a esses estados visuais; não comprova revisão assistiva humana nem publicação em main."},
+        {
+          "source": "Product PR #1593, prévia 6b3433793b403b8a25eca14b, aprovação visual explícita do usuário nesta conversa",
+          "sha": "75f39e19c76bb1e2a89dff7e7955bd8dd8dccda7",
+          "detail": "O usuário aprovou leitura e controles nas três páginas públicas com zoom de 200%/400% e fonte ampliada. A validação local Chromium e o WebKit hospedado passaram para a #1593. A aprovação é restrita a esses estados visuais; não comprova revisão assistiva humana nem publicação em main."
+        },
         {
           "source": "Product PR #1595; Netlify production 6b343ba68caa54d63e711bdf; https://casaemmodulos.casa",
           "sha": "ce158879a60ae9a63fa3bb255c1b77c112d59003",
           "detail": "A correção de fonte ampliada aprovada visualmente nas três páginas foi promovida seletivamente para main. O deploy de produção retornou ready com este commit. A higiene removeu a branch integrada com árvore idêntica. A revisão assistiva humana permanece separada."
+        },
+        {
+          "source": "Product #1595 / ce158879a60ae9a63fa3bb255c1b77c112d59003; architecture/fragments/primary-header.fragment.html; tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "470b8e085342c9d76ee72efd52341ecd9922580c",
+          "detail": "DoD reconciled: source fragment, route manifest and header controller remain unchanged since the published #1595 tree. The only landing.css difference is the intro-splash suppression rule; generated public page differences include cache pins and footer copy, not header markup. Existing #850 real zoom 18/18 and narrow-fit keyboard/theme gates cover the three routes. The user explicitly approved reading and controls at 200%/400% and enlarged fonts in #1593; #1595 production READY. This closes the primary-header scope. General assistive review remains TST-021."
         }
       ],
-      "nextAction": "A correção visual está publicada em main. Preservar os testes de zoom e fonte; concluir a revisão assistiva humana e as demais condições do ID separadamente."
+      "nextAction": "Header público primário homologado e publicado nos três caminhos. Preservar fonte única, controles e reflow; a revisão assistiva geral permanece em TST-021."
     },
     {
       "order": 55,
@@ -5145,12 +5158,12 @@
       "chapter": "IV",
       "priority": "P2",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "partial",
       "evidence": [
         {
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
@@ -5160,7 +5173,7 @@
         {
           "source": "app/core/private-navigation.js; tests/private-menu-logout-browser.cjs",
           "sha": "fb70a9219a4d984d3f2366d79f5e2a909ad08d20",
-          "detail": "A troca de identidade limpa a mensagem de sa\u00edda anterior e restaura status/polite. O navegador local verificou falha de sa\u00edda seguida de troca de conta nas tr\u00eas p\u00e1ginas privadas, preservando os testes de recupera\u00e7\u00e3o. A revis\u00e3o assistiva humana permanece pendente."
+          "detail": "A troca de identidade limpa a mensagem de saída anterior e restaura status/polite. O navegador local verificou falha de saída seguida de troca de conta nas três páginas privadas, preservando os testes de recuperação. A revisão assistiva humana permanece pendente."
         },
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1576",
@@ -5172,7 +5185,10 @@
           "sha": "135762b53edb4647e8a060b2390712604e730329",
           "detail": "Private logout keeps its live region mounted before failure, visually hidden when empty and visible as an assertive alert on failure. Local Chromium verified retry and session ownership on Access, Admin and Configurator; human assistive approval remains separate."
         },
-        {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs","detail":"Invalid price drafts now announce a blocking alert immediately; valid recovery restores polite status. Local synthetic contract and Admin browser passed. Human assistive review and hosted publication remain separate."},
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs",
+          "detail": "Invalid price drafts now announce a blocking alert immediately; valid recovery restores polite status. Local synthetic contract and Admin browser passed. Human assistive review and hosted publication remain separate."
+        },
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1531",
           "sha": "0e7d45e72baac24d0869b007ecd2dd1ce49fcfad",
@@ -5371,20 +5387,44 @@
           "source": "app/landing/landing.js; tests/home-hero-phone-geometry-browser.cjs; app/core/ui-copy.js",
           "sha": "06201382877b059bf06f4c57bcf8d93d9aa25b3f",
           "detail": "A falha de carregamento ou reprodução do vídeo da Home anuncia uma mensagem canônica e restaura o controle de tentativa. O navegador local verificou falha, nova tentativa, callbacks antigos e tela cheia em quatro larguras. A revisão assistiva humana e a publicação permanecem separadas."
-        }
-      ,{"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-v5-save-browser.cjs","sha":"59764cd27549236dc4f856ebd5c4a019dd39dc28","detail":"O candidato anuncia falhas bloqueantes de acesso e publicação do Admin como alerta assertivo e retorna a status após confirmação. Testes de contrato cobrem a prioridade; o navegador verifica falha incerta e confirmação no fixture V5. Homologação assistiva humana e publicação permanecem separadas."},{"source":"app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/admin-publication-feedback.test.cjs","sha":"4e6ca21cf2d259196ff4bfbee8d4887ecd1f27e4","detail":"A publicação bloqueada retorna à aba de preços e foca o campo inválido. Renders de outros painéis preservam a entrada inválida e sua descrição até correção. Os testes locais de contrato e os overlays ARC-13 passaram; o cenário de navegador está sujeito ao gate do SHA candidato. Sem publicação ou validação assistiva humana."},{"source":"app/access/manage.js; tests/ci/access-manager-session.test.mjs","sha":"3a5d03fa9af4fd85768f2e5d82be7f6fbc978209","detail":"O feedback de envio permanece vinculado à ação em curso quando a mesma identidade é notificada novamente. Mudança de conta ou papel limpa o formulário e ignora respostas antigas. Testes sintéticos passaram."},
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "59764cd27549236dc4f856ebd5c4a019dd39dc28",
+          "detail": "O candidato anuncia falhas bloqueantes de acesso e publicação do Admin como alerta assertivo e retorna a status após confirmação. Testes de contrato cobrem a prioridade; o navegador verifica falha incerta e confirmação no fixture V5. Homologação assistiva humana e publicação permanecem separadas."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/admin-publication-feedback.test.cjs",
+          "sha": "4e6ca21cf2d259196ff4bfbee8d4887ecd1f27e4",
+          "detail": "A publicação bloqueada retorna à aba de preços e foca o campo inválido. Renders de outros painéis preservam a entrada inválida e sua descrição até correção. Os testes locais de contrato e os overlays ARC-13 passaram; o cenário de navegador está sujeito ao gate do SHA candidato. Sem publicação ou validação assistiva humana."
+        },
+        {
+          "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs",
+          "sha": "3a5d03fa9af4fd85768f2e5d82be7f6fbc978209",
+          "detail": "O feedback de envio permanece vinculado à ação em curso quando a mesma identidade é notificada novamente. Mudança de conta ou papel limpa o formulário e ignora respostas antigas. Testes sintéticos passaram."
+        },
         {
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-hierarchy-browser.cjs; tests/admin-v5-save-browser.cjs",
           "sha": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
-          "detail": "A publica\u00e7\u00e3o bloqueada revela a aba de pre\u00e7os e foca o campo inv\u00e1lido. Renders de outros pain\u00e9is preservam a entrada inv\u00e1lida at\u00e9 corre\u00e7\u00e3o. Testes locais de contrato e navegador passaram."
+          "detail": "A publicação bloqueada revela a aba de preços e foca o campo inválido. Renders de outros painéis preservam a entrada inválida até correção. Testes locais de contrato e navegador passaram."
         },
         {
           "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs; tests/ci/access-surface-boundaries.test.mjs",
           "sha": "8c905993deb39ba4387169e4be26649ac0f09c9c",
-          "detail": "O feedback permanece vinculado \u00e0 a\u00e7\u00e3o em curso para o mesmo usu\u00e1rio. Mudan\u00e7as de conta ou papel limpam o formul\u00e1rio e ignoram respostas antigas."
+          "detail": "O feedback permanece vinculado à ação em curso para o mesmo usuário. Mudanças de conta ou papel limpam o formulário e ignoram respostas antigas."
         },
-        {"source":"tests/viewer-secondary-header-browser-gate.mjs","sha":"4406ad7aa15569fc4f81f17edb56a82ceb06792e","detail":"The existing Viewer browser gate now checks that loading is a status, failure is a generic alert with retry, and focus moved to the header during a pending retry is preserved on both success and failure. Chromium and WebKit passed the full 20/20 navigation matrix locally plus both recovery outcomes per engine. Human assistive review and publication remain separate."}],
-      "nextAction": "Preserve distinct inline Admin status and blocking Configurator retry feedback. Review remaining consumers by purpose; human assistive review remains separate."
+        {
+          "source": "tests/viewer-secondary-header-browser-gate.mjs",
+          "sha": "4406ad7aa15569fc4f81f17edb56a82ceb06792e",
+          "detail": "The existing Viewer browser gate now checks that loading is a status, failure is a generic alert with retry, and focus moved to the header during a pending retry is preserved on both success and failure. Chromium and WebKit passed the full 20/20 navigation matrix locally plus both recovery outcomes per engine. Human assistive review and publication remain separate."
+        },
+        {
+          "source": "Product #1599 / #1604; tests/admin-publication-feedback.test.cjs; tests/ci/access-manager-session.test.mjs; tests/viewer-secondary-header-browser-gate.mjs; tests/buyer-v5-browser.cjs",
+          "sha": "470b8e085342c9d76ee72efd52341ecd9922580c",
+          "detail": "Scoped semantic reconciliation: Admin uses polite progress/success and assertive blocking validation; Configurator blocks the workspace until published data validates, retrying only transient failures; Viewer reports loading and offers explicit retry without static fallback; access management separates list failures from action receipts, and private navigation resets stale logout priority on account change. Home video feedback retains its own retry. Existing browser receipts cover keyboard/focus, themes, failures and recovery; 40 local publication/access/fullscreen contracts passed on development, with relevant runtime sources matching main. #1599 and #1604 are integrated, but the currently published Netlify tree is #1595. Netlify reports the team build-minute limit exceeded; no paid upgrade or bypass attempted. Human assistive review remains separate in TST-021."
+        }
+      ],
+      "nextAction": "Contratos de feedback integrados nas duas linhas. Aguardar publicação autorizada do conjunto #1599/#1604 quando os builds Netlify estiverem disponíveis; preservar a revisão assistiva humana em TST-021."
     },
     {
       "order": 64,
