@@ -37,6 +37,19 @@ class ObservationRetryTests(unittest.TestCase):
             self.assertEqual(observe.call_count, 1)
 
 
+class FetchScopeTests(unittest.TestCase):
+    def test_observation_fetches_heads_without_implicitly_fetching_tags(self):
+        # Receipt tags have long names and are read explicitly by the consumption
+        # reader. Fetching them implicitly can fail on Windows before discovery.
+        with patch.object(observer, "run", return_value="") as git, \
+             patch.object(observer, "paginate", side_effect=RuntimeError("STOP_AFTER_FETCH")):
+            with self.assertRaisesRegex(RuntimeError, "^STOP_AFTER_FETCH$"):
+                observer.observe("repo", "development", "token")
+        git.assert_called_once_with(
+            "git", "fetch", "--no-tags", "--prune", "origin",
+            "+refs/heads/*:refs/remotes/origin/*"
+        )
+
 class ApiReadRetryTests(unittest.TestCase):
     def test_transient_disconnect_and_server_error_recover(self):
         from http.client import RemoteDisconnected
