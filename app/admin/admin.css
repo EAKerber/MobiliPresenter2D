@@ -26,7 +26,8 @@ input[type=email],input[type=password],input[type=text],input[type=number],selec
 textarea { min-height:76px; resize:vertical; line-height:1.45; }
 .button { display:inline-flex; min-height:40px; align-items:center; justify-content:center; padding:9px 14px; border:1px solid transparent; border-radius:9px; cursor:pointer; font-size:13px; font-weight:700; }
 .button--primary { background:var(--primary-bg); color:var(--primary-text); }.button--secondary { border-color:var(--border); background:var(--button-muted-bg); }
-.button:disabled { opacity:.55; cursor:wait; }.text-button { border:0; background:none; color:var(--accent); cursor:pointer; font-size:12px; }
+.button:disabled { opacity:.55; cursor:not-allowed; }
+.button:disabled[aria-busy="true"], #editorPanel[aria-busy="true"] #saveButton:disabled { cursor:wait; }.text-button { border:0; background:none; color:var(--accent); cursor:pointer; font-size:12px; }
 .message { min-height:20px; color:var(--muted); font-size:13px; line-height:1.5; }.message[data-kind=error] { color:var(--error); }.message[data-kind=success] { color:var(--success); }
 .admin-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:22px; }.admin-heading__meta { display:grid; gap:6px; color:var(--muted); font-size:12px; text-align:right; }
 .stages-list { display:grid; gap:12px; }.stage-card { padding:17px; }.stage-card__top { display:grid; grid-template-columns:auto minmax(180px,1fr) auto auto auto; align-items:center; gap:12px; }.stage-card__number { color:var(--accent); font-size:12px; font-weight:800; }.stage-name input { margin-top:0; }.stage-order { display:flex; gap:5px; }.stage-order button { width:34px; height:34px; border:1px solid var(--border); border-radius:8px; background:var(--raised); cursor:pointer; }.stage-order button:disabled { opacity:.35; cursor:default; }

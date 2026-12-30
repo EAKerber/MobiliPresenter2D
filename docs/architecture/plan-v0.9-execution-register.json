@@ -4162,6 +4162,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"app/admin/admin.css; app/admin/admin.js; tests/admin-v5-save-browser.cjs; .github/workflows/admin-hierarchy-browser.yml","detail":"Admin disabled controls now show unavailability, while the active login/retry and publication controls indicate waiting. The existing Chromium V5 fixture checks the publication cursor and a disabled boundary control during a held readback. Role, validation and persistence behavior are unchanged. This is contextual browser evidence, not human assistive approval."},
         {
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "fbd6cf1caac4c8d0ddde6a13ecb3ce0ce003b507",
@@ -5173,6 +5174,7 @@
       "technicalValidation": "done",
       "approvalPublication": "partial",
       "evidence": [
+        {"source":"app/admin/admin.css; app/admin/admin.js; tests/admin-v5-save-browser.cjs; .github/workflows/admin-hierarchy-browser.yml","detail":"Admin disabled controls now show unavailability, while the active login/retry and publication controls indicate waiting. The existing Chromium V5 fixture checks the publication cursor and a disabled boundary control during a held readback. Role, validation and persistence behavior are unchanged. This is contextual browser evidence, not human assistive approval."},
         {
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "fbd6cf1caac4c8d0ddde6a13ecb3ce0ce003b507",
@@ -5821,6 +5823,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"app/admin/admin.css; app/admin/admin.js; tests/admin-v5-save-browser.cjs; .github/workflows/admin-hierarchy-browser.yml","detail":"Admin disabled controls now show unavailability, while the active login/retry and publication controls indicate waiting. The existing Chromium V5 fixture checks the publication cursor and a disabled boundary control during a held readback. Role, validation and persistence behavior are unchanged. This is contextual browser evidence, not human assistive approval."},
         {
           "source": "https://6b34567a237126f3a5daea90--mobilipresenter2d.netlify.app/how-it-works/",
           "sha": "defb2782fb6634f1343ad8caf6214e0648f60069",
