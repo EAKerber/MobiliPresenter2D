@@ -49,11 +49,19 @@ const server=http.createServer((req,res)=>{
   // Hold the runtime at the bottom of the document. The workspace must never
   // paint while the published configuration is still unverified.
   let releaseRuntime;
+  let runtimePaused;
+  const runtimeIntercepted=new Promise(resolve=>{runtimePaused=resolve});
   const runtimeGate=new Promise(resolve=>{releaseRuntime=resolve});
-  await page.route("**/app.js?*",async route=>{await runtimeGate;await route.continue()});
+  await page.route("**/app.js?*",async route=>{runtimePaused();await runtimeGate;await route.continue()});
   await page.route("**/api/buyer-configuration",r=>r.fulfill({status:503,body:"{}"}));
   try {
     await page.goto(base+"/config/",{waitUntil:"commit"});
+    let timeout;
+    try {
+      await Promise.race([runtimeIntercepted,new Promise((_,reject)=>{
+        timeout=setTimeout(()=>reject(new Error("configurator runtime was not intercepted")),10000);
+      })]);
+    } finally {clearTimeout(timeout)}
     await page.locator(".workspace").waitFor({state:"attached"});
     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
     assert.equal(await page.locator(".workspace").isVisible(),false,
