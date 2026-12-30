@@ -240,6 +240,16 @@ const assertionCrosswalk = JSON.parse(readFileSync(
   path.join(root, 'tools/ci/tst-002-buyer-boundary-crosswalk.json'), 'utf8'
 ));
 
+test('Related grant management evidence resolves to its executable workflow', () => {
+  for (const entry of assertionCrosswalk.relatedAssertions) {
+    const source = readFileSync(path.join(root, entry.testFile), 'utf8');
+    const workflow = readFileSync(path.join(root, entry.workflow), 'utf8');
+    assert(source.includes('test("' + entry.test + '"'));
+    assert(workflow.includes('run: ' + entry.command));
+    assert(workflow.includes("'" + entry.testFile + "'"));
+  }
+});
+
 test('Buyer assertion crosswalk resolves each assurance to its source and reachable CI route', () => {
   assert.equal(assertionCrosswalk.schema, 'M2DAssertionContractCrosswalk/1');
   assert.equal(assertionCrosswalk.workItem, 'TST-002');
