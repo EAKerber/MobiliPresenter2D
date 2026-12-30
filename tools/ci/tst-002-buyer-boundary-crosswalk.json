@@ -11,6 +11,10 @@
       "workflow": ".github/workflows/buyer-configuration-boundary.yml",
       "command": "node --test tests/access-buyer-grant-lifecycle.test.mjs tests/ci/cp-public-session-contract.test.mjs",
       "contract": "DOM-013",
+      "anchors": [
+        "assert.equal(response.status, denied ?? success, method + \" \" + (user?.id || \"anonymous\"));",
+        "assert.deepEqual(calls, denied ? [] : expectedCalls, \"authorization precedes storage and mail\");"
+      ],
       "risk": "Unauthorized actors reach grant storage or mail.",
       "scope": "Synthetic Admin and Staff list, issue and revoke; denied actors have no storage or mail calls."
     }
