@@ -144,7 +144,9 @@ class ContractCalibration(unittest.TestCase):
         for path, blob in calibration["source"]["blobs"].items():
             raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
             self.assertEqual(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(), blob)
-            for assertion in json.loads(raw)["assertions"]:
+            crosswalk = json.loads(raw)
+            assertions = crosswalk["assertions"] + ([crosswalk["adminStaffProof"]] if "adminStaffProof" in crosswalk else [])
+            for assertion in assertions:
                 for contract in assertion["contract"]:
                     expected[(contract, aliases[assertion["consumer"]])].append([path, assertion["assertionId"]])
         actual = {}

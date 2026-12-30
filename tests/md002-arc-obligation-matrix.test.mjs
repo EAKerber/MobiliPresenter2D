@@ -624,7 +624,9 @@ test("MD-003 bounded non-ARC contracts retain their actual consumer and assertio
     const text = readFileSync(new URL("../" + path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
     const actualBlob = createHash("sha1").update("blob " + Buffer.byteLength(text) + "\0").update(text).digest("hex");
     assert.equal(actualBlob, blob, path + " pinned crosswalk");
-    for (const assertion of JSON.parse(text).assertions) {
+    const crosswalk = JSON.parse(text);
+    const assertions = [...crosswalk.assertions, ...(crosswalk.adminStaffProof ? [crosswalk.adminStaffProof] : [])];
+    for (const assertion of assertions) {
       const consumer = calibration.rules.consumerNormalization[assertion.consumer];
       assert.ok(consumer, assertion.assertionId + " mapped consumer");
       for (const contract of assertion.contract) {
