@@ -164,8 +164,17 @@ test("temporary access lifecycle against an isolated PostgreSQL database", { ski
   const persisted = await owner.query("SELECT token_hash FROM access_control.access_grants WHERE id = $1", [grantId]);
   assert.equal(persisted.rows[0].token_hash, tokens.hashOpaqueToken(deliveredToken));
   assert.equal((await redeemHttp(request("/api/access/redeem", "POST", { token: deliveredToken }, null, "https://other.test"))).status, 403);
-  const response = await redeemHttp(request("/api/access/redeem", "POST", { token: deliveredToken }));
-  assert.equal(response.status, 200);
+  // Two independent HTTP requests race through the actual runtime-role store.
+  const attempts = await Promise.all([0, 1].map(() =>
+    redeemHttp(request("/api/access/redeem", "POST", { token: deliveredToken }))));
+  assert.deepEqual(attempts.map((result) => result.status).sort(), [200, 400]);
+  const response = attempts.find((result) => result.status === 200);
+  const rejected = attempts.find((result) => result.status === 400);
+  assert.equal(rejected.headers.get("set-cookie"), null);
+  const sessions = await owner.query(
+    "SELECT count(*)::int AS count FROM access_control.access_sessions WHERE grant_id = $1", [grantId],
+  );
+  assert.equal(sessions.rows[0].count, 1, "concurrent HTTP redemption creates one session");
   assert.equal(response.headers.get("cache-control"), "no-store, max-age=0");
   const setCookie = response.headers.get("set-cookie");
   for (const flag of ["HttpOnly", "Secure", "SameSite=Lax"]) assert.ok(setCookie.includes(flag));
