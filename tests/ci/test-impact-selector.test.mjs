@@ -13,6 +13,29 @@ const map = JSON.parse(readFileSync(path.join(root, 'tools/ci/test-impact-bundle
 const ids = (selection) => selection.selectedBundles.map((bundle) => bundle.id);
 const allBundleIds = map.bundles.map((bundle) => bundle.id);
 
+test('crosswalk changes reach the existing static verification on PRs and integration', () => {
+  const workflow = readFileSync(path.join(root, '.github/workflows/development-test-impact-plan.yml'), 'utf8');
+  const push = workflow.split('  push:')[1].split('  pull_request:')[0];
+  const pullRequest = workflow.split('  pull_request:')[1].split('permissions:')[0];
+  for (const file of [
+    'tools/ci/tst-002-access-boundary-crosswalk.json',
+    'tools/ci/tst-002-buyer-boundary-crosswalk.json',
+    'tools/ci/tst-002-shared-scene-crosswalk.json',
+    'tools/ci/tst-002-v5-save-crosswalk.json',
+    'tools/ci/tst-004-mask-assertion-crosswalk.json',
+    'tools/ci/tst-004-public-navigation-crosswalk.json',
+    'tests/ci/nav005-trigger-contract.test.cjs'
+  ]) {
+    assert.ok(push.includes("'" + file + "'"), 'Missing integration trigger: ' + file);
+    assert.ok(pullRequest.includes("'tools/**'") && file.startsWith('tools/') ||
+      pullRequest.includes("'tests/**'") && file.startsWith('tests/'), 'Missing PR trigger: ' + file);
+  }
+  const invocations = workflow.split(/\r?\n/).filter(line =>
+    line.includes('run: node --test ') && line.includes('tests/ci/nav005-trigger-contract.test.cjs'));
+  assert.equal(invocations.length, 2,
+    'navigation crosswalk validation must run on both PRs and integration');
+});
+
 test('shared visual review reaches every browser consumer', () => {
   const selection = selectBundles(['tests/ci/visual-review.cjs'], map);
   assert.deepEqual(ids(selection), ['public-video-player', 'admin-hierarchy-editing', 'buyer-summary-pricing', 'configurator-flow-layout', 'shared-scene', 'configurator-keyboard']);
