@@ -4,6 +4,21 @@
   "workItem": "TST-002",
   "status": "partial",
   "slice": "buyer-configuration-boundary",
+  "relatedAssertions": [
+    {
+      "testFile": "tests/access-buyer-grant-lifecycle.test.mjs",
+      "test": "grant management enforces the real role policy for list, issue and revoke",
+      "workflow": ".github/workflows/buyer-configuration-boundary.yml",
+      "command": "node --test tests/access-buyer-grant-lifecycle.test.mjs tests/ci/cp-public-session-contract.test.mjs",
+      "contract": "DOM-013",
+      "anchors": [
+        "assert.equal(response.status, denied ?? success, method + \" \" + (user?.id || \"anonymous\"));",
+        "assert.deepEqual(calls, denied ? [] : expectedCalls, \"authorization precedes storage and mail\");"
+      ],
+      "risk": "Unauthorized actors reach grant storage or mail.",
+      "scope": "Synthetic Admin and Staff list, issue and revoke; denied actors have no storage or mail calls."
+    }
+  ],
   "sourcePin": {
     "repository": "EAKerber/MobiliPresenter2D",
     "developmentSha": "8517b708c5b05693c1522894d410e28e8686c593"

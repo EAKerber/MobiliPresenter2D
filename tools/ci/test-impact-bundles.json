@@ -55,7 +55,8 @@
         "app/core/validation.js",
         "app/core/visibility.js",
         "app/data/configurator-settings.js",
-        "app/data/mask-data.js"
+        "app/data/mask-data.js",
+        "tests/user-review-accessibility-browser.cjs"
       ],
       "execution": [
         {
@@ -66,7 +67,8 @@
             "npm run pages:check",
             "node tests/public-cutover-contract.cjs",
             "node tests/ui-theme-focus-token-contract.cjs",
-            "node tests/ci/public-navigation-semantic-browser.mjs"
+            "node tests/ci/public-navigation-semantic-browser.mjs",
+            "node tests/user-review-accessibility-browser.cjs"
           ],
           "assertion": "124 NAV-004/NAV-005 behavior scenarios in Chromium and WebKit plus static source, compiler, routing, and theme-focus contracts; carousel isolation and unique theme control are checked within the existing matrix."
         },
@@ -74,7 +76,8 @@
           "workflow": ".github/workflows/nav005-public-header-browser.yml",
           "scope": "main pull_request only",
           "commands": [
-            "node tests/ci/public-navigation-semantic-browser.mjs"
+            "node tests/ci/public-navigation-semantic-browser.mjs",
+            "node tests/user-review-accessibility-browser.cjs"
           ],
           "assertion": "NAV-005 browser behavior on production-bound pull requests"
         },
