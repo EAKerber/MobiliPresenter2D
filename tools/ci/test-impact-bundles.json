@@ -580,6 +580,12 @@
             "node tests/private-menu-logout-browser.cjs"
           ],
           "assertion": "Browser-level token-free invitation state and same-origin redemption; temporary logout retains a synthetic cookie after a gateway error and clears it on successful retry. Three authored header subtrees verify exact role allowlists, stale privileged Identity and temporary HTTP results, fail-closed retry, theme independence, Escape focus and outside dismissal."
+        },
+        {
+          "workflow": ".github/workflows/development-access-dto-boundary.yml",
+          "scope": "pull_request and push on main and development; disposable PostgreSQL service",
+          "commands": ["node --test tests/access-postgres-lifecycle.test.mjs"],
+          "assertion": "Real PostgreSQL grant lifecycle, concurrent redemption, expiration, revocation and rollback-only API-role boundary proof."
         }
       ]
     },
