@@ -2029,6 +2029,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "tests/ci/test-impact-selector.test.mjs; .github/workflows/development-css00-readback.yml",
+          "sha": "cabc4437523240acb762514827a110e6cdab357e",
+          "detail": "CSS-00 agora dispara para a fixture sintética do Buyer e seus imports locais transitivos. A regressão verifica os dois eventos e a execução do navegador; falhou antes da correção e passou depois. A prova é local, sem autenticação ou publicação."
+        },
+        {
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; tests/buyer-v5-browser.cjs",
           "sha": "99e63ea414d22740b453d4a2f831f4f47185dbd5",
           "detail": "O mapa de impacto vincula o catálogo de texto do Configurator e o CSS ao gate de navegador existente. O seletor verifica os casos executáveis de status inicial, tentativa sem duplicação e recuperação de foco. A cobertura permanece limitada a este contrato."
