@@ -70,3 +70,24 @@ test("published V5 projection still refuses malformed and unsupported administra
  broken.stages[0].groups[0].sections[0].component="unknown-renderer";
  assert.throws(()=>newProject(broken));
 });
+
+test("development parity watches its executed contracts and their local inputs",()=>{
+ const fs=require("node:fs"),path=require("node:path");
+ const root=path.resolve(__dirname,"../..");
+ const workflow=fs.readFileSync(path.join(root,".github/workflows/development-cp-public-dto-parity.yml"),"utf8");
+ const patterns=Array.from(workflow.matchAll(/^      - '([^']+)'/gm),m=>m[1]);
+ const seeds=workflow.split(/\r?\n/).filter(line=>/\bnode\s/.test(line)).flatMap(line=>Array.from(line.matchAll(/[\w/.-]+\.(?:js|mjs|cjs)\b/g),m=>m[0]));
+ seeds.push("scripts/compile-primary-pages.mjs","tests/buyer-v5-browser.cjs","tests/ci/prepare-local-v5-browser.sh","tests/ci/stop-local-v5-browser.sh");
+ const seen=new Set(),pending=[...seeds];
+ while(pending.length){
+  const file=pending.pop(); if(seen.has(file))continue; seen.add(file);
+  const absolute=path.join(root,file); assert.ok(fs.existsSync(absolute),"missing input "+file);
+  assert.ok(patterns.some(p=>p===file||(p.endsWith("/**")&&file.startsWith(p.slice(0,-2)))),"unwatched input "+file);
+  if(!/\.(?:js|mjs|cjs)$/.test(file))continue;
+  const source=fs.readFileSync(absolute,"utf8");
+  for(const match of source.matchAll(/(?:require\(\s*|from\s*|import\(\s*|import\s*)["'](\.[^"']+)["']/g)){
+   const dependency=path.posix.normalize(path.posix.join(path.posix.dirname(file),match[1]));
+   if(/\.(?:js|mjs|cjs)$/.test(dependency))pending.push(dependency);
+  }
+ }
+});
