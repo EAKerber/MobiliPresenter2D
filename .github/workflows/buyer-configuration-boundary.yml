@@ -112,6 +112,11 @@ jobs:
         run: node --test tests/admin-published-configuration-read.test.mjs
       - name: Verify Buyer endpoint authorization boundary
         run: node --test tests/buyer-configuration-endpoint.test.mjs
+      - name: Require composed contract test files
+        run: |
+          test -f tests/ci/cp-public-session-contract.test.mjs
+          test -f tests/ci/local-buyer-config-server-contract.test.mjs
+          test -f tests/ci/config-target-preflight.test.cjs
       - name: Verify composed temporary Buyer grant lifecycle
         run: node --test tests/access-buyer-grant-lifecycle.test.mjs tests/ci/cp-public-session-contract.test.mjs
       - name: Verify local Buyer V5 fixture readiness and shutdown
