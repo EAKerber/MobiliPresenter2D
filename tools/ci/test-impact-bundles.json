@@ -1227,6 +1227,9 @@
         "tests/flow-layout-browser.cjs",
         "tests/ci/nav-flow-responsive-crossbrowser.cjs",
         "tests/ci/config-painted-backdrop.cjs",
+        "tests/css01-uncertainty-classification.test.mjs",
+        "docs/architecture/css-01-uncertain-cases-2026-12-02.json",
+        "docs/architecture/evidence/css-01-painted-readback-2026-12-30.json.gz",
         "app/app.js",
         "app/core/configuration.js",
         "app/core/browser-compat.js",
@@ -1252,6 +1255,7 @@
           "commands": [
             "node tests/flow-layout-browser.cjs /tmp/flow-layout-review",
             "node tests/ci/nav-flow-responsive-crossbrowser.cjs",
+            "node --test tests/css01-uncertainty-classification.test.mjs",
             "node tests/ci/config-painted-backdrop.cjs /tmp/config-painted-backdrop.json.gz"
           ],
           "assertion": "The local V5 fixture checks stage layout, responsive navigation and the painted backdrop. Authenticated hosted persistence remains separate."
