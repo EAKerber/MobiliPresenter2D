@@ -1527,3 +1527,62 @@ test('TST-002 access database proof reaches the disposable PostgreSQL gate', () 
   assert.equal(route.jobIf, null);
   assert.equal(route.if, null);
 });
+
+
+test('TST-002 critical bundle assertions resolve to existing sources and executable workflows', () => {
+  const coverage = map.assertionCoverage;
+  assert(coverage.scope && coverage.rows.length > 0);
+  const glob = (file, pattern) => {
+    let expression = '^';
+    for (let i = 0; i < pattern.length; i++) {
+      const c = pattern[i];
+      if (c === '*' && pattern[i + 1] === '*') {
+        if (pattern[i + 2] === '/') { expression += '(?:.*/)?'; i += 2; }
+        else { expression += '.*'; i++; }
+      } else if (c === '*') expression += '[^/]*';
+      else {
+        if ("\\^$+?.()|{}[]".includes(c)) expression += '\\';
+        expression += c;
+      }
+    }
+    return new RegExp(expression + '$').test(file);
+  };
+  const triggers = (event, file) => {
+    if (event.pathIgnores?.some(pattern => glob(file, pattern))) return false;
+    if (!event.paths) return true;
+    let included = false;
+    for (const pattern of event.paths) {
+      const negative = pattern.startsWith('!');
+      if (glob(file, negative ? pattern.slice(1) : pattern)) included = !negative;
+    }
+    return included;
+  };
+  const ids = new Set();
+  const covered = new Set();
+  for (const row of coverage.rows) {
+    assert(!ids.has(row.id), row.id);
+    ids.add(row.id);
+    covered.add(row.bundle);
+    const bundle = map.bundles.find(item => item.id === row.bundle);
+    assert(bundle, row.id);
+    assert.deepEqual(row.contract, bundle.contract, row.id);
+    assert.deepEqual(row.consumer, bundle.consumer, row.id);
+    for (const field of ['risk', 'state', 'fixture', 'owner', 'anchor']) assert(row[field], row.id + ': ' + field);
+    assert(['E1', 'E2', 'E3'].includes(row.evidence) && typeof row.negative === 'boolean', row.id);
+    assert(existsSync(path.join(root, row.owner)), row.id + ': owner');
+    assert(readFileSync(path.join(root, row.source), 'utf8').includes(row.anchor), row.id + ': assertion');
+    assert(bundle.execution.some(e => e.workflow === row.workflow && e.commands.includes(row.command)), row.id + ': bundle');
+    const workflow = definition(readFileSync(path.join(root, row.workflow), 'utf8'), row.workflow, 'current-workflow-blob');
+    assert(workflow.events.some(e => ['pull_request', 'push'].includes(e.name) &&
+      triggers(e, row.source) && triggers(e, row.owner)), row.id + ': source and owner trigger');
+    assert(workflow.commands.some(c => c.command.includes(row.command)), row.id + ': executable command');
+  }
+  for (const [bundleId, file] of Object.entries(coverage.existingCrosswalks)) {
+    covered.add(bundleId);
+    const crosswalk = JSON.parse(readFileSync(path.join(root, file), 'utf8'));
+    assert.equal(crosswalk.workItem, 'TST-002', bundleId);
+    assert(crosswalk.status === 'partial', bundleId);
+  }
+  covered.add('execution-register'); // Operational validation has its own matrix tests.
+  assert.deepEqual([...covered].sort(), map.bundles.map(b => b.id).sort());
+});
