@@ -21,17 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Restore NAV-005 browser trigger coverage for the public projection and Viewer fixture sources.",
+    "scope": "Run the reviewed accessibility regression in the existing public navigation gate.",
     "previousPins": {
-      ".github/workflows/development-public-navigation-semantic.yml": "2ade47da81ce771a77ee8790cd1967b794d8f939",
-      ".github/workflows/development-viewer-nav005-semantic.yml": "53c56aa48aefd3ea294feba30a4da3d80297a7f4"
+      ".github/workflows/development-public-navigation-semantic.yml": "421b090073e39a0eaa0bae6a0776e5d0ae7f8a27"
     },
     "currentPins": {
-      ".github/workflows/development-public-navigation-semantic.yml": "421b090073e39a0eaa0bae6a0776e5d0ae7f8a27",
-      ".github/workflows/development-viewer-nav005-semantic.yml": "8f8f6bf973ecb169b31d515fa664aa23b3fefe61"
+      ".github/workflows/development-public-navigation-semantic.yml": "357f23755c0a77f1bb80e006424b7d38803c511f"
     },
-    "sourceCommit": "481e3f211ce33e0bcd79c9a3050e175c68d80de8",
-    "validation": "Navigation trigger contract rejects five omission mutations; hosted gates remain independent."
+    "sourceCommit": "b1a6d83afe43da82cb31e1c587d07843d20e2033",
+    "validation": "Local Chromium and navigation trigger contracts passed. Exact-head CI remains required."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -503,7 +501,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "421b090073e39a0eaa0bae6a0776e5d0ae7f8a27"
+          "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
         },
         "commandToken": "public-navigation-semantic-browser.mjs"
       },
@@ -550,7 +548,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "421b090073e39a0eaa0bae6a0776e5d0ae7f8a27"
+          "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
         },
         "commandToken": "ui-theme-focus-token-contract.cjs"
       },
@@ -1139,7 +1137,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "421b090073e39a0eaa0bae6a0776e5d0ae7f8a27"
+          "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
         }
       ],
       "state": "partial",
@@ -1232,7 +1230,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "421b090073e39a0eaa0bae6a0776e5d0ae7f8a27"
+          "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
         },
         {
           "path": ".github/workflows/arc03c-static-page-build-gate.yml",
@@ -1375,7 +1373,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "421b090073e39a0eaa0bae6a0776e5d0ae7f8a27"
+          "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
         }
       ],
       "state": "partial",
@@ -1619,7 +1617,7 @@
           "blobSha": "c597124e4b227c4028eef05b623065a8995734db"
         }
       ,
-          {"path": ".github/workflows/development-public-navigation-semantic.yml", "blobSha": "421b090073e39a0eaa0bae6a0776e5d0ae7f8a27"},
+          {"path": ".github/workflows/development-public-navigation-semantic.yml", "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"},
           {"path": ".github/workflows/development-access-dto-boundary.yml", "blobSha": "977de2cd621156fa2156d442ab44075a9e728431"},
           {"path": ".github/workflows/development-viewer-nav005-semantic.yml", "blobSha": "8f8f6bf973ecb169b31d515fa664aa23b3fefe61"},
         {
@@ -1680,7 +1678,7 @@
           ],
           "workflow": {
             "path": ".github/workflows/development-public-navigation-semantic.yml",
-            "blobSha": "421b090073e39a0eaa0bae6a0776e5d0ae7f8a27"
+            "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
           },
           "canonicalDenominator": false
         },
@@ -1889,7 +1887,7 @@
         },
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "421b090073e39a0eaa0bae6a0776e5d0ae7f8a27"
+          "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
         }
       ],
       "state": "partial",
@@ -3670,6 +3668,7 @@
     {"scope":"Align core assertions with shared scene mask ownership and its CSS cache revision.","previousPins":{"app/tools/test-core.js":"bfe77d6b0c6e58d52c0d396744cc8702b74c40c8"},"currentPins":{"app/tools/test-core.js":"961349b076d425051b08ba970b0821e8a9b69862"},"validation":"Core contract passes locally; shared mask geometry remains covered by the scene CSS contract."},
     {"scope":"Preserve Admin keyboard focus across repeated load retries without changing identity or publication boundaries.","previousPins":{"app/admin.html":"b657787b1f60384926ec6d79e5ef84537b922e46","app/admin/admin.js":"1738543c63f145a9cb46172f6e787c5debc36aac","tests/admin-v5-save-browser.cjs":"9e71860d34adfef9a8cb7697ae3ad50a1dfe29d6"},"currentPins":{"app/admin.html":"b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0","app/admin/admin.js":"9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330","tests/admin-v5-save-browser.cjs":"5cc5e20d79980dc6a7322326ab3f44b1c2a197f4"},"sourceCommit":"fbd6cf1caac4c8d0ddde6a13ecb3ce0ce003b507","validation":"Local native V5 browser passed repeated failure and successful retry, along with identity race and publication controls."},
     {"scope":"Align Admin static cache assertion with the retry-focus revision.","previousPins":{"tests/ci/admin-static-copy.test.cjs":"567e10d45e3974f6836c380c7684ec8bdcf12e33"},"currentPins":{"tests/ci/admin-static-copy.test.cjs":"9bd6bb23aca51e000585b50b835b25d58699469c"},"validation":"All five Admin static copy tests pass locally."},
-    {"scope":"Allow valid escaped cache parameters in the Admin bundle contract.","previousPins":{"tests/ui-theme-contract.cjs":"d37a19dab60dbaced92468e200ff4cd52456308d"},"currentPins":{"tests/ui-theme-contract.cjs":"16b15a092a761b6ffc2e339887dc44fd1666caaa"},"validation":"Theme and Admin static copy contracts pass locally."}
+    {"scope":"Allow valid escaped cache parameters in the Admin bundle contract.","previousPins":{"tests/ui-theme-contract.cjs":"d37a19dab60dbaced92468e200ff4cd52456308d"},"currentPins":{"tests/ui-theme-contract.cjs":"16b15a092a761b6ffc2e339887dc44fd1666caaa"},"validation":"Theme and Admin static copy contracts pass locally."},
+    {"scope":"Restore NAV-005 browser trigger coverage for the public projection and Viewer fixture sources.","previousPins":{".github/workflows/development-public-navigation-semantic.yml":"2ade47da81ce771a77ee8790cd1967b794d8f939",".github/workflows/development-viewer-nav005-semantic.yml":"53c56aa48aefd3ea294feba30a4da3d80297a7f4"},"currentPins":{".github/workflows/development-public-navigation-semantic.yml":"421b090073e39a0eaa0bae6a0776e5d0ae7f8a27",".github/workflows/development-viewer-nav005-semantic.yml":"8f8f6bf973ecb169b31d515fa664aa23b3fefe61"},"sourceCommit":"481e3f211ce33e0bcd79c9a3050e175c68d80de8","validation":"Navigation trigger contract rejects five omission mutations; hosted gates remain independent."}
   ]
 }
