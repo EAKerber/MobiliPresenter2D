@@ -76,10 +76,12 @@ publishedReader, publicModules, catalog, priceBook, scene } = globalThis.__publi
     const endpoint = await import("data:text/javascript;base64," + Buffer.from(dependencies + withoutImports).toString("base64"));
     const previewCtx = { deploy: { context: "deploy-preview" }, site: { url: "https://production.fixture.invalid" } };
     const prodCtx = { deploy: { context: "production" }, site: { url: "https://production.fixture.invalid" } };
+    let lastResponseSource = null;
     async function invoke(method, suffix = "", context = previewCtx, version = "") {
       const response = await endpoint.default(new Request("https://preview.fixture.invalid/api/public-modules" + suffix, {
         method, ...(version ? { headers: { "X-Public-Modules-Version": version } } : {})
       }), context);
+      lastResponseSource = response.headers.get("x-public-modules-source");
       assert.equal(response.headers.get("content-type"), "application/json; charset=utf-8");
       assert.equal(response.headers.get("cache-control"), "no-store, max-age=0");
       assert.equal(response.headers.get("x-content-type-options"), "nosniff");
@@ -121,6 +123,21 @@ publishedReader, publicModules, catalog, priceBook, scene } = globalThis.__publi
     assert.equal(preview.reads, 1);
     assert.equal(prod.reads, 1, "preview must not read the production published Blob");
     assert.equal(productionFetches, 1);
+    assert.equal(lastResponseSource, "primary-public-projection");
+
+    // A newer viewer cannot upgrade the primary fallback or authorize prices.
+    const negotiatedFallback = await invoke("GET", "", previewCtx, "0.2");
+    assert.deepEqual(negotiatedFallback, productionResponse);
+    assert.equal(lastResponseSource, "primary-public-projection");
+    assert.equal(negotiatedFallback.body.schemaVersion, publicModules.SCHEMA);
+    assert.equal(JSON.stringify(negotiatedFallback.body).includes("basePriceCents"), false);
+    assert.equal(productionFetches, 2);
+    assert.equal(prod.reads, 1, "version negotiation never opens the primary private store");
+    const opensBeforeInvalidVersion = previewOpens;
+    assert.deepEqual(await invoke("GET", "", previewCtx, "9.9"), {
+      status: 406, body: { error: "unsupported_public_modules_version" }
+    });
+    assert.equal(previewOpens, opensBeforeInvalidVersion, "invalid versions fail before storage");
 
     // Legacy #179/#180 preview-security gap: only public DTO fields may flow
     // through the PRIMARY PUBLIC endpoint, even if that origin returns a bad
@@ -185,6 +202,7 @@ publishedReader, publicModules, catalog, priceBook, scene } = globalThis.__publi
 
     preview.setMock(v5);
     const isolated = await invoke("GET");
+    assert.equal(lastResponseSource, null, "an isolated publication must not be labeled as primary");
     assert.equal(isolated.status, 200);
     assert.deepEqual(isolated.body, productionResponse.body);
     assert.equal(productionFetches, productionFetchesAfterNegativeProbes, "a valid preview publication takes precedence over the public primary projection");
