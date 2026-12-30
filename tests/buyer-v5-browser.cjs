@@ -648,10 +648,14 @@ async function main() {
           "the Admin-authored event turns on its configured Buyer target");
         assert.equal(await target.isDisabled(), true,
           "the Buyer prevents direct edits while the Admin-authored event controls the target");
+        assert.equal(await target.getAttribute("aria-description"),
+          "Controlado por um evento da configuração.", "event-controlled selection exposes its reason to assistive technology");
         await trigger.uncheck();
         assert.equal(await target.isChecked(), false,
           "the inverse event state restores the configured target state");
         assert.equal(await target.isDisabled(), false);
+        assert.equal(await target.getAttribute("aria-description"), null,
+          "the event explanation is removed when direct editing resumes");
         console.log("M2D_BUYER_ADMIN_AUTHORED_STATE_EVENT PASS");
         return {trigger:"move-stone",target:"module-02",enabledAndReversed:true};
       });
