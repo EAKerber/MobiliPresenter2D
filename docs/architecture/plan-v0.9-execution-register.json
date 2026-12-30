@@ -1518,6 +1518,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": ".github/workflows/buyer-configuration-boundary.yml; tests/ci/cp-public-session-contract.test.mjs; tests/ci/local-buyer-config-server-contract.test.mjs",
+          "sha": "fbe1003ef76d91a77e2c4162b990d8804058f8da",
+          "detail": "The existing Buyer gate now explicitly requires all three composed test files before invoking Node, which can silently omit missing paths when other tests exist. The main candidate requires its own source reconciliation; hosted validation remains separate."
+        },
+        {
           "source": "tools/ci/tst-002-access-boundary-crosswalk.json; tests/access-postgres-lifecycle.test.mjs; tests/ci/test-impact-selector.test.mjs",
           "sha": "1f69cb7085779042cc978fc938786c605a8fa69d",
           "detail": "The access crosswalk links Staff HTTP administration, customer denial and revoked-session checks to the existing disposable PostgreSQL runner. The selector checks the exact assertion anchors; hosted Identity and mail are separate."
@@ -2000,6 +2005,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": ".github/workflows/buyer-configuration-boundary.yml; tests/ci/cp-public-session-contract.test.mjs; tests/ci/local-buyer-config-server-contract.test.mjs",
+          "sha": "fbe1003ef76d91a77e2c4162b990d8804058f8da",
+          "detail": "The existing Buyer gate now explicitly requires all three composed test files before invoking Node, which can silently omit missing paths when other tests exist. The main candidate requires its own source reconciliation; hosted validation remains separate."
+        },
         {
           "source": "tools/ci/tst-002-access-boundary-crosswalk.json; tests/access-postgres-lifecycle.test.mjs; tests/ci/test-impact-selector.test.mjs",
           "sha": "1f69cb7085779042cc978fc938786c605a8fa69d",
