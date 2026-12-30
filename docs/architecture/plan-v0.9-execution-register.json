@@ -1523,6 +1523,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/tools/test-public-modules-endpoint.js",
+          "sha": "c61d8c350f07074d92a4b3591914aa4e46b2219a",
+          "detail": "The existing public endpoint harness now exercises a 0.2 request against the primary-public fallback: it must retain the unpriced 0.1 DTO and source header, never open primary private storage, reject unsupported versions before storage, and omit the fallback header for an isolated publication. Local execution passed. Hosted preview #1610 returned primary-public-projection for both requested versions; this is public-source evidence, not a hosted development publication or authenticated proof."
+        },
+        {
           "source": ".github/workflows/buyer-configuration-boundary.yml; tests/ci/cp-public-session-contract.test.mjs; tests/ci/local-buyer-config-server-contract.test.mjs",
           "sha": "fbe1003ef76d91a77e2c4162b990d8804058f8da",
           "detail": "The existing Buyer gate now explicitly requires all three composed test files before invoking Node, which can silently omit missing paths when other tests exist. The main candidate requires its own source reconciliation; hosted validation remains separate."
@@ -2010,6 +2015,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/tools/test-public-modules-endpoint.js; .github/workflows/viewer-base-price-contract-gate.yml; .github/workflows/public-routing-before-clerk.yml",
+          "sha": "c61d8c350f07074d92a4b3591914aa4e46b2219a",
+          "detail": "The existing public endpoint command covers the negotiated preview fallback and source boundary. Both existing main-facing workflow paths watch and execute this harness; no additional workflow or deploy is required. Local harness passed; exact PR checks remain required."
+        },
         {
           "source": ".github/workflows/buyer-configuration-boundary.yml; tests/ci/cp-public-session-contract.test.mjs; tests/ci/local-buyer-config-server-contract.test.mjs",
           "sha": "fbe1003ef76d91a77e2c4162b990d8804058f8da",
