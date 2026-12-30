@@ -5057,13 +5057,14 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "partial",
       "evidence": [
+        {"source":"https://mobilipresenter2d.netlify.app/config/; https://mobilipresenter2d.netlify.app/admin; tests/ui-theme-contract.cjs","sha":"ce158879a60ae9a63fa3bb255c1b77c112d59003","detail":"Production deploy 6b343ba68caa54d63e711bdf was READY on 2026-12-30. Read-only browser DOM checks on the public Configurator and Admin login headers confirmed the light asset loaded at 380x136 intrinsic pixels, rendered at 160x57.26 on the light header; the dark Admin header loaded its matching dark-theme variant. Asset and theme-runtime blobs match main and development. This does not verify the original authenticated screenshot or establish human approval. The older 6b074aaf preview failed to load its light image and is not the current production deploy."},
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1576",
           "sha": "def2ac1e1ba778cda368fb88bf9a0b483bc84f3e",
@@ -5118,7 +5119,7 @@
         },
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52534517651; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52532399695", "sha": "0e7d45e72baac24d0869b007ecd2dd1ce49fcfad", "detail": "Production deploy 6b3323853d72d3a8ffedf6c7 was READY. Public HTTP readback matched main bytes for the theme script, stylesheet and four approved logo assets. Main and development browser gates verified themed images including the Configurator header. The original authenticated screenshot and general visual approval remain unverified. The static contract now checks light/dark pairs and intrinsic dimensions."}
       ],
-      "nextAction": "The shared theme fix is published. Retain contextual slot geometry and obtain any remaining visual approval for the original authenticated capture before closing the full ID."
+      "nextAction": "Shared brand assets and theme behavior are integrated and technically verified. Preserve slot-specific geometry. Original authenticated visual approval remains partial."
     },
     {
       "order": 62,
