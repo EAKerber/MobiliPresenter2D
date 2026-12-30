@@ -293,7 +293,8 @@
         "GET /api/buyer-configuration": "buyer-configuration-endpoint",
         "GET /api/buyer-configuration in Deploy Preview": "buyer-configuration-endpoint",
         "GET /api/buyer-configuration and local V5 reproduction": "buyer-configuration-endpoint",
-        "Admin V5 normal save and configuration publication": "admin-v5-save-publication"
+        "Admin V5 normal save and configuration publication": "admin-v5-save-publication",
+        "Admin and Staff grant management": "admin-staff-grant-management"
       }
     },
     "rows": [
@@ -500,12 +501,36 @@
             "SESSION.REDEEM"
           ]
         ]
+      },
+      {
+        "contract": "DOM-013",
+        "consumer": "admin-staff-grant-management",
+        "effort": 4,
+        "criticality": 3,
+        "assertions": [
+          [
+            "tools/ci/tst-002-access-boundary-crosswalk.json",
+            "GRANTS.ADMIN.STAFF.ROLE"
+          ]
+        ]
+      },
+      {
+        "contract": "MD-006",
+        "consumer": "admin-staff-grant-management",
+        "effort": 4,
+        "criticality": 3,
+        "assertions": [
+          [
+            "tools/ci/tst-002-access-boundary-crosswalk.json",
+            "GRANTS.ADMIN.STAFF.ROLE"
+          ]
+        ]
       }
     ],
     "totals": {
-      "pairs": 11,
-      "effort": 38,
-      "criticality": 32
+      "pairs": 13,
+      "effort": 46,
+      "criticality": 38
     }
   }
 }
