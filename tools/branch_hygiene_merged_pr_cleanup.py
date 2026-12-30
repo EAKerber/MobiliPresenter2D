@@ -50,6 +50,26 @@ def merged_head_identity(event: dict[str, Any], repository: str) -> dict[str, An
             "mergeSha": merge, "controlBranch": control}
 
 
+def delete_with_absence_readback(branch: str, sha: str, inventory: dict[str, str],
+                                 before_delete) -> tuple[dict[str, str], bool]:
+    """Distinguish a raced external deletion from a failed or uncertain push."""
+    try:
+        return delete_exact_ref(branch, sha, inventory, allow_unrelated_drift=True,
+                                before_delete=before_delete), False
+    except subprocess.CalledProcessError as error:
+        command = ["git", "push", f"--force-with-lease=refs/heads/{branch}:{sha}",
+                   "origin", f":refs/heads/{branch}"]
+        if error.cmd != command:
+            raise
+        actual = remote_refs()
+        if branch in actual:
+            raise
+        # Another actor may have removed the proved head between the last
+        # observation and the leased push. Its absence is verified, but this
+        # run must not claim to have performed the deletion.
+        return actual, True
+
+
 def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
     if (os.environ.get(AUTH_ENV) != "1" or
             os.environ.get("GITHUB_EVENT_NAME") != "pull_request_target"):
@@ -178,7 +198,7 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
             run_id or "", trusted, pin,
         )
     try:
-        actual = delete_exact_ref(branch,sha,fresh_inventory,allow_unrelated_drift=True,before_delete=record_intent)
+        actual, already_absent = delete_with_absence_readback(branch,sha,fresh_inventory,record_intent)
     except RuntimeError as error:
         # Only this guard proves that git push was never attempted. Revalidate
         # unrelated drift once within this run; other errors may follow a write.
@@ -204,7 +224,7 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
         verify_control_workflow_dependencies(branch, retry_inventory)
         verify_squash_merge(repository, token, entry, retry["controlSha"], control)
         try:
-            actual = delete_exact_ref(branch, sha, retry_inventory, allow_unrelated_drift=True,before_delete=record_intent)
+            actual, already_absent = delete_with_absence_readback(branch,sha,retry_inventory,record_intent)
         except RuntimeError as retry_error:
             if str(retry_error) == "REF_DRIFT_BEFORE_DELETE:" + branch:
                 return finish("PRESERVED", "INVENTORY_CHANGED_BEFORE_DELETE")
@@ -212,7 +232,7 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
         fresh_inventory = retry_inventory
     # delete_exact_ref already verifies the exact post-delete inventory.
     expected = {name: value for name, value in fresh_inventory.items() if name != branch}
-    receipt.update(deleted=True,readback="PASS",unrelatedRefDrift=actual != expected)
+    receipt.update(deleted=not already_absent,readback="PASS",unrelatedRefDrift=actual != expected)
     try:
         write_pin_marker(
             key, "done", repository, "merged-pr-cleanup", operation_identity,
@@ -224,10 +244,12 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
     except RuntimeError as error:
         # Preserve the verified deletion even when a final marker fails.
         diagnostic = str(error) if re.fullmatch(r"CONSUMPTION_MARKER_CREATE_FAILED:(?:done|applied):(?:authentication|repository_rule|permission|ref_conflict|transport|unknown|conflicting_readback)", str(error)) else "finalization_failed"
-        receipt.update(status="FAIL", result="DELETED_RECEIPT_PENDING", markerFailure=diagnostic)
+        receipt.update(status="FAIL",
+                       result="ABSENT_RECEIPT_PENDING" if already_absent else "DELETED_RECEIPT_PENDING",
+                       markerFailure=diagnostic)
         receipt_path.write_text(json.dumps(receipt, indent=2)+"\n", encoding="utf-8")
         raise
-    return finish("DELETED",remaining=len(actual))
+    return finish("ALREADY_ABSENT" if already_absent else "DELETED",remaining=len(actual))
 
 
 def main() -> int:
