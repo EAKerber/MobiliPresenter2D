@@ -190,6 +190,35 @@ test("temporary access lifecycle against an isolated PostgreSQL database", { ski
   assert.equal(revoked.status, 200);
   assert.deepEqual(await revoked.json(), { ok: true, grantId });
   assert.equal((await grants(request("/api/access/grants", "DELETE", { grantId }))).status, 404);
+  // Staff can administer temporary grants without acquiring Admin privileges.
+  // A customer role cannot list, issue or revoke grants.
+  actor = { id: "synthetic-customer", roles: ["buyer"] };
+  assert.equal((await grants(request("/api/access/grants", "GET"))).status, 403);
+  assert.equal((await grants(request("/api/access/grants", "POST", { email: "staff-buyer@example.test" }))).status, 403);
+  assert.equal((await grants(request("/api/access/grants", "DELETE", { grantId }))).status, 403);
+  actor = { id: "synthetic-staff", app_metadata: { roles: ["staff"] } };
+  const staffCreated = await grants(request("/api/access/grants", "POST", { email: "staff-buyer@example.test" }));
+  assert.equal(staffCreated.status, 201);
+  const staffResult = await staffCreated.json();
+  const staffToken = deliveredToken;
+  assert.equal(JSON.stringify(staffResult).includes(staffToken), false);
+  const staffList = await grants(request("/api/access/grants", "GET"));
+  assert.equal(staffList.status, 200);
+  const listed = (await staffList.json()).grants;
+  assert.ok(listed.some((item) => item.id === staffResult.grantId && item.issued_by_identity_id === "synthetic-staff"));
+  assert.equal(JSON.stringify(listed).includes(staffToken), false);
+  assert.equal(JSON.stringify(listed).includes(tokens.hashOpaqueToken(staffToken)), false);
+  const staffRedeem = await redeemHttp(request("/api/access/redeem", "POST", { token: staffToken }));
+  assert.equal(staffRedeem.status, 200);
+  const staffCookie = staffRedeem.headers.get("set-cookie").split(";")[0];
+  const staffStatus = () => statusHttp(request("/api/access/session/status", "POST", undefined, staffCookie));
+  assert.equal((await (await staffStatus()).json()).authenticated, true);
+  const staffRevoke = await grants(request("/api/access/grants", "DELETE", { grantId: staffResult.grantId }));
+  assert.equal(staffRevoke.status, 200);
+  assert.deepEqual(await (await staffStatus()).json(), { authenticated: false });
+  const staffStored = await owner.query("SELECT revoked_by_identity_id FROM access_control.access_grants WHERE id = $1", [staffResult.grantId]);
+  assert.equal(staffStored.rows[0].revoked_by_identity_id, "synthetic-staff");
+  actor = { id: "synthetic-admin", roles: ["admin"] };
   deliveryFails = true;
   assert.equal((await grants(request("/api/access/grants", "POST", { email: "failure@example.test" }))).status, 502);
   const failed = await owner.query(
