@@ -514,6 +514,7 @@
         handlePending: "Puxador será definido depois.",
         applied: "{label} aplicado ao conjunto.",
         reset: "Recomeçar a configuração? Suas escolhas atuais serão removidas.",
+        loadingConfiguration: "Verificando a configuração publicada…",
         retryConfiguration: "Tentar novamente",
         configurationUnavailable: "Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível."
       }),
