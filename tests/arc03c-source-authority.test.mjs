@@ -151,9 +151,9 @@ test("public copy is catalog-backed and remains static in generated HTML",async(
   const pageCopy=page.output==="app/index.html"
    ? [["/home/hero/eyebrow","Casa em Módulos"],["/home/hero/heading/assemble","Monte."],["/home/hero/heading/choose","Escolha."],["/home/hero/heading/enjoy","Aproveite."],["/home/hero/lead","Móveis inteligentes, pensados para o seu espaço e para o seu orçamento."],["/home/hero/description","Um novo conceito em mobiliário que une projeto, fabricação e instalação em uma solução simples, prática e acessível."],["/home/benefits/miniLabel","Vantagens"],["/actions/exploreEnvironments","Conheça nossos ambientes"],["/home/hero/aboutLink","Saiba mais"],["/video/youtubeLink","Assistir no YouTube ↗"],["/home/hero/artworkAlt","Cozinha planejada com uma mão segurando um celular"],["/home/hero/video/groupLabel","Vídeo de apresentação no celular"],["/home/hero/video/playLabel","Reproduzir o vídeo de apresentação"],["/video/fullscreen/open","Abrir vídeo em tela cheia"],["/video/fullscreen/open","Abrir vídeo em tela cheia"],["/home/benefits/stripLabel","Vantagens Casa em Módulos"],["/home/environments/eyebrow","Você escolhe o que precisa"],["/home/environments/heading","A gente já sabe como fazer."],["/home/environments/carousel/previous","Ambientes anteriores"],["/home/environments/carousel/page","Página do carrossel"],["/home/environments/carousel/next","Próximos ambientes"],["/home/story/eyebrow","Simples do início ao fim"],["/home/story/heading","Do seu espaço ao ambiente pronto."],["/home/story/description","Escolha o ambiente, conheça os módulos e encontre uma solução que acompanha sua rotina."],["/home/story/action","Encontre seu ambiente "],["/brand/logoAlt","Casa em Módulos"],["/footer/tagline","Móveis modulares pensados para a vida real."], ["/home/footer/environmentsLink","Voltar aos ambientes ↑"]]
    : page.output==="app/how-it-works/index.html"
-    ? [["/video/youtubeLink","Assistir no YouTube ↗"],["/video/presentationTitle","Casa em Módulos — apresentação institucional"],...comparisonCopy,["/brand/logoAlt","Casa em Módulos"],["/footer/tagline","Móveis modulares pensados para a vida real."],["/footer/homeLink","Voltar ao início ↑"]]
+    ? [["/video/youtubeLink","Assistir no YouTube ↗"],["/video/presentationTitle","Casa em Módulos — apresentação institucional"],...comparisonCopy,["/brand/logoAlt","Casa em Módulos"],["/footer/tagline","Móveis modulares pensados para a vida real."],["/footer/homeLink","Voltar ao início da página ↑"]]
     : page.output==="app/about/index.html"
-     ? [["/actions/exploreEnvironments","Conheça nossos ambientes"],["/brand/logoAlt","Casa em Módulos"],["/footer/tagline","Móveis modulares pensados para a vida real."],["/footer/homeLink","Voltar ao início ↑"]]
+     ? [["/actions/exploreEnvironments","Conheça nossos ambientes"],["/brand/logoAlt","Casa em Módulos"],["/footer/tagline","Móveis modulares pensados para a vida real."],["/footer/homeLink","Voltar ao início da página ↑"]]
      : [];
   const pageExpected=[...expected,...pageCopy];
   let introLogo=page.output==="app/index.html";
@@ -203,12 +203,12 @@ test("public copy is catalog-backed and remains static in generated HTML",async(
  const howItWorks=r.pages.find(page=>page.output==="app/how-it-works/index.html");
  assert.match(howItWorks.html,/<a class="video-youtube-link" href="https:\/\/www\.youtube\.com\/shorts\/hgcJ1k7lFkE" target="_blank" rel="noopener noreferrer">Assistir no YouTube ↗<\/a>/,
   "the How it works YouTube link keeps its destination and remains usable without JavaScript");
- assert.match(r.pages.find(page=>page.output==="app/about/index.html").html,/<footer class="site-footer">[\s\S]*?<a href="\/">Voltar ao início ↑<\/a><\/footer>/,
-  "About footer remains a static link to the home route without JavaScript");
+ assert.match(r.pages.find(page=>page.output==="app/about/index.html").html,/<footer class="site-footer">[\s\S]*?<a href="#topo">Voltar ao início da página ↑<\/a><\/footer>/,
+  "About footer links to the page top without JavaScript");
  assert.match(r.pages.find(page=>page.output==="app/about/index.html").html,/<a class="about-text-link" href="\/#ambientes">Conheça nossos ambientes<\/a>/,
   "About environments CTA retains its route and remains usable without JavaScript");
- assert.match(howItWorks.html,/<footer class="site-footer">[\s\S]*?<a href="\.\.\/">Voltar ao início ↑<\/a><\/footer>/,
-  "How it works footer preserves its relative home destination without JavaScript");
+ assert.match(howItWorks.html,/<footer class="site-footer">[\s\S]*?<a href="#topo">Voltar ao início da página ↑<\/a><\/footer>/,
+  "How it works footer links to the page top without JavaScript");
  for(const page of r.pages.filter(page=>page.output!=="app/viewer/index.html"))assert.match(page.html,/<footer class="site-footer"[^>]*>[\s\S]*?<span>Móveis modulares pensados para a vida real\.<\/span>/,
   "the shared footer tagline stays static and exact on every primary page");
  for(const page of r.pages)assert.doesNotMatch(page.html,/\{\{copy\.[^{}]+\}\}/,

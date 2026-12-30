@@ -1,0 +1,35 @@
+const http=require("node:http"),fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
+const {chromium}=require("playwright");
+const root=path.resolve("app");
+const mime={".html":"text/html",".css":"text/css",".js":"text/javascript",".svg":"image/svg+xml",".png":"image/png",".webp":"image/webp"};
+const server=http.createServer((req,res)=>{
+  let name=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
+  if(name.endsWith("/"))name+="index.html";
+  const file=path.resolve(root,"."+name);
+  if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return}
+  fs.readFile(file,(err,data)=>{if(err){res.writeHead(404).end();return}res.writeHead(200,{"Content-Type":mime[path.extname(file)]||"application/octet-stream"}).end(data)});
+});
+(async()=>{
+ await new Promise(r=>server.listen(0,"127.0.0.1",r));
+ const base="http://127.0.0.1:"+server.address().port;
+ const browser=await chromium.launch({channel:"chrome",headless:true});
+ try {
+  const page=await browser.newPage();
+  await page.goto(base+"/how-it-works/");
+  const summary=page.locator(".foundation-item summary").first();
+  await summary.focus();
+  assert.equal(await summary.evaluate(e=>getComputedStyle(e.parentElement).outlineStyle),"solid");
+  await summary.press("Enter");assert.equal(await summary.evaluate(e=>e.parentElement.open),true);
+  await page.locator("footer a").click();assert.equal(new URL(page.url()).hash,"#topo");
+  await page.goto(base+"/");
+  assert.notEqual(await page.locator(".intro-splash").evaluate(e=>getComputedStyle(e).display),"none");
+  await page.goto(base+"/about/");await page.locator("header .brand").click();
+  assert.equal(await page.locator(".intro-splash").evaluate(e=>getComputedStyle(e).display),"none");
+  await page.route("**/api/buyer-configuration",r=>r.fulfill({status:503,body:"{}"}));
+  await page.goto(base+"/config/");
+  await page.waitForFunction(()=>document.documentElement.dataset.publishedConfigurationStatus==="invalid");
+  assert.equal(await page.locator(".workspace").isVisible(),false);
+  assert.equal(await page.locator(".published-config-error").isVisible(),true);
+  console.log("Public focus, navigation, intro and fail-closed configuration passed");
+ }finally{await browser.close();server.close()}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1});

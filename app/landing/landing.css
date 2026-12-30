@@ -289,3 +289,5 @@ html[data-theme="light"] .story-section > p:not(.eyebrow) {
   .environment.wave { animation: none; }
   .hero-phone-poster:hover .hero-phone-poster__play { transform: translate(-50%, -50%); }
 }
+
+html.skip-intro .intro-splash { display: none; animation: none; }
