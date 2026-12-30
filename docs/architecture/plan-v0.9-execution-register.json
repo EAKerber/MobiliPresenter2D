@@ -2430,7 +2430,11 @@
           "detail": "A promoção seletiva verificou o gate no SHA exato e publicou a correção. Os 24 cenários locais de fonte ampliada agora também verificam limites dos controles e abertura e fechamento do menu compacto. O recibo de produção é separado dos testes locais e da aprovação assistiva."
         },
         {"source":".github/workflows/development-cp-public-dto-parity.yml; tests/ci/cp-public-dto-parity.test.cjs","sha":"a4f328646e3cf27a7de69073158d653507d6cdac","detail":"Development CP-PUBLIC parity now watches its executed test files and local runtime inputs, including the browser fixture and page compiler. The existing parity suite checks command and recursive local import reachability. Local contract tests passed; exact-head hosted execution remains separate."},
-        {"source":".github/workflows/development-cp-public-dto-parity.yml; tests/ci/cp-public-dto-parity.test.cjs","sha":"bc0bc044edb360b5f641fce2ef6726b7a51eb790","detail":"The development parity gate also watches DOM authority sources read directly by the existing tests, including the Configurator controller and Viewer presentation consumers. The parity regression checks these repository-relative references in addition to imports. Hosted exact-head execution remains separate."}
+        {"source":".github/workflows/development-cp-public-dto-parity.yml; tests/ci/cp-public-dto-parity.test.cjs","sha":"bc0bc044edb360b5f641fce2ef6726b7a51eb790","detail":"The development parity gate also watches DOM authority sources read directly by the existing tests, including the Configurator controller and Viewer presentation consumers. The parity regression checks these repository-relative references in addition to imports. Hosted exact-head execution remains separate."},
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; tests/ui-theme-browser.cjs; .github/workflows/mobile-browser.yml",
+          "detail": "Os dois logos de alta resolução usados pelos cabeçalhos passam a selecionar o gate de navegador dos temas. O contrato existente verifica o mapeamento e a execução em PR e push; 72 testes do seletor passaram localmente com os pins históricos disponíveis. O escopo não encerra a cobertura global de workflows."
+        }
       ],
       "nextAction": "Preservar os gates e revisar os contratos divergentes de main por execução e consumidor. Manter provas hospedadas, de zoom/fonte locais e autenticação separadas."
     },
