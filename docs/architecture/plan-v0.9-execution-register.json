@@ -307,6 +307,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","detail":"Development push now validates the assertion crosswalks with the existing selector suite, including shared-scene-only changes. The regression checks the three crosswalk paths and the push command; matrix pins refresh workflow provenance. No runtime or hosted behavior changes."},
         {
           "source": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json; .github/workflows/buyer-configuration-boundary.yml",
           "sha": "1841eeafd43d50f99fa1bfec67053da35bb5d2a1",
@@ -1522,6 +1523,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","detail":"Development push now validates the assertion crosswalks with the existing selector suite, including shared-scene-only changes. The regression checks the three crosswalk paths and the push command; matrix pins refresh workflow provenance. No runtime or hosted behavior changes."},
         {
           "source": "app/tools/test-public-modules-endpoint.js",
           "sha": "c61d8c350f07074d92a4b3591914aa4e46b2219a",
@@ -2015,6 +2017,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","detail":"Development push now validates the assertion crosswalks with the existing selector suite, including shared-scene-only changes. The regression checks the three crosswalk paths and the push command; matrix pins refresh workflow provenance. No runtime or hosted behavior changes."},
         {
           "source": "app/tools/test-public-modules-endpoint.js; .github/workflows/viewer-base-price-contract-gate.yml; .github/workflows/public-routing-before-clerk.yml",
           "sha": "c61d8c350f07074d92a4b3591914aa4e46b2219a",
@@ -10734,6 +10737,7 @@
       "technicalValidation": "done",
       "approvalPublication": "partial",
       "evidence": [
+        {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","detail":"Development push now validates the assertion crosswalks with the existing selector suite, including shared-scene-only changes. The regression checks the three crosswalk paths and the push command; matrix pins refresh workflow provenance. No runtime or hosted behavior changes."},
         {"source":"Netlify production 6b30775c01b45cc4c2b4731b; Product main #1426; GitHub live refs and public readback","sha":"9c6ee49be4956793c35f4f011bf0c119c022c365","detail":"Main integrated #1426 at 9c6ee49; production READY remains commit 103bae868b22ffc87cd4b93b7ad294d9555cc360, deploy 6b30775c01b45cc4c2b4731b. Git comparison found no differences in app, netlify, scripts, architecture/pages or netlify.toml between these commits. Public home, how-it-works, ui-theme.css and ui-copy.js returned 200 and matched main bytes; public modules returned 0.1 with 7 modules. No protected journey or new deployment is claimed. Open PR readback was empty in both repositories. Remaining ID-specific approvals and hosted validation remain separate."},
         {"source":"https://github.com/EAKerber/MobiliPresenter2D/pull/1374","sha":"240bcd926928ad09af3388736fc998646f79cd12","detail":"Main received only the audited retirement manifest. Run 51998291454 passed and read back three exact deletions; the post-merge cleanup receipt for #1374 also passed. No product runtime was changed or published. The access promotion #1373 remains a draft pending hosted validation; publication is a separate decision."},
         {
