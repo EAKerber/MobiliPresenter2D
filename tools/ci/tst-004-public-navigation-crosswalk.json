@@ -775,7 +775,7 @@
       ".github/workflows/nav005-public-header-browser.yml",
       ".github/workflows/development-public-navigation-semantic.yml"
     ],
-    "scope": "Local Chromium: expanded rounded focus, same-page return to top, cross-page intro suppression and fail-closed configuration loading. Human assistive review remains separate.",
+    "scope": "Local Chromium: expanded rounded focus, same-page return to top, cross-page intro suppression and fail-closed configuration loading before and after the runtime starts. Human assistive review remains separate.",
     "assertions": [
       {
         "id": "reviewed-disclosure-focus",
@@ -806,11 +806,11 @@
       },
       {
         "id": "reviewed-config-loading",
-        "anchor": "assert.equal(await page.locator(\".workspace\").isVisible(),false)",
+        "anchor": "unverified configurator must remain hidden before the runtime starts",
         "contract": "Unvalidated configuration stays hidden",
         "risk": "Configurator flashes unpublished state",
         "consumer": "Configurador",
-        "state": "Published endpoint returns 503",
+        "state": "Runtime paused before initialization, then published endpoint returns 503",
         "negative": true
       }
     ]

@@ -46,8 +46,19 @@ const server=http.createServer((req,res)=>{
   assert.notEqual(await page.locator(".intro-splash").evaluate(e=>getComputedStyle(e).display),"none");
   await page.goto(base+"/about/");await page.locator("header .brand").click();
   assert.equal(await page.locator(".intro-splash").evaluate(e=>getComputedStyle(e).display),"none");
+  // Hold the runtime at the bottom of the document. The workspace must never
+  // paint while the published configuration is still unverified.
+  let releaseRuntime;
+  const runtimeGate=new Promise(resolve=>{releaseRuntime=resolve});
+  await page.route("**/app.js?*",async route=>{await runtimeGate;await route.continue()});
   await page.route("**/api/buyer-configuration",r=>r.fulfill({status:503,body:"{}"}));
-  await page.goto(base+"/config/");
+  try {
+    await page.goto(base+"/config/",{waitUntil:"commit"});
+    await page.locator(".workspace").waitFor({state:"attached"});
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    assert.equal(await page.locator(".workspace").isVisible(),false,
+      "unverified configurator must remain hidden before the runtime starts");
+  } finally { releaseRuntime(); }
   await page.waitForFunction(()=>document.documentElement.dataset.publishedConfigurationStatus==="invalid");
   assert.equal(await page.locator(".workspace").isVisible(),false);
   assert.equal(await page.locator(".published-config-error").isVisible(),true);
