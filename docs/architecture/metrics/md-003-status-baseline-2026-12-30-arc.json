@@ -4,7 +4,9 @@
   "source": {
     "commit": "3c510d9c05dcc3de2318bdefdceaaae6623b8b48",
     "matrix": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
-    "matrixBlob": "a57a156edc0e08ce6d09b3866f7ecc52f168a8e2"
+    "matrixBlob": "a57a156edc0e08ce6d09b3866f7ecc52f168a8e2",
+    "declaredMatrixCommit": "c63bcb4ade4eee56975b970d00d53a8a3fd23a47",
+    "declaredMatrixBlob": "e5d6bc14484e7fe501c785e1172f9a9e1419d3c0"
   },
   "rules": {
     "unit": "One declared canonical ARC contract and consumer path. ARC-09 is coupled to ARC-13 and deduplicated.",

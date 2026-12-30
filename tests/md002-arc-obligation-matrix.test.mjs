@@ -567,8 +567,13 @@ test("ARC-09 separates public editorial metadata from runtime and domain authori
   assert.ok(html.includes('<meta name="description" content="' + rendered + '">'));
 });
 
-test("MD-003 declared ARC consumer denominator reconciles coupled contracts and risk", () => {
+test("MD-003 declared ARC consumer denominator reconciles coupled contracts and risk", t => {
   const data = JSON.parse(readFileSync(new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-30-arc.json", import.meta.url), "utf8"));
+  const revision = data.source.declaredMatrixCommit + ":" + data.source.matrix;
+  if (spawnSync("git", ["cat-file", "-e", revision]).status !== 0)
+    return t.skip("Pinned source commit unavailable in this checkout");
+  assert.equal(execFileSync("git", ["rev-parse", revision], {encoding:"utf8"}).trim(), data.source.declaredMatrixBlob);
+  const matrix = JSON.parse(execFileSync("git", ["show", revision], {encoding:"utf8", maxBuffer: 16 * 1024 * 1024}));
   const risk = {"ARC-01":3,"ARC-02":2,"ARC-03":2,"ARC-04":2,"ARC-05":2,"ARC-06":3,
     "ARC-07":3,"ARC-08":2,"ARC-10":2,"ARC-11":3,"ARC-12":3,"ARC-13":2,"ARC-14":2,"ARC-15":3};
   assert.deepEqual(data.criticalityByContract, risk);

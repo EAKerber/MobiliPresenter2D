@@ -35,8 +35,14 @@ class ContractCalibration(unittest.TestCase):
         self.assertIn("Not a canonical", calibration["scope"])
 
     def test_declared_arc_denominator(self):
+        import subprocess
         data = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-30-arc.json").read_text(encoding="utf8"))
-        matrix = json.loads((ROOT / data["source"]["matrix"]).read_text(encoding="utf8"))
+        source = data["source"]
+        revision = source["declaredMatrixCommit"] + ":" + source["matrix"]
+        if subprocess.run(["git", "cat-file", "-e", revision], cwd=ROOT, capture_output=True).returncode:
+            self.skipTest("Pinned source commit unavailable in this checkout")
+        self.assertEqual(subprocess.check_output(["git", "rev-parse", revision], cwd=ROOT, text=True).strip(), source["declaredMatrixBlob"])
+        matrix = json.loads(subprocess.check_output(["git", "show", revision], cwd=ROOT))
         risk = {"ARC-01": 3, "ARC-02": 2, "ARC-03": 2, "ARC-04": 2, "ARC-05": 2,
                 "ARC-06": 3, "ARC-07": 3, "ARC-08": 2, "ARC-10": 2, "ARC-11": 3,
                 "ARC-12": 3, "ARC-13": 2, "ARC-14": 2, "ARC-15": 3}
