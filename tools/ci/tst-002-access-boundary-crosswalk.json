@@ -193,6 +193,24 @@
     "evidence": {
       "level": "E2",
       "kind": "disposable PostgreSQL lifecycle; hosted proof separate"
+    },
+    "httpRace": {
+      "assertionId": "GRANTS.POSTGRES.HTTP.RACE",
+      "consumer": "HTTP access redemption",
+      "risk": "Concurrent redemption creates multiple sessions or exposes a cookie on a rejected request.",
+      "source": {
+        "file": "tests/access-postgres-lifecycle.test.mjs",
+        "anchors": [
+          "assert.deepEqual(attempts.map((result) => result.status).sort(), [200, 400]);",
+          "assert.equal(rejected.headers.get(\"set-cookie\"), null);",
+          "assert.equal(sessions.rows[0].count, 1, \"concurrent HTTP redemption creates one session\");"
+        ]
+      },
+      "fixture": "Real HTTP handlers and runtime-role disposable PostgreSQL; identity and mail are synthetic.",
+      "evidence": {
+        "level": "E2",
+        "kind": "concurrent HTTP redemption; hosted identity separate"
+      }
     }
   }
 }
