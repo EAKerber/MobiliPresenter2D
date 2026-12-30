@@ -2746,7 +2746,7 @@
         const response = await fetch("/api/buyer-configuration", {
           credentials: "same-origin", cache: "no-store", signal: request.signal
         });
-        retryable = response.status === 429 || response.status >= 500;
+        retryable = response.status === 429 || response.status >= 500 && (response.status !== 503 || (await response.clone().json().catch(() => null))?.error !== "published_configuration_invalid");
         if (!response.ok) {
           if (response.status === 422) throw new TypeError("invalid published configuration returned by the server");
           throw new Error("published configuration unavailable or unauthorized");
