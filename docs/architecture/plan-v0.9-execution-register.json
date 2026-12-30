@@ -1525,6 +1525,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "tools/ci/test-impact-bundles.json; tests/buyer-v5-browser.cjs",
+          "sha": "9c0cd17e8308aa1059ef900502967412c361664f",
+          "detail": "A matriz vincula as asserções reais de status de carregamento, repetição sem envio duplicado e rejeição de publicação inválida ao consumidor Buyer e ao workflow de navegador. O seletor valida os anchors e os caminhos de disparo; a evidência continua local e sintética."
+        },
+        {
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; tests/buyer-v5-browser.cjs",
           "sha": "99e63ea414d22740b453d4a2f831f4f47185dbd5",
           "detail": "O mapa de impacto vincula o catálogo de texto do Configurator e o CSS ao gate de navegador existente. O seletor verifica os casos executáveis de status inicial, tentativa sem duplicação e recuperação de foco. A cobertura permanece limitada a este contrato."
