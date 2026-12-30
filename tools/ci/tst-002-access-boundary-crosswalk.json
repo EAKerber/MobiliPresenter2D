@@ -161,5 +161,38 @@
         "kind": "local boundary test"
       }
     }
-  ]
+  ],
+  "databaseProof": {
+    "assertionId": "GRANTS.POSTGRES.ROLLBACK",
+    "contract": [
+      "MD-006",
+      "TST-002",
+      "TST-004"
+    ],
+    "consumer": "Temporary access grant and session storage",
+    "risk": "Replay, revocation, or direct API-role access bypasses the database boundary.",
+    "state": "Synthetic grant and session in a rolled-back transaction.",
+    "fixture": "Disposable PostgreSQL with temporary API roles; no hosted Identity or mail.",
+    "source": {
+      "file": "tests/sql/md006-access-lifecycle-rollback.sql",
+      "anchors": [
+        "RAISE EXCEPTION 'replay accepted'",
+        "RAISE EXCEPTION 'revocation failed'",
+        "has_table_privilege('anon',c.oid,'SELECT')",
+        "EXCEPTION WHEN SQLSTATE 'ZX001' THEN NULL"
+      ]
+    },
+    "runner": "tests/access-postgres-lifecycle.test.mjs",
+    "job": "access-postgres-lifecycle",
+    "command": "node --test tests/access-postgres-lifecycle.test.mjs",
+    "events": [
+      "pull_request",
+      "push"
+    ],
+    "pathFilter": "tests/sql/md006-access-lifecycle-rollback.sql",
+    "evidence": {
+      "level": "E2",
+      "kind": "disposable PostgreSQL lifecycle; hosted proof separate"
+    }
+  }
 }

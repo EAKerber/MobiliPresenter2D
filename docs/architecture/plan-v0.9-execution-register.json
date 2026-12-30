@@ -1505,6 +1505,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tools/ci/tst-002-access-boundary-crosswalk.json; tests/ci/test-impact-selector.test.mjs","sha":"4ce0327d586e109fb7b0939c50c5391d332e535e","detail":"The access crosswalk now links the rollback-only SQL assertion, disposable PostgreSQL runner and actual workflow job. The targeted selector test passed locally; exact-head CI remains separate. Hosted Identity and mail are not implied."},
         {
           "source": "tools/ci/tst-002-buyer-boundary-crosswalk.json; tests/ci/test-impact-selector.test.mjs; tests/access-buyer-grant-lifecycle.test.mjs",
           "detail": "O vínculo complementar verifica os nomes e as asserções de listagem, emissão e revogação para Admin e Staff no workflow Buyer. O teste sintético confirma a recusa antes de armazenamento e email. Não comprova Identity ou persistência hospedada. Os testes locais passaram."
@@ -1981,6 +1982,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":".github/workflows/development-access-dto-boundary.yml; tests/ci/test-impact-selector.test.mjs","sha":"472fbe921a2177d9681755954197afe85cb2c09c","detail":"The existing workflow reachability test now checks both event path filters, the unconditional PostgreSQL job command, and the SQL proof runner. The targeted local test passed; the full gate remains required."},
         {
           "source": "tests/user-review-accessibility-browser.cjs; tools/ci/tst-004-public-navigation-crosswalk.json; .github/workflows/nav005-public-header-browser.yml; .github/workflows/development-public-navigation-semantic.yml",
           "detail": "O gate de navegação local verifica foco arredondado após expansão, retorno ao topo, entrada da página inicial e carregamento seguro do configurador. O teste Chromium agora pausa o runtime antes da inicialização e confirma, após dois frames, que a área do configurador não aparece enquanto a configuração publicada ainda não foi validada; em seguida verifica o estado de erro após HTTP 503. O teste local passou. A aprovação assistiva humana, a prova hospedada e a execução no SHA da PR permanecem separadas."

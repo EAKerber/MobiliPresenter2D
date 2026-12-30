@@ -1481,3 +1481,28 @@ test('TST-004 asset inputs select the current and historical gates with their re
     entry.command.includes('python3 -m unittest discover -s tools -p test_visual_evidence_receipt.py'));
   assert(receipt && !receipt.if && !receipt.jobIf, 'receipt privacy tests must execute');
 });
+
+test('TST-002 access database proof reaches the disposable PostgreSQL gate', () => {
+  const crosswalk = JSON.parse(readFileSync(path.join(root, 'tools/ci/tst-002-access-boundary-crosswalk.json'), 'utf8'));
+  const proof = crosswalk.databaseProof;
+  assert(proof && proof.assertionId === 'GRANTS.POSTGRES.ROLLBACK');
+  assert(proof.contract.includes('MD-006') && proof.risk && proof.fixture);
+  const sql = readFileSync(path.join(root, proof.source.file), 'utf8');
+  for (const anchor of proof.source.anchors) assert(sql.includes(anchor), anchor);
+  const runner = readFileSync(path.join(root, proof.runner), 'utf8');
+  assert(runner.includes('./sql/md006-access-lifecycle-rollback.sql'));
+  assert(runner.includes('await validation.query(boundary)'));
+  assert(runner.includes('await validation.query("ROLLBACK")'));
+  const bundle = map.bundles.find(candidate => candidate.id === crosswalk.slice);
+  assert(bundle?.execution.some(entry => entry.workflow === crosswalk.execution.workflow && entry.commands.includes(proof.command)));
+  const workflow = definition(readFileSync(path.join(root, crosswalk.execution.workflow), 'utf8'), crosswalk.execution.workflow, 'current-workflow-blob');
+  for (const eventName of proof.events) {
+    const event = workflow.events.find(candidate => candidate.name === eventName);
+    assert(event?.paths.includes(proof.pathFilter), eventName + ' must reach the SQL proof');
+    assert(event.paths.includes(proof.runner), eventName + ' must reach the runner');
+  }
+  const route = workflow.commands.find(candidate => candidate.jobId === proof.job && candidate.command.includes(proof.command));
+  assert(route, 'the PostgreSQL lifecycle command must run in the named job');
+  assert.equal(route.jobIf, null);
+  assert.equal(route.if, null);
+});
