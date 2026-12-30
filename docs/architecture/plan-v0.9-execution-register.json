@@ -885,6 +885,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "tools/ci/tst-002-access-boundary-crosswalk.json; tests/access-postgres-lifecycle.test.mjs; tests/ci/test-impact-selector.test.mjs",
+          "sha": "1f69cb7085779042cc978fc938786c605a8fa69d",
+          "detail": "The disposable PostgreSQL HTTP lifecycle now exercises Staff issuance, listing and revocation, customer denial, token-free responses and session invalidation. Identity and delivery are synthetic; hosted Identity and mail remain unverified."
+        },
         {"source":"tests/access-postgres-lifecycle.test.mjs; .github/workflows/development-access-dto-boundary.yml","sha":"d61d4593405aec9eac598aa8bf8143c1d456f2e6","detail":"The disposable PostgreSQL lifecycle now races two real HTTP redemption handlers through the runtime-role store, checking exactly one successful cookie, one rejection without a cookie, and one persisted session. Synthetic identity and mail remain substituted; hosted Identity and delivery are separate."},
         {"source":"tests/access-postgres-lifecycle.test.mjs; tests/sql/md006-access-lifecycle-rollback.sql; .github/workflows/development-access-dto-boundary.yml","sha":"8bfb55861183b38a213d7f755b2a7fac665b3319","detail":"The existing disposable PostgreSQL lifecycle test now invokes the rollback-only SQL check inside a transaction, with temporary API roles when absent. SQL passed on local PostgreSQL 16 with zero remaining grants; the full Node lifecycle requires its CI database job. Hosted Identity and email remain unverified."},
         {"source":"tests/sql/md006-access-lifecycle-rollback.sql; Supabase current database, 2026-12-30","sha":"7968c68d22f21235bc9d17477181ffa39d5c5bc4","detail":"Authorized synthetic SQL lifecycle passed on the current database with all fixture writes rolled back. Verified RLS and direct-access boundaries, issuance, single redemption, replay rejection, session lookup and revocation. This is owner SQL evidence; hosted Identity, mail delivery, concurrent application redemption and runtime-role execution remain separate."},
@@ -1512,6 +1517,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tools/ci/tst-002-access-boundary-crosswalk.json; tests/access-postgres-lifecycle.test.mjs; tests/ci/test-impact-selector.test.mjs",
+          "sha": "1f69cb7085779042cc978fc938786c605a8fa69d",
+          "detail": "The access crosswalk links Staff HTTP administration, customer denial and revoked-session checks to the existing disposable PostgreSQL runner. The selector checks the exact assertion anchors; hosted Identity and mail are separate."
+        },
         {"source":"tools/ci/tst-002-access-boundary-crosswalk.json; tests/ci/test-impact-selector.test.mjs; https://github.com/EAKerber/MobiliPresenter2/pull/1613","sha":"5e7664790acb7d40fe2b3be88210482445886311","detail":"The existing access crosswalk now links concurrent real HTTP redemption to the disposable PostgreSQL job and its PR/push triggers. PR #1612 passed the exact-head PostgreSQL test without skips (run 52731429517); test-only promotion #1613 passed main gates and was integrated at 7af9735. Hosted Identity and mail remain separate."},
         {"source":"tools/ci/tst-002-access-boundary-crosswalk.json; tests/ci/test-impact-selector.test.mjs","sha":"4ce0327d586e109fb7b0939c50c5391d332e535e","detail":"The access crosswalk now links the rollback-only SQL assertion, disposable PostgreSQL runner and actual workflow job. The targeted selector test passed locally; exact-head CI remains separate. Hosted Identity and mail are not implied."},
         {
@@ -1990,6 +2000,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tools/ci/tst-002-access-boundary-crosswalk.json; tests/access-postgres-lifecycle.test.mjs; tests/ci/test-impact-selector.test.mjs",
+          "sha": "1f69cb7085779042cc978fc938786c605a8fa69d",
+          "detail": "The existing unconditional PostgreSQL workflow executes the Staff lifecycle assertions through its already watched runner. The crosswalk and selector preserve the PR/push reachability checks."
+        },
         {"source":"tools/ci/tst-002-access-boundary-crosswalk.json; tests/ci/test-impact-selector.test.mjs; https://github.com/EAKerber/MobiliPresenter2/pull/1613","sha":"5e7664790acb7d40fe2b3be88210482445886311","detail":"The existing access crosswalk now links concurrent real HTTP redemption to the disposable PostgreSQL job and its PR/push triggers. PR #1612 passed the exact-head PostgreSQL test without skips (run 52731429517); test-only promotion #1613 passed main gates and was integrated at 7af9735. Hosted Identity and mail remain separate."},
         {"source":".github/workflows/development-access-dto-boundary.yml; tests/ci/test-impact-selector.test.mjs","sha":"472fbe921a2177d9681755954197afe85cb2c09c","detail":"The existing workflow reachability test now checks both event path filters, the unconditional PostgreSQL job command, and the SQL proof runner. The targeted local test passed; the full gate remains required."},
         {
