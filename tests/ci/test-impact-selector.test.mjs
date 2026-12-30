@@ -675,6 +675,9 @@ test('public navigation gates watch all directly observed editorial and shared-h
 
 test('theme shell consumer paths select the real local V5 browser gate', () => {
   const bundle = map.bundles.find(entry => entry.id === 'theme-shells');
+  for (const logo of ['app/branding/logo-light-splash-1548.png', 'app/branding/logo-dark-splash-1548.png']) {
+    assert(bundle.paths.includes(logo), logo + ' must select the themed brand browser check');
+  }
   const workflowPath = '.github/workflows/mobile-browser.yml';
   const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
   for (const changedPath of bundle.paths.filter(value => value.startsWith('app/') || value.startsWith('tests/'))) {
