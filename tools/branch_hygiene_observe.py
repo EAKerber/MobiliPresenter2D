@@ -69,7 +69,7 @@ def paginate(repository: str, endpoint: str, token: str) -> list[Any]:
 
 
 def observe(repository: str, control_branch: str, token: str) -> dict[str, Any]:
-    run("git", "fetch", "--prune", "origin", "+refs/heads/*:refs/remotes/origin/*")
+    run("git", "fetch", "--no-tags", "--prune", "origin", "+refs/heads/*:refs/remotes/origin/*")
     branch_api = paginate(repository, "branches", token)
     prs = paginate(repository, "pulls?state=open", token)
 
