@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ContractCalibration(unittest.TestCase):
     def test_independent_contract_consumer_readback(self):
-        baseline = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-27.json").read_text(encoding="utf8"))
+        baseline = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json").read_text(encoding="utf8"))
         calibration = baseline["contractCalibration"]
         matrix = json.loads((ROOT / calibration["matrix"]).read_text(encoding="utf8"))
         expected = {}
@@ -18,6 +18,11 @@ class ContractCalibration(unittest.TestCase):
                     role = "Rendered Viewer price" if entry["id"] == "ARC-11" else "Admin authoring, explicit Save and fresh reload consumer"
                     consumer = next(step["path"] for step in candidate["steps"] if step["role"] == role)
                 expected[candidate["id"]] = (entry["id"], consumer)
+        lifecycle = next(entry for entry in matrix["entries"] if entry["id"] == "ARC-06")
+        selected = {"ARC-06-viewer-scene", "ARC-06-public-header", "ARC-06-private-navigation"}
+        for candidate in lifecycle["lifecycleSlices"]:
+            if candidate["id"] in selected:
+                expected[candidate["id"]] = ("ARC-06", candidate["consumer"]["path"])
         actual = {row["id"]: (row["contract"], row["consumer"]) for row in calibration["rows"]}
         self.assertEqual(len(actual), len(calibration["rows"]))
         self.assertEqual(actual, expected)

@@ -594,6 +594,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"docs/architecture/metrics/md-003-status-baseline-2026-12-30.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs","sha":"0e4a1faf265ebeaca63b1f9881d273a08b0aebde","detail":"Versioned baseline independently checks the canonical 125-objective projection and extends bounded calibration to 22 distinct contract/consumer lifecycle candidates. Relative effort 35 and criticality 42 are planning estimates only; no observed time or completion credit."},
         {"source":"docs/architecture/metrics/md-003-admin-buyer-candidate-manifest-2026-12-02.json; Product development","sha":"5b23b36a14c895eb14865ac7cbf48d7c014727be","detail":"Two independent source-identity checks (Python git rev-parse per path and Node git ls-tree) agreed on all 15 references across the five historical candidate rows. Only 2 pins still match and 13 drifted. This is a mechanical provenance check, not independent semantic acceptance. No canonical units or effort minutes are inferred; hosted positive lifecycle and /config/ remain separate."},
         {
           "source": "app/admin/admin.js",
@@ -729,7 +730,7 @@
       "sha": "d32f35599727f300aa555740c7fa2d96d0a28c26",
       "detail": "Two executable readbacks agree on 19 bounded contract/consumer candidates, effort weight sum 29 and criticality sum 35. Relative planning weights are estimates, not measured time or canonical completion. The 125-objective historical dimensions remain unchanged."
     }],
-      "nextAction": "The baseline now calibrates 19 bounded contract/consumer candidates with explicit relative effort and criticality weights, independently checked in Python and JavaScript. Extend only with accepted consumer criteria; observed effort and global weighted completion remain unknown."
+      "nextAction": "The versioned baseline calibrates 22 bounded contract/consumer candidates, independently checked in Python and JavaScript. Extend only with accepted consumer criteria; observed effort and global weighted completion remain unknown."
     },
     {
       "order": 7,
