@@ -78,6 +78,15 @@ test("development parity watches its executed contracts and their local inputs",
  const patterns=Array.from(workflow.matchAll(/^      - '([^']+)'/gm),m=>m[1]);
  const seeds=workflow.split(/\r?\n/).filter(line=>/\bnode\s/.test(line)).flatMap(line=>Array.from(line.matchAll(/[\w/.-]+\.(?:js|mjs|cjs)\b/g),m=>m[0]));
  seeds.push("scripts/compile-primary-pages.mjs","tests/buyer-v5-browser.cjs","tests/ci/prepare-local-v5-browser.sh","tests/ci/stop-local-v5-browser.sh");
+ // These contracts also read runtime files by repository-relative path.
+ for(const file of ["tests/dom-v5-authority-boundary.test.cjs","tests/dom001-contract-ownership.test.cjs"]){
+  const source=fs.readFileSync(path.join(root,file),"utf8");
+  for(const match of source.matchAll(/["']((?:app|netlify|tests|docs|architecture|scripts)\/[^"']+\.(?:js|mjs|cjs|json))["']/g)){
+   const input=match[1];
+   assert.ok(fs.existsSync(path.join(root,input)),"missing referenced input "+input);
+   assert.ok(patterns.some(p=>p===input||(p.endsWith("/**")&&input.startsWith(p.slice(0,-2)))),"unwatched referenced input "+input);
+  }
+ }
  const seen=new Set(),pending=[...seeds];
  while(pending.length){
   const file=pending.pop(); if(seen.has(file))continue; seen.add(file);
