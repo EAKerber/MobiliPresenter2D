@@ -44,6 +44,7 @@ async function main() {
       for (const [dependency, replacement] of [
         ["data/catalog-data.js", ""],
         ["core/validation.js", ""],
+        ["core/scene-state-signature.js", ""],
         ["data/scene-data.js", "window.CASA_EM_MODULOS_SCENE = {};"]
       ]) {
         const page = await browser.newPage();
@@ -70,6 +71,11 @@ async function main() {
     async function openFixture(name, payload, inspect = null) {
       const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
       const errors = [];
+      let blockedLegacyRequests = 0;
+      await page.route("**/core/fingerprint.js*", route => {
+        blockedLegacyRequests++;
+        return route.abort();
+      });
       page.on("pageerror", (e) => errors.push(e.message));
       await page.route("**/api/buyer-configuration", async (route) => {
         if (route.request().method() !== "GET") return route.continue();
@@ -88,6 +94,7 @@ async function main() {
         }
       }
       if (error) throw error;
+      assert.equal(blockedLegacyRequests, 0, "startup must not depend on the ad-blocked legacy resource name");
       assert.deepEqual(errors, [], name + " should load without JavaScript errors");
       const record = await page.evaluate(() => ({
         schema: window.CASA_NORMALIZED_FLOW?.source?.schemaVersion,

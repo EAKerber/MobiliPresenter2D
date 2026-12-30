@@ -118,7 +118,7 @@
         "app/core/state.js",
         "app/core/visibility.js",
         "app/core/validation.js",
-        "app/core/fingerprint.js",
+        "app/core/scene-state-signature.js",
         "app/core/finishes.js",
         "app/core/scene-geometry.js",
         "app/core/technical-drawings.js",
@@ -212,6 +212,7 @@
     }
   ],
   "generatedBundles": {
+    "app/core/scene-state-signature.js": "app/core/fingerprint.js",
     "app/admin/admin.bundle.js": "app/admin/admin.js",
     "app/access/manage.bundle.js": "app/access/manage.js",
     "app/core/private-navigation.bundle.js": "app/core/private-navigation.js"

@@ -32,6 +32,9 @@ test("CMP-001 pins the analyzed tree and every shell, source and test", () => {
     assert.ok(inventory.sourceBlobs[source], source);
     assert.ok(build.includes(source) && build.includes(bundle), bundle);
   }
+  // The browser-safe alias is also checked in so local static servers work before a build.
+  assert.deepEqual(readFileSync("app/core/scene-state-signature.js"),
+    readFileSync(inventory.generatedBundles["app/core/scene-state-signature.js"]));
 });
 
 test("CMP-001 maps prioritized components to owners, state, routes and tests", () => {

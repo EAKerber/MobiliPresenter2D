@@ -12,6 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const map = JSON.parse(readFileSync(path.join(root, 'tools/ci/test-impact-bundles.json'), 'utf8'));
 const ids = (selection) => selection.selectedBundles.map((bundle) => bundle.id);
 const allBundleIds = map.bundles.map((bundle) => bundle.id);
+const generatedSources = JSON.parse(readFileSync(path.join(root, 'docs/architecture/cmp-001-component-inventory.json'), 'utf8')).generatedBundles;
 
 test('crosswalk changes reach the existing static verification on PRs and integration', () => {
   const workflow = readFileSync(path.join(root, '.github/workflows/development-test-impact-plan.yml'), 'utf8');
@@ -899,7 +900,8 @@ test('flow browser watches the Configurator shell and its loaded scripts and sty
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const url = new URL(match[1].replaceAll('&amp;', '&'), 'https://local.invalid/');
     if (url.origin !== 'https://local.invalid' || !/\.(js|css)$/.test(url.pathname)) continue;
-    const source = ('app' + url.pathname).replace(/\.bundle\.js$/, '.js');
+    const resource = 'app' + url.pathname;
+    const source = generatedSources[resource] || resource.replace(/\.bundle\.js$/, '.js');
     assert(existsSync(path.join(root, source)), 'loaded resource source must exist: ' + source);
     resources.add(source);
   }
@@ -919,7 +921,8 @@ test('Admin and flow browsers watch the Admin resources used by their save contr
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const url = new URL(match[1].replaceAll('&amp;', '&'), 'https://local.invalid/');
     if (url.origin !== 'https://local.invalid' || !/\.(js|css)$/.test(url.pathname)) continue;
-    const source = ('app' + url.pathname).replace(/\.bundle\.js$/, '.js');
+    const resource = 'app' + url.pathname;
+    const source = generatedSources[resource] || resource.replace(/\.bundle\.js$/, '.js');
     assert(existsSync(path.join(root, source)), 'loaded resource source must exist: ' + source);
     resources.add(source);
   }
@@ -974,7 +977,8 @@ test('keyboard browser watches the Configurator shell and loaded resources', () 
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const url = new URL(match[1].replaceAll('&amp;', '&'), 'https://local.invalid/');
     if (url.origin !== 'https://local.invalid' || !/\.(js|css)$/.test(url.pathname)) continue;
-    const source = ('app' + url.pathname).replace(/\.bundle\.js$/, '.js');
+    const resource = 'app' + url.pathname;
+    const source = generatedSources[resource] || resource.replace(/\.bundle\.js$/, '.js');
     assert(existsSync(path.join(root, source)), 'loaded resource source must exist: ' + source);
     resources.add(source);
   }
