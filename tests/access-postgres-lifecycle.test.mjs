@@ -41,6 +41,12 @@ test("temporary access lifecycle against an isolated PostgreSQL database", { ski
   } finally {
     try { await validation.query("ROLLBACK"); } finally { validation.release(); }
   }
+  const leftover = await owner.query(
+    "SELECT count(*)::int AS count FROM access_control.access_grants WHERE issued_by_identity_id = $1",
+    ["md006-synthetic"],
+  );
+  assert.equal(leftover.rows[0].count, 0, "rollback-only proof must leave no synthetic grants");
+
   // Only the test adapter disables TLS for the loopback service.
   pg.Pool = class extends OriginalPool {
     constructor(options) {
