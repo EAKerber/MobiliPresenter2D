@@ -27,6 +27,26 @@ test("temporary access lifecycle against an isolated PostgreSQL database", { ski
   assert.equal(existing.rows[0].schema, null, "test database must be empty");
   const migration = await readFile(new URL("../netlify/access/migrations/20261012202813_temporary_access_v1.sql", import.meta.url), "utf8");
   await owner.query(migration);
+  // The disposable database may lack Supabase's API roles. Create them only
+  // inside a transaction and roll back both roles and synthetic fixture writes.
+  const validation = await owner.connect();
+  try {
+    await validation.query("BEGIN");
+    await validation.query(`DO $roles$ BEGIN
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+    END $roles$;`);
+    const boundary = await readFile(new URL("./sql/md006-access-lifecycle-rollback.sql", import.meta.url), "utf8");
+    await validation.query(boundary);
+  } finally {
+    try { await validation.query("ROLLBACK"); } finally { validation.release(); }
+  }
+  const leftover = await owner.query(
+    "SELECT count(*)::int AS count FROM access_control.access_grants WHERE issued_by_identity_id = $1",
+    ["md006-synthetic"],
+  );
+  assert.equal(leftover.rows[0].count, 0, "rollback-only proof must leave no synthetic grants");
+
   // Only the test adapter disables TLS for the loopback service.
   pg.Pool = class extends OriginalPool {
     constructor(options) {
@@ -144,8 +164,17 @@ test("temporary access lifecycle against an isolated PostgreSQL database", { ski
   const persisted = await owner.query("SELECT token_hash FROM access_control.access_grants WHERE id = $1", [grantId]);
   assert.equal(persisted.rows[0].token_hash, tokens.hashOpaqueToken(deliveredToken));
   assert.equal((await redeemHttp(request("/api/access/redeem", "POST", { token: deliveredToken }, null, "https://other.test"))).status, 403);
-  const response = await redeemHttp(request("/api/access/redeem", "POST", { token: deliveredToken }));
-  assert.equal(response.status, 200);
+  // Two independent HTTP requests race through the actual runtime-role store.
+  const attempts = await Promise.all([0, 1].map(() =>
+    redeemHttp(request("/api/access/redeem", "POST", { token: deliveredToken }))));
+  assert.deepEqual(attempts.map((result) => result.status).sort(), [200, 400]);
+  const response = attempts.find((result) => result.status === 200);
+  const rejected = attempts.find((result) => result.status === 400);
+  assert.equal(rejected.headers.get("set-cookie"), null);
+  const sessions = await owner.query(
+    "SELECT count(*)::int AS count FROM access_control.access_sessions WHERE grant_id = $1", [grantId],
+  );
+  assert.equal(sessions.rows[0].count, 1, "concurrent HTTP redemption creates one session");
   assert.equal(response.headers.get("cache-control"), "no-store, max-age=0");
   const setCookie = response.headers.get("set-cookie");
   for (const flag of ["HttpOnly", "Secure", "SameSite=Lax"]) assert.ok(setCookie.includes(flag));
