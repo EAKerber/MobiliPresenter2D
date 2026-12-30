@@ -127,6 +127,102 @@
         "command": "node tests/admin-hierarchy-browser.cjs /tmp/admin-hierarchy-review"
       },
       {
+    "id": "BUYER.CONFIG.STATUS",
+    "bundle": "buyer-configuration-boundary",
+    "source": "tests/buyer-v5-browser.cjs",
+    "anchor": "await page.waitForFunction(() => window.loadingAnnouncements.includes(\"Verificando a configuração publicada…\"))",
+    "contract": [
+      "DOM-001 Admin-authored object content reaches Buyer projection",
+      "DOM-009 Admin-authored object content is consumed by Buyer",
+      "TST-002 Admin-authored Buyer DTO projection assertion",
+      "DOM-003 published-source states",
+      "DOM-004 V5 save, CAS, and readback",
+      "TST-009 configuration endpoint safety",
+      "DOM-013",
+      "DOM-011 Buyer V5 reproduction",
+      "TST-006 local Buyer fixture lifecycle",
+      "TST-002/TST-004 Buyer carousel target and focus reachability"
+    ],
+    "consumer": [
+      "Admin published configuration",
+      "V5 normal save",
+      "Buyer configuration endpoint",
+      "Buyer module detail carousel"
+    ],
+    "risk": "A delayed published configuration is not announced before the workspace opens.",
+    "state": "Initial pending request with a live status region",
+    "fixture": "Local synthetic Buyer V5 browser fixture with intercepted responses",
+    "evidence": "E3",
+    "negative": false,
+    "owner": "app/app.js",
+    "workflow": ".github/workflows/flow-layout-browser.yml",
+    "command": "node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review"
+  },
+      {
+    "id": "BUYER.CONFIG.RETRY",
+    "bundle": "buyer-configuration-boundary",
+    "source": "tests/buyer-v5-browser.cjs",
+    "anchor": "assert.equal(requests, 2, \"a pending retry cannot be submitted twice\");",
+    "contract": [
+      "DOM-001 Admin-authored object content reaches Buyer projection",
+      "DOM-009 Admin-authored object content is consumed by Buyer",
+      "TST-002 Admin-authored Buyer DTO projection assertion",
+      "DOM-003 published-source states",
+      "DOM-004 V5 save, CAS, and readback",
+      "TST-009 configuration endpoint safety",
+      "DOM-013",
+      "DOM-011 Buyer V5 reproduction",
+      "TST-006 local Buyer fixture lifecycle",
+      "TST-002/TST-004 Buyer carousel target and focus reachability"
+    ],
+    "consumer": [
+      "Admin published configuration",
+      "V5 normal save",
+      "Buyer configuration endpoint",
+      "Buyer module detail carousel"
+    ],
+    "risk": "A pending retry creates duplicate requests or loses its focus.",
+    "state": "Transient failure followed by a pending retry",
+    "fixture": "Local synthetic Buyer V5 browser fixture with intercepted responses",
+    "evidence": "E3",
+    "negative": true,
+    "owner": "app/app.js",
+    "workflow": ".github/workflows/flow-layout-browser.yml",
+    "command": "node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review"
+  },
+      {
+    "id": "BUYER.CONFIG.INVALID",
+    "bundle": "buyer-configuration-boundary",
+    "source": "tests/buyer-v5-browser.cjs",
+    "anchor": "\"invalid publication and denied access cannot be repaired by retrying\"",
+    "contract": [
+      "DOM-001 Admin-authored object content reaches Buyer projection",
+      "DOM-009 Admin-authored object content is consumed by Buyer",
+      "TST-002 Admin-authored Buyer DTO projection assertion",
+      "DOM-003 published-source states",
+      "DOM-004 V5 save, CAS, and readback",
+      "TST-009 configuration endpoint safety",
+      "DOM-013",
+      "DOM-011 Buyer V5 reproduction",
+      "TST-006 local Buyer fixture lifecycle",
+      "TST-002/TST-004 Buyer carousel target and focus reachability"
+    ],
+    "consumer": [
+      "Admin published configuration",
+      "V5 normal save",
+      "Buyer configuration endpoint",
+      "Buyer module detail carousel"
+    ],
+    "risk": "Invalid or denied publications expose a retry or open the workspace.",
+    "state": "Invalid publication and denied access",
+    "fixture": "Local synthetic Buyer V5 browser fixture with intercepted responses",
+    "evidence": "E3",
+    "negative": true,
+    "owner": "app/app.js",
+    "workflow": ".github/workflows/flow-layout-browser.yml",
+    "command": "node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review"
+  },
+      {
         "id": "BUYER.FLOW.V5",
         "bundle": "buyer-configuration-boundary",
         "source": "app/tools/test-published-buyer-projection.js",

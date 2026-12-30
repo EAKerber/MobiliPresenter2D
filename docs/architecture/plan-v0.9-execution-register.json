@@ -891,6 +891,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "tests/access-postgres-lifecycle.test.mjs; tests/sql/md006-access-lifecycle-rollback.sql",
+          "sha": "f35cdaa074818bd6c5ea31970c408d078dfd6464",
+          "detail": "Em 2026-12-30, o teste completo passou sem skips no checkout 52c26c5 usando PostgreSQL 16 local descartável, papel access_runtime e handlers HTTP com identidade e email sintéticos. Houve um único resgate concorrente, revogação e rollback da prova SQL sem concessões residuais. O contêiner foi removido. Identity e entrega hospedadas permanecem sem comprovação."
+        },
         {"source":"tools/ci/tst-002-access-boundary-crosswalk.json; tests/access-buyer-grant-lifecycle.test.mjs; .github/workflows/buyer-configuration-boundary.yml","detail":"The existing Admin/Staff grant-management test is linked to its exact role-policy assertions and executable CI job. It covers list, issue and revoke for authorized roles and denies customer or missing identity before storage or mail. Identity and mail are synthetic; hosted delivery remains unverified."},
         {
           "source": "tools/ci/tst-002-access-boundary-crosswalk.json; tests/access-postgres-lifecycle.test.mjs; tests/ci/test-impact-selector.test.mjs",
@@ -1525,6 +1530,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "tools/ci/test-impact-bundles.json; tests/buyer-v5-browser.cjs",
+          "sha": "9c0cd17e8308aa1059ef900502967412c361664f",
+          "detail": "A matriz vincula as asserções reais de status de carregamento, repetição sem envio duplicado e rejeição de publicação inválida ao consumidor Buyer e ao workflow de navegador. O seletor valida os anchors e os caminhos de disparo; a evidência continua local e sintética."
+        },
+        {
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; tests/buyer-v5-browser.cjs",
           "sha": "99e63ea414d22740b453d4a2f831f4f47185dbd5",
           "detail": "O mapa de impacto vincula o catálogo de texto do Configurator e o CSS ao gate de navegador existente. O seletor verifica os casos executáveis de status inicial, tentativa sem duplicação e recuperação de foco. A cobertura permanece limitada a este contrato."
@@ -2028,6 +2038,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/ci/test-impact-selector.test.mjs; .github/workflows/development-css00-readback.yml",
+          "sha": "cabc4437523240acb762514827a110e6cdab357e",
+          "detail": "CSS-00 agora dispara para a fixture sintética do Buyer e seus imports locais transitivos. A regressão verifica os dois eventos e a execução do navegador; falhou antes da correção e passou depois. A prova é local, sem autenticação ou publicação."
+        },
         {
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; tests/buyer-v5-browser.cjs",
           "sha": "99e63ea414d22740b453d4a2f831f4f47185dbd5",
@@ -4178,6 +4193,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tests/ui-theme-browser.cjs","sha":"5f0ff146eec2c4424a132cb55c2502680aef9fe8","detail":"Chromium local com fixture anônimo verificou nomes acessíveis expostos para botões, links, caixas de seleção e campos em oito páginas e dois tamanhos. Não comprova navegação com tecnologia assistiva humana nem estados autenticados."},
         {
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
           "sha": "1e589fce75f8c134ec01417d141dca7b4d0dd77d",
@@ -5851,6 +5867,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tests/ui-theme-browser.cjs","sha":"5f0ff146eec2c4424a132cb55c2502680aef9fe8","detail":"Chromium local com fixture anônimo verificou nomes acessíveis expostos para botões, links, caixas de seleção e campos em oito páginas e dois tamanhos. Não comprova navegação com tecnologia assistiva humana nem estados autenticados."},
         {
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
           "sha": "1e589fce75f8c134ec01417d141dca7b4d0dd77d",

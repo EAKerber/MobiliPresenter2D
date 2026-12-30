@@ -1606,3 +1606,28 @@ test('TST-002 critical bundle assertions resolve to existing sources and executa
   covered.add('execution-register'); // Operational validation has its own matrix tests.
   assert.deepEqual([...covered].sort(), map.bundles.map(b => b.id).sort());
 });
+
+test('TST-004 CSS readback follows its synthetic Buyer fixture and transitive imports', () => {
+  const workflowPath = '.github/workflows/development-css00-readback.yml';
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  const seen = new Set();
+  function visit(file) {
+    if (seen.has(file)) return;
+    seen.add(file);
+    const source = readFileSync(path.join(root, file), 'utf8');
+    for (const match of source.matchAll(/(?:from\s*|import\s*\(\s*)["'](\.[^"']+\.(?:mjs|js|cjs))["']/g)) {
+      const dependency = path.posix.normalize(path.posix.join(path.posix.dirname(file), match[1]));
+      assert(existsSync(path.join(root, dependency)), dependency);
+      visit(dependency);
+    }
+  }
+  visit('tests/css-03-module-number-browser.cjs');
+  assert(seen.has('tests/ci/local-buyer-config-fixture.mjs'));
+  for (const name of ['pull_request', 'push']) {
+    const event = workflow.events.find(entry => entry.name === name);
+    assert(event, name);
+    for (const file of seen) assert(event.paths?.includes(file), name + ' misses ' + file);
+  }
+  const execution = workflow.commands.find(entry => entry.command.includes('node tests/css-03-module-number-browser.cjs'));
+  assert(execution && !execution.if && !execution.jobIf, 'CSS geometry readback must execute');
+});
