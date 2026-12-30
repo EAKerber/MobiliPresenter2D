@@ -2741,7 +2741,7 @@
       request?.abort();
       request = new AbortController();
       let retryable = true;
-      document.documentElement.dataset.publishedConfigurationStatus = "loading";
+      setPublishedConfigurationLoading();
       try {
         const response = await fetch("/api/buyer-configuration", {
           credentials: "same-origin", cache: "no-store", signal: request.signal
@@ -2776,13 +2776,13 @@
       } catch (error) {
         if (current === generation) failClosedPublishedConfiguration(error, retryable ? refreshPublishedConfiguration : null);
       } finally {
-        if (current === generation) request = null;
+        if (current === generation) { request = null; clearPublishedConfigurationLoading(); }
       }
     }
 
     global.addEventListener("pagehide", (event) => {
       ++generation;
-      request?.abort();
+      cancelPublishedConfigurationRequest(request);
       request = null;
       disposeDetailCarousel();
       if (!event.persisted) return;
@@ -2954,6 +2954,31 @@
       return null;
     }
     return global.setTimeout(finishPage, 180);
+  }
+
+  function setPublishedConfigurationLoading() {
+    document.documentElement.dataset.publishedConfigurationStatus = "loading";
+    showPublishedConfigurationLoading();
+  }
+
+  function cancelPublishedConfigurationRequest(request) {
+    clearPublishedConfigurationLoading();
+    request?.abort();
+  }
+
+  function showPublishedConfigurationLoading() {
+    if (document.querySelector(".published-config-status")) return;
+    const status = document.createElement("p");
+    status.className = "published-config-status";
+    status.setAttribute("role", "status");
+    status.textContent = uiCopy("configurator.feedback.loadingConfiguration", "Verificando a configuração publicada…");
+    const anchor = document.querySelector(".published-config-error") || document.querySelector(".topbar");
+    if (anchor) anchor.after(status);
+    else document.body.prepend(status);
+  }
+
+  function clearPublishedConfigurationLoading() {
+    document.querySelector(".published-config-status")?.remove();
   }
 
 })(window);

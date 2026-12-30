@@ -164,6 +164,46 @@ async function main() {
       assert.equal(await page.locator(".published-config-error [role=alert]").isVisible(), true);
       return true;
     });
+    {
+      const page = await browser.newPage();
+      let releaseInitial, releaseRetry, requests = 0;
+      const initial = new Promise(resolve => { releaseInitial = resolve; });
+      const retryResponse = new Promise(resolve => { releaseRetry = resolve; });
+      await page.route("**/api/buyer-configuration", async route => {
+        requests++;
+        if (requests === 1) {
+          await initial;
+          return route.fulfill({ status: 503, body: "unavailable" });
+        }
+        await retryResponse;
+        return route.fulfill({ status: 503, contentType: "application/json",
+          body: JSON.stringify({ error: "published_configuration_invalid" }) });
+      });
+      await page.goto(targetUrl, { waitUntil: "domcontentloaded" });
+      const status = page.locator(".published-config-status");
+      await status.waitFor();
+      assert.equal(await status.getAttribute("role"), "status");
+      assert.equal(await status.textContent(), "Verificando a configuração publicada…");
+      assert.equal(await page.locator(".workspace").isHidden(), true);
+      releaseInitial();
+      const retry = page.getByRole("button", { name: "Tentar novamente" });
+      await retry.waitFor();
+      assert.equal(await status.count(), 0);
+      await retry.focus();
+      await retry.press("Enter");
+      await status.waitFor();
+      assert.equal(await retry.getAttribute("aria-disabled"), "true");
+      await retry.press("Enter");
+      releaseRetry();
+      const alert = page.locator(".published-config-error [role=alert]");
+      await alert.waitFor();
+      await page.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "invalid");
+      assert.equal(await status.count(), 0);
+      assert.equal(await retry.count(), 0);
+      assert.equal(await alert.evaluate(node => node === document.activeElement), true);
+      assert.equal(requests, 2, "a pending retry cannot be submitted twice");
+      await page.close();
+    }
     for (const failure of [
       { status: 503, error: "published_configuration_invalid" },
       { status: 401, error: "unauthorized" },

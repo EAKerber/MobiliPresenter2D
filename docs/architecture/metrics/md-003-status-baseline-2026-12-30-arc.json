@@ -35,7 +35,7 @@
       "consumer": "app/config/index.html",
       "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
       "declaredPins": {
-        "ARC-01": "1a164ad3ae9164d7cc9acf503021b0777a613b57"
+        "ARC-01": "6060b2098fde95ce08983901642c200c7969bdd3"
       },
       "effort": 1,
       "criticality": 3
@@ -145,7 +145,7 @@
       "consumer": "app/config/index.html",
       "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
       "declaredPins": {
-        "ARC-05": "1a164ad3ae9164d7cc9acf503021b0777a613b57"
+        "ARC-05": "6060b2098fde95ce08983901642c200c7969bdd3"
       },
       "effort": 1,
       "criticality": 2
@@ -215,7 +215,7 @@
       "consumer": "app/config/index.html",
       "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
       "declaredPins": {
-        "ARC-07": "1a164ad3ae9164d7cc9acf503021b0777a613b57"
+        "ARC-07": "6060b2098fde95ce08983901642c200c7969bdd3"
       },
       "effort": 1,
       "criticality": 3
@@ -275,7 +275,7 @@
       "consumer": "app/config/index.html",
       "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
       "declaredPins": {
-        "ARC-08": "1a164ad3ae9164d7cc9acf503021b0777a613b57"
+        "ARC-08": "6060b2098fde95ce08983901642c200c7969bdd3"
       },
       "effort": 1,
       "criticality": 2
@@ -325,7 +325,7 @@
       "consumer": "app/config/index.html",
       "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
       "declaredPins": {
-        "ARC-10": "1a164ad3ae9164d7cc9acf503021b0777a613b57"
+        "ARC-10": "6060b2098fde95ce08983901642c200c7969bdd3"
       },
       "effort": 1,
       "criticality": 2
@@ -375,7 +375,7 @@
       "consumer": "app/config/index.html",
       "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
       "declaredPins": {
-        "ARC-11": "1a164ad3ae9164d7cc9acf503021b0777a613b57"
+        "ARC-11": "6060b2098fde95ce08983901642c200c7969bdd3"
       },
       "effort": 4,
       "criticality": 3
@@ -435,7 +435,7 @@
       "consumer": "app/config/index.html",
       "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
       "declaredPins": {
-        "ARC-12": "1a164ad3ae9164d7cc9acf503021b0777a613b57"
+        "ARC-12": "6060b2098fde95ce08983901642c200c7969bdd3"
       },
       "effort": 4,
       "criticality": 3
@@ -476,7 +476,7 @@
       "consumer": "app/app.js",
       "consumerBlob": "df200ee0a2d9fe4047e6072bd2a052684e593143",
       "declaredPins": {
-        "ARC-13": "9eeb95cac9eb4f46fd3dc6aa23c80b19ef4864a2"
+        "ARC-13": "c88156c1d4b2a5f450ddbe74412c20fda1cd3105"
       },
       "effort": 2,
       "criticality": 2
@@ -486,8 +486,8 @@
       "consumer": "app/config/index.html",
       "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
       "declaredPins": {
-        "ARC-09": "1a164ad3ae9164d7cc9acf503021b0777a613b57",
-        "ARC-13": "1a164ad3ae9164d7cc9acf503021b0777a613b57"
+        "ARC-09": "6060b2098fde95ce08983901642c200c7969bdd3",
+        "ARC-13": "6060b2098fde95ce08983901642c200c7969bdd3"
       },
       "effort": 1,
       "criticality": 2
@@ -550,7 +550,7 @@
       "consumer": "app/styles.css",
       "consumerBlob": "e71644f7631f7bcd2e70175ebdf3ff80255134c4",
       "declaredPins": {
-        "ARC-14": "e71644f7631f7bcd2e70175ebdf3ff80255134c4"
+        "ARC-14": "64859c6a97bbddaca688dbcb420476d4096782ee"
       },
       "effort": 2,
       "criticality": 2
@@ -590,7 +590,7 @@
       "consumer": "app/core/ui-copy.js",
       "consumerBlob": "0d8dda95fe4b3d9dcd5e1b1337826bf61af8bf54",
       "declaredPins": {
-        "ARC-15": "0d8dda95fe4b3d9dcd5e1b1337826bf61af8bf54"
+        "ARC-15": "faebd7be4a5c946d51f296cc9411467efaeffe41"
       },
       "effort": 2,
       "criticality": 3
@@ -627,11 +627,11 @@
     "canonicalPairs": 58,
     "effort": 98,
     "criticality": 140,
-    "driftedPairs": 9,
+    "driftedPairs": 11,
     "unresolvedScopes": 1
   },
   "declaredPinRefresh": {
-    "scope": "Current MD-002 declared pins; immutable source commit and consumerBlob remain the historical comparison baseline.",
-    "reason": "Configurator retry correction and cache revision."
+    "scope": "Current MD-002 declared pins; immutable source commit and consumerBlob remain historical comparison baseline.",
+    "reason": "Configurator loading and recovery feedback."
   }
 }

@@ -4168,6 +4168,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/app.js; app/styles.css; app/core/ui-copy.js; tests/buyer-v5-browser.cjs",
+          "sha": "b889b3a9082c3816cd5a7568869173d8c6997f87",
+          "detail": "Recorte local: carregamento inicial e nova tentativa exibem status acessível, impedem envio duplicado e devolvem foco ao alerta em falha definitiva. Chromium com configuração sintética passou. SHA é o blob do teste; revisão assistiva humana e publicação permanecem independentes."
+        },
         {"source":"app/app.js; app/config/index.html; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json","sha":"9eeb95cac9eb4f46fd3dc6aa23c80b19ef4864a2","detail":"The Configurator keeps the workspace closed for an explicitly invalid published configuration and does not offer a retry for that response or denied access. Transient 503 and network failures retain recovery. The existing browser suite covers these distinct outcomes; generated text identities and reviewed copy remain unchanged. Hosted and human review remain separate."},
         {"source":"app/admin/admin.css; tests/admin-v5-save-browser.cjs; .github/workflows/admin-hierarchy-browser.yml","detail":"Admin disabled controls now show unavailability, while the active login/retry and publication controls indicate waiting. The existing Chromium V5 fixture checks the publication cursor and a disabled boundary control during a held readback. Role, validation and persistence behavior are unchanged. This is contextual browser evidence, not human assistive approval."},
         {
@@ -5831,6 +5836,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/app.js; app/styles.css; app/core/ui-copy.js; tests/buyer-v5-browser.cjs",
+          "sha": "b889b3a9082c3816cd5a7568869173d8c6997f87",
+          "detail": "Recorte local: carregamento inicial e nova tentativa exibem status acessível, impedem envio duplicado e devolvem foco ao alerta em falha definitiva. Chromium com configuração sintética passou. SHA é o blob do teste; revisão assistiva humana e publicação permanecem independentes."
+        },
         {"source":"app/app.js; app/config/index.html; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json","sha":"9eeb95cac9eb4f46fd3dc6aa23c80b19ef4864a2","detail":"The Configurator keeps the workspace closed for an explicitly invalid published configuration and does not offer a retry for that response or denied access. Transient 503 and network failures retain recovery. The existing browser suite covers these distinct outcomes; generated text identities and reviewed copy remain unchanged. Hosted and human review remain separate."},
         {"source":"app/admin/admin.css; tests/admin-v5-save-browser.cjs; .github/workflows/admin-hierarchy-browser.yml","detail":"Admin disabled controls now show unavailability, while the active login/retry and publication controls indicate waiting. The existing Chromium V5 fixture checks the publication cursor and a disabled boundary control during a held readback. Role, validation and persistence behavior are unchanged. This is contextual browser evidence, not human assistive approval."},
         {
