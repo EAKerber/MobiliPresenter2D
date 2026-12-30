@@ -74,5 +74,41 @@
     "CSS01": "partial; current register still requires classification and composition checks",
     "AR2_03": "no current completion receipt located; keep unknown"
   },
-  "nextAction": "Complete CSS-01 consumer/literal classification and verify AR2-03. Then repeat candidate selection across all relevant active sheets and states; require two real consumers of one semantic role, an approved/equivalent decision, predictable cascade, measurable maintenance benefit, and a small rollback before implementing."
+  "nextAction": "Complete CSS-01 consumer/literal classification and verify AR2-03. Then repeat candidate selection across all relevant active sheets and states; require two real consumers of one semantic role, an approved/equivalent decision, predictable cascade, measurable maintenance benefit, and a small rollback before implementing.",
+  "currentSelection": {
+    "scope": "Reuse the existing authorized light-only long-copy family; no new global token or visual change.",
+    "token": "--ds-vis002c-long-copy-light",
+    "role": "VIS-002.approvedPalette.colors.textPrimary.light",
+    "product": {
+      "development": "92f970aad037308845d35b69c114a4713dae1182",
+      "main": "22013569e390292bd6b3d656df8527ee4d8a7d9e",
+      "pinBlob": "8700676194da52d0cab8e1f619b0474d091e02bd"
+    },
+    "designSystem": {
+      "contractPR": 157,
+      "contractCommit": "7a2e1f36a571248e0b68778acce10e38fe4d760b",
+      "pinnedSource": "2f11ecf8948c779706a0ce0795e088d29633fb7e",
+      "pinnedArtifact": "9e7f243039a717d02f897d7320a4c383856f8fa0"
+    },
+    "consumers": [
+      {
+        "path": "app/landing/landing.css",
+        "route": "/",
+        "blobAtBothRefs": "eb84c7513b20e1a91acba427ac52bfa8f149bfdc"
+      },
+      {
+        "path": "app/about/about.css",
+        "route": "/about/",
+        "blobAtBothRefs": "13a037a4ae7aebea3ac7f47210d3a6ff0bbf6843"
+      },
+      {
+        "path": "app/how-it-works/how-it-works.css",
+        "route": "/how-it-works/",
+        "blobAtBothRefs": "5f7d58dcc24d2c474c1459803c230f51d8d6845c"
+      }
+    ],
+    "verification": "scripts/verify-vis002c-product-pin-v03.mjs; tests/ci/vis002-context-pin.test.mjs; existing scoped raster gate",
+    "rollback": "Remove the scoped import and consumer references, restore verified local values; v0.2 covers eight of ten contexts. Preserve dark theme and other roles.",
+    "rejected": "No additional alias for existing public/theme variables, reference palette, or component-scoped module numbers."
+  }
 }
