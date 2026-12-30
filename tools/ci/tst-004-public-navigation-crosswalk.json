@@ -775,6 +775,44 @@
       ".github/workflows/nav005-public-header-browser.yml",
       ".github/workflows/development-public-navigation-semantic.yml"
     ],
-    "scope": "Local Chromium: expanded rounded focus, same-page return to top, cross-page intro suppression and fail-closed configuration loading. Human assistive review remains separate."
+    "scope": "Local Chromium: expanded rounded focus, same-page return to top, cross-page intro suppression and fail-closed configuration loading. Human assistive review remains separate.",
+    "assertions": [
+      {
+        "id": "reviewed-disclosure-focus",
+        "anchor": "assert.equal(expanded.outline,\"solid\")",
+        "contract": "Keyboard focus follows the entire expanded disclosure",
+        "risk": "The outline stays on the summary or disappears",
+        "consumer": "Como funciona disclosures",
+        "state": "Expanded, 320 and 1366 px",
+        "negative": true
+      },
+      {
+        "id": "reviewed-rounded-focus",
+        "anchor": "assert.ok(expanded.radius>0",
+        "contract": "Focus follows rounded card corners",
+        "risk": "Rectangular outline escapes rounded card",
+        "consumer": "Como funciona disclosures",
+        "state": "Expanded, 320 and 1366 px",
+        "negative": true
+      },
+      {
+        "id": "reviewed-page-top",
+        "anchor": "await page.waitForFunction(()=>window.scrollY<3)",
+        "contract": "Return link scrolls to the current page top",
+        "risk": "Link navigates away or fails to scroll",
+        "consumer": "Sobre and Como funciona",
+        "state": "Scrolled footer",
+        "negative": true
+      },
+      {
+        "id": "reviewed-config-loading",
+        "anchor": "assert.equal(await page.locator(\".workspace\").isVisible(),false)",
+        "contract": "Unvalidated configuration stays hidden",
+        "risk": "Configurator flashes unpublished state",
+        "consumer": "Configurador",
+        "state": "Published endpoint returns 503",
+        "negative": true
+      }
+    ]
   }
 }

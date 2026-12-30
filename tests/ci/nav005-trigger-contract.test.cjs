@@ -78,3 +78,21 @@ test("reviewed accessibility regression runs in both local navigation gates", ()
     assert.ok(source.includes("'tests/user-review-accessibility-browser.cjs'"));
   }
 });
+
+test("reviewed accessibility assertions resolve to the local browser source", () => {
+  const crosswalk = JSON.parse(fs.readFileSync(path.join(root, "tools/ci/tst-004-public-navigation-crosswalk.json"), "utf8"));
+  const regression = crosswalk.accessibilityRegression;
+  const source = fs.readFileSync(path.join(root, regression.test), "utf8");
+  const ids = new Set();
+  for (const assertion of regression.assertions) {
+    assert.ok(!ids.has(assertion.id)); ids.add(assertion.id);
+    for (const field of ["contract", "risk", "consumer", "state"]) assert.ok(assertion[field]);
+    assert.equal(typeof assertion.negative, "boolean");
+    assert.ok(source.includes(assertion.anchor), assertion.id);
+  }
+  assert.equal(ids.size, 4);
+  for (const workflowPath of regression.workflows) {
+    const source = fs.readFileSync(path.join(root, workflowPath), "utf8");
+    assert.ok(source.includes(regression.command));
+  }
+});
