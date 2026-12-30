@@ -10,6 +10,7 @@ on:
       - 'tools/ci/test-impact-bundles.json'
       - 'tools/ci/tst-002-access-boundary-crosswalk.json'
       - 'tools/ci/tst-002-v5-save-crosswalk.json'
+      - 'tools/ci/tst-002-shared-scene-crosswalk.json'
       - 'tests/ci/workflow-inventory.test.mjs'
       - 'tests/ci/test-impact-selector.test.mjs'
       - 'tests/ci/browser-setup-contract.test.cjs'
@@ -96,6 +97,9 @@ jobs:
           node-version: '22'
       - name: Validate MD-002 ARC evidence matrix
         run: node --test tests/md002-arc-obligation-matrix.test.mjs tests/css01-uncertainty-classification.test.mjs tests/cmp001-component-inventory.test.mjs
+      - name: Validate impact selector and assertion crosswalks after integration
+        if: github.event_name == 'push'
+        run: node --test tests/ci/test-impact-selector.test.mjs
       - name: Independently audit bounded contract calibration
         run: python3 -B tests/test_md003_contract_calibration.py
       - name: Capture exact inventory refs and open PRs

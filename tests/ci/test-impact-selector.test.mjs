@@ -1230,6 +1230,21 @@ test('TST-002 V5 save assertions resolve to the reachable conditional-write gate
 });
 
 
+test('TST-002 crosswalk-only changes reach selector validation on development pushes', () => {
+  const workflowPath = '.github/workflows/development-test-impact-plan.yml';
+  const source = readFileSync(path.join(root, workflowPath), 'utf8');
+  const workflow = definition(source, workflowPath, 'current-workflow-blob');
+  const push = workflow.events.find(event => event.name === 'push');
+  assert(push?.branches.includes('development'));
+  for (const file of [
+    'tools/ci/tst-002-access-boundary-crosswalk.json',
+    'tools/ci/tst-002-v5-save-crosswalk.json',
+    'tools/ci/tst-002-shared-scene-crosswalk.json',
+    'tests/ci/test-impact-selector.test.mjs'
+  ]) assert(push.paths.includes(file), file);
+  assert(source.includes("if: github.event_name == 'push'\n        run: node --test tests/ci/test-impact-selector.test.mjs"));
+});
+
 test('TST-002 shared scene assertions reach the actual Viewer contract workflow', () => {
   const crosswalk = JSON.parse(readFileSync(path.join(root, 'tools/ci/tst-002-shared-scene-crosswalk.json'), 'utf8'));
   assert.equal(crosswalk.workItem, 'TST-002');
