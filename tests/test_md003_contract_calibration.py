@@ -88,5 +88,44 @@ class ContractCalibration(unittest.TestCase):
             self.assertEqual(blobs[row["consumer"]], row["consumerBlob"])
 
 
+    def test_registered_dimensions_independent_readback(self):
+        import hashlib
+        from collections import Counter
+
+        baseline = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json").read_text(encoding="utf8"))
+        fields = baseline["fields"]
+        rows = baseline["rows"]
+        self.assertEqual(fields, ["id", "priority", "reconciliation", "local", "development",
+                                  "main", "technicalValidation", "approvalPublication"])
+        self.assertEqual(len(rows), 125)
+        self.assertEqual(len({row[0] for row in rows}), 125)
+        self.assertTrue(all(len(row) == len(fields) for row in rows))
+        encoded = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode("utf8")
+        self.assertEqual(hashlib.sha256(encoded).hexdigest(), baseline["projectionSha256"])
+        self.assertEqual(dict(Counter(row[1] for row in rows)), baseline["priorityCounts"])
+        for index, field in enumerate(fields[2:], start=2):
+            counts = Counter(row[index] for row in rows)
+            dimension = baseline["dimensions"][field]
+            self.assertEqual(dict(counts), dimension["counts"], field)
+            self.assertEqual(counts["done"], dimension["done"], field)
+            self.assertEqual(len(rows) - counts["not_applicable"], dimension["applicable"], field)
+            self.assertEqual(counts["unknown"], dimension["unknown"], field)
+        self.assertIn("not measured", baseline["rules"]["effort"])
+
+    def test_registered_dimensions_match_pinned_source(self):
+        import subprocess
+
+        baseline = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json").read_text(encoding="utf8"))
+        source = baseline["source"]
+        revision = source["commit"] + ":" + source["path"]
+        probe = subprocess.run(["git", "cat-file", "-e", revision], cwd=ROOT, capture_output=True)
+        if probe.returncode:
+            self.skipTest("Pinned register commit unavailable in this checkout")
+        blob = subprocess.check_output(["git", "rev-parse", revision], cwd=ROOT, text=True).strip()
+        self.assertEqual(blob, source["blob"])
+        register = json.loads(subprocess.check_output(["git", "show", revision], cwd=ROOT))
+        entries = sorted(register["entries"], key=lambda entry: entry["id"])
+        self.assertEqual([[entry[field] for field in baseline["fields"]] for entry in entries], baseline["rows"])
+
 if __name__ == "__main__":
     unittest.main()
