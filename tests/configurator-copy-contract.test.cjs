@@ -80,7 +80,7 @@ test("configurator brand images are decorative beside the accessible heading", (
   const logos = [...html.matchAll(/<img class="brand__logo [^"]+"[^>]*>/g)].map(match => match[0]);
   assert.equal(logos.length, 2);
   assert.ok(logos.every(logo => /alt=""/.test(logo)));
-  assert.match(html, /<h1 class="visually-hidden">Casa em Módulos<\/h1>/);
+  assert.ok(html.includes('<h1 class="visually-hidden" data-config-copy="configurator.shell.pageName">'));
 });
 
 test("configurator helper flows preserve interface, commercial and accessible owners", () => {
