@@ -1,10 +1,92 @@
 {
-  "privateLogoutStatusRefresh": {"path":"app/core/private-navigation.js","previous":{"gitBlob":"6651c48cb57254661885f5f2b9f24b6d139db4e3","sha256":"3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21"},"current":{"gitBlob":"bea3073098009a36f584a73dc75bd3c8ae5c723e","sha256":"8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7"},"scope":"Account-change logout status priority reset only; reviewed text, owners and routes unchanged."},
-  "pricingDraftPreservationRefresh": {"scope":"Blocking Admin feedback changes announcement priority only. Exact reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"769acdc7f8f969657c20943d3cd2813b33fa5344","sha256":"4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"},"current":{"gitBlob":"26690d4fadc9ee3084d7cb36fd122e3dcaa396ac","sha256":"3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"}},
-  "pricingPublicationFocusRefresh": {"scope":"Invalid price publication returns to the visible pricing panel and focuses the field. Reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"f901c08d3187380b4bbe36f477cceeee05e04e7f","sha256":"05aa2678b111103a37885fe7ecad95406b59ce0fcd0d03cf8fda5057e2bf1575"},"current":{"gitBlob":"769acdc7f8f969657c20943d3cd2813b33fa5344","sha256":"4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"}},
-  "publicationFeedbackPriorityRefresh": {"scope":"Blocking Admin feedback changes announcement priority only. Exact reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"8e5eacfa6f789e058c5c20f29ba786387a983b49","sha256":"f80c0a454f20cb4f08ff5a93c4c3bc653658299c643b2949ca80f2aa4a9ffb04"},"current":{"gitBlob":"f901c08d3187380b4bbe36f477cceeee05e04e7f","sha256":"05aa2678b111103a37885fe7ecad95406b59ce0fcd0d03cf8fda5057e2bf1575"}},
-  "legacyPublicationSourceRefresh": {"scope":"Legacy publication readback adds no UI text. Exact generated occurrence fields and reviewed dispositions remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","sha256":"0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"},"current":{"gitBlob":"8e5eacfa6f789e058c5c20f29ba786387a983b49","sha256":"f80c0a454f20cb4f08ff5a93c4c3bc653658299c643b2949ca80f2aa4a9ffb04"}},
-  "pagerSourceRefreshHistory": {"scope":"Admin pager focus and live status; cache query only in HTML. Unchanged occurrences mapped by exact source line, column, sink and expression; three pager text sites reviewed for equivalent purpose.","selectedCount":28,"sources":[{"path":"app/admin/admin.js","previous":{"gitBlob":"cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58","sha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf"},"current":{"gitBlob":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","sha256":"0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"}},{"path":"app/admin.html","previous":{"gitBlob":"d4f8bf90292ed69f384a6a23a34b4419147489c5","sha256":"b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1"},"current":{"gitBlob":"2d5b5dbaa5419111e7a7f09b12eeedcb49b7eb99","sha256":"e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b"}}]},
+  "privateLogoutStatusRefresh": {
+    "path": "app/core/private-navigation.js",
+    "previous": {
+      "gitBlob": "6651c48cb57254661885f5f2b9f24b6d139db4e3",
+      "sha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21"
+    },
+    "current": {
+      "gitBlob": "bea3073098009a36f584a73dc75bd3c8ae5c723e",
+      "sha256": "8ab6dcb7a89a0e1e83f13fc0e8690bbfb53a03627ceb63b1fa8e5405c86fd8e7"
+    },
+    "scope": "Account-change logout status priority reset only; reviewed text, owners and routes unchanged."
+  },
+  "pricingDraftPreservationRefresh": {
+    "scope": "Blocking Admin feedback changes announcement priority only. Exact reviewed UI occurrences remain unchanged apart from source hash.",
+    "path": "app/admin/admin.js",
+    "previous": {
+      "gitBlob": "769acdc7f8f969657c20943d3cd2813b33fa5344",
+      "sha256": "4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"
+    },
+    "current": {
+      "gitBlob": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+      "sha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"
+    }
+  },
+  "pricingPublicationFocusRefresh": {
+    "scope": "Invalid price publication returns to the visible pricing panel and focuses the field. Reviewed UI occurrences remain unchanged apart from source hash.",
+    "path": "app/admin/admin.js",
+    "previous": {
+      "gitBlob": "f901c08d3187380b4bbe36f477cceeee05e04e7f",
+      "sha256": "05aa2678b111103a37885fe7ecad95406b59ce0fcd0d03cf8fda5057e2bf1575"
+    },
+    "current": {
+      "gitBlob": "769acdc7f8f969657c20943d3cd2813b33fa5344",
+      "sha256": "4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"
+    }
+  },
+  "publicationFeedbackPriorityRefresh": {
+    "scope": "Blocking Admin feedback changes announcement priority only. Exact reviewed UI occurrences remain unchanged apart from source hash.",
+    "path": "app/admin/admin.js",
+    "previous": {
+      "gitBlob": "8e5eacfa6f789e058c5c20f29ba786387a983b49",
+      "sha256": "f80c0a454f20cb4f08ff5a93c4c3bc653658299c643b2949ca80f2aa4a9ffb04"
+    },
+    "current": {
+      "gitBlob": "f901c08d3187380b4bbe36f477cceeee05e04e7f",
+      "sha256": "05aa2678b111103a37885fe7ecad95406b59ce0fcd0d03cf8fda5057e2bf1575"
+    }
+  },
+  "legacyPublicationSourceRefresh": {
+    "scope": "Legacy publication readback adds no UI text. Exact generated occurrence fields and reviewed dispositions remain unchanged apart from source hash.",
+    "path": "app/admin/admin.js",
+    "previous": {
+      "gitBlob": "353c829891fe0dd2a888e33ceebc7ac30a257d1d",
+      "sha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"
+    },
+    "current": {
+      "gitBlob": "8e5eacfa6f789e058c5c20f29ba786387a983b49",
+      "sha256": "f80c0a454f20cb4f08ff5a93c4c3bc653658299c643b2949ca80f2aa4a9ffb04"
+    }
+  },
+  "pagerSourceRefreshHistory": {
+    "scope": "Admin pager focus and live status; cache query only in HTML. Unchanged occurrences mapped by exact source line, column, sink and expression; three pager text sites reviewed for equivalent purpose.",
+    "selectedCount": 28,
+    "sources": [
+      {
+        "path": "app/admin/admin.js",
+        "previous": {
+          "gitBlob": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58",
+          "sha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf"
+        },
+        "current": {
+          "gitBlob": "353c829891fe0dd2a888e33ceebc7ac30a257d1d",
+          "sha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"
+        }
+      },
+      {
+        "path": "app/admin.html",
+        "previous": {
+          "gitBlob": "d4f8bf90292ed69f384a6a23a34b4419147489c5",
+          "sha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1"
+        },
+        "current": {
+          "gitBlob": "2d5b5dbaa5419111e7a7f09b12eeedcb49b7eb99",
+          "sha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b"
+        }
+      }
+    ]
+  },
   "schema": "ARC13ReviewedDispositionOverlay/1",
   "purpose": "Additive review dispositions for 30 exact LOC-006 occurrences; 29 reviewed and one generic polyfill held. Generated classifications remain unreviewed.",
   "status": "bounded-reviewed-with-hold",
@@ -20,8 +102,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "d97f98ce35c55103dcc903454b9628e3e9a17037",
-      "sha256": "93f9646c052b1f12632459aa5058c6ad48c81d75882ba6f651e4ff124d195e8d"
+      "gitBlob": "1a9f65df3c23f460a83e43ade979503b20b11851",
+      "sha256": "1b42804be24efc06ae8c79e1500470a3d5fd1ceef1203d72c5dc340824176bd6"
     },
     "app/admin/admin.js": {
       "gitBlob": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330",
@@ -57,13 +139,19 @@
     "catalog-commercial": 2,
     "unknown": 0
   },
-  "currentSourceReview": {"source":"app/admin/admin.js","previousBlob":"a2831d0b17bdc32f6912896f3457fe7788c3c790","currentBlob":"b13f774a145a029b2d49e22a0742f95f724e720c","scope":"Pricing type and basis labels now check own catalog keys; inherited names use the raw fallback. Other selected source lines remain unchanged.","selectedCount":30},
+  "currentSourceReview": {
+    "source": "app/admin/admin.js",
+    "previousBlob": "a2831d0b17bdc32f6912896f3457fe7788c3c790",
+    "currentBlob": "b13f774a145a029b2d49e22a0742f95f724e720c",
+    "scope": "Pricing type and basis labels now check own catalog keys; inherited names use the raw fallback. Other selected source lines remain unchanged.",
+    "selectedCount": 30
+  },
   "items": [
     {
       "id": "ff6bef0e24842a23",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "93f9646c052b1f12632459aa5058c6ad48c81d75882ba6f651e4ff124d195e8d",
+        "sourceSha256": "1b42804be24efc06ae8c79e1500470a3d5fd1ceef1203d72c5dc340824176bd6",
         "line": 21,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -83,7 +171,7 @@
       "id": "31841ccf46a2a89c",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "93f9646c052b1f12632459aa5058c6ad48c81d75882ba6f651e4ff124d195e8d",
+        "sourceSha256": "1b42804be24efc06ae8c79e1500470a3d5fd1ceef1203d72c5dc340824176bd6",
         "line": 40,
         "column": 13,
         "sink": "attribute:for",
@@ -103,7 +191,7 @@
       "id": "fe36632025cec163",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "93f9646c052b1f12632459aa5058c6ad48c81d75882ba6f651e4ff124d195e8d",
+        "sourceSha256": "1b42804be24efc06ae8c79e1500470a3d5fd1ceef1203d72c5dc340824176bd6",
         "line": 43,
         "column": 15,
         "sink": "attribute:aria-controls",
@@ -123,7 +211,7 @@
       "id": "622833e234728bb4",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "93f9646c052b1f12632459aa5058c6ad48c81d75882ba6f651e4ff124d195e8d",
+        "sourceSha256": "1b42804be24efc06ae8c79e1500470a3d5fd1ceef1203d72c5dc340824176bd6",
         "line": 51,
         "column": 13,
         "sink": "attribute:for",
@@ -143,7 +231,7 @@
       "id": "856d910364d6c4b6",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "93f9646c052b1f12632459aa5058c6ad48c81d75882ba6f651e4ff124d195e8d",
+        "sourceSha256": "1b42804be24efc06ae8c79e1500470a3d5fd1ceef1203d72c5dc340824176bd6",
         "line": 54,
         "column": 15,
         "sink": "attribute:aria-controls",
@@ -636,7 +724,32 @@
         ]
       },
       "disposition": {
-  "sourceRefreshHistory": [{"path":"app/admin.html","previousGitBlob":"b657787b1f60384926ec6d79e5ef84537b922e46","previousSha256":"e2f76c7e726d58791487ab6ae964ad607101e749ad027391fb4a410d3723dea3","currentGitBlob":"f9be039c1ddb16731b721c1b3341c96388719b2e","currentSha256":"ab701255777d80c173d318e500a4c7958c05cb32b844d829dc9ab6785179b9aa","reason":"Preserved repository line endings and removed blank-line whitespace. Reviewed source locations, sinks, expressions, owners and routes remain unchanged."},{"path":"app/admin.html","previousGitBlob":"2d5b5dbaa5419111e7a7f09b12eeedcb49b7eb99","previousSha256":"e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b","currentGitBlob":"b657787b1f60384926ec6d79e5ef84537b922e46","currentSha256":"e2f76c7e726d58791487ab6ae964ad607101e749ad027391fb4a410d3723dea3","reason":"Cache revision only. Selected generated occurrences retain their source locations, sinks, expressions, owners and routes."},{"path": "app/admin.html","previousGitBlob": "dcd9a933873601cad1021a4c67a049032a6af640","previousSha256": "1e16d90c784fc7f85a532b8458cb759537fab69b4125c1c25ae92429b25ed73e","currentGitBlob": "d4f8bf90292ed69f384a6a23a34b4419147489c5","currentSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1","reason": "Only the UI catalog cache query changed. All generated candidate fields for this source were independently compared and remain identical except sourceSha256."}],
+        "sourceRefreshHistory": [
+          {
+            "path": "app/admin.html",
+            "previousGitBlob": "b657787b1f60384926ec6d79e5ef84537b922e46",
+            "previousSha256": "e2f76c7e726d58791487ab6ae964ad607101e749ad027391fb4a410d3723dea3",
+            "currentGitBlob": "f9be039c1ddb16731b721c1b3341c96388719b2e",
+            "currentSha256": "ab701255777d80c173d318e500a4c7958c05cb32b844d829dc9ab6785179b9aa",
+            "reason": "Preserved repository line endings and removed blank-line whitespace. Reviewed source locations, sinks, expressions, owners and routes remain unchanged."
+          },
+          {
+            "path": "app/admin.html",
+            "previousGitBlob": "2d5b5dbaa5419111e7a7f09b12eeedcb49b7eb99",
+            "previousSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
+            "currentGitBlob": "b657787b1f60384926ec6d79e5ef84537b922e46",
+            "currentSha256": "e2f76c7e726d58791487ab6ae964ad607101e749ad027391fb4a410d3723dea3",
+            "reason": "Cache revision only. Selected generated occurrences retain their source locations, sinks, expressions, owners and routes."
+          },
+          {
+            "path": "app/admin.html",
+            "previousGitBlob": "dcd9a933873601cad1021a4c67a049032a6af640",
+            "previousSha256": "1e16d90c784fc7f85a532b8458cb759537fab69b4125c1c25ae92429b25ed73e",
+            "currentGitBlob": "d4f8bf90292ed69f384a6a23a34b4419147489c5",
+            "currentSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+            "reason": "Only the UI catalog cache query changed. All generated candidate fields for this source were independently compared and remain identical except sourceSha256."
+          }
+        ],
         "classification": "identifier-or-reference",
         "state": "reviewed",
         "rationale": "DOM compatibility coercion of a caller-supplied value in replaceChildren. Existing nodes are preserved; other values become text nodes. The helper owns no interface copy or language authority."
@@ -673,9 +786,69 @@
     "scope": "Linhas, expressões, proprietários e rotas revisados permanecem iguais; mudanças de sessão e versões de cache foram verificadas fora dos textos selecionados."
   },
   "sourceRevalidations": [
-    {"source":"app/admin/admin.js","previous":{"gitBlob":"26690d4fadc9ee3084d7cb36fd122e3dcaa396ac","sha256":"3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"},"current":{"gitBlob":"1738543c63f145a9cb46172f6e787c5debc36aac","sha256":"9808894dd9c6133e90ca98cdbdf4d74cf1b46d8d52eccfe322b60040c6cfd1cd"},"selectedCount":23,"scope":"Only scoped accessibility behavior or favicon declarations changed; existing copy and its ownership remain unchanged.","mappedIds":[]},
-    {"source":"app/core/private-navigation.js","previous":{"gitBlob":"45c41c49dc68655c45f75f17537c33843265814d","sha256":"06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d"},"current":{"gitBlob":"6651c48cb57254661885f5f2b9f24b6d139db4e3","sha256":"3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21"},"selectedCount":1,"scope":"Only scoped accessibility behavior or favicon declarations changed; existing copy and its ownership remain unchanged.","mappedIds":[]},
-    {"source":"app/admin.html","previous":{"gitBlob":"8244d16c8b0bef065fb33c891d52199144a79838","sha256":"024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7"},"current":{"gitBlob":"cddcf5550b549e4e0e0f0ccabafcaf3367d88700","sha256":"b2e87eccfa53c54b750a5a3913c2b7f6ba1c74414cc656496dc773fa6967a001"},"selectedCount":5,"scope":"Only the Admin stylesheet cache key changed; exact unchanged HTML text and accessibility occurrences were mapped.","mappedIds":[["ff6bef0e24842a23","ff6bef0e24842a23"],["31841ccf46a2a89c","31841ccf46a2a89c"],["fe36632025cec163","fe36632025cec163"],["622833e234728bb4","622833e234728bb4"],["856d910364d6c4b6","856d910364d6c4b6"]]},
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "26690d4fadc9ee3084d7cb36fd122e3dcaa396ac",
+        "sha256": "3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"
+      },
+      "current": {
+        "gitBlob": "1738543c63f145a9cb46172f6e787c5debc36aac",
+        "sha256": "9808894dd9c6133e90ca98cdbdf4d74cf1b46d8d52eccfe322b60040c6cfd1cd"
+      },
+      "selectedCount": 23,
+      "scope": "Only scoped accessibility behavior or favicon declarations changed; existing copy and its ownership remain unchanged.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/core/private-navigation.js",
+      "previous": {
+        "gitBlob": "45c41c49dc68655c45f75f17537c33843265814d",
+        "sha256": "06126cf470a78757a6ac75f9f3318dc1559c2b27950aac01bf45733c58cb2d1d"
+      },
+      "current": {
+        "gitBlob": "6651c48cb57254661885f5f2b9f24b6d139db4e3",
+        "sha256": "3e97df3a562affe8d26b66b20d90ffda3703adc2eea439842c3e6a2f640e3e21"
+      },
+      "selectedCount": 1,
+      "scope": "Only scoped accessibility behavior or favicon declarations changed; existing copy and its ownership remain unchanged.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "8244d16c8b0bef065fb33c891d52199144a79838",
+        "sha256": "024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7"
+      },
+      "current": {
+        "gitBlob": "cddcf5550b549e4e0e0f0ccabafcaf3367d88700",
+        "sha256": "b2e87eccfa53c54b750a5a3913c2b7f6ba1c74414cc656496dc773fa6967a001"
+      },
+      "selectedCount": 5,
+      "scope": "Only the Admin stylesheet cache key changed; exact unchanged HTML text and accessibility occurrences were mapped.",
+      "mappedIds": [
+        [
+          "ff6bef0e24842a23",
+          "ff6bef0e24842a23"
+        ],
+        [
+          "31841ccf46a2a89c",
+          "31841ccf46a2a89c"
+        ],
+        [
+          "fe36632025cec163",
+          "fe36632025cec163"
+        ],
+        [
+          "622833e234728bb4",
+          "622833e234728bb4"
+        ],
+        [
+          "856d910364d6c4b6",
+          "856d910364d6c4b6"
+        ]
+      ]
+    },
     {
       "source": "app/admin.html",
       "previous": {
@@ -1112,9 +1285,56 @@
       "selectedCount": 23,
       "scope": "Valores iniciais de etapa e grupo usam o catálogo; rótulos de seção continuam autorais. Demais ocorrências preservadas por posição e expressão.",
       "mappedIds": []
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "e33d6b8df5a7de6ae062c1159ff11d4bc3891532",
+        "sha256": "c7d70f9aaf7981e605a521ee4e3bb041445ca3c438548ec42e8eaebdc6ba116c"
+      },
+      "current": {
+        "gitBlob": "8244d16c8b0bef065fb33c891d52199144a79838",
+        "sha256": "024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7"
+      },
+      "selectedCount": 5,
+      "scope": "Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "d97f98ce35c55103dcc903454b9628e3e9a17037",
+        "sha256": "93f9646c052b1f12632459aa5058c6ad48c81d75882ba6f651e4ff124d195e8d"
+      },
+      "current": {
+        "gitBlob": "1a9f65df3c23f460a83e43ade979503b20b11851",
+        "sha256": "1b42804be24efc06ae8c79e1500470a3d5fd1ceef1203d72c5dc340824176bd6"
+      },
+      "selectedCount": 5,
+      "scope": "Header brand resolution and theme stylesheet cache identity only. Reviewed source, line, sink, expression, owner and routes compared; any column shift is 25 characters from the asset URL.",
+      "mappedIds": [
+        [
+          "ff6bef0e24842a23",
+          "ff6bef0e24842a23"
+        ],
+        [
+          "31841ccf46a2a89c",
+          "31841ccf46a2a89c"
+        ],
+        [
+          "fe36632025cec163",
+          "fe36632025cec163"
+        ],
+        [
+          "622833e234728bb4",
+          "622833e234728bb4"
+        ],
+        [
+          "856d910364d6c4b6",
+          "856d910364d6c4b6"
+        ]
+      ]
     }
-  ,
-    {"source":"app/admin.html","previous":{"gitBlob":"e33d6b8df5a7de6ae062c1159ff11d4bc3891532","sha256":"c7d70f9aaf7981e605a521ee4e3bb041445ca3c438548ec42e8eaebdc6ba116c"},"current":{"gitBlob":"8244d16c8b0bef065fb33c891d52199144a79838","sha256":"024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7"},"selectedCount":5,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]}
   ],
   "carryForward": "Revisão de continuidade em 2026-12-21. Ocorrências selecionadas conferidas após a correção de foco do menu privado e a atualização de cache.",
   "additionalSourceRevalidation": {
@@ -1140,12 +1360,12 @@
     "retired": []
   },
   "dispositionRefinements": [
-  {
-    "id": "9848824af8d888dc",
-    "previous": "unknown/held",
-    "review": "2026-12-27",
-    "classification": "identifier-or-reference",
-    "basis": "DOM compatibility coercion of a caller-supplied value in replaceChildren. Existing nodes are preserved; other values become text nodes. The helper owns no interface copy or language authority."
-  }
-]
+    {
+      "id": "9848824af8d888dc",
+      "previous": "unknown/held",
+      "review": "2026-12-27",
+      "classification": "identifier-or-reference",
+      "basis": "DOM compatibility coercion of a caller-supplied value in replaceChildren. Existing nodes are preserved; other values become text nodes. The helper owns no interface copy or language authority."
+    }
+  ]
 }

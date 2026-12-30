@@ -323,8 +323,8 @@ for (const file of shells) {
   assert(html.includes('href="/branding/favicon.ico"'), file + " favicon");
   assert(html.includes('href="/branding/apple-touch-icon.png"'), file + " apple touch icon");
   if (file === "app/config/index.html") {
-    assert(html.includes('class="brand__logo brand__logo--light" src="/branding/logo-light-380.png"') &&
-      html.includes('class="brand__logo brand__logo--dark" src="/branding/logo-dark-380.png"'),
+    assert(html.includes('class="brand__logo brand__logo--light" src="/branding/logo-light-splash-1548.png"') &&
+      html.includes('class="brand__logo brand__logo--dark" src="/branding/logo-dark-splash-1548.png"'),
       "Configurator owns separate approved light and dark logos");
     assert(html.includes('.private-header--config .brand__logo--dark { display: none; }') &&
       html.includes('html[data-theme="dark"] .private-header--config .brand__logo--light { display: none; }') &&
@@ -472,8 +472,8 @@ assert(about.includes('href="https://wa.me/"'), "contact target matches existing
 assert(!howStyles.includes('.how-page .header-cta span:first-child { display: none; }'),
   "how-it-works no longer replaces the WhatsApp contact icon with a bare arrow on mobile");
 assert(how.includes('class="comparison-brand-logo" data-brand-variant') &&
-  how.includes('data-src-light="/branding/logo-light-380.png"') &&
-  how.includes('data-src-dark="/branding/logo-dark-380.png"') &&
+  how.includes('data-src-light="/branding/logo-light-splash-1548.png"') &&
+  how.includes('data-src-dark="/branding/logo-dark-splash-1548.png"') &&
   !how.includes('src="assets/comparacao-casa-em-modulos.svg"'),
   "comparison uses complete approved logos for both modes");
 assert(themeCSS.includes('html[data-theme="dark"] .integration-callout {') &&
