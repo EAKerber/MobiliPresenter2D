@@ -162,6 +162,42 @@
       }
     }
   ],
+  "adminStaffProof": {
+    "assertionId": "GRANTS.ADMIN.STAFF.ROLE",
+    "contract": [
+      "MD-006",
+      "DOM-013"
+    ],
+    "consumer": "Admin and Staff grant management",
+    "risk": "A customer or missing identity can access grant storage or mail; authorized Staff or Admin cannot manage grants.",
+    "source": {
+      "file": "tests/access-buyer-grant-lifecycle.test.mjs",
+      "test": "grant management enforces the real role policy for list, issue and revoke",
+      "anchors": [
+        "[{ id: \"admin\", roles: [\"admin\"] }, null]",
+        "[{ id: \"staff\", app_metadata: { roles: [\"staff\"] } }, null]",
+        "assert.deepEqual(calls, denied ? [] : expectedCalls, \"authorization precedes storage and mail\");"
+      ]
+    },
+    "execution": {
+      "workflow": ".github/workflows/buyer-configuration-boundary.yml",
+      "job": "configuration-boundaries",
+      "command": "node --test tests/access-buyer-grant-lifecycle.test.mjs",
+      "events": [
+        "pull_request",
+        "push"
+      ],
+      "branches": [
+        "main",
+        "development"
+      ]
+    },
+    "fixture": "Real handlers and role policy with synthetic identity, storage and mail; no hosted identity or delivery proof.",
+    "evidence": {
+      "level": "E2",
+      "kind": "local role-policy and handler lifecycle"
+    }
+  },
   "databaseProof": {
     "assertionId": "GRANTS.POSTGRES.ROLLBACK",
     "contract": [
