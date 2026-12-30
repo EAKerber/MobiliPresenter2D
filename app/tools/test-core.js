@@ -13,6 +13,8 @@ assert.equal(precedes("first", "first", "second"), false);
 assert.equal(precedes("first second", "first", "second"), true);
 
 const projectRoot = path.resolve(__dirname, "..");
+assert.deepEqual(fs.readFileSync(path.join(projectRoot, "core/scene-state-signature.js")),
+  fs.readFileSync(path.join(projectRoot, "core/fingerprint.js")), "browser alias matches canonical signature");
 const sandbox = { window: { CasaModulesPricingContract: require("../core/pricing-contract.js") } };
 vm.createContext(sandbox);
 [
@@ -1033,7 +1035,7 @@ const runtimeScriptRevisions = [
   /core\/state\.js\?v=([^\"]+)/,
   /core\/visibility\.js\?v=([^\"]+)/,
   /core\/validation\.js\?v=([^\"]+)/,
-  /core\/fingerprint\.js\?v=([^\"]+)/,
+  /core\/scene-state-signature\.js\?v=([^\"]+)/,
   /core\/finishes\.js\?v=([^\"]+)/,
   /core\/scene-geometry\.js\?v=([^\"]+)/,
   /core\/technical-drawings\.js\?v=([^\"]+)/,
