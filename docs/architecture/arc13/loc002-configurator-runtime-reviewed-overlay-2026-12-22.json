@@ -30,9 +30,9 @@
     "unknown",
     "v5-authorable-content"
   ],
-  "expectedItemCount": 172,
+  "expectedItemCount": 173,
   "expectedCounts": {
-    "aria-accessibility": 35,
+    "aria-accessibility": 36,
     "catalog-commercial": 33,
     "decorative-symbol": 5,
     "identifier-or-reference": 7,
@@ -3479,6 +3479,26 @@
         "classification": "ui-visible",
         "state": "reviewed",
         "rationale": "Canonical retry label for recoverable published configuration failures; workspace remains closed until validation succeeds."
+      }
+    },
+    {
+      "id": "3cfe717b7ca46bad",
+      "expected": {
+        "source": "app/app.js",
+        "sourceSha256": "3d6f67d38a9a19eeeaa06640af1ae1462ebafaab7f438d80edecc9521ebef9d0",
+        "line": 2989,
+        "column": 22,
+        "sink": "call:setAttribute",
+        "expression": "input.title",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Expose the existing disabled control title as an accessible description; remove the description when the event unlocks the control. No new authored copy or business rule."
       }
     }
   ],
