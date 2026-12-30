@@ -1,6 +1,380 @@
 {
   "schema": "M2DTestImpactMap/1",
   "fallbackPolicy": "Select every catalogued bundle and preserve all existing path-triggered workflows. This first version is advisory; it never skips a workflow.",
+  "assertionCoverage": {
+    "scope": "Representative executable assertions for current impact bundles. Detailed crosswalks retain their separate scope; this does not claim hosted or exhaustive coverage.",
+    "existingCrosswalks": {
+      "v5-normal-save-concurrency": "tools/ci/tst-002-v5-save-crosswalk.json",
+      "access-surface": "tools/ci/tst-002-access-boundary-crosswalk.json",
+      "shared-scene": "tools/ci/tst-002-shared-scene-crosswalk.json"
+    },
+    "rows": [
+      {
+        "id": "PUBLIC.NAV.MENU",
+        "bundle": "public-navigation",
+        "source": "tests/ci/public-navigation-semantic-browser.mjs",
+        "anchor": "assert.equal(await menu.getAttribute(\"aria-expanded\"),\"true\",id+\" compact menu opens\");",
+        "contract": [
+          "NAV-004",
+          "NAV-005",
+          "ARC-03C"
+        ],
+        "consumer": [
+          "/",
+          "/about/",
+          "/how-it-works/",
+          "/viewer/"
+        ],
+        "risk": "Compact navigation fails to expose expanded state",
+        "state": "Compact menu open",
+        "fixture": "Browser public routes and viewport matrix",
+        "evidence": "E3",
+        "negative": false,
+        "owner": "app/landing/header-menu.js",
+        "workflow": ".github/workflows/development-public-navigation-semantic.yml",
+        "command": "node tests/ci/public-navigation-semantic-browser.mjs"
+      },
+      {
+        "id": "ASSET.MASK.ALPHA",
+        "bundle": "candidate-assets",
+        "source": "tests/test_mask_semantics.py",
+        "anchor": "self.assertEqual(alpha.getpixel((0, 0)), 0, path.name)",
+        "contract": [
+          "ARC-11 asset provenance and candidate integrity",
+          "approved asset pixel/mask contracts"
+        ],
+        "consumer": [
+          "candidate asset pipeline",
+          "scene composition",
+          "approved stone/faucet/range integrations"
+        ],
+        "risk": "Opaque mask corners cover the scene",
+        "state": "Canonical mask images",
+        "fixture": "Python image fixtures",
+        "evidence": "E1",
+        "negative": true,
+        "owner": "tools/validate_candidate_assets.py",
+        "workflow": ".github/workflows/candidate-assets.yml",
+        "command": "python -m unittest tests.test_mask_semantics"
+      },
+      {
+        "id": "VIDEO.FULLSCREEN.EXIT",
+        "bundle": "public-video-player",
+        "source": "tests/home-hero-phone-geometry-browser.cjs",
+        "anchor": "assert.deepEqual(fullscreenLabels.close,",
+        "contract": [
+          "shared public video fullscreen behavior",
+          "ARC-03C generated page script order"
+        ],
+        "consumer": [
+          "home hero phone player",
+          "how-it-works video embed"
+        ],
+        "risk": "Fullscreen exit label and pressed state diverge",
+        "state": "How-it-works fullscreen open",
+        "fixture": "Browser with controlled video player",
+        "evidence": "E3",
+        "negative": false,
+        "owner": "app/core/public-video-fullscreen.js",
+        "workflow": ".github/workflows/mobile-browser.yml",
+        "command": "node tests/home-hero-phone-geometry-browser.cjs /tmp/mobile-browser-review"
+      },
+      {
+        "id": "PRICE.PUBLIC.PROJECTION",
+        "bundle": "viewer-pricing",
+        "source": "tests/viewer-base-price-publication.test.cjs",
+        "anchor": "assert.deepEqual(Object.keys(result).sort(), [\"modules\", \"publicState\", \"schemaVersion\"]);",
+        "contract": [
+          "DOM-008 typed pricing",
+          "DOM-010 Viewer base-price authorization",
+          "DOM-012 restricted Buyer projection",
+          "V5 publication and save"
+        ],
+        "consumer": [
+          "Admin V5",
+          "public-modules endpoint",
+          "Viewer"
+        ],
+        "risk": "Private fields leak into the public projection",
+        "state": "Published module projection",
+        "fixture": "Synthetic V5 configuration and catalog",
+        "evidence": "E2",
+        "negative": true,
+        "owner": "app/core/public-module-projection.js",
+        "workflow": ".github/workflows/viewer-base-price-contract-gate.yml",
+        "command": "node --test tests/viewer-base-price-publication.test.cjs tests/viewer-price-v5-save.test.cjs"
+      },
+      {
+        "id": "ADMIN.HIERARCHY.LABEL",
+        "bundle": "admin-hierarchy-editing",
+        "source": "tests/admin-hierarchy-browser.cjs",
+        "anchor": "assert.ok(visibleName,",
+        "contract": [
+          "TST-002 Admin hierarchy edit/save/readback",
+          "DOM-001 hierarchy authority slice"
+        ],
+        "consumer": [
+          "Admin hierarchy editor",
+          "V5 administration save and reload"
+        ],
+        "risk": "An editable hierarchy control loses its visible label",
+        "state": "Hierarchy editor with available choices",
+        "fixture": "Synthetic Admin browser fixture",
+        "evidence": "E3",
+        "negative": false,
+        "owner": "app/admin/admin.js",
+        "workflow": ".github/workflows/admin-hierarchy-browser.yml",
+        "command": "node tests/admin-hierarchy-browser.cjs /tmp/admin-hierarchy-review"
+      },
+      {
+        "id": "BUYER.FLOW.V5",
+        "bundle": "buyer-configuration-boundary",
+        "source": "app/tools/test-published-buyer-projection.js",
+        "anchor": "assert.equal(current.flow.source.schemaVersion, administrationV5.SCHEMA);",
+        "contract": [
+          "DOM-001 Admin-authored object content reaches Buyer projection",
+          "DOM-009 Admin-authored object content is consumed by Buyer",
+          "TST-002 Admin-authored Buyer DTO projection assertion",
+          "DOM-003 published-source states",
+          "DOM-004 V5 save, CAS, and readback",
+          "TST-009 configuration endpoint safety",
+          "DOM-013",
+          "DOM-011 Buyer V5 reproduction",
+          "TST-006 local Buyer fixture lifecycle",
+          "TST-002/TST-004 Buyer carousel target and focus reachability"
+        ],
+        "consumer": [
+          "Admin published configuration",
+          "V5 normal save",
+          "Buyer configuration endpoint",
+          "Buyer module detail carousel"
+        ],
+        "risk": "Buyer flow reads the wrong schema authority",
+        "state": "Current published V5 flow",
+        "fixture": "Synthetic V3 and V5 projections",
+        "evidence": "E2",
+        "negative": false,
+        "owner": "netlify/functions/buyer-configuration.mjs",
+        "workflow": ".github/workflows/buyer-configuration-boundary.yml",
+        "command": "node app/tools/test-published-buyer-projection.js"
+      },
+      {
+        "id": "THEME.BRAND.LOAD",
+        "bundle": "theme-shells",
+        "source": "tests/ui-theme-browser.cjs",
+        "anchor": "assert(visibleBrandImages.every(image => image.complete && image.naturalWidth > 0),",
+        "contract": [
+          "DS-01",
+          "CMP-007",
+          "TST-015",
+          "TOK-02"
+        ],
+        "consumer": [
+          "/",
+          "/about/",
+          "/how-it-works/",
+          "/viewer/",
+          "/config/",
+          "/admin.html",
+          "/access/",
+          "/access/manage.html"
+        ],
+        "risk": "A visible themed brand image fails to load",
+        "state": "Visible brand in each theme",
+        "fixture": "Browser shell and palette matrix",
+        "evidence": "E3",
+        "negative": false,
+        "owner": "app/core/ui-theme.js",
+        "workflow": ".github/workflows/mobile-browser.yml",
+        "command": "node tests/ui-theme-browser.cjs /tmp/mobile-browser-review"
+      },
+      {
+        "id": "ADMIN.BUYER.INVALID",
+        "bundle": "admin-initial-state-buyer-consumer",
+        "source": "tests/buyer-v5-browser.cjs",
+        "anchor": "assert.equal(await page.locator(\".workspace\").isHidden(), true);",
+        "contract": [
+          "DOM-001 Admin-authored initial Configurator state",
+          "DOM-009 Admin-authored object content reaches the Buyer detail",
+          "TST-002 Admin save/readback to Buyer consumer",
+          "DOM-001 Admin-authored nominal module dimensions reach Buyer detail"
+        ],
+        "consumer": [
+          "V5 Admin initial-state controls",
+          "Buyer module inclusion and detail content",
+          "Buyer nominal dimensions and technical facts"
+        ],
+        "risk": "Invalid published configuration exposes a workspace",
+        "state": "Invalid published configuration",
+        "fixture": "Synthetic Buyer browser fixture",
+        "evidence": "E3",
+        "negative": true,
+        "owner": "app/config/index.html",
+        "workflow": ".github/workflows/flow-layout-browser.yml",
+        "command": "node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review"
+      },
+      {
+        "id": "SUMMARY.PRICE.RESTORE",
+        "bundle": "buyer-summary-pricing",
+        "source": "tests/summary-pricing-browser.cjs",
+        "anchor": "assert.equal(await currentTotal(), totalWithSkirting, 'restoring skirting restores the exact prior total');",
+        "contract": [
+          "DOM-008 typed pricing and cent allocation",
+          "TST-002 Buyer summary assertions",
+          "TST-022 summary pricing impact coverage"
+        ],
+        "consumer": [
+          "Configurator estimate",
+          "Buyer summary",
+          "global finish and service controls"
+        ],
+        "risk": "Restoring an option leaves the total stale",
+        "state": "Skirting restored",
+        "fixture": "Synthetic pricing browser fixture",
+        "evidence": "E3",
+        "negative": false,
+        "owner": "app/app.js",
+        "workflow": ".github/workflows/summary-pricing-browser.yml",
+        "command": "node tests/summary-pricing-browser.cjs /tmp/summary-pricing-review"
+      },
+      {
+        "id": "FLOW.LAYOUT.OVERFLOW",
+        "bundle": "configurator-flow-layout",
+        "source": "tests/flow-layout-browser.cjs",
+        "anchor": "assert.ok(entry.scrollWidth <= entry.clientWidth + 2,",
+        "contract": [
+          "CMP-015 Configurator presentation",
+          "DOM-009 authored initial state",
+          "TST-022 flow impact coverage"
+        ],
+        "consumer": [
+          "Configurator flow",
+          "Buyer responsive layout"
+        ],
+        "risk": "A layout component overflows horizontally",
+        "state": "Responsive layout profiles",
+        "fixture": "Browser layout fixture",
+        "evidence": "E3",
+        "negative": true,
+        "owner": "app/styles.css",
+        "workflow": ".github/workflows/flow-layout-browser.yml",
+        "command": "node tests/flow-layout-browser.cjs /tmp/flow-layout-review"
+      },
+      {
+        "id": "VIEWER.BLOCK.HIDDEN",
+        "bundle": "viewer-secondary-navigation",
+        "source": "tests/viewer-secondary-header-browser-gate.mjs",
+        "anchor": "assert.equal(await page.locator(\"#block-overview\").count(),0);",
+        "contract": [
+          "NAV-005 Viewer depth-2",
+          "TST-022 secondary navigation impact coverage"
+        ],
+        "consumer": [
+          "Viewer secondary header",
+          "Viewer navigation"
+        ],
+        "risk": "Failed Viewer initialization exposes stale overview",
+        "state": "Viewer failure and retry",
+        "fixture": "Browser with controlled API responses",
+        "evidence": "E3",
+        "negative": true,
+        "owner": "app/viewer/viewer.js",
+        "workflow": ".github/workflows/development-viewer-nav005-semantic.yml",
+        "command": "node tests/viewer-secondary-header-browser-gate.mjs"
+      },
+      {
+        "id": "SCENE.MARKER.GAP",
+        "bundle": "shared-scene",
+        "source": "tests/stone-browser.cjs",
+        "anchor": "assert(Math.abs(marker.placementGap - 8) <= 0.5,",
+        "contract": [
+          "CMP-014",
+          "CMP-015",
+          "TST-022 scene impact coverage"
+        ],
+        "consumer": [
+          "Configurator scene and keyboard selection",
+          "Viewer scene and public selection"
+        ],
+        "risk": "Scene marker placement drifts",
+        "state": "Shared scene marker",
+        "fixture": "Configurator and Viewer browser fixtures",
+        "evidence": "E3",
+        "negative": false,
+        "owner": "app/core/scene-component.js",
+        "workflow": ".github/workflows/stone-browser.yml",
+        "command": "node tests/stone-browser.cjs /tmp/stone-browser-review"
+      },
+      {
+        "id": "IMAGE.FALLBACK.ERROR",
+        "bundle": "public-image-fallback",
+        "source": "tests/public-image-fallback.test.mjs",
+        "anchor": "assert.equal(image.hidden,true);assert.equal(fb.hidden,false);",
+        "contract": [
+          "LOC-005",
+          "accessible image fallback"
+        ],
+        "consumer": [
+          "Home",
+          "How it works"
+        ],
+        "risk": "Failed image remains visible without fallback",
+        "state": "Image error",
+        "fixture": "Synthetic DOM image error",
+        "evidence": "E2",
+        "negative": true,
+        "owner": "app/core/image-fallback.js",
+        "workflow": ".github/workflows/development-a11y-semantic-fallback.yml",
+        "command": "node tests/public-image-fallback.test.mjs"
+      },
+      {
+        "id": "KEYBOARD.CHORD.INTERRUPTED",
+        "bundle": "configurator-keyboard",
+        "source": "tests/ci/keyboard-shortcut-lifecycle.test.cjs",
+        "anchor": "assert.deepEqual(f.clicks, [], interruption);",
+        "contract": [
+          "UX-04",
+          "TST-024",
+          "LOC-005"
+        ],
+        "consumer": [
+          "Configurator"
+        ],
+        "risk": "Interrupted shortcut selects a module",
+        "state": "Interrupted control chord",
+        "fixture": "Synthetic keyboard lifecycle fixture",
+        "evidence": "E1",
+        "negative": true,
+        "owner": "app/core/keyboard-shortcuts.js",
+        "workflow": ".github/workflows/keyboard-browser.yml",
+        "command": "node --test tests/ci/keyboard-shortcut-lifecycle.test.cjs"
+      },
+      {
+        "id": "COPY.RUNTIME.FALLBACK",
+        "bundle": "interface-copy-inventory",
+        "source": "tests/configurator-copy-contract.test.cjs",
+        "anchor": "assert.equal(value, JSON.parse(fallbackLiteral), key);",
+        "contract": [
+          "ARC-13",
+          "LOC-002",
+          "LOC-008"
+        ],
+        "consumer": [
+          "interface copy inventory",
+          "reviewed localization overlays",
+          "Admin and Configurator copy"
+        ],
+        "risk": "Runtime fallback diverges from the approved catalog",
+        "state": "Literal Configurator copy",
+        "fixture": "Catalog and source in Node",
+        "evidence": "E1",
+        "negative": false,
+        "owner": "app/core/ui-copy.js",
+        "workflow": ".github/workflows/arc13-inventory-integrity.yml",
+        "command": "node --test tools/arc13/ui-copy-contract.test.mjs tests/ci/access-confirmation-copy.test.mjs tests/ci/access-static-copy.test.mjs tests/configurator-copy-contract.test.cjs tests/arc13-residual-consumers.test.cjs tests/configurator-static-copy.test.cjs"
+      }
+    ]
+  },
   "bundles": [
     {
       "id": "public-navigation",

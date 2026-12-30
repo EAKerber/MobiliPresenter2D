@@ -1523,6 +1523,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs","detail":"The existing impact map now links representative critical assertions across product bundles to their actual source, consumer, risk, fixture, owner and workflow command. The selector verifies these links and retains the detailed access, V5 and scene crosswalks. Browser, local and hosted evidence remain distinct; full critical-contract coverage is not inferred from one assertion per bundle."},
         {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","detail":"Development push now validates the assertion crosswalks with the existing selector suite, including shared-scene-only changes. The regression checks the three crosswalk paths and the push command; matrix pins refresh workflow provenance. No runtime or hosted behavior changes."},
         {
           "source": "app/tools/test-public-modules-endpoint.js",
@@ -2017,6 +2018,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs","detail":"The existing impact map now links representative critical assertions across product bundles to their actual source, consumer, risk, fixture, owner and workflow command. The selector verifies these links and retains the detailed access, V5 and scene crosswalks. Browser, local and hosted evidence remain distinct; full critical-contract coverage is not inferred from one assertion per bundle."},
         {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","detail":"Development push now validates the assertion crosswalks with the existing selector suite, including shared-scene-only changes. The regression checks the three crosswalk paths and the push command; matrix pins refresh workflow provenance. No runtime or hosted behavior changes."},
         {
           "source": "app/tools/test-public-modules-endpoint.js; .github/workflows/viewer-base-price-contract-gate.yml; .github/workflows/public-routing-before-clerk.yml",
