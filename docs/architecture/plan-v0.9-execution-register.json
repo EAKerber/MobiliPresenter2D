@@ -740,7 +740,7 @@
       "source": "docs/architecture/metrics/md-003-status-baseline-2026-12-27.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs",
       "sha": "d32f35599727f300aa555740c7fa2d96d0a28c26",
       "detail": "Two executable readbacks agree on 19 bounded contract/consumer candidates, effort weight sum 29 and criticality sum 35. Relative planning weights are estimates, not measured time or canonical completion. The 125-objective historical dimensions remain unchanged."
-    }],
+    }, {"source":"tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs; .github/workflows/development-test-impact-plan.yml","sha":"83bc047a929d74a13d342ec520c3e8a0fb99fa37","detail":"Independent Python and Node audits recalculate the 125 registered rows and verify their pinned register identity. Local Python and Node checks passed; historical ARC tree checks were skipped when their source was unavailable. This confirms the unweighted projection only. Non-ARC contract weighting and actual effort remain unresolved."}],
       "nextAction": "The versioned baselines calibrate 22 bounded lifecycle candidates and 58 distinct declared ARC contract/consumer pairs as separate, non-additive units. Resolve package-specific ARC-16 and remaining non-ARC consumer criteria before calculating global weighted completion. Observed effort and forecast remain unknown."
     },
     {
