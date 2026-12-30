@@ -566,3 +566,47 @@ test("ARC-09 separates public editorial metadata from runtime and domain authori
   assert.equal(rendered, escapeHtml(value));
   assert.ok(html.includes('<meta name="description" content="' + rendered + '">'));
 });
+
+test("MD-003 declared ARC consumer denominator reconciles coupled contracts and risk", () => {
+  const data = JSON.parse(readFileSync(new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-30-arc.json", import.meta.url), "utf8"));
+  const risk = {"ARC-01":3,"ARC-02":2,"ARC-03":2,"ARC-04":2,"ARC-05":2,"ARC-06":3,
+    "ARC-07":3,"ARC-08":2,"ARC-10":2,"ARC-11":3,"ARC-12":3,"ARC-13":2,"ARC-14":2,"ARC-15":3};
+  assert.deepEqual(data.criticalityByContract, risk);
+  const pairs = new Map(), unresolved = [];
+  let declared = 0;
+  for (const entry of matrix.entries) for (const consumer of entry.consumers) {
+    if (!consumer.path) { unresolved.push({contract: entry.id, reason: consumer.scope}); continue; }
+    declared++;
+    const contract = entry.id === "ARC-09" ? "ARC-13" : entry.id;
+    const key = contract + "|" + consumer.path;
+    if (!pairs.has(key)) pairs.set(key, {});
+    pairs.get(key)[entry.id] = consumer.blobSha;
+  }
+  const seen = new Set();
+  for (const row of data.rows) {
+    const key = row.contract + "|" + row.consumer;
+    assert(!seen.has(key), key); seen.add(key);
+    assert.deepEqual(row.declaredPins, pairs.get(key), key);
+    assert.equal(row.effort, ["ARC-11","ARC-12"].includes(row.contract) || row.consumer.startsWith("netlify/") ? 4 : row.consumer.endsWith(".html") ? 1 : 2);
+    assert.equal(row.criticality, risk[row.contract]);
+    assert.match(row.consumerBlob, /^[0-9a-f]{40}$/);
+  }
+  assert.equal(seen.size, pairs.size);
+  assert.deepEqual(data.unresolved, unresolved);
+  assert.deepEqual(data.totals, {declaredPairs: declared, canonicalPairs: seen.size,
+    effort: data.rows.reduce((n,r) => n+r.effort,0), criticality: data.rows.reduce((n,r) => n+r.criticality,0),
+    driftedPairs: data.rows.filter(r => Object.values(r.declaredPins).some(pin => pin !== r.consumerBlob)).length,
+    unresolvedScopes: unresolved.length});
+});
+
+test("MD-003 declared ARC consumer source tree matches its immutable pin", t => {
+  const data = JSON.parse(readFileSync(new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-30-arc.json", import.meta.url), "utf8"));
+  if (spawnSync("git", ["cat-file", "-e", data.source.commit + "^{commit}"]).status !== 0)
+    return t.skip("Pinned source commit unavailable in this checkout");
+  const listing = execFileSync("git", ["ls-tree", "-r", "--full-tree", data.source.commit, "--", data.source.matrix, ...new Set(data.rows.map(r => r.consumer))], {encoding:"utf8"});
+  const blobs = new Map(listing.trimEnd().split("\n").map(line => {
+    const [meta, name] = line.split("\t"); return [name, meta.split(" ")[2]];
+  }));
+  assert.equal(blobs.get(data.source.matrix), data.source.matrixBlob);
+  for (const row of data.rows) assert.equal(blobs.get(row.consumer), row.consumerBlob, row.consumer);
+});
