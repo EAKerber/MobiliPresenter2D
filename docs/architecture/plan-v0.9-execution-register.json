@@ -4258,12 +4258,12 @@
       "chapter": "III",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
@@ -4278,7 +4278,7 @@
         {
           "source": "app/core/scene-component.css; app/styles.css; app/viewer/viewer.css; tests/ui-theme-contract.cjs; tests/stone-browser.cjs",
           "sha": "b602d1d79af2a3e9be389a583b43a355784d6582",
-          "detail": "Configurador e Viewer reutilizam a geometria das m\u00e1scaras e das camadas de estrutura. Opacidade e tratamento de acabamento permanecem nos consumidores. Contratos CSS, 28 testes de matriz e c\u00f3pia e a regress\u00e3o Chromium da cena passaram localmente. A revis\u00e3o assistiva humana permanece separada."
+          "detail": "Configurador e Viewer reutilizam a geometria das máscaras e das camadas de estrutura. Opacidade e tratamento de acabamento permanecem nos consumidores. Contratos CSS, 28 testes de matriz e cópia e a regressão Chromium da cena passaram localmente. A revisão assistiva humana permanece separada."
         },
         {
           "source": "app/core/scene-component.css; app/styles.css; app/viewer/viewer.css; tests/ui-theme-browser.cjs; tests/ui-theme-contract.cjs",
@@ -4315,42 +4315,81 @@
           "sha": "90ba4b7e7a20746bd877a1487473f2fc2a5f34ef",
           "detail": "Development integration of the scoped Home CTA hover fix. All 12 exact-head checks passed; the hosted preview confirmed light and dark hover. This does not establish global visual approval or a main promotion."
         },
-      {
-        "source": "tests/ci/shared-style-cache-browser.cjs",
-        "sha": "39ff72f4ba8eb628942aff9a04b4ae185a55a1b2",
-        "detail": "Scoped CSSOM test distinguishes editorial cards from interactive Configurator cards in both themes, including selected, blocked and keyboard-focus states. Shared stylesheet cache identities agree locally. No global token equivalence or cross-component refactor is inferred."
-      },{ "source": "tests/ui-theme-browser.cjs", "sha": "fecc30fda9f7f144747ad2894e6467281b4d7cba", "detail": "Scoped Admin focus rules reuse the existing theme role instead of an undefined --focus fallback. Local Chromium checked ordinary and pricing-switch keyboard focus in light and dark. No global palette or component geometry changes were introduced." }
-      ,
-        {"source":"Product PR #1466; app/admin/admin.css; tests/ui-theme-browser.cjs","sha":"7c720bdcee4d3c6cd0d27d252272e416c5515485","detail":"Selective Admin focus role reuse published with context-specific widths and offsets. Other shared CSS families remain partial."}
-      ,
-    {
-      "source": "app/styles.css; tests/mobile-pip-main-browser.cjs",
-      "sha": "2e2bbc70f333e890f6b6b24340a867a9a41ffbf1",
-      "detail": "O Configurador removia a duração das transições, mas ainda deslocava botões, amostras e setas no hover com movimento reduzido. A regra contextual agora preserva a posição nesses controles; o Chromium local verificou a seta com e sem a preferência, mantendo o comportamento normal. As demais famílias continuam abertas."
-    },
-    {
-      "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1504",
-      "sha": "7719b8a4f65b7dbb4b7cf97e1ff3bbbac3729169",
-      "detail": "A promoção seletiva levou à main a correção de movimento reduzido dos controles do Configurador, com o teste de navegador correspondente. Os gates do head b84d8911 passaram. O merge usou skip netlify; a publicação permanece separada e a validação assistiva humana continua pendente."
-    },
-    {
-      "source": "app/app.js; tests/mobile-pip-main-browser.cjs; app/config/index.html",
-      "sha": "01858fb6b2e32cf08f01ae958cc87e379447b928",
-      "detail": "O carrossel respeita a preferência atual de movimento reduzido ao trocar páginas, sem fade ou espera. A rotação automática para quando a preferência muda. Chromium local passou a suíte móvel com fixture V5 sintética e 23 recursos verificados contra os blobs da revisão; publicação e revisão assistiva permanecem separadas."
-    },
-        {"source":"app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs","sha":"80d2d3c7805896e56c5d3155d3e0acdc8b5be964","detail":"No estado de movimento reduzido, o botão do hero e os controles de ambientes preservam posição e seleção. Chromium local validou hover, seleção e ciclo da página; o movimento normal permanece. Revisão assistiva humana e publicação seguem separadas."},
-        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."},
-        {"source":"app/landing/landing.css; tests/home-hero-phone-geometry-browser.cjs","sha":"e97efef5d3bfb8a64a26d164483680b51364f925","detail":"A revisão do movimento reduzido cobre também a transição da ficha e o botão de vídeo. Chromium local confirmou hover e estados em ambos os temas e preferências. Revisão assistiva humana e publicação permanecem separadas."},
-        {"source":"app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs","sha":"7ae31131cfdd59badffd3cedbb2aca799dd399b6","detail":"O modo de movimento reduzido remove deslocamento e escala de hover, seleção, onda e transição do painel da página inicial. A cor de seleção permanece. O teste em Chromium local passou; a prova hospedada no SHA exato continua pendente."},
-        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e877ac4491e866fb7c02ef528e38ddf8e8812208","detail":"O gate do hero agora exige deslocamento de hover no modo normal e posição estática com movimento reduzido. O gate completo passou em Chromium local, em temas claro e escuro e quatro larguras. A execução hospedada do SHA exato permanece separada."},
-        {"source":"tests/ci/public-navigation-semantic-browser.mjs","sha":"e0921e5e2662841c08f9bacc1071685bc32fc5fb","detail":"Chromium e WebKit locais passaram a navegação pública, movimento reduzido e os cenários de divulgação. O teste verifica a ordem nativa de Tab quando links participam dela; quando a preferência da plataforma os omite, verifica ordem DOM e foco programático. Zoom real Chromium 18/18. Leitor de tela humano e preview do SHA continuam separados."},
         {
-            "source": "app/styles.css; app/how-it-works/how-it-works.css; tests/ui-theme-contract.cjs",
-            "sha": "42db88b0da710c34c3e4b2048368485c09187e96",
-            "detail": "Os cartões editoriais e interativos agora limitam os seletores aos contêineres reais de cada consumidor. Cache e proveniência das páginas foram atualizados. O contrato de tema e os 13 testes ARC-03C passaram localmente; a validação de outros estados permanece aberta."
-          },
-        {"source": "app/styles.css; tests/buyer-v5-browser.cjs; app/config/index.html", "sha": "ce6a4f9612ab12ee00006094eca38ef5ec92122c", "detail": "Configurator carousel indicators retain their compact visual shape inside 24px pointer targets. Local Chromium checked non-overlap at 320, 390 and 1366px, forced colors and reduced motion. Full assistive review and hosted publication remain separate."},
-        {"source":"app/config/index.html; app/styles.css; tests/ui-theme-contract.cjs; tests/flow-layout-browser.cjs","sha":"9dd358f28801042fed0138f34022fc4e850c5b9a","detail":"A fam\u00edlia neutra reutiliza a classe visually-hidden j\u00e1 compartilhada por Admin e Configurador. Remove a regra local duplicada e preserva an\u00fancio polite, t\u00edtulo sem\u00e2ntico e aus\u00eancia de foco. Chromium e WebKit passaram em 320, 390 e 1366px nos dois temas. Homologa\u00e7\u00e3o assistiva humana permanece separada."},
+          "source": "tests/ci/shared-style-cache-browser.cjs",
+          "sha": "39ff72f4ba8eb628942aff9a04b4ae185a55a1b2",
+          "detail": "Scoped CSSOM test distinguishes editorial cards from interactive Configurator cards in both themes, including selected, blocked and keyboard-focus states. Shared stylesheet cache identities agree locally. No global token equivalence or cross-component refactor is inferred."
+        },
+        {
+          "source": "tests/ui-theme-browser.cjs",
+          "sha": "fecc30fda9f7f144747ad2894e6467281b4d7cba",
+          "detail": "Scoped Admin focus rules reuse the existing theme role instead of an undefined --focus fallback. Local Chromium checked ordinary and pricing-switch keyboard focus in light and dark. No global palette or component geometry changes were introduced."
+        },
+        {
+          "source": "Product PR #1466; app/admin/admin.css; tests/ui-theme-browser.cjs",
+          "sha": "7c720bdcee4d3c6cd0d27d252272e416c5515485",
+          "detail": "Selective Admin focus role reuse published with context-specific widths and offsets. Other shared CSS families remain partial."
+        },
+        {
+          "source": "app/styles.css; tests/mobile-pip-main-browser.cjs",
+          "sha": "2e2bbc70f333e890f6b6b24340a867a9a41ffbf1",
+          "detail": "O Configurador removia a duração das transições, mas ainda deslocava botões, amostras e setas no hover com movimento reduzido. A regra contextual agora preserva a posição nesses controles; o Chromium local verificou a seta com e sem a preferência, mantendo o comportamento normal. As demais famílias continuam abertas."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1504",
+          "sha": "7719b8a4f65b7dbb4b7cf97e1ff3bbbac3729169",
+          "detail": "A promoção seletiva levou à main a correção de movimento reduzido dos controles do Configurador, com o teste de navegador correspondente. Os gates do head b84d8911 passaram. O merge usou skip netlify; a publicação permanece separada e a validação assistiva humana continua pendente."
+        },
+        {
+          "source": "app/app.js; tests/mobile-pip-main-browser.cjs; app/config/index.html",
+          "sha": "01858fb6b2e32cf08f01ae958cc87e379447b928",
+          "detail": "O carrossel respeita a preferência atual de movimento reduzido ao trocar páginas, sem fade ou espera. A rotação automática para quando a preferência muda. Chromium local passou a suíte móvel com fixture V5 sintética e 23 recursos verificados contra os blobs da revisão; publicação e revisão assistiva permanecem separadas."
+        },
+        {
+          "source": "app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "80d2d3c7805896e56c5d3155d3e0acdc8b5be964",
+          "detail": "No estado de movimento reduzido, o botão do hero e os controles de ambientes preservam posição e seleção. Chromium local validou hover, seleção e ciclo da página; o movimento normal permanece. Revisão assistiva humana e publicação seguem separadas."
+        },
+        {
+          "source": "tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "e745a0e95aa8a5f269bb44ff793465867b25bf39",
+          "detail": "O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."
+        },
+        {
+          "source": "app/landing/landing.css; tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "e97efef5d3bfb8a64a26d164483680b51364f925",
+          "detail": "A revisão do movimento reduzido cobre também a transição da ficha e o botão de vídeo. Chromium local confirmou hover e estados em ambos os temas e preferências. Revisão assistiva humana e publicação permanecem separadas."
+        },
+        {
+          "source": "app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "7ae31131cfdd59badffd3cedbb2aca799dd399b6",
+          "detail": "O modo de movimento reduzido remove deslocamento e escala de hover, seleção, onda e transição do painel da página inicial. A cor de seleção permanece. O teste em Chromium local passou; a prova hospedada no SHA exato continua pendente."
+        },
+        {
+          "source": "tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "e877ac4491e866fb7c02ef528e38ddf8e8812208",
+          "detail": "O gate do hero agora exige deslocamento de hover no modo normal e posição estática com movimento reduzido. O gate completo passou em Chromium local, em temas claro e escuro e quatro larguras. A execução hospedada do SHA exato permanece separada."
+        },
+        {
+          "source": "tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "e0921e5e2662841c08f9bacc1071685bc32fc5fb",
+          "detail": "Chromium e WebKit locais passaram a navegação pública, movimento reduzido e os cenários de divulgação. O teste verifica a ordem nativa de Tab quando links participam dela; quando a preferência da plataforma os omite, verifica ordem DOM e foco programático. Zoom real Chromium 18/18. Leitor de tela humano e preview do SHA continuam separados."
+        },
+        {
+          "source": "app/styles.css; app/how-it-works/how-it-works.css; tests/ui-theme-contract.cjs",
+          "sha": "42db88b0da710c34c3e4b2048368485c09187e96",
+          "detail": "Os cartões editoriais e interativos agora limitam os seletores aos contêineres reais de cada consumidor. Cache e proveniência das páginas foram atualizados. O contrato de tema e os 13 testes ARC-03C passaram localmente; a validação de outros estados permanece aberta."
+        },
+        {
+          "source": "app/styles.css; tests/buyer-v5-browser.cjs; app/config/index.html",
+          "sha": "ce6a4f9612ab12ee00006094eca38ef5ec92122c",
+          "detail": "Configurator carousel indicators retain their compact visual shape inside 24px pointer targets. Local Chromium checked non-overlap at 320, 390 and 1366px, forced colors and reduced motion. Full assistive review and hosted publication remain separate."
+        },
+        {
+          "source": "app/config/index.html; app/styles.css; tests/ui-theme-contract.cjs; tests/flow-layout-browser.cjs",
+          "sha": "9dd358f28801042fed0138f34022fc4e850c5b9a",
+          "detail": "A família neutra reutiliza a classe visually-hidden já compartilhada por Admin e Configurador. Remove a regra local duplicada e preserva anúncio polite, título semântico e ausência de foco. Chromium e WebKit passaram em 320, 390 e 1366px nos dois temas. Homologação assistiva humana permanece separada."
+        },
         {
           "source": "Product PR #1590; app/core/scene-component.css; tests/stone-browser.cjs",
           "sha": "1e9232bf0f75c7a16500fdcf1dd6c79a3083ccb9",
@@ -4360,9 +4399,14 @@
           "source": "app/admin/admin.js; app/admin/admin.css; app/app.js; app/styles.css; tests/admin-v5-save-browser.cjs; tests/buyer-v5-browser.cjs",
           "sha": "7bee14372f201cc6860f05a9d4db6e15e6f3bbb3",
           "detail": "REJECTED: a single global Admin/Configurator feedback treatment. Admin inline status changes between polite and assertive according to blocking state; the Configurator failure banner blocks the workspace and offers retry only for recoverable failures. Local synthetic V5 browser tests passed in installed Chrome, and 27 publication/read/authorization contract tests passed. No hosted Identity or human assistive proof is inferred."
+        },
+        {
+          "source": "FND-01; TOK-02; VIS-002C/#1576; CMP-009/#1105; CMP-008/#951; CMP-017; #1590; CMP-010; tests/ui-theme-contract.cjs",
+          "sha": "1350059c825101d64047527ee265ba4ffefc7def",
+          "detail": "Reconciliation of the eight FND-03 families against existing scoped receipts: (1) visually-hidden reused by Admin/Configurator, #1577; (2) existing focus alias with contextual geometry, #1466/TOK-02; (3) approved contextual text roles and superseded literal cleanup, VIS-002C/#1576; (4) public CTA shared typography/alignment with distinct header controls, CMP-009/#1105; (5) shared brand loading guard with slot-specific geometry, #951, public header reflow #1595; (6) distinct selection semantics and compact carousel targets, CMP-017/CMP-012; (7) scene masks and hotspot tags shared by Configurator/Viewer with contextual focus/opacity, #1590; (8) global Admin/Configurator feedback extraction rejected because inline status and blocking retry have different responsibilities, verified by existing synthetic browser receipts and publication tests. Current main/development CSS and consumer source comparison found no semantic differences in these scoped files; ui-theme-contract passed and 40 publication/access/fullscreen tests passed at this development revision. Human assistive approval and the original authenticated brand screenshot remain separate obligations; no global visual approval is claimed."
         }
       ],
-      "nextAction": "Preserve promoted scene masks and markers. Global Admin/Configurator feedback unification was rejected for the reviewed consumers; retain their contextual roles. Review any other equivalent family-8 consumers and human evidence separately."
+      "nextAction": "FND-03 encerrado por decisões contextuais das oito famílias. Preservar os contratos específicos e acompanhar homologação assistiva em TST-021 e aprovações visuais nos respectivos IDs."
     },
     {
       "order": 51,
