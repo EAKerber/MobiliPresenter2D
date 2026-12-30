@@ -166,10 +166,10 @@ async function main() {
       await authPage.locator('#loginForm button[type="submit"]').click();
       await authPage.waitForFunction(() => window.__loginRequested);
       const submit = authPage.locator('#loginForm button[type="submit"]');
-      assert.equal(await submit.getAttribute("aria-busy"), "true");
+      assert.equal(await submit.isDisabled(), true);
       assert.equal(await submit.evaluate(el => getComputedStyle(el).cursor), "wait");
       await authPage.evaluate(() => window.__rejectHeldLogin());
-      await authPage.waitForFunction(() => !document.querySelector('#loginForm button[type="submit"]').hasAttribute("aria-busy"));
+      await authPage.waitForFunction(() => !document.querySelector('#loginForm button[type="submit"]').disabled);
       assert.equal(await submit.isEnabled(), true);
       await authPage.locator("#recoveryButton").click();
       await authPage.waitForFunction(message => document.querySelector("#loginMessage")?.textContent === message, copy.recoveryFallback);

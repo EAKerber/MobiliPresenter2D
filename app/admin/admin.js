@@ -1812,7 +1812,7 @@ async function showUser(user) {
     retry.className = "button button--secondary";
     retry.textContent = adminLoadCopy.retryLoad;
     retry.addEventListener("click", async () => {
-      const restoreFocus = document.activeElement === retry; retry.setAttribute("aria-busy", "true"); retry.disabled = true;
+      const restoreFocus = document.activeElement === retry; retry.disabled = true;
       let currentUser = null;
       try { currentUser = await getUser(); } catch { /* Session requires a fresh check. */ }
       if (runId !== adminViewRun) return;
@@ -1857,7 +1857,6 @@ function showPasswordAction(type, token) {
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const submit = loginForm.querySelector("button[type=submit]");
-  submit.setAttribute("aria-busy", "true");
   submit.disabled = true;
   setMessage(loginMessage, authenticationCopy.loginProgress, "progress");
   try {
@@ -1867,7 +1866,6 @@ loginForm.addEventListener("submit", async (event) => {
     setMessage(loginMessage, authenticationCopy.loginFallback, "error", true);
   } finally {
     submit.disabled = false;
-    submit.removeAttribute("aria-busy");
   }
 });
 
@@ -2592,7 +2590,7 @@ function showAdminLoadError(error, runId) {
   retry.className = "button button--secondary";
   retry.textContent = adminLoadCopy.retryLoad;
   retry.addEventListener("click", async () => {
-    const restoreFocus = document.activeElement === retry; retry.setAttribute("aria-busy", "true"); retry.disabled = true;
+    const restoreFocus = document.activeElement === retry; retry.disabled = true;
     let currentUser = null;
     try { currentUser = await getUser(); } catch { /* Session requires a fresh check. */ }
     if (runId === adminViewRun) { await showUser(currentUser); restoreAdminRetryFocus(restoreFocus, runId + 1); }
