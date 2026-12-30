@@ -1414,6 +1414,26 @@ test('Buyer lifecycle changes trigger the composed authorization gate on both de
   const route = workflow.commands.find(entry => entry.command.includes('node --test tests/access-buyer-grant-lifecycle.test.mjs'));
   assert(route && !route.if && !route.jobIf);
   assert(route.command.includes('tests/ci/cp-public-session-contract.test.mjs'));
+  const crosswalk = JSON.parse(readFileSync(path.join(root, 'tools/ci/tst-002-access-boundary-crosswalk.json'), 'utf8'));
+  const proof = crosswalk.adminStaffProof;
+  assert(proof && proof.contract.includes('MD-006') && proof.risk && proof.fixture);
+  assert.equal(proof.evidence.level, 'E2');
+  assert.equal(proof.execution.workflow, workflowPath);
+  assert.equal(proof.execution.job, 'configuration-boundaries');
+  assert.equal(proof.source.file, 'tests/access-buyer-grant-lifecycle.test.mjs');
+  const source = readFileSync(path.join(root, proof.source.file), 'utf8');
+  const start = source.indexOf('test("' + proof.source.test + '"');
+  assert(start >= 0, proof.source.test);
+  const end = source.indexOf('\ntest(', start + 1);
+  const body = source.slice(start, end < 0 ? undefined : end);
+  for (const item of proof.source.anchors) assert(body.includes(item), item);
+  const execution = workflow.commands.find(entry => entry.jobId === proof.execution.job && entry.command.includes(proof.execution.command));
+  assert(execution && !execution.if && !execution.jobIf);
+  for (const name of proof.execution.events) {
+    const event = workflow.events.find(entry => entry.name === name);
+    assert(event && event.paths.includes(proof.source.file), name);
+    assert.deepEqual([...event.branches].sort(), [...proof.execution.branches].sort());
+  }
 });
 
 test('TST-002/TST-004 Buyer carousel styles reach the browser contract', () => {

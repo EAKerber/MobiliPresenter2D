@@ -891,6 +891,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source":"tools/ci/tst-002-access-boundary-crosswalk.json; tests/access-buyer-grant-lifecycle.test.mjs; .github/workflows/buyer-configuration-boundary.yml","detail":"The existing Admin/Staff grant-management test is linked to its exact role-policy assertions and executable CI job. It covers list, issue and revoke for authorized roles and denies customer or missing identity before storage or mail. Identity and mail are synthetic; hosted delivery remains unverified."},
         {
           "source": "tools/ci/tst-002-access-boundary-crosswalk.json; tests/access-postgres-lifecycle.test.mjs; tests/ci/test-impact-selector.test.mjs",
           "sha": "1f69cb7085779042cc978fc938786c605a8fa69d",
@@ -1523,6 +1524,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tools/ci/tst-002-access-boundary-crosswalk.json; tests/access-buyer-grant-lifecycle.test.mjs; .github/workflows/buyer-configuration-boundary.yml","detail":"The existing Admin/Staff grant-management test is linked to its exact role-policy assertions and executable CI job. It covers list, issue and revoke for authorized roles and denies customer or missing identity before storage or mail. Identity and mail are synthetic; hosted delivery remains unverified."},
         {"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs","detail":"The existing impact map now links representative critical assertions across product bundles to their actual source, consumer, risk, fixture, owner and workflow command. The selector verifies these links and retains the detailed access, V5 and scene crosswalks. Browser, local and hosted evidence remain distinct; full critical-contract coverage is not inferred from one assertion per bundle."},
         {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","detail":"Development push now validates the assertion crosswalks with the existing selector suite, including shared-scene-only changes. The regression checks the three crosswalk paths and the push command; matrix pins refresh workflow provenance. No runtime or hosted behavior changes."},
         {
