@@ -27,6 +27,20 @@ test("temporary access lifecycle against an isolated PostgreSQL database", { ski
   assert.equal(existing.rows[0].schema, null, "test database must be empty");
   const migration = await readFile(new URL("../netlify/access/migrations/20261012202813_temporary_access_v1.sql", import.meta.url), "utf8");
   await owner.query(migration);
+  // The disposable database may lack Supabase's API roles. Create them only
+  // inside a transaction and roll back both roles and synthetic fixture writes.
+  const validation = await owner.connect();
+  try {
+    await validation.query("BEGIN");
+    await validation.query(`DO $roles$ BEGIN
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+    END $roles$;`);
+    const boundary = await readFile(new URL("./sql/md006-access-lifecycle-rollback.sql", import.meta.url), "utf8");
+    await validation.query(boundary);
+  } finally {
+    try { await validation.query("ROLLBACK"); } finally { validation.release(); }
+  }
   // Only the test adapter disables TLS for the loopback service.
   pg.Pool = class extends OriginalPool {
     constructor(options) {
