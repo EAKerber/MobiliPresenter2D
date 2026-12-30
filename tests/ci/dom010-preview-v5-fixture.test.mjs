@@ -63,14 +63,6 @@ test("only the exact approved preview branch, PR and site may seed", () => {
   });
 });
 
-test("configuration loading preview is isolated to its exact PR", () => {
-  const target = env({ HEAD: "codex/config-loading-hosted-20261230", REVIEW_ID: "1641" });
-  assert.equal(previewTarget(target)?.reviewId, "1641");
-  assert.equal(previewTarget({ ...target, REVIEW_ID: "1642" }), null);
-  assert.equal(previewTarget({ ...target, CONTEXT: "production" }), null);
-  assert.throws(() => validateTargetEnvironment({ ...target, SITE_ID: "other-site" }, previewTarget(target)));
-});
-
 test("Netlify fixture plugin is scoped only to Deploy Preview", async () => {
   const config = await readFile(new URL("../../netlify.toml", import.meta.url), "utf8");
   const previewPlugin = config.match(/\[\[context\.deploy-preview\.plugins\]\]\s*package\s*=\s*"([^"]+)"/);

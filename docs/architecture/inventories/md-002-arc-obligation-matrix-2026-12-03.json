@@ -2211,7 +2211,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "1e589fce75f8c134ec01417d141dca7b4d0dd77d"
+          "blobSha": "6b9e3dcfe5af0626b50dbea4090756ccd0c6a49c"
         },
         {
           "path": "tests/flow-layout-browser.cjs",
@@ -2387,7 +2387,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "1e589fce75f8c134ec01417d141dca7b4d0dd77d"
+          "blobSha": "6b9e3dcfe5af0626b50dbea4090756ccd0c6a49c"
         }
       ],
       "workflows": [
@@ -2461,7 +2461,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "1e589fce75f8c134ec01417d141dca7b4d0dd77d",
+              "blobSha": "6b9e3dcfe5af0626b50dbea4090756ccd0c6a49c",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             }
           ]
