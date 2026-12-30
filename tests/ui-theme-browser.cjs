@@ -148,7 +148,7 @@ async function assertBrandSwapDuringSlowLoad(browser, origin) {
   const lightGate = new Promise(resolve => { releaseLight = resolve; });
   try {
     await page.addInitScript(() => localStorage.setItem("casa-ui-theme-mode-v1", "dark"));
-    await page.route("**/branding/logo-light-380.png", async route => {
+    await page.route("**/branding/logo-light-splash-1548.png", async route => {
       await lightGate;
       try { await route.continue(); } catch (_) { /* Request may have been canceled. */ }
     });
@@ -170,14 +170,14 @@ async function assertBrandSwapDuringSlowLoad(browser, origin) {
     });
     assert.deepEqual(await readBrand(), {
       theme: "dark", background: "rgb(23, 24, 22)",
-      light: { visible: false, src: "/branding/logo-light-380.png" },
-      dark: { visible: true, src: "/branding/logo-dark-380.png" }
+      light: { visible: false, src: "/branding/logo-light-splash-1548.png" },
+      dark: { visible: true, src: "/branding/logo-dark-splash-1548.png" }
     });
     await page.evaluate(() => window.CASA_UI_THEME.setMode("light"));
     assert.deepEqual(await readBrand(), {
       theme: "light", background: "rgb(255, 255, 255)",
-      light: { visible: true, src: "/branding/logo-light-380.png" },
-      dark: { visible: false, src: "/branding/logo-dark-380.png" }
+      light: { visible: true, src: "/branding/logo-light-splash-1548.png" },
+      dark: { visible: false, src: "/branding/logo-dark-splash-1548.png" }
     }, "the dark logo never remains visible on the light header while the light asset loads");
     await page.evaluate(() => window.CASA_UI_THEME.setMode("dark"));
     assert.equal((await readBrand()).dark.visible, true);
@@ -380,6 +380,17 @@ async function main() {
             timeout: 20000
           });
           assert.equal(response && response.status(), 200, shell.path + " HTTP");
+          if (shell.path === "/config/") {
+            const aligned = await page.locator(".private-header--config").evaluate(header => {
+              const brand = header.querySelector(".private-header__brand").getBoundingClientRect();
+              const actions = header.querySelector(".private-header__actions").getBoundingClientRect();
+              return Math.abs((brand.top + brand.bottom) - (actions.top + actions.bottom)) <= 2
+                && brand.right <= actions.left;
+            });
+            assert(aligned, "Configurator brand and actions share one header row at this viewport");
+            assert.equal(await page.locator(".private-header--config .private-header__page-name").isVisible(), false,
+              "Configurator title is available to assistive technology without occupying header space");
+          }
           const hiddenSelector = shell.path === "/admin.html"
             ? ".private-header__brand strong.visually-hidden"
             : shell.path === "/config/"
@@ -518,6 +529,24 @@ async function main() {
             if (shell.path === "/config/" && palette === "light")
               await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
             await page.evaluate(mode => window.CASA_UI_THEME.setMode(mode), palette);
+            if (await control.evaluate(button => Boolean(button.closest(".site-header, .private-header")))) {
+              await page.waitForFunction(() => {
+                const button = document.querySelector("[data-ui-theme-toggle]");
+                if (!button) return false;
+                const probe = document.createElement("span");
+                probe.style.color = "var(--ui-theme-control-border)";
+                button.append(probe);
+                const matches = getComputedStyle(button).borderTopColor === getComputedStyle(probe).color;
+                probe.remove();
+                return matches;
+              });
+              await assertConsumerToken(control, "borderTopColor", "--ui-theme-control-border", shell.path + " theme header border");
+              const headerBorder = await control.evaluate(button => {
+                const style = getComputedStyle(button);
+                return [style.borderTopStyle, style.borderTopWidth];
+              });
+              assert.deepEqual(headerBorder, ["solid", "1px"], shell.path + " uses the shared outlined theme control");
+            }
             // Reduced-motion styles still apply a short transition. Read the settled surface.
             if (shell.path === "/config/") {
               await page.waitForFunction(expected => {
@@ -597,7 +626,7 @@ async function main() {
                 const rect = image.getBoundingClientRect();
                 return {
                   src: image.getAttribute("src"),
-                  expectedSrc: configBrand ? "/branding/logo-" + expectedVariant + "-380.png" : image.getAttribute("data-src-" + expectedVariant),
+                  expectedSrc: configBrand ? "/branding/logo-" + expectedVariant + "-splash-1548.png" : image.getAttribute("data-src-" + expectedVariant),
                   configBrand,
                   theme,
                   configHeaderBackground: configHeader ? getComputedStyle(configHeader).backgroundColor : null,
@@ -614,7 +643,7 @@ async function main() {
               assert(header, "Configurator exposes its header brand");
               assert.equal(header.configHeaderBackground, palette === "light" ? "rgb(255, 255, 255)" : "rgb(23, 24, 22)",
                 "Configurator header background follows the selected palette");
-              assert.equal(header.src, palette === "light" ? "/branding/logo-light-380.png" : "/branding/logo-dark-380.png",
+              assert.equal(header.src, palette === "light" ? "/branding/logo-light-splash-1548.png" : "/branding/logo-dark-splash-1548.png",
                 "Configurator uses the logo with contrast against its actual background");
               if (palette === "light") await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
             }

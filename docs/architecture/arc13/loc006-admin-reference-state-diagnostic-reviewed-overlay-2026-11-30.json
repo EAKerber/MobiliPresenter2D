@@ -20,8 +20,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0",
-      "sha256": "3d998734fcf849805f2a2d0bcd90d812774d7aeab0231f05c08acad70dd493ee"
+      "gitBlob": "85f499a02839fede1cf52ca57f8e7a7b38ef111d",
+      "sha256": "65e9f7b492e77d8bbfeee3e4dc00fbf58b5baae7824646cb38bad1e0f8e939fd"
     },
     "app/admin/admin.js": {
       "gitBlob": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330",
@@ -47,7 +47,7 @@
       "id": "c09168c1308deb89",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "3d998734fcf849805f2a2d0bcd90d812774d7aeab0231f05c08acad70dd493ee",
+        "sourceSha256": "65e9f7b492e77d8bbfeee3e4dc00fbf58b5baae7824646cb38bad1e0f8e939fd",
         "line": 64,
         "column": 131,
         "sink": "text:code",
@@ -67,7 +67,7 @@
       "id": "58c1e4517b3c3aa5",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "3d998734fcf849805f2a2d0bcd90d812774d7aeab0231f05c08acad70dd493ee",
+        "sourceSha256": "65e9f7b492e77d8bbfeee3e4dc00fbf58b5baae7824646cb38bad1e0f8e939fd",
         "line": 80,
         "column": 214,
         "sink": "attribute:value",
@@ -87,7 +87,7 @@
       "id": "5e341181d884abbd",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "3d998734fcf849805f2a2d0bcd90d812774d7aeab0231f05c08acad70dd493ee",
+        "sourceSha256": "65e9f7b492e77d8bbfeee3e4dc00fbf58b5baae7824646cb38bad1e0f8e939fd",
         "line": 80,
         "column": 246,
         "sink": "attribute:value",
@@ -107,7 +107,7 @@
       "id": "c73f155ce1e7f142",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "3d998734fcf849805f2a2d0bcd90d812774d7aeab0231f05c08acad70dd493ee",
+        "sourceSha256": "65e9f7b492e77d8bbfeee3e4dc00fbf58b5baae7824646cb38bad1e0f8e939fd",
         "line": 80,
         "column": 280,
         "sink": "attribute:value",
@@ -864,5 +864,5 @@
       ]
     ],
     "retired": []
-  }
+  },"headerSourceRevalidation":{"scope":"Header logo resolution and theme cache revision; reviewed text, sink and ownership preserved by exact matching.","mappedIds":[["c09168c1308deb89","c09168c1308deb89"],["58c1e4517b3c3aa5","58c1e4517b3c3aa5"],["5e341181d884abbd","5e341181d884abbd"],["c73f155ce1e7f142","c73f155ce1e7f142"]]}
 }
