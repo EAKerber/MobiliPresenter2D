@@ -1493,6 +1493,9 @@ test('TST-002 access database proof reaches the disposable PostgreSQL gate', () 
   assert(runner.includes('./sql/md006-access-lifecycle-rollback.sql'));
   assert(runner.includes('await validation.query(boundary)'));
   assert(runner.includes('await validation.query("ROLLBACK")'));
+  const staff = proof.staffLifecycle;
+  assert(staff && staff.source.file === proof.runner && staff.risk && staff.fixture);
+  for (const anchor of staff.source.anchors) assert(runner.includes(anchor), anchor);
   const race = proof.httpRace;
   assert(race && race.source.file === proof.runner && race.risk && race.fixture);
   for (const anchor of race.source.anchors) assert(runner.includes(anchor), anchor);

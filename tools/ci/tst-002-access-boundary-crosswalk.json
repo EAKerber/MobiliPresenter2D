@@ -211,6 +211,22 @@
         "level": "E2",
         "kind": "concurrent HTTP redemption; hosted identity separate"
       }
+    },
+    "staffLifecycle": {
+      "assertionId": "GRANTS.POSTGRES.HTTP.STAFF",
+      "consumer": "Staff grant administration and customer denial",
+      "risk": "Staff cannot manage grants, customers gain grant authority, or revocation leaves a live session.",
+      "source": {
+        "file": "tests/access-postgres-lifecycle.test.mjs",
+        "anchors": [
+          "assert.equal((await grants(request(\"/api/access/grants\", \"GET\"))).status, 403);",
+          "assert.equal(staffCreated.status, 201);",
+          "assert.ok(listed.some((item) => item.id === staffResult.grantId && item.issued_by_identity_id === \"synthetic-staff\"));",
+          "assert.deepEqual(await (await staffStatus()).json(), { authenticated: false });",
+          "assert.equal(staffStored.rows[0].revoked_by_identity_id, \"synthetic-staff\");"
+        ]
+      },
+      "fixture": "Real HTTP handlers and runtime-role disposable PostgreSQL; synthetic Identity and mail."
     }
   }
 }
