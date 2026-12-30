@@ -839,6 +839,7 @@
         "app/app.js",
         "app/config/index.html",
         "app/styles.css",
+        "app/core/ui-copy.js",
         "tests/buyer-v5-browser.cjs",
         "app/data/configurator-settings.js",
         "app/data/mask-data.js",
@@ -878,7 +879,7 @@
           "commands": [
             "node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review"
           ],
-          "assertion": "Buyer published configuration rejects invalid data, keeps the workspace closed, and retries transient failures with focus restored after recovery. Module carousel targets remain separated and usable with keyboard, forced colors and reduced motion."
+          "assertion": "Buyer published configuration rejects invalid data, keeps the workspace closed, announces initial and retry loading without duplicate requests, and restores focus after recovery. Module carousel targets remain separated and usable with keyboard, forced colors and reduced motion."
         }
       ]
     },
