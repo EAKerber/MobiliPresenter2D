@@ -675,7 +675,7 @@
       "id": "ADMIN-RETRY-FOCUS",
       "source": {
         "path": "tests/admin-v5-save-browser.cjs",
-        "blobSha": "5cc5e20d79980dc6a7322326ab3f44b1c2a197f4"
+        "blobSha": "73cdd6897e3ee978c8a793634edc744e3e4a4d93"
       },
       "assertion": "a repeated failed retry returns keyboard focus to the replacement retry",
       "contract": "Admin retry preserves keyboard focus",
@@ -698,7 +698,7 @@
       "id": "ADMIN-RETRY-IDENTITY",
       "source": {
         "path": "tests/admin-v5-save-browser.cjs",
-        "blobSha": "5cc5e20d79980dc6a7322326ab3f44b1c2a197f4"
+        "blobSha": "73cdd6897e3ee978c8a793634edc744e3e4a4d93"
       },
       "assertion": "a stale retry cannot reopen the editor",
       "contract": "Retry respects the current identity",
@@ -2217,7 +2217,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "5cc5e20d79980dc6a7322326ab3f44b1c2a197f4"
+          "blobSha": "73cdd6897e3ee978c8a793634edc744e3e4a4d93"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -2290,7 +2290,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "5cc5e20d79980dc6a7322326ab3f44b1c2a197f4",
+              "blobSha": "73cdd6897e3ee978c8a793634edc744e3e4a4d93",
               "scope": "Local Admin browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -2392,7 +2392,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "5cc5e20d79980dc6a7322326ab3f44b1c2a197f4",
+          "blobSha": "73cdd6897e3ee978c8a793634edc744e3e4a4d93",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         },
         {
@@ -2466,7 +2466,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "5cc5e20d79980dc6a7322326ab3f44b1c2a197f4",
+              "blobSha": "73cdd6897e3ee978c8a793634edc744e3e4a4d93",
               "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
             },
             {
