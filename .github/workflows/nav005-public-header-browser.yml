@@ -34,6 +34,7 @@ on:
       - 'scripts/compile-primary-pages.mjs'
       - 'tests/arc03c-source-authority.test.mjs'
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'tests/user-review-accessibility-browser.cjs'
       - 'tests/viewer-secondary-header-browser-gate.mjs'
       - '.github/workflows/nav005-public-header-browser.yml'
 
@@ -69,6 +70,10 @@ jobs:
           node -e 'const p=require("/tmp/m2d-nav005/node_modules/playwright/package.json");if(p.version!=="1.62.1")process.exit(1)'
           mkdir -p node_modules
           ln -s /tmp/m2d-nav005/node_modules/playwright node_modules/playwright
+      - name: Verify focus, return to top and configuration loading
+        env:
+          NODE_PATH: /tmp/m2d-nav005/node_modules
+        run: node tests/user-review-accessibility-browser.cjs
       - name: Serve only the local static app
         shell: bash
         run: |

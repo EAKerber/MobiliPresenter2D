@@ -111,6 +111,7 @@
           ],
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
+            "tests/user-review-accessibility-browser.cjs",
             "app/tools/test-public-video-fullscreen.cjs",
             "app/core/public-video-fullscreen.js",
             "app/how-it-works/**",
@@ -171,6 +172,7 @@
           "types": null,
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
+            "tests/user-review-accessibility-browser.cjs",
             "app/tools/test-public-video-fullscreen.cjs",
             "app/core/public-video-fullscreen.js",
             "app/how-it-works/**",
@@ -280,6 +282,7 @@
             "scripts/compile-primary-pages.mjs",
             "tests/arc03c-source-authority.test.mjs",
             "tests/ci/public-navigation-semantic-browser.mjs",
+            "tests/user-review-accessibility-browser.cjs",
             "tests/viewer-secondary-header-browser-gate.mjs",
             ".github/workflows/nav005-public-header-browser.yml"
           ]
@@ -317,6 +320,7 @@
           ],
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
+            "tests/user-review-accessibility-browser.cjs",
             "app/tools/test-public-video-fullscreen.cjs",
             "app/core/public-video-fullscreen.js",
             "app/how-it-works/**",
@@ -377,6 +381,7 @@
           "types": null,
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
+            "tests/user-review-accessibility-browser.cjs",
             "app/tools/test-public-video-fullscreen.cjs",
             "app/core/public-video-fullscreen.js",
             "app/how-it-works/**",
@@ -762,5 +767,14 @@
     "deployId": "6b343ba68caa54d63e711bdf",
     "context": "production",
     "scope": "Selective promotion of the approved public font reflow and local browser checks. Visual approval covers three routes at 200/400% zoom and enlarged font; human assistive review remains separate."
+  },
+  "accessibilityRegression": {
+    "test": "tests/user-review-accessibility-browser.cjs",
+    "command": "node tests/user-review-accessibility-browser.cjs",
+    "workflows": [
+      ".github/workflows/nav005-public-header-browser.yml",
+      ".github/workflows/development-public-navigation-semantic.yml"
+    ],
+    "scope": "Local Chromium: expanded rounded focus, same-page return to top, cross-page intro suppression and fail-closed configuration loading. Human assistive review remains separate."
   }
 }

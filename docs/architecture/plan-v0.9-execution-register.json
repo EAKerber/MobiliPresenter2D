@@ -1504,6 +1504,10 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "tests/user-review-accessibility-browser.cjs; tools/ci/tst-004-public-navigation-crosswalk.json; .github/workflows/nav005-public-header-browser.yml; .github/workflows/development-public-navigation-semantic.yml",
+          "detail": "O gate de navegação local agora executa o teste de foco arredondado após expansão, retorno ao topo, entrada da página inicial e carregamento seguro do configurador. O teste Chromium local e os 72 testes de seleção e alcance passaram. A aprovação assistiva humana e a execução no SHA da PR permanecem separadas."
+        },
+        {
           "source": "tests/md002-arc-obligation-matrix.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
           "sha": "3ec991b3447a203d9e0e7a9f8c49d22e2320ee5f",
           "detail": "A matriz vincula a repetição de falha e a troca de identidade no Admin, além das coordenadas de máscara dos dois renderizadores, às assertions de navegador e aos workflows que as executam. A prova é sintética e limitada aos contratos identificados."
@@ -1971,6 +1975,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/user-review-accessibility-browser.cjs; tools/ci/tst-004-public-navigation-crosswalk.json; .github/workflows/nav005-public-header-browser.yml; .github/workflows/development-public-navigation-semantic.yml",
+          "detail": "O gate de navegação local agora executa o teste de foco arredondado após expansão, retorno ao topo, entrada da página inicial e carregamento seguro do configurador. O teste Chromium local e os 72 testes de seleção e alcance passaram. A aprovação assistiva humana e a execução no SHA da PR permanecem separadas."
+        },
         {
           "source": "tests/md002-arc-obligation-matrix.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
           "sha": "3ec991b3447a203d9e0e7a9f8c49d22e2320ee5f",

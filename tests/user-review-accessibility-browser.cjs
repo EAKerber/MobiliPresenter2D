@@ -12,15 +12,23 @@ const server=http.createServer((req,res)=>{
 (async()=>{
  await new Promise(r=>server.listen(0,"127.0.0.1",r));
  const base="http://127.0.0.1:"+server.address().port;
- const browser=await chromium.launch({channel:"chrome",headless:true});
+ const browser=await chromium.launch({headless:true,...(process.env.M2D_CHROMIUM_CHANNEL?{channel:process.env.M2D_CHROMIUM_CHANNEL}:{})});
  try {
   const page=await browser.newPage();
   await page.goto(base+"/how-it-works/");
   const summary=page.locator(".foundation-item summary").first();
   await summary.focus();
   assert.equal(await summary.evaluate(e=>getComputedStyle(e.parentElement).outlineStyle),"solid");
+  const collapsed=await summary.evaluate(e=>e.parentElement.getBoundingClientRect().height);
   await summary.press("Enter");assert.equal(await summary.evaluate(e=>e.parentElement.open),true);
+  const expanded=await summary.evaluate(e=>({height:e.parentElement.getBoundingClientRect().height,
+    radius:parseFloat(getComputedStyle(e.parentElement).borderTopLeftRadius),
+    outline:getComputedStyle(e.parentElement).outlineStyle}));
+  assert.ok(expanded.height>collapsed,"focus outline follows expanded card");
+  assert.ok(expanded.radius>0,"focus follows rounded corners");
+  assert.equal(expanded.outline,"solid");
   await page.locator("footer a").click();assert.equal(new URL(page.url()).hash,"#topo");
+  await page.waitForFunction(()=>window.scrollY<3);
   await page.goto(base+"/");
   assert.notEqual(await page.locator(".intro-splash").evaluate(e=>getComputedStyle(e).display),"none");
   await page.goto(base+"/about/");await page.locator("header .brand").click();
