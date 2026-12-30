@@ -148,7 +148,7 @@ async function assertBrandSwapDuringSlowLoad(browser, origin) {
   const lightGate = new Promise(resolve => { releaseLight = resolve; });
   try {
     await page.addInitScript(() => localStorage.setItem("casa-ui-theme-mode-v1", "dark"));
-    await page.route("**/branding/logo-light-380.png", async route => {
+    await page.route("**/branding/logo-light-splash-1548.png", async route => {
       await lightGate;
       try { await route.continue(); } catch (_) { /* Request may have been canceled. */ }
     });
@@ -170,14 +170,14 @@ async function assertBrandSwapDuringSlowLoad(browser, origin) {
     });
     assert.deepEqual(await readBrand(), {
       theme: "dark", background: "rgb(23, 24, 22)",
-      light: { visible: false, src: "/branding/logo-light-380.png" },
-      dark: { visible: true, src: "/branding/logo-dark-380.png" }
+      light: { visible: false, src: "/branding/logo-light-splash-1548.png" },
+      dark: { visible: true, src: "/branding/logo-dark-splash-1548.png" }
     });
     await page.evaluate(() => window.CASA_UI_THEME.setMode("light"));
     assert.deepEqual(await readBrand(), {
       theme: "light", background: "rgb(255, 255, 255)",
-      light: { visible: true, src: "/branding/logo-light-380.png" },
-      dark: { visible: false, src: "/branding/logo-dark-380.png" }
+      light: { visible: true, src: "/branding/logo-light-splash-1548.png" },
+      dark: { visible: false, src: "/branding/logo-dark-splash-1548.png" }
     }, "the dark logo never remains visible on the light header while the light asset loads");
     await page.evaluate(() => window.CASA_UI_THEME.setMode("dark"));
     assert.equal((await readBrand()).dark.visible, true);
@@ -552,7 +552,7 @@ async function main() {
                 const rect = image.getBoundingClientRect();
                 return {
                   src: image.getAttribute("src"),
-                  expectedSrc: configBrand ? "/branding/logo-" + expectedVariant + "-380.png" : image.getAttribute("data-src-" + expectedVariant),
+                  expectedSrc: configBrand ? "/branding/logo-" + expectedVariant + "-splash-1548.png" : image.getAttribute("data-src-" + expectedVariant),
                   configBrand,
                   theme,
                   configHeaderBackground: configHeader ? getComputedStyle(configHeader).backgroundColor : null,
@@ -569,7 +569,7 @@ async function main() {
               assert(header, "Configurator exposes its header brand");
               assert.equal(header.configHeaderBackground, palette === "light" ? "rgb(255, 255, 255)" : "rgb(23, 24, 22)",
                 "Configurator header background follows the selected palette");
-              assert.equal(header.src, palette === "light" ? "/branding/logo-light-380.png" : "/branding/logo-dark-380.png",
+              assert.equal(header.src, palette === "light" ? "/branding/logo-light-splash-1548.png" : "/branding/logo-dark-splash-1548.png",
                 "Configurator uses the logo with contrast against its actual background");
               if (palette === "light") await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
             }
