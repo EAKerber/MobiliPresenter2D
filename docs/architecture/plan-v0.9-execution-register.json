@@ -10670,6 +10670,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/pull/156","sha":"c0845bbad03131ab7756a25bbc5fab8cd34cc463","detail":"Os oito originais do Anexo C foram fornecidos e seus hashes conferem. A PR preserva os bytes no arquivo original, na concatenação literal e em um manifesto verificável. Os demais critérios editoriais de DOC-002 permanecem sujeitos à revisão."},
         {
           "source": "Design System main, canonical v0.9 plan editorial readback",
           "sha": "59bb530b14172eb9772b9f89bb62272173f4381c",
