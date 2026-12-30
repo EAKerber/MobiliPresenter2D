@@ -91,7 +91,7 @@
     "htmlFilesScanned": 8,
     "htmlOccurrences": 588,
     "excludedHtmlOccurrences": 14,
-    "javascriptFilesScanned": 62,
+    "javascriptFilesScanned": 63,
     "inlineJavaScriptBlocksScanned": 5,
     "javascriptSinkSites": 512,
     "javascriptTextSourceRecords": 381,
@@ -144,7 +144,7 @@
     "javascriptParseErrors": 0,
     "javascriptNotScannedSources": 0,
     "javascriptNotScannedInlineBlocks": 0,
-    "sourceFiles": 71,
+    "sourceFiles": 72,
     "unassignedOwnerSites": 0,
     "unassignedRouteSites": 0,
     "primaryPageAuthoringMappedOccurrences": 439,
@@ -195,6 +195,14 @@
   },
   "parseErrors": [],
   "skippedSources": [
+    {
+      "source": "app/access/manage.bundle.js",
+      "reason": "generated-or-minified"
+    },
+    {
+      "source": "app/core/private-navigation.bundle.js",
+      "reason": "generated-or-minified"
+    },
     {
       "source": "app/tools/test-access-policy.mjs",
       "reason": "test"
@@ -53650,6 +53658,10 @@
     {
       "path": "app/core/scene-geometry.js",
       "sha256": "ac35d7357afe44689700189618fefd8c8a5392be9562f9cc1aefbf3e92f6a68e"
+    },
+    {
+      "path": "app/core/scene-state-signature.js",
+      "sha256": "b5c756f8dc26949e6bf7a23be7666b12baba96cec75ca7f29a050532dfb25990"
     },
     {
       "path": "app/core/state.js",
