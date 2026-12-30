@@ -4,6 +4,7 @@ import unittest
 import copy
 import json
 import os
+import subprocess
 import tempfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -95,6 +96,29 @@ class DeleteIntentOrderingTests(unittest.TestCase):
         self.assertEqual(events, ["intent", "push"])
 
 
+class RejectedDeleteReadbackTests(unittest.TestCase):
+    def test_push_rejection_does_not_hide_a_live_head(self):
+        branch="codex/branch-hygiene-test"
+        refs={"main":MERGE,branch:SHA}
+        command=["git","push",f"--force-with-lease=refs/heads/{branch}:{SHA}",
+                 "origin",f":refs/heads/{branch}"]
+        with patch.object(subject,"delete_exact_ref",
+                          side_effect=subprocess.CalledProcessError(1,command)), \
+             patch.object(subject,"remote_refs",return_value=refs):
+            with self.assertRaises(subprocess.CalledProcessError):
+                subject.delete_with_absence_readback(branch,SHA,refs,lambda:None)
+
+    def test_other_command_failure_is_never_treated_as_a_delete_race(self):
+        branch="codex/branch-hygiene-test"
+        refs={"main":MERGE,branch:SHA}
+        with patch.object(subject,"delete_exact_ref",
+                          side_effect=subprocess.CalledProcessError(1,["git","fetch"])), \
+             patch.object(subject,"remote_refs") as readback:
+            with self.assertRaises(subprocess.CalledProcessError):
+                subject.delete_with_absence_readback(branch,SHA,refs,lambda:None)
+            readback.assert_not_called()
+
+
 class RuntimeCleanupTests(unittest.TestCase):
     def test_final_marker_failure_preserves_deletion_readback(self):
         self.run_case(marker_failure=True)
@@ -102,7 +126,8 @@ class RuntimeCleanupTests(unittest.TestCase):
     def run_case(self, mutate=None, proof_error=None, drift=False, ruleset=False,
                  fresh_mutate=None, fresh_ruleset=False, fresh_proof_error=None,
                  remote_drift=False, trusted_drift=False, delete_error=None,
-                 observation_error=None, retry_mutate=None, marker_failure=False):
+                 observation_error=None, retry_mutate=None, marker_failure=False,
+                 raced_absent=False):
         payload=event()
         payload["pull_request"]["base"]["ref"]="development"
         pr=copy.deepcopy(payload["pull_request"])
@@ -128,6 +153,17 @@ class RuntimeCleanupTests(unittest.TestCase):
         retry_refs={x["name"]:x["sha"] for x in retry["branches"]}
         disp={"schemaVersion":"BranchDispositionSet 0.1","controlBranch":"development",
               "preserveBranches":["main","development"],"terminalBranches":[]}
+        attempted={"value":False}
+        def current_refs():
+            if raced_absent and attempted["value"]:
+                return {n:s for n,s in refs.items() if n!=name}
+            return {**refs,"other":"9"*40} if remote_drift else refs
+        def raced_delete(branch, sha, inventory, **kwargs):
+            kwargs["before_delete"]()
+            attempted["value"]=True
+            raise subprocess.CalledProcessError(1,["git","push",
+                f"--force-with-lease=refs/heads/{branch}:{sha}","origin",
+                f":refs/heads/{branch}"])
         with tempfile.TemporaryDirectory() as tmp:
             e,r=Path(tmp)/"event.json",Path(tmp)/"receipt.json"
             e.write_text(json.dumps(payload))
@@ -135,7 +171,7 @@ class RuntimeCleanupTests(unittest.TestCase):
                    "GITHUB_EVENT_NAME":"pull_request_target",
                    "MOBILIPRESENTER2D_BRANCH_HYGIENE_AUTHORIZED":"1"},clear=True), \
                  patch.multiple(subject, api_get=lambda *args:pr,
-                   load_json=lambda *args:disp,remote_refs=lambda:({**refs,"other":"9"*40} if remote_drift else refs),
+                   load_json=lambda *args:disp,remote_refs=current_refs,
                    verify_no_workflow_dependency=lambda *args:None,
                    verify_control_workflow_dependencies=lambda *args:None,
                    reserve_operation=lambda *args:("key",None),
@@ -155,9 +191,29 @@ class RuntimeCleanupTests(unittest.TestCase):
                  patch.object(subject,"reserve_operation",return_value=("key",None)) as reserve, \
                  patch.object(subject,"write_pin_marker") as marker, \
                  patch.object(subject,"delete_exact_ref",return_value={n:s for n,s in refs.items() if n!=name},
-                              side_effect=([RuntimeError(delete_error), {n:s for n,s in retry_refs.items() if n!=name}]
+                              side_effect=(raced_delete if raced_absent else
+                                           [RuntimeError(delete_error), {n:s for n,s in retry_refs.items() if n!=name}]
                                            if delete_error and retry_mutate else
                                            RuntimeError(delete_error) if delete_error else None)) as delete:
+                if raced_absent:
+                    if marker_failure:
+                        with self.assertRaisesRegex(RuntimeError,"marker failed"):
+                            cleanup(e,r)
+                        receipt=json.loads(r.read_text())
+                        self.assertEqual(receipt["result"],"ABSENT_RECEIPT_PENDING")
+                        self.assertEqual(receipt["status"],"FAIL")
+                        self.assertFalse(receipt["deleted"])
+                        self.assertEqual(receipt["readback"],"PASS")
+                        return receipt
+                    result=cleanup(e,r)
+                    self.assertEqual(result,json.loads(r.read_text()))
+                    self.assertEqual(result["result"],"ALREADY_ABSENT")
+                    self.assertEqual(result["readback"],"PASS")
+                    self.assertFalse(result["deleted"])
+                    self.assertTrue(attempted["value"])
+                    marker.assert_called()
+                    delete.assert_called_once()
+                    return result
                 if drift:
                     result=cleanup(e,r)
                     self.assertEqual(result["result"],"PRESERVED")
@@ -218,6 +274,12 @@ class RuntimeCleanupTests(unittest.TestCase):
 
     def test_exact_development_merge_uses_common_lease_primitive(self):
         self.assertEqual(self.run_case()["result"],"DELETED")
+
+    def test_external_deletion_during_leased_push_is_read_back_without_claiming_it(self):
+        self.run_case(raced_absent=True)
+
+    def test_external_deletion_with_failed_final_marker_keeps_absence_receipt(self):
+        self.run_case(raced_absent=True,marker_failure=True)
 
     def test_partial_tree_and_ruleset_preserve(self):
         self.assertEqual(self.run_case(proof_error="SQUASH_TREE_MISMATCH:example")["result"],"PRESERVED")
