@@ -2211,7 +2211,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "528a7835ec8846adb507f75cf24bbac2dbf204c4"
+          "blobSha": "8bebf09181aec494873f04247f9e957f26896cae"
         },
         {
           "path": "tests/flow-layout-browser.cjs",
@@ -2387,7 +2387,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "528a7835ec8846adb507f75cf24bbac2dbf204c4"
+          "blobSha": "8bebf09181aec494873f04247f9e957f26896cae"
         }
       ],
       "workflows": [
@@ -2461,7 +2461,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "528a7835ec8846adb507f75cf24bbac2dbf204c4",
+              "blobSha": "8bebf09181aec494873f04247f9e957f26896cae",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             }
           ]
@@ -3698,6 +3698,7 @@
     {"scope":"Validate navigation crosswalk changes through the existing static impact gate.","previousPins":{".github/workflows/development-test-impact-plan.yml":"3a5449a29fffaab70b521c7dc88908ac6280fa27"},"currentPins":{".github/workflows/development-test-impact-plan.yml":"e6e54cf88cf41b2311bafeffcbc9def89a0a469a"},"sourceCommit":"349cdef04354c2a0b84fd3262c378073a98eb428","validation":"PR and push paths cover both TST-004 maps and navigation contract; local combined tests pass. Exact-head CI remains required."},
     {"scope":"Expose disabled-control reasons to assistive technology in the Configurator; Buyer browser verifies event-controlled and restored selection.","previousPins":{"app/app.js":"d0c9a5d2e05d77d23db82b5aaae13b78af952fb4","tests/buyer-v5-browser.cjs":"6b9e3dcfe5af0626b50dbea4090756ccd0c6a49c"},"currentPins":{"app/app.js":"a2454f9867e9cce8c266d52540be933fb5626c44","tests/buyer-v5-browser.cjs":"528a7835ec8846adb507f75cf24bbac2dbf204c4"},"sourceCommit":"d9874f146844d13e1973712f9daa107f7524a7a3","validation":"Local synthetic Buyer browser and both reviewed overlays pass. Human assistive review remains separate."},
     {"scope":"Refresh Configurator script cache identity for disabled-control descriptions.","previousPins":{"app/config/index.html":"9a1bb3c49f9a5d2bde179ab198ec2250cdb2c59e"},"currentPins":{"app/config/index.html":"1eb8cd2a9b2353bbe0b8ed5065af1a98eeb1248e"},"sourceCommit":"a949377b","validation":"Reviewed occurrence identities and synthetic Buyer browser remain covered; exact-head CI required."},
-    {"scope":"Refresh the scoped VIS-002C workflow pin for the TOK-03 selection audit trigger.","previousPins":{".github/workflows/vis002c-v03-product-pin.yml":"4bdd138cc88cfad217d770105726cfb98a30e835"},"currentPins":{".github/workflows/vis002c-v03-product-pin.yml":"f13f3d6276c0362d45ff414757991ed92298da77"},"sourceCommit":"d23d5526cfe798e40e39bbff1e3d19a7cf601f8c","validation":"Exact scoped consumer verification remains in the existing workflow."}
+    {"scope":"Refresh the scoped VIS-002C workflow pin for the TOK-03 selection audit trigger.","previousPins":{".github/workflows/vis002c-v03-product-pin.yml":"4bdd138cc88cfad217d770105726cfb98a30e835"},"currentPins":{".github/workflows/vis002c-v03-product-pin.yml":"f13f3d6276c0362d45ff414757991ed92298da77"},"sourceCommit":"d23d5526cfe798e40e39bbff1e3d19a7cf601f8c","validation":"Exact scoped consumer verification remains in the existing workflow."},
+    {"scope":"Revalidate the Buyer browser source after adding the controlled-service accessible-description assertion. Existing contract and consumer ownership remain unchanged.","previousPins":{"tests/buyer-v5-browser.cjs":"528a7835ec8846adb507f75cf24bbac2dbf204c4"},"currentPins":{"tests/buyer-v5-browser.cjs":"8bebf09181aec494873f04247f9e957f26896cae"},"sourceCommit":"984db335057f210d412b33ea10749562c5cc7f92","validation":"Local synthetic Admin-to-Buyer browser passed; exact-head gates remain required."}
   ]
 }
