@@ -1298,7 +1298,7 @@ test('published configuration retry selects its reachable browser recovery contr
   const command = 'node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review';
   const workflowPath = '.github/workflows/flow-layout-browser.yml';
   assert(bundle.execution.some(entry => entry.workflow === workflowPath && entry.commands.includes(command)));
-  for (const source of ['app/app.js', 'app/config/index.html', 'tests/buyer-v5-browser.cjs']) {
+  for (const source of ['app/app.js', 'app/config/index.html', 'app/core/ui-copy.js', 'tests/buyer-v5-browser.cjs']) {
     assert(ids(selectBundles([source], map)).includes(bundle.id), source);
   }
   const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
@@ -1310,7 +1310,7 @@ test('published configuration retry selects its reachable browser recovery contr
   const route = workflow.commands.find(entry => entry.command.includes(command));
   assert(route && !route.if && !route.jobIf);
   const browser = readFileSync(path.join(root, 'tests/buyer-v5-browser.cjs'), 'utf8');
-  for (const assertion of ['failed retry retains focus', 'configurationRetry', 'invalidPricePage.locator']) {
+  for (const assertion of ['failed retry retains focus', 'configurationRetry', 'invalidPricePage.locator', 'a pending retry cannot be submitted twice', 'Verificando a configuração publicada…']) {
     assert(browser.includes(assertion), assertion);
   }
 });

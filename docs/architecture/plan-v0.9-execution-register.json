@@ -1524,6 +1524,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; tests/buyer-v5-browser.cjs",
+          "sha": "99e63ea414d22740b453d4a2f831f4f47185dbd5",
+          "detail": "O mapa de impacto vincula o catálogo de texto do Configurator e o CSS ao gate de navegador existente. O seletor verifica os casos executáveis de status inicial, tentativa sem duplicação e recuperação de foco. A cobertura permanece limitada a este contrato."
+        },
         {"source":"app/app.js; app/config/index.html; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json","sha":"9eeb95cac9eb4f46fd3dc6aa23c80b19ef4864a2","detail":"The Configurator keeps the workspace closed for an explicitly invalid published configuration and does not offer a retry for that response or denied access. Transient 503 and network failures retain recovery. The existing browser suite covers these distinct outcomes; generated text identities and reviewed copy remain unchanged. Hosted and human review remain separate."},
         {"source":"tools/ci/tst-002-access-boundary-crosswalk.json; tests/access-buyer-grant-lifecycle.test.mjs; .github/workflows/buyer-configuration-boundary.yml","detail":"The existing Admin/Staff grant-management test is linked to its exact role-policy assertions and executable CI job. It covers list, issue and revoke for authorized roles and denies customer or missing identity before storage or mail. Identity and mail are synthetic; hosted delivery remains unverified."},
         {"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs","detail":"The existing impact map now links representative critical assertions across product bundles to their actual source, consumer, risk, fixture, owner and workflow command. The selector verifies these links and retains the detailed access, V5 and scene crosswalks. Browser, local and hosted evidence remain distinct; full critical-contract coverage is not inferred from one assertion per bundle."},
@@ -2023,6 +2028,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; tests/buyer-v5-browser.cjs",
+          "sha": "99e63ea414d22740b453d4a2f831f4f47185dbd5",
+          "detail": "O mapa de impacto vincula o catálogo de texto do Configurator e o CSS ao gate de navegador existente. O seletor verifica os casos executáveis de status inicial, tentativa sem duplicação e recuperação de foco. A cobertura permanece limitada a este contrato."
+        },
         {"source":"app/app.js; app/config/index.html; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json","sha":"9eeb95cac9eb4f46fd3dc6aa23c80b19ef4864a2","detail":"The Configurator keeps the workspace closed for an explicitly invalid published configuration and does not offer a retry for that response or denied access. Transient 503 and network failures retain recovery. The existing browser suite covers these distinct outcomes; generated text identities and reviewed copy remain unchanged. Hosted and human review remain separate."},
         {"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs","detail":"The existing impact map now links representative critical assertions across product bundles to their actual source, consumer, risk, fixture, owner and workflow command. The selector verifies these links and retains the detailed access, V5 and scene crosswalks. Browser, local and hosted evidence remain distinct; full critical-contract coverage is not inferred from one assertion per bundle."},
         {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","detail":"Development push now validates the assertion crosswalks with the existing selector suite, including shared-scene-only changes. The regression checks the three crosswalk paths and the push command; matrix pins refresh workflow provenance. No runtime or hosted behavior changes."},
