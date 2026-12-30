@@ -548,6 +548,8 @@
         "tests/access-session-browser.cjs",
         "tests/private-menu-logout-browser.cjs",
         "tests/ci/access-surface-boundaries.test.mjs",
+        "tests/access-postgres-lifecycle.test.mjs",
+        "tests/sql/md006-access-lifecycle-rollback.sql",
         "tests/auth-first-login-recovery.test.mjs",
         "app/config/index.html",
         "app/admin.html",
