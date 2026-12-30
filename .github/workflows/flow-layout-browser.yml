@@ -54,6 +54,9 @@ on:
       - 'tests/flow-layout-browser.cjs'
       - 'tests/ci/visual-review.cjs'
       - 'tests/ci/config-painted-backdrop.cjs'
+      - 'tests/css01-uncertainty-classification.test.mjs'
+      - 'docs/architecture/css-01-uncertain-cases-2026-12-02.json'
+      - 'docs/architecture/evidence/css-01-painted-readback-2026-12-30.json.gz'
       - 'tests/ci/config-target-preflight.cjs'
       - 'tests/buyer-v5-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
@@ -117,6 +120,9 @@ on:
       - 'tests/flow-layout-browser.cjs'
       - 'tests/ci/visual-review.cjs'
       - 'tests/ci/config-painted-backdrop.cjs'
+      - 'tests/css01-uncertainty-classification.test.mjs'
+      - 'docs/architecture/css-01-uncertain-cases-2026-12-02.json'
+      - 'docs/architecture/evidence/css-01-painted-readback-2026-12-30.json.gz'
       - 'tests/ci/config-target-preflight.cjs'
       - 'tests/buyer-v5-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
@@ -193,7 +199,9 @@ jobs:
         if: ${{ !inputs.target_url }}
         env:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
-        run: node tests/ci/config-painted-backdrop.cjs /tmp/config-painted-backdrop.json.gz
+        run: |
+          node --test tests/css01-uncertainty-classification.test.mjs
+          node tests/ci/config-painted-backdrop.cjs /tmp/config-painted-backdrop.json.gz
       - name: Save structured review results (automatic success)
         if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
         uses: actions/upload-artifact@v4

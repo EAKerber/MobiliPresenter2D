@@ -34,3 +34,35 @@ test("CSS-01 preserves and classifies every historical painted observation", () 
   }
   assert.equal(index, inventory.entries.length);
 });
+
+import { createHash } from "node:crypto";
+import { gunzipSync } from "node:zlib";
+
+test("CSS-01 painted readback covers the historical selectors and their visible descendants", () => {
+  const bytes = readFileSync(new URL("../docs/architecture/evidence/css-01-painted-readback-2026-12-30.json.gz", import.meta.url));
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), "766d69623ed7a1d1b4805e84bf8823d7e1b446162febec6c5d42e45251ba9ab2");
+  const report = JSON.parse(gunzipSync(bytes));
+  assert.equal(report.source.commit, "a8d789c8bb8b904c4f002f6a1adc88282b280d37");
+  assert.equal(report.states.length, 160);
+  const all = report.states.flatMap(state => state.measured);
+  assert.equal(all.length, 1664);
+  assert.ok(all.every(row => row.samples > 0 && row.min >= row.threshold));
+  const normalize = text => text.replace(/\s/g, "").toLowerCase();
+  for (const historical of inventory.entries) {
+    const states = report.states.filter(state => state.width === historical.state.width &&
+      state.theme === historical.theme && state.policy === "default" && state.step === "modules");
+    assert.equal(states.length, 2, historical.id + " viewport and scroll coverage");
+    const matches = states.some(state => {
+      const rows = state.measured.filter(row => row.selector === historical.selector);
+      if (historical.textRelation.includes("composite")) {
+        return rows.some(number => /^\d$/.test(number.semanticText) &&
+          rows.some(label => normalize(number.semanticText + label.semanticText) === normalize(historical.text)));
+      }
+      return rows.some(row => normalize(row.semanticText) === normalize(historical.text));
+    });
+    assert.ok(matches, historical.id + " selector and semantic text");
+    if (historical.selector === "#mobileSceneRepin") {
+      assert.ok(states.some(state => state.presence?.mobileSceneRepin.visible), historical.id + " visible repin");
+    }
+  }
+});

@@ -3901,6 +3901,11 @@
       "approvalPublication": "not_applicable",
       "evidence": [
         {
+          "source": "docs/architecture/evidence/css-01-painted-readback-2026-12-30.json.gz",
+          "sha": "a8d789c8bb8b904c4f002f6a1adc88282b280d37",
+          "detail": "Leitura local Chromium no commit indicado, com configuração sintética. O relatório preserva 160 estados e 1.664 amostras de navegação/dock, sem amostras abaixo do limiar; os 98 registros históricos correspondem a seletores e textos semânticos atuais, inclusive os rótulos compactos. SHA-256 do gzip 766d69623ed7a1d1b4805e84bf8823d7e1b446162febec6c5d42e45251ba9ab2. Não comprova Admin autenticado, produção ou contraste WCAG integral."
+        },
+        {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1159",
           "sha": "22200d97b0172f67af5f3d2ce572398155300e25",
           "detail": "A #1159 integrou a verificação das 98 classificações históricas U3, suas provas necessárias e pacotes afetados. A classificação foi concluída em development. A medição atual de pixels permanece limitada ao gate de navegação e dock."
