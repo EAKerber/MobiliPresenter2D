@@ -246,7 +246,7 @@ test("MD-001 reference snapshot preserves exact identities and separates classif
 
 test("MD-003 independently recalculates objective counts without fractional or effort credit", () => {
   const baseline = JSON.parse(readFileSync(
-    new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-27.json", import.meta.url), "utf8"
+    new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-30.json", import.meta.url), "utf8"
   ));
   assert.equal(baseline.rows.length, 125);
   assert.equal(new Set(baseline.rows.map(row => row[0])).size, 125);
@@ -270,7 +270,7 @@ test("MD-003 independently recalculates objective counts without fractional or e
 
 test("MD-003 projection matches its pinned register when the source commit is available", t => {
   const baseline = JSON.parse(readFileSync(
-    new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-27.json", import.meta.url), "utf8"
+    new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-30.json", import.meta.url), "utf8"
   ));
   const source = baseline.source;
   const probe = spawnSync("git", ["cat-file", "-e", source.commit + ":" + source.path]);
@@ -310,10 +310,13 @@ test("MD-001 disposition readback preserves unproven branches and exact target i
 
 test("MD-003 bounded contract calibration is reproducible and never a completion score", () => {
   const baseline = JSON.parse(readFileSync(
-    new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-27.json", import.meta.url), "utf8"));
+    new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-30.json", import.meta.url), "utf8"));
   const calibration = baseline.contractCalibration;
-  const slices = matrix.entries.flatMap(entry => (entry.obligationSlices || [])
-    .map(slice => ({entry, slice})));
+  const lifecycleIds = new Set(["ARC-06-viewer-scene", "ARC-06-public-header", "ARC-06-private-navigation"]);
+  const slices = matrix.entries.flatMap(entry => [
+    ...(entry.obligationSlices || []),
+    ...(entry.id === "ARC-06" ? entry.lifecycleSlices.filter(slice => lifecycleIds.has(slice.id)) : [])
+  ].map(slice => ({entry, slice})));
   assert.equal(calibration.rows.length, slices.length);
   assert.equal(new Set(calibration.rows.map(row => row.contract + ":" + row.consumer)).size, slices.length);
   for (const {entry, slice} of slices) {
@@ -325,9 +328,9 @@ test("MD-003 bounded contract calibration is reproducible and never a completion
       : slice.steps.find(step => step.role.startsWith("Admin authoring")).path);
     assert.equal(row.consumer, consumer);
     const crossBoundary = ["ARC-11", "ARC-12"].includes(entry.id);
-    const runtime = (slice.route || "").includes("runtime");
+    const runtime = entry.id === "ARC-06" || (slice.route || "").includes("runtime");
     assert.equal(row.effort, crossBoundary ? 4 : runtime || slice.id === "ARC-10-04" ? 2 : 1);
-    assert.equal(row.criticality, crossBoundary || slice.id === "ARC-13-07" ? 3
+    assert.equal(row.criticality, crossBoundary || slice.id === "ARC-13-07" || slice.id === "ARC-06-private-navigation" ? 3
       : entry.id === "ARC-13" && !runtime ? 1 : 2);
     assert.equal(slice.canonicalDenominator, false);
   }
