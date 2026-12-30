@@ -1060,7 +1060,7 @@ test('V5 persistence and retired migration sources select their offline safety g
   }
 });
 test('core runtime changes select the workflows that actually watch each source', () => {
-  const sources = ['browser-compat', 'scene-state-signature', 'finishes', 'item-capabilities',
+  const sources = ['browser-compat', 'fingerprint', 'finishes', 'item-capabilities',
     'published-configuration', 'runtime-contracts', 'state', 'stone',
     'technical-drawings', 'validation', 'visibility'];
   const workflows = {
@@ -1518,7 +1518,7 @@ test('TST-004 asset inputs select the current and historical gates with their re
   const inputs = [
     'app/data/technical-data.json', 'app/data/mask-data.js', 'app/data/stone-data.js',
     'app/data/scene-data.js', 'app/core/state.js', 'app/core/visibility.js',
-    'app/core/validation.js', 'app/core/scene-state-signature.js', 'app/HOT_SWAP_VALIDATION.json',
+    'app/core/validation.js', 'app/core/fingerprint.js', 'app/HOT_SWAP_VALIDATION.json',
     'app/reports/hot-swap-integration.json', 'tools/visual_evidence_receipt.py',
     'tools/test_visual_evidence_receipt.py'
   ];

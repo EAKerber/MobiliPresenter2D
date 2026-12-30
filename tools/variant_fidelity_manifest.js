@@ -30,7 +30,7 @@ function loadRuntime() {
     "core/state.js",
     "core/visibility.js",
     "core/validation.js",
-    "core/scene-state-signature.js"
+    "core/fingerprint.js"
   ]) {
     const source = fs.readFileSync(path.join(appRoot, relativePath), "utf8");
     vm.runInContext(source, sandbox, { filename: relativePath });

@@ -23,7 +23,7 @@ vm.createContext(sandbox);
   "core/state.js",
   "core/visibility.js",
   "core/validation.js",
-  "core/scene-state-signature.js",
+  "core/fingerprint.js",
   "core/finishes.js",
   "core/pricing.js"
 ].forEach((relativePath) => {

@@ -2,3 +2,6 @@
 .netlify
 app/admin/admin.bundle.js
 tools/arc13/node_modules/
+
+# Generated browser-safe scene signature alias
+app/core/scene-state-signature.js
