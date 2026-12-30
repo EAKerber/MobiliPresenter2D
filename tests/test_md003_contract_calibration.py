@@ -34,6 +34,59 @@ class ContractCalibration(unittest.TestCase):
             self.assertEqual(calibration["totals"][field], sum(values))
         self.assertIn("Not a canonical", calibration["scope"])
 
+    def test_declared_arc_denominator(self):
+        data = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-30-arc.json").read_text(encoding="utf8"))
+        matrix = json.loads((ROOT / data["source"]["matrix"]).read_text(encoding="utf8"))
+        risk = {"ARC-01": 3, "ARC-02": 2, "ARC-03": 2, "ARC-04": 2, "ARC-05": 2,
+                "ARC-06": 3, "ARC-07": 3, "ARC-08": 2, "ARC-10": 2, "ARC-11": 3,
+                "ARC-12": 3, "ARC-13": 2, "ARC-14": 2, "ARC-15": 3}
+        self.assertEqual(data["criticalityByContract"], risk)
+        expected, unresolved, declared = {}, [], 0
+        for entry in matrix["entries"]:
+            original = entry["id"]
+            contract = "ARC-13" if original == "ARC-09" else original
+            for consumer in entry["consumers"]:
+                if not consumer.get("path"):
+                    unresolved.append({"contract": original, "reason": consumer["scope"]})
+                    continue
+                declared += 1
+                path = consumer["path"]
+                expected.setdefault((contract, path), {})[original] = consumer["blobSha"]
+        actual = {}
+        for row in data["rows"]:
+            key = (row["contract"], row["consumer"])
+            self.assertNotIn(key, actual)
+            actual[key] = row["declaredPins"]
+            effort = 4 if key[0] in ("ARC-11", "ARC-12") or key[1].startswith("netlify/") else 1 if key[1].endswith(".html") else 2
+            self.assertEqual(row["effort"], effort)
+            self.assertEqual(row["criticality"], risk[key[0]])
+            self.assertRegex(row["consumerBlob"], r"^[0-9a-f]{40}$")
+        self.assertEqual(actual, expected)
+        self.assertEqual(data["unresolved"], unresolved)
+        self.assertEqual(data["totals"], {
+            "declaredPairs": declared, "canonicalPairs": len(actual),
+            "effort": sum(r["effort"] for r in data["rows"]),
+            "criticality": sum(r["criticality"] for r in data["rows"]),
+            "driftedPairs": sum(any(pin != r["consumerBlob"] for pin in r["declaredPins"].values()) for r in data["rows"]),
+            "unresolvedScopes": len(unresolved),
+        })
+
+    def test_declared_arc_source_tree(self):
+        import subprocess
+        data = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-30-arc.json").read_text(encoding="utf8"))
+        commit = data["source"]["commit"]
+        found = subprocess.run(["git", "cat-file", "-e", commit + "^{commit}"], cwd=ROOT, capture_output=True)
+        if found.returncode:
+            self.skipTest("Pinned source commit unavailable in this checkout")
+        listing = subprocess.check_output(["git", "ls-tree", "-r", "--full-tree", commit, "--", data["source"]["matrix"], *sorted({r["consumer"] for r in data["rows"]})], cwd=ROOT, text=True)
+        blobs = {}
+        for line in listing.splitlines():
+            metadata, name = line.split("\t", 1)
+            blobs[name] = metadata.split()[2]
+        self.assertEqual(blobs[data["source"]["matrix"]], data["source"]["matrixBlob"])
+        for row in data["rows"]:
+            self.assertEqual(blobs[row["consumer"]], row["consumerBlob"])
+
 
 if __name__ == "__main__":
     unittest.main()
