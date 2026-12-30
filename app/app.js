@@ -2971,10 +2971,14 @@
     const status = document.createElement("p");
     status.className = "published-config-status";
     status.setAttribute("role", "status");
-    status.textContent = uiCopy("configurator.feedback.loadingConfiguration", "Verificando a configuração publicada…");
+
     const anchor = document.querySelector(".published-config-error") || document.querySelector(".topbar");
     if (anchor) anchor.after(status);
     else document.body.prepend(status);
+    // Let assistive technology observe the empty live region before updating it.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (status.isConnected) status.textContent = uiCopy("configurator.feedback.loadingConfiguration", "Verificando a configuração publicada…");
+    }));
   }
 
   function clearPublishedConfigurationLoading() {

@@ -4179,6 +4179,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs",
+          "sha": "1e589fce75f8c134ec01417d141dca7b4d0dd77d",
+          "detail": "A região de status é conectada vazia antes da atualização de texto. O teste de navegador observa a criação e a atualização separadas durante o carregamento; isso não substitui a revisão com tecnologia assistiva real."
+        },
+        {
           "source": "app/app.js; app/styles.css; app/core/ui-copy.js; tests/buyer-v5-browser.cjs",
           "sha": "b889b3a9082c3816cd5a7568869173d8c6997f87",
           "detail": "Recorte local: carregamento inicial e nova tentativa exibem status acessível, impedem envio duplicado e devolvem foco ao alerta em falha definitiva. Chromium com configuração sintética passou. SHA é o blob do teste; revisão assistiva humana e publicação permanecem independentes."
@@ -5846,6 +5851,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs",
+          "sha": "1e589fce75f8c134ec01417d141dca7b4d0dd77d",
+          "detail": "A região de status é conectada vazia antes da atualização de texto. O teste de navegador observa a criação e a atualização separadas durante o carregamento; isso não substitui a revisão com tecnologia assistiva real."
+        },
         {
           "source": "app/app.js; app/styles.css; app/core/ui-copy.js; tests/buyer-v5-browser.cjs",
           "sha": "b889b3a9082c3816cd5a7568869173d8c6997f87",
