@@ -995,7 +995,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-cp-public-dto-parity.yml",
-          "blobSha": "a4f328646e3cf27a7de69073158d653507d6cdac"
+          "blobSha": "bc0bc044edb360b5f641fce2ef6726b7a51eb790"
         },
         {
           "path": ".github/workflows/development-ci-baseline-cluster.yml",
@@ -1426,7 +1426,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-cp-public-dto-parity.yml",
-          "blobSha": "a4f328646e3cf27a7de69073158d653507d6cdac"
+          "blobSha": "bc0bc044edb360b5f641fce2ef6726b7a51eb790"
         },
         {
           "path": ".github/workflows/development-ci-baseline-cluster.yml",
@@ -2912,7 +2912,7 @@
         },
         {
           "path": ".github/workflows/development-cp-public-dto-parity.yml",
-          "blobSha": "a4f328646e3cf27a7de69073158d653507d6cdac"
+          "blobSha": "bc0bc044edb360b5f641fce2ef6726b7a51eb790"
         }
       ],
       "state": "partial",
@@ -2963,6 +2963,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Watch direct DOM authority source reads in development parity.","previousPins":{".github/workflows/development-cp-public-dto-parity.yml":"a4f328646e3cf27a7de69073158d653507d6cdac"},"currentPins":{".github/workflows/development-cp-public-dto-parity.yml":"bc0bc044edb360b5f641fce2ef6726b7a51eb790"},"validation":"The existing parity test now checks repository-relative source references in the DOM authority tests as well as imports. Exact-head CI remains required."},
     {"scope":"Restore development CP-PUBLIC parity reachability for executed contracts and their local inputs.","previousPins":{".github/workflows/development-cp-public-dto-parity.yml":"082399acb0d65c0ad7283cfc5c5d8ee83e2c317f"},"currentPins":{".github/workflows/development-cp-public-dto-parity.yml":"a4f328646e3cf27a7de69073158d653507d6cdac"},"validation":"The existing parity suite now checks command and local import path coverage; runtime and hosted behavior are unchanged. Exact-head CI remains required."},
     {"scope":"TST-002/TST-004 shared-scene crosswalk push reachability","previousPins":{".github/workflows/development-test-impact-plan.yml":"35595aed4f7990075710ec12b8e83568ef051b53"},"currentPins":{".github/workflows/development-test-impact-plan.yml":"3a5449a29fffaab70b521c7dc88908ac6280fa27"},"validation":"Selector regression checks all three crosswalk push paths and the push command. Exact-head gates remain required."},
     {"scope":"Include the rollback-only SQL lifecycle proof in the existing PostgreSQL access workflow path filters.","previousPins":{".github/workflows/development-access-dto-boundary.yml":"977de2cd621156fa2156d442ab44075a9e728431"},"currentPins":{".github/workflows/development-access-dto-boundary.yml":"56a5198f41224533177626601aef6d76e4b3800b"},"sourceCommit":"d5957150cb06917088aee6ba567210b2d79edbf2","validation":"Workflow changes only add the SQL fixture path to existing triggers. Local PostgreSQL 16 SQL proof passed; exact-head CI remains required."},
