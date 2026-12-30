@@ -20,6 +20,7 @@ test("public navigation and Viewer regression sources trigger the browser gate",
     "app/viewer/scene-adapters.js", "app/core/scene-component.js", "app/core/scene-component.css",
     "app/core/scene-geometry.js", "app/core/public-module-projection.js", "app/data/catalog-data.js", "app/data/scene-data.js",
     "tests/ci/public-navigation-semantic-browser.mjs", "tests/viewer-secondary-header-browser-gate.mjs",
+    "tests/user-review-accessibility-browser.cjs",
     "tests/ci/nav005-trigger-contract.test.cjs"
   ];
   for (const source of sources) assert.ok(covers(source), "Missing browser gate trigger: " + source);
@@ -70,3 +71,28 @@ if (fs.existsSync(developmentWorkflow)) {
     assert.ok(source.includes("node --test tests/ci/nav005-trigger-contract.test.cjs"));
   });
 }
+
+test("reviewed accessibility regression runs in both local navigation gates", () => {
+  for (const source of [workflow, fs.readFileSync(developmentWorkflow, "utf8")]) {
+    assert.ok(source.includes("node tests/user-review-accessibility-browser.cjs"));
+    assert.ok(source.includes("'tests/user-review-accessibility-browser.cjs'"));
+  }
+});
+
+test("reviewed accessibility assertions resolve to the local browser source", () => {
+  const crosswalk = JSON.parse(fs.readFileSync(path.join(root, "tools/ci/tst-004-public-navigation-crosswalk.json"), "utf8"));
+  const regression = crosswalk.accessibilityRegression;
+  const source = fs.readFileSync(path.join(root, regression.test), "utf8");
+  const ids = new Set();
+  for (const assertion of regression.assertions) {
+    assert.ok(!ids.has(assertion.id)); ids.add(assertion.id);
+    for (const field of ["contract", "risk", "consumer", "state"]) assert.ok(assertion[field]);
+    assert.equal(typeof assertion.negative, "boolean");
+    assert.ok(source.includes(assertion.anchor), assertion.id);
+  }
+  assert.equal(ids.size, 4);
+  for (const workflowPath of regression.workflows) {
+    const source = fs.readFileSync(path.join(root, workflowPath), "utf8");
+    assert.ok(source.includes(regression.command));
+  }
+});

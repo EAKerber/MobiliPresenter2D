@@ -7,6 +7,7 @@ on:
       - development
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'tests/user-review-accessibility-browser.cjs'
       - 'app/tools/test-public-video-fullscreen.cjs'
       - 'app/core/public-video-fullscreen.js'
       - 'app/how-it-works/**'
@@ -63,6 +64,7 @@ on:
       - development
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'tests/user-review-accessibility-browser.cjs'
       - 'app/tools/test-public-video-fullscreen.cjs'
       - 'app/core/public-video-fullscreen.js'
       - 'app/how-it-works/**'
@@ -151,6 +153,10 @@ jobs:
         run: |
           npm install --prefix /tmp/m2d-public-nav --no-audit --no-fund playwright@1.62.1
           node -e 'const p=require("/tmp/m2d-public-nav/node_modules/playwright/package.json");if(p.version!=="1.62.1") process.exit(1)'
+      - name: Verify focus, return to top and configuration loading
+        env:
+          NODE_PATH: /tmp/m2d-public-nav/node_modules
+        run: node tests/user-review-accessibility-browser.cjs
       - name: Serve only the local static public app
         shell: bash
         run: |
