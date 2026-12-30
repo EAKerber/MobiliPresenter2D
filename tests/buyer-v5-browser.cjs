@@ -166,6 +166,21 @@ async function main() {
     });
     {
       const page = await browser.newPage();
+      await page.addInitScript(() => {
+        window.loadingAnnouncements = [];
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType === 1 && node.matches(".published-config-status")) {
+                window.loadingAnnouncements.push(node.textContent);
+              }
+            }
+            if (record.target.nodeType === 1 && record.target.matches(".published-config-status")) {
+              window.loadingAnnouncements.push(record.target.textContent);
+            }
+          }
+        }).observe(document, { childList: true, subtree: true });
+      });
       let releaseInitial, releaseRetry, requests = 0;
       const initial = new Promise(resolve => { releaseInitial = resolve; });
       const retryResponse = new Promise(resolve => { releaseRetry = resolve; });
@@ -183,7 +198,9 @@ async function main() {
       const status = page.locator(".published-config-status");
       await status.waitFor();
       assert.equal(await status.getAttribute("role"), "status");
+      await page.waitForFunction(() => window.loadingAnnouncements.includes("Verificando a configuração publicada…"));
       assert.equal(await status.textContent(), "Verificando a configuração publicada…");
+      assert.equal(await page.evaluate(() => window.loadingAnnouncements[0]), "", "live region exists before its announcement");
       assert.equal(await page.locator(".workspace").isHidden(), true);
       releaseInitial();
       const retry = page.getByRole("button", { name: "Tentar novamente" });
