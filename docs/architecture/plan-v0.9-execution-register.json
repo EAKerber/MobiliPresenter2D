@@ -307,6 +307,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json; .github/workflows/buyer-configuration-boundary.yml",
+          "sha": "1841eeafd43d50f99fa1bfec67053da35bb5d2a1",
+          "detail": "Refresh the exact Buyer workflow pins after adding mandatory test-file existence checks. The current matrix retains its assertion ownership and consumer scope; historical receipts remain unchanged."
+        },
         {"source":"docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json; tests/md002-arc-obligation-matrix.test.mjs","detail":"Reconciled all 16 ARC decisions against existing scoped slices and executable assertion groups. The decision review identifies legacy ownership, remaining untested obligations and the standalone ARC-09 uncertainty. Local and exact-head CI validation remain required; runtime acceptance and publication are separate."},
           {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/ci/admin-static-copy.test.cjs","sha":"1ff694398bc047c1aba1ad183efe481df821ca68","detail":"Validações locais impeditivas do Admin anunciam alerta assertivo e retornam ao status polido nas mensagens seguintes. Erro visual, regras e permissões permanecem iguais. Testes locais e overlays ARC-13 passaram; revisão assistiva humana segue separada."},
           {"source":"app/admin.html; tests/ci/admin-static-copy.test.cjs; app/tools/test-core.js","sha":"5a2a51b85dd42d669b0e1b91c6b1657aef622cd2","detail":"O Admin invalida o cache do catálogo junto ao bundle de preços, evitando que o fallback de base novo dependa de um catálogo antigo. Contrato local de revisão e ordem passou. Sem homologação hospedada ou mudança de estado global."},
