@@ -1504,6 +1504,10 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "tools/ci/tst-002-buyer-boundary-crosswalk.json; tests/ci/test-impact-selector.test.mjs; tests/access-buyer-grant-lifecycle.test.mjs",
+          "detail": "O vínculo complementar verifica os nomes e as asserções de listagem, emissão e revogação para Admin e Staff no workflow Buyer. O teste sintético confirma a recusa antes de armazenamento e email. Não comprova Identity ou persistência hospedada. Os testes locais passaram."
+        },
+        {
           "source": "tests/user-review-accessibility-browser.cjs; tools/ci/tst-004-public-navigation-crosswalk.json; .github/workflows/nav005-public-header-browser.yml; .github/workflows/development-public-navigation-semantic.yml",
           "detail": "O gate de navegação local agora executa o teste de foco arredondado após expansão, retorno ao topo, entrada da página inicial e carregamento seguro do configurador. O teste Chromium local e os 73 testes de seleção e alcance passaram. A aprovação assistiva humana e a execução no SHA da PR permanecem separadas."
         },

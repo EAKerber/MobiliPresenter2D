@@ -241,10 +241,13 @@ const assertionCrosswalk = JSON.parse(readFileSync(
 ));
 
 test('Related grant management evidence resolves to its executable workflow', () => {
+  assert.equal(assertionCrosswalk.relatedAssertions.length, 1);
   for (const entry of assertionCrosswalk.relatedAssertions) {
     const source = readFileSync(path.join(root, entry.testFile), 'utf8');
     const workflow = readFileSync(path.join(root, entry.workflow), 'utf8');
     assert(source.includes('test("' + entry.test + '"'));
+    assert(entry.anchors.length > 0);
+    for (const anchor of entry.anchors) assert(source.includes(anchor), anchor);
     assert(workflow.includes('run: ' + entry.command));
     assert(workflow.includes("'" + entry.testFile + "'"));
   }
