@@ -164,6 +164,22 @@ async function main() {
       assert.equal(await page.locator(".published-config-error [role=alert]").isVisible(), true);
       return true;
     });
+    for (const failure of [
+      { status: 503, error: "published_configuration_invalid" },
+      { status: 401, error: "unauthorized" },
+      { status: 403, error: "forbidden" }
+    ]) {
+      const page = await browser.newPage();
+      await page.route("**/api/buyer-configuration", route => route.fulfill({
+        status: failure.status, contentType: "application/json", body: JSON.stringify({ error: failure.error })
+      }));
+      await page.goto(targetUrl, { waitUntil: "domcontentloaded" });
+      await page.locator(".published-config-error [role=alert]").waitFor();
+      assert.equal(await page.locator(".workspace").isHidden(), true);
+      assert.equal(await page.getByRole("button", { name: "Tentar novamente" }).count(), 0,
+        "invalid publication and denied access cannot be repaired by retrying");
+      await page.close();
+    }
     {
       const page = await browser.newPage();
       let requests = 0;
