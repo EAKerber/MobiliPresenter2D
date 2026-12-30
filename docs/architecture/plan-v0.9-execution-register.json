@@ -891,6 +891,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "tests/access-postgres-lifecycle.test.mjs; tests/sql/md006-access-lifecycle-rollback.sql",
+          "sha": "f35cdaa074818bd6c5ea31970c408d078dfd6464",
+          "detail": "Em 2026-12-30, o teste completo passou sem skips no checkout 52c26c5 usando PostgreSQL 16 local descartável, papel access_runtime e handlers HTTP com identidade e email sintéticos. Houve um único resgate concorrente, revogação e rollback da prova SQL sem concessões residuais. O contêiner foi removido. Identity e entrega hospedadas permanecem sem comprovação."
+        },
         {"source":"tools/ci/tst-002-access-boundary-crosswalk.json; tests/access-buyer-grant-lifecycle.test.mjs; .github/workflows/buyer-configuration-boundary.yml","detail":"The existing Admin/Staff grant-management test is linked to its exact role-policy assertions and executable CI job. It covers list, issue and revoke for authorized roles and denies customer or missing identity before storage or mail. Identity and mail are synthetic; hosted delivery remains unverified."},
         {
           "source": "tools/ci/tst-002-access-boundary-crosswalk.json; tests/access-postgres-lifecycle.test.mjs; tests/ci/test-impact-selector.test.mjs",
