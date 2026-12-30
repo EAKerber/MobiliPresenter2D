@@ -1634,3 +1634,20 @@ test('TST-004 CSS readback follows its synthetic Buyer fixture and transitive im
   const execution = workflow.commands.find(entry => entry.command.includes('node tests/css-03-module-number-browser.cjs'));
   assert(execution && !execution.if && !execution.jobIf, 'CSS geometry readback must execute');
 });
+
+test('CSS painted uncertainty inputs select the executable flow gate', () => {
+  const workflow = readFileSync(path.join(root, '.github/workflows/flow-layout-browser.yml'), 'utf8');
+  for (const file of [
+    'tests/css01-uncertainty-classification.test.mjs',
+    'docs/architecture/css-01-uncertain-cases-2026-12-02.json',
+    'docs/architecture/evidence/css-01-painted-readback-2026-12-30.json.gz',
+  ]) {
+    const selection = selectBundles([file], map);
+    const bundle = selection.selectedBundles.find(entry => entry.id === 'configurator-flow-layout');
+    assert(bundle, file);
+    assert.equal(workflow.split(`      - '${file}'`).length - 1, 2, file);
+    assert(bundle.execution.some(entry => entry.workflow === '.github/workflows/flow-layout-browser.yml'
+      && entry.commands.includes('node --test tests/css01-uncertainty-classification.test.mjs')), file);
+  }
+  assert(workflow.includes('node --test tests/css01-uncertainty-classification.test.mjs'));
+});
