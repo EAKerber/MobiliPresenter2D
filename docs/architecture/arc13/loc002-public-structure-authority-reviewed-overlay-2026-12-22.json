@@ -1,12 +1,173 @@
 {
-  "fontReflowSourceRevalidations": [{"path":"app/index.html","previous":{"gitBlob":"cbb0380238f5273a90b435ed4f8afc34205c2ee7","sha256":"08ce3a0d0a7e9d578292b53faa754370d27718a5bf55cc0ec9d8213b5139bdc0"},"current":{"gitBlob":"81c458021314d7a4cca27ffa0b5a3242dff03fc6","sha256":"3e50d441bf292c9411ac63e07ae02fa0c98190d51b52be72ec1c2ef93bc3c558"},"selectedCount":0,"scope":"Cache identity only; reviewed occurrence identities, ownership, routes and values independently compared unchanged."},{"path":"app/about/index.html","previous":{"gitBlob":"e33c3c8753e1b086ddfdefcf679842bd2595c469","sha256":"427793ec469899d9173dec763a353ac38d98fc87eab68fccdcb764cb9fae2181"},"current":{"gitBlob":"58de17092423056b4d4ff22c5c9cb036c5871f58","sha256":"59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5"},"selectedCount":0,"scope":"Cache identity only; reviewed occurrence identities, ownership, routes and values independently compared unchanged."},{"path":"app/how-it-works/index.html","previous":{"gitBlob":"db47e7de9279a4626527910e80acae062ddb831a","sha256":"d3aed214015b9f724135ce0afa3df684e02459aea8a42063d354cd5e434ecd48"},"current":{"gitBlob":"40a2766ce89056254900bc4faaa5734a243b80c2","sha256":"b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b"},"selectedCount":0,"scope":"Cache identity only; reviewed occurrence identities, ownership, routes and values independently compared unchanged."}],
-  "sceneFocusCacheRefresh": {"scope":"Stylesheet cache identity only; reviewed occurrence identities unchanged.","sources":[{"path":"app/viewer/index.html","previous":{"gitBlob":"3a80330aff6268a135614fb4492e340b61252fdd","sha256":"0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648"},"current":{"gitBlob":"b4322098aedbf56577f830eaa2c241e652dd7a40","sha256":"b286ec239070bbe0ec8153bd581634732c624a3a2fa752182f25d2c79170e5ea"}}]},
-  "moduleCardScopeRefresh": {"scope":"Only stylesheet cache identity changed; reviewed occurrence identities remain unchanged.","sources":[{"path":"app/how-it-works/index.html","previous":{"gitBlob":"8321d4de5231410ae51f4917773fe830fe16fdec","sha256":"24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b"},"current":{"gitBlob":"db47e7de9279a4626527910e80acae062ddb831a","sha256":"d3aed214015b9f724135ce0afa3df684e02459aea8a42063d354cd5e434ecd48"}}]},
-  "semanticSourceRefresh": [{"path":"app/how-it-works/index.html","previousGitBlob":"6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7","previousSha256":"fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224","currentGitBlob":"cd95ca47eec9af4fdc7380df4d722bed715c8c98","currentSha256":"0b1f2c460c15476ce7aff0a2193d63aa202440fdae7ccf476e134e40239d0805","reason":"Scoped live-region semantics only; occurrence identity, text, ownership and routes independently compared unchanged."},{"path":"app/index.html","previousGitBlob":"b72028950237c93d5a3095d03b82699b41606ea8","previousSha256":"3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585","currentGitBlob":"183d64dd300f2be19c6a3b855e70d60cfc80b669","currentSha256":"733cf97bd413ad97a6bacfb32c244a6156e74a59907e1caf779755e80d59626d","reason":"Scoped live-region semantics only; occurrence identity, text, ownership and routes independently compared unchanged."}],
-  "sourceRefreshHistory": [{"path":"app/index.html","previousGitBlob":"f0f8bfefbb15c8f7a80fcb78b8184487d31368a8","previousSha256":"397c85e0ebd606a87c93ab7bee8f2bb3a9563cb19b1f9ad66faf557b1d0fc1a0","currentGitBlob":"cbb0380238f5273a90b435ed4f8afc34205c2ee7","currentSha256":"08ce3a0d0a7e9d578292b53faa754370d27718a5bf55cc0ec9d8213b5139bdc0","reason":"Cache revision only. Selected generated occurrences retain their source locations, sinks, expressions, owners and routes."},{"path":"app/viewer/index.html","previousGitBlob":"0e46b7d432d3956705e82387893046689db61ba5","previousSha256":"2bf3590c8e463982330601e8636b8bc2c5babeb8fdf175bc1dec6175af52ef9d","currentGitBlob":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","currentSha256":"f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2","reason":"Viewer removes redundant overview live announcement; HTML changes only its script cache key. All generated occurrence fields were compared and remain unchanged except source and manifest hashes."}],
-  "recoverySourceRefreshHistory": {"scope":"Viewer published-data recovery and cache queries. Unchanged occurrences mapped by source position and expression; loading and failure remain scoped status messages.","selectedCount":1,"sources":[{"path":"app/viewer/index.html","previous":{"gitBlob":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","sha256":"f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2"},"current":{"gitBlob":"3a80330aff6268a135614fb4492e340b61252fdd","sha256":"0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648"}}]},
-  "videoRecoverySourceRevalidations": [{"source":"app/index.html","previous":{"gitBlob":"183d64dd300f2be19c6a3b855e70d60cfc80b669","sha256":"733cf97bd413ad97a6bacfb32c244a6156e74a59907e1caf779755e80d59626d"},"current":{"gitBlob":"f0f8bfefbb15c8f7a80fcb78b8184487d31368a8","sha256":"397c85e0ebd606a87c93ab7bee8f2bb3a9563cb19b1f9ad66faf557b1d0fc1a0"},"selectedCount":9,"scope":"Home video recovery feedback and cache versions; existing occurrences matched by source, sink, expression and value."}],
-  "sharedStylesheetSourceRevalidations": [{"source":"app/about/index.html","previous":{"gitBlob":"d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee","sha256":"47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f"},"current":{"gitBlob":"e33c3c8753e1b086ddfdefcf679842bd2595c469","sha256":"427793ec469899d9173dec763a353ac38d98fc87eab68fccdcb764cb9fae2181"},"selectedCount":12,"scope":"Shared landing stylesheet cache identity; existing occurrences matched by source, sink, expression and value."},{"source":"app/how-it-works/index.html","previous":{"gitBlob":"cd95ca47eec9af4fdc7380df4d722bed715c8c98","sha256":"0b1f2c460c15476ce7aff0a2193d63aa202440fdae7ccf476e134e40239d0805"},"current":{"gitBlob":"8321d4de5231410ae51f4917773fe830fe16fdec","sha256":"24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b"},"selectedCount":73,"scope":"Shared landing stylesheet cache identity; existing occurrences matched by source, sink, expression and value."}],
+  "fontReflowSourceRevalidations": [
+    {
+      "path": "app/index.html",
+      "previous": {
+        "gitBlob": "cbb0380238f5273a90b435ed4f8afc34205c2ee7",
+        "sha256": "08ce3a0d0a7e9d578292b53faa754370d27718a5bf55cc0ec9d8213b5139bdc0"
+      },
+      "current": {
+        "gitBlob": "81c458021314d7a4cca27ffa0b5a3242dff03fc6",
+        "sha256": "3e50d441bf292c9411ac63e07ae02fa0c98190d51b52be72ec1c2ef93bc3c558"
+      },
+      "selectedCount": 0,
+      "scope": "Cache identity only; reviewed occurrence identities, ownership, routes and values independently compared unchanged."
+    },
+    {
+      "path": "app/about/index.html",
+      "previous": {
+        "gitBlob": "e33c3c8753e1b086ddfdefcf679842bd2595c469",
+        "sha256": "427793ec469899d9173dec763a353ac38d98fc87eab68fccdcb764cb9fae2181"
+      },
+      "current": {
+        "gitBlob": "58de17092423056b4d4ff22c5c9cb036c5871f58",
+        "sha256": "59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5"
+      },
+      "selectedCount": 0,
+      "scope": "Cache identity only; reviewed occurrence identities, ownership, routes and values independently compared unchanged."
+    },
+    {
+      "path": "app/how-it-works/index.html",
+      "previous": {
+        "gitBlob": "db47e7de9279a4626527910e80acae062ddb831a",
+        "sha256": "d3aed214015b9f724135ce0afa3df684e02459aea8a42063d354cd5e434ecd48"
+      },
+      "current": {
+        "gitBlob": "40a2766ce89056254900bc4faaa5734a243b80c2",
+        "sha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b"
+      },
+      "selectedCount": 0,
+      "scope": "Cache identity only; reviewed occurrence identities, ownership, routes and values independently compared unchanged."
+    }
+  ],
+  "sceneFocusCacheRefresh": {
+    "scope": "Stylesheet cache identity only; reviewed occurrence identities unchanged.",
+    "sources": [
+      {
+        "path": "app/viewer/index.html",
+        "previous": {
+          "gitBlob": "3a80330aff6268a135614fb4492e340b61252fdd",
+          "sha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648"
+        },
+        "current": {
+          "gitBlob": "b4322098aedbf56577f830eaa2c241e652dd7a40",
+          "sha256": "b286ec239070bbe0ec8153bd581634732c624a3a2fa752182f25d2c79170e5ea"
+        }
+      }
+    ]
+  },
+  "moduleCardScopeRefresh": {
+    "scope": "Only stylesheet cache identity changed; reviewed occurrence identities remain unchanged.",
+    "sources": [
+      {
+        "path": "app/how-it-works/index.html",
+        "previous": {
+          "gitBlob": "8321d4de5231410ae51f4917773fe830fe16fdec",
+          "sha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b"
+        },
+        "current": {
+          "gitBlob": "db47e7de9279a4626527910e80acae062ddb831a",
+          "sha256": "d3aed214015b9f724135ce0afa3df684e02459aea8a42063d354cd5e434ecd48"
+        }
+      }
+    ]
+  },
+  "semanticSourceRefresh": [
+    {
+      "path": "app/how-it-works/index.html",
+      "previousGitBlob": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7",
+      "previousSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+      "currentGitBlob": "cd95ca47eec9af4fdc7380df4d722bed715c8c98",
+      "currentSha256": "0b1f2c460c15476ce7aff0a2193d63aa202440fdae7ccf476e134e40239d0805",
+      "reason": "Scoped live-region semantics only; occurrence identity, text, ownership and routes independently compared unchanged."
+    },
+    {
+      "path": "app/index.html",
+      "previousGitBlob": "b72028950237c93d5a3095d03b82699b41606ea8",
+      "previousSha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585",
+      "currentGitBlob": "183d64dd300f2be19c6a3b855e70d60cfc80b669",
+      "currentSha256": "733cf97bd413ad97a6bacfb32c244a6156e74a59907e1caf779755e80d59626d",
+      "reason": "Scoped live-region semantics only; occurrence identity, text, ownership and routes independently compared unchanged."
+    }
+  ],
+  "sourceRefreshHistory": [
+    {
+      "path": "app/index.html",
+      "previousGitBlob": "f0f8bfefbb15c8f7a80fcb78b8184487d31368a8",
+      "previousSha256": "397c85e0ebd606a87c93ab7bee8f2bb3a9563cb19b1f9ad66faf557b1d0fc1a0",
+      "currentGitBlob": "cbb0380238f5273a90b435ed4f8afc34205c2ee7",
+      "currentSha256": "08ce3a0d0a7e9d578292b53faa754370d27718a5bf55cc0ec9d8213b5139bdc0",
+      "reason": "Cache revision only. Selected generated occurrences retain their source locations, sinks, expressions, owners and routes."
+    },
+    {
+      "path": "app/viewer/index.html",
+      "previousGitBlob": "0e46b7d432d3956705e82387893046689db61ba5",
+      "previousSha256": "2bf3590c8e463982330601e8636b8bc2c5babeb8fdf175bc1dec6175af52ef9d",
+      "currentGitBlob": "7cfc302df66442403e1ef5d6d2db3407b2bc4539",
+      "currentSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+      "reason": "Viewer removes redundant overview live announcement; HTML changes only its script cache key. All generated occurrence fields were compared and remain unchanged except source and manifest hashes."
+    }
+  ],
+  "recoverySourceRefreshHistory": {
+    "scope": "Viewer published-data recovery and cache queries. Unchanged occurrences mapped by source position and expression; loading and failure remain scoped status messages.",
+    "selectedCount": 1,
+    "sources": [
+      {
+        "path": "app/viewer/index.html",
+        "previous": {
+          "gitBlob": "7cfc302df66442403e1ef5d6d2db3407b2bc4539",
+          "sha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2"
+        },
+        "current": {
+          "gitBlob": "3a80330aff6268a135614fb4492e340b61252fdd",
+          "sha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648"
+        }
+      }
+    ]
+  },
+  "videoRecoverySourceRevalidations": [
+    {
+      "source": "app/index.html",
+      "previous": {
+        "gitBlob": "183d64dd300f2be19c6a3b855e70d60cfc80b669",
+        "sha256": "733cf97bd413ad97a6bacfb32c244a6156e74a59907e1caf779755e80d59626d"
+      },
+      "current": {
+        "gitBlob": "f0f8bfefbb15c8f7a80fcb78b8184487d31368a8",
+        "sha256": "397c85e0ebd606a87c93ab7bee8f2bb3a9563cb19b1f9ad66faf557b1d0fc1a0"
+      },
+      "selectedCount": 9,
+      "scope": "Home video recovery feedback and cache versions; existing occurrences matched by source, sink, expression and value."
+    }
+  ],
+  "sharedStylesheetSourceRevalidations": [
+    {
+      "source": "app/about/index.html",
+      "previous": {
+        "gitBlob": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee",
+        "sha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f"
+      },
+      "current": {
+        "gitBlob": "e33c3c8753e1b086ddfdefcf679842bd2595c469",
+        "sha256": "427793ec469899d9173dec763a353ac38d98fc87eab68fccdcb764cb9fae2181"
+      },
+      "selectedCount": 12,
+      "scope": "Shared landing stylesheet cache identity; existing occurrences matched by source, sink, expression and value."
+    },
+    {
+      "source": "app/how-it-works/index.html",
+      "previous": {
+        "gitBlob": "cd95ca47eec9af4fdc7380df4d722bed715c8c98",
+        "sha256": "0b1f2c460c15476ce7aff0a2193d63aa202440fdae7ccf476e134e40239d0805"
+      },
+      "current": {
+        "gitBlob": "8321d4de5231410ae51f4917773fe830fe16fdec",
+        "sha256": "24bd22a7583f942d6631d77512d437c69e15b145b8d4b8faa86c6781f1fa003b"
+      },
+      "selectedCount": 73,
+      "scope": "Shared landing stylesheet cache identity; existing occurrences matched by source, sink, expression and value."
+    }
+  ],
   "schema": "ARC13ReviewedDispositionOverlay/1",
   "purpose": "Review structural public-page occurrences left outside the catalog review.",
   "status": "bounded-reviewed",
@@ -20,7 +181,24 @@
     "generator": "tools/arc13/scan-ui-inventory.py",
     "validationPolicy": "Match exact occurrence identity and pinned source. Other occurrences remain unreviewed."
   },
-  "pinnedSources": {"app/about/index.html":{"gitBlob":"58de17092423056b4d4ff22c5c9cb036c5871f58","sha256":"59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5"},"app/how-it-works/index.html":{"gitBlob":"40a2766ce89056254900bc4faaa5734a243b80c2","sha256":"b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b"},"app/index.html":{"gitBlob":"81c458021314d7a4cca27ffa0b5a3242dff03fc6","sha256":"3e50d441bf292c9411ac63e07ae02fa0c98190d51b52be72ec1c2ef93bc3c558"},"app/viewer/index.html":{"gitBlob":"9663205544c59e53eb333c7ddda38b1666920e87","sha256":"6f5a6aa0d035d9c22a64ab326c7beb4c95cbc6eea752b873c16072150df9bf79"}},
+  "pinnedSources": {
+    "app/about/index.html": {
+      "gitBlob": "ce4c2cd752bd85a1423cc824162de0811722130e",
+      "sha256": "803bbfefd84f770ea983e04dde93ce8d2cf523787d0fe373d0b0be22d79b10a4"
+    },
+    "app/how-it-works/index.html": {
+      "gitBlob": "7d566348b6068f244171ab816dc404d18d72336d",
+      "sha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b"
+    },
+    "app/index.html": {
+      "gitBlob": "726939f1fc60bff6a77befbae6ef792aab486447",
+      "sha256": "98349101b2d03c88d0fbc7b0bbbba72729209805b00ac5a1f237c876643ec24c"
+    },
+    "app/viewer/index.html": {
+      "gitBlob": "9663205544c59e53eb333c7ddda38b1666920e87",
+      "sha256": "6f5a6aa0d035d9c22a64ab326c7beb4c95cbc6eea752b873c16072150df9bf79"
+    }
+  },
   "taxonomy": [
     "decorative-symbol",
     "editorial-seo",
@@ -39,7 +217,7 @@
       "id": "818934853c30ed83",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5",
+        "sourceSha256": "803bbfefd84f770ea983e04dde93ce8d2cf523787d0fe373d0b0be22d79b10a4",
         "line": 13,
         "column": 725,
         "sink": "text:span",
@@ -59,7 +237,7 @@
       "id": "adb0ff10ad06b63b",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5",
+        "sourceSha256": "803bbfefd84f770ea983e04dde93ce8d2cf523787d0fe373d0b0be22d79b10a4",
         "line": 13,
         "column": 737,
         "sink": "attribute:aria-controls",
@@ -79,7 +257,7 @@
       "id": "32c980308d2fbea5",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5",
+        "sourceSha256": "803bbfefd84f770ea983e04dde93ce8d2cf523787d0fe373d0b0be22d79b10a4",
         "line": 15,
         "column": 3,
         "sink": "attribute:aria-labelledby",
@@ -99,7 +277,7 @@
       "id": "cba0136d007859ed",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5",
+        "sourceSha256": "803bbfefd84f770ea983e04dde93ce8d2cf523787d0fe373d0b0be22d79b10a4",
         "line": 19,
         "column": 3,
         "sink": "attribute:aria-labelledby",
@@ -119,7 +297,7 @@
       "id": "ef4e16ffad5c7a7e",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5",
+        "sourceSha256": "803bbfefd84f770ea983e04dde93ce8d2cf523787d0fe373d0b0be22d79b10a4",
         "line": 20,
         "column": 45,
         "sink": "text:span",
@@ -139,7 +317,7 @@
       "id": "f815efffca50eade",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5",
+        "sourceSha256": "803bbfefd84f770ea983e04dde93ce8d2cf523787d0fe373d0b0be22d79b10a4",
         "line": 22,
         "column": 3,
         "sink": "attribute:aria-labelledby",
@@ -159,7 +337,7 @@
       "id": "a6488223e9857f0f",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5",
+        "sourceSha256": "803bbfefd84f770ea983e04dde93ce8d2cf523787d0fe373d0b0be22d79b10a4",
         "line": 22,
         "column": 102,
         "sink": "text:strong",
@@ -179,7 +357,7 @@
       "id": "5b13de22e762e324",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5",
+        "sourceSha256": "803bbfefd84f770ea983e04dde93ce8d2cf523787d0fe373d0b0be22d79b10a4",
         "line": 22,
         "column": 111,
         "sink": "text:span",
@@ -199,7 +377,7 @@
       "id": "a3f41bc4256f87e0",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5",
+        "sourceSha256": "803bbfefd84f770ea983e04dde93ce8d2cf523787d0fe373d0b0be22d79b10a4",
         "line": 23,
         "column": 3,
         "sink": "attribute:aria-labelledby",
@@ -219,7 +397,7 @@
       "id": "590af6e23575c2bc",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5",
+        "sourceSha256": "803bbfefd84f770ea983e04dde93ce8d2cf523787d0fe373d0b0be22d79b10a4",
         "line": 23,
         "column": 133,
         "sink": "text:span",
@@ -239,7 +417,7 @@
       "id": "2abefa608db02e9a",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5",
+        "sourceSha256": "803bbfefd84f770ea983e04dde93ce8d2cf523787d0fe373d0b0be22d79b10a4",
         "line": 24,
         "column": 3,
         "sink": "attribute:aria-labelledby",
@@ -259,7 +437,7 @@
       "id": "64816ae86f0fd3ba",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "59d9a2c622a08a458127c95ac427738cb820a569d060cf531af5d81fe75ca0d5",
+        "sourceSha256": "803bbfefd84f770ea983e04dde93ce8d2cf523787d0fe373d0b0be22d79b10a4",
         "line": 24,
         "column": 892,
         "sink": "text:span",
@@ -279,7 +457,7 @@
       "id": "2947824dca642b66",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 22,
         "column": 740,
         "sink": "text:span",
@@ -299,7 +477,7 @@
       "id": "e4ba64bb855d6656",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 22,
         "column": 752,
         "sink": "attribute:aria-controls",
@@ -319,7 +497,7 @@
       "id": "b386d0af3b62d516",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 25,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -339,7 +517,7 @@
       "id": "6d3985f791bb0cb2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 31,
         "column": 100,
         "sink": "text:span",
@@ -359,7 +537,7 @@
       "id": "61af1d3c384bba92",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 38,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -379,7 +557,7 @@
       "id": "0dd6bddc15a770ce",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 42,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -399,7 +577,7 @@
       "id": "63eadc8054d5ddc8",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 46,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -419,7 +597,7 @@
       "id": "2ee696e5b1c6db28",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 48,
         "column": 83,
         "sink": "text:span",
@@ -439,7 +617,7 @@
       "id": "563da105fd1b5c6f",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 48,
         "column": 279,
         "sink": "text:span",
@@ -459,7 +637,7 @@
       "id": "2c2017e040519878",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 49,
         "column": 83,
         "sink": "text:span",
@@ -479,7 +657,7 @@
       "id": "0a5b8843d9b253db",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 49,
         "column": 255,
         "sink": "text:span",
@@ -499,7 +677,7 @@
       "id": "a9778e4878081eeb",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 50,
         "column": 83,
         "sink": "text:span",
@@ -519,7 +697,7 @@
       "id": "60e7305d1b15e949",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 50,
         "column": 257,
         "sink": "text:span",
@@ -539,7 +717,7 @@
       "id": "c85e089596b1cee3",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 54,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -559,7 +737,7 @@
       "id": "beaa0c4c0a1359b2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 65,
         "column": 100,
         "sink": "text:span",
@@ -579,7 +757,7 @@
       "id": "d078af41a9a3a27d",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 66,
         "column": 100,
         "sink": "text:span",
@@ -599,7 +777,7 @@
       "id": "f86eddf601d19733",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 67,
         "column": 100,
         "sink": "text:span",
@@ -619,7 +797,7 @@
       "id": "8b104a4c0bf69d52",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 68,
         "column": 100,
         "sink": "text:span",
@@ -639,7 +817,7 @@
       "id": "6e3a391d0b66e80b",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 69,
         "column": 100,
         "sink": "text:span",
@@ -659,7 +837,7 @@
       "id": "751e2130b1072002",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 70,
         "column": 100,
         "sink": "text:span",
@@ -679,7 +857,7 @@
       "id": "adfe36d6fcb04332",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 77,
         "column": 100,
         "sink": "text:span",
@@ -699,7 +877,7 @@
       "id": "a4e16e6ff1c3be53",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 78,
         "column": 100,
         "sink": "text:span",
@@ -719,7 +897,7 @@
       "id": "23d4e93d98a5fcca",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 79,
         "column": 100,
         "sink": "text:span",
@@ -739,7 +917,7 @@
       "id": "95ae2d4a50e23118",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 80,
         "column": 100,
         "sink": "text:span",
@@ -759,7 +937,7 @@
       "id": "529e87ec219fc098",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 81,
         "column": 100,
         "sink": "text:span",
@@ -779,7 +957,7 @@
       "id": "091438210ed0d67e",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 82,
         "column": 100,
         "sink": "text:span",
@@ -799,7 +977,7 @@
       "id": "978d242f280414f0",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 89,
         "column": 100,
         "sink": "text:span",
@@ -819,7 +997,7 @@
       "id": "a61ba9eab1ea80a0",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 90,
         "column": 100,
         "sink": "text:span",
@@ -839,7 +1017,7 @@
       "id": "aa3d2ed77fdd7a36",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 91,
         "column": 100,
         "sink": "text:span",
@@ -859,7 +1037,7 @@
       "id": "1770ea073a1b1372",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 92,
         "column": 100,
         "sink": "text:span",
@@ -879,7 +1057,7 @@
       "id": "7671bf059a8b0c84",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 93,
         "column": 100,
         "sink": "text:span",
@@ -899,7 +1077,7 @@
       "id": "b7120fc6dfeafcf1",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 94,
         "column": 100,
         "sink": "text:span",
@@ -919,7 +1097,7 @@
       "id": "a16f9f9f110ad7a4",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 100,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -939,7 +1117,7 @@
       "id": "856d575372cb5dfd",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 104,
         "column": 88,
         "sink": "text:span",
@@ -959,7 +1137,7 @@
       "id": "70c8d127bfa4e742",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 105,
         "column": 91,
         "sink": "text:span",
@@ -979,7 +1157,7 @@
       "id": "a3739ecd72e6e372",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 106,
         "column": 98,
         "sink": "text:span",
@@ -999,7 +1177,7 @@
       "id": "273287a8e4de2ef7",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 110,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1019,7 +1197,7 @@
       "id": "b66246ecb4943dd3",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 129,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1039,7 +1217,7 @@
       "id": "d8d1136d2cf22ed4",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 136,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -1059,7 +1237,7 @@
       "id": "1d7efcedb6863d12",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 136,
         "column": 482,
         "sink": "text:span",
@@ -1079,7 +1257,7 @@
       "id": "879ad4c751036168",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 137,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -1099,7 +1277,7 @@
       "id": "f40b4a8c7458cd73",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 137,
         "column": 506,
         "sink": "text:span",
@@ -1119,7 +1297,7 @@
       "id": "eb826c143ead0edf",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 138,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -1139,7 +1317,7 @@
       "id": "4fefe5d30580bf80",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 138,
         "column": 483,
         "sink": "text:span",
@@ -1159,7 +1337,7 @@
       "id": "7abbe48cc78c75ad",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 139,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -1179,7 +1357,7 @@
       "id": "177ccfbb5396246b",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 139,
         "column": 508,
         "sink": "text:span",
@@ -1199,7 +1377,7 @@
       "id": "09184570f25b7f28",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 140,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -1219,7 +1397,7 @@
       "id": "bd4a4e80319f2b15",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 140,
         "column": 535,
         "sink": "text:span",
@@ -1239,7 +1417,7 @@
       "id": "89fc30d0058b6ecf",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 141,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -1259,7 +1437,7 @@
       "id": "28f643b7707b6ac4",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 141,
         "column": 507,
         "sink": "text:span",
@@ -1279,7 +1457,7 @@
       "id": "1e5cdb37e7b82630",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 147,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1299,7 +1477,7 @@
       "id": "0d54f89201eb83ee",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 154,
         "column": 99,
         "sink": "text:span",
@@ -1319,7 +1497,7 @@
       "id": "f1ad174a09a79acb",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 155,
         "column": 102,
         "sink": "text:span",
@@ -1339,7 +1517,7 @@
       "id": "2f9ee3f7be88e6fe",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 156,
         "column": 99,
         "sink": "text:span",
@@ -1359,7 +1537,7 @@
       "id": "b9634f752578c3c2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 157,
         "column": 98,
         "sink": "text:span",
@@ -1379,7 +1557,7 @@
       "id": "2eb91bf7071ecec9",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 158,
         "column": 102,
         "sink": "text:span",
@@ -1399,7 +1577,7 @@
       "id": "79ed725835f80dab",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 162,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1419,7 +1597,7 @@
       "id": "146285e791919fe4",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 176,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1439,7 +1617,7 @@
       "id": "0796a900259d2257",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 184,
         "column": 21,
         "sink": "text:span",
@@ -1459,7 +1637,7 @@
       "id": "22a52042e7d98b1a",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 185,
         "column": 21,
         "sink": "text:span",
@@ -1479,7 +1657,7 @@
       "id": "bc15f5747b983efa",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 186,
         "column": 21,
         "sink": "text:span",
@@ -1499,7 +1677,7 @@
       "id": "6a87977019f8af59",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 187,
         "column": 21,
         "sink": "text:span",
@@ -1519,7 +1697,7 @@
       "id": "7d98aac950b311cd",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 204,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1539,7 +1717,7 @@
       "id": "395f42ec1a021f76",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 211,
         "column": 282,
         "sink": "text:span",
@@ -1559,7 +1737,7 @@
       "id": "56211c4e829272ff",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 212,
         "column": 265,
         "sink": "text:span",
@@ -1579,7 +1757,7 @@
       "id": "3f2b1dcf044e6f8c",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 213,
         "column": 371,
         "sink": "text:span",
@@ -1599,7 +1777,7 @@
       "id": "2614f2d725374623",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 214,
         "column": 257,
         "sink": "text:span",
@@ -1619,7 +1797,7 @@
       "id": "b8688bd20d661bc8",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 215,
         "column": 281,
         "sink": "text:span",
@@ -1639,7 +1817,7 @@
       "id": "87cefe410244a394",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 216,
         "column": 257,
         "sink": "text:span",
@@ -1659,7 +1837,7 @@
       "id": "57b02fd4bb10ea94",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 218,
         "column": 7,
         "sink": "attribute:aria-labelledby",
@@ -1679,7 +1857,7 @@
       "id": "22692ad804ebaf30",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 231,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1699,7 +1877,7 @@
       "id": "92620c9a533cf458",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 234,
         "column": 410,
         "sink": "text:span",
@@ -1719,7 +1897,7 @@
       "id": "f9d97b17b38846b8",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "b7e1eb9ca3a554822d0fff257c213252c37af24b2bfd627c91e2775bbe433e7b",
+        "sourceSha256": "e8d5ac62a909ca5d47d0d6f01cffe7fc17147931b319624f96c232e23148f22b",
         "line": 237,
         "column": 7,
         "sink": "attribute:aria-labelledby",
@@ -1739,7 +1917,7 @@
       "id": "63456dacca4ac670",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "3e50d441bf292c9411ac63e07ae02fa0c98190d51b52be72ec1c2ef93bc3c558",
+        "sourceSha256": "98349101b2d03c88d0fbc7b0bbbba72729209805b00ac5a1f237c876643ec24c",
         "line": 22,
         "column": 746,
         "sink": "text:span",
@@ -1759,7 +1937,7 @@
       "id": "8f1ed2474b92eb96",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "3e50d441bf292c9411ac63e07ae02fa0c98190d51b52be72ec1c2ef93bc3c558",
+        "sourceSha256": "98349101b2d03c88d0fbc7b0bbbba72729209805b00ac5a1f237c876643ec24c",
         "line": 22,
         "column": 758,
         "sink": "attribute:aria-controls",
@@ -1779,7 +1957,7 @@
       "id": "6b6a56a25b379769",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "3e50d441bf292c9411ac63e07ae02fa0c98190d51b52be72ec1c2ef93bc3c558",
+        "sourceSha256": "98349101b2d03c88d0fbc7b0bbbba72729209805b00ac5a1f237c876643ec24c",
         "line": 25,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1799,7 +1977,7 @@
       "id": "e1c42096f821eb39",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "3e50d441bf292c9411ac63e07ae02fa0c98190d51b52be72ec1c2ef93bc3c558",
+        "sourceSha256": "98349101b2d03c88d0fbc7b0bbbba72729209805b00ac5a1f237c876643ec24c",
         "line": 32,
         "column": 108,
         "sink": "text:span",
@@ -1819,7 +1997,7 @@
       "id": "0eecdf273dc51861",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "3e50d441bf292c9411ac63e07ae02fa0c98190d51b52be72ec1c2ef93bc3c558",
+        "sourceSha256": "98349101b2d03c88d0fbc7b0bbbba72729209805b00ac5a1f237c876643ec24c",
         "line": 58,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1839,7 +2017,7 @@
       "id": "df91c4c4efbff383",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "3e50d441bf292c9411ac63e07ae02fa0c98190d51b52be72ec1c2ef93bc3c558",
+        "sourceSha256": "98349101b2d03c88d0fbc7b0bbbba72729209805b00ac5a1f237c876643ec24c",
         "line": 63,
         "column": 85,
         "sink": "text:button",
@@ -1859,7 +2037,7 @@
       "id": "fb46afca25fdf586",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "3e50d441bf292c9411ac63e07ae02fa0c98190d51b52be72ec1c2ef93bc3c558",
+        "sourceSha256": "98349101b2d03c88d0fbc7b0bbbba72729209805b00ac5a1f237c876643ec24c",
         "line": 63,
         "column": 242,
         "sink": "text:button",
@@ -1879,7 +2057,7 @@
       "id": "192a2aa0c3cd0242",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "3e50d441bf292c9411ac63e07ae02fa0c98190d51b52be72ec1c2ef93bc3c558",
+        "sourceSha256": "98349101b2d03c88d0fbc7b0bbbba72729209805b00ac5a1f237c876643ec24c",
         "line": 68,
         "column": 253,
         "sink": "text:span",
@@ -1899,7 +2077,7 @@
       "id": "2437b2875bf85784",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "3e50d441bf292c9411ac63e07ae02fa0c98190d51b52be72ec1c2ef93bc3c558",
+        "sourceSha256": "98349101b2d03c88d0fbc7b0bbbba72729209805b00ac5a1f237c876643ec24c",
         "line": 72,
         "column": 307,
         "sink": "text:span",
@@ -1936,5 +2114,62 @@
       }
     }
   ],
-  "sourceRevalidations": [{"source":"app/index.html","previous":{"gitBlob":"3d0ca48972fea116c27295a30f788649704b4125","sha256":"b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f"},"current":{"gitBlob":"183d64dd300f2be19c6a3b855e70d60cfc80b669","sha256":"733cf97bd413ad97a6bacfb32c244a6156e74a59907e1caf779755e80d59626d"},"selectedCount":9,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]},{"source":"app/about/index.html","previous":{"gitBlob":"01af87e16f5255f2a74c895964ef4ed79c221e62","sha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae"},"current":{"gitBlob":"d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee","sha256":"47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f"},"selectedCount":12,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]},{"source":"app/how-it-works/index.html","previous":{"gitBlob":"9f56360eb31f3029ad889e662863b72fd901b506","sha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793"},"current":{"gitBlob":"cd95ca47eec9af4fdc7380df4d722bed715c8c98","sha256":"0b1f2c460c15476ce7aff0a2193d63aa202440fdae7ccf476e134e40239d0805"},"selectedCount":73,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]},{"source":"app/viewer/index.html","previous":{"gitBlob":"5a53a030f56a83475254971562895b255c600190","sha256":"e6978cdbb9e10eb18baa6c726b52f26fc21b47a0aaa6e70955ae4a5bbafae4eb"},"current":{"gitBlob":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","sha256":"f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2"},"selectedCount":1,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]}]
+  "sourceRevalidations": [
+    {
+      "source": "app/index.html",
+      "previous": {
+        "gitBlob": "3d0ca48972fea116c27295a30f788649704b4125",
+        "sha256": "b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f"
+      },
+      "current": {
+        "gitBlob": "183d64dd300f2be19c6a3b855e70d60cfc80b669",
+        "sha256": "733cf97bd413ad97a6bacfb32c244a6156e74a59907e1caf779755e80d59626d"
+      },
+      "selectedCount": 9,
+      "scope": "Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/about/index.html",
+      "previous": {
+        "gitBlob": "01af87e16f5255f2a74c895964ef4ed79c221e62",
+        "sha256": "f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae"
+      },
+      "current": {
+        "gitBlob": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee",
+        "sha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f"
+      },
+      "selectedCount": 12,
+      "scope": "Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/how-it-works/index.html",
+      "previous": {
+        "gitBlob": "9f56360eb31f3029ad889e662863b72fd901b506",
+        "sha256": "f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793"
+      },
+      "current": {
+        "gitBlob": "cd95ca47eec9af4fdc7380df4d722bed715c8c98",
+        "sha256": "0b1f2c460c15476ce7aff0a2193d63aa202440fdae7ccf476e134e40239d0805"
+      },
+      "selectedCount": 73,
+      "scope": "Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/viewer/index.html",
+      "previous": {
+        "gitBlob": "5a53a030f56a83475254971562895b255c600190",
+        "sha256": "e6978cdbb9e10eb18baa6c726b52f26fc21b47a0aaa6e70955ae4a5bbafae4eb"
+      },
+      "current": {
+        "gitBlob": "7cfc302df66442403e1ef5d6d2db3407b2bc4539",
+        "sha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2"
+      },
+      "selectedCount": 1,
+      "scope": "Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.",
+      "mappedIds": []
+    }
+  ]
 }

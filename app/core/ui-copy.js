@@ -435,7 +435,7 @@
     }),
     footer: Object.freeze({
       tagline: "Móveis modulares pensados para a vida real.",
-      homeLink: "Voltar ao início ↑"
+      homeLink: "Voltar ao início da página ↑"
     }),
     configurator: Object.freeze({
       shell: Object.freeze({

@@ -327,3 +327,7 @@ html[data-theme="light"] .launch-card .launch-copy > p {
   .how-page .how-hero-copy { padding-inline: 16px; }
   .how-page .how-hero-copy h1 { font-size: clamp(2.6rem, 13vw, 3.4rem); }
 }
+
+/* Focus follows the complete expanding disclosure. */
+.foundation-item:has(> summary:focus-visible), .study-topics details:has(> summary:focus-visible) { outline: 3px solid var(--public-accent-dark); outline-offset: 3px; }
+.foundation-item > summary:focus-visible, .study-topics summary:focus-visible { outline: none; }
