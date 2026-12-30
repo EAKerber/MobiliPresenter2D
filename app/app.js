@@ -719,7 +719,7 @@
         input.checked = eventAdjustedState().visibilityByEntity[entity.id];
         const override = eventOverrideForTarget(entity.id);
         input.disabled = Boolean(override);
-        input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
+        input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : ""; describeDisabledControl(input);
 
         const number = document.createElement("span");
         number.className = "module-number";
@@ -864,7 +864,7 @@
       stoneSkirtingToggle.checked = Boolean(eventAdjustedState().globalSelections?.serviceIds?.includes("stone-skirting"));
       const override = eventOverrideForTarget("stone-skirting");
       stoneSkirtingToggle.disabled = Boolean(override);
-      stoneSkirtingToggle.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
+      stoneSkirtingToggle.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : ""; describeDisabledControl(stoneSkirtingToggle);
     }
   }
 
@@ -884,7 +884,7 @@
       input.checked = selected.has(service.id);
       const override = eventOverrideForTarget(service.id);
       input.disabled = Boolean(override) || service.status === "included";
-      input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
+      input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : ""; describeDisabledControl(input);
       input.setAttribute("aria-label", service.title);
       const copy = document.createElement("span");
       const title = document.createElement("strong");
@@ -1608,8 +1608,8 @@
         input.checked = Boolean(eventAdjustedState().visibilityByEntity[entity.id]);
         const override = eventOverrideForTarget(entity.id);
         input.disabled = Boolean(override);
-        input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
-        input.setAttribute("aria-describedby", blocked ? `blocked-${entity.id}` : "");
+        input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : ""; describeDisabledControl(input);
+        input.setAttribute("aria-describedby", blocked ? `blocked-${entity.id}` : ""); if (override) input.removeAttribute("aria-describedby");
       }
       const product = catalogByEntityId.get(entityId);
       const dimensionLabel = card.querySelector(".module-card__copy > small");
@@ -1637,7 +1637,7 @@
     lightingToggle.checked = Boolean(eventAdjustedState().visibilityByEntity["lighting-08"]);
     const override = eventOverrideForTarget("lighting-08");
     lightingToggle.disabled = blocked || Boolean(override);
-    lightingToggle.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : blocked ? lightingRequirementMessage() : "";
+    lightingToggle.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : blocked ? lightingRequirementMessage() : ""; describeDisabledControl(lightingToggle);
     lightingToggle.closest(".service-check, .accessory-toggle")?.classList.toggle(
       "is-blocked",
       blocked
@@ -1784,7 +1784,7 @@
       else input.checked = Boolean(effective.globalSelections?.serviceIds?.includes(id));
       const override = eventOverrideForTarget(id);
       input.disabled = Boolean(override);
-      input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
+      input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : ""; describeDisabledControl(input);
       input.setAttribute("aria-label", customStageItemLabel(id));
       const label = document.createElement("span"); const strong = document.createElement("strong"); strong.textContent = customStageItemLabel(id); const small = document.createElement("small"); small.textContent = catalog.modules.some((module) => module.entityId === id) ? uiCopy("configurator.customStage.module", "Módulo") : uiCopy("configurator.customStage.optional", "Item opcional"); label.append(strong, small);
       item.append(input, label); list.append(item);
@@ -2741,7 +2741,7 @@
       request?.abort();
       request = new AbortController();
       let retryable = true;
-      document.documentElement.dataset.publishedConfigurationStatus = "loading";
+      setPublishedConfigurationLoading();
       try {
         const response = await fetch("/api/buyer-configuration", {
           credentials: "same-origin", cache: "no-store", signal: request.signal
@@ -2776,13 +2776,13 @@
       } catch (error) {
         if (current === generation) failClosedPublishedConfiguration(error, retryable ? refreshPublishedConfiguration : null);
       } finally {
-        if (current === generation) request = null;
+        if (current === generation) { request = null; clearPublishedConfigurationLoading(); }
       }
     }
 
     global.addEventListener("pagehide", (event) => {
       ++generation;
-      request?.abort();
+      cancelPublishedConfigurationRequest(request);
       request = null;
       disposeDetailCarousel();
       if (!event.persisted) return;
@@ -2954,6 +2954,40 @@
       return null;
     }
     return global.setTimeout(finishPage, 180);
+  }
+
+  function setPublishedConfigurationLoading() {
+    document.documentElement.dataset.publishedConfigurationStatus = "loading";
+    showPublishedConfigurationLoading();
+  }
+
+  function cancelPublishedConfigurationRequest(request) {
+    clearPublishedConfigurationLoading();
+    request?.abort();
+  }
+
+  function showPublishedConfigurationLoading() {
+    if (document.querySelector(".published-config-status")) return;
+    const status = document.createElement("p");
+    status.className = "published-config-status";
+    status.setAttribute("role", "status");
+
+    const anchor = document.querySelector(".published-config-error") || document.querySelector(".topbar");
+    if (anchor) anchor.after(status);
+    else document.body.prepend(status);
+    // Let assistive technology observe the empty live region before updating it.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (status.isConnected) status.textContent = uiCopy("configurator.feedback.loadingConfiguration", "Verificando a configuração publicada…");
+    }));
+  }
+
+  function clearPublishedConfigurationLoading() {
+    document.querySelector(".published-config-status")?.remove();
+  }
+
+  function describeDisabledControl(input) {
+    if (input.title) input.setAttribute("aria-description", input.title);
+    else input.removeAttribute("aria-description");
   }
 
 })(window);

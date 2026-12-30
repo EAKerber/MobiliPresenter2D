@@ -44,6 +44,7 @@ async function main() {
       for (const [dependency, replacement] of [
         ["data/catalog-data.js", ""],
         ["core/validation.js", ""],
+        ["core/scene-state-signature.js", ""],
         ["data/scene-data.js", "window.CASA_EM_MODULOS_SCENE = {};"]
       ]) {
         const page = await browser.newPage();
@@ -70,6 +71,11 @@ async function main() {
     async function openFixture(name, payload, inspect = null) {
       const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
       const errors = [];
+      let blockedLegacyRequests = 0;
+      await page.route("**/core/fingerprint.js*", route => {
+        blockedLegacyRequests++;
+        return route.abort();
+      });
       page.on("pageerror", (e) => errors.push(e.message));
       await page.route("**/api/buyer-configuration", async (route) => {
         if (route.request().method() !== "GET") return route.continue();
@@ -88,6 +94,7 @@ async function main() {
         }
       }
       if (error) throw error;
+      assert.equal(blockedLegacyRequests, 0, "startup must not depend on the ad-blocked legacy resource name");
       assert.deepEqual(errors, [], name + " should load without JavaScript errors");
       const record = await page.evaluate(() => ({
         schema: window.CASA_NORMALIZED_FLOW?.source?.schemaVersion,
@@ -164,6 +171,102 @@ async function main() {
       assert.equal(await page.locator(".published-config-error [role=alert]").isVisible(), true);
       return true;
     });
+    {
+      const page = await browser.newPage();
+      let requests = 0, firstReceived, secondReceived, releaseFirst, releaseSecond, firstSettled;
+      const first = new Promise(resolve => { firstReceived = resolve; });
+      const second = new Promise(resolve => { secondReceived = resolve; });
+      const firstGate = new Promise(resolve => { releaseFirst = resolve; });
+      const secondGate = new Promise(resolve => { releaseSecond = resolve; });
+      const settled = new Promise(resolve => { firstSettled = resolve; });
+      await page.route("**/api/buyer-configuration", async route => {
+        if (++requests === 1) {
+          firstReceived();
+          await firstGate;
+          try { await route.fulfill({ status: 503, body: "unavailable" }); }
+          catch (error) { if (!route.request().failure()) throw error; }
+          finally { firstSettled(); }
+          return;
+        }
+        secondReceived();
+        await secondGate;
+        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(toPublishedBuyerPayload(v5)) });
+      });
+      await page.goto(targetUrl, { waitUntil: "domcontentloaded" });
+      await first;
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })));
+      assert.equal(await page.locator(".published-config-status").count(), 0, "pagehide clears the cancelled announcement");
+      assert.equal(await page.locator(".workspace").isHidden(), true);
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+      await second;
+      releaseFirst();
+      await settled;
+      assert.equal(await page.locator(".published-config-status").count(), 1, "the cancelled request cannot clear the new announcement");
+      assert.equal(await page.locator(".published-config-error").count(), 0, "a stale failure cannot replace the new request");
+      releaseSecond();
+      await page.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "validated");
+      assert.equal(await page.locator(".workspace").isVisible(), true);
+      assert.equal(await page.locator(".published-config-status").count(), 0);
+      assert.equal(requests, 2);
+      await page.close();
+    }
+    {
+      const page = await browser.newPage();
+      await page.addInitScript(() => {
+        window.loadingAnnouncements = [];
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType === 1 && node.matches(".published-config-status")) {
+                window.loadingAnnouncements.push(node.textContent);
+              }
+            }
+            if (record.target.nodeType === 1 && record.target.matches(".published-config-status")) {
+              window.loadingAnnouncements.push(record.target.textContent);
+            }
+          }
+        }).observe(document, { childList: true, subtree: true });
+      });
+      let releaseInitial, releaseRetry, requests = 0;
+      const initial = new Promise(resolve => { releaseInitial = resolve; });
+      const retryResponse = new Promise(resolve => { releaseRetry = resolve; });
+      await page.route("**/api/buyer-configuration", async route => {
+        requests++;
+        if (requests === 1) {
+          await initial;
+          return route.fulfill({ status: 503, body: "unavailable" });
+        }
+        await retryResponse;
+        return route.fulfill({ status: 503, contentType: "application/json",
+          body: JSON.stringify({ error: "published_configuration_invalid" }) });
+      });
+      await page.goto(targetUrl, { waitUntil: "domcontentloaded" });
+      const status = page.locator(".published-config-status");
+      await status.waitFor();
+      assert.equal(await status.getAttribute("role"), "status");
+      await page.waitForFunction(() => window.loadingAnnouncements.includes("Verificando a configuração publicada…"));
+      assert.equal(await status.textContent(), "Verificando a configuração publicada…");
+      assert.equal(await page.evaluate(() => window.loadingAnnouncements[0]), "", "live region exists before its announcement");
+      assert.equal(await page.locator(".workspace").isHidden(), true);
+      releaseInitial();
+      const retry = page.getByRole("button", { name: "Tentar novamente" });
+      await retry.waitFor();
+      assert.equal(await status.count(), 0);
+      await retry.focus();
+      await retry.press("Enter");
+      await status.waitFor();
+      assert.equal(await retry.getAttribute("aria-disabled"), "true");
+      await retry.press("Enter");
+      releaseRetry();
+      const alert = page.locator(".published-config-error [role=alert]");
+      await alert.waitFor();
+      await page.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "invalid");
+      assert.equal(await status.count(), 0);
+      assert.equal(await retry.count(), 0);
+      assert.equal(await alert.evaluate(node => node === document.activeElement), true);
+      assert.equal(requests, 2, "a pending retry cannot be submitted twice");
+      await page.close();
+    }
     for (const failure of [
       { status: 503, error: "published_configuration_invalid" },
       { status: 401, error: "unauthorized" },
@@ -245,8 +348,10 @@ async function main() {
       await selection.focus();
       await selection.press("Space");
       assert.equal(await selection.isChecked(), !initiallySelected);
+      assert.equal(await selection.evaluate(node => node === document.activeElement), true, "detail selection retains keyboard focus after rebuilding");
       await selection.press("Space");
       assert.equal(await selection.isChecked(), initiallySelected);
+      assert.equal(await selection.evaluate(node => node === document.activeElement), true, "repeated detail selection retains keyboard focus");
       const next = detail.locator('[data-navigate-module="1"]');
       assert.ok((await next.getAttribute("aria-label")).startsWith(copy.openNext.split("{title}")[0]));
       const views = await page.evaluate(() => window.CASA_UI_COPY.configurator.moduleViews);
@@ -550,10 +655,14 @@ async function main() {
           "the Admin-authored event turns on its configured Buyer target");
         assert.equal(await target.isDisabled(), true,
           "the Buyer prevents direct edits while the Admin-authored event controls the target");
+        assert.equal(await target.getAttribute("aria-description"),
+          "Controlado por um evento da configuração.", "event-controlled selection exposes its reason to assistive technology");
         await trigger.uncheck();
         assert.equal(await target.isChecked(), false,
           "the inverse event state restores the configured target state");
         assert.equal(await target.isDisabled(), false);
+        assert.equal(await target.getAttribute("aria-description"), null,
+          "the event explanation is removed when direct editing resumes");
         console.log("M2D_BUYER_ADMIN_AUTHORED_STATE_EVENT PASS");
         return {trigger:"move-stone",target:"module-02",enabledAndReversed:true};
       });
