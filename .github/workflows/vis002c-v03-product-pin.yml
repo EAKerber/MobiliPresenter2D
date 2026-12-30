@@ -20,6 +20,7 @@ on:
       - tests/public-image-fallback-browser.mjs
       - design-system/pins/vis-002/context-v0.3.0/**
       - scripts/verify-vis002c-product-pin-v03.mjs
+      - 'docs/architecture/tokens/tok-03-candidate-audit-2026-12-02.json'
       - scripts/vis002c-pin-lifecycle.mjs
       - docs/architecture/vis002c-v03-product-integration-2026-10-24.md
       - .github/workflows/vis002c-v03-product-pin.yml

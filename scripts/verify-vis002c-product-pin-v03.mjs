@@ -93,6 +93,27 @@ const pageCss={
   ".launch-card .launch-copy > p"
  ]
 };
+// TOK-03 reuses this already authorized shared family. Verify the actual
+// declarations, not just selector names appearing somewhere in a stylesheet.
+const selection=JSON.parse(await read("docs/architecture/tokens/tok-03-candidate-audit-2026-12-02.json")).currentSelection;
+assert.equal(selection.token,manifest.token);
+assert.equal(selection.role,manifest.roleRef);
+assert.equal(selection.designSystem.contractCommit,"7a2e1f36a571248e0b68778acce10e38fe4d760b");
+assert.equal(selection.designSystem.pinnedArtifact, pin.designSystem.artifactGitBlob);
+const routeFor={"app/landing/landing.css":"/","app/about/about.css":"/about/",
+ "app/how-it-works/how-it-works.css":"/how-it-works/"};
+for(const [path,selectors] of Object.entries(pageCss)){
+ const text=(await read(path)).replace(/\/\*[\s\S]*?\*\//g,"");
+ const blocks=[...text.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+  .filter(m=>m[2].includes("var(--ds-vis002c-long-copy-light)"));
+ assert.equal(blocks.length,1,path+" must have one scoped role block");
+ assert.equal(blocks[0][2].trim(),"color: var(--ds-vis002c-long-copy-light);");
+ const actual=blocks[0][1].split(",").map(x=>x.trim());
+ assert.deepEqual(actual.sort(),selectors.map(x=>'html[data-theme="light"] '+x).sort());
+ const mapped=actual.map(x=>x.replace('html[data-theme="light"] ',"").replace(".environment-feature ",""));
+ assert.deepEqual(mapped.sort(),mapping.contexts.filter(c=>c.route===routeFor[path]).map(c=>c.selector).sort());
+ assert.equal(selection.consumers.find(c=>c.path===path)?.route,routeFor[path]);
+}
 for(const [path,selectors] of Object.entries(pageCss)){
  const text=await read(path);
  for(const superseded of selectors){

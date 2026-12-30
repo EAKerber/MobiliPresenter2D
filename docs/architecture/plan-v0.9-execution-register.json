@@ -3792,11 +3792,11 @@
       "chapter": "III",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -3804,9 +3804,23 @@
           "sha": "ea793e613dee23007e545ef4a4a88a2c9a81760e",
           "detail": "Bounded scan of eight active Product CSS files at development@ea793e613dee23007e545ef4a4a88a2c9a81760e: --public-text/--public-accent/--public-surface and ui-theme focus/control aliases already exist; VIS-002's DS manifest remains reference-only with implementationAuthorized=false; VIS-002C is a narrow existing contextual export; .module-number remains component-scoped. No new token is selected. This is not the complete literal/consumer/state audit: CSS-01 remains partial and no current AR2-03 completion receipt was located."
         },
-          {"source": "tests/ci/shared-style-cache-browser.cjs", "sha": "75ba24fa9d2cf173874613fe2978ddd7d3322d71", "detail": "Local Chromium verified distinct editorial and configurator card layouts and light/dark backgrounds, selected/blocked configurator states, consistent shared stylesheet URLs across seven shells and a warm local cache. The cache headers were simulated. No shared token was approved or introduced; broader token selection remains open."},{ "source": "tests/ui-theme-browser.cjs", "sha": "fecc30fda9f7f144747ad2894e6467281b4d7cba", "detail": "Reviewed Admin keyboard focus as a candidate. A new alias would duplicate the existing --ui-theme-focus role without replacing an independent authority; use the existing alias for both controls and retain their distinct geometry. No new shared token selected. Other candidate decisions remain open." }
+        {
+          "source": "tests/ci/shared-style-cache-browser.cjs",
+          "sha": "75ba24fa9d2cf173874613fe2978ddd7d3322d71",
+          "detail": "Local Chromium verified distinct editorial and configurator card layouts and light/dark backgrounds, selected/blocked configurator states, consistent shared stylesheet URLs across seven shells and a warm local cache. The cache headers were simulated. No shared token was approved or introduced; broader token selection remains open."
+        },
+        {
+          "source": "tests/ui-theme-browser.cjs",
+          "sha": "fecc30fda9f7f144747ad2894e6467281b4d7cba",
+          "detail": "Reviewed Admin keyboard focus as a candidate. A new alias would duplicate the existing --ui-theme-focus role without replacing an independent authority; use the existing alias for both controls and retain their distinct geometry. No new shared token selected. Other candidate decisions remain open."
+        },
+        {
+          "source": "docs/architecture/tokens/tok-03-candidate-audit-2026-12-02.json; scripts/verify-vis002c-product-pin-v03.mjs; tests/ci/vis002-context-pin.test.mjs",
+          "sha": "7a2e1f36a571248e0b68778acce10e38fe4d760b",
+          "detail": "Select the existing VIS-002C v0.3 long-copy token across three public stylesheets and ten measured light contexts. Product main and development have identical pinned artifact and consumer CSS blobs; exact DS source and scoped declarations verified. DS PR #157 defines update and retirement checks without broadening authorization. No new runtime token or visual change. Current live deployment was not rechecked."
+        }
       ],
-      "nextAction": "Complete CSS-01's active literal/consumer/theme-state classification and verify AR2-03. Repeat the candidate scan across all relevant loaded sheets and states; implement only if at least two real consumers share one approved semantic role, the cascade is predictable, maintenance gain exceeds distribution overhead, and rollback is small. Keep .module-number within CSS-03 until its component ownership is resolved."
+      "nextAction": "Preserve the selected contextual role and its exact source, consumers and rollback. Reopen only when the approved role, contexts or cascade changes."
     },
     {
       "order": 42,
