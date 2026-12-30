@@ -370,7 +370,7 @@ assert(read("app/config/index.html").includes('class="visually-hidden" id="confi
   "Config announcements retain their live region using the shared utility");
 assert(read("app/admin.html").includes('<strong class="visually-hidden" data-admin-shell-copy="brand.logoAlt">Casa em Módulos</strong>'),
   "Admin keeps its visually-hidden brand text");
-assert(read("app/config/index.html").includes('<h1 class="visually-hidden" data-config-copy="configurator.shell.pageName">Monte sua cozinha por módulos</h1>'),
+assert(read("app/config/index.html").includes('<h1 class="visually-hidden">Casa em Módulos</h1>'),
   "Config keeps a real visually-hidden page heading");
 const navCSS = read("app/landing/landing.css");
 assert(navCSS.includes('.site-header nav a[aria-current="page"]'), "shared active navigation styling");

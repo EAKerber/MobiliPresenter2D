@@ -319,6 +319,7 @@ html[data-theme="dark"] .access-page input { background: var(--public-surface); 
 .topbar.private-header { padding-inline: 0; }
 /* The inner header owns horizontal padding when the Configurator layout is active. */
 html[data-layout-profile] .topbar.private-header--config { padding-inline: 0; }
+.private-header--config .private-header__page-name { display: none; }
 .topbar.private-header .topbar__inner { position: relative; width: 100%; max-width: 1380px; margin-inline: auto; padding-inline: clamp(16px, calc((100vw - 1380px) / 2), 60px); }
 .topbar.private-header .private-header__actions { margin-left: auto; }
 html[data-theme="dark"] .private-header { border-color: #4a4843; background: #171816; color: #f4f1eb; }

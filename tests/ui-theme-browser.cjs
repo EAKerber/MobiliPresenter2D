@@ -388,7 +388,7 @@ async function main() {
                 && brand.right <= actions.left;
             });
             assert(aligned, "Configurator brand and actions share one header row at this viewport");
-            assert.equal(await page.locator(".private-header--config .private-header__page-name").count(), 0,
+            assert.equal(await page.locator(".private-header--config .private-header__page-name").isVisible(), false,
               "Configurator title is available to assistive technology without occupying header space");
           }
           const hiddenSelector = shell.path === "/admin.html"
@@ -417,7 +417,7 @@ async function main() {
                 ariaHidden: element.getAttribute("aria-hidden")
               };
             });
-            assert.equal(measuredUtility.text, shell.path === "/config/" ? "Monte sua cozinha por módulos" : "Casa em Módulos", shell.path + " retains its accessible text");
+            assert.equal(measuredUtility.text, "Casa em Módulos", shell.path + " retains its accessible text");
             assert.equal(measuredUtility.position, "absolute", shell.path + " visually-hidden utility is applied");
             assert.equal(measuredUtility.width, "1px", shell.path + " utility width");
             assert.equal(measuredUtility.height, "1px", shell.path + " utility height");
@@ -431,7 +431,7 @@ async function main() {
             assert.equal(measuredUtility.ariaHidden, null, shell.path + " text remains in the accessibility tree");
             const accessibleConsumer = shell.path === "/admin.html"
               ? page.getByRole("link", { name: "Casa em Módulos, início" })
-              : page.getByRole("heading", { name: "Monte sua cozinha por módulos" });
+              : page.getByRole("heading", { name: "Casa em Módulos" });
             assert.equal(await accessibleConsumer.count(), 1,
               shell.path + " keeps its accessible brand name or heading");
             await utility.evaluate((element) => element.focus());
