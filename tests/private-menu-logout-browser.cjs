@@ -100,7 +100,7 @@ const server = http.createServer((request, response) => {
     response.end(deferredIdentity);
     return;
   }
-  if (["/core/ui-copy.js", "/core/ui-theme.js", "/ui-theme.css", "/branding/logo-light-380.png", "/branding/logo-dark-380.png"].includes(target.pathname)) {
+  if (["/core/ui-copy.js", "/core/ui-theme.js", "/ui-theme.css", "/branding/logo-light-splash-1548.png", "/branding/logo-dark-splash-1548.png"].includes(target.pathname)) {
     const type = target.pathname.endsWith(".js") ? "text/javascript" : target.pathname.endsWith(".css") ? "text/css" : "image/png";
     response.writeHead(200, { "Content-Type": type, "Cache-Control": "no-store" });
     fs.createReadStream(path.join(appRoot, target.pathname.slice(1))).pipe(response);

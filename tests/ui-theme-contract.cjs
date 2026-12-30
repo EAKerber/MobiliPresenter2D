@@ -323,8 +323,8 @@ for (const file of shells) {
   assert(html.includes('href="/branding/favicon.ico"'), file + " favicon");
   assert(html.includes('href="/branding/apple-touch-icon.png"'), file + " apple touch icon");
   if (file === "app/config/index.html") {
-    assert(html.includes('class="brand__logo brand__logo--light" src="/branding/logo-light-380.png"') &&
-      html.includes('class="brand__logo brand__logo--dark" src="/branding/logo-dark-380.png"'),
+    assert(html.includes('class="brand__logo brand__logo--light" src="/branding/logo-light-splash-1548.png"') &&
+      html.includes('class="brand__logo brand__logo--dark" src="/branding/logo-dark-splash-1548.png"'),
       "Configurator owns separate approved light and dark logos");
     assert(html.includes('.private-header--config .brand__logo--dark { display: none; }') &&
       html.includes('html[data-theme="dark"] .private-header--config .brand__logo--light { display: none; }') &&
@@ -370,7 +370,7 @@ assert(read("app/config/index.html").includes('class="visually-hidden" id="confi
   "Config announcements retain their live region using the shared utility");
 assert(read("app/admin.html").includes('<strong class="visually-hidden" data-admin-shell-copy="brand.logoAlt">Casa em Módulos</strong>'),
   "Admin keeps its visually-hidden brand text");
-assert(read("app/config/index.html").includes('<h1 class="visually-hidden">Casa em Módulos</h1>'),
+assert(read("app/config/index.html").includes('<h1 class="visually-hidden" data-config-copy="configurator.shell.pageName">Monte sua cozinha por módulos</h1>'),
   "Config keeps a real visually-hidden page heading");
 const navCSS = read("app/landing/landing.css");
 assert(navCSS.includes('.site-header nav a[aria-current="page"]'), "shared active navigation styling");
@@ -478,8 +478,8 @@ assert(about.includes('href="https://wa.me/"'), "contact target matches existing
 assert(!howStyles.includes('.how-page .header-cta span:first-child { display: none; }'),
   "how-it-works no longer replaces the WhatsApp contact icon with a bare arrow on mobile");
 assert(how.includes('class="comparison-brand-logo" data-brand-variant') &&
-  how.includes('data-src-light="/branding/logo-light-380.png"') &&
-  how.includes('data-src-dark="/branding/logo-dark-380.png"') &&
+  how.includes('data-src-light="/branding/logo-light-splash-1548.png"') &&
+  how.includes('data-src-dark="/branding/logo-dark-splash-1548.png"') &&
   !how.includes('src="assets/comparacao-casa-em-modulos.svg"'),
   "comparison uses complete approved logos for both modes");
 assert(themeCSS.includes('html[data-theme="dark"] .integration-callout {') &&
@@ -735,14 +735,14 @@ function makeBrandImage(attributes) {
   };
 }
 const attributes = {
-  "data-src-light": "/branding/logo-light-380.png",
-  "data-src-dark": "/branding/logo-dark-380.png",
-  src: "/branding/logo-light-380.png"
+  "data-src-light": "/branding/logo-light-splash-1548.png",
+  "data-src-dark": "/branding/logo-dark-splash-1548.png",
+  src: "/branding/logo-light-splash-1548.png"
 };
 const defaultBrand = makeBrandImage(attributes);
 darkDefault.images.push(defaultBrand);
 darkDefault.window.CASA_UI_THEME.setMode("dark");
-assert.equal(attributes.src, "/branding/logo-dark-380.png");
+assert.equal(attributes.src, "/branding/logo-dark-splash-1548.png");
 assert.equal(defaultBrand.style.visibility, "hidden");
 defaultBrand.load();
 assert.equal(defaultBrand.style.visibility, "");
@@ -751,24 +751,24 @@ assert.equal(darkDefault.attrs["button:title"], "Tema: Escuro (próximo: Automá
 assert.equal(darkDefault.themeLabels.full.textContent, "Escuro");
 assert.equal(darkDefault.themeLabels.short.textContent, "Escuro");
 darkDefault.window.CASA_UI_THEME.setMode("light");
-assert.equal(attributes.src, "/branding/logo-light-380.png");
+assert.equal(attributes.src, "/branding/logo-light-splash-1548.png");
 defaultBrand.load();
 assert.equal(defaultBrand.style.visibility, "");
 const configLogoTheme = harness(true, "light");
 const configLogoAttributes = {
-  "data-src-light": "/branding/logo-light-380.png",
-  "data-src-dark": "/branding/logo-dark-380.png",
-  src: "/branding/logo-light-380.png"
+  "data-src-light": "/branding/logo-light-splash-1548.png",
+  "data-src-dark": "/branding/logo-dark-splash-1548.png",
+  src: "/branding/logo-light-splash-1548.png"
 };
 const configBrand = makeBrandImage(configLogoAttributes);
 configLogoTheme.images.push(configBrand);
 configLogoTheme.window.CASA_UI_THEME.setMode("light");
-assert.equal(configLogoAttributes.src, "/branding/logo-light-380.png",
+assert.equal(configLogoAttributes.src, "/branding/logo-light-splash-1548.png",
   "Explicit light mode keeps the dark-ink Configurator logo with a dark OS preference");
 configLogoTheme.window.CASA_UI_THEME.setMode("dark");
 configBrand.load();
 assert.equal(configBrand.style.visibility, "");
-assert.equal(configLogoAttributes.src, "/branding/logo-dark-380.png",
+assert.equal(configLogoAttributes.src, "/branding/logo-dark-splash-1548.png",
   "Configurator uses the light-ink logo on its dark header");
 // The editorial figures and interactive selection cards share a class name
 // but have different owners and must not style one another.
