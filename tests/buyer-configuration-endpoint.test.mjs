@@ -37,7 +37,8 @@ const authoredBuyerCopy={
  components:["Buyer component fixture"],
  requirements:["Buyer requirement fixture"]
 };
-v5.objects["module-01"]={...authoredBuyerCopy,adminOnlyMetadata:"private admin fixture"};
+v5.objects["module-01"]={...authoredBuyerCopy,adminOnlyMetadata:"private admin fixture",
+ internalCostCents:12345,internalMarginBps:2345};
 const authoredModuleDimensions={width:1333.3,height:888.8,depth:444.4};
 v5.moduleDimensions["module-01"]={...authoredModuleDimensions};
 
@@ -113,6 +114,8 @@ test("Buyer endpoint denies before storage and exposes only the projected DTO",a
    ]);
    assert.equal(payload.schemaVersion,buyerProjection.BUYER_SCHEMA);
    assert.equal(Object.hasOwn(payload,"source"),false,"raw administrative source is not exposed");
+   assert.doesNotMatch(JSON.stringify(payload),/"(?:internalCostCents|internalMarginBps|adminOnlyMetadata)"/,
+    "unrecognized internal cost and margin fields must not cross the Buyer boundary");
    assert.equal(Object.hasOwn(payload.displaySettings,"revision"),false,"admin revision is not exposed");
    assert.equal(Object.hasOwn(payload.displaySettings,"pricing"),false,"admin pricing storage is not exposed");
    assert.deepEqual(payload.displaySettings.objects["module-01"],authoredBuyerCopy,
@@ -224,6 +227,20 @@ test("Buyer endpoint denies before storage and exposes only the projected DTO",a
   assert.equal(counts.previewOpens,5);
   assert.equal(counts.reads,6,"invalid configuration never falls back to defaults");
   assert.equal(counts.siteOpens,1);
+
+  for (const [entry, label, error] of [
+   [{data:"{broken",etag:'"invalid-json"',metadata:{}},"malformed JSON","published_configuration_unavailable"],
+   [{data:JSON.stringify(v5),etag:"",metadata:{}},"missing blob metadata","published_configuration_unavailable"],
+   [{data:JSON.stringify({...v5,schemaVersion:"unknown"}),etag:'"unknown"',metadata:{}},"unsupported schema","published_configuration_invalid"]
+  ]) {
+   publishedEntry=entry;
+   const before=counts.reads;
+   result=await invoke();
+   assert.equal(result.status,503,label+" must fail closed");
+   assert.deepEqual(result.body,{error},label+" must not expose source details");
+   assert.equal(counts.reads,before+1,label+" must inspect only the published source");
+   assert.equal(counts.siteOpens,1,label+" must not fall back to the production store");
+  }
  } finally {
   delete globalThis.__buyerConfigurationEndpointHarness;
  }
