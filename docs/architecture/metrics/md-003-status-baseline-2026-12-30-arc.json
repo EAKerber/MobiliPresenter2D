@@ -1,0 +1,633 @@
+{
+  "schema": "PlanV09ContractConsumerDenominator/1",
+  "capturedAt": "2026-12-30",
+  "source": {
+    "commit": "3c510d9c05dcc3de2318bdefdceaaae6623b8b48",
+    "matrix": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+    "matrixBlob": "a57a156edc0e08ce6d09b3866f7ecc52f168a8e2"
+  },
+  "rules": {
+    "unit": "One declared canonical ARC contract and consumer path. ARC-09 is coupled to ARC-13 and deduplicated.",
+    "effort": "Relative estimate: HTML shell 1, runtime/CSS 2, cross-boundary pricing/administration or function 4. Not elapsed time.",
+    "criticality": "Relative contract risk: 3 for scene ownership, lifecycle, state boundaries, pricing, administration and CI; 2 for other mapped contracts.",
+    "evidence": "Declared consumer pins and current tree blobs are provenance only. Drift is not failure. No row has independent completion credit.",
+    "scope": "Declared ARC consumers only; other plan obligations and package-specific consumers remain unallocated. Do not sum with the separate lifecycle calibration."
+  },
+  "criticalityByContract": {
+    "ARC-01": 3,
+    "ARC-02": 2,
+    "ARC-03": 2,
+    "ARC-04": 2,
+    "ARC-05": 2,
+    "ARC-06": 3,
+    "ARC-07": 3,
+    "ARC-08": 2,
+    "ARC-10": 2,
+    "ARC-11": 3,
+    "ARC-12": 3,
+    "ARC-13": 2,
+    "ARC-14": 2,
+    "ARC-15": 3
+  },
+  "rows": [
+    {
+      "contract": "ARC-01",
+      "consumer": "app/config/index.html",
+      "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
+      "declaredPins": {
+        "ARC-01": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b"
+      },
+      "effort": 1,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-01",
+      "consumer": "app/viewer/index.html",
+      "consumerBlob": "42873ac2671463aa7b77139c37c572f3f8abd10b",
+      "declaredPins": {
+        "ARC-01": "42873ac2671463aa7b77139c37c572f3f8abd10b"
+      },
+      "effort": 1,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-02",
+      "consumer": "app/landing/header-menu.js",
+      "consumerBlob": "e03b79570ed4040110e0b3da7f20f4dafb282f9d",
+      "declaredPins": {
+        "ARC-02": "e03b79570ed4040110e0b3da7f20f4dafb282f9d"
+      },
+      "effort": 2,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-02",
+      "consumer": "app/viewer/viewer.js",
+      "consumerBlob": "7dc83d1e87733b83e040b38025669738337b8e88",
+      "declaredPins": {
+        "ARC-02": "7dc83d1e87733b83e040b38025669738337b8e88"
+      },
+      "effort": 2,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-03",
+      "consumer": "app/about/index.html",
+      "consumerBlob": "ce4c2cd752bd85a1423cc824162de0811722130e",
+      "declaredPins": {
+        "ARC-03": "ce4c2cd752bd85a1423cc824162de0811722130e"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-03",
+      "consumer": "app/how-it-works/index.html",
+      "consumerBlob": "7d566348b6068f244171ab816dc404d18d72336d",
+      "declaredPins": {
+        "ARC-03": "7d566348b6068f244171ab816dc404d18d72336d"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-03",
+      "consumer": "app/index.html",
+      "consumerBlob": "726939f1fc60bff6a77befbae6ef792aab486447",
+      "declaredPins": {
+        "ARC-03": "726939f1fc60bff6a77befbae6ef792aab486447"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-03",
+      "consumer": "app/viewer/index.html",
+      "consumerBlob": "42873ac2671463aa7b77139c37c572f3f8abd10b",
+      "declaredPins": {
+        "ARC-03": "42873ac2671463aa7b77139c37c572f3f8abd10b"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-04",
+      "consumer": "app/about/index.html",
+      "consumerBlob": "ce4c2cd752bd85a1423cc824162de0811722130e",
+      "declaredPins": {
+        "ARC-04": "ce4c2cd752bd85a1423cc824162de0811722130e"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-04",
+      "consumer": "app/how-it-works/index.html",
+      "consumerBlob": "7d566348b6068f244171ab816dc404d18d72336d",
+      "declaredPins": {
+        "ARC-04": "7d566348b6068f244171ab816dc404d18d72336d"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-04",
+      "consumer": "app/index.html",
+      "consumerBlob": "726939f1fc60bff6a77befbae6ef792aab486447",
+      "declaredPins": {
+        "ARC-04": "726939f1fc60bff6a77befbae6ef792aab486447"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-05",
+      "consumer": "app/config/index.html",
+      "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
+      "declaredPins": {
+        "ARC-05": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-05",
+      "consumer": "app/viewer/index.html",
+      "consumerBlob": "42873ac2671463aa7b77139c37c572f3f8abd10b",
+      "declaredPins": {
+        "ARC-05": "42873ac2671463aa7b77139c37c572f3f8abd10b"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-06",
+      "consumer": "app/about/index.html",
+      "consumerBlob": "ce4c2cd752bd85a1423cc824162de0811722130e",
+      "declaredPins": {
+        "ARC-06": "ce4c2cd752bd85a1423cc824162de0811722130e"
+      },
+      "effort": 1,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-06",
+      "consumer": "app/admin.html",
+      "consumerBlob": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0",
+      "declaredPins": {
+        "ARC-06": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0"
+      },
+      "effort": 1,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-06",
+      "consumer": "app/viewer/index.html",
+      "consumerBlob": "42873ac2671463aa7b77139c37c572f3f8abd10b",
+      "declaredPins": {
+        "ARC-06": "42873ac2671463aa7b77139c37c572f3f8abd10b"
+      },
+      "effort": 1,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-06",
+      "consumer": "app/viewer/scene-adapters.js",
+      "consumerBlob": "eae647c55dfa7d7dfea27691bb45332d70ad3a91",
+      "declaredPins": {
+        "ARC-06": "eae647c55dfa7d7dfea27691bb45332d70ad3a91"
+      },
+      "effort": 2,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-07",
+      "consumer": "app/about/index.html",
+      "consumerBlob": "ce4c2cd752bd85a1423cc824162de0811722130e",
+      "declaredPins": {
+        "ARC-07": "ce4c2cd752bd85a1423cc824162de0811722130e"
+      },
+      "effort": 1,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-07",
+      "consumer": "app/config/index.html",
+      "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
+      "declaredPins": {
+        "ARC-07": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b"
+      },
+      "effort": 1,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-07",
+      "consumer": "app/how-it-works/index.html",
+      "consumerBlob": "7d566348b6068f244171ab816dc404d18d72336d",
+      "declaredPins": {
+        "ARC-07": "7d566348b6068f244171ab816dc404d18d72336d"
+      },
+      "effort": 1,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-07",
+      "consumer": "app/index.html",
+      "consumerBlob": "726939f1fc60bff6a77befbae6ef792aab486447",
+      "declaredPins": {
+        "ARC-07": "726939f1fc60bff6a77befbae6ef792aab486447"
+      },
+      "effort": 1,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-07",
+      "consumer": "app/viewer/index.html",
+      "consumerBlob": "42873ac2671463aa7b77139c37c572f3f8abd10b",
+      "declaredPins": {
+        "ARC-07": "42873ac2671463aa7b77139c37c572f3f8abd10b"
+      },
+      "effort": 1,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-08",
+      "consumer": "app/about/index.html",
+      "consumerBlob": "ce4c2cd752bd85a1423cc824162de0811722130e",
+      "declaredPins": {
+        "ARC-08": "ce4c2cd752bd85a1423cc824162de0811722130e"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-08",
+      "consumer": "app/admin.html",
+      "consumerBlob": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0",
+      "declaredPins": {
+        "ARC-08": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-08",
+      "consumer": "app/config/index.html",
+      "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
+      "declaredPins": {
+        "ARC-08": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-08",
+      "consumer": "app/how-it-works/index.html",
+      "consumerBlob": "7d566348b6068f244171ab816dc404d18d72336d",
+      "declaredPins": {
+        "ARC-08": "7d566348b6068f244171ab816dc404d18d72336d"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-08",
+      "consumer": "app/index.html",
+      "consumerBlob": "726939f1fc60bff6a77befbae6ef792aab486447",
+      "declaredPins": {
+        "ARC-08": "726939f1fc60bff6a77befbae6ef792aab486447"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-08",
+      "consumer": "app/viewer/index.html",
+      "consumerBlob": "42873ac2671463aa7b77139c37c572f3f8abd10b",
+      "declaredPins": {
+        "ARC-08": "42873ac2671463aa7b77139c37c572f3f8abd10b"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-10",
+      "consumer": "app/about/index.html",
+      "consumerBlob": "ce4c2cd752bd85a1423cc824162de0811722130e",
+      "declaredPins": {
+        "ARC-10": "ce4c2cd752bd85a1423cc824162de0811722130e"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-10",
+      "consumer": "app/config/index.html",
+      "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
+      "declaredPins": {
+        "ARC-10": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-10",
+      "consumer": "app/how-it-works/index.html",
+      "consumerBlob": "7d566348b6068f244171ab816dc404d18d72336d",
+      "declaredPins": {
+        "ARC-10": "7d566348b6068f244171ab816dc404d18d72336d"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-10",
+      "consumer": "app/index.html",
+      "consumerBlob": "726939f1fc60bff6a77befbae6ef792aab486447",
+      "declaredPins": {
+        "ARC-10": "726939f1fc60bff6a77befbae6ef792aab486447"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-10",
+      "consumer": "app/viewer/index.html",
+      "consumerBlob": "42873ac2671463aa7b77139c37c572f3f8abd10b",
+      "declaredPins": {
+        "ARC-10": "42873ac2671463aa7b77139c37c572f3f8abd10b"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-11",
+      "consumer": "app/admin.html",
+      "consumerBlob": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0",
+      "declaredPins": {
+        "ARC-11": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0"
+      },
+      "effort": 4,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-11",
+      "consumer": "app/config/index.html",
+      "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
+      "declaredPins": {
+        "ARC-11": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b"
+      },
+      "effort": 4,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-11",
+      "consumer": "app/viewer/index.html",
+      "consumerBlob": "42873ac2671463aa7b77139c37c572f3f8abd10b",
+      "declaredPins": {
+        "ARC-11": "42873ac2671463aa7b77139c37c572f3f8abd10b"
+      },
+      "effort": 4,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-12",
+      "consumer": "app/access/index.html",
+      "consumerBlob": "0ffa024c47fb099221bdacdb8049b1e0e8604e65",
+      "declaredPins": {
+        "ARC-12": "0ffa024c47fb099221bdacdb8049b1e0e8604e65"
+      },
+      "effort": 4,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-12",
+      "consumer": "app/access/manage.html",
+      "consumerBlob": "5938b681d34e081c9de883431bcd45d2dd620ff5",
+      "declaredPins": {
+        "ARC-12": "5938b681d34e081c9de883431bcd45d2dd620ff5"
+      },
+      "effort": 4,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-12",
+      "consumer": "app/admin.html",
+      "consumerBlob": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0",
+      "declaredPins": {
+        "ARC-12": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0"
+      },
+      "effort": 4,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-12",
+      "consumer": "app/admin/admin.js",
+      "consumerBlob": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330",
+      "declaredPins": {
+        "ARC-12": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
+      },
+      "effort": 4,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-12",
+      "consumer": "app/config/index.html",
+      "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
+      "declaredPins": {
+        "ARC-12": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b"
+      },
+      "effort": 4,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-13",
+      "consumer": "app/about/index.html",
+      "consumerBlob": "ce4c2cd752bd85a1423cc824162de0811722130e",
+      "declaredPins": {
+        "ARC-09": "ce4c2cd752bd85a1423cc824162de0811722130e",
+        "ARC-13": "ce4c2cd752bd85a1423cc824162de0811722130e"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-13",
+      "consumer": "app/admin.html",
+      "consumerBlob": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0",
+      "declaredPins": {
+        "ARC-13": "b0f36a3d71fea68a59b5e5a8aedcf1f16b8ea2e0"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-13",
+      "consumer": "app/admin/admin.js",
+      "consumerBlob": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330",
+      "declaredPins": {
+        "ARC-13": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
+      },
+      "effort": 2,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-13",
+      "consumer": "app/app.js",
+      "consumerBlob": "df200ee0a2d9fe4047e6072bd2a052684e593143",
+      "declaredPins": {
+        "ARC-13": "df200ee0a2d9fe4047e6072bd2a052684e593143"
+      },
+      "effort": 2,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-13",
+      "consumer": "app/config/index.html",
+      "consumerBlob": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
+      "declaredPins": {
+        "ARC-09": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b",
+        "ARC-13": "b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-13",
+      "consumer": "app/how-it-works/index.html",
+      "consumerBlob": "7d566348b6068f244171ab816dc404d18d72336d",
+      "declaredPins": {
+        "ARC-09": "7d566348b6068f244171ab816dc404d18d72336d",
+        "ARC-13": "7d566348b6068f244171ab816dc404d18d72336d"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-13",
+      "consumer": "app/index.html",
+      "consumerBlob": "726939f1fc60bff6a77befbae6ef792aab486447",
+      "declaredPins": {
+        "ARC-09": "726939f1fc60bff6a77befbae6ef792aab486447",
+        "ARC-13": "726939f1fc60bff6a77befbae6ef792aab486447"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-13",
+      "consumer": "app/viewer/index.html",
+      "consumerBlob": "42873ac2671463aa7b77139c37c572f3f8abd10b",
+      "declaredPins": {
+        "ARC-09": "42873ac2671463aa7b77139c37c572f3f8abd10b",
+        "ARC-13": "42873ac2671463aa7b77139c37c572f3f8abd10b"
+      },
+      "effort": 1,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-13",
+      "consumer": "app/viewer/viewer.js",
+      "consumerBlob": "7dc83d1e87733b83e040b38025669738337b8e88",
+      "declaredPins": {
+        "ARC-13": "7dc83d1e87733b83e040b38025669738337b8e88"
+      },
+      "effort": 2,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-14",
+      "consumer": "app/public-theme.css",
+      "consumerBlob": "cee5c1efc5c4d0edef0dc46a176e1ceb4684886c",
+      "declaredPins": {
+        "ARC-14": "cee5c1efc5c4d0edef0dc46a176e1ceb4684886c"
+      },
+      "effort": 2,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-14",
+      "consumer": "app/styles.css",
+      "consumerBlob": "e71644f7631f7bcd2e70175ebdf3ff80255134c4",
+      "declaredPins": {
+        "ARC-14": "e71644f7631f7bcd2e70175ebdf3ff80255134c4"
+      },
+      "effort": 2,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-14",
+      "consumer": "app/ui-theme.css",
+      "consumerBlob": "3782465d7743b3ec9505099a256f9f88ddd36740",
+      "declaredPins": {
+        "ARC-14": "3782465d7743b3ec9505099a256f9f88ddd36740"
+      },
+      "effort": 2,
+      "criticality": 2
+    },
+    {
+      "contract": "ARC-15",
+      "consumer": "app/admin/admin.js",
+      "consumerBlob": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330",
+      "declaredPins": {
+        "ARC-15": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
+      },
+      "effort": 2,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-15",
+      "consumer": "app/core/scene-component.js",
+      "consumerBlob": "f607a8bd5bd5391319be9e705b9adc0adb076480",
+      "declaredPins": {
+        "ARC-15": "f607a8bd5bd5391319be9e705b9adc0adb076480"
+      },
+      "effort": 2,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-15",
+      "consumer": "app/core/ui-copy.js",
+      "consumerBlob": "0d8dda95fe4b3d9dcd5e1b1337826bf61af8bf54",
+      "declaredPins": {
+        "ARC-15": "0d8dda95fe4b3d9dcd5e1b1337826bf61af8bf54"
+      },
+      "effort": 2,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-15",
+      "consumer": "app/viewer/viewer.js",
+      "consumerBlob": "7dc83d1e87733b83e040b38025669738337b8e88",
+      "declaredPins": {
+        "ARC-15": "7dc83d1e87733b83e040b38025669738337b8e88"
+      },
+      "effort": 2,
+      "criticality": 3
+    },
+    {
+      "contract": "ARC-15",
+      "consumer": "netlify/functions/buyer-configuration.mjs",
+      "consumerBlob": "aaace7bc2187aca4b1c484962f239ae00b20de80",
+      "declaredPins": {
+        "ARC-15": "aaace7bc2187aca4b1c484962f239ae00b20de80"
+      },
+      "effort": 4,
+      "criticality": 3
+    }
+  ],
+  "unresolved": [
+    {
+      "contract": "ARC-16",
+      "reason": "package-specific; no single global consumer list"
+    }
+  ],
+  "totals": {
+    "declaredPairs": 63,
+    "canonicalPairs": 58,
+    "effort": 98,
+    "criticality": 140,
+    "driftedPairs": 0,
+    "unresolvedScopes": 1
+  }
+}
