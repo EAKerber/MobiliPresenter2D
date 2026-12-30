@@ -127,6 +127,38 @@
         "command": "node tests/admin-hierarchy-browser.cjs /tmp/admin-hierarchy-review"
       },
       {
+    "id": "BUYER.CONFIG.CONTROLLED_SERVICE_REASON",
+    "bundle": "buyer-configuration-boundary",
+    "source": "tests/buyer-v5-browser.cjs",
+    "anchor": "assert.equal(await skirting.getAttribute(\"aria-description\"), null, \"stale service reason is removed\");",
+    "contract": [
+      "DOM-001 Admin-authored object content reaches Buyer projection",
+      "DOM-009 Admin-authored object content is consumed by Buyer",
+      "TST-002 Admin-authored Buyer DTO projection assertion",
+      "DOM-003 published-source states",
+      "DOM-004 V5 save, CAS, and readback",
+      "TST-009 configuration endpoint safety",
+      "DOM-013",
+      "DOM-011 Buyer V5 reproduction",
+      "TST-006 local Buyer fixture lifecycle",
+      "TST-002/TST-004 Buyer carousel target and focus reachability"
+    ],
+    "consumer": [
+      "Admin published configuration",
+      "V5 normal save",
+      "Buyer configuration endpoint",
+      "Buyer module detail carousel"
+    ],
+    "risk": "A service remains disabled without an accessible reason or retains a stale reason after the event.",
+    "state": "Event-controlled service and restored direct editing",
+    "fixture": "Synthetic Admin-authored V5 rules passed to the local Buyer browser",
+    "evidence": "E3",
+    "negative": true,
+    "owner": "app/app.js",
+    "workflow": ".github/workflows/flow-layout-browser.yml",
+    "command": "node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review"
+  },
+  {
     "id": "BUYER.CONFIG.STATUS",
     "bundle": "buyer-configuration-boundary",
     "source": "tests/buyer-v5-browser.cjs",
