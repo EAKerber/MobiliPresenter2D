@@ -17,7 +17,7 @@ Não é necessário instalar Node.js, npm ou qualquer biblioteca.
 - `core/state.js`: estado determinístico de visibilidade.
 - `core/visibility.js`: resolução de intenção, hospedagem e substituições.
 - `core/validation.js`: referências, ciclos e invariantes estruturais.
-- `core/fingerprint.js`: identificação reproduzível de cada configuração.
+- `core/scene-state-signature.js`: identificação reproduzível de cada configuração.
 - `core/finishes.js`: intensidade determinística das sobreposições de cor.
 - `core/stone.js`: recoloração da pedra com textura preservada e proteção dos objetos.
 - `app.js`: montagem da interface e ligação entre dados, estado e DOM.

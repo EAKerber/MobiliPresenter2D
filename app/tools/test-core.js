@@ -23,7 +23,7 @@ vm.createContext(sandbox);
   "core/state.js",
   "core/visibility.js",
   "core/validation.js",
-  "core/fingerprint.js",
+  "core/scene-state-signature.js",
   "core/finishes.js",
   "core/pricing.js"
 ].forEach((relativePath) => {
@@ -1033,7 +1033,7 @@ const runtimeScriptRevisions = [
   /core\/state\.js\?v=([^\"]+)/,
   /core\/visibility\.js\?v=([^\"]+)/,
   /core\/validation\.js\?v=([^\"]+)/,
-  /core\/fingerprint\.js\?v=([^\"]+)/,
+  /core\/scene-state-signature\.js\?v=([^\"]+)/,
   /core\/finishes\.js\?v=([^\"]+)/,
   /core\/scene-geometry\.js\?v=([^\"]+)/,
   /core\/technical-drawings\.js\?v=([^\"]+)/,
