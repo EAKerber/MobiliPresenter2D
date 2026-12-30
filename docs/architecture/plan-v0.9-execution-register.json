@@ -5871,6 +5871,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tests/buyer-v5-browser.cjs","sha":"6b9e3dcfe5af0626b50dbea4090756ccd0c6a49c","detail":"Local Chromium with synthetic Buyer responses verifies that pagehide removes the pending status, pageshow starts a new request, and a stale failure cannot remove the new status or expose the workspace. The hosted fixture marker on deploy 6b3552a94944c7e81781fe6d verifies isolated V5 storage with price publication initially off; authenticated behavior and human assistive review remain unverified."},
         {"source":"tests/ui-theme-browser.cjs","sha":"5f0ff146eec2c4424a132cb55c2502680aef9fe8","detail":"Chromium local com fixture anônimo verificou nomes acessíveis expostos para botões, links, caixas de seleção e campos em oito páginas e dois tamanhos. Não comprova navegação com tecnologia assistiva humana nem estados autenticados."},
         {
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
