@@ -164,6 +164,47 @@ async function main() {
       assert.equal(await page.locator(".published-config-error [role=alert]").isVisible(), true);
       return true;
     });
+    for (const failure of [
+      { status: 503, error: "published_configuration_invalid" },
+      { status: 401, error: "unauthorized" },
+      { status: 403, error: "forbidden" }
+    ]) {
+      const page = await browser.newPage();
+      await page.route("**/api/buyer-configuration", route => route.fulfill({
+        status: failure.status, contentType: "application/json", body: JSON.stringify({ error: failure.error })
+      }));
+      await page.goto(targetUrl, { waitUntil: "domcontentloaded" });
+      await page.locator(".published-config-error [role=alert]").waitFor();
+      assert.equal(await page.locator(".workspace").isHidden(), true);
+      assert.equal(await page.getByRole("button", { name: "Tentar novamente" }).count(), 0,
+        "invalid publication and denied access cannot be repaired by retrying");
+      await page.close();
+    }
+    {
+      const page = await browser.newPage();
+      let requests = 0;
+      await page.route("**/api/buyer-configuration", async route => {
+        requests++;
+        if (requests < 3) return route.fulfill({ status: 503, body: "unavailable" });
+        return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(toPublishedBuyerPayload(v5)) });
+      });
+      await page.goto(targetUrl, { waitUntil: "domcontentloaded" });
+      const retry = page.getByRole("button", { name: "Tentar novamente" });
+      await retry.waitFor();
+      assert.equal(await page.locator(".workspace").isVisible(), false);
+      await retry.focus();
+      await retry.press("Enter");
+      await page.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "invalid");
+      assert.equal(await retry.evaluate(node => node === document.activeElement), true, "failed retry retains focus");
+      await retry.press("Enter");
+      await page.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "validated");
+      assert.equal(requests, 3);
+      assert.equal(await page.locator(".workspace").isVisible(), true);
+      assert.equal(await page.locator(".workspace").evaluate(node => node === document.activeElement), true);
+      assert.equal(await page.locator(".published-config-error").count(), 0);
+      await page.close();
+      result.configurationRetry = "PASS";
+    }
     const current = await openFixture("v5", v5, async page => {
       const controlsCopy = await page.evaluate(() => window.CASA_UI_COPY.configurator);
       const firstModule = catalog.modules[0];
@@ -833,6 +874,7 @@ async function main() {
     await invalidPricePage.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "invalid", null, { timeout: 12000 });
     assert.equal(await invalidPricePage.locator(".published-config-error [role=alert]").isVisible(), true);
     assert.equal(await invalidPricePage.locator(".workspace").isVisible(), false);
+    assert.equal(await invalidPricePage.locator(".published-config-error button").count(), 0);
     result.invalidPrice = "rejected_before_state_mutation";
     await invalidPricePage.close();
 
