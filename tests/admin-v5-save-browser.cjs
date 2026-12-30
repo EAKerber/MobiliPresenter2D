@@ -36,7 +36,7 @@ const stub = [
   'const admin = { email: "admin@example.test", roles: ["admin"], app_metadata: { roles: ["admin"] } };',
   'export async function getUser() { if (Object.hasOwn(window, "__currentAdminUser")) return window.__currentAdminUser; if (window.__holdInitialAdminUser) { window.__initialUserRequested = true; return await new Promise(resolve => { window.__releaseInitialAdminUser = () => resolve(admin); }); } return admin; }',
   'export async function handleAuthCallback() { return null; }',
-  'export async function login() { if (window.__rejectIdentity) throw new Error("private provider diagnostic"); return admin; }',
+  'export async function login() { if (window.__holdLogin) { window.__loginRequested = true; return await new Promise((_, reject) => { window.__rejectHeldLogin = () => reject(new Error("synthetic login failure")); }); } if (window.__rejectIdentity) throw new Error("private provider diagnostic"); return admin; }',
   'export async function logout() { return null; }',
   'export function onAuthChange(callback) { window.__adminAuthChange = callback; return () => {}; }',
   'export async function requestPasswordRecovery() { if (window.__rejectIdentity) throw new Error("private provider diagnostic"); return null; }',
@@ -162,6 +162,15 @@ async function main() {
       await authPage.locator("#passwordInput").fill("synthetic-password");
       await authPage.locator('#loginForm button[type="submit"]').click();
       await authPage.waitForFunction(message => document.querySelector("#loginMessage")?.textContent === message, copy.loginFallback);
+      await authPage.evaluate(() => { window.__holdLogin = true; });
+      await authPage.locator('#loginForm button[type="submit"]').click();
+      await authPage.waitForFunction(() => window.__loginRequested);
+      const submit = authPage.locator('#loginForm button[type="submit"]');
+      assert.equal(await submit.isDisabled(), true);
+      assert.equal(await submit.evaluate(el => getComputedStyle(el).cursor), "wait");
+      await authPage.evaluate(() => window.__rejectHeldLogin());
+      await authPage.waitForFunction(() => !document.querySelector('#loginForm button[type="submit"]').disabled);
+      assert.equal(await submit.isEnabled(), true);
       await authPage.locator("#recoveryButton").click();
       await authPage.waitForFunction(message => document.querySelector("#loginMessage")?.textContent === message, copy.recoveryFallback);
       await authPage.goto(base + "/admin-test.html?auth-test=1#recovery_token=synthetic", { waitUntil: "networkidle" });
@@ -2104,6 +2113,8 @@ async function main() {
       await price.press("Tab");
       await saveRacePage.locator("#saveButton").click();
       await Promise.race([readbackRequested, new Promise((_, reject) => setTimeout(() => reject(new Error("publication readback was not requested")), 10000))]).catch(async error => { throw new Error(error.message + ": " + await saveRacePage.locator("#saveMessage").textContent()); });
+      assert.equal(await saveRacePage.locator("#saveButton").evaluate(el => getComputedStyle(el).cursor), "wait", "publication is busy");
+      assert.equal(await saveRacePage.locator("#objectPrevious").evaluate(el => getComputedStyle(el).cursor), "not-allowed", "boundary controls remain unavailable");
       await saveRacePage.evaluate(() => {
         window.__adminAuthChange("SIGNED_OUT", null);
         window.__adminAuthChange("SIGNED_IN", {
