@@ -610,3 +610,35 @@ test("MD-003 declared ARC consumer source tree matches its immutable pin", t => 
   assert.equal(blobs.get(data.source.matrix), data.source.matrixBlob);
   for (const row of data.rows) assert.equal(blobs.get(row.consumer), row.consumerBlob, row.consumer);
 });
+
+test("MD-003 bounded non-ARC contracts retain their actual consumer and assertion sources", () => {
+  const baseline = JSON.parse(readFileSync(new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-30.json", import.meta.url), "utf8"));
+  const calibration = baseline.boundedNonArcCalibration;
+  const expected = new Map();
+  for (const [path, blob] of Object.entries(calibration.source.blobs)) {
+    const text = readFileSync(new URL("../" + path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+    const actualBlob = createHash("sha1").update("blob " + Buffer.byteLength(text) + "\0").update(text).digest("hex");
+    assert.equal(actualBlob, blob, path + " pinned crosswalk");
+    for (const assertion of JSON.parse(text).assertions) {
+      const consumer = calibration.rules.consumerNormalization[assertion.consumer];
+      assert.ok(consumer, assertion.assertionId + " mapped consumer");
+      for (const contract of assertion.contract) {
+        const key = contract + "|" + consumer;
+        if (!expected.has(key)) expected.set(key, []);
+        expected.get(key).push(path + "|" + assertion.assertionId);
+      }
+    }
+  }
+  const actual = new Map();
+  for (const row of calibration.rows) {
+    const key = row.contract + "|" + row.consumer;
+    assert.ok(!actual.has(key), key + " is unique");
+    assert.ok([1, 2, 4].includes(row.effort) && [1, 2, 3].includes(row.criticality), key);
+    actual.set(key, row.assertions.map(([path, id]) => path + "|" + id).sort());
+  }
+  assert.deepEqual([...actual].sort(), [...expected].map(([key, values]) => [key, values.sort()]).sort());
+  assert.deepEqual(calibration.totals, {
+    pairs: actual.size, effort: calibration.rows.reduce((n, row) => n + row.effort, 0),
+    criticality: calibration.rows.reduce((n, row) => n + row.criticality, 0),
+  });
+});

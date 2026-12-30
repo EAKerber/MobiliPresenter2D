@@ -269,5 +269,243 @@
       "commit": "249a7ad9d43fb3c8bfcfde10098aa1c2c4973ceb",
       "blob": "a57a156edc0e08ce6d09b3866f7ecc52f168a8e2"
     }
+  },
+  "boundedNonArcCalibration": {
+    "scope": "Bounded non-ARC calibration of protected access and Admin V5 save. Distinct plan-contract/consumer pairs; shared implementation across contracts is non-additive. No completion or elapsed time is inferred.",
+    "source": {
+      "commit": "7364117e44ce2fa4124f736dcf9c87b68cfe0307",
+      "blobs": {
+        "tools/ci/tst-002-access-boundary-crosswalk.json": "a8de586dd858ce6ee22bf61e93d363518dfa050d",
+        "tools/ci/tst-002-buyer-boundary-crosswalk.json": "0d2bbf367aecbf7dac88497d8c437cbddf54bac2",
+        "tools/ci/tst-002-v5-save-crosswalk.json": "3dcaa37fdb3cd981aa0a748f67488e35dda87c3c"
+      }
+    },
+    "rules": {
+      "effort": "Relative marginal estimate: 2 navigation or route gate, 4 persistence or identity boundary. Shared implementation is not additive.",
+      "criticality": "2 private navigation, 3 access or publication authority. These are scoped judgments, not observed effort.",
+      "consumerNormalization": {
+        "Admin configuration and bootstrap": "admin-configuration-bootstrap",
+        "Grant administration": "grant-administration",
+        "Temporary-session endpoints": "temporary-session-redeem",
+        "Temporary-session logout": "temporary-session-logout",
+        "Private edge route gate": "private-edge-gate",
+        "Private navigation": "private-navigation",
+        "GET /api/buyer-configuration": "buyer-configuration-endpoint",
+        "GET /api/buyer-configuration in Deploy Preview": "buyer-configuration-endpoint",
+        "GET /api/buyer-configuration and local V5 reproduction": "buyer-configuration-endpoint",
+        "Admin V5 normal save and configuration publication": "admin-v5-save-publication"
+      }
+    },
+    "rows": [
+      {
+        "contract": "DOM-004",
+        "consumer": "admin-v5-save-publication",
+        "effort": 4,
+        "criticality": 3,
+        "assertions": [
+          [
+            "tools/ci/tst-002-v5-save-crosswalk.json",
+            "CAS.ONE_WINNER"
+          ],
+          [
+            "tools/ci/tst-002-v5-save-crosswalk.json",
+            "CAS.NO_RETRY"
+          ],
+          [
+            "tools/ci/tst-002-v5-save-crosswalk.json",
+            "SAVE.VERIFIED"
+          ],
+          [
+            "tools/ci/tst-002-v5-save-crosswalk.json",
+            "SAVE.SCHEMA"
+          ],
+          [
+            "tools/ci/tst-002-v5-save-crosswalk.json",
+            "SAVE.READBACK"
+          ],
+          [
+            "tools/ci/tst-002-v5-save-crosswalk.json",
+            "SAVE.AUTH"
+          ]
+        ]
+      },
+      {
+        "contract": "DOM-011",
+        "consumer": "buyer-configuration-endpoint",
+        "effort": 4,
+        "criticality": 3,
+        "assertions": [
+          [
+            "tools/ci/tst-002-buyer-boundary-crosswalk.json",
+            "BUYER.DISPATCH.REJECTS_BEFORE_IDENTITY"
+          ],
+          [
+            "tools/ci/tst-002-buyer-boundary-crosswalk.json",
+            "BUYER.PUBLICATION.MISSING_OR_INVALID_FAIL_CLOSED"
+          ]
+        ]
+      },
+      {
+        "contract": "DOM-012",
+        "consumer": "buyer-configuration-endpoint",
+        "effort": 4,
+        "criticality": 3,
+        "assertions": [
+          [
+            "tools/ci/tst-002-buyer-boundary-crosswalk.json",
+            "BUYER.DTO.AUTHORIZED_SESSION_ALLOWLIST"
+          ],
+          [
+            "tools/ci/tst-002-buyer-boundary-crosswalk.json",
+            "BUYER.AUTH.INTERNAL_ROLES_USE_PROJECTION"
+          ]
+        ]
+      },
+      {
+        "contract": "DOM-013",
+        "consumer": "admin-configuration-bootstrap",
+        "effort": 4,
+        "criticality": 3,
+        "assertions": [
+          [
+            "tools/ci/tst-002-access-boundary-crosswalk.json",
+            "ADMIN.READ_AUTH"
+          ]
+        ]
+      },
+      {
+        "contract": "DOM-013",
+        "consumer": "buyer-configuration-endpoint",
+        "effort": 4,
+        "criticality": 3,
+        "assertions": [
+          [
+            "tools/ci/tst-002-buyer-boundary-crosswalk.json",
+            "BUYER.AUTH.ANONYMOUS_DENY_BEFORE_STORAGE"
+          ],
+          [
+            "tools/ci/tst-002-buyer-boundary-crosswalk.json",
+            "BUYER.AUTH.NO_GRANT_DENY_BEFORE_STORAGE"
+          ],
+          [
+            "tools/ci/tst-002-buyer-boundary-crosswalk.json",
+            "BUYER.AUTH.TEMPORARY_SESSION_FAIL_CLOSED"
+          ],
+          [
+            "tools/ci/tst-002-buyer-boundary-crosswalk.json",
+            "BUYER.AUTH.IDENTITY_FAILURE_FAIL_CLOSED"
+          ],
+          [
+            "tools/ci/tst-002-buyer-boundary-crosswalk.json",
+            "BUYER.DTO.AUTHORIZED_SESSION_ALLOWLIST"
+          ],
+          [
+            "tools/ci/tst-002-buyer-boundary-crosswalk.json",
+            "BUYER.AUTH.INTERNAL_ROLES_USE_PROJECTION"
+          ],
+          [
+            "tools/ci/tst-002-buyer-boundary-crosswalk.json",
+            "BUYER.DISPATCH.REJECTS_BEFORE_IDENTITY"
+          ]
+        ]
+      },
+      {
+        "contract": "DOM-013",
+        "consumer": "grant-administration",
+        "effort": 4,
+        "criticality": 3,
+        "assertions": [
+          [
+            "tools/ci/tst-002-access-boundary-crosswalk.json",
+            "GRANTS.SECRETS"
+          ]
+        ]
+      },
+      {
+        "contract": "DOM-013",
+        "consumer": "private-edge-gate",
+        "effort": 2,
+        "criticality": 3,
+        "assertions": [
+          [
+            "tools/ci/tst-002-access-boundary-crosswalk.json",
+            "EDGE.PRIVATE"
+          ]
+        ]
+      },
+      {
+        "contract": "TST-009",
+        "consumer": "admin-v5-save-publication",
+        "effort": 4,
+        "criticality": 3,
+        "assertions": [
+          [
+            "tools/ci/tst-002-v5-save-crosswalk.json",
+            "CAS.ONE_WINNER"
+          ],
+          [
+            "tools/ci/tst-002-v5-save-crosswalk.json",
+            "CAS.NO_RETRY"
+          ],
+          [
+            "tools/ci/tst-002-v5-save-crosswalk.json",
+            "SAVE.VERIFIED"
+          ],
+          [
+            "tools/ci/tst-002-v5-save-crosswalk.json",
+            "SAVE.SCHEMA"
+          ],
+          [
+            "tools/ci/tst-002-v5-save-crosswalk.json",
+            "SAVE.READBACK"
+          ],
+          [
+            "tools/ci/tst-002-v5-save-crosswalk.json",
+            "SAVE.AUTH"
+          ]
+        ]
+      },
+      {
+        "contract": "TST-010",
+        "consumer": "private-navigation",
+        "effort": 2,
+        "criticality": 2,
+        "assertions": [
+          [
+            "tools/ci/tst-002-access-boundary-crosswalk.json",
+            "MENU.STALE"
+          ]
+        ]
+      },
+      {
+        "contract": "TST-010",
+        "consumer": "temporary-session-logout",
+        "effort": 2,
+        "criticality": 3,
+        "assertions": [
+          [
+            "tools/ci/tst-002-access-boundary-crosswalk.json",
+            "SESSION.LOGOUT"
+          ]
+        ]
+      },
+      {
+        "contract": "TST-010",
+        "consumer": "temporary-session-redeem",
+        "effort": 4,
+        "criticality": 3,
+        "assertions": [
+          [
+            "tools/ci/tst-002-access-boundary-crosswalk.json",
+            "SESSION.REDEEM"
+          ]
+        ]
+      }
+    ],
+    "totals": {
+      "pairs": 11,
+      "effort": 38,
+      "criticality": 32
+    }
   }
 }

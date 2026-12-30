@@ -127,5 +127,32 @@ class ContractCalibration(unittest.TestCase):
         entries = sorted(register["entries"], key=lambda entry: entry["id"])
         self.assertEqual([[entry[field] for field in baseline["fields"]] for entry in entries], baseline["rows"])
 
+    def test_bounded_non_arc_contract_consumer_pairs(self):
+        from collections import defaultdict
+        import hashlib
+
+        baseline = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json").read_text(encoding="utf8"))
+        calibration = baseline["boundedNonArcCalibration"]
+        aliases = calibration["rules"]["consumerNormalization"]
+        expected = defaultdict(list)
+        for path, blob in calibration["source"]["blobs"].items():
+            raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+            self.assertEqual(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(), blob)
+            for assertion in json.loads(raw)["assertions"]:
+                for contract in assertion["contract"]:
+                    expected[(contract, aliases[assertion["consumer"]])].append([path, assertion["assertionId"]])
+        actual = {}
+        for row in calibration["rows"]:
+            key = (row["contract"], row["consumer"])
+            self.assertNotIn(key, actual)
+            self.assertIn(row["effort"], (1, 2, 4))
+            self.assertIn(row["criticality"], (1, 2, 3))
+            actual[key] = sorted(row["assertions"])
+        self.assertEqual(actual, {key: sorted(value) for key, value in expected.items()})
+        self.assertEqual(calibration["totals"], {
+            "pairs": len(actual), "effort": sum(row["effort"] for row in calibration["rows"]),
+            "criticality": sum(row["criticality"] for row in calibration["rows"]),
+        })
+
 if __name__ == "__main__":
     unittest.main()
