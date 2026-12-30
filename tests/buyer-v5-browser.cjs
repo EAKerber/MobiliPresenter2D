@@ -166,6 +166,45 @@ async function main() {
     });
     {
       const page = await browser.newPage();
+      let requests = 0, firstReceived, secondReceived, releaseFirst, releaseSecond, firstSettled;
+      const first = new Promise(resolve => { firstReceived = resolve; });
+      const second = new Promise(resolve => { secondReceived = resolve; });
+      const firstGate = new Promise(resolve => { releaseFirst = resolve; });
+      const secondGate = new Promise(resolve => { releaseSecond = resolve; });
+      const settled = new Promise(resolve => { firstSettled = resolve; });
+      await page.route("**/api/buyer-configuration", async route => {
+        if (++requests === 1) {
+          firstReceived();
+          await firstGate;
+          try { await route.fulfill({ status: 503, body: "unavailable" }); }
+          catch (error) { if (!route.request().failure()) throw error; }
+          finally { firstSettled(); }
+          return;
+        }
+        secondReceived();
+        await secondGate;
+        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(toPublishedBuyerPayload(v5)) });
+      });
+      await page.goto(targetUrl, { waitUntil: "domcontentloaded" });
+      await first;
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })));
+      assert.equal(await page.locator(".published-config-status").count(), 0, "pagehide clears the cancelled announcement");
+      assert.equal(await page.locator(".workspace").isHidden(), true);
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+      await second;
+      releaseFirst();
+      await settled;
+      assert.equal(await page.locator(".published-config-status").count(), 1, "the cancelled request cannot clear the new announcement");
+      assert.equal(await page.locator(".published-config-error").count(), 0, "a stale failure cannot replace the new request");
+      releaseSecond();
+      await page.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "validated");
+      assert.equal(await page.locator(".workspace").isVisible(), true);
+      assert.equal(await page.locator(".published-config-status").count(), 0);
+      assert.equal(requests, 2);
+      await page.close();
+    }
+    {
+      const page = await browser.newPage();
       await page.addInitScript(() => {
         window.loadingAnnouncements = [];
         new MutationObserver(records => {
