@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "1079f0dc9c035b21c335e1485fcd95e0fdf5a3d1924e462be22c3811de3e113e"
+      "sha256": "f1c0c54187e1324e63a9d4d870cbb14a5b65969dcc0c510846c40d4557fba6b0"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -94,14 +94,14 @@
     "javascriptFilesScanned": 62,
     "inlineJavaScriptBlocksScanned": 5,
     "javascriptSinkSites": 511,
-    "javascriptTextSourceRecords": 380,
-    "javascriptTextSourceRecordsActive": 302,
+    "javascriptTextSourceRecords": 381,
+    "javascriptTextSourceRecordsActive": 303,
     "javascriptTextSourceRecordsPassedButUnused": 0,
     "javascriptTextSourceRecordsUnconsumed": 0,
     "javascriptTextSourceRecordsNeedsFlowReview": 0,
     "javascriptTextSourceRecordsDiagnostic": 77,
-    "javascriptTextSourceRecordsWithSinkLinks": 159,
-    "javascriptTextSourceSinkLinks": 160,
+    "javascriptTextSourceRecordsWithSinkLinks": 160,
+    "javascriptTextSourceSinkLinks": 161,
     "javascriptTextSourceRecordsWithFailureFallbacks": 55,
     "javascriptTextSourceFailureFallbackLinks": 61,
     "javascriptTextSourceRoles": {
@@ -128,7 +128,7 @@
       "config-default-stage-label": 4,
       "detail-heading": 2,
       "error-message-source": 83,
-      "fixed-configurator-copy": 121,
+      "fixed-configurator-copy": 122,
       "fixed-viewer-copy": 19,
       "pricebook-disclaimer": 1,
       "pricebook-label": 1,
@@ -41526,6 +41526,57 @@
           "line": 2679,
           "sink": "native-dialog:confirm",
           "expression": "uiCopy(\"configurator.feedback.reset\", \"Recomeçar a configuração? Suas escolhas atuais serão removidas.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
+    },
+    {
+      "source": "app/core/ui-copy.js",
+      "line": 517,
+      "column": 31,
+      "kind": "javascript-text-source",
+      "sink": "source:fixed-configurator-copy",
+      "sourceRole": "fixed-configurator-copy",
+      "sourceBinding": "uiCopy.configurator.feedback",
+      "valuePath": "configurator.feedback.loadingConfiguration",
+      "expression": "\"Verificando a configuração publicada…\"",
+      "value": "Verificando a configuração publicada…",
+      "literalSegments": [
+        "Verificando a configuração publicada…"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "user-visible-configurator-copy",
+        "catalog-copy-to-config-controls-feedback"
+      ],
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
+      "useStatus": "active",
+      "consumerEvidence": [
+        "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
+      ],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/about/",
+        "/access/",
+        "/access/manage",
+        "/admin",
+        "/config/",
+        "/how-it-works/",
+        "/viewer/"
+      ],
+      "sourceSha256": "9880cfb682c06d78c35411a629cc70c2830191a43db540657326f04c04e05985",
+      "id": "bc61462a95f5048a",
+      "consumerRefs": [
+        {
+          "sinkId": "18350c03ea361960",
+          "source": "app/app.js",
+          "line": 2974,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.loadingConfiguration\", \"Verificando a configuração publicada…\")",
           "routeConsumers": [
             "/config/"
           ],
