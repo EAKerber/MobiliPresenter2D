@@ -5677,6 +5677,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://6b34567a237126f3a5daea90--mobilipresenter2d.netlify.app/how-it-works/",
+          "sha": "defb2782fb6634f1343ad8caf6214e0648f60069",
+          "detail": "O usuário confirmou o funcionamento dos contornos ao expandir cartões e do retorno ao topo nesta prévia após solicitação de revisão visual e navegação pelo Narrador. A confirmação é contextual à página revisada e não substitui a homologação assistiva dos demais fluxos. A correção foi integrada em development pela #1601; publicação em main ainda separada."
+        },
+        {
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "fbd6cf1caac4c8d0ddde6a13ecb3ce0ce003b507",
           "detail": "O teste existente do Admin agora exercita nova tentativa por teclado após falha repetida, verificando o foco no botão substituto e no título após sucesso. A homologação com tecnologia assistiva permanece separada."
@@ -10675,13 +10680,18 @@
       "chapter": "VIII",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "unknown",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "not_applicable",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/pull/156",
+          "sha": "c0845bbad03131ab7756a25bbc5fab8cd34cc463",
+          "detail": "Revisão editorial sobre o plano canônico e os oito originais preservados. Os 125 IDs têm títulos únicos na edição e nas fontes; a concatenação e os oito hashes conferem. A seção 16.4 e o Anexo B reconciliam nomenclaturas, estados, contagens, contratos e fotografias históricas. As 17 referências de arquivo alteradas foram verificadas em nove destinos únicos fixados por commit na API do GitHub. Diferenças editoriais históricas foram preservadas nas fontes. Verificador da preservação passou 8/8. O documento pertence ao main do Design System; não há entrega de runtime do Produto neste ID."
+        },
         {"source":"https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/pull/156","sha":"c0845bbad03131ab7756a25bbc5fab8cd34cc463","detail":"Os oito originais do Anexo C foram fornecidos e seus hashes conferem. A PR preserva os bytes no arquivo original, na concatenação literal e em um manifesto verificável. Os demais critérios editoriais de DOC-002 permanecem sujeitos à revisão."},
         {
           "source": "Design System main, canonical v0.9 plan editorial readback",
@@ -10699,7 +10709,7 @@
       "sha": "ed658c7735becabd66c7da2ebc934e2f78fdbeb9",
       "detail": "Busca local em 27/12 por SHA-256 dos oito originais do Anexo C: 1.547 arquivos .txt/.md/.zip de até 5 MB e 2.096 entradas .txt/.md em ZIP nas pastas Downloads, anexos e Desktop. Nenhuma correspondência. A preservação literal exige os originais."
     },{"source":"https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/ed658c7735becabd66c7da2ebc934e2f78fdbeb9/docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md#anexo-c","sha":"ed658c7735becabd66c7da2ebc934e2f78fdbeb9","detail":"Em 28/12, a busca adicional por SHA-256 examinou 1.733 blobs locais do Design System e 5.338 do Produto (cópia em 5512992d), até 5 MB por blob, inclusive objetos locais sem nome de arquivo e variantes de quebra de linha LF/CRLF. Nenhum dos oito hashes do Anexo C correspondeu. O resultado cobre somente as bases locais consultadas. Os originais ou uma cópia literal verificável continuam necessários."}],
-      "nextAction": "Solicitar os oito originais do Anexo C ou a cópia literal de preservação. A busca local por SHA-256 em Downloads, anexos e Desktop, inclusive textos em ZIP, não encontrou correspondências; conferir os hashes antes de encerrar."
+      "nextAction": "Manter a edição canônica e os originais verificáveis no Design System. Reabrir se houver alteração de conteúdo, referências ou critérios editoriais."
     },
     {
       "order": 125,
