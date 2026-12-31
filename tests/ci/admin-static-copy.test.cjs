@@ -112,12 +112,14 @@ test("Admin pricing basis keeps known labels and formats unknown values through 
   }
 });
 
-test("Admin loads the pricing fallback catalog before the feedback bundle", () => {
+test("Admin loads the current material explanation catalog before the matching bundle", () => {
   const catalogScript = html.match(/<script src="\/core\/ui-copy\.js\?v=([^"]+)"/);
   const bundleScript = html.match(/<script type="module" src="admin\/admin\.bundle\.js\?v=([^"]+)"/);
   assert.ok(catalogScript && bundleScript);
-  assert.equal(catalogScript[1], "admin-initial-label-name-v1");
-  assert.equal(bundleScript[1], "admin-publication-feedback-v2&amp;retry-focus=1");
+  assert.equal(catalogScript[1], "admin-material-removal-reasons-v1");
+  assert.equal(bundleScript[1], "admin-material-removal-reasons-v1");
   assert.equal(copy.admin.pricing.editor.basisFallback, "Base: {basis}");
+  assert.equal(typeof copy.admin.materials.lockedRemovalReason, "string");
+  assert.equal(typeof copy.admin.materials.lastMaterialRemovalReason, "string");
   assert.ok(catalogScript.index < bundleScript.index);
 });
