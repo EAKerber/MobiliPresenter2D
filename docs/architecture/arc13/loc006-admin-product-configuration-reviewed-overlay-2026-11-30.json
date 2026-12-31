@@ -1,4 +1,5 @@
 {
+  "materialRemovalFocusRefresh": {"scope": "Material removal restores keyboard focus to a neighboring material. Reviewed UI occurrences retain identical expressions, sinks, owners and routes.", "path": "app/admin/admin.js", "previous": {"gitBlob": "f240e351ff951a4304d3e31d9608a6d759840006", "sha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32"}, "current": {"gitBlob": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8", "sha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33"}, "selectedCount": 15},
   "materialRemovalReasonRefresh": {"scope": "Material removal adds accessible reasons; selected reviewed occurrences retain identical expressions, sinks, owners and routes. Source lines are mapped through unchanged lines.", "path": "app/admin/admin.js", "previous": {"gitBlob": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330", "sha256": "313fb7cc83bbeb965eb7e72de0d07ae712c2f97a5a2bcf2df3a80fe4a9a3d5e0"}, "current": {"gitBlob": "f240e351ff951a4304d3e31d9608a6d759840006", "sha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32"}, "selectedCount": 15},
   "pricingDraftPreservationRefresh": {"scope":"Blocking Admin feedback changes announcement priority only. Exact reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"769acdc7f8f969657c20943d3cd2813b33fa5344","sha256":"4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"},"current":{"gitBlob":"26690d4fadc9ee3084d7cb36fd122e3dcaa396ac","sha256":"3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"}},
   "pricingPublicationFocusRefresh": {"scope":"Invalid price publication returns to the visible pricing panel and focuses the field. Reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"f901c08d3187380b4bbe36f477cceeee05e04e7f","sha256":"05aa2678b111103a37885fe7ecad95406b59ce0fcd0d03cf8fda5057e2bf1575"},"current":{"gitBlob":"769acdc7f8f969657c20943d3cd2813b33fa5344","sha256":"4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"}},
@@ -20,8 +21,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "f240e351ff951a4304d3e31d9608a6d759840006",
-      "sha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32"
+      "gitBlob": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8",
+      "sha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33"
     }
   },
   "taxonomy": [
@@ -46,7 +47,7 @@
       "id": "0a7be46ca0542f4f",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 319,
         "column": 5,
         "sink": "call:setAttribute",
@@ -66,7 +67,7 @@
       "id": "d96652f954beb83a",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 777,
         "column": 5,
         "sink": "call:setAttribute",
@@ -86,7 +87,7 @@
       "id": "8baf7ea7a20bbc89",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 472,
         "column": 3,
         "sink": "property:textContent",
@@ -106,7 +107,7 @@
       "id": "41318d85face5eff",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 2084,
         "column": 19,
         "sink": "native-dialog:prompt-default",
@@ -126,7 +127,7 @@
       "id": "e187350d386294dc",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 694,
         "column": 5,
         "sink": "property:textContent",
@@ -146,7 +147,7 @@
       "id": "feb7fe5d16b8f23e",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 779,
         "column": 39,
         "sink": "call:createTextNode",
@@ -166,7 +167,7 @@
       "id": "29b7a2647646a745",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 297,
         "column": 5,
         "sink": "call:setAttribute",
@@ -186,7 +187,7 @@
       "id": "d70fcc556415b92b",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 740,
         "column": 5,
         "sink": "call:setAttribute",
@@ -206,7 +207,7 @@
       "id": "821449d4a94f6916",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 855,
         "column": 84,
         "sink": "property:textContent",
@@ -226,7 +227,7 @@
       "id": "082cb67fd911544f",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 916,
         "column": 3,
         "sink": "property:textContent",
@@ -246,7 +247,7 @@
       "id": "da19d54fba644c15",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 882,
         "column": 5,
         "sink": "property:textContent",
@@ -266,7 +267,7 @@
       "id": "29660fa5828896ff",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 984,
         "column": 9,
         "sink": "call:setAttribute",
@@ -286,7 +287,7 @@
       "id": "403495f6211f6fe4",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 307,
         "column": 7,
         "sink": "call:setAttribute",
@@ -306,7 +307,7 @@
       "id": "ecd9d78a8e12b3d6",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 987,
         "column": 29,
         "sink": "call:createTextNode",
@@ -326,7 +327,7 @@
       "id": "debcfcfecb9f8535",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
         "line": 2062,
         "column": 19,
         "sink": "native-dialog:prompt-default",

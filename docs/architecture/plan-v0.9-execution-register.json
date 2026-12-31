@@ -4402,6 +4402,10 @@
             "source": "app/admin/admin.js; app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs",
             "sha": "f240e351ff951a4304d3e31d9608a6d759840006",
             "detail": "Local candidate adds catalog-backed descriptions for protected material removal and the last material in an associated option. Browser assertions cover both disabled reasons and no configuration write. JavaScript syntax checks and the local Chromium Admin hierarchy browser gate passed, including both disabled reasons and no write. Human assistive review and publication remain pending."
+          },
+          {
+            "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; app/admin.html; tests/ci/admin-static-copy.test.cjs",
+            "detail": "Local Chromium reproduced and verified keyboard focus loss after removing an enabled material. Focus now moves to the adjacent surviving material name, or the add action if none remain. The draft is not published. Human assistive review and hosted publication remain separate. Admin catalog and bundle cache revisions are aligned so the removal explanations remain available with a previously cached page."
           }
         ],
       "nextAction": "Preservar os nomes acessíveis integrados em main pela #1490. Revisar os demais estados por contexto e validar o comportamento assistivo humano."
@@ -6359,6 +6363,10 @@
             "source": "app/admin/admin.js; app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs",
             "sha": "f240e351ff951a4304d3e31d9608a6d759840006",
             "detail": "Local candidate adds catalog-backed descriptions for protected material removal and the last material in an associated option. Browser assertions cover both disabled reasons and no configuration write. JavaScript syntax checks and the local Chromium Admin hierarchy browser gate passed, including both disabled reasons and no write. Human assistive review and publication remain pending."
+          },
+          {
+            "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; app/admin.html; tests/ci/admin-static-copy.test.cjs",
+            "detail": "Local Chromium reproduced and verified keyboard focus loss after removing an enabled material. Focus now moves to the adjacent surviving material name, or the add action if none remain. The draft is not published. Human assistive review and hosted publication remain separate. Admin catalog and bundle cache revisions are aligned so the removal explanations remain available with a previously cached page."
           }
         ],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."

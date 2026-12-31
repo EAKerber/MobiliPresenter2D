@@ -1713,7 +1713,7 @@ byId("addMaterialButton").addEventListener("click", () => {
 
 materialsList.addEventListener("click", (event) => {
   const button = event.target.closest("[data-remove-material]"); if (!button || button.disabled) return;
-  const id = button.dataset.removeMaterial;
+  const id = button.dataset.removeMaterial; const restoreFocus = rememberRemovedMaterialFocus(button);
   model.materials = model.materials.filter((item) => item.id !== id);
   model.materialGroups.forEach((group) => { group.materialIds = group.materialIds.filter((itemId) => itemId !== id); });
   model.handleProducts.forEach((product) => { product.materialIds = product.materialIds.filter((itemId) => itemId !== id); });
@@ -1723,7 +1723,7 @@ materialsList.addEventListener("click", (event) => {
   if (!Object.hasOwn(catalogPricing.roles.handleChoiceTotal, id)) delete model.pricing.roles.handleChoiceTotal[id];
   if (!Object.hasOwn(catalogPricing.roles.globalAdjustment, id) && !catalog.services.some((service) => service.id === id)) delete model.pricing.roles.globalAdjustment[id];
   reconcileInitialMaterials();
-  renderFinishes(); renderMaterials(); renderMaterialGroups(); renderPricing();
+  renderFinishes(); renderMaterials(); renderMaterialGroups(); renderPricing(); restoreFocus();
 });
 
 byId("addDependencyButton").addEventListener("click", () => {
@@ -2746,4 +2746,17 @@ function restoreAdminRetryFocus(restoreFocus, runId) {
   } else if (!editorPanel.hidden) {
     byId("adminEditorHeading")?.focus();
   }
+}
+
+// Keep keyboard focus in the material library after its removal button disappears.
+function rememberRemovedMaterialFocus(button) {
+  const index = model.materials.findIndex((material) => material.id === button.dataset.removeMaterial);
+  const hadFocus = document.activeElement === button;
+  return () => {
+    if (!hadFocus || document.activeElement !== document.body) return;
+    const neighbor = model.materials[Math.min(index, model.materials.length - 1)];
+    const card = [...materialsList.querySelectorAll("article[data-material-id]")]
+      .find((item) => item.dataset.materialId === neighbor?.id);
+    (card?.querySelector("[data-material-label]") || byId("addMaterialButton"))?.focus();
+  };
 }

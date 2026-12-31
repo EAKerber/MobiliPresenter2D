@@ -1584,6 +1584,25 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(lastPut.schemaVersion, "ConfiguratorAdministration2D 3.0", "isolated handle persistence preserves the v3 publication contract");
   assert.ok(lastPut.stages.find((stage) => stage.id === "finishes").items.includes("handles-all"), "isolated handle persistence adds the item to Acabamentos");
 
+  putCount = 0;
+  lastPut = null;
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator('[data-admin-tab="finishes"]').click();
+  const removableMaterial = page.locator('#materialsList [data-remove-material]:enabled').first();
+  const removedId = await removableMaterial.getAttribute("data-remove-material");
+  const visibleMaterialIds = await page.locator("#materialsList article[data-material-id]").evaluateAll(
+    cards => cards.map(card => card.dataset.materialId));
+  const removedIndex = visibleMaterialIds.indexOf(removedId);
+  assert.ok(removedIndex >= 0 && visibleMaterialIds.length > 1, "removal fixture has a neighboring material");
+  const nextMaterialId = visibleMaterialIds[removedIndex + 1] || visibleMaterialIds[removedIndex - 1];
+  await removableMaterial.focus();
+  await removableMaterial.press("Enter");
+  assert.equal(await page.locator(`#materialsList article[data-material-id="${removedId}"]`).count(), 0, "removed material is gone");
+  const nextMaterialName = page.locator(`#materialsList article[data-material-id="${nextMaterialId}"] [data-material-label]`);
+  assert.equal(await nextMaterialName.evaluate(input => document.activeElement === input), true,
+    "keyboard removal moves focus to the adjacent surviving material name");
+  assert.equal(putCount, 0, "removing a draft material does not publish");
+
   current = configuration.normalizeConfiguratorSettings(
     configuration.createDefaultAdministration(defaults, catalog, priceBook, scene), catalog, priceBook, scene);
   const fronts = current.materialGroups.find(group => group.id === "fronts-all");
