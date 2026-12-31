@@ -251,6 +251,7 @@ class ContractCalibration(unittest.TestCase):
             ("NAV-005", "public-header-navigation"): ["nav-routes-controller-theme-state", "menu-keyboard-pointer-and-focus", "public-header-fit-and-how-hero-visibility"],
             ("NAV-005", "viewer-first-level-header"): ["viewer-shared-first-level-header"],
             ("CMP-003", "landing-carousel"): ["development-carousel-and-theme-state"],
+            ("CMP-013", "how-economy-disclosure"): ["about-skip-link-and-how-economy-disclosure"],
             ("TST-021", "public-video-fullscreen"): ["development-public-video-fullscreen"],
         }
         actual = {}
@@ -261,8 +262,18 @@ class ContractCalibration(unittest.TestCase):
                 self.assertEqual((row["effort"], row["criticality"]), (2, 2))
                 actual[key] = row["assertions"]
                 for assertion_id in row["assertions"]:
-                    labels = [label.split()[0] for label in assertions[assertion_id]["contract"]]
-                    self.assertIn(row["contract"], labels)
+                    labels = assertions[assertion_id]["contract"]
+                    if row["contract"] == "CMP-013":
+                        self.assertEqual(row["consumer"], "how-economy-disclosure")
+                        self.assertEqual(row["sourceLabel"], "Como funciona economy disclosure semantics")
+                        self.assertIn(row["sourceLabel"], labels)
+                        browser_source = row["supportingSource"]
+                        browser = pinned_bytes(self, source["commit"], browser_source["path"], browser_source["blob"]).decode("utf8")
+                        for anchor in ('id+" one shared details panel"', 'id+" selecting another card collapses previous"',
+                                       'id+" panel follows the active card row"'):
+                            self.assertIn(anchor, browser)
+                    else:
+                        self.assertIn(row["contract"], [label.split()[0] for label in labels])
             count = len(calibration["rows"])
             self.assertEqual(calibration["totals"], {"pairs": count, "effort": count * 2, "criticality": count * 2})
         self.assertEqual(actual, expected)

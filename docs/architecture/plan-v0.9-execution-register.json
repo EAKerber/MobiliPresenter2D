@@ -602,6 +602,10 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json; tests/md002-arc-obligation-matrix.test.mjs; tests/test_md003_contract_calibration.py",
+          "detail": "A calibração de interações públicas inclui CMP-013 no consumidor do painel Como funciona, com a prova histórica de exclusividade e posição do painel. Duas auditorias verificam a fonte e a rubrica relativa. O link de salto de Quem somos fica fora do par; a estimativa não representa esforço observado nem encerra MD-003."
+        },
+        {
           "source": "docs/architecture/metrics/md-003-status-baseline-2026-12-30-arc.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs",
           "sha": "127e907aec18c6e32161a249457c706311dd211f",
           "detail": "Reconciles 63 declared ARC contract/consumer pairs to 58 canonical pairs, with 98 relative effort and 140 criticality weight. All pinned consumer blobs match the source tree; ARC-16 remains package-specific and unresolved. Independent Python/JavaScript readbacks verify scope and provenance. The 22 lifecycle candidates are a separate non-additive calibration. No observed effort, global denominator or completion credit is inferred."

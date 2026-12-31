@@ -696,6 +696,7 @@ test("MD-003 public navigation and interaction calibration matches consumer crit
     ["NAV-005|public-header-navigation", ["nav-routes-controller-theme-state", "menu-keyboard-pointer-and-focus", "public-header-fit-and-how-hero-visibility"]],
     ["NAV-005|viewer-first-level-header", ["viewer-shared-first-level-header"]],
     ["CMP-003|landing-carousel", ["development-carousel-and-theme-state"]],
+    ["CMP-013|how-economy-disclosure", ["about-skip-link-and-how-economy-disclosure"]],
     ["TST-021|public-video-fullscreen", ["development-public-video-fullscreen"]]
   ]);
   const actual = new Map();
@@ -708,8 +709,17 @@ test("MD-003 public navigation and interaction calibration matches consumer crit
       assert.equal(row.criticality, 2);
       for (const id of row.assertions) {
         assert.ok(assertions.has(id), id);
-        const labels = assertions.get(id).contract.map(label => label.split(" ")[0]);
-        assert.ok(labels.includes(row.contract), id + " " + row.contract);
+        const labels = assertions.get(id).contract;
+        if (row.contract === "CMP-013") {
+          assert.equal(row.consumer, "how-economy-disclosure");
+          assert.equal(row.sourceLabel, "Como funciona economy disclosure semantics");
+          assert.ok(labels.includes(row.sourceLabel));
+          const browser = pinnedText(source.commit, row.supportingSource.path, row.supportingSource.blob);
+          for (const anchor of ['id+" one shared details panel"', 'id+" selecting another card collapses previous"',
+            'id+" panel follows the active card row"']) assert.ok(browser.includes(anchor), anchor);
+        } else {
+          assert.ok(labels.map(label => label.split(" ")[0]).includes(row.contract), id + " " + row.contract);
+        }
       }
     }
     const count = calibration.rows.length;
