@@ -124,14 +124,22 @@
       window.clearTimeout(playbackTimeout);
       playbackTimeout = null;
       media.classList.add("is-playing");
+      if (activeFrame) {
+        activeFrame.removeAttribute("tabindex");
+        if (document.activeElement === poster) activeFrame.focus({ preventScroll: true });
+      }
+      poster.tabIndex = -1;
       poster.setAttribute("aria-hidden", "true");
     }
 
-    function restorePoster() {
+    function restorePoster(restoreFocus = true) {
+      const returnFocus = restoreFocus && activeFrame && document.activeElement === activeFrame;
       playerRequested = false;
-      poster.disabled = false;
+      poster.removeAttribute("aria-disabled");
       poster.removeAttribute("aria-hidden");
+      poster.removeAttribute("tabindex");
       media.classList.remove("is-playing");
+      if (returnFocus) poster.focus({ preventScroll: true });
     }
 
     poster.addEventListener("click", () => {
@@ -140,10 +148,12 @@
       playbackStatus.textContent = "";
       const attempt = ++playerAttempt;
       const isCurrent = () => playerRequested && playerAttempt === attempt;
-      poster.disabled = true;
+      // Keep keyboard focus during loading; the click guard prevents duplicate requests.
+      poster.setAttribute("aria-disabled", "true");
 
       const iframe = document.createElement("iframe");
       iframe.className = "hero-phone-media__iframe";
+      iframe.tabIndex = -1;
       iframe.title = window.CASA_UI_COPY.video.presentationTitle;
       iframe.loading = "eager";
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
@@ -206,7 +216,7 @@
       activeFrame?.remove();
       activePlayer = null;
       activeFrame = null;
-      restorePoster();
+      restorePoster(false);
     });
 
     const fullscreen = document.getElementById("heroPhoneFullscreen");
