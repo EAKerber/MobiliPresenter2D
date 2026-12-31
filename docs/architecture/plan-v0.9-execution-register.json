@@ -4454,6 +4454,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53029742825",
           "sha": "c426d7966cfccea3251d9db6ba5049143a689a93",
           "detail": "#1681 integrada em main. Mobile browser no SHA exato validou Home; Admin hierarchy 53029742813 e Viewer 53029742965 passaram na main. Merge com skip netlify, sem prova de publicação ou revisão assistiva humana."
+        },
+        {
+          "source": "https://6b36b358e8de1a9c88a1c66d--mobilipresenter2d.netlify.app/",
+          "sha": "7929342c4d9155d332c192361298952fd9eb9a14",
+          "detail": "Revisão contextual com Narrador na prévia exata da #1681. Para vídeo da Home por teclado e navegação horizontal/foco de erro e nova tentativa no Viewer, o usuário relatou “ambos funcionando”. A observação cobre apenas esses dois fluxos; demais controles e publicação continuam pendentes."
         }
         ],
       "nextAction": "Preservar os nomes acessíveis integrados em main pela #1490. Revisar os demais estados por contexto e validar o comportamento assistivo humano."
@@ -6431,6 +6436,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53029742825",
           "sha": "c426d7966cfccea3251d9db6ba5049143a689a93",
           "detail": "#1681 integrada em main. Mobile browser no SHA exato validou Home; Admin hierarchy 53029742813 e Viewer 53029742965 passaram na main. Merge com skip netlify, sem prova de publicação ou revisão assistiva humana."
+        },
+        {
+          "source": "https://6b36b358e8de1a9c88a1c66d--mobilipresenter2d.netlify.app/",
+          "sha": "7929342c4d9155d332c192361298952fd9eb9a14",
+          "detail": "Revisão contextual com Narrador na prévia exata da #1681. Para vídeo da Home por teclado e navegação horizontal/foco de erro e nova tentativa no Viewer, o usuário relatou “ambos funcionando”. A observação cobre apenas esses dois fluxos; demais controles e publicação continuam pendentes."
         }
         ],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
