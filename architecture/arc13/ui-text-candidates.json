@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "3878b76fe42aadb53782775cbd5190abae11f14989d91170a404e770221f4951"
+      "sha256": "351eba2ff6c583bf2054c469b5674e9be612db762cf080c396e20f8882db2017"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -100,8 +100,8 @@
     "javascriptTextSourceRecordsUnconsumed": 0,
     "javascriptTextSourceRecordsNeedsFlowReview": 0,
     "javascriptTextSourceRecordsDiagnostic": 77,
-    "javascriptTextSourceRecordsWithSinkLinks": 154,
-    "javascriptTextSourceSinkLinks": 155,
+    "javascriptTextSourceRecordsWithSinkLinks": 160,
+    "javascriptTextSourceSinkLinks": 161,
     "javascriptTextSourceRecordsWithFailureFallbacks": 55,
     "javascriptTextSourceFailureFallbackLinks": 61,
     "javascriptTextSourceRoles": {
@@ -46611,7 +46611,7 @@
         "user-visible-viewer-copy",
         "catalog-copy-to-viewer"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-viewer",
       "useStatus": "active",
       "consumerEvidence": [
         "Viewer renders the fixed catalog text through the named consumer; dynamic product values remain separate."
@@ -46628,7 +46628,20 @@
         "/viewer/"
       ],
       "sourceSha256": "af7464e36eaf6255eb78ecdb7940b36fec1f8aa34f47cbf71da7f208145be744",
-      "id": "e6d910933ca06c2f"
+      "id": "e6d910933ca06c2f",
+      "consumerRefs": [
+        {
+          "sinkId": "ba8be4f8824d317f",
+          "source": "app/viewer/viewer.js",
+          "line": 175,
+          "sink": "helper:section",
+          "expression": "viewerText(\"sections.viewsTitle\", \"Vistas técnicas\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "flow": "bounded-catalog-copy-to-viewer"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -46649,7 +46662,7 @@
         "user-visible-viewer-copy",
         "catalog-copy-to-viewer"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-viewer",
       "useStatus": "active",
       "consumerEvidence": [
         "Viewer renders the fixed catalog text through the named consumer; dynamic product values remain separate."
@@ -46666,7 +46679,20 @@
         "/viewer/"
       ],
       "sourceSha256": "af7464e36eaf6255eb78ecdb7940b36fec1f8aa34f47cbf71da7f208145be744",
-      "id": "dc63be81cc456a03"
+      "id": "dc63be81cc456a03",
+      "consumerRefs": [
+        {
+          "sinkId": "140189555b1b3353",
+          "source": "app/viewer/viewer.js",
+          "line": 175,
+          "sink": "helper:section",
+          "expression": "viewerText(\"sections.viewsDescription\", \"Desenhos orientativos a partir das dimensões disponíveis.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "flow": "bounded-catalog-copy-to-viewer"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -46687,7 +46713,7 @@
         "user-visible-viewer-copy",
         "catalog-copy-to-viewer"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-viewer",
       "useStatus": "active",
       "consumerEvidence": [
         "Viewer renders the fixed catalog text through the named consumer; dynamic product values remain separate."
@@ -46704,7 +46730,20 @@
         "/viewer/"
       ],
       "sourceSha256": "af7464e36eaf6255eb78ecdb7940b36fec1f8aa34f47cbf71da7f208145be744",
-      "id": "1bbfa713a3088eb5"
+      "id": "1bbfa713a3088eb5",
+      "consumerRefs": [
+        {
+          "sinkId": "dde0354a39933393",
+          "source": "app/viewer/viewer.js",
+          "line": 183,
+          "sink": "helper:section",
+          "expression": "viewerText(\"sections.detailsTitle\", \"Detalhes do módulo\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "flow": "bounded-catalog-copy-to-viewer"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -46725,7 +46764,7 @@
         "user-visible-viewer-copy",
         "catalog-copy-to-viewer"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-viewer",
       "useStatus": "active",
       "consumerEvidence": [
         "Viewer renders the fixed catalog text through the named consumer; dynamic product values remain separate."
@@ -46742,7 +46781,20 @@
         "/viewer/"
       ],
       "sourceSha256": "af7464e36eaf6255eb78ecdb7940b36fec1f8aa34f47cbf71da7f208145be744",
-      "id": "c5c391d10f0f9a76"
+      "id": "c5c391d10f0f9a76",
+      "consumerRefs": [
+        {
+          "sinkId": "07410a23f8c5e362",
+          "source": "app/viewer/viewer.js",
+          "line": 183,
+          "sink": "helper:section",
+          "expression": "viewerText(\"sections.detailsDescription\", \"Informações organizadas para consulta rápida.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "flow": "bounded-catalog-copy-to-viewer"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -47428,7 +47480,7 @@
         "user-visible-heading",
         "catalog-copy-to-viewer-detail-heading"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-viewer-detail-heading",
       "useStatus": "active",
       "consumerEvidence": [
         "The fixed Viewer heading is selected by the closed detailLayout ID set and rendered by viewer.js through the text-only element helper."
@@ -47445,7 +47497,20 @@
         "/viewer/"
       ],
       "sourceSha256": "af7464e36eaf6255eb78ecdb7940b36fec1f8aa34f47cbf71da7f208145be744",
-      "id": "9a5babfdb13c6293"
+      "id": "9a5babfdb13c6293",
+      "consumerRefs": [
+        {
+          "sinkId": "1b09ba298598c076",
+          "source": "app/viewer/viewer.js",
+          "line": 144,
+          "sink": "helper:element",
+          "expression": "detailHeadingsCopy[descriptor.id]",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "flow": "bounded-catalog-copy-to-viewer-detail-heading"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -47466,7 +47531,7 @@
         "user-visible-heading",
         "catalog-copy-to-viewer-detail-heading"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-viewer-detail-heading",
       "useStatus": "active",
       "consumerEvidence": [
         "The fixed Viewer heading is selected by the closed detailLayout ID set and rendered by viewer.js through the text-only element helper."
@@ -47483,7 +47548,20 @@
         "/viewer/"
       ],
       "sourceSha256": "af7464e36eaf6255eb78ecdb7940b36fec1f8aa34f47cbf71da7f208145be744",
-      "id": "8b4a3d4113ecffd6"
+      "id": "8b4a3d4113ecffd6",
+      "consumerRefs": [
+        {
+          "sinkId": "1b09ba298598c076",
+          "source": "app/viewer/viewer.js",
+          "line": 144,
+          "sink": "helper:element",
+          "expression": "detailHeadingsCopy[descriptor.id]",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "flow": "bounded-catalog-copy-to-viewer-detail-heading"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
