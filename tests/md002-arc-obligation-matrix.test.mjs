@@ -491,6 +491,8 @@ test("Each ARC decision has bounded implementation, legacy and open-obligation d
   for (const row of review) {
     assert.ok(["partial", "unknown", "complete", "candidate", "experimental", "not_started", "not_applicable"].includes(row.classification));
     assert.ok(row.legacyDisposition.trim() && row.openObligation.trim(), row.id);
+    assert.equal(matrix.entries.find(entry => entry.id === row.id).legacyDisposition, row.legacyDisposition,
+      row.id + ": canonical legacy disposition matches the reviewed evidence");
     assert.ok(row.evidence.length && new Set(row.evidence).size === row.evidence.length, row.id);
     for (const reference of row.evidence) {
       if (known.has(reference)) continue;

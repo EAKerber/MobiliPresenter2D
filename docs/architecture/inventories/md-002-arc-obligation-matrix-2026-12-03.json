@@ -865,7 +865,7 @@
         "V5-RACE",
         "V5-ERROR"
       ],
-      "legacyDisposition": "Synthetic V5 save/readback preserves visibility and rejects stale writes; retain legacy recovery with compare-and-set.",
+      "legacyDisposition": "Legacy V3 recovery is retained with ETag compare-and-set and readback; a simulated concurrent V5 migration is protected. Other legacy dispositions and hosted provider behavior remain separately scoped.",
       "openObligation": "Synthetic persistence does not prove hosted Identity or Blob behavior."
     },
     {
@@ -999,7 +999,7 @@
       "gap": "The two consumer-specific ownership/adaptation/source/assertion paths are now recorded separately. Full contract and variant coverage, including applicable browser/visual proof, remains open.",
       "next": "Use these consumer rows in the next relevant delivery; add only assertions for still-unproven behavior and keep hosted and visual evidence separate.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "legacyDisposition": "Configurator and Viewer use separate scene adapters; preserve their distinct runtime ownership.",
       "consumerObligations": [
         {
           "id": "ARC-01-configurator",
@@ -1133,7 +1133,7 @@
       "gap": "Focus values and one consumer are asserted; relationship to an approved DS token/export and exact-head computed/fallback proof are not established. Historical CSSOM evidence is earlier-head only.",
       "next": "Classify only the existing focus pair as equivalent alias or contextual local with source relationship; refresh exact-head computed/fallback evidence.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "The existing focus alias remains a scoped Product rule; no new global DS token is approved."
     },
     {
       "id": "ARC-03",
@@ -1230,7 +1230,7 @@
       "gap": "Current sources show three public shared-header consumers and a distinct Viewer shell. The existing 21-row crosswalk has a stale development pin; no exact-head ARC-03C workflow run exists at bb43205.",
       "next": "Refresh the bounded public-header crosswalk and attach current exact-head source/build/semantic/differential results; keep Viewer separate.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "legacyDisposition": "Authored public structure and generated output have separate ownership; retain the compiler path.",
       "obligationSlices": [
         {
           "id": "ARC-03-01",
@@ -1369,7 +1369,7 @@
       "gap": "Differential comparison is scoped to three public headers × five widths × two themes. It is not whole-site fidelity evidence and exact-head execution was not found.",
       "next": "Record one exact-head fidelity receipt for the three public routes, separating equivalent refactor from intentional changes.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "Public header differential checks protect the three routes; intentional media changes have separate geometry checks."
     },
     {
       "id": "ARC-05",
@@ -1430,7 +1430,7 @@
       "gap": "Shared geometry/render primitives and contextual adapters are visible; the matrix does not yet state which interaction/render responsibilities remain consumer-owned.",
       "next": "Map one scene family as shared primitives plus separate Configurator and Viewer adapters; add an assertion only for a boundary still unproven.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "legacyDisposition": "Scene component methods retain layer, interaction and finish owners with separate consumers.",
       "responsibilitySlices": [
         {
           "id": "ARC-05-layers",
@@ -1618,7 +1618,7 @@
       "gap": "Viewer, public header, private navigation and theme lifetimes have distinct source and assertion links. Remaining prioritized controllers and exact hosted execution are not inferred.",
       "next": "Preserve the scoped lifecycle tests and classify remaining controllers by actual lifetime.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "Preserve each listener lifetime and its scoped teardown; do not combine private navigation with public header state."
     ,
         "lifecycleSlices": [
         {
@@ -1806,7 +1806,7 @@
       "gap": "Boundary tests prove bounded source/Viewer separation; full state-owner map and exact current execution are not present.",
       "next": "Document the concrete public-shell vs Viewer-renderer vs Configurator price/persistence path without expanding static compilation into runtime bodies.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "Static public shells are compiled; Viewer scene adapters own rendering and Buyer endpoint owns its private projection."
     },
     {
       "id": "ARC-08",
@@ -1883,7 +1883,7 @@
       "gap": "Theme/focus checks cover bounded surfaces. CSS-04 reconciliation embeds older Product refs; full cross-file exact-head CSSOM candidate graph is not proven.",
       "next": "Choose one CSS family and refresh its recipients/co-load/selector/theme/runtime evidence at the current SHA; preserve unobserved consumers as UNKNOWN.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "Shared theme focus rules have bounded CSSOM evidence; scene and public styles retain property ownership."
     },
     {
       "id": "ARC-09",
@@ -1959,7 +1959,7 @@
       "gap": "Plan couples ARC-09 with ARC-13 but does not define a standalone ARC-09 contract; current catalog tests do not prove exhaustive text inventory.",
       "next": "Keep standalone ARC-09 assignment UNKNOWN; pin one text family’s source→consumer→catalog key and document editorial/domain exclusions.",
       "implementationStatus": "catalog_path_present_standalone_assignment_unknown",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "UI copy keys and literal authored product data have distinct owners; preserve authored values and scoped fallback."
     },
     {
       "id": "ARC-10",
@@ -2032,7 +2032,7 @@
       "gap": "Compiler and source checks are present; its differential workflow is manual-only and no run exists at exact bb43205.",
       "next": "Run and review the existing manual build/browser gate at exact development SHA; keep compiler limited to shell composition.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "legacyDisposition": "Public route fragments retain authored structure and generated page ownership.",
       "obligationSlices": [
         {
           "id": "ARC-10-01",
@@ -2239,7 +2239,7 @@
       "gap": "The Admin V5→published projection→public Viewer price path is now one bounded end-to-end evidence row, with historical exact-preview readback linked separately from local assertions. Current-head functional execution, independent DTO obligation and provider-backed grant/session remain unproven.",
       "next": "Use the existing Buyer browser gate at an exact candidate when a relevant functional delivery occurs; keep Buyer Identity/grant/session lifecycle as a separate ARC-12/TST-002 gap. Do not split DTO shape absent a canonical standalone contract.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "legacyDisposition": "Public projection omits private pricing; Viewer validates the authorized price wire and fails closed.",
       "obligationSlices": [
         {
           "id": "ARC-11-admin-v5-viewer-price",
@@ -2556,7 +2556,7 @@
       "gap": "Current 21-row sample covers only public menu/theme (12 static, 9 dynamic), excludes Admin LOC-006 and has stale Product source pins; scanner counts are not obligations.",
       "next": "Refresh the existing 21-row crosswalk’s pins and reconcile changed rows, then add only a bounded LOC-006 Admin family with explicit classification.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "legacyDisposition": "Reviewed UI text families use catalog contracts while authored domain values remain literal.",
       "obligationSlices": [
         {
           "id": "ARC-13-01",
@@ -2795,7 +2795,7 @@
       "gap": "Existing pinned artifact chain is implemented, but exact bb43205 workflow run is absent; VIS-002 palette manifest is reference-only and no new token candidate is approved.",
       "next": "Verify source/pin/manifest/generated CSS and exact gate in the next relevant delivery; keep TOK-03 dependent on CSS evidence and actual two-consumer benefit.",
       "implementationStatus": "versioned_pin_chain_present_token_candidate_unapproved",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "The versioned VIS-002 context pin is verified by the Product reference-pin test; reference palettes remain inactive."
     },
     {
       "id": "ARC-15",
@@ -2908,7 +2908,7 @@
       "gap": "The current tree has 67 workflow YAMLs; historical 21+21 inventory and current workflow mapping remain partial. On bb43205 only advisory plan/snapshot runs passed; no functional gate run is exact-head evidence.",
       "next": "Complete one risk row with exact workflow trigger, command, fixture, assertion, contract and artifact; keep UNKNOWN for discrepancies #806/#807.",
       "implementationStatus": "risk_workflow_infrastructure_present_inventory_incomplete",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "Select synthetic authorization, browser paint and raster checks by distinct risks; retain their specialized fixtures."
     },
     {
       "id": "ARC-16",
@@ -2948,7 +2948,7 @@
       "gap": "TST-003 proves one narrow duplicate full-app-test invocation was removed while specialized suites remain; GIT-024 rollback is partial and no package-level closeout sample is assembled at current exact SHA. The execution-package template now explicitly asks for closure obligations, reused evidence and the reason for any split; this is a source-level update only and does not establish completed package execution.",
       "next": "Apply closeout fields to one concrete package in its normal delivery PR; do not run a product-wide duplication census.",
       "implementationStatus": "closeout_template_and_narrow_duplicate_review_present",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "The existing PR template owns package closeout; merged-branch cleanup uses its own identity checks."
     }
   ],
   "sourcePinRefreshHistory": [
