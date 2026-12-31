@@ -970,7 +970,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "ca3c39034127f04b9e7428e756d01d903783e4fd"
+          "blobSha": "33962366aaa9379874eb09041d54c821e5b74690"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -1036,7 +1036,7 @@
           "assertions": [
             {
               "path": "app/tools/test-core.js",
-              "blobSha": "ca3c39034127f04b9e7428e756d01d903783e4fd",
+              "blobSha": "33962366aaa9379874eb09041d54c821e5b74690",
               "scope": "Core/source/CSS assertions; not a full Configurator browser or visual-equivalence proof."
             }
           ]
@@ -1406,7 +1406,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "ca3c39034127f04b9e7428e756d01d903783e4fd"
+          "blobSha": "33962366aaa9379874eb09041d54c821e5b74690"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -2219,7 +2219,7 @@
         },
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "ca3c39034127f04b9e7428e756d01d903783e4fd"
+          "blobSha": "33962366aaa9379874eb09041d54c821e5b74690"
         }
       ],
       "workflows": [
@@ -3741,6 +3741,7 @@
     {"scope":"Follow the relocated Viewer detail and technical section copy consumers in the existing ARC-13 scanner.","previousPins":{"tools/arc13/scan-js-sinks.mjs":"8234f4b5b02fa83708a4f5b1c3cc4b007b1af70a","architecture/arc13/ui-text-candidates.json":"258c654ad774b03ab866edee4598a4fcf0464b30"},"currentPins":{"tools/arc13/scan-js-sinks.mjs":"d3ee46441c61c89c917d0c1a10ce294e3eacb587","architecture/arc13/ui-text-candidates.json":"d79d220b5e494eeec1173423f798bb2aed3e5488"},"validation":"Bounded catalog consumer references and the generated inventory are reconciled to exact source lines."},
     {"scope": "Public video and Admin rule-removal keyboard focus. Preserve exact source and generated-page provenance for the grouped local candidate.", "previousPins": {"app/admin.html": "087a930e70452988beb911fe0471d40754a77745", "app/admin/admin.js": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8", "app/index.html": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456", "architecture/generated/primary-pages.manifest.json": "33dafdaab731b7cc8f72ffd26f0d1099ee318a14", "architecture/pages/root.page.html": "504e2e40d1160508b2dc0714e4220698ed976a5d", "tests/admin-v5-save-browser.cjs": "73cdd6897e3ee978c8a793634edc744e3e4a4d93", "tests/home-hero-phone-geometry-browser.cjs": "6f63fe73b113f3ab91adb9f3ce9e09109c8059f2", "tools/arc13/scan-js-sinks.mjs": "d3ee46441c61c89c917d0c1a10ce294e3eacb587"}, "currentPins": {"app/admin.html": "477ae683d663980abf2880dc3fe297e8279d80c4", "app/admin/admin.js": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256", "app/index.html": "0ed9844ba097e14eaf39a1dd7dfafbc113541697", "architecture/generated/primary-pages.manifest.json": "d40905dbe39233dc732c1f17b678eb490296224e", "architecture/pages/root.page.html": "530c6bfa09d2c3de153d0e6a1c748a5eba76cd62", "tests/admin-v5-save-browser.cjs": "e3f5c7243a0793923226304f5e0d835bc2294ef6", "tests/home-hero-phone-geometry-browser.cjs": "ebdcc910015abfd66fd684bad856d75272489698", "tools/arc13/scan-js-sinks.mjs": "8e5524fe76046427ce6333ce6cbf4a61cb49eddd"}, "validation": "Existing page compiler, ARC-13 inventory and reviewed-disposition validators verify unchanged copy and bounded focus behavior."},
     {"scope": "Align residual consumer assertions with unchanged Admin fallback locations.", "previousPins": {"tests/arc13-residual-consumers.test.cjs": "17c534645cb1cb7ab588093430d84681579290b2"}, "currentPins": {"tests/arc13-residual-consumers.test.cjs": "26bde5fb46d4f3d4a3d64e442968ec656d0c2657"}, "validation": "Existing residual consumer test checks the exact scanner targets."},
-    {"scope": "Align focused residual and Admin cache revision assertions with the grouped keyboard focus changes.", "previousPins": {"tests/arc13-residual-consumers.test.cjs": "26bde5fb46d4f3d4a3d64e442968ec656d0c2657", "tests/ci/admin-static-copy.test.cjs": "61317c09242ffd97463d03899b7d954529b920a4"}, "currentPins": {"tests/arc13-residual-consumers.test.cjs": "a85516ffba85d046d45eb9ed7892de8aa8367219", "tests/ci/admin-static-copy.test.cjs": "3f24a96215bca3e8a58b9857a33a6a79b5d3abbc"}, "validation": "Existing focused contracts verify exact source targets and cache revisions."}
+    {"scope": "Align focused residual and Admin cache revision assertions with the grouped keyboard focus changes.", "previousPins": {"tests/arc13-residual-consumers.test.cjs": "26bde5fb46d4f3d4a3d64e442968ec656d0c2657", "tests/ci/admin-static-copy.test.cjs": "61317c09242ffd97463d03899b7d954529b920a4"}, "currentPins": {"tests/arc13-residual-consumers.test.cjs": "a85516ffba85d046d45eb9ed7892de8aa8367219", "tests/ci/admin-static-copy.test.cjs": "3f24a96215bca3e8a58b9857a33a6a79b5d3abbc"}, "validation": "Existing focused contracts verify exact source targets and cache revisions."},
+    {"scope": "Align the current-build and browser test cache assertion with the Admin focus bundle revision.", "previousPins": {"app/tools/test-core.js": "ca3c39034127f04b9e7428e756d01d903783e4fd"}, "currentPins": {"app/tools/test-core.js": "33962366aaa9379874eb09041d54c821e5b74690"}, "validation": "Existing app npm test checks both the independently versioned catalog and bundle."}
   ]
 }
