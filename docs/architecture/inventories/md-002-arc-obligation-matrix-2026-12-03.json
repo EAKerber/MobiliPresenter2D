@@ -665,7 +665,7 @@
       "id": "ADMIN-RETRY-FOCUS",
       "source": {
         "path": "tests/admin-v5-save-browser.cjs",
-        "blobSha": "73cdd6897e3ee978c8a793634edc744e3e4a4d93"
+        "blobSha": "e3f5c7243a0793923226304f5e0d835bc2294ef6"
       },
       "assertion": "a repeated failed retry returns keyboard focus to the replacement retry",
       "contract": "Admin retry preserves keyboard focus",
@@ -688,7 +688,7 @@
       "id": "ADMIN-RETRY-IDENTITY",
       "source": {
         "path": "tests/admin-v5-save-browser.cjs",
-        "blobSha": "73cdd6897e3ee978c8a793634edc744e3e4a4d93"
+        "blobSha": "e3f5c7243a0793923226304f5e0d835bc2294ef6"
       },
       "assertion": "a stale retry cannot reopen the editor",
       "contract": "Retry respects the current identity",
@@ -1154,7 +1154,7 @@
         },
         {
           "path": "architecture/pages/root.page.html",
-          "blobSha": "504e2e40d1160508b2dc0714e4220698ed976a5d"
+          "blobSha": "530c6bfa09d2c3de153d0e6a1c748a5eba76cd62"
         },
         {
           "path": "architecture/pages/about.page.html",
@@ -1170,7 +1170,7 @@
         },
         {
           "path": "app/index.html",
-          "blobSha": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456"
+          "blobSha": "0ed9844ba097e14eaf39a1dd7dfafbc113541697"
         },
         {
           "path": "app/about/index.html",
@@ -1188,7 +1188,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456"
+          "blobSha": "0ed9844ba097e14eaf39a1dd7dfafbc113541697"
         },
         {
           "path": "app/about/index.html",
@@ -1239,7 +1239,7 @@
           "route": "/",
           "consumer": {
             "path": "app/index.html",
-            "blobSha": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456"
+            "blobSha": "0ed9844ba097e14eaf39a1dd7dfafbc113541697"
           },
           "criterion": "Public header is statically compiled with route-specific links",
           "assertions": [
@@ -1317,7 +1317,7 @@
         },
         {
           "path": "app/index.html",
-          "blobSha": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456"
+          "blobSha": "0ed9844ba097e14eaf39a1dd7dfafbc113541697"
         },
         {
           "path": "app/about/index.html",
@@ -1335,7 +1335,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456"
+          "blobSha": "0ed9844ba097e14eaf39a1dd7dfafbc113541697"
         },
         {
           "path": "app/about/index.html",
@@ -1357,7 +1357,7 @@
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
-          "blobSha": "6f63fe73b113f3ab91adb9f3ce9e09109c8059f2"
+          "blobSha": "ebdcc910015abfd66fd684bad856d75272489698"
         }
       ],
       "workflows": [
@@ -1572,7 +1572,7 @@
         }
       ,
           {"path": "app/about/index.html", "blobSha": "aff9a948d0d174835d94795ccabf317973f2150b"},
-          {"path": "app/admin.html", "blobSha": "087a930e70452988beb911fe0471d40754a77745"}
+          {"path": "app/admin.html", "blobSha": "477ae683d663980abf2880dc3fe297e8279d80c4"}
         ],
       "tests": [
         {
@@ -1678,7 +1678,7 @@
           "owner": "Private header owns auth revision and page epoch; a suspended document clears private data and rechecks on restore.",
           "consumer": {
             "path": "app/admin.html",
-            "blobSha": "087a930e70452988beb911fe0471d40754a77745"
+            "blobSha": "477ae683d663980abf2880dc3fe297e8279d80c4"
           },
           "source": {
             "path": "app/core/private-navigation.js",
@@ -1730,7 +1730,7 @@
       "sources": [
         {
           "path": "architecture/pages/root.page.html",
-          "blobSha": "504e2e40d1160508b2dc0714e4220698ed976a5d"
+          "blobSha": "530c6bfa09d2c3de153d0e6a1c748a5eba76cd62"
         },
         {
           "path": "architecture/pages/about.page.html",
@@ -1764,7 +1764,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456"
+          "blobSha": "0ed9844ba097e14eaf39a1dd7dfafbc113541697"
         },
         {
           "path": "app/about/index.html",
@@ -1833,7 +1833,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456"
+          "blobSha": "0ed9844ba097e14eaf39a1dd7dfafbc113541697"
         },
         {
           "path": "app/about/index.html",
@@ -1853,7 +1853,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "087a930e70452988beb911fe0471d40754a77745"
+          "blobSha": "477ae683d663980abf2880dc3fe297e8279d80c4"
         }
       ],
       "tests": [
@@ -1891,7 +1891,7 @@
       "obligation": "Version editorial content and distinguish it from UI messages, metadata and V5 domain data; classify localization semantically rather than by string count.",
       "sources": [
         {"path":"architecture/pages/about.page.html","blobSha":"e72dbe094e558d82637cb43eb5d006252b760f31"},
-        {"path":"architecture/generated/primary-pages.manifest.json","blobSha":"33dafdaab731b7cc8f72ffd26f0d1099ee318a14"},
+        {"path":"architecture/generated/primary-pages.manifest.json","blobSha":"d40905dbe39233dc732c1f17b678eb490296224e"},
         {
           "path": "app/core/ui-copy.js",
           "blobSha": "f974d4b83407bbd62e1d1d9e53b07b0615873488"
@@ -1912,7 +1912,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456"
+          "blobSha": "0ed9844ba097e14eaf39a1dd7dfafbc113541697"
         },
         {
           "path": "app/about/index.html",
@@ -1972,7 +1972,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "33dafdaab731b7cc8f72ffd26f0d1099ee318a14"
+          "blobSha": "d40905dbe39233dc732c1f17b678eb490296224e"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1994,7 +1994,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456"
+          "blobSha": "0ed9844ba097e14eaf39a1dd7dfafbc113541697"
         },
         {
           "path": "app/about/index.html",
@@ -2041,7 +2041,7 @@
           "route": "/",
           "consumer": {
             "path": "app/index.html",
-            "blobSha": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456"
+            "blobSha": "0ed9844ba097e14eaf39a1dd7dfafbc113541697"
           },
           "criterion": "Compiler output and manifest match the authoritative page and fragment",
           "assertions": [
@@ -2163,7 +2163,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8"
+          "blobSha": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2185,7 +2185,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "087a930e70452988beb911fe0471d40754a77745"
+          "blobSha": "477ae683d663980abf2880dc3fe297e8279d80c4"
         }
       ],
       "tests": [
@@ -2207,7 +2207,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "73cdd6897e3ee978c8a793634edc744e3e4a4d93"
+          "blobSha": "e3f5c7243a0793923226304f5e0d835bc2294ef6"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -2254,7 +2254,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8"
+              "blobSha": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256"
             },
             {
               "path": "app/core/public-module-projection.js",
@@ -2280,7 +2280,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "73cdd6897e3ee978c8a793634edc744e3e4a4d93",
+              "blobSha": "e3f5c7243a0793923226304f5e0d835bc2294ef6",
               "scope": "Local Admin browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -2344,11 +2344,11 @@
       "consumers": [
         {
           "path": "app/admin.html",
-          "blobSha": "087a930e70452988beb911fe0471d40754a77745"
+          "blobSha": "477ae683d663980abf2880dc3fe297e8279d80c4"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8"
+          "blobSha": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256"
         },
         {
           "path": "app/access/index.html",
@@ -2382,7 +2382,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "73cdd6897e3ee978c8a793634edc744e3e4a4d93",
+          "blobSha": "e3f5c7243a0793923226304f5e0d835bc2294ef6",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         },
         {
@@ -2435,7 +2435,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8"
+              "blobSha": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -2456,7 +2456,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "73cdd6897e3ee978c8a793634edc744e3e4a4d93",
+              "blobSha": "e3f5c7243a0793923226304f5e0d835bc2294ef6",
               "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
             },
             {
@@ -2482,7 +2482,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "d3ee46441c61c89c917d0c1a10ce294e3eacb587"
+          "blobSha": "8e5524fe76046427ce6333ce6cbf4a61cb49eddd"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -2506,7 +2506,7 @@
         {"path": "app/viewer/viewer.js","blobSha": "9f0bf543ce93c8b06908d986daf3412ce5762a7c"},
         {
           "path": "app/index.html",
-          "blobSha": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456"
+          "blobSha": "0ed9844ba097e14eaf39a1dd7dfafbc113541697"
         },
         {
           "path": "app/about/index.html",
@@ -2526,11 +2526,11 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "087a930e70452988beb911fe0471d40754a77745"
+          "blobSha": "477ae683d663980abf2880dc3fe297e8279d80c4"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8"
+          "blobSha": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256"
         }
       ],
       "tests": [
@@ -2542,8 +2542,8 @@
           "path": "tests/arc03c-source-authority.test.mjs",
           "blobSha": "760837779322a20c21bf0d12ccc825f60fe08242"
         },
-        {"path": "tests/arc13-residual-consumers.test.cjs","blobSha": "17c534645cb1cb7ab588093430d84681579290b2"},
-        {"path": "tests/ci/admin-static-copy.test.cjs","blobSha": "61317c09242ffd97463d03899b7d954529b920a4"},
+        {"path": "tests/arc13-residual-consumers.test.cjs","blobSha": "a85516ffba85d046d45eb9ed7892de8aa8367219"},
+        {"path": "tests/ci/admin-static-copy.test.cjs","blobSha": "3f24a96215bca3e8a58b9857a33a6a79b5d3abbc"},
         {"path": "tests/configurator-static-copy.test.cjs","blobSha": "911b86139385dceb2b60ed59e9e776253c9ce6ac"},
         {"path": "tests/configurator-copy-contract.test.cjs","blobSha": "bb89703a1939cd613c83092eb073939e81084017"}
       ],
@@ -2565,7 +2565,7 @@
           "route": "/",
           "consumer": {
             "path": "app/index.html",
-            "blobSha": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456"
+            "blobSha": "0ed9844ba097e14eaf39a1dd7dfafbc113541697"
           },
           "criterion": "Static visible and accessible text retains catalog provenance",
           "assertions": [
@@ -2643,7 +2643,7 @@
           "assertions": [
             {
               "path": "tests/arc13-residual-consumers.test.cjs",
-              "blobSha": "17c534645cb1cb7ab588093430d84681579290b2",
+              "blobSha": "a85516ffba85d046d45eb9ed7892de8aa8367219",
               "anchor": "Viewer overview and details keep authored values literal and interface labels separate"
             }
           ],
@@ -2655,13 +2655,13 @@
           "route": "/admin",
           "consumer": {
             "path": "app/admin.html",
-            "blobSha": "087a930e70452988beb911fe0471d40754a77745"
+            "blobSha": "477ae683d663980abf2880dc3fe297e8279d80c4"
           },
           "criterion": "Static bindings resolve through Admin catalog handlers",
           "assertions": [
             {
               "path": "tests/ci/admin-static-copy.test.cjs",
-              "blobSha": "61317c09242ffd97463d03899b7d954529b920a4",
+              "blobSha": "3f24a96215bca3e8a58b9857a33a6a79b5d3abbc",
               "anchor": "Admin static copy resolves every declared binding through the real handlers"
             }
           ],
@@ -2673,18 +2673,18 @@
           "route": "/admin runtime",
           "consumer": {
             "path": "app/admin/admin.js",
-            "blobSha": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8"
+            "blobSha": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256"
           },
           "criterion": "Pricing basis and authored labels preserve their separate authority",
           "assertions": [
             {
               "path": "tests/ci/admin-static-copy.test.cjs",
-              "blobSha": "61317c09242ffd97463d03899b7d954529b920a4",
+              "blobSha": "3f24a96215bca3e8a58b9857a33a6a79b5d3abbc",
               "anchor": "Admin pricing basis keeps known labels and formats unknown values through the catalog"
             },
             {
               "path": "tests/arc13-residual-consumers.test.cjs",
-              "blobSha": "17c534645cb1cb7ab588093430d84681579290b2",
+              "blobSha": "a85516ffba85d046d45eb9ed7892de8aa8367219",
               "anchor": "Admin rule selections preserve authored labels and fixed option copy as text"
             }
           ],
@@ -2826,7 +2826,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8"
+          "blobSha": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2868,7 +2868,7 @@
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
-          "blobSha": "6f63fe73b113f3ab91adb9f3ce9e09109c8059f2"
+          "blobSha": "ebdcc910015abfd66fd684bad856d75272489698"
         }
       ],
       "workflows": [
@@ -3738,6 +3738,9 @@
     {"scope":"Synchronize Viewer mobile cache revision in the canonical page and generated manifest; rendered HTML is unchanged.","previousPins":{"architecture/pages/viewer.page.html":"e94bee213daff110762b498fee1c7d234a45a5e0","architecture/generated/primary-pages.manifest.json":"b55f82b3e82ddeedd8e57ff10d7cd24ddfec29d7"},"currentPins":{"architecture/pages/viewer.page.html":"6428ae4432df21c5275a89d44a4671c6d4cee54d","architecture/generated/primary-pages.manifest.json":"33dafdaab731b7cc8f72ffd26f0d1099ee318a14"},"sourceBase":"82e7d69438887a396d637d9b4ce4d03a45b515fc","validation":"Existing ARC-03C page compiler verifies source, output and manifest. Existing Viewer mobile browser test remains unchanged."},
     {"scope":"Reproduce Viewer mobile scroll inventory and reconcile reviewed source occurrences.","previousPins":{"architecture/arc13/ui-text-candidates.json":"fc958a22704c4657b1cffb36a1f1849c98d56fd0","docs/architecture/arc13/loc002-public-catalog-authority-reviewed-overlay-2026-12-22.json":"7d29b74e986079e43f0bb2ce5eb2359112e3156b","docs/architecture/arc13/loc002-public-structure-authority-reviewed-overlay-2026-12-22.json":"c24360a0ae849aef5117a1835553dd87b9e8af9a","docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json":"c1165394317dcf6ee7e1fa6cfea33586823e0855"},"currentPins":{"architecture/arc13/ui-text-candidates.json":"903ccc7e371a49f425cfec4d09018339b2f0eb35","docs/architecture/arc13/loc002-public-catalog-authority-reviewed-overlay-2026-12-22.json":"9aa98bc5b157fe82aa2e6a4a696d2dfcc0c30a76","docs/architecture/arc13/loc002-public-structure-authority-reviewed-overlay-2026-12-22.json":"7c74bec853c6d04d8376711c140ac9c8e0db0cfd","docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json":"561b9f107b7f3bcbd2f9fd3bc005fcd1aa60132a"},"sourceBase":"5bb2f4bf9f7b618dcebfd66e625184fceb439c1f","validation":"Existing overlay validators match 31 Viewer JavaScript and 19 Viewer HTML occurrences. Their text, sinks, owners and routes remain unchanged."},
     {"scope":"Keep existing Viewer startup fallback mapping aligned with the moved alert.","previousPins":{"tools/arc13/scan-js-sinks.mjs":"43dc6a0631b4b1e531bf54151a2a44bcc1d89b6c","tests/arc13-residual-consumers.test.cjs":"fefa6fef579163809d332c718f40dd93b459ed0e","architecture/arc13/ui-text-candidates.json":"903ccc7e371a49f425cfec4d09018339b2f0eb35"},"currentPins":{"tools/arc13/scan-js-sinks.mjs":"8234f4b5b02fa83708a4f5b1c3cc4b007b1af70a","tests/arc13-residual-consumers.test.cjs":"17c534645cb1cb7ab588093430d84681579290b2","architecture/arc13/ui-text-candidates.json":"258c654ad774b03ab866edee4598a4fcf0464b30"},"validation":"Viewer fallback references resolve to the unchanged fixed alert and the residual consumer tests pass."},
-    {"scope":"Follow the relocated Viewer detail and technical section copy consumers in the existing ARC-13 scanner.","previousPins":{"tools/arc13/scan-js-sinks.mjs":"8234f4b5b02fa83708a4f5b1c3cc4b007b1af70a","architecture/arc13/ui-text-candidates.json":"258c654ad774b03ab866edee4598a4fcf0464b30"},"currentPins":{"tools/arc13/scan-js-sinks.mjs":"d3ee46441c61c89c917d0c1a10ce294e3eacb587","architecture/arc13/ui-text-candidates.json":"d79d220b5e494eeec1173423f798bb2aed3e5488"},"validation":"Bounded catalog consumer references and the generated inventory are reconciled to exact source lines."}
+    {"scope":"Follow the relocated Viewer detail and technical section copy consumers in the existing ARC-13 scanner.","previousPins":{"tools/arc13/scan-js-sinks.mjs":"8234f4b5b02fa83708a4f5b1c3cc4b007b1af70a","architecture/arc13/ui-text-candidates.json":"258c654ad774b03ab866edee4598a4fcf0464b30"},"currentPins":{"tools/arc13/scan-js-sinks.mjs":"d3ee46441c61c89c917d0c1a10ce294e3eacb587","architecture/arc13/ui-text-candidates.json":"d79d220b5e494eeec1173423f798bb2aed3e5488"},"validation":"Bounded catalog consumer references and the generated inventory are reconciled to exact source lines."},
+    {"scope": "Public video and Admin rule-removal keyboard focus. Preserve exact source and generated-page provenance for the grouped local candidate.", "previousPins": {"app/admin.html": "087a930e70452988beb911fe0471d40754a77745", "app/admin/admin.js": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8", "app/index.html": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456", "architecture/generated/primary-pages.manifest.json": "33dafdaab731b7cc8f72ffd26f0d1099ee318a14", "architecture/pages/root.page.html": "504e2e40d1160508b2dc0714e4220698ed976a5d", "tests/admin-v5-save-browser.cjs": "73cdd6897e3ee978c8a793634edc744e3e4a4d93", "tests/home-hero-phone-geometry-browser.cjs": "6f63fe73b113f3ab91adb9f3ce9e09109c8059f2", "tools/arc13/scan-js-sinks.mjs": "d3ee46441c61c89c917d0c1a10ce294e3eacb587"}, "currentPins": {"app/admin.html": "477ae683d663980abf2880dc3fe297e8279d80c4", "app/admin/admin.js": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256", "app/index.html": "0ed9844ba097e14eaf39a1dd7dfafbc113541697", "architecture/generated/primary-pages.manifest.json": "d40905dbe39233dc732c1f17b678eb490296224e", "architecture/pages/root.page.html": "530c6bfa09d2c3de153d0e6a1c748a5eba76cd62", "tests/admin-v5-save-browser.cjs": "e3f5c7243a0793923226304f5e0d835bc2294ef6", "tests/home-hero-phone-geometry-browser.cjs": "ebdcc910015abfd66fd684bad856d75272489698", "tools/arc13/scan-js-sinks.mjs": "8e5524fe76046427ce6333ce6cbf4a61cb49eddd"}, "validation": "Existing page compiler, ARC-13 inventory and reviewed-disposition validators verify unchanged copy and bounded focus behavior."},
+    {"scope": "Align residual consumer assertions with unchanged Admin fallback locations.", "previousPins": {"tests/arc13-residual-consumers.test.cjs": "17c534645cb1cb7ab588093430d84681579290b2"}, "currentPins": {"tests/arc13-residual-consumers.test.cjs": "26bde5fb46d4f3d4a3d64e442968ec656d0c2657"}, "validation": "Existing residual consumer test checks the exact scanner targets."},
+    {"scope": "Align focused residual and Admin cache revision assertions with the grouped keyboard focus changes.", "previousPins": {"tests/arc13-residual-consumers.test.cjs": "26bde5fb46d4f3d4a3d64e442968ec656d0c2657", "tests/ci/admin-static-copy.test.cjs": "61317c09242ffd97463d03899b7d954529b920a4"}, "currentPins": {"tests/arc13-residual-consumers.test.cjs": "a85516ffba85d046d45eb9ed7892de8aa8367219", "tests/ci/admin-static-copy.test.cjs": "3f24a96215bca3e8a58b9857a33a6a79b5d3abbc"}, "validation": "Existing focused contracts verify exact source targets and cache revisions."}
   ]
 }

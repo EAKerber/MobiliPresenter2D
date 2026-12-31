@@ -1114,7 +1114,10 @@ async function main() {
     await select(dependencyCard(reverseId), "dependency-dependent").selectOption(requiredA);
     await select(dependencyCard(reverseId), "dependency-requires").selectOption([dependent]);
     await rejectedDraft("dependency cycle is not allowed");
-    await dependencyCard(reverseId).locator("[data-remove-dependency]").click();
+    const removeDependency = dependencyCard(reverseId).locator("[data-remove-dependency]");
+    await removeDependency.focus(); await removeDependency.press("Enter");
+    assert.equal(await select(dependencyCard(dependencyId), "dependency-dependent").evaluate(el => el === document.activeElement), true,
+      "removing a dependency restores focus to the neighboring rule");
     assert.equal(await dependencyCard(reverseId).count(), 0);
 
     const dimensionId = await addRule("#addEventButton", eventIds);
@@ -1202,7 +1205,10 @@ async function main() {
     }
 
     await dependency.locator("[data-remove-dependency]").click();
-    await dimensionEvent.locator("[data-remove-event]").click();
+    const removeDimension = dimensionEvent.locator("[data-remove-event]");
+    await removeDimension.focus(); await removeDimension.press("Enter");
+    assert.equal(await select(stateEvent, "event-action").evaluate(el => el === document.activeElement), true,
+      "removing an event restores focus to the neighboring rule");
     await stateEvent.locator("[data-remove-event]").click();
     await select(eventCard(legacy.id), "event-depth").fill(String(legacy.valueMm));
     await select(eventCard(legacy.id), "event-depth").press("Tab");

@@ -1733,8 +1733,18 @@ byId("addEventButton").addEventListener("click", () => {
   model.events.push({ id: newRuleId("event", model.events), triggerId: "module-04", when: "disabled", action: "set-dimension", targetId: "module-07", dimension: "depth", valueMm: 400 }); renderEvents();
 });
 document.querySelector("[data-admin-panel=rules]").addEventListener("click", (event) => {
-  const dependency = event.target.closest("[data-remove-dependency]"); if (dependency) { model.dependencies = model.dependencies.filter((item) => item.id !== dependency.dataset.removeDependency); renderDependencies(); }
-  const rule = event.target.closest("[data-remove-event]"); if (rule) { model.events = model.events.filter((item) => item.id !== rule.dataset.removeEvent); renderEvents(); }
+  const dependency = event.target.closest("[data-remove-dependency]");
+  if (dependency) {
+    const restoreFocus = rememberRemovedRuleFocus(dependency, dependenciesList, "[data-dependency-id]", "addDependencyButton");
+    model.dependencies = model.dependencies.filter((item) => item.id !== dependency.dataset.removeDependency);
+    renderDependencies(); restoreFocus();
+  }
+  const rule = event.target.closest("[data-remove-event]");
+  if (rule) {
+    const restoreFocus = rememberRemovedRuleFocus(rule, eventsList, "[data-event-id]", "addEventButton");
+    model.events = model.events.filter((item) => item.id !== rule.dataset.removeEvent);
+    renderEvents(); restoreFocus();
+  }
 });
 
 pricingList.addEventListener("change", (event) => {
@@ -2746,6 +2756,18 @@ function restoreAdminRetryFocus(restoreFocus, runId) {
   } else if (!editorPanel.hidden) {
     byId("adminEditorHeading")?.focus();
   }
+}
+
+// Keep keyboard focus in the rule editor after its removal button disappears.
+function rememberRemovedRuleFocus(button, list, cardSelector, addButtonId) {
+  const index = [...list.querySelectorAll(cardSelector)].indexOf(button.closest(cardSelector));
+  const hadFocus = document.activeElement === button;
+  return () => {
+    if (!hadFocus || document.activeElement !== document.body) return;
+    const cards = list.querySelectorAll(cardSelector);
+    const neighbor = cards[Math.min(index, cards.length - 1)];
+    (neighbor?.querySelector("select") || byId(addButtonId))?.focus();
+  };
 }
 
 // Keep keyboard focus in the material library after its removal button disappears.
