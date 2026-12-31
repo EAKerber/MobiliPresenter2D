@@ -1564,6 +1564,9 @@ test('TST-002 access database proof reaches the disposable PostgreSQL gate', () 
   const race = proof.httpRace;
   assert(race && race.source.file === proof.runner && race.risk && race.fixture);
   for (const anchor of race.source.anchors) assert(runner.includes(anchor), anchor);
+  const buyer = proof.buyerSessionProjection;
+  assert(buyer && buyer.source.file === proof.runner && buyer.risk && buyer.fixture);
+  for (const anchor of buyer.source.anchors) assert(runner.includes(anchor), anchor);
   const bundle = map.bundles.find(candidate => candidate.id === crosswalk.slice);
   assert(bundle?.execution.some(entry => entry.workflow === crosswalk.execution.workflow && entry.commands.includes(proof.command)));
   const workflow = definition(readFileSync(path.join(root, crosswalk.execution.workflow), 'utf8'), crosswalk.execution.workflow, 'current-workflow-blob');
@@ -1571,6 +1574,7 @@ test('TST-002 access database proof reaches the disposable PostgreSQL gate', () 
     const event = workflow.events.find(candidate => candidate.name === eventName);
     assert(event?.paths.includes(proof.pathFilter), eventName + ' must reach the SQL proof');
     assert(event.paths.includes(proof.runner), eventName + ' must reach the runner');
+    assert(event.paths.includes('tests/ci/local-buyer-config-fixture.mjs'), eventName + ' must reach the Buyer fixture');
   }
   const route = workflow.commands.find(candidate => candidate.jobId === proof.job && candidate.command.includes(proof.command));
   assert(route, 'the PostgreSQL lifecycle command must run in the named job');

@@ -899,6 +899,10 @@
       "approvalPublication": "not_applicable",
       "evidence": [
         {
+          "source": "tests/access-postgres-lifecycle.test.mjs; netlify/functions/buyer-configuration.mjs; tools/ci/tst-002-access-boundary-crosswalk.json",
+          "detail": "An isolated PostgreSQL 16.15 run exercises the actual Buyer handler after grant redemption, logout and revocation. The valid session returns the bounded projection; invalid sessions are denied before synthetic Blob access. Identity and Blob are synthetic, and hosted email remains unverified."
+        },
+        {
           "source": "tests/access-postgres-lifecycle.test.mjs; tests/sql/md006-access-lifecycle-rollback.sql",
           "sha": "f35cdaa074818bd6c5ea31970c408d078dfd6464",
           "detail": "Em 2026-12-30, o teste completo passou sem skips no checkout 52c26c5 usando PostgreSQL 16 local descartável, papel access_runtime e handlers HTTP com identidade e email sintéticos. Houve um único resgate concorrente, revogação e rollback da prova SQL sem concessões residuais. O contêiner foi removido. Identity e entrega hospedadas permanecem sem comprovação."
@@ -1553,6 +1557,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/access-postgres-lifecycle.test.mjs; netlify/functions/buyer-configuration.mjs; tools/ci/tst-002-access-boundary-crosswalk.json",
+          "detail": "An isolated PostgreSQL 16.15 run exercises the actual Buyer handler after grant redemption, logout and revocation. The valid session returns the bounded projection; invalid sessions are denied before synthetic Blob access. Identity and Blob are synthetic, and hosted email remains unverified."
+        },
         {
           "source": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52862599252",
           "detail": "Main 43473f7 ran the Admin V5 save/readback and Buyer parity flow successfully. The crosswalk distinguishes additional development assertions and hosted evidence; the signature-trigger change does not prove a complete main or hosted run."
@@ -4385,7 +4393,12 @@
           "detail": "Falhas bloqueantes do Admin s\u00e3o anunciadas como alerta. A publica\u00e7\u00e3o revela a aba de pre\u00e7os e retorna o foco ao campo inv\u00e1lido. Contratos e navegador sint\u00e9tico passaram."
         },
         {"source": "app/styles.css; tests/buyer-v5-browser.cjs; app/config/index.html", "sha": "ce6a4f9612ab12ee00006094eca38ef5ec92122c", "detail": "Configurator carousel indicators retain their compact visual shape inside 24px pointer targets. Local Chromium checked non-overlap at 320, 390 and 1366px, forced colors and reduced motion. Full assistive review and hosted publication remain separate."}, {"source":"app/app.js; app/config/index.html; tests/buyer-v5-browser.cjs","sha":"d9874f146844d13e1973712f9daa107f7524a7a3","detail":"Disabled Configurator controls expose their existing event or dependency reason as an accessible description. The synthetic Buyer browser verifies the event reason and its removal when editing resumes. Existing domain rules and visual states remain unchanged; human assistive review is still pending."},
-          {"source":"app/app.js; tests/buyer-v5-browser.cjs","sha":"c31794b07a3b8a4c1d95436dce0b0244e8967209","detail":"Custom-stage controls now synchronize event-adjusted checked/disabled state and accessible reason in place. A valid V5 browser fixture failed before the fix and passed activation, release and direct editing afterward. Human assistive validation remains separate."}
+          {"source":"app/app.js; tests/buyer-v5-browser.cjs","sha":"c31794b07a3b8a4c1d95436dce0b0244e8967209","detail":"Custom-stage controls now synchronize event-adjusted checked/disabled state and accessible reason in place. A valid V5 browser fixture failed before the fix and passed activation, release and direct editing afterward. Human assistive validation remains separate."},
+          {
+            "source": "app/admin/admin.js; app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs",
+            "sha": "f240e351ff951a4304d3e31d9608a6d759840006",
+            "detail": "Local candidate adds catalog-backed descriptions for protected material removal and the last material in an associated option. Browser assertions cover both disabled reasons and no configuration write. JavaScript syntax checks and the local Chromium Admin hierarchy browser gate passed, including both disabled reasons and no write. Human assistive review and publication remain pending."
+          }
         ],
       "nextAction": "Preservar os nomes acessíveis integrados em main pela #1490. Revisar os demais estados por contexto e validar o comportamento assistivo humano."
     },
@@ -6336,7 +6349,12 @@
         },
         {"source": "app/styles.css; tests/buyer-v5-browser.cjs; app/config/index.html", "sha": "ce6a4f9612ab12ee00006094eca38ef5ec92122c", "detail": "Configurator carousel indicators retain their compact visual shape inside 24px pointer targets. Local Chromium checked non-overlap at 320, 390 and 1366px, forced colors and reduced motion. Full assistive review and hosted publication remain separate."},
         {"source":"tests/viewer-secondary-header-browser-gate.mjs","sha":"4406ad7aa15569fc4f81f17edb56a82ceb06792e","detail":"The existing Viewer browser gate now checks that loading is a status, failure is a generic alert with retry, and focus moved to the header during a pending retry is preserved on both success and failure. Chromium and WebKit passed the full 20/20 navigation matrix locally plus both recovery outcomes per engine. Human assistive review and publication remain separate."}, {"source":"tests/buyer-v5-browser.cjs; app/app.js","sha":"d9874f146844d13e1973712f9daa107f7524a7a3","detail":"Synthetic Buyer browser verifies the accessible description on event-controlled selection and removal after unlocking. Local Chromium passed; real assistive-technology review and publication remain separate."},
-          {"source":"app/app.js; tests/buyer-v5-browser.cjs","sha":"c31794b07a3b8a4c1d95436dce0b0244e8967209","detail":"Custom-stage controls now synchronize event-adjusted checked/disabled state and accessible reason in place. A valid V5 browser fixture failed before the fix and passed activation, release and direct editing afterward. Human assistive validation remains separate."}
+          {"source":"app/app.js; tests/buyer-v5-browser.cjs","sha":"c31794b07a3b8a4c1d95436dce0b0244e8967209","detail":"Custom-stage controls now synchronize event-adjusted checked/disabled state and accessible reason in place. A valid V5 browser fixture failed before the fix and passed activation, release and direct editing afterward. Human assistive validation remains separate."},
+          {
+            "source": "app/admin/admin.js; app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs",
+            "sha": "f240e351ff951a4304d3e31d9608a6d759840006",
+            "detail": "Local candidate adds catalog-backed descriptions for protected material removal and the last material in an associated option. Browser assertions cover both disabled reasons and no configuration write. JavaScript syntax checks and the local Chromium Admin hierarchy browser gate passed, including both disabled reasons and no write. Human assistive review and publication remain pending."
+          }
         ],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },

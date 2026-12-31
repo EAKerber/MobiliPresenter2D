@@ -146,7 +146,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "56a5198f41224533177626601aef6d76e4b3800b"
+          "blobSha": "52a0cd1a8098b152edfb7c1d9b0ca775549eed6e"
         },
         "commandToken": "access-manager-session.test.mjs"
       },
@@ -169,7 +169,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "56a5198f41224533177626601aef6d76e4b3800b"
+          "blobSha": "52a0cd1a8098b152edfb7c1d9b0ca775549eed6e"
         },
         "commandToken": "access-manager-session.test.mjs"
       },
@@ -1608,7 +1608,7 @@
         }
       ,
           {"path": ".github/workflows/development-public-navigation-semantic.yml", "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"},
-          {"path": ".github/workflows/development-access-dto-boundary.yml", "blobSha": "56a5198f41224533177626601aef6d76e4b3800b"},
+          {"path": ".github/workflows/development-access-dto-boundary.yml", "blobSha": "52a0cd1a8098b152edfb7c1d9b0ca775549eed6e"},
           {"path": ".github/workflows/development-viewer-nav005-semantic.yml", "blobSha": "8f8f6bf973ecb169b31d515fa664aa23b3fefe61"},
         {
           "path": ".github/workflows/mobile-browser.yml",
@@ -1693,7 +1693,7 @@
           ],
           "workflow": {
             "path": ".github/workflows/development-access-dto-boundary.yml",
-            "blobSha": "56a5198f41224533177626601aef6d76e4b3800b"
+            "blobSha": "52a0cd1a8098b152edfb7c1d9b0ca775549eed6e"
           },
           "canonicalDenominator": false
         },
@@ -1891,10 +1891,10 @@
       "obligation": "Version editorial content and distinguish it from UI messages, metadata and V5 domain data; classify localization semantically rather than by string count.",
       "sources": [
         {"path":"architecture/pages/about.page.html","blobSha":"e72dbe094e558d82637cb43eb5d006252b760f31"},
-        {"path":"architecture/generated/primary-pages.manifest.json","blobSha":"85802ba040e5505f00b0630ba4fb07b49cc6091b"},
+        {"path":"architecture/generated/primary-pages.manifest.json","blobSha":"b55f82b3e82ddeedd8e57ff10d7cd24ddfec29d7"},
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "faebd7be4a5c946d51f296cc9411467efaeffe41"
+          "blobSha": "f974d4b83407bbd62e1d1d9e53b07b0615873488"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -1972,7 +1972,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "85802ba040e5505f00b0630ba4fb07b49cc6091b"
+          "blobSha": "b55f82b3e82ddeedd8e57ff10d7cd24ddfec29d7"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -2163,7 +2163,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
+          "blobSha": "f240e351ff951a4304d3e31d9608a6d759840006"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2254,7 +2254,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
+              "blobSha": "f240e351ff951a4304d3e31d9608a6d759840006"
             },
             {
               "path": "app/core/public-module-projection.js",
@@ -2348,7 +2348,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
+          "blobSha": "f240e351ff951a4304d3e31d9608a6d759840006"
         },
         {
           "path": "app/access/index.html",
@@ -2397,7 +2397,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "56a5198f41224533177626601aef6d76e4b3800b"
+          "blobSha": "52a0cd1a8098b152edfb7c1d9b0ca775549eed6e"
         },
         {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
@@ -2435,7 +2435,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
+              "blobSha": "f240e351ff951a4304d3e31d9608a6d759840006"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -2474,7 +2474,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "faebd7be4a5c946d51f296cc9411467efaeffe41"
+          "blobSha": "f974d4b83407bbd62e1d1d9e53b07b0615873488"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -2482,7 +2482,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "6d54abd9c9102e5afd6c44e6f15b1c521a3f618a"
+          "blobSha": "43dc6a0631b4b1e531bf54151a2a44bcc1d89b6c"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -2530,7 +2530,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
+          "blobSha": "f240e351ff951a4304d3e31d9608a6d759840006"
         }
       ],
       "tests": [
@@ -2542,7 +2542,7 @@
           "path": "tests/arc03c-source-authority.test.mjs",
           "blobSha": "760837779322a20c21bf0d12ccc825f60fe08242"
         },
-        {"path": "tests/arc13-residual-consumers.test.cjs","blobSha": "dd8b92e39ed4f614c59cc52912778694985f4207"},
+        {"path": "tests/arc13-residual-consumers.test.cjs","blobSha": "fefa6fef579163809d332c718f40dd93b459ed0e"},
         {"path": "tests/ci/admin-static-copy.test.cjs","blobSha": "9bd6bb23aca51e000585b50b835b25d58699469c"},
         {"path": "tests/configurator-static-copy.test.cjs","blobSha": "911b86139385dceb2b60ed59e9e776253c9ce6ac"},
         {"path": "tests/configurator-copy-contract.test.cjs","blobSha": "bb89703a1939cd613c83092eb073939e81084017"}
@@ -2643,7 +2643,7 @@
           "assertions": [
             {
               "path": "tests/arc13-residual-consumers.test.cjs",
-              "blobSha": "dd8b92e39ed4f614c59cc52912778694985f4207",
+              "blobSha": "fefa6fef579163809d332c718f40dd93b459ed0e",
               "anchor": "Viewer overview and details keep authored values literal and interface labels separate"
             }
           ],
@@ -2673,7 +2673,7 @@
           "route": "/admin runtime",
           "consumer": {
             "path": "app/admin/admin.js",
-            "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
+            "blobSha": "f240e351ff951a4304d3e31d9608a6d759840006"
           },
           "criterion": "Pricing basis and authored labels preserve their separate authority",
           "assertions": [
@@ -2684,7 +2684,7 @@
             },
             {
               "path": "tests/arc13-residual-consumers.test.cjs",
-              "blobSha": "dd8b92e39ed4f614c59cc52912778694985f4207",
+              "blobSha": "fefa6fef579163809d332c718f40dd93b459ed0e",
               "anchor": "Admin rule selections preserve authored labels and fixed option copy as text"
             }
           ],
@@ -2808,7 +2808,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "56a5198f41224533177626601aef6d76e4b3800b"
+          "blobSha": "52a0cd1a8098b152edfb7c1d9b0ca775549eed6e"
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
@@ -2826,7 +2826,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330"
+          "blobSha": "f240e351ff951a4304d3e31d9608a6d759840006"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2838,7 +2838,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "faebd7be4a5c946d51f296cc9411467efaeffe41"
+          "blobSha": "f974d4b83407bbd62e1d1d9e53b07b0615873488"
         },
         {
           "path": "app/core/scene-component.js",
@@ -2878,7 +2878,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "56a5198f41224533177626601aef6d76e4b3800b"
+          "blobSha": "52a0cd1a8098b152edfb7c1d9b0ca775549eed6e"
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
@@ -2984,7 +2984,7 @@
     {"scope":"Watch direct DOM authority source reads in development parity.","previousPins":{".github/workflows/development-cp-public-dto-parity.yml":"a4f328646e3cf27a7de69073158d653507d6cdac"},"currentPins":{".github/workflows/development-cp-public-dto-parity.yml":"bc0bc044edb360b5f641fce2ef6726b7a51eb790"},"validation":"The existing parity test now checks repository-relative source references in the DOM authority tests as well as imports. Exact-head CI remains required."},
     {"scope":"Restore development CP-PUBLIC parity reachability for executed contracts and their local inputs.","previousPins":{".github/workflows/development-cp-public-dto-parity.yml":"082399acb0d65c0ad7283cfc5c5d8ee83e2c317f"},"currentPins":{".github/workflows/development-cp-public-dto-parity.yml":"a4f328646e3cf27a7de69073158d653507d6cdac"},"validation":"The existing parity suite now checks command and local import path coverage; runtime and hosted behavior are unchanged. Exact-head CI remains required."},
     {"scope":"TST-002/TST-004 shared-scene crosswalk push reachability","previousPins":{".github/workflows/development-test-impact-plan.yml":"35595aed4f7990075710ec12b8e83568ef051b53"},"currentPins":{".github/workflows/development-test-impact-plan.yml":"3a5449a29fffaab70b521c7dc88908ac6280fa27"},"validation":"Selector regression checks all three crosswalk push paths and the push command. Exact-head gates remain required."},
-    {"scope":"Include the rollback-only SQL lifecycle proof in the existing PostgreSQL access workflow path filters.","previousPins":{".github/workflows/development-access-dto-boundary.yml":"977de2cd621156fa2156d442ab44075a9e728431"},"currentPins":{".github/workflows/development-access-dto-boundary.yml":"56a5198f41224533177626601aef6d76e4b3800b"},"sourceCommit":"d5957150cb06917088aee6ba567210b2d79edbf2","validation":"Workflow changes only add the SQL fixture path to existing triggers. Local PostgreSQL 16 SQL proof passed; exact-head CI remains required."},
+    {"scope":"Include the rollback-only SQL lifecycle proof in the existing PostgreSQL access workflow path filters.","previousPins":{".github/workflows/development-access-dto-boundary.yml":"977de2cd621156fa2156d442ab44075a9e728431"},"currentPins":{".github/workflows/development-access-dto-boundary.yml":"52a0cd1a8098b152edfb7c1d9b0ca775549eed6e"},"sourceCommit":"d5957150cb06917088aee6ba567210b2d79edbf2","validation":"Workflow changes only add the SQL fixture path to existing triggers. Local PostgreSQL 16 SQL proof passed; exact-head CI remains required."},
     {"scope":"Public font reflow and cache identities; generated pages synchronized and exact browser contracts extended.","previousPins":{"app/about/index.html":"e33c3c8753e1b086ddfdefcf679842bd2595c469","app/how-it-works/index.html":"db47e7de9279a4626527910e80acae062ddb831a","app/index.html":"cbb0380238f5273a90b435ed4f8afc34205c2ee7","app/landing/landing.css":"86b26dcefe5ff5c7cd0aeac7cfa2d833624a0b00","architecture/generated/primary-pages.manifest.json":"f11ab562d19229b6a0f6a28c15ad5b5f6911cd52","architecture/pages/about.page.html":"6e494dbecc8f49a47ba89de3cf62c16f11275b72","architecture/pages/how-it-works.page.html":"be41e43c374af5cbf6de527f2401fcaa3fccf643","architecture/pages/root.page.html":"644fd4c0fccbb0675caccdbf9b82d15c2f030bac","tests/ci/public-navigation-semantic-browser.mjs":"c1c9457896bc54ff797ee55111c475b072bec068"},"currentPins":{"app/about/index.html":"ce4c2cd752bd85a1423cc824162de0811722130e","app/how-it-works/index.html":"7d566348b6068f244171ab816dc404d18d72336d","app/index.html":"726939f1fc60bff6a77befbae6ef792aab486447","app/landing/landing.css":"eb84c7513b20e1a91acba427ac52bfa8f149bfdc","architecture/generated/primary-pages.manifest.json":"b9bd6f04ef39f8276518153af81958bbcf61d00e","architecture/pages/about.page.html":"9dc5c1a303e78a7486bf562e877546a52d696c79","architecture/pages/how-it-works.page.html":"7681e278c27b20626f9ef0d9de0eaea81298d169","architecture/pages/root.page.html":"85a64aa6528cbc4b1bb36843163e3bede4772564","tests/ci/public-navigation-semantic-browser.mjs":"7cd8846dac9865aaef9e204f06c0724cd5e5e33c"},"validation":"Local Chromium 62 semantic, 18 real zoom and 24 default-font cases; 74 trigger tests. Exact-head gates still required."},
     {"scope":"Share the identical scene hotspot tag skin; preserve consumer colors and refresh page/cache provenance.","previousPins":{"app/config/index.html":"8b47db1d221bf5e44ed678c1918a309cbcf02d2e","app/core/scene-component.css":"7bbc0b8014346a981b9135e73dba884cc720f7e9","app/styles.css":"0620315dfa24b0dff9c7bcb18c8cb024f9d47491","app/tools/test-core.js":"ac3cfd3676b4e2a2ee51fcb057f3132ada31a507","app/viewer/index.html":"b4322098aedbf56577f830eaa2c241e652dd7a40","architecture/generated/primary-pages.manifest.json":"1c870e6e9827d1638c133a2c3be11b87d42fae72","architecture/pages/viewer.page.html":"19a1245734c73eec8b7e38d73db0112d6df2cae6","tests/ui-theme-browser.cjs":"e8fae48207aba5038b13072e7957793c4b23be78","tests/ui-theme-contract.cjs":"2fb2db739ebe500e1c08e34d0a9d341d050a593f"},"currentPins":{"app/config/index.html":"b4742b7cd74e0e1cbfe9262387ff95bb4e486f8b","app/core/scene-component.css":"813a01fc74285de857ab1dd53dc906bc6ff38f80","app/styles.css":"e71644f7631f7bcd2e70175ebdf3ff80255134c4","app/tools/test-core.js":"bfe77d6b0c6e58d52c0d396744cc8702b74c40c8","app/viewer/index.html":"42873ac2671463aa7b77139c37c572f3f8abd10b","architecture/generated/primary-pages.manifest.json":"f11ab562d19229b6a0f6a28c15ad5b5f6911cd52","architecture/pages/viewer.page.html":"5c76ddf50b992ee626ff88bad60bc7aba87fe1e0","tests/ui-theme-browser.cjs":"164dbdee2a93104f9e1636be913b1fe2202ee898","tests/ui-theme-contract.cjs":"d37a19dab60dbaced92468e200ff4cd52456308d"},"sourceCommit":"986de0997bc561e44b260e4a77918c78d60888b3","validation":"Local Chromium compares the prior and shared tag skin in both consumers, themes and states; exact-head gates required."},
     {"scope":"Align development cache references with the already published fullscreen and admin bundles. Exact source occurrences and reviewed copy remain unchanged.","previousPins":{"app/admin.html":"2d5b5dbaa5419111e7a7f09b12eeedcb49b7eb99","app/how-it-works/index.html":"c6580e20314d03b0064fd90b34181b2a0bd916e4","app/index.html":"f0f8bfefbb15c8f7a80fcb78b8184487d31368a8","app/tools/test-core.js":"249031d3696510f1386f6f9ac0650805e081f433","architecture/generated/primary-pages.manifest.json":"dcc280143a10d435f2c8d6a36641764df2abefa4","architecture/pages/how-it-works.page.html":"89d6f81ca9fbeb77358e7241f205f4eb8b014899","architecture/pages/root.page.html":"63ad88e2f8100047690340db789b837dcfe075ed","tests/ci/admin-static-copy.test.cjs":"589ac82fcdcb2f477d49c211e5a496a5075fdb54","tests/home-hero-phone-geometry-browser.cjs":"cf2e0a75b728e28af6a9b1d5ca0bd9b76cb36bcb"},"currentPins":{"app/admin.html":"b657787b1f60384926ec6d79e5ef84537b922e46","app/how-it-works/index.html":"db47e7de9279a4626527910e80acae062ddb831a","app/index.html":"cbb0380238f5273a90b435ed4f8afc34205c2ee7","app/tools/test-core.js":"f23834f0b6309082f5275439e60f5c6efb24a5c7","architecture/generated/primary-pages.manifest.json":"1c870e6e9827d1638c133a2c3be11b87d42fae72","architecture/pages/how-it-works.page.html":"be41e43c374af5cbf6de527f2401fcaa3fccf643","architecture/pages/root.page.html":"644fd4c0fccbb0675caccdbf9b82d15c2f030bac","tests/ci/admin-static-copy.test.cjs":"567e10d45e3974f6836c380c7684ec8bdcf12e33","tests/home-hero-phone-geometry-browser.cjs":"6f63fe73b113f3ab91adb9f3ce9e09109c8059f2"},"validation":"Local page compilation, inventory and reviewed overlays, browser geometry and admin contracts."},
@@ -3727,5 +3727,7 @@
     {"scope":"Verify canonical light and dark logo paths independently of the page declarations in the existing browser gate.","previousPins":{"tests/ui-theme-browser.cjs":"6d44c9e8082c7d1847cddb6246a84ca2f99636c8"},"currentPins":{"tests/ui-theme-browser.cjs":"43e189b80553a626ffeb15e61db62227ba52a574"},"sourceCommit":"5284bc341c4de6cd48f725f0144812de69d3962d","validation":"Chromium passed eight shells, two viewports and both themes; swapping the About declarations failed the intended assertion. No runtime change or hosted proof."},
     {"scope":"Synchronize custom-stage controls with event-adjusted state and accessible feedback.","previousPins":{"app/app.js":"a2454f9867e9cce8c266d52540be933fb5626c44","tests/buyer-v5-browser.cjs":"8bebf09181aec494873f04247f9e957f26896cae"},"currentPins":{"app/app.js":"155d746631bfcc11ed03bc2c4b6c63536caa4297","tests/buyer-v5-browser.cjs":"6c4d0a37294a701d6a4332e8702a23426b77b740"},"sourceCommit":"c31794b07a3b8a4c1d95436dce9e0b0244e8967209","validation":"Local Buyer Chromium reproduced stale state before the fix and passed event activation, release and direct edit afterward."},
     {"scope":"Preserve ARC-13 line-sensitive source authority while synchronizing custom-stage inputs.","previousPins":{"app/app.js":"155d746631bfcc11ed03bc2c4b6c63536caa4297"},"currentPins":{"app/app.js":"49fc7cb631c324694701c247aff9e6e2601dfbf5"},"sourceCommit":"4301aa26eb027ed4e1336ec3caf93b4d8497cbc3","validation":"ARC-13 source authority and deterministic inventory pass."}
-  ]
+  ,
+    {"scope":"Expose catalog-backed reasons for protected and last-material removal without changing removal rules. Refresh exact Admin and generated copy provenance pins.","previousPins":{"app/admin/admin.js":"9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330","app/core/ui-copy.js":"faebd7be4a5c946d51f296cc9411467efaeffe41","architecture/generated/primary-pages.manifest.json":"85802ba040e5505f00b0630ba4fb07b49cc6091b"},"currentPins":{"app/admin/admin.js":"f240e351ff951a4304d3e31d9608a6d759840006","app/core/ui-copy.js":"f974d4b83407bbd62e1d1d9e53b07b0615873488","architecture/generated/primary-pages.manifest.json":"b55f82b3e82ddeedd8e57ff10d7cd24ddfec29d7"},"validation":"Local Chromium Admin hierarchy, UI copy contract, primary page compilation and reviewed ARC-13 occurrence validation. Exact-head CI remains required."},
+    {"scope":"Keep ARC-13 failure fallback targets and source review contracts aligned to the material removal reason change.","previousPins":{"tests/arc13-residual-consumers.test.cjs":"dd8b92e39ed4f614c59cc52912778694985f4207","tools/arc13/scan-js-sinks.mjs":"6d54abd9c9102e5afd6c44e6f15b1c521a3f618a"},"currentPins":{"tests/arc13-residual-consumers.test.cjs":"fefa6fef579163809d332c718f40dd93b459ed0e","tools/arc13/scan-js-sinks.mjs":"43dc6a0631b4b1e531bf54151a2a44bcc1d89b6c"},"validation":"ARC-13 residual, source authority, copy contract and bounded material removal overlay pass locally. Exact-head CI remains required."}]
 }

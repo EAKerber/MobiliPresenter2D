@@ -833,6 +833,8 @@
         texturePreviewAlt: "Textura de {material}",
         validForSummary: "Válido para…",
         removeMaterial: "Remover material",
+        lockedRemovalReason: "Este material é protegido e não pode ser removido.",
+        lastMaterialRemovalReason: "Mantenha pelo menos um material em cada opção associada antes de remover este material.",
         validOptionsSuffix: "opções válidas",
         frontTarget: "Frentes",
         stoneTarget: "Pedra e rodapé",

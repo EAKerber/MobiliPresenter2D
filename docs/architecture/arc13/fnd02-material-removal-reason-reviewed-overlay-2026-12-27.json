@@ -1,0 +1,72 @@
+{
+  "schema": "ARC13ReviewedDispositionOverlay/1",
+  "purpose": "Bounded review of material removal reason and accessibility linkage.",
+  "status": "reviewed",
+  "reviewedAt": "2026-12-27",
+  "sourceReview": "docs/architecture/arc13/fnd02-material-removal-reason-review-2026-12-27.json",
+  "sourceReviewBlob": "1eda966d73ece306333774ddfdb8c3d35a05e823",
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "baselineBlob": "8365dbe51071d390a19245bd0e63747b108922c6",
+    "schemaVersion": 4,
+    "generator": "tools/arc13/scan-ui-inventory.py",
+    "validationPolicy": "Exact occurrence and source pin."
+  },
+  "pinnedSources": {
+    "app/admin/admin.js": {
+      "gitBlob": "f240e351ff951a4304d3e31d9608a6d759840006",
+      "sha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32"
+    }
+  },
+  "taxonomy": [
+    "ui-visible",
+    "aria-accessibility"
+  ],
+  "expectedItemCount": 2,
+  "expectedCounts": {
+    "ui-visible": 1,
+    "aria-accessibility": 1
+  },
+  "items": [
+    {
+      "id": "c73901011a714f87",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "line": 1140,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "lockedRemoval ? materialAvailabilityCopy.lockedRemovalReason : materialAvailabilityCopy.lastMaterialRemovalReason",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "The visible disabled-action explanation selects one of two fixed interface catalog messages. Material IDs and authored content are not translated."
+      }
+    },
+    {
+      "id": "867d7f6a7477ccc9",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "line": 1141,
+        "column": 7,
+        "sink": "call:setAttribute",
+        "expression": "reason.id",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "The attribute references the local reason element ID for the disabled action. This is a technical relationship, with no translatable value."
+      }
+    }
+  ]
+}
