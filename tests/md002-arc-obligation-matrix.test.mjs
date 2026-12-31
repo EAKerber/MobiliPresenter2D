@@ -169,6 +169,9 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
       assert.ok(pr && watchesPath(pr, group.source.path), `${group.id}: PR watches the test source`);
     }
     const push = events.find(event => event.name === "push");
+    if (group.id === "PAGE-AUTHORITY") {
+      assert.ok(pr && push, "page authority runs on PR and push");
+    }
     if (push) assert.ok(watchesPath(push, group.source.path), `${group.id}: push watches the test source`);
     assert.ok(executesToken(parseJobs(workflow).jobs, group.trigger.commandToken),
       `${group.id}: an unconditional job executes the test`);

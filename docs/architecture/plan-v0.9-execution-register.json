@@ -307,6 +307,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tests/arc03c-source-authority.test.mjs; .github/workflows/arc13-inventory-integrity.yml; tests/md002-arc-obligation-matrix.test.mjs; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53042960726","sha":"4a7d8afab3a2495696fefa1b7f66fce13d7110d6","detail":"PAGE-AUTHORITY agora aponta para o gate automático ARC-13, que observa o teste em PR e push e executa a asserção de drift. O gate passou em main no run 53042960726; a matriz verifica os dois eventos e o comando executável. A verificação é restrita a esta obrigação e não encerra a auditoria global."},
         {
           "source": "app/viewer/scene-adapters.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
           "detail": "A montagem real do Viewer verifica o uso do renderizador compartilhado sem preparação ou filtragem exclusivas do Configurador e preserva a cena de origem. Os pins ativos da matriz foram atualizados. O recorte não comprova equivalência visual hospedada nem encerra MD-002."
@@ -2138,6 +2139,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tests/arc03c-source-authority.test.mjs; .github/workflows/arc13-inventory-integrity.yml; tests/md002-arc-obligation-matrix.test.mjs; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53042960726","sha":"4a7d8afab3a2495696fefa1b7f66fce13d7110d6","detail":"PAGE-AUTHORITY agora aponta para o gate automático ARC-13, que observa o teste em PR e push e executa a asserção de drift. O gate passou em main no run 53042960726; a matriz verifica os dois eventos e o comando executável. A verificação é restrita a esta obrigação e não encerra a auditoria global."},
         {
           "source": ".github/workflows/development-access-dto-boundary.yml; tests/ci/access-surface-boundaries.test.mjs; package.json",
           "detail": "O gate existente de acesso e PostgreSQL passa a observar alterações no manifesto em push e PR para main e development. A regressão de gatilhos verifica package.json nos dois eventos; o manifesto fornece pg e os SDKs usados pelos consumidores protegidos. A prova local verifica a alcançabilidade, sem nova execução PostgreSQL ou homologação global. TST-002 e TST-004 permanecem parciais."
