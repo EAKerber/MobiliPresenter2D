@@ -1764,6 +1764,17 @@
       || id;
   }
 
+  function syncCustomStageInput(input, effective) {
+    const id = input.dataset.customStageItem;
+    input.checked = Object.hasOwn(effective.visibilityByEntity, id)
+      ? Boolean(effective.visibilityByEntity[id])
+      : Boolean(effective.globalSelections?.serviceIds?.includes(id));
+    const override = eventOverrideForTarget(id);
+    input.disabled = Boolean(override);
+    input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
+    describeDisabledControl(input);
+  }
+
   function renderCustomStage(stage) {
     const panel = stagePanelFor(stage);
     panel.replaceChildren();
@@ -1779,12 +1790,7 @@
     itemIds.forEach((id) => {
       const item = document.createElement("label"); item.className = "accessory-toggle custom-stage-option";
       const input = document.createElement("input"); input.type = "checkbox"; input.dataset.customStageItem = id; input.dataset.flowItemId = id;
-      const effective = eventAdjustedState();
-      if (Object.hasOwn(effective.visibilityByEntity, id)) input.checked = Boolean(effective.visibilityByEntity[id]);
-      else input.checked = Boolean(effective.globalSelections?.serviceIds?.includes(id));
-      const override = eventOverrideForTarget(id);
-      input.disabled = Boolean(override);
-      input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : ""; describeDisabledControl(input);
+      syncCustomStageInput(input, eventAdjustedState());
       input.setAttribute("aria-label", customStageItemLabel(id));
       const label = document.createElement("span"); const strong = document.createElement("strong"); strong.textContent = customStageItemLabel(id); const small = document.createElement("small"); small.textContent = catalog.modules.some((module) => module.entityId === id) ? uiCopy("configurator.customStage.module", "Módulo") : uiCopy("configurator.customStage.optional", "Item opcional"); label.append(strong, small);
       item.append(input, label); list.append(item);
@@ -2332,6 +2338,9 @@
 
   function syncConfigurationState() {
     const effectiveState = eventAdjustedState();
+    document.querySelectorAll("[data-custom-stage-item]").forEach(input => {
+      syncCustomStageInput(input, effectiveState);
+    });
     const resolved = visibility.resolveVisibility(scene, effectiveState);
     scene.entities.forEach((entity) => {
       const missing = requirementsForEntity(entity.id).some((id) => !selectionIsActive(id));

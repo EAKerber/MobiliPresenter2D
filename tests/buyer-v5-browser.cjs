@@ -36,7 +36,8 @@ async function main() {
   const output = process.argv[2] || "/tmp/buyer-v5-browser";
   fs.mkdirSync(output, { recursive: true });
   const targetUrl = process.env.FLOW_LAYOUT_URL || "https://mobilipresenter2d.netlify.app/";
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true,
+    ...(process.env.M2D_CHROMIUM_CHANNEL ? { channel: process.env.M2D_CHROMIUM_CHANNEL } : {}) });
   const result = {};
   try {
     if (["127.0.0.1", "localhost", "[::1]"].includes(new URL(targetUrl).hostname)) {
@@ -116,6 +117,42 @@ async function main() {
       await page.close();
       return record;
     }
+
+    // A moved module retains its event contract in an Admin-authored custom stage.
+    const customEvent = structuredClone(v5);
+    customEvent.events.push({ id: "custom-stage-enabled", triggerId: "move-stone", when: "enabled",
+      action: "set-enabled", targetId: "module-02", enabled: true });
+    customEvent.initialState.entities["module-02"] = false;
+    customEvent.initialState.services = customEvent.initialState.services.filter(id => id !== "move-stone");
+    const modulesStage = customEvent.stages.find(stage => stage.kind === "modules");
+    const moduleSection = modulesStage.groups[0].sections[0];
+    moduleSection.itemIds = moduleSection.itemIds.filter(id => id !== "module-02");
+    customEvent.stages.push({
+      id: "custom-event", kind: "custom", label: "Itens do evento", enabled: true,
+      groups: [{ id: "event-group", label: "Evento", columnSpan: modulesStage.groups[0].columnSpan,
+        sections: [{ id: "event-items", label: "Itens", behavior: "toggle", component: "toggle-list", itemIds: ["module-02"] }] }]
+    });
+    await openFixture("customStageEvent", customEvent, async page => {
+      const go = async id => page.locator('.flow-nav [data-step="' + id + '"]').click();
+      const trigger = page.locator('[data-global-service-id="move-stone"]');
+      const target = page.locator('[data-custom-stage-item="module-02"]');
+      await go("services");
+      await trigger.check();
+      await go("custom-event");
+      assert.equal(await target.isChecked(), true, "custom stage reflects event-adjusted selection");
+      assert.equal(await target.isDisabled(), true, "custom stage prevents editing an event-controlled item");
+      assert.equal(await target.getAttribute("aria-description"),
+        "Controlado por um evento da configuração.", "custom stage exposes the event reason");
+      await go("services");
+      await trigger.uncheck();
+      await go("custom-event");
+      assert.equal(await target.isChecked(), false, "custom stage restores the authored selection");
+      assert.equal(await target.isDisabled(), false, "custom stage restores editing");
+      assert.equal(await target.getAttribute("aria-description"), null, "custom stage clears stale feedback");
+      await target.check();
+      assert.equal(await target.isChecked(), true, "custom stage remains editable after release");
+      return { target: "module-02", eventAppliedAndReleased: true, directEdit: true };
+    });
 
     const old = await openFixture("v3", v3);
     await openFixture("v5-carousel-lifecycle", v5, async page => {
