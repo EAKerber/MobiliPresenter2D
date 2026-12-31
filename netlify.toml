@@ -78,3 +78,7 @@
   from = "/landing/quem-somos/"
   to = "/about/"
   status = 301
+
+# Temporary exact-PR synthetic fixture; never runs in production.
+[[context.deploy-preview.plugins]]
+  package = "./netlify/plugins/dom010-preview-v5-fixture"
