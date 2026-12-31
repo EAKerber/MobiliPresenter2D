@@ -902,11 +902,16 @@
       "planState": "in_progress",
       "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "partial",
+      "development": "done",
+      "main": "done",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1689; https://github.com/EAKerber/MobiliPresenter2D/pull/1688; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53042960701",
+          "sha": "9d618528d506fa2f75a52e4d7470f8e8b3f895d1",
+          "detail": "The reproducible authenticated-fixture strategy and access gate are integrated in development and main. #1689 passed its exact-head gates; the main access workflow passed after merge. Historical hosted Admin/Configurator and denied-access evidence remain scoped to their recorded deploys. Real invitation delivery and hosted delegated sessions remain unverified; no provider email or production write is claimed."
+        },
         {
           "source": "docs/architecture/ci/md-006-authenticated-fixture-strategy-2026-12-02.md; Product PR #1685; user confirmation",
           "sha": "ed48d3b1327e387cf6139d1bac042ca01eebe2ea",
@@ -1034,7 +1039,7 @@
           "detail": "O teste de ciclo isolado compõe o gate real do Configurador, a verificação HTTP interna e o armazenamento PostgreSQL sob o papel de execução. Inclui sessão válida, inválida, segredo ausente ou incorreto, saída e revogação. Identidade e transporte são sintéticos. A execução PostgreSQL depende do job access-postgres-lifecycle; a prova hospedada de Identity e email permanece pendente."
         }
       ],
-      "nextAction": "Maintain the documented strategy and recheck the protected journeys when their authorization, fixture or consumer changes. Real invitation delivery and hosted delegated sessions remain unverified until an isolated database and authorized test recipient are available. Keep TST-002 and production publication separate."
+      "nextAction": "Strategy completed in development and main. Recheck when authorization, fixture or consumers change. Real invitation delivery and hosted delegated sessions require separately authorized isolated storage and a test recipient."
     },
     {
       "order": 10,
@@ -4353,6 +4358,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://deploy-preview-1688--mobilipresenter2d.netlify.app/viewer/; https://deploy-preview-1688--mobilipresenter2d.netlify.app/; user response",
+          "sha": "5b7ea09e3a99e92eb7a79af854f71b5278cd4c19",
+          "detail": "The user replied \"perfeito\" to the request for Narrator review of Viewer hotspots/module selection and the Home video fullscreen control. The response did not include announcement transcripts or per-control results. Keep the confirmation contextual; it does not establish all assistive states or production publication."
+        },
+        {
           "source": "https://6b36bd1efd9c43e9e0201acd--mobilipresenter2d.netlify.app/config/; https://6b36bd1efd9c43e9e0201acd--mobilipresenter2d.netlify.app/admin; PR #1685",
           "sha": "ed48d3b1327e387cf6139d1bac042ca01eebe2ea",
           "detail": "O usuário confirmou com o Narrador o funcionamento no Admin e no Configurador da prévia isolada, para motivos de controles bloqueados e retorno do foco ao item vizinho após remoção em rascunho sem salvar. O relato não transcreve os anúncios e não comprova publicação em produção ou todos os estados assistivos."
@@ -6079,6 +6089,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://deploy-preview-1688--mobilipresenter2d.netlify.app/viewer/; https://deploy-preview-1688--mobilipresenter2d.netlify.app/; user response",
+          "sha": "5b7ea09e3a99e92eb7a79af854f71b5278cd4c19",
+          "detail": "The user replied \"perfeito\" to the request for Narrator review of Viewer hotspots/module selection and the Home video fullscreen control. The response did not include announcement transcripts or per-control results. Keep the confirmation contextual; it does not establish all assistive states or production publication."
+        },
         {
           "source": "https://6b36bd1efd9c43e9e0201acd--mobilipresenter2d.netlify.app/config/; https://6b36bd1efd9c43e9e0201acd--mobilipresenter2d.netlify.app/admin; PR #1685",
           "sha": "ed48d3b1327e387cf6139d1bac042ca01eebe2ea",
