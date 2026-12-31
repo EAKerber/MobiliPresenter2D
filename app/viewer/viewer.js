@@ -100,14 +100,33 @@
     previous.disabled = keys.length < 2; next.disabled = keys.length < 2;
     previous.onclick = () => { currentView = (currentView - 1 + keys.length) % keys.length; syncViewNavigation(keys.length); };
     next.onclick = () => { currentView = (currentView + 1) % keys.length; syncViewNavigation(keys.length); };
-    function syncViewNavigation(count) {
+    let scrollTimer;
+    const firstView = stage.firstElementChild;
+    stage.scrollLeft = 0;
+    stage.onscroll = () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        if (stage.firstElementChild !== firstView || stage.scrollWidth <= stage.clientWidth + 1) return;
+        const left = stage.getBoundingClientRect().left;
+        const views = [...stage.children];
+        const nearest = views.reduce((best, view, index) =>
+          Math.abs(view.getBoundingClientRect().left - left) < Math.abs(views[best].getBoundingClientRect().left - left)
+            ? index : best, 0);
+        if (nearest !== currentView) {
+          currentView = nearest;
+          syncViewNavigation(keys.length, false);
+        }
+      }, 120);
+    };
+    function syncViewNavigation(count, scroll = true) {
+      if (scroll) clearTimeout(scrollTimer);
       counter.textContent = viewerCounter(currentView, count);
       [...nav.children].forEach((dot, index) => dot.setAttribute("aria-current", String(index === currentView)));
       [...stage.children].forEach((view, index) => {
         view.classList.toggle("is-current", index === currentView);
         view.setAttribute("aria-current", String(index === currentView));
       });
-      stage.children[currentView]?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "start" });
+      if (scroll) stage.children[currentView]?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "start" });
     }
   }
 

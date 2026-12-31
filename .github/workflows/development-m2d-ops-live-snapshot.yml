@@ -158,7 +158,7 @@ jobs:
             --notes tools/m2d_ops/pilot-v5-notes.json \
             > "$RUNNER_TEMP/m2d-operations-pilot-context-TST-002.json"
           cp tools/m2d_ops/pilot-v5-notes.json "$RUNNER_TEMP/m2d-operations-pilot-notes.json"
-          git diff --name-only "$PRODUCT_MAIN_SHA" "$PRODUCT_DEVELOPMENT_SHA" \
+          git diff --no-renames --name-only "$PRODUCT_MAIN_SHA" "$PRODUCT_DEVELOPMENT_SHA" \
             | LC_ALL=C sort -u > "$RUNNER_TEMP/git-diff-paths.txt"
 
           python - "$RUNNER_TEMP" "$GITHUB_STEP_SUMMARY" <<'PY'

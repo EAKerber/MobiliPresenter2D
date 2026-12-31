@@ -195,7 +195,7 @@ const knownErrorFallbackTargets = new Map([
   ...[24, 32, 35, 39, 45, 52, 63, 73, 80, 85].map((line) => [
     `app/viewer/public-data.js::${line}`,
     [{
-      source: "app/viewer/viewer.js", line: 209, sink: "property:textContent",
+      source: "app/viewer/viewer.js", line: 228, sink: "property:textContent",
       expression: 'viewerCopy("unavailable", "Informações temporariamente indisponíveis. Tente novamente mais tarde.")',
       relationship: "error-to-fixed-fallback",
       evidence: "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed.",
@@ -230,7 +230,7 @@ const knownErrorFallbackTargets = new Map([
 
 const viewerPublicFailureTarget = {
   source: "app/viewer/viewer.js",
-  line: 209,
+  line: 228,
   sink: "property:textContent",
   expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
   relationship: "error-to-fixed-fallback",
@@ -570,7 +570,7 @@ const knownCatalogSourcePaths = new Map([
       evidence: "The fixed Viewer heading is selected by the closed detailLayout ID set and rendered by viewer.js through the text-only element helper.",
       target: {
         source: "app/viewer/viewer.js",
-        line: 125,
+        line: 144,
         sink: "helper:element",
         expression: "detailHeadingsCopy[descriptor.id]",
         flow: "bounded-catalog-copy-to-viewer-detail-heading",
@@ -579,10 +579,10 @@ const knownCatalogSourcePaths = new Map([
     ...[
       ["overview", "kicker", "app/viewer/viewer.js", 53, "helper:element", 'viewerText("overview.kicker", "{category} · Módulo {number}")\n      .replace(/\\{(category|number)\\}/g, (_, key) => String(module[key]))'],
       ["overview", "basePrice", "app/viewer/viewer.js", 72, "helper:element", 'viewerText("overview.basePrice", "Valor base do módulo")'],
-      ["sections", "viewsTitle", "app/viewer/viewer.js", 156, "helper:section", 'viewerText("sections.viewsTitle", "Vistas técnicas")'],
-      ["sections", "viewsDescription", "app/viewer/viewer.js", 156, "helper:section", 'viewerText("sections.viewsDescription", "Desenhos orientativos a partir das dimensões disponíveis.")'],
-      ["sections", "detailsTitle", "app/viewer/viewer.js", 164, "helper:section", 'viewerText("sections.detailsTitle", "Detalhes do módulo")'],
-      ["sections", "detailsDescription", "app/viewer/viewer.js", 164, "helper:section", 'viewerText("sections.detailsDescription", "Informações organizadas para consulta rápida.")'],
+      ["sections", "viewsTitle", "app/viewer/viewer.js", 175, "helper:section", 'viewerText("sections.viewsTitle", "Vistas técnicas")'],
+      ["sections", "viewsDescription", "app/viewer/viewer.js", 175, "helper:section", 'viewerText("sections.viewsDescription", "Desenhos orientativos a partir das dimensões disponíveis.")'],
+      ["sections", "detailsTitle", "app/viewer/viewer.js", 183, "helper:section", 'viewerText("sections.detailsTitle", "Detalhes do módulo")'],
+      ["sections", "detailsDescription", "app/viewer/viewer.js", 183, "helper:section", 'viewerText("sections.detailsDescription", "Informações organizadas para consulta rápida.")'],
       ...["isometric", "side", "front"].map((key) => ["technical", key, "app/viewer/technical-views.js", 26, "property:textContent", "caption"]),
       ...["frontsConfirmed", "nominalDrawing"].map((key) => ["technical", key, "app/viewer/technical-views.js", 27, "property:textContent", 'module.frontLayout?.status === "count-confirmed" && !isSide ? copy("frontsConfirmed", "Número de frentes confirmado; proporções internas orientativas.") : copy("nominalDrawing", "Desenho proporcional · cotas nominais.")']),
       ["technical", "internal", "app/viewer/technical-views.js", 41, "property:textContent", 'copy("internal", "Vista interna")'],
