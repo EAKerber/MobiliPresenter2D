@@ -28,8 +28,8 @@
       "route": "/",
       "source": "architecture/pages/root.page.html",
       "output": "app/index.html",
-      "sourceGitBlobSha": "c8655681d57b8691c0e5bfcffd98c996e61c47ed",
-      "outputGitBlobSha": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456",
+      "sourceGitBlobSha": "e0ee0a4b16bbd962bc3bcffafcdadeb56b97da3d",
+      "outputGitBlobSha": "b6c062400e3c1007eafaa71b97c3c1703432fc08",
       "sourceMap": {
         "segments": [
           {
@@ -2045,7 +2045,7 @@
           {
             "output": {
               "start": 7951,
-              "end": 8350
+              "end": 8355
             },
             "transform": "copy",
             "origin": {
@@ -2053,7 +2053,7 @@
               "path": "architecture/pages/root.page.html",
               "range": {
                 "start": 7391,
-                "end": 7790
+                "end": 7795
               }
             }
           }
@@ -11993,8 +11993,8 @@
       "route": "/viewer/",
       "source": "architecture/pages/viewer.page.html",
       "output": "app/viewer/index.html",
-      "sourceGitBlobSha": "7cf8f96de87c8cabffb5dff7394baa69d4830964",
-      "outputGitBlobSha": "5ca4e18453907d2f627bc9193b6bcec2f6755fcc",
+      "sourceGitBlobSha": "008a92bdacae389994ec1ca4653e0cbbcdf525c8",
+      "outputGitBlobSha": "2ca3b1435c3572d733b21a1f01ef5288a0f75147",
       "sourceMap": {
         "segments": [
           {
@@ -12612,7 +12612,7 @@
           {
             "output": {
               "start": 2696,
-              "end": 3745
+              "end": 3746
             },
             "transform": "copy",
             "origin": {
@@ -12620,7 +12620,7 @@
               "path": "architecture/pages/viewer.page.html",
               "range": {
                 "start": 2796,
-                "end": 3845
+                "end": 3846
               }
             }
           }

@@ -1,4 +1,5 @@
 {
+  "keyboardFocusSourceRefresh": {"scope": "Public video and Admin rule-removal keyboard focus changes. Reviewed text, sinks, owners and routes remain unchanged; occurrence lines are mapped through identical source lines.", "sources": {"app/admin/admin.js": {"previous": {"gitBlob": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8", "sha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33"}, "current": {"gitBlob": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256", "sha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d"}, "selectedCount": 3}}},
   "materialRemovalFocusRefresh": {"scope": "Keyboard focus returns to a surviving material or the add button after removal. Reviewed text occurrences retain their expressions, sinks, owners and routes; source lines are mapped through unchanged lines.", "path": "app/admin/admin.js", "previous": {"gitBlob": "f240e351ff951a4304d3e31d9608a6d759840006", "sha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32"}, "current": {"gitBlob": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8", "sha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33"}, "selectedCount": 3},
   "pricingDraftPreservationRefresh": {"scope":"Blocking Admin feedback changes announcement priority only. Exact reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"769acdc7f8f969657c20943d3cd2813b33fa5344","sha256":"4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"},"current":{"gitBlob":"26690d4fadc9ee3084d7cb36fd122e3dcaa396ac","sha256":"3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"}},
   "pricingPublicationFocusRefresh": {"scope":"Invalid price publication returns to the visible pricing panel and focuses the field. Reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"f901c08d3187380b4bbe36f477cceeee05e04e7f","sha256":"05aa2678b111103a37885fe7ecad95406b59ce0fcd0d03cf8fda5057e2bf1575"},"current":{"gitBlob":"769acdc7f8f969657c20943d3cd2813b33fa5344","sha256":"4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"}},
@@ -20,8 +21,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8",
-      "sha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33"
+      "gitBlob": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256",
+      "sha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d"
     }
   },
   "taxonomy": [
@@ -37,7 +38,7 @@
       "id": "6ebd15650057e2c3",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 54,
         "column": 3,
         "sink": "property:textContent",
@@ -57,7 +58,7 @@
       "id": "13e34990b59b0b2e",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 730,
         "column": 5,
         "sink": "property:textContent",
@@ -77,7 +78,7 @@
       "id": "75ab12b2d7adf796",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 1410,
         "column": 11,
         "sink": "property:textContent",

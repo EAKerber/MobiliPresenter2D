@@ -209,6 +209,15 @@ async function assertMobileNavigation(page,fixture){
  await page.emulateMedia({reducedMotion:"reduce"});
  await dots.nth(2).press("Enter");
  await assertView(2,"auto");
+ // Native touch/trackpad scrolling must update the same accessible state as the buttons.
+ const stage=page.locator(".view-stage");
+ await stage.evaluate(node=>node.scrollTo({left:0,behavior:"instant"}));
+ await page.waitForFunction(()=>document.querySelector(".view-counter").textContent.startsWith("1 /"));
+ assert.equal(await dots.nth(0).getAttribute("aria-current"),"true","manual scroll updates current view");
+ await stage.evaluate(node=>node.scrollTo({left:node.children[1].offsetLeft-node.children[0].offsetLeft,behavior:"instant"}));
+ await page.waitForFunction(()=>document.querySelector(".view-counter").textContent.startsWith("2 /"));
+ assert.equal(await panels.nth(1).getAttribute("aria-current"),"true","manual scroll updates the current panel");
+ assert.equal(await dots.nth(1).getAttribute("aria-current"),"true","manual scroll updates the current indicator");
  const next=fixture.modules.find(module=>module.id==="module-02");
  assert.ok(next);
  await page.locator('#sceneStage [data-select-scene-entity="module-02"]').press("Enter");

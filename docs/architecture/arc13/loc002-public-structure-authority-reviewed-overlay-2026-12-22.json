@@ -1,4 +1,6 @@
 {
+  "keyboardFocusSourceRefresh": {"scope": "Public video and Admin rule-removal keyboard focus changes. Reviewed text, sinks, owners and routes remain unchanged; occurrence lines are mapped through identical source lines.", "sources": {"app/index.html": {"previous": {"gitBlob": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456", "sha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6"}, "current": {"gitBlob": "b6c062400e3c1007eafaa71b97c3c1703432fc08", "sha256": "aeeedcf221e1ae069cfc3bd7d7ee69a67ad93bf5595427ad333683cc18248ff3"}, "selectedCount": 9}}},
+  "viewerScrollSourceRefresh": {"scope":"Viewer mobile scroll state and script cache revision. Reviewed occurrences retain identical expressions, sinks, owners and routes, mapped through unchanged source lines.","sources":[{"path":"app/viewer/index.html","previous":{"gitBlob":"5ca4e18453907d2f627bc9193b6bcec2f6755fcc","sha256":"7f1539cb1086423daa487a8193327da9886772c8f361cb484600bfa34491138e"},"current":{"gitBlob":"2ca3b1435c3572d733b21a1f01ef5288a0f75147","sha256":"1ea1eca35092c6af0b44e68d1da169c358dd306b82723aa47e1603fcaf9c3e64"},"selectedCount":1}]},
   "fontReflowSourceRevalidations": [
     {
       "path": "app/index.html",
@@ -191,12 +193,12 @@
       "sha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac"
     },
     "app/index.html": {
-      "gitBlob": "0c453b9ae1d90af4bd50c7d9ff1e1af313191456",
-      "sha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6"
+      "gitBlob": "b6c062400e3c1007eafaa71b97c3c1703432fc08",
+      "sha256": "aeeedcf221e1ae069cfc3bd7d7ee69a67ad93bf5595427ad333683cc18248ff3"
     },
     "app/viewer/index.html": {
-      "gitBlob": "5ca4e18453907d2f627bc9193b6bcec2f6755fcc",
-      "sha256": "7f1539cb1086423daa487a8193327da9886772c8f361cb484600bfa34491138e"
+      "gitBlob": "2ca3b1435c3572d733b21a1f01ef5288a0f75147",
+      "sha256": "1ea1eca35092c6af0b44e68d1da169c358dd306b82723aa47e1603fcaf9c3e64"
     }
   },
   "taxonomy": [
@@ -1917,7 +1919,7 @@
       "id": "accc2c2df6fddfd9",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
+        "sourceSha256": "aeeedcf221e1ae069cfc3bd7d7ee69a67ad93bf5595427ad333683cc18248ff3",
         "line": 22,
         "column": 771,
         "sink": "text:span",
@@ -1937,7 +1939,7 @@
       "id": "a18fb18338da3fba",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
+        "sourceSha256": "aeeedcf221e1ae069cfc3bd7d7ee69a67ad93bf5595427ad333683cc18248ff3",
         "line": 22,
         "column": 783,
         "sink": "attribute:aria-controls",
@@ -1957,7 +1959,7 @@
       "id": "6b6a56a25b379769",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
+        "sourceSha256": "aeeedcf221e1ae069cfc3bd7d7ee69a67ad93bf5595427ad333683cc18248ff3",
         "line": 25,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1977,7 +1979,7 @@
       "id": "e1c42096f821eb39",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
+        "sourceSha256": "aeeedcf221e1ae069cfc3bd7d7ee69a67ad93bf5595427ad333683cc18248ff3",
         "line": 32,
         "column": 108,
         "sink": "text:span",
@@ -1997,7 +1999,7 @@
       "id": "0eecdf273dc51861",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
+        "sourceSha256": "aeeedcf221e1ae069cfc3bd7d7ee69a67ad93bf5595427ad333683cc18248ff3",
         "line": 58,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -2017,7 +2019,7 @@
       "id": "df91c4c4efbff383",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
+        "sourceSha256": "aeeedcf221e1ae069cfc3bd7d7ee69a67ad93bf5595427ad333683cc18248ff3",
         "line": 63,
         "column": 85,
         "sink": "text:button",
@@ -2037,7 +2039,7 @@
       "id": "fb46afca25fdf586",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
+        "sourceSha256": "aeeedcf221e1ae069cfc3bd7d7ee69a67ad93bf5595427ad333683cc18248ff3",
         "line": 63,
         "column": 242,
         "sink": "text:button",
@@ -2057,7 +2059,7 @@
       "id": "192a2aa0c3cd0242",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
+        "sourceSha256": "aeeedcf221e1ae069cfc3bd7d7ee69a67ad93bf5595427ad333683cc18248ff3",
         "line": 68,
         "column": 253,
         "sink": "text:span",
@@ -2077,7 +2079,7 @@
       "id": "2437b2875bf85784",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
+        "sourceSha256": "aeeedcf221e1ae069cfc3bd7d7ee69a67ad93bf5595427ad333683cc18248ff3",
         "line": 72,
         "column": 307,
         "sink": "text:span",
@@ -2097,7 +2099,7 @@
       "id": "7577644e133d8018",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "7f1539cb1086423daa487a8193327da9886772c8f361cb484600bfa34491138e",
+        "sourceSha256": "1ea1eca35092c6af0b44e68d1da169c358dd306b82723aa47e1603fcaf9c3e64",
         "line": 27,
         "column": 7,
         "sink": "attribute:aria-controls",
