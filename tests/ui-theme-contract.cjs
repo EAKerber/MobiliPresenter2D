@@ -341,6 +341,10 @@ for (const file of shells) {
     const darkSource = tag.match(/\bdata-src-dark="([^"]+)"/i)?.[1];
     assert.equal(darkSource, lightSource?.replace("/logo-light-", "/logo-dark-"),
       file + " brand image " + index + " pairs the approved light and dark assets");
+    if (["app/index.html", "app/about/index.html", "app/how-it-works/index.html", "app/viewer/index.html"].includes(file)) {
+      assert.equal(lightSource, "/branding/logo-light-splash-1548.png",
+        file + " retains the reviewed high-resolution public brand");
+    }
     const size = lightSource?.includes("-splash-1548") ? [1548, 553] : [380, 136];
     assert.equal(tag.match(/\bwidth="(\d+)"/i)?.[1], String(size[0]), file + " brand width");
     assert.equal(tag.match(/\bheight="(\d+)"/i)?.[1], String(size[1]), file + " brand height");

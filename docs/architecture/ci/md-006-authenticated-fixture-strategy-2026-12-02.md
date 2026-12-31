@@ -87,3 +87,6 @@ The exact preview source 3124b61176691de4370117704a160496cf024da1 deployed as 6b
 In the authenticated Admin, V5 loaded at version 1. Publishing ON reported a successful readback at version 2; the public Viewer displayed the module 01 base price and the Configurator loaded the published configuration. Publishing OFF reported a successful readback at version 3. After reloading, Admin showed OFF and the Viewer no longer displayed a base price. The synthetic deploy store was restored to the safe state.
 
 This is an agent-observed hosted UI and persistence check for that deploy, not a human visual approval. It does not establish invitation email delivery, role delegation, private Buyer access, raw HTTP negative cases, main integration or production publication. No production data was written.
+
+
+The immutable deploy URL for 6b359fc5b14bb76c3fe003b0 was also checked after restoring OFF. Anonymous public GETs with and without version 0.2 returned the unpriced 0.1 DTO and no-store. Unsupported version, query and POST returned 406, 400 and 405. Anonymous administrative and Buyer GETs returned 401; the Buyer query returned 400. The moving PR alias no longer served the marker after the temporary fixture was retired, so these checks used the deploy-specific hostname. No authenticated email or production writes were performed.
