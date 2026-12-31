@@ -15,6 +15,7 @@ on:
       - 'tests/exposed-sides-glass.cjs'
       - 'tests/ci/visual-review.cjs'
       - 'tests/ui-theme-browser.cjs'
+      - 'tests/ui-theme-focus-token-contract.cjs'
       - 'tests/css-03-module-number-browser.cjs'
       - '.github/workflows/mobile-browser.yml'
       - '.github/actions/setup-headless-chromium/**'
@@ -38,6 +39,7 @@ on:
       - 'tests/exposed-sides-glass.cjs'
       - 'tests/ci/visual-review.cjs'
       - 'tests/ui-theme-browser.cjs'
+      - 'tests/ui-theme-focus-token-contract.cjs'
       - 'tests/css-03-module-number-browser.cjs'
       - '.github/workflows/mobile-browser.yml'
       - '.github/actions/setup-headless-chromium/**'
@@ -94,6 +96,8 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
           M2D_CAPTURE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: node tests/home-hero-phone-geometry-browser.cjs /tmp/mobile-browser-review
+      - name: Verify focus token contract
+        run: node tests/ui-theme-focus-token-contract.cjs
       - name: Verify theme controls across all shells
         if: env.CI_LOCAL_V5_BROWSER_TARGET == '1'
         env:

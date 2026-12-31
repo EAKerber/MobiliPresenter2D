@@ -491,7 +491,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
+          "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
         },
         "commandToken": "public-navigation-semantic-browser.mjs"
       },
@@ -526,7 +526,7 @@
       "id": "CSS-FOCUS",
       "source": {
         "path": "tests/ui-theme-focus-token-contract.cjs",
-        "blobSha": "44b1b72cf04882725b6ceba7c81d67561e85f777"
+        "blobSha": "a3846a0c27b570ede642657fa4b9858ba20ef90e"
       },
       "assertion": "focus token is defined exactly once",
       "contract": "Theme focus token has one definition",
@@ -538,7 +538,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
+          "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
         },
         "commandToken": "ui-theme-focus-token-contract.cjs"
       },
@@ -561,7 +561,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/mobile-browser.yml",
-          "blobSha": "c1c90cf6aeb087a095d1b92962508ebe451cd8dc"
+          "blobSha": "ac25774aa0f2e2fc032f36fd344057e78aab9725"
         },
         "commandToken": "ui-theme-browser.cjs"
       },
@@ -1121,13 +1121,13 @@
       "tests": [
         {
           "path": "tests/ui-theme-focus-token-contract.cjs",
-          "blobSha": "44b1b72cf04882725b6ceba7c81d67561e85f777"
+          "blobSha": "a3846a0c27b570ede642657fa4b9858ba20ef90e"
         }
       ],
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
+          "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
         }
       ],
       "state": "partial",
@@ -1220,7 +1220,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
+          "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
         },
         {
           "path": ".github/workflows/arc03c-static-page-build-gate.yml",
@@ -1363,7 +1363,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
+          "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
         }
       ],
       "state": "partial",
@@ -1607,12 +1607,12 @@
           "blobSha": "581bd21b3d5c3a64a443f1085fc27980d3a1d208"
         }
       ,
-          {"path": ".github/workflows/development-public-navigation-semantic.yml", "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"},
+          {"path": ".github/workflows/development-public-navigation-semantic.yml", "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"},
           {"path": ".github/workflows/development-access-dto-boundary.yml", "blobSha": "52a0cd1a8098b152edfb7c1d9b0ca775549eed6e"},
           {"path": ".github/workflows/development-viewer-nav005-semantic.yml", "blobSha": "8f8f6bf973ecb169b31d515fa664aa23b3fefe61"},
         {
           "path": ".github/workflows/mobile-browser.yml",
-          "blobSha": "c1c90cf6aeb087a095d1b92962508ebe451cd8dc"
+          "blobSha": "ac25774aa0f2e2fc032f36fd344057e78aab9725"
         }
       ],
       "state": "partial",
@@ -1668,7 +1668,7 @@
           ],
           "workflow": {
             "path": ".github/workflows/development-public-navigation-semantic.yml",
-            "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
+            "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
           },
           "canonicalDenominator": false
         },
@@ -1718,7 +1718,7 @@
           ],
           "workflow": {
             "path": ".github/workflows/mobile-browser.yml",
-            "blobSha": "c1c90cf6aeb087a095d1b92962508ebe451cd8dc"
+            "blobSha": "ac25774aa0f2e2fc032f36fd344057e78aab9725"
           },
           "canonicalDenominator": false
         }
@@ -1867,7 +1867,7 @@
         },
         {
           "path": "tests/ui-theme-focus-token-contract.cjs",
-          "blobSha": "44b1b72cf04882725b6ceba7c81d67561e85f777"
+          "blobSha": "a3846a0c27b570ede642657fa4b9858ba20ef90e"
         }
       ],
       "workflows": [
@@ -1877,7 +1877,7 @@
         },
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "357f23755c0a77f1bb80e006424b7d38803c511f"
+          "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
         }
       ],
       "state": "partial",
@@ -2894,7 +2894,7 @@
         },
         {
           "path": ".github/workflows/mobile-browser.yml",
-          "blobSha": "c1c90cf6aeb087a095d1b92962508ebe451cd8dc"
+          "blobSha": "ac25774aa0f2e2fc032f36fd344057e78aab9725"
         },
         {
           "path": ".github/workflows/summary-pricing-browser.yml",
@@ -3731,6 +3731,7 @@
     {"scope":"Expose catalog-backed reasons for protected and last-material removal without changing removal rules. Refresh exact Admin and generated copy provenance pins.","previousPins":{"app/admin/admin.js":"9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330","app/core/ui-copy.js":"faebd7be4a5c946d51f296cc9411467efaeffe41","architecture/generated/primary-pages.manifest.json":"85802ba040e5505f00b0630ba4fb07b49cc6091b"},"currentPins":{"app/admin/admin.js":"f240e351ff951a4304d3e31d9608a6d759840006","app/core/ui-copy.js":"f974d4b83407bbd62e1d1d9e53b07b0615873488","architecture/generated/primary-pages.manifest.json":"b55f82b3e82ddeedd8e57ff10d7cd24ddfec29d7"},"validation":"Local Chromium Admin hierarchy, UI copy contract, primary page compilation and reviewed ARC-13 occurrence validation. Exact-head CI remains required."},
     {"scope":"Keep ARC-13 failure fallback targets and source review contracts aligned to the material removal reason change.","previousPins":{"tests/arc13-residual-consumers.test.cjs":"dd8b92e39ed4f614c59cc52912778694985f4207","tools/arc13/scan-js-sinks.mjs":"6d54abd9c9102e5afd6c44e6f15b1c521a3f618a"},"currentPins":{"tests/arc13-residual-consumers.test.cjs":"fefa6fef579163809d332c718f40dd93b459ed0e","tools/arc13/scan-js-sinks.mjs":"43dc6a0631b4b1e531bf54151a2a44bcc1d89b6c"},"validation":"ARC-13 residual, source authority, copy contract and bounded material removal overlay pass locally. Exact-head CI remains required."},
     {"scope":"Preserve keyboard focus after removing an enabled Admin material.","previousPins":{"app/admin/admin.js":"f240e351ff951a4304d3e31d9608a6d759840006"},"currentPins":{"app/admin/admin.js":"fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8"},"validation":"Local Chromium reproduced the focus loss before the fix and passed after it. Human assistive review and hosted publication remain separate."},
-    {"scope":"Align Admin material removal focus and explanation cache revisions. Reviewed HTML occurrences remain unchanged.","previousPins":{"app/admin.html":"85f499a02839fede1cf52ca57f8e7a7b38ef111d","architecture/arc13/ui-text-candidates.json":"fc3be140caad7db4326e24087ff300fc8330ab38","app/tools/test-core.js":"c89da486e372777551a1e7370159b2594d8a00e3","tests/ci/admin-static-copy.test.cjs":"9bd6bb23aca51e000585b50b835b25d58699469c"},"currentPins":{"app/admin.html":"087a930e70452988beb911fe0471d40754a77745","architecture/arc13/ui-text-candidates.json":"fc958a22704c4657b1cffb36a1f1849c98d56fd0","app/tools/test-core.js":"ca3c39034127f04b9e7428e756d01d903783e4fd","tests/ci/admin-static-copy.test.cjs":"61317c09242ffd97463d03899b7d954529b920a4"},"sourceBase":"8888124a9dc3910e2da497b05b40c87cff9d6eab","validation":"Local Admin cache contract and Chromium material focus checks; human assistive review and hosted validation remain separate."}
+    {"scope":"Align Admin material removal focus and explanation cache revisions. Reviewed HTML occurrences remain unchanged.","previousPins":{"app/admin.html":"85f499a02839fede1cf52ca57f8e7a7b38ef111d","architecture/arc13/ui-text-candidates.json":"fc3be140caad7db4326e24087ff300fc8330ab38","app/tools/test-core.js":"c89da486e372777551a1e7370159b2594d8a00e3","tests/ci/admin-static-copy.test.cjs":"9bd6bb23aca51e000585b50b835b25d58699469c"},"currentPins":{"app/admin.html":"087a930e70452988beb911fe0471d40754a77745","architecture/arc13/ui-text-candidates.json":"fc958a22704c4657b1cffb36a1f1849c98d56fd0","app/tools/test-core.js":"ca3c39034127f04b9e7428e756d01d903783e4fd","tests/ci/admin-static-copy.test.cjs":"61317c09242ffd97463d03899b7d954529b920a4"},"sourceBase":"8888124a9dc3910e2da497b05b40c87cff9d6eab","validation":"Local Admin cache contract and Chromium material focus checks; human assistive review and hosted validation remain separate."},
+    {"scope":"Watch Configurator startup inputs for the existing accessibility browser regression and execute the focus token contract on the mobile workflow. Preserve the published TST-004 calibration source.","previousPins":{".github/workflows/development-public-navigation-semantic.yml":"357f23755c0a77f1bb80e006424b7d38803c511f",".github/workflows/mobile-browser.yml":"c1c90cf6aeb087a095d1b92962508ebe451cd8dc","tests/ui-theme-focus-token-contract.cjs":"44b1b72cf04882725b6ceba7c81d67561e85f777"},"currentPins":{".github/workflows/development-public-navigation-semantic.yml":"8b49983487152b1da622820a0f6bc5ac55359054",".github/workflows/mobile-browser.yml":"ac25774aa0f2e2fc032f36fd344057e78aab9725","tests/ui-theme-focus-token-contract.cjs":"a3846a0c27b570ede642657fa4b9858ba20ef90e"},"validation":"Navigation and mobile trigger contracts and impact selector pass locally. Human assistive review and hosted execution remain separate."}
   ]
 }

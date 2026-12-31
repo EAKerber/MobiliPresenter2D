@@ -8,6 +8,9 @@ on:
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
       - 'tests/user-review-accessibility-browser.cjs'
+      - 'app/config/index.html'
+      - 'app/app.js'
+      - 'app/styles.css'
       - 'app/tools/test-public-video-fullscreen.cjs'
       - 'app/core/public-video-fullscreen.js'
       - 'app/how-it-works/**'
@@ -65,6 +68,9 @@ on:
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
       - 'tests/user-review-accessibility-browser.cjs'
+      - 'app/config/index.html'
+      - 'app/app.js'
+      - 'app/styles.css'
       - 'app/tools/test-public-video-fullscreen.cjs'
       - 'app/core/public-video-fullscreen.js'
       - 'app/how-it-works/**'

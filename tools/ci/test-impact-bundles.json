@@ -558,7 +558,10 @@
         "app/core/visibility.js",
         "app/data/configurator-settings.js",
         "app/data/mask-data.js",
-        "tests/user-review-accessibility-browser.cjs"
+        "tests/user-review-accessibility-browser.cjs",
+          "app/config/index.html",
+          "app/app.js",
+          "app/styles.css"
       ],
       "execution": [
         {
@@ -1137,14 +1140,16 @@
         "app/access/index.html",
         "app/access/manage.html",
         "tests/ui-theme-browser.cjs",
-        ".github/workflows/mobile-browser.yml"
+        ".github/workflows/mobile-browser.yml",
+        "tests/ui-theme-focus-token-contract.cjs"
       ],
       "execution": [
         {
           "workflow": ".github/workflows/mobile-browser.yml",
           "scope": "pull_request and push on main; anonymous local V5 fixture only for theme shell step",
           "commands": [
-            "node tests/ui-theme-browser.cjs /tmp/mobile-browser-review"
+            "node tests/ui-theme-browser.cjs /tmp/mobile-browser-review",
+            "node tests/ui-theme-focus-token-contract.cjs"
           ],
           "assertion": "Eight real shells x two viewports, unique placement, keyboard and touch geometry, computed focus alias comparison in both palettes against historic literal and separate VIS-002 reference."
         }
