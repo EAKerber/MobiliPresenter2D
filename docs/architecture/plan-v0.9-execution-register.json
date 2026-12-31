@@ -1554,6 +1554,10 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52862599252",
+          "detail": "Main 43473f7 ran the Admin V5 save/readback and Buyer parity flow successfully. The crosswalk distinguishes additional development assertions and hosted evidence; the signature-trigger change does not prove a complete main or hosted run."
+        },
+        {
           "source": ".github/workflows/flow-layout-browser.yml; .github/workflows/keyboard-browser.yml; tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
           "detail": "Current scene-state-signature.js now selects both executable V5 and keyboard browser workflows on PR and push. The legacy fingerprint path remains covered. Local selector contracts passed; hosted validation and broader reachability remain separate."
         },
@@ -2075,6 +2079,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52862599252",
+          "detail": "Main 43473f7 ran the Admin V5 save/readback and Buyer parity flow successfully. The crosswalk distinguishes additional development assertions and hosted evidence; the signature-trigger change does not prove a complete main or hosted run."
+        },
         {
           "source": ".github/workflows/flow-layout-browser.yml; .github/workflows/keyboard-browser.yml; tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
           "detail": "Current scene-state-signature.js now selects both executable V5 and keyboard browser workflows on PR and push. The legacy fingerprint path remains covered. Local selector contracts passed; hosted validation and broader reachability remain separate."
