@@ -2482,7 +2482,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "6d54abd9c9102e5afd6c44e6f15b1c521a3f618a"
+          "blobSha": "43dc6a0631b4b1e531bf54151a2a44bcc1d89b6c"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -2542,7 +2542,7 @@
           "path": "tests/arc03c-source-authority.test.mjs",
           "blobSha": "760837779322a20c21bf0d12ccc825f60fe08242"
         },
-        {"path": "tests/arc13-residual-consumers.test.cjs","blobSha": "dd8b92e39ed4f614c59cc52912778694985f4207"},
+        {"path": "tests/arc13-residual-consumers.test.cjs","blobSha": "fefa6fef579163809d332c718f40dd93b459ed0e"},
         {"path": "tests/ci/admin-static-copy.test.cjs","blobSha": "9bd6bb23aca51e000585b50b835b25d58699469c"},
         {"path": "tests/configurator-static-copy.test.cjs","blobSha": "911b86139385dceb2b60ed59e9e776253c9ce6ac"},
         {"path": "tests/configurator-copy-contract.test.cjs","blobSha": "bb89703a1939cd613c83092eb073939e81084017"}
@@ -2643,7 +2643,7 @@
           "assertions": [
             {
               "path": "tests/arc13-residual-consumers.test.cjs",
-              "blobSha": "dd8b92e39ed4f614c59cc52912778694985f4207",
+              "blobSha": "fefa6fef579163809d332c718f40dd93b459ed0e",
               "anchor": "Viewer overview and details keep authored values literal and interface labels separate"
             }
           ],
@@ -2684,7 +2684,7 @@
             },
             {
               "path": "tests/arc13-residual-consumers.test.cjs",
-              "blobSha": "dd8b92e39ed4f614c59cc52912778694985f4207",
+              "blobSha": "fefa6fef579163809d332c718f40dd93b459ed0e",
               "anchor": "Admin rule selections preserve authored labels and fixed option copy as text"
             }
           ],
@@ -3728,5 +3728,6 @@
     {"scope":"Synchronize custom-stage controls with event-adjusted state and accessible feedback.","previousPins":{"app/app.js":"a2454f9867e9cce8c266d52540be933fb5626c44","tests/buyer-v5-browser.cjs":"8bebf09181aec494873f04247f9e957f26896cae"},"currentPins":{"app/app.js":"155d746631bfcc11ed03bc2c4b6c63536caa4297","tests/buyer-v5-browser.cjs":"6c4d0a37294a701d6a4332e8702a23426b77b740"},"sourceCommit":"c31794b07a3b8a4c1d95436dce9e0b0244e8967209","validation":"Local Buyer Chromium reproduced stale state before the fix and passed event activation, release and direct edit afterward."},
     {"scope":"Preserve ARC-13 line-sensitive source authority while synchronizing custom-stage inputs.","previousPins":{"app/app.js":"155d746631bfcc11ed03bc2c4b6c63536caa4297"},"currentPins":{"app/app.js":"49fc7cb631c324694701c247aff9e6e2601dfbf5"},"sourceCommit":"4301aa26eb027ed4e1336ec3caf93b4d8497cbc3","validation":"ARC-13 source authority and deterministic inventory pass."}
   ,
-    {"scope":"Expose catalog-backed reasons for protected and last-material removal without changing removal rules. Refresh exact Admin and generated copy provenance pins.","previousPins":{"app/admin/admin.js":"9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330","app/core/ui-copy.js":"faebd7be4a5c946d51f296cc9411467efaeffe41","architecture/generated/primary-pages.manifest.json":"85802ba040e5505f00b0630ba4fb07b49cc6091b"},"currentPins":{"app/admin/admin.js":"f240e351ff951a4304d3e31d9608a6d759840006","app/core/ui-copy.js":"f974d4b83407bbd62e1d1d9e53b07b0615873488","architecture/generated/primary-pages.manifest.json":"b55f82b3e82ddeedd8e57ff10d7cd24ddfec29d7"},"validation":"Local Chromium Admin hierarchy, UI copy contract, primary page compilation and reviewed ARC-13 occurrence validation. Exact-head CI remains required."}]
+    {"scope":"Expose catalog-backed reasons for protected and last-material removal without changing removal rules. Refresh exact Admin and generated copy provenance pins.","previousPins":{"app/admin/admin.js":"9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330","app/core/ui-copy.js":"faebd7be4a5c946d51f296cc9411467efaeffe41","architecture/generated/primary-pages.manifest.json":"85802ba040e5505f00b0630ba4fb07b49cc6091b"},"currentPins":{"app/admin/admin.js":"f240e351ff951a4304d3e31d9608a6d759840006","app/core/ui-copy.js":"f974d4b83407bbd62e1d1d9e53b07b0615873488","architecture/generated/primary-pages.manifest.json":"b55f82b3e82ddeedd8e57ff10d7cd24ddfec29d7"},"validation":"Local Chromium Admin hierarchy, UI copy contract, primary page compilation and reviewed ARC-13 occurrence validation. Exact-head CI remains required."},
+    {"scope":"Keep ARC-13 failure fallback targets and source review contracts aligned to the material removal reason change.","previousPins":{"tests/arc13-residual-consumers.test.cjs":"dd8b92e39ed4f614c59cc52912778694985f4207","tools/arc13/scan-js-sinks.mjs":"6d54abd9c9102e5afd6c44e6f15b1c521a3f618a"},"currentPins":{"tests/arc13-residual-consumers.test.cjs":"fefa6fef579163809d332c718f40dd93b459ed0e","tools/arc13/scan-js-sinks.mjs":"43dc6a0631b4b1e531bf54151a2a44bcc1d89b6c"},"validation":"ARC-13 residual, source authority, copy contract and bounded material removal overlay pass locally. Exact-head CI remains required."}]
 }

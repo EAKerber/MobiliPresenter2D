@@ -1,0 +1,9 @@
+{
+  "schema": "ARC13BoundedSourceReview/1",
+  "scope": "Admin material removal reasons and accessible description linkage",
+  "source": "app/admin/admin.js",
+  "sourceBlob": "f240e351ff951a4304d3e31d9608a6d759840006",
+  "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+  "review": "The disabled removal action selects one of two fixed interface catalog reasons. The aria-describedby attribute references the local reason element ID, which is a technical relationship and contains no translatable text.",
+  "limits": "Local browser checks cover protected and last-material cases. Human assistive review and hosted publication remain separate."
+}
