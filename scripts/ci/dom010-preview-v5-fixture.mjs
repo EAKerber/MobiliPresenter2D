@@ -39,7 +39,10 @@ export function validateTargetEnvironment(env, target) {
   assert.equal(env.NETLIFY, "true", "DOM010_FIXTURE_REQUIRES_NETLIFY");
   assert.equal(env.CONTEXT, "deploy-preview", "DOM010_FIXTURE_REQUIRES_DEPLOY_PREVIEW");
   assert.equal(env.HEAD || env.BRANCH, target.branch, "DOM010_FIXTURE_BRANCH_MISMATCH");
-  if (env.HEAD && env.BRANCH) assert.equal(env.BRANCH, target.branch, "DOM010_FIXTURE_BRANCH_MISMATCH");
+  if (env.HEAD && env.BRANCH) assert.ok(
+    env.BRANCH === target.branch || env.BRANCH === `pull/${target.reviewId}/head`,
+    "DOM010_FIXTURE_BRANCH_MISMATCH"
+  );
   assert.equal(String(env.REVIEW_ID || ""), target.reviewId, "DOM010_FIXTURE_REVIEW_MISMATCH");
   assert.equal(env.SITE_ID || env.NETLIFY_SITE_ID, target.siteId, "DOM010_FIXTURE_SITE_MISMATCH");
   if (env.SITE_ID && env.NETLIFY_SITE_ID) assert.equal(env.NETLIFY_SITE_ID, target.siteId, "DOM010_FIXTURE_SITE_MISMATCH");

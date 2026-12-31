@@ -82,6 +82,9 @@ test("target environment binds the seed to Netlify, deploy, site and full source
     /DOM010_FIXTURE_REQUIRES_DEPLOY_PREVIEW/);
   assert.throws(() => validateTargetEnvironment(env({ SITE_ID: "other-site" }), target),
     /DOM010_FIXTURE_SITE_MISMATCH/);
+  assert.equal(validateTargetEnvironment(env({ BRANCH: `pull/${reviewId}/head` }), target).branch, branch);
+  assert.throws(() => validateTargetEnvironment(env({ BRANCH: "pull/7778/head" }), target),
+    /DOM010_FIXTURE_BRANCH_MISMATCH/);
   assert.throws(() => validateTargetEnvironment(env({ HEAD: branch, BRANCH: "main" }), target),
     /DOM010_FIXTURE_BRANCH_MISMATCH/);
   assert.throws(() => validateTargetEnvironment(env({ SITE_ID: target.siteId, NETLIFY_SITE_ID: "other-site" }), target),
