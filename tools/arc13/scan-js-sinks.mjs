@@ -195,7 +195,7 @@ const knownErrorFallbackTargets = new Map([
   ...[24, 32, 35, 39, 45, 52, 63, 73, 80, 85].map((line) => [
     `app/viewer/public-data.js::${line}`,
     [{
-      source: "app/viewer/viewer.js", line: 209, sink: "property:textContent",
+      source: "app/viewer/viewer.js", line: 228, sink: "property:textContent",
       expression: 'viewerCopy("unavailable", "Informações temporariamente indisponíveis. Tente novamente mais tarde.")',
       relationship: "error-to-fixed-fallback",
       evidence: "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed.",
@@ -230,7 +230,7 @@ const knownErrorFallbackTargets = new Map([
 
 const viewerPublicFailureTarget = {
   source: "app/viewer/viewer.js",
-  line: 209,
+  line: 228,
   sink: "property:textContent",
   expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
   relationship: "error-to-fixed-fallback",

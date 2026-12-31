@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "c2db098bce5dfd016dc57ac766d8f1698b6aa648910c34454ff29c9ace4cf3c8"
+      "sha256": "3878b76fe42aadb53782775cbd5190abae11f14989d91170a404e770221f4951"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -102,8 +102,8 @@
     "javascriptTextSourceRecordsDiagnostic": 77,
     "javascriptTextSourceRecordsWithSinkLinks": 154,
     "javascriptTextSourceSinkLinks": 155,
-    "javascriptTextSourceRecordsWithFailureFallbacks": 17,
-    "javascriptTextSourceFailureFallbackLinks": 23,
+    "javascriptTextSourceRecordsWithFailureFallbacks": 55,
+    "javascriptTextSourceFailureFallbackLinks": 61,
     "javascriptTextSourceRoles": {
       "catalog-accessory-description": 1,
       "catalog-accessory-title": 1,
@@ -38320,7 +38320,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "ff5f64eab4b2fe2b",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38352,7 +38375,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "ffa3736768e6f54b",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38384,7 +38430,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "3f1e74c8696b0363",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38416,7 +38485,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "98f5003ac5164576",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38448,7 +38540,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "85757a8ff7f94e9b",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38480,7 +38595,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "6cf689f037ed6881",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38512,7 +38650,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "7daa8f20c12a24f8",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "Both static fragments are part of the same validation throw inside the handler's projection try; its catch returns the fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113, then the Viewer renders its fixed alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38544,7 +38705,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "02038d33b78ab750",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "Both static fragments are part of the same validation throw inside the handler's projection try; its catch returns the fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113, then the Viewer renders its fixed alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38576,7 +38760,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "559b2a778f4cfc26",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38608,7 +38815,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "7d9de03d946d2d25",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38640,7 +38870,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "b5439709db4eb9e6",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38672,7 +38925,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "a28705efadc326df",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38704,7 +38980,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "5029ebe61e4b5009",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38736,7 +39035,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "ad63deb04d5b7ec7",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38768,7 +39090,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "e64aa68d48fed255",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38800,7 +39145,30 @@
       "sourceRouteOwnership": "unresolved",
       "sourceSha256": "d9fd26f48ecc086ef409f771044dd8e3c4b9f5818d5acdb48508d6619a74ee9c",
       "id": "f3ef70d5d9532a3e",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is inside the handler's projection try; its catch returns a fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113. The browser then renders the fixed Viewer alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/public-modules.mjs",
+            "line": 112,
+            "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-video-fullscreen.js",
@@ -52050,7 +52418,21 @@
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
       "id": "b7db74ace03baa6c",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -52083,7 +52465,21 @@
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
       "id": "3492c90e3f6a8760",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -52116,7 +52512,21 @@
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
       "id": "ae0cfb8c5f367424",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -52149,7 +52559,21 @@
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
       "id": "09e3654ec8d6b152",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -52182,7 +52606,21 @@
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
       "id": "9e30bfe6f26307a1",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -52215,7 +52653,21 @@
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
       "id": "895ea681bac31ac6",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -52248,7 +52700,21 @@
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
       "id": "8dd8c419455fe305",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -52281,7 +52747,21 @@
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
       "id": "bcf8213a21d3d9b1",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -52314,7 +52794,21 @@
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
       "id": "58e24bbb9fb1a1a1",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -52347,7 +52841,21 @@
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
       "id": "0f83c57fff1c9903",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52444,7 +52952,21 @@
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
       "id": "20117a1481fae594",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52477,7 +52999,21 @@
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
       "id": "860d0fa86a9ae7f7",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52510,7 +53046,21 @@
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
       "id": "47e598600697d35b",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52543,7 +53093,21 @@
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
       "id": "3c7942a282661925",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52576,7 +53140,21 @@
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
       "id": "d45b53effe91c33c",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52609,7 +53187,21 @@
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
       "id": "8c97095a872c6a7b",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52642,7 +53234,21 @@
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
       "id": "079e2bb32027bc7c",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52675,7 +53281,21 @@
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
       "id": "2d4bebaa13c727fa",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52708,7 +53328,21 @@
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
       "id": "9a8327ad9e2bc2fb",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52741,7 +53375,21 @@
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
       "id": "a837bf7ddf6ded2a",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52774,7 +53422,21 @@
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
       "id": "0b3fa4e7665b7dc3",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52807,7 +53469,21 @@
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
       "id": "97cba7a5fec3fe19",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "67975044d16154b3",
+          "source": "app/viewer/viewer.js",
+          "line": 228,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     }
   ],
   "sourceFiles": [
