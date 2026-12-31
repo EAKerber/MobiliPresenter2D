@@ -225,5 +225,28 @@ class ContractCalibration(unittest.TestCase):
         self.assertEqual(calibration["totals"], {"pairs": 2, "effort": 4, "criticality": 4})
 
 
+    def test_public_navigation_slice(self):
+        import hashlib
+        baseline = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json").read_text(encoding="utf8"))
+        calibration = baseline["publicNavigationCalibration"]
+        source = calibration["source"]
+        raw = (ROOT / source["path"]).read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(), source["blob"])
+        assertions = {a["assertionId"]: a for a in json.loads(raw)["assertions"]}
+        selected = ["nav-routes-controller-theme-state", "menu-keyboard-pointer-and-focus"]
+        expected = {c: selected for c in ("NAV-004", "NAV-005")}
+        for assertion_id in selected:
+            contracts = assertions[assertion_id]["contract"]
+            self.assertTrue(all(any(c == label.split()[0] for label in contracts) for c in expected))
+        actual = {}
+        for row in calibration["rows"]:
+            self.assertEqual(row["consumer"], "public-header-navigation")
+            self.assertNotIn(row["contract"], actual)
+            self.assertEqual((row["effort"], row["criticality"]), (2, 2))
+            actual[row["contract"]] = row["assertions"]
+        self.assertEqual(actual, expected)
+        self.assertEqual(calibration["totals"], {"pairs": 2, "effort": 4, "criticality": 4})
+
+
 if __name__ == "__main__":
     unittest.main()

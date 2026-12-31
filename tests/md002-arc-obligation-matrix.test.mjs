@@ -673,3 +673,27 @@ test("MD-003 public accessibility calibration matches browser criteria", () => {
   }
   assert.deepEqual(calibration.totals, {pairs: 2, effort: 4, criticality: 4});
 });
+
+test("MD-003 public navigation calibration matches controller criteria", () => {
+  const baseline = JSON.parse(readFileSync(new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-30.json", import.meta.url), "utf8"));
+  const calibration = baseline.publicNavigationCalibration;
+  const source = calibration.source;
+  const text = readFileSync(new URL("../" + source.path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  assert.equal(createHash("sha1").update("blob " + Buffer.byteLength(text) + "\0").update(text).digest("hex"), source.blob);
+  const assertions = new Map(JSON.parse(text).assertions.map(a => [a.assertionId, a]));
+  const selected = ["nav-routes-controller-theme-state", "menu-keyboard-pointer-and-focus"];
+  const contracts = ["NAV-004", "NAV-005"];
+  for (const id of selected) {
+    assert.ok(assertions.has(id), id);
+    const labels = assertions.get(id).contract.map(label => label.split(" ")[0]);
+    for (const contract of contracts) assert.ok(labels.includes(contract), id + " " + contract);
+  }
+  assert.deepEqual(calibration.rows.map(row => row.contract).sort(), contracts);
+  for (const row of calibration.rows) {
+    assert.equal(row.consumer, "public-header-navigation");
+    assert.deepEqual(row.assertions, selected);
+    assert.equal(row.effort, 2);
+    assert.equal(row.criticality, 2);
+  }
+  assert.deepEqual(calibration.totals, {pairs: 2, effort: 4, criticality: 4});
+});
