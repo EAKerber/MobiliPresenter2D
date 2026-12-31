@@ -21,6 +21,7 @@ test("public navigation and Viewer regression sources trigger the browser gate",
     "app/core/scene-geometry.js", "app/core/public-module-projection.js", "app/data/catalog-data.js", "app/data/scene-data.js",
     "tests/ci/public-navigation-semantic-browser.mjs", "tests/viewer-secondary-header-browser-gate.mjs",
     "tests/user-review-accessibility-browser.cjs",
+    "app/config/index.html", "app/app.js", "app/styles.css",
     "tests/ci/nav005-trigger-contract.test.cjs"
   ];
   for (const source of sources) assert.ok(covers(source), "Missing browser gate trigger: " + source);

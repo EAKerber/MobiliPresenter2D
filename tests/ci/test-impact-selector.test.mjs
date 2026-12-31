@@ -458,7 +458,9 @@ test('TST-004 public navigation assertions resolve to exact reachable workflow r
         assert.equal(event.paths, null,
           execution.workflow + ' ' + eventName + ' must remain unfiltered by paths');
       } else {
-        assert.deepEqual(event.paths, expected.pathIncludes,
+        const paths = expected.pathIncludes.flatMap(file => file === "tests/user-review-accessibility-browser.cjs"
+          ? [file, "app/config/index.html", "app/app.js", "app/styles.css"] : [file]);
+        assert.deepEqual(event.paths, paths,
           execution.workflow + ' ' + eventName + ' path filters must match exactly');
       }
     }
@@ -680,7 +682,7 @@ test('Admin and Identity policy changes retain their distinct access and configu
 
 
 test('public navigation gates watch all directly observed editorial and shared-header consumers', () => {
-  const sharedPaths = ["app/core/ui-copy.js","app/landing/data.js","app/landing/landing.js","app/about/about.js","app/about/about.css","app/how-it-works/how-it-works.js","app/viewer/viewer.css","app/core/ui-theme.js","app/public-theme.css","app/ui-theme.css"];
+  const sharedPaths = ["app/config/index.html","app/app.js","app/styles.css","app/core/ui-copy.js","app/landing/data.js","app/landing/landing.js","app/about/about.js","app/about/about.css","app/how-it-works/how-it-works.js","app/viewer/viewer.css","app/core/ui-theme.js","app/public-theme.css","app/ui-theme.css"];
   const publicBundle = map.bundles.find((entry) => entry.id === 'public-navigation');
   for (const changedPath of sharedPaths) {
     const selection = selectBundles([changedPath], map);
