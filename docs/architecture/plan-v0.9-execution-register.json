@@ -992,7 +992,13 @@
         "source": "tests/access-buyer-grant-lifecycle.test.mjs; netlify/functions/access-grants.mjs; Product PR #1383 hosted evidence",
         "sha": "43bc61a0f1ba861e466a0e6b12ac88705cf1f650",
         "detail": "The exact #1383 hosted source 22664a214b70e3792016137572eb52e2f1f1f517 and development 43bc61a0f1ba861e466a0e6b12ac88705cf1f650 have identical configuration, Buyer, public projection, Identity policy and V5 server dependencies. Admin, Viewer and app UI changed, so their current behavior is covered separately by local tests. Grant and Gmail code changed and hosted email delivery remains unproven. The existing #1383 preview proves only its own hosted UI and synthetic store; no production or new provider proof is claimed."
-      }],
+      },
+        {
+          "source": "docs/architecture/ci/md-006-authenticated-fixture-strategy-2026-12-02.md; Product PR #1658 hosted UI readback",
+          "sha": "3d75837cb94acbde7936ec205ecac00d28b87ce8",
+          "detail": "Exact preview source 3124b61176691de4370117704a160496cf024da1 and deploy 6b359fc5b14bb76c3fe003b0 verified authenticated V5 Admin ON → version 2, Viewer price and Configurator loading, then OFF → version 3 with reload and no Viewer price. Synthetic deploy store only. Email, delegated roles and production remain unverified."
+        }
+      ],
       "nextAction": "Validate hosted Identity and authorized email delivery; reconcile remaining protected consumers. The disposable database gate covers concurrent HTTP redemption, and the current database SQL proof rolls back synthetic writes."
     },
     {

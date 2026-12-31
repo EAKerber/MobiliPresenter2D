@@ -78,3 +78,12 @@ For v0.9, retain the existing Buyer projection and authorization contracts. The 
 The hosted proof belongs to source 22664a214b70e3792016137572eb52e2f1f1f517 and deploy 6b3034300f75ef4d1da4a3d6. Compared directly with development 43bc61a0f1ba861e466a0e6b12ac88705cf1f650, the configuration, Buyer and public-module handlers, Identity policy, HTTP helpers, V5 validation/save/projection and data sources are byte-identical. The changed server files are the grant handler and Gmail adapter. Admin, Viewer and Configurator UI changed, and the build now copies the scene signature asset. The historical proof remains applicable to the unchanged server contracts only. It does not prove the current UI or current grant/email provider behavior.
 
 The existing grant lifecycle regression now checks rollback ownership and unconfirmed rollback without sending an invitation. It uses synthetic dependencies and passed locally. Real email delivery and current hosted UI remain separate validation boundaries.
+
+
+## Hosted V5 readback — PR #1658
+
+The exact preview source 3124b61176691de4370117704a160496cf024da1 deployed as 6b359fc5b14bb76c3fe003b0 on the Product site. The deploy marker confirmed the isolated store, V5 schema, initial price publication OFF and fixture digest dfaf1318cd098e4f156ca24f09f6769ec2eacfecd8729c13f7e47a1089d89838. The source differs from development bd2f0b586263ca7962d1188f0b703bbcf51ba44e only in the preview target and its test.
+
+In the authenticated Admin, V5 loaded at version 1. Publishing ON reported a successful readback at version 2; the public Viewer displayed the module 01 base price and the Configurator loaded the published configuration. Publishing OFF reported a successful readback at version 3. After reloading, Admin showed OFF and the Viewer no longer displayed a base price. The synthetic deploy store was restored to the safe state.
+
+This is an agent-observed hosted UI and persistence check for that deploy, not a human visual approval. It does not establish invitation email delivery, role delegation, private Buyer access, raw HTTP negative cases, main integration or production publication. No production data was written.
