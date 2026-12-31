@@ -65,7 +65,7 @@
       "id": "AUTH-REDEEM",
       "source": {
         "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-        "blobSha": "444e599cee2a2eeb812d2389bb232b24bca31ef7"
+        "blobSha": "0eeaf61c78a6f2b966d8c8b4461ed91c6cf1f8bf"
       },
       "assertion": "redemption refuses malformed store success without issuing a session cookie",
       "contract": "Grant redemption requires affirmative storage",
@@ -88,7 +88,7 @@
       "id": "AUTH-ISSUE",
       "source": {
         "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-        "blobSha": "444e599cee2a2eeb812d2389bb232b24bca31ef7"
+        "blobSha": "0eeaf61c78a6f2b966d8c8b4461ed91c6cf1f8bf"
       },
       "assertion": "grant mail is never sent without matching persisted grant confirmation",
       "contract": "Issue before delivery",
@@ -111,7 +111,7 @@
       "id": "AUTH-REVOKE",
       "source": {
         "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-        "blobSha": "444e599cee2a2eeb812d2389bb232b24bca31ef7"
+        "blobSha": "0eeaf61c78a6f2b966d8c8b4461ed91c6cf1f8bf"
       },
       "assertion": "revocation requires an affirmative store result for the requested grant",
       "contract": "Revocation matches the grant",
@@ -2374,7 +2374,7 @@
         },
         {
           "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-          "blobSha": "444e599cee2a2eeb812d2389bb232b24bca31ef7"
+          "blobSha": "0eeaf61c78a6f2b966d8c8b4461ed91c6cf1f8bf"
         },
         {
           "path": "tests/buyer-configuration-endpoint.test.mjs",
@@ -2852,7 +2852,7 @@
         },
         {
           "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-          "blobSha": "444e599cee2a2eeb812d2389bb232b24bca31ef7"
+          "blobSha": "0eeaf61c78a6f2b966d8c8b4461ed91c6cf1f8bf"
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
@@ -3699,6 +3699,7 @@
     {"scope":"Expose disabled-control reasons to assistive technology in the Configurator; Buyer browser verifies event-controlled and restored selection.","previousPins":{"app/app.js":"d0c9a5d2e05d77d23db82b5aaae13b78af952fb4","tests/buyer-v5-browser.cjs":"6b9e3dcfe5af0626b50dbea4090756ccd0c6a49c"},"currentPins":{"app/app.js":"a2454f9867e9cce8c266d52540be933fb5626c44","tests/buyer-v5-browser.cjs":"528a7835ec8846adb507f75cf24bbac2dbf204c4"},"sourceCommit":"d9874f146844d13e1973712f9daa107f7524a7a3","validation":"Local synthetic Buyer browser and both reviewed overlays pass. Human assistive review remains separate."},
     {"scope":"Refresh Configurator script cache identity for disabled-control descriptions.","previousPins":{"app/config/index.html":"9a1bb3c49f9a5d2bde179ab198ec2250cdb2c59e"},"currentPins":{"app/config/index.html":"1eb8cd2a9b2353bbe0b8ed5065af1a98eeb1248e"},"sourceCommit":"a949377b","validation":"Reviewed occurrence identities and synthetic Buyer browser remain covered; exact-head CI required."},
     {"scope":"Refresh the scoped VIS-002C workflow pin for the TOK-03 selection audit trigger.","previousPins":{".github/workflows/vis002c-v03-product-pin.yml":"4bdd138cc88cfad217d770105726cfb98a30e835"},"currentPins":{".github/workflows/vis002c-v03-product-pin.yml":"f13f3d6276c0362d45ff414757991ed92298da77"},"sourceCommit":"d23d5526cfe798e40e39bbff1e3d19a7cf601f8c","validation":"Exact scoped consumer verification remains in the existing workflow."},
-    {"scope":"Revalidate the Buyer browser source after adding the controlled-service accessible-description assertion. Existing contract and consumer ownership remain unchanged.","previousPins":{"tests/buyer-v5-browser.cjs":"528a7835ec8846adb507f75cf24bbac2dbf204c4"},"currentPins":{"tests/buyer-v5-browser.cjs":"8bebf09181aec494873f04247f9e957f26896cae"},"sourceCommit":"984db335057f210d412b33ea10749562c5cc7f92","validation":"Local synthetic Admin-to-Buyer browser passed; exact-head gates remain required."}
+    {"scope":"Revalidate the Buyer browser source after adding the controlled-service accessible-description assertion. Existing contract and consumer ownership remain unchanged.","previousPins":{"tests/buyer-v5-browser.cjs":"528a7835ec8846adb507f75cf24bbac2dbf204c4"},"currentPins":{"tests/buyer-v5-browser.cjs":"8bebf09181aec494873f04247f9e957f26896cae"},"sourceCommit":"984db335057f210d412b33ea10749562c5cc7f92","validation":"Local synthetic Admin-to-Buyer browser passed; exact-head gates remain required."},
+    {"scope":"Refresh the grant lifecycle test identity after verifying request-owned rollback on unconfirmed insert.","previousPins":{"tests/access-buyer-grant-lifecycle.test.mjs":"444e599cee2a2eeb812d2389bb232b24bca31ef7"},"currentPins":{"tests/access-buyer-grant-lifecycle.test.mjs":"0eeaf61c78a6f2b966d8c8b4461ed91c6cf1f8bf"},"sourceCommit":"2409f5dfbc8992fb6187f33843d7a05312803a2f","validation":"Existing grant regression and ARC matrix pass locally. Exact-head CI remains required."}
   ]
 }
