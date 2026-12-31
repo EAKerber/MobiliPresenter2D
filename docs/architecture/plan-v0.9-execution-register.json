@@ -4334,6 +4334,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://6b36bd1efd9c43e9e0201acd--mobilipresenter2d.netlify.app/config/; https://6b36bd1efd9c43e9e0201acd--mobilipresenter2d.netlify.app/admin; PR #1685",
+          "sha": "ed48d3b1327e387cf6139d1bac042ca01eebe2ea",
+          "detail": "O usuário confirmou com o Narrador o funcionamento no Admin e no Configurador da prévia isolada, para motivos de controles bloqueados e retorno do foco ao item vizinho após remoção em rascunho sem salvar. O relato não transcreve os anúncios e não comprova publicação em produção ou todos os estados assistivos."
+        },
         {"source":"app/viewer/viewer.js; app/viewer/index.html; tests/viewer-base-price-browser-gate.mjs","sha":"0bd18cead665f567632d883d88303816aeb46094","detail":"O Viewer móvel sincroniza a vista técnica atual, contador e aria-current após rolagem manual. O gate existente passou em Chromium e WebKit locais, incluindo navegação por teclado e rolagem. A revisão assistiva humana permanece separada."},
         {"source": "app/admin/admin.js; app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs; PR #1664 / #1667", "sha": "cdfcf6af4d7c7863bee3d6d2681b40758f41f747", "detail": "Main includes catalog-backed disabled reasons for protected material removal and the last associated material. Local Chromium verified both and no configuration write. Human assistive review remains pending."},
         {
@@ -6056,6 +6061,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://6b36bd1efd9c43e9e0201acd--mobilipresenter2d.netlify.app/config/; https://6b36bd1efd9c43e9e0201acd--mobilipresenter2d.netlify.app/admin; PR #1685",
+          "sha": "ed48d3b1327e387cf6139d1bac042ca01eebe2ea",
+          "detail": "O usuário confirmou com o Narrador o funcionamento no Admin e no Configurador da prévia isolada, para motivos de controles bloqueados e retorno do foco ao item vizinho após remoção em rascunho sem salvar. O relato não transcreve os anúncios e não comprova publicação em produção ou todos os estados assistivos."
+        },
         {"source":"app/viewer/viewer.js; app/viewer/index.html; tests/viewer-base-price-browser-gate.mjs","sha":"0bd18cead665f567632d883d88303816aeb46094","detail":"O Viewer móvel sincroniza a vista técnica atual, contador e aria-current após rolagem manual. O gate existente passou em Chromium e WebKit locais, incluindo navegação por teclado e rolagem. A revisão assistiva humana permanece separada."},
         {"source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; PR #1664 / #1667", "sha": "cdfcf6af4d7c7863bee3d6d2681b40758f41f747", "detail": "Main includes the two material-removal disabled-reason browser assertions. The reviewed preview passed and the main squash tree matches. Human assistive review remains pending."},
         {
