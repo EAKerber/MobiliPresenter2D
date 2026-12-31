@@ -129,32 +129,25 @@ async function main() {
       return { status: response.status, body: await response.json() };
     };
 
-    assert.deepEqual(await invoke("GET", "/api/configuration"), { status: 401, body: { error: "unauthorized" } });
-    assert.deepEqual(await invoke("PUT", "/api/configuration", v3), { status: 401, body: { error: "unauthorized" } });
-    assert.equal(previewOpens, 0, "unauthorized reads must not open a Blob store");
+    // Exercise the real handler for both schemas before either storage context opens.
+    const assertDenied = async (status, error) => {
+      for (const [method, payload] of [["GET", undefined], ["PUT", v3], ["PUT", v5]]) {
+        assert.deepEqual(await invoke(method, "/api/configuration", payload), { status, body: { error } });
+      }
+      assert.equal(previewOpens, 0, error + " must not open preview storage");
+      assert.equal(siteOpens, 0, error + " must not open production storage");
+    };
+    await assertDenied(401, "unauthorized");
     viewer = { id: "staff-1", roles: ["staff"] };
-    for (const method of ["GET", "PUT"]) {
-      assert.deepEqual(await invoke(method, "/api/configuration", method === "PUT" ? v3 : undefined),
-        { status: 403, body: { error: "forbidden" } });
-    }
-    assert.equal(previewOpens, 0, "staff-denied reads must not open a Blob store");
+    await assertDenied(403, "forbidden");
     // CP-PUBLIC-03a: a role claim without a principal identifier must never
     // authorize raw reads OR mutations. Both endpoints share the same policy.
     viewer = { roles: ["admin"] };
-    assert.deepEqual(await invoke("GET", "/api/configuration"),
-      { status: 403, body: { error: "forbidden" } });
-    assert.deepEqual(await invoke("PUT", "/api/configuration", v3),
-      { status: 403, body: { error: "forbidden" } });
-    assert.equal(previewOpens, 0, "claims without principal ID must not open Blob");
+    await assertDenied(403, "forbidden");
 
-    // Unavailable Identity must fail closed with a stable 503 JSON response,
-    // without resolving a store or trying to write anything.
+    // Unavailable Identity must fail closed without opening either store.
     viewer = identityFailure;
-    for (const method of ["GET", "PUT"]) {
-      assert.deepEqual(await invoke(method, "/api/configuration", method === "PUT" ? v3 : undefined),
-        { status: 503, body: { error: "identity_unavailable" } });
-    }
-    assert.equal(previewOpens, 0, "identity failure must not open Blob");
+    await assertDenied(503, "identity_unavailable");
 
     viewer = { id: "admin-1", roles: ["admin"] };
     const adminRead = await invoke("GET", "/api/configuration");

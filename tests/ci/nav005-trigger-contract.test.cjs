@@ -13,6 +13,7 @@ const covers = file => paths.some(pattern => pattern.endsWith("/**")
 test("public navigation and Viewer regression sources trigger the browser gate", () => {
   const sources = [
     "app/index.html", "app/about/index.html", "app/about/about.js", "app/about/about.css",
+    "app/config/index.html", "app/app.js", "app/styles.css",
     "app/how-it-works/index.html", "app/how-it-works/how-it-works.js",
     "app/landing/header-menu.js", "app/landing/landing.css", "app/core/ui-copy.js",
     "app/core/ui-theme.js", "app/public-theme.css", "app/ui-theme.css",
