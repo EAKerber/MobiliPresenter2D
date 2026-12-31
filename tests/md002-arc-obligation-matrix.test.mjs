@@ -51,7 +51,7 @@ function pinnedText(commit, path, blob) {
   // blob still identifies the exact bytes in the full checkout.
   const hasCommit = spawnSync("git", ["cat-file", "-e", commit + "^{commit}"]).status === 0;
   const args = hasCommit ? ["show", commit + ":" + path] : ["cat-file", "blob", blob];
-  const text = execFileSync("git", args, { encoding: "utf8" });
+  const text = execFileSync("git", args, { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
   assert.equal(createHash("sha1").update("blob " + Buffer.byteLength(text) + "\0").update(text).digest("hex"), blob, path + " pinned crosswalk");
   return text;
 }
@@ -731,4 +731,21 @@ test("MD-003 public navigation and interaction calibration matches consumer crit
     assert.deepEqual(calibration.totals, {pairs: count, effort: count * 2, criticality: count * 2});
   }
   assert.deepEqual([...actual].sort(), [...expected].sort());
+});
+
+test("MD-003 current status readback independently matches the pinned register", () => {
+  const data = JSON.parse(readFileSync(new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-31-readback.json", import.meta.url), "utf8"));
+  const source = data.source;
+  const entries = JSON.parse(pinnedText(source.commit, source.path, source.blob)).entries;
+  assert.equal(entries.length, 125);
+  assert.equal(new Set(entries.map(e => e.id)).size, 125);
+  for (const [field, dimension] of Object.entries(data.dimensions)) {
+    const counts = {};
+    for (const entry of entries) counts[entry[field]] = (counts[entry[field]] || 0) + 1;
+    const applicable = entries.length - (counts.not_applicable || 0);
+    const upper = (counts.done || 0) + ["partial", "unknown", "unreviewed", "blocked"].reduce((n, key) => n + (counts[key] || 0), 0);
+    const percent = n => applicable ? Math.floor((10000 * n + Math.floor(applicable / 2)) / applicable) / 100 : null;
+    assert.deepEqual(dimension, {counts, applicable, confirmedPct: percent(counts.done || 0), possibleUpperPct: percent(upper)});
+  }
+  for (const scope of data.contractScopes) pinnedText(source.commit, scope.path, scope.blob);
 });

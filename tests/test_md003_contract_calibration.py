@@ -279,5 +279,22 @@ class ContractCalibration(unittest.TestCase):
         self.assertEqual(actual, expected)
 
 
+    def test_current_status_readback_from_pinned_register(self):
+        from collections import Counter
+        data = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-31-readback.json").read_text(encoding="utf8"))
+        source = data["source"]
+        entries = json.loads(pinned_bytes(self, source["commit"], source["path"], source["blob"]))["entries"]
+        self.assertEqual(len(entries), 125)
+        self.assertEqual(len({e["id"] for e in entries}), 125)
+        for field, actual in data["dimensions"].items():
+            counts = Counter(e[field] for e in entries)
+            denominator = len(entries) - counts["not_applicable"]
+            upper = counts["done"] + sum(counts[k] for k in ("partial", "unknown", "unreviewed", "blocked"))
+            percent = lambda n: ((10000 * n + denominator // 2) // denominator) / 100 if denominator else None
+            self.assertEqual(actual, {"counts": dict(counts), "applicable": denominator,
+                                      "confirmedPct": percent(counts["done"]), "possibleUpperPct": percent(upper)})
+        for scope in data["contractScopes"]:
+            pinned_bytes(self, source["commit"], scope["path"], scope["blob"])
+
 if __name__ == "__main__":
     unittest.main()

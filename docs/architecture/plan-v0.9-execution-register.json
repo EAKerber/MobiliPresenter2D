@@ -607,6 +607,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"docs/architecture/metrics/md-003-status-baseline-2026-12-31-readback.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs","sha":"2072625588dfd6e2ac034a8687984b48d1282d51","detail":"Duas verificações independentes recalculam as seis trilhas do registro fixado após o fechamento de MD-002/TST-002/TST-004. O readback publica denominadores aplicáveis, percentuais confirmados e limites superiores para estados parciais ou desconhecidos. As calibrações de contrato/consumidor permanecem separadas e não aditivas; a cobertura global ponderada e o esforço observado continuam desconhecidos."},
         {
           "source": "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json; tests/md002-arc-obligation-matrix.test.mjs; tests/test_md003_contract_calibration.py",
           "detail": "A calibração de interações públicas inclui CMP-013 no consumidor do painel Como funciona, com a prova histórica de exclusividade e posição do painel. Duas auditorias verificam a fonte e a rubrica relativa. O link de salto de Quem somos fica fora do par; a estimativa não representa esforço observado nem encerra MD-003."
@@ -4355,13 +4356,14 @@
       "chapter": "III",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "partial",
       "evidence": [
+        {"source": "https://deploy-preview-1688--mobilipresenter2d.netlify.app/viewer/; https://deploy-preview-1688--mobilipresenter2d.netlify.app/; user Narrator confirmation", "sha": "5b7ea09e3a99e92eb7a79af854f71b5278cd4c19", "detail": "O usuário confirmou explicitamente que a navegação e seleção de módulos no Viewer e a identificação do botão de tela cheia na Home funcionaram com o Narrador. A confirmação complementa os testes anteriores de foco, erro e recuperação e a revisão contextual do Admin e Configurador. Não há transcrição dos anúncios nem prova de publicação em produção."},
         {
           "source": "https://deploy-preview-1688--mobilipresenter2d.netlify.app/viewer/; https://deploy-preview-1688--mobilipresenter2d.netlify.app/; user response",
           "sha": "5b7ea09e3a99e92eb7a79af854f71b5278cd4c19",
@@ -4511,7 +4513,7 @@
           "detail": "Revisão contextual com Narrador na prévia exata da #1681. Para vídeo da Home por teclado e navegação horizontal/foco de erro e nova tentativa no Viewer, o usuário relatou “ambos funcionando”. A observação cobre apenas esses dois fluxos; demais controles e publicação continuam pendentes."
         }
         ],
-      "nextAction": "Preservar os nomes acessíveis integrados em main pela #1490. Revisar os demais estados por contexto e validar o comportamento assistivo humano."
+      "nextAction": "Verificar a publicação do conjunto integrado quando os builds do Netlify estiverem disponíveis. Preservar a evidência assistiva contextual e os testes existentes."
     },
     {
       "order": 50,
@@ -6087,13 +6089,14 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "partial",
       "evidence": [
+        {"source": "https://deploy-preview-1688--mobilipresenter2d.netlify.app/viewer/; https://deploy-preview-1688--mobilipresenter2d.netlify.app/; user Narrator confirmation", "sha": "5b7ea09e3a99e92eb7a79af854f71b5278cd4c19", "detail": "O usuário confirmou explicitamente que a navegação e seleção de módulos no Viewer e a identificação do botão de tela cheia na Home funcionaram com o Narrador. A confirmação complementa os testes anteriores de foco, erro e recuperação e a revisão contextual do Admin e Configurador. Não há transcrição dos anúncios nem prova de publicação em produção."},
         {
           "source": "https://deploy-preview-1688--mobilipresenter2d.netlify.app/viewer/; https://deploy-preview-1688--mobilipresenter2d.netlify.app/; user response",
           "sha": "5b7ea09e3a99e92eb7a79af854f71b5278cd4c19",
@@ -6503,7 +6506,7 @@
           "detail": "Revisão contextual com Narrador na prévia exata da #1681. Para vídeo da Home por teclado e navegação horizontal/foco de erro e nova tentativa no Viewer, o usuário relatou “ambos funcionando”. A observação cobre apenas esses dois fluxos; demais controles e publicação continuam pendentes."
         }
         ],
-      "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
+      "nextAction": "Verificar a publicação do conjunto integrado quando os builds do Netlify estiverem disponíveis. Preservar a evidência assistiva contextual e os testes existentes."
     },
     {
       "order": 72,
@@ -11076,6 +11079,7 @@
       "technicalValidation": "done",
       "approvalPublication": "partial",
       "evidence": [
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53046634833; tools/branch_hygiene_observe.py; tools/branch_hygiene_plan.py", "sha": "2072625588dfd6e2ac034a8687984b48d1282d51", "detail": "A higiene pós-merge da #1693 passou. A observação ao vivo encontrou 18 refs, com 2 preservadas e 16 para revisão, sem candidatas autorizadas à remoção automática. Nenhuma ref foi removida pela descoberta; branches históricas exigem comprovação pelos mecanismos existentes. Netlify informa limite de builds excedido."},
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1655; https://github.com/EAKerber/MobiliPresenter2D/pull/1637",
           "detail": "A #1655 integrou em main em 43473f76494d10b9f27dc2189858aaf9cedd6229 e substituiu #1637, encerrada sem merge. O preview exato ficou ready; o deploy produtivo permanece pendente de autorizacao especifica para acionamento manual."
