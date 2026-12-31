@@ -998,6 +998,12 @@
           "sha": "3d75837cb94acbde7936ec205ecac00d28b87ce8",
           "detail": "Exact preview source 3124b61176691de4370117704a160496cf024da1 and deploy 6b359fc5b14bb76c3fe003b0 verified authenticated V5 Admin ON → version 2, Viewer price and Configurator loading, then OFF → version 3 with reload and no Viewer price. Synthetic deploy store only. Email, delegated roles and production remain unverified."
         }
+      ,
+        {
+          "source": "docs/architecture/ci/md-006-authenticated-fixture-strategy-2026-12-02.md; immutable PR #1658 deploy HTTP readback",
+          "sha": "a570858c80b8fe5fc503a7267b26509c6c51f2cc",
+          "detail": "After OFF restoration, the exact deploy returned unpriced no-store public DTOs, 406/400/405 for unsupported version/query/POST and 401 for anonymous admin and Buyer. The moving PR alias no longer contained the fixture marker. Email remains unverified."
+        }
       ],
       "nextAction": "Validate hosted Identity and authorized email delivery; reconcile remaining protected consumers. The disposable database gate covers concurrent HTTP redemption, and the current database SQL proof rolls back synthetic writes."
     },
@@ -5224,6 +5230,12 @@
           "detail": "Selective main promotion of the shared brand loading guard and theme tests passed exact-head gates. Production deploy 6b23786eeebaaea92d57a104 published main at 6914cc6; the public ui-theme.js blob matches 07853c8. The original authenticated screenshot was not reproduced. Slot-specific geometry remains independent."
         },
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52534517651; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52532399695", "sha": "0e7d45e72baac24d0869b007ecd2dd1ce49fcfad", "detail": "Production deploy 6b3323853d72d3a8ffedf6c7 was READY. Public HTTP readback matched main bytes for the theme script, stylesheet and four approved logo assets. Main and development browser gates verified themed images including the Configurator header. The original authenticated screenshot and general visual approval remain unverified. The static contract now checks light/dark pairs and intrinsic dimensions."}
+      ,
+        {
+          "source": "architecture/fragments/primary-header.fragment.html; tests/ui-theme-contract.cjs",
+          "sha": "72a79dab3d26b82b44675429d7e90096b1e9656c",
+          "detail": "The shared public header now uses the same reviewed high-resolution light/dark logo pair as main. Generated Home, About and How-it-works pages were synchronized; the existing theme contract asserts the public asset choice. No new visual approval is inferred."
+        }
       ],
       "nextAction": "Shared brand assets and theme behavior are integrated and technically verified. Preserve slot-specific geometry. Original authenticated visual approval remains partial."
     },
