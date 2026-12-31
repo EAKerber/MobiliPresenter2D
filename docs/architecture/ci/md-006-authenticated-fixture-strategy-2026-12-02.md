@@ -71,3 +71,10 @@ MD-006 stays **partial** until the remaining protected journeys are reconciled a
 The referenced commercial review (conversation 6b2691bb-c208-83b5-9224-749db044c4cf) reports four local tests against sources pinned at Product main b372dedf538ee98c6370e5ca945134fdcd17d61e. Its isolated adapter demonstrates campaign-specific prices, effective dates and immutable issued contracts. It does not establish a published production V5 fixture or seller-to-negotiation authorization.
 
 For v0.9, retain the existing Buyer projection and authorization contracts. The Buyer endpoint regression now injects synthetic internal cost and margin fields into an administrative object and checks that they do not cross the DTO boundary. This does not prove seller isolation or implement campaign pricing. Commercial campaign schema and seller-specific authorization remain separate backlog work, pending authorized fixtures and the actual commercial boundary. No isolated adapter is promoted by this clarification.
+
+
+## Scoped reuse of PR #1383 evidence
+
+The hosted proof belongs to source 22664a214b70e3792016137572eb52e2f1f1f517 and deploy 6b3034300f75ef4d1da4a3d6. Compared directly with development 43bc61a0f1ba861e466a0e6b12ac88705cf1f650, the configuration, Buyer and public-module handlers, Identity policy, HTTP helpers, V5 validation/save/projection and data sources are byte-identical. The changed server files are the grant handler and Gmail adapter. Admin, Viewer and Configurator UI changed, and the build now copies the scene signature asset. The historical proof remains applicable to the unchanged server contracts only. It does not prove the current UI or current grant/email provider behavior.
+
+The existing grant lifecycle regression now checks rollback ownership and unconfirmed rollback without sending an invitation. It uses synthetic dependencies and passed locally. Real email delivery and current hosted UI remain separate validation boundaries.

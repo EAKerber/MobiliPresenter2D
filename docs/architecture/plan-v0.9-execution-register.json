@@ -987,7 +987,12 @@
           "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs; tests/ci/access-surface-boundaries.test.mjs",
           "sha": "8c905993deb39ba4387169e4be26649ac0f09c9c",
           "detail": "Notifica\u00e7\u00f5es repetidas da mesma identidade preservam a\u00e7\u00f5es em curso. Mudan\u00e7as de conta ou papel invalidam formul\u00e1rio e respostas anteriores. Testes sint\u00e9ticos de sess\u00e3o passaram."
-        }],
+        },
+      {
+        "source": "tests/access-buyer-grant-lifecycle.test.mjs; netlify/functions/access-grants.mjs; Product PR #1383 hosted evidence",
+        "sha": "43bc61a0f1ba861e466a0e6b12ac88705cf1f650",
+        "detail": "The exact #1383 hosted source 22664a214b70e3792016137572eb52e2f1f1f517 and development 43bc61a0f1ba861e466a0e6b12ac88705cf1f650 have identical configuration, Buyer, public projection, Identity policy and V5 server dependencies. Admin, Viewer and app UI changed, so their current behavior is covered separately by local tests. Grant and Gmail code changed and hosted email delivery remains unproven. The existing #1383 preview proves only its own hosted UI and synthetic store; no production or new provider proof is claimed."
+      }],
       "nextAction": "Validate hosted Identity and authorized email delivery; reconcile remaining protected consumers. The disposable database gate covers concurrent HTTP redemption, and the current database SQL proof rolls back synthetic writes."
     },
     {
@@ -2032,7 +2037,12 @@
         },
         {"source":".github/workflows/development-cp-public-dto-parity.yml; tests/ci/cp-public-dto-parity.test.cjs","sha":"a4f328646e3cf27a7de69073158d653507d6cdac","detail":"Development CP-PUBLIC parity now watches its executed test files and local runtime inputs, including the browser fixture and page compiler. The existing parity suite checks command and recursive local import reachability. Local contract tests passed; exact-head hosted execution remains separate."},
         {"source":".github/workflows/development-cp-public-dto-parity.yml; tests/ci/cp-public-dto-parity.test.cjs","sha":"bc0bc044edb360b5f641fce2ef6726b7a51eb790","detail":"The development parity gate also watches DOM authority sources read directly by the existing tests, including the Configurator controller and Viewer presentation consumers. The parity regression checks these repository-relative references in addition to imports. Hosted exact-head execution remains separate."}
-      , {"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml","sha":"e0b52b79e6f12a6dfa4e5c6396ec6f41daab1e6e","detail":"CSS painted uncertainty inputs now select the existing flow gate and its executable classification test. The local selector regression verifies the PR/push filters and command; 90 tests passed, 2 historical-pin checks skipped. Hosted exact-head validation remains separate."}, {"source":"tests/buyer-v5-browser.cjs; app/config/index.html; app/core/scene-state-signature.js","sha":"528a7835ec8846adb507f75cf24bbac2dbf204c4","detail":"O navegador local valida a inicialização com o nome legado fingerprint.js bloqueado e mantém a falha fechada quando a assinatura da cena está ausente. O teste de navegador V3/V5 e os 74 testes de seleção passaram localmente. O bloqueio foi observado no Opera; a correção ainda requer validação no navegador afetado e integração nos destinos."}],
+      , {"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml","sha":"e0b52b79e6f12a6dfa4e5c6396ec6f41daab1e6e","detail":"CSS painted uncertainty inputs now select the existing flow gate and its executable classification test. The local selector regression verifies the PR/push filters and command; 90 tests passed, 2 historical-pin checks skipped. Hosted exact-head validation remains separate."}, {"source":"tests/buyer-v5-browser.cjs; app/config/index.html; app/core/scene-state-signature.js","sha":"528a7835ec8846adb507f75cf24bbac2dbf204c4","detail":"O navegador local valida a inicialização com o nome legado fingerprint.js bloqueado e mantém a falha fechada quando a assinatura da cena está ausente. O teste de navegador V3/V5 e os 74 testes de seleção passaram localmente. O bloqueio foi observado no Opera; a correção ainda requer validação no navegador afetado e integração nos destinos."},
+      {
+        "source": "tests/access-buyer-grant-lifecycle.test.mjs; netlify/functions/access-grants.mjs; Product PR #1383 hosted evidence",
+        "sha": "43bc61a0f1ba861e466a0e6b12ac88705cf1f650",
+        "detail": "The existing grant lifecycle test now checks that an unconfirmed insert revokes only the request's own confirmed grant ID, never a different ID, and never sends email when rollback fails or is unconfirmed. Seven local tests passed. Provider delivery remains outside this synthetic assertion."
+      }],
       "nextAction": "Preservar os vínculos entre contrato, consumidor e assertion, incluindo acesso protegido e retenção visual. Revisar apenas lacunas críticas restantes."
     },
     {
