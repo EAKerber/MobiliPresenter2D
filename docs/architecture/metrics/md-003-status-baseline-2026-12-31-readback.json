@@ -2,9 +2,9 @@
   "schema": "PlanV09MetricReadback/1",
   "capturedAt": "2026-12-31",
   "source": {
-    "commit": "2072625588dfd6e2ac034a8687984b48d1282d51",
+    "commit": "0deedba909dcff5cbe2854978ba489d7adf649e7",
     "path": "docs/architecture/plan-v0.9-execution-register.json",
-    "blob": "595a7b787a9aaace8841ef2ae363a6e2ee21d953"
+    "blob": "16120fec49befe8f27c6ac46dce018731a47f302"
   },
   "rules": {
     "unit": "Registered objective per dimension; not effort or atomic contract coverage.",
@@ -16,61 +16,60 @@
   "dimensions": {
     "reconciliation": {
       "counts": {
-        "done": 122,
-        "partial": 3
+        "done": 124,
+        "partial": 1
       },
       "applicable": 125,
-      "confirmedPct": 97.6,
+      "confirmedPct": 99.2,
       "possibleUpperPct": 100.0
     },
     "local": {
       "counts": {
-        "done": 119,
+        "done": 121,
         "not_applicable": 3,
-        "partial": 2,
         "unknown": 1
       },
       "applicable": 122,
-      "confirmedPct": 97.54,
+      "confirmedPct": 99.18,
       "possibleUpperPct": 100.0
     },
     "development": {
       "counts": {
-        "done": 116,
+        "done": 118,
         "not_applicable": 6,
-        "partial": 3
+        "partial": 1
       },
       "applicable": 119,
-      "confirmedPct": 97.48,
+      "confirmedPct": 99.16,
       "possibleUpperPct": 100.0
     },
     "main": {
       "counts": {
-        "done": 107,
+        "done": 109,
         "not_applicable": 14,
-        "partial": 3,
+        "partial": 1,
         "unknown": 1
       },
       "applicable": 111,
-      "confirmedPct": 96.4,
+      "confirmedPct": 98.2,
       "possibleUpperPct": 100.0
     },
     "technicalValidation": {
       "counts": {
-        "done": 118,
+        "done": 120,
         "not_applicable": 4,
-        "partial": 3
+        "partial": 1
       },
       "applicable": 121,
-      "confirmedPct": 97.52,
+      "confirmedPct": 99.17,
       "possibleUpperPct": 100.0
     },
     "approvalPublication": {
       "counts": {
         "done": 32,
         "not_applicable": 88,
-        "partial": 2,
-        "unknown": 3
+        "partial": 4,
+        "unknown": 1
       },
       "applicable": 37,
       "confirmedPct": 86.49,
