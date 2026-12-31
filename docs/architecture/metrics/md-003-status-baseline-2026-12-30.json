@@ -602,7 +602,8 @@
         "criticality": 2,
         "assertions": [
           "nav-routes-controller-theme-state",
-          "menu-keyboard-pointer-and-focus"
+          "menu-keyboard-pointer-and-focus",
+          "public-header-fit-and-how-hero-visibility"
         ]
       }
     ],
@@ -610,6 +611,52 @@
       "pairs": 2,
       "effort": 4,
       "criticality": 4
+    }
+  },
+  "publicInteractionCalibration": {
+    "scope": "Remaining explicit public runtime consumers in the pinned navigation crosswalk. Viewer header, Landing carousel and public video are separate from the public header and browser accessibility. Shared implementation is non-additive; scores reuse the existing public runtime rubric, not observed effort.",
+    "source": {
+      "commit": "b0a4acf75459f722b92fa682498548f60c8e307c",
+      "path": "tools/ci/tst-004-public-navigation-crosswalk.json",
+      "blob": "a791897dc6b77ae64d3bfe8db4ca45fee770c89c"
+    },
+    "rules": {
+      "effort": "2 = public runtime interaction, same planning rubric as public navigation.",
+      "criticality": "2 = public interaction and accessibility, without private authority or persistence."
+    },
+    "rows": [
+      {
+        "contract": "NAV-005",
+        "consumer": "viewer-first-level-header",
+        "effort": 2,
+        "criticality": 2,
+        "assertions": [
+          "viewer-shared-first-level-header"
+        ]
+      },
+      {
+        "contract": "CMP-003",
+        "consumer": "landing-carousel",
+        "effort": 2,
+        "criticality": 2,
+        "assertions": [
+          "development-carousel-and-theme-state"
+        ]
+      },
+      {
+        "contract": "TST-021",
+        "consumer": "public-video-fullscreen",
+        "effort": 2,
+        "criticality": 2,
+        "assertions": [
+          "development-public-video-fullscreen"
+        ]
+      }
+    ],
+    "totals": {
+      "pairs": 3,
+      "effort": 6,
+      "criticality": 6
     }
   }
 }
