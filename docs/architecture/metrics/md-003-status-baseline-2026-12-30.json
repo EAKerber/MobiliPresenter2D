@@ -273,11 +273,11 @@
   "boundedNonArcCalibration": {
     "scope": "Bounded non-ARC calibration of protected access and Admin V5 save. Distinct plan-contract/consumer pairs; shared implementation across contracts is non-additive. No completion or elapsed time is inferred.",
     "source": {
-      "commit": "7364117e44ce2fa4124f736dcf9c87b68cfe0307",
+      "commit": "e056c1a8120bad16f6c5bc12fd9ac5ca93de7c81",
       "blobs": {
         "tools/ci/tst-002-access-boundary-crosswalk.json": "c03938a96de1a54cc6094e2db1e9d661bb939ca4",
         "tools/ci/tst-002-buyer-boundary-crosswalk.json": "0d2bbf367aecbf7dac88497d8c437cbddf54bac2",
-        "tools/ci/tst-002-v5-save-crosswalk.json": "3dcaa37fdb3cd981aa0a748f67488e35dda87c3c"
+        "tools/ci/tst-002-v5-save-crosswalk.json": "e9ed5a4a8c87070ac4c83f8d9a2302cadcf52f36"
       }
     },
     "rules": {
