@@ -2079,7 +2079,22 @@
         "source": "tests/access-buyer-grant-lifecycle.test.mjs; netlify/functions/access-grants.mjs; Product PR #1383 hosted evidence",
         "sha": "43bc61a0f1ba861e466a0e6b12ac88705cf1f650",
         "detail": "The existing grant lifecycle test now checks that an unconfirmed insert revokes only the request's own confirmed grant ID, never a different ID, and never sends email when rollback fails or is unconfirmed. Seven local tests passed. Provider delivery remains outside this synthetic assertion."
-      }],
+      },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53025008116",
+          "sha": "74be1d8ae44fc3b3e20c4ecb178df4c10b0a811a",
+          "detail": "#1679 integrada em development (49e9dce852366a5ae4de569b35f22d2f2918b7ea). O gate Viewer no head 74be1d8a validou rolagem móvel, contador e aria-current; o snapshot de operações passou em 53025567562. Fixture local."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53028451633",
+          "sha": "036a9680cb880cfde1cf63bf8c613386b957094f",
+          "detail": "#1680 integrada em development (87314e36f123919c990029f5e0b34ab8901cc4b3). No head 036a9680, o browser Home validou foco no carregamento, player e recuperação; o Admin validou foco após remoção de regra (53028451701). Testes automatizados locais."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53029742825",
+          "sha": "c426d7966cfccea3251d9db6ba5049143a689a93",
+          "detail": "#1681 integrada em main. Mobile browser no SHA exato validou Home; Admin hierarchy 53029742813 e Viewer 53029742965 passaram na main. Merge com skip netlify, sem prova de publicação ou revisão assistiva humana."
+        }],
       "nextAction": "Preservar os vínculos entre contrato, consumidor e assertion, incluindo acesso protegido e retenção visual. Revisar apenas lacunas críticas restantes."
     },
     {
@@ -2506,7 +2521,22 @@
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; tests/ui-theme-browser.cjs; .github/workflows/mobile-browser.yml",
           "detail": "Os dois logos de alta resolução usados pelos cabeçalhos passam a selecionar o gate de navegador dos temas. O contrato existente verifica o mapeamento e a execução em PR e push; 72 testes do seletor passaram localmente com os pins históricos disponíveis. O escopo não encerra a cobertura global de workflows."
         }
-      , {"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml","sha":"e0b52b79e6f12a6dfa4e5c6396ec6f41daab1e6e","detail":"CSS painted uncertainty inputs now select the existing flow gate and its executable classification test. The local selector regression verifies the PR/push filters and command; 90 tests passed, 2 historical-pin checks skipped. Hosted exact-head validation remains separate."}, {"source":"tools/ci/tst-004-public-navigation-crosswalk.json; tools/ci/tst-004-mask-assertion-crosswalk.json; tests/ci/nav005-trigger-contract.test.cjs; tests/ci/test-impact-selector.test.mjs; .github/workflows/development-test-impact-plan.yml","sha":"349cdef04354c2a0b84fd3262c378073a98eb428","detail":"Crosswalk changes now trigger existing static verification on development PR and push. The same workflow runs the navigation contract on both routes without starting browser suites for metadata-only changes. Local combined run: 117 passed, one historical source-pin check skipped; global TST-004 and hosted validation remain partial."}, {"source":"tests/buyer-v5-browser.cjs; app/config/index.html; app/core/scene-state-signature.js","sha":"528a7835ec8846adb507f75cf24bbac2dbf204c4","detail":"O navegador local valida a inicialização com o nome legado fingerprint.js bloqueado e mantém a falha fechada quando a assinatura da cena está ausente. O teste de navegador V3/V5 e os 74 testes de seleção passaram localmente. O bloqueio foi observado no Opera; a correção ainda requer validação no navegador afetado e integração nos destinos."}],
+      , {"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml","sha":"e0b52b79e6f12a6dfa4e5c6396ec6f41daab1e6e","detail":"CSS painted uncertainty inputs now select the existing flow gate and its executable classification test. The local selector regression verifies the PR/push filters and command; 90 tests passed, 2 historical-pin checks skipped. Hosted exact-head validation remains separate."}, {"source":"tools/ci/tst-004-public-navigation-crosswalk.json; tools/ci/tst-004-mask-assertion-crosswalk.json; tests/ci/nav005-trigger-contract.test.cjs; tests/ci/test-impact-selector.test.mjs; .github/workflows/development-test-impact-plan.yml","sha":"349cdef04354c2a0b84fd3262c378073a98eb428","detail":"Crosswalk changes now trigger existing static verification on development PR and push. The same workflow runs the navigation contract on both routes without starting browser suites for metadata-only changes. Local combined run: 117 passed, one historical source-pin check skipped; global TST-004 and hosted validation remain partial."}, {"source":"tests/buyer-v5-browser.cjs; app/config/index.html; app/core/scene-state-signature.js","sha":"528a7835ec8846adb507f75cf24bbac2dbf204c4","detail":"O navegador local valida a inicialização com o nome legado fingerprint.js bloqueado e mantém a falha fechada quando a assinatura da cena está ausente. O teste de navegador V3/V5 e os 74 testes de seleção passaram localmente. O bloqueio foi observado no Opera; a correção ainda requer validação no navegador afetado e integração nos destinos."},
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53025008116",
+          "sha": "74be1d8ae44fc3b3e20c4ecb178df4c10b0a811a",
+          "detail": "#1679 integrada em development (49e9dce852366a5ae4de569b35f22d2f2918b7ea). O gate Viewer no head 74be1d8a validou rolagem móvel, contador e aria-current; o snapshot de operações passou em 53025567562. Fixture local."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53028451633",
+          "sha": "036a9680cb880cfde1cf63bf8c613386b957094f",
+          "detail": "#1680 integrada em development (87314e36f123919c990029f5e0b34ab8901cc4b3). No head 036a9680, o browser Home validou foco no carregamento, player e recuperação; o Admin validou foco após remoção de regra (53028451701). Testes automatizados locais."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53029742825",
+          "sha": "c426d7966cfccea3251d9db6ba5049143a689a93",
+          "detail": "#1681 integrada em main. Mobile browser no SHA exato validou Home; Admin hierarchy 53029742813 e Viewer 53029742965 passaram na main. Merge com skip netlify, sem prova de publicação ou revisão assistiva humana."
+        }],
       "nextAction": "Preservar os gates e revisar os contratos divergentes de main por execução e consumidor. Manter provas hospedadas, de zoom/fonte locais e autenticação separadas."
     },
     {
@@ -4414,7 +4444,17 @@
           {
             "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; app/admin.html; tests/ci/admin-static-copy.test.cjs",
             "detail": "Local Chromium reproduced and verified keyboard focus loss after removing an enabled material. Focus now moves to the adjacent surviving material name, or the add action if none remain. The draft is not published. Human assistive review and hosted publication remain separate. Admin catalog and bundle cache revisions are aligned so the removal explanations remain available with a previously cached page."
-          }
+          },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53028451633",
+          "sha": "036a9680cb880cfde1cf63bf8c613386b957094f",
+          "detail": "#1680 integrada em development (87314e36f123919c990029f5e0b34ab8901cc4b3). No head 036a9680, o browser Home validou foco no carregamento, player e recuperação; o Admin validou foco após remoção de regra (53028451701). Testes automatizados locais."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53029742825",
+          "sha": "c426d7966cfccea3251d9db6ba5049143a689a93",
+          "detail": "#1681 integrada em main. Mobile browser no SHA exato validou Home; Admin hierarchy 53029742813 e Viewer 53029742965 passaram na main. Merge com skip netlify, sem prova de publicação ou revisão assistiva humana."
+        }
         ],
       "nextAction": "Preservar os nomes acessíveis integrados em main pela #1490. Revisar os demais estados por contexto e validar o comportamento assistivo humano."
     },
@@ -6376,7 +6416,22 @@
           {
             "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; app/admin.html; tests/ci/admin-static-copy.test.cjs",
             "detail": "Local Chromium reproduced and verified keyboard focus loss after removing an enabled material. Focus now moves to the adjacent surviving material name, or the add action if none remain. The draft is not published. Human assistive review and hosted publication remain separate. Admin catalog and bundle cache revisions are aligned so the removal explanations remain available with a previously cached page."
-          }
+          },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53025008116",
+          "sha": "74be1d8ae44fc3b3e20c4ecb178df4c10b0a811a",
+          "detail": "#1679 integrada em development (49e9dce852366a5ae4de569b35f22d2f2918b7ea). O gate Viewer no head 74be1d8a validou rolagem móvel, contador e aria-current; o snapshot de operações passou em 53025567562. Fixture local."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53028451633",
+          "sha": "036a9680cb880cfde1cf63bf8c613386b957094f",
+          "detail": "#1680 integrada em development (87314e36f123919c990029f5e0b34ab8901cc4b3). No head 036a9680, o browser Home validou foco no carregamento, player e recuperação; o Admin validou foco após remoção de regra (53028451701). Testes automatizados locais."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53029742825",
+          "sha": "c426d7966cfccea3251d9db6ba5049143a689a93",
+          "detail": "#1681 integrada em main. Mobile browser no SHA exato validou Home; Admin hierarchy 53029742813 e Viewer 53029742965 passaram na main. Merge com skip netlify, sem prova de publicação ou revisão assistiva humana."
+        }
         ],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },

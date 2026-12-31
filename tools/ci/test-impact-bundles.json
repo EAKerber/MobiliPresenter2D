@@ -500,6 +500,138 @@
         "owner": "app/core/ui-copy.js",
         "workflow": ".github/workflows/arc13-inventory-integrity.yml",
         "command": "node --test tools/arc13/ui-copy-contract.test.mjs tests/ci/access-confirmation-copy.test.mjs tests/ci/access-static-copy.test.mjs tests/configurator-copy-contract.test.cjs tests/arc13-residual-consumers.test.cjs tests/configurator-static-copy.test.cjs"
+      },
+      {
+        "id": "HOME.VIDEO.FOCUS.LOADING",
+        "bundle": "public-video-player",
+        "source": "tests/home-hero-phone-geometry-browser.cjs",
+        "anchor": "keyboard playback keeps focus on the poster while loading",
+        "contract": [
+          "shared public video fullscreen behavior",
+          "ARC-03C generated page script order"
+        ],
+        "consumer": [
+          "home hero phone player",
+          "how-it-works video embed"
+        ],
+        "risk": "Keyboard focus remains on the poster while the player loads",
+        "state": "Keyboard activation with pending player",
+        "fixture": "Local synthetic browser fixture",
+        "evidence": "E3",
+        "negative": false,
+        "owner": "app/landing/landing.js",
+        "workflow": ".github/workflows/mobile-browser.yml",
+        "command": "node tests/home-hero-phone-geometry-browser.cjs /tmp/mobile-browser-review"
+      },
+      {
+        "id": "HOME.VIDEO.FOCUS.PLAYING",
+        "bundle": "public-video-player",
+        "source": "tests/home-hero-phone-geometry-browser.cjs",
+        "anchor": "playback transfers keyboard focus to the visible player",
+        "contract": [
+          "shared public video fullscreen behavior",
+          "ARC-03C generated page script order"
+        ],
+        "consumer": [
+          "home hero phone player",
+          "how-it-works video embed"
+        ],
+        "risk": "Keyboard focus remains on a hidden poster after playback starts",
+        "state": "Playback starts after keyboard activation",
+        "fixture": "Local synthetic browser fixture",
+        "evidence": "E3",
+        "negative": true,
+        "owner": "app/landing/landing.js",
+        "workflow": ".github/workflows/mobile-browser.yml",
+        "command": "node tests/home-hero-phone-geometry-browser.cjs /tmp/mobile-browser-review"
+      },
+      {
+        "id": "HOME.VIDEO.FOCUS.RETRY",
+        "bundle": "public-video-player",
+        "source": "tests/home-hero-phone-geometry-browser.cjs",
+        "anchor": "a failed player returns keyboard focus to the retry control",
+        "contract": [
+          "shared public video fullscreen behavior",
+          "ARC-03C generated page script order"
+        ],
+        "consumer": [
+          "home hero phone player",
+          "how-it-works video embed"
+        ],
+        "risk": "Failed playback loses the keyboard retry target",
+        "state": "Player failure after keyboard activation",
+        "fixture": "Local synthetic browser fixture",
+        "evidence": "E3",
+        "negative": true,
+        "owner": "app/landing/landing.js",
+        "workflow": ".github/workflows/mobile-browser.yml",
+        "command": "node tests/home-hero-phone-geometry-browser.cjs /tmp/mobile-browser-review"
+      },
+      {
+        "id": "HOME.VIDEO.FOCUS.PRESERVE",
+        "bundle": "public-video-player",
+        "source": "tests/home-hero-phone-geometry-browser.cjs",
+        "anchor": "playback failure does not steal focus after the user moves elsewhere",
+        "contract": [
+          "shared public video fullscreen behavior",
+          "ARC-03C generated page script order"
+        ],
+        "consumer": [
+          "home hero phone player",
+          "how-it-works video embed"
+        ],
+        "risk": "A late player failure steals focus from another control",
+        "state": "Focus moved during playback",
+        "fixture": "Local synthetic browser fixture",
+        "evidence": "E3",
+        "negative": true,
+        "owner": "app/landing/landing.js",
+        "workflow": ".github/workflows/mobile-browser.yml",
+        "command": "node tests/home-hero-phone-geometry-browser.cjs /tmp/mobile-browser-review"
+      },
+      {
+        "id": "ADMIN.RULE.FOCUS.DEPENDENCY",
+        "bundle": "admin-hierarchy-editing",
+        "source": "tests/admin-v5-save-browser.cjs",
+        "anchor": "removing a dependency restores focus to the neighboring rule",
+        "contract": [
+          "TST-002 Admin hierarchy edit/save/readback",
+          "DOM-001 hierarchy authority slice"
+        ],
+        "consumer": [
+          "Admin hierarchy editor",
+          "V5 administration save and reload"
+        ],
+        "risk": "Removing a dependency leaves keyboard focus on the document",
+        "state": "Dependency removed with Enter",
+        "fixture": "Local synthetic browser fixture",
+        "evidence": "E3",
+        "negative": true,
+        "owner": "app/admin/admin.js",
+        "workflow": ".github/workflows/admin-hierarchy-browser.yml",
+        "command": "node tests/admin-v5-save-browser.cjs"
+      },
+      {
+        "id": "ADMIN.RULE.FOCUS.EVENT",
+        "bundle": "admin-hierarchy-editing",
+        "source": "tests/admin-v5-save-browser.cjs",
+        "anchor": "removing an event restores focus to the neighboring rule",
+        "contract": [
+          "TST-002 Admin hierarchy edit/save/readback",
+          "DOM-001 hierarchy authority slice"
+        ],
+        "consumer": [
+          "Admin hierarchy editor",
+          "V5 administration save and reload"
+        ],
+        "risk": "Removing an event leaves keyboard focus on the document",
+        "state": "Event removed with Enter",
+        "fixture": "Local synthetic browser fixture",
+        "evidence": "E3",
+        "negative": true,
+        "owner": "app/admin/admin.js",
+        "workflow": ".github/workflows/admin-hierarchy-browser.yml",
+        "command": "node tests/admin-v5-save-browser.cjs"
       }
     ]
   },

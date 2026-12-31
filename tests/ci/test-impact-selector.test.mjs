@@ -1716,3 +1716,22 @@ test('TST-004 current scene signature reaches the V5 and keyboard browser gates'
       workflowName + ' executable browser check');
   }
 });
+
+
+test('TST-004 Home and Admin focus assertions retain their existing browser routes', () => {
+  const expected = [
+    ['HOME.VIDEO.FOCUS.LOADING', 'public-video-player', 'tests/home-hero-phone-geometry-browser.cjs'],
+    ['HOME.VIDEO.FOCUS.PLAYING', 'public-video-player', 'tests/home-hero-phone-geometry-browser.cjs'],
+    ['HOME.VIDEO.FOCUS.RETRY', 'public-video-player', 'tests/home-hero-phone-geometry-browser.cjs'],
+    ['HOME.VIDEO.FOCUS.PRESERVE', 'public-video-player', 'tests/home-hero-phone-geometry-browser.cjs'],
+    ['ADMIN.RULE.FOCUS.DEPENDENCY', 'admin-hierarchy-editing', 'tests/admin-v5-save-browser.cjs'],
+    ['ADMIN.RULE.FOCUS.EVENT', 'admin-hierarchy-editing', 'tests/admin-v5-save-browser.cjs']
+  ];
+  for (const [id, bundle, source] of expected) {
+    const row = map.assertionCoverage.rows.find(entry => entry.id === id);
+    assert(row, id);
+    assert.equal(row.bundle, bundle, id);
+    assert.equal(row.source, source, id);
+    assert.equal(row.evidence, 'E3', id);
+  }
+});
