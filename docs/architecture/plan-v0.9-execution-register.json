@@ -5245,8 +5245,9 @@
           "source": "https://app.netlify.com/projects/mobilipresenter2d ; tests/ui-theme-browser.cjs ; tests/ui-theme-contract.cjs",
           "sha": "b01050d71594f9b5eb10b0470c9966f113d8c3b4",
           "detail": "Scoped brand publication verified on ready Netlify deploy 6b358f571ef3feaa4dbd177c. Public HTTP matched both 1548x553 assets, theme script, Home, About, How-it-works, Viewer and Admin HTML against main. Configurator remains authenticated; its static logo contract matches main and the existing local browser gate checks both palettes. The browser gate now also checks intrinsic dimensions and undistorted rendering across eight shells and two viewports. No new subjective visual approval is inferred; prior approved assets and distinct slot geometry are preserved."
-        }
-      ],
+        },
+          {"source":"tests/ui-theme-browser.cjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","sha":"5284bc341c4de6cd48f725f0144812de69d3962d","detail":"The existing browser gate now checks canonical light/dark logo paths independently of each page's attributes. Local Chromium passed eight shells, two viewports and both themes. Swapped About declarations failed the intended assertion in a negative control. Runtime, approved assets and publication status are unchanged."}
+        ],
       "nextAction": "Preserve the approved shared light/dark assets and slot-specific geometry. Reopen on a change to the brand authority, theme mapping or consumer geometry."
     },
     {
