@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-31",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -894,10 +894,11 @@
       "reconciliation": "partial",
       "local": "unknown",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source": "tests/access-postgres-lifecycle.test.mjs; tests/buyer-v5-browser.cjs; PR #1664 / #1667", "sha": "cdfcf6af4d7c7863bee3d6d2681b40758f41f747", "detail": "Selective main integration includes disposable PostgreSQL session-to-Buyer handler proof with synthetic Identity and Blob boundaries. Hosted Identity and email delivery remain unverified. Preview #1664 was ready at its checked head; production was not deployed."},
         {
           "source": "tests/access-postgres-lifecycle.test.mjs; netlify/functions/buyer-configuration.mjs; tools/ci/tst-002-access-boundary-crosswalk.json",
           "detail": "An isolated PostgreSQL 16.15 run exercises the actual Buyer handler after grant redemption, logout and revocation. The valid session returns the bounded projection; invalid sessions are denied before synthetic Blob access. Identity and Blob are synthetic, and hosted email remains unverified."
@@ -1553,10 +1554,11 @@
       "reconciliation": "partial",
       "local": "partial",
       "development": "partial",
-      "main": "not_present",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source": "tests/access-postgres-lifecycle.test.mjs; tests/buyer-v5-browser.cjs; PR #1664 / #1667", "sha": "cdfcf6af4d7c7863bee3d6d2681b40758f41f747", "detail": "Main contains scoped PostgreSQL-to-Buyer consumer assertions and synthetic valid, logout and revoked cases. Local database and browser checks passed. Broader coverage and hosted identity remain open."},
         {
           "source": "tests/access-postgres-lifecycle.test.mjs; netlify/functions/buyer-configuration.mjs; tools/ci/tst-002-access-boundary-crosswalk.json",
           "detail": "An isolated PostgreSQL 16.15 run exercises the actual Buyer handler after grant redemption, logout and revocation. The valid session returns the bounded projection; invalid sessions are denied before synthetic Blob access. Identity and Blob are synthetic, and hosted email remains unverified."
@@ -2087,6 +2089,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source": "tests/buyer-v5-browser.cjs; tests/admin-hierarchy-browser.cjs; PR #1664 / #1667", "sha": "cdfcf6af4d7c7863bee3d6d2681b40758f41f747", "detail": "Grouped browser assertions passed on the exact PR preview and local browser. Main squash tree matches the reviewed head. Preview is separate from production and human assistive review remains open."},
         {
           "source": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52862599252",
           "detail": "Main 43473f7 ran the Admin V5 save/readback and Buyer parity flow successfully. The crosswalk distinguishes additional development assertions and hosted evidence; the signature-trigger change does not prove a complete main or hosted run."
@@ -4282,6 +4285,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source": "app/admin/admin.js; app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs; PR #1664 / #1667", "sha": "cdfcf6af4d7c7863bee3d6d2681b40758f41f747", "detail": "Main includes catalog-backed disabled reasons for protected material removal and the last associated material. Local Chromium verified both and no configuration write. Human assistive review remains pending."},
         {
           "source": "tests/buyer-v5-browser.cjs; app/app.js; https://github.com/EAKerber/MobiliPresenter2D/pull/1655",
           "detail": "A prova local cobre a descricao acessivel do servico controlado por evento e sua remocao ao restaurar a edicao. A promocao #1655 integrou o carregamento e os motivos dos controles em main; a revisao assistiva humana permanece separada."
@@ -5983,6 +5987,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; PR #1664 / #1667", "sha": "cdfcf6af4d7c7863bee3d6d2681b40758f41f747", "detail": "Main includes the two material-removal disabled-reason browser assertions. The reviewed preview passed and the main squash tree matches. Human assistive review remains pending."},
         {
           "source": "tests/buyer-v5-browser.cjs; https://github.com/EAKerber/MobiliPresenter2D/pull/1655",
           "detail": "Chromium e WebKit locais passaram os fluxos de carregamento e controle; a prova Admin para Buyer cobre a descricao do servico e sua retirada. #1655 integrou em main; a publicacao produtiva nao foi comprovada e a revisao assistiva humana continua pendente."
