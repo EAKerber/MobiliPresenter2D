@@ -391,9 +391,25 @@ test("viewer mounts the real shared scene renderer and keeps selection accessibl
   };
   fixture.document = document;
   try {
-    const adapter = factory.createRepositoryAdapter({ ...dependencies, inlineMasks: null });
+    const calls = { layers: [], hotspots: [] };
+    const shared = fixture.CasaModulesSceneComponent;
+    const sceneComponent = {
+      ...shared,
+      renderLayers(...args) { calls.layers.push(args); return shared.renderLayers(...args); },
+      renderHotspots(...args) { calls.hotspots.push(args); return shared.renderHotspots(...args); }
+    };
+    const sourceBefore = JSON.stringify(scene);
+    const adapter = factory.createRepositoryAdapter({ ...dependencies, inlineMasks: null, sceneComponent });
     const stage = new SceneFallbackTestElement("section");
     adapter.mount(stage);
+    assert(calls.layers.length && calls.hotspots.length, "viewer mounts through the shared renderer");
+    for (const args of calls.layers) {
+      assert.equal(args[5], undefined, "viewer does not supply Configurator layer preparation");
+    }
+    for (const args of calls.hotspots) {
+      assert.equal(args[4], undefined, "viewer does not supply Configurator hotspot filtering");
+    }
+    assert.equal(JSON.stringify(scene), sourceBefore, "viewer mounting leaves authored scene unchanged");
 
     const hotspots = stage.querySelector(".scene-hotspots");
     const frame = stage.querySelector(".selection-frame");

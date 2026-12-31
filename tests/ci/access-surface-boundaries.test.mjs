@@ -48,6 +48,7 @@ test("Buyer authorization gate watches the endpoint, DTO projection and route ma
   const push = workflow.slice(pushStart, pullStart);
   const pullRequest = workflow.slice(pullStart, dispatchStart);
   const testedSources = [
+    "package.json",
     "netlify/functions/buyer-configuration.mjs",
     "app/core/published-buyer-projection.js",
     "app/core/private-navigation.js",
