@@ -28,6 +28,7 @@ on:
       - 'tests/arc13-residual-consumers.test.cjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/ci/access-static-copy.test.mjs'
+      - 'tests/ci/access-confirmation-copy.test.mjs'
       - 'tests/ci/admin-static-copy.test.cjs'
       - 'tests/ci/public-gate-concurrency.test.cjs'
       - 'tests/technical-drawings-copy.test.cjs'
@@ -63,6 +64,7 @@ on:
       - 'tests/arc13-residual-consumers.test.cjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/ci/access-static-copy.test.mjs'
+      - 'tests/ci/access-confirmation-copy.test.mjs'
       - 'tests/ci/admin-static-copy.test.cjs'
       - 'tests/ci/public-gate-concurrency.test.cjs'
       - 'tests/technical-drawings-copy.test.cjs'
@@ -100,7 +102,7 @@ jobs:
           node --test tests/technical-drawings-copy.test.cjs
           node --test tests/public-image-fallback.test.mjs
           node --test tests/configurator-copy-contract.test.cjs
-          node --test tests/ci/access-static-copy.test.mjs
+          node --test tests/ci/access-static-copy.test.mjs tests/ci/access-confirmation-copy.test.mjs
       - name: Verify Admin static catalog bindings
         run: node --test tests/ci/admin-static-copy.test.cjs tests/ci/public-gate-concurrency.test.cjs
       - name: Confirm the generated report remains tracked
