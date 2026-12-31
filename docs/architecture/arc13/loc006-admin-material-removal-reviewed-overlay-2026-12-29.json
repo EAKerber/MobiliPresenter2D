@@ -1,0 +1,76 @@
+{
+  "schema": "ARC13ReviewedDispositionOverlay/1",
+  "purpose": "Bounded review of Admin material removal reasons",
+  "status": "bounded-reviewed",
+  "reviewedAt": "2026-12-29",
+  "sourceReview": "docs/architecture/arc13/loc006-admin-material-removal-review-2026-12-29.json",
+  "sourceReviewBlob": "a59d52ab91e439d02c9595e94d532568739d0436",
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "baselineBlob": "7f9f457e9f163ae223170fc035ce2426433b1bad",
+    "schemaVersion": 4,
+    "generator": "tools/arc13/scan-ui-inventory.py",
+    "validationPolicy": "Exact occurrence and source pin."
+  },
+  "pinnedSources": {
+    "app/admin/admin.js": {
+      "gitBlob": "f240e351ff951a4304d3e31d9608a6d759840006",
+      "sha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32"
+    }
+  },
+  "taxonomy": [
+    "ui-visible",
+    "v5-authorable-content",
+    "unknown",
+    "system-message"
+  ],
+  "expectedItemCount": 2,
+  "expectedCounts": {
+    "ui-visible": 1,
+    "v5-authorable-content": 0,
+    "unknown": 0,
+    "system-message": 1
+  },
+  "items": [
+    {
+      "id": "c73901011a714f87",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "line": 1140,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "lockedRemoval ? materialAvailabilityCopy.lockedRemovalReason : materialAvailabilityCopy.lastMaterialRemovalReason",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "The fixed catalog message explains the disabled removal action for protected or last-associated materials."
+      }
+    },
+    {
+      "id": "867d7f6a7477ccc9",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "line": 1141,
+        "column": 7,
+        "sink": "call:setAttribute",
+        "expression": "reason.id",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "The generated reason ID associates the disabled removal button with its visible explanation."
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "ARC13BoundedSourceReview/1",
+  "scope": "Protected material removal reasons",
+  "source": "app/admin/admin.js",
+  "sourceBlob": "f240e351ff951a4304d3e31d9608a6d759840006",
+  "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+  "review": "The disabled action explains either protected material or the requirement to retain one material. The reason ID links the action to its visible explanation.",
+  "limits": "Local browser checks cover disabled actions and their descriptions."
+}

@@ -1225,6 +1225,8 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     texturePreviewAlt: "Textura de {material}",
     validForSummary: "Válido para…",
     removeMaterial: "Remover material",
+    lockedRemovalReason: "Este material é protegido e não pode ser removido.",
+    lastMaterialRemovalReason: "Mantenha pelo menos um material em cada opção associada antes de remover este material.",
     validOptionsSuffix: "opções válidas",
     frontTarget: "Frentes",
     stoneTarget: "Pedra e rodapé",
@@ -1287,7 +1289,13 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   const materialTargets = solidMaterialCard.locator(".material-targets");
   await materialTargets.locator("summary").click();
   await assertVisibleLabelNamesCheckbox(materialTargets, "input[data-material-target]", "material assignment target");
-  assert.equal(await solidMaterialCard.locator("[data-remove-material]").textContent(), materialStateCopy.removeMaterial, "remove action comes from the catalog");
+  const lockedRemove = solidMaterialCard.locator("[data-remove-material]");
+  assert.equal(await lockedRemove.textContent(), materialStateCopy.removeMaterial, "remove action comes from the catalog");
+  assert.equal(await lockedRemove.isDisabled(), true, "protected material cannot be removed");
+  const lockedReason = await lockedRemove.getAttribute("aria-describedby");
+  assert.ok(lockedReason, "protected removal has a description");
+  assert.equal(await page.locator(`#${lockedReason}`).isVisible(), true);
+  assert.equal(await page.locator(`#${lockedReason}`).textContent(), materialStateCopy.lockedRemovalReason);
   assert.equal((await solidMaterialCard.locator('label:has([data-material-color])').textContent()).trim(), materialStateCopy.baseColor, "base color label comes from the catalog");
   assert.equal((await solidMaterialCard.locator('label:has([data-material-no-color])').textContent()).trim(), materialStateCopy.noColor, "no-color label comes from the catalog");
   const solidNoColorToggle = solidMaterialCard.locator('[data-material-no-color]');
@@ -1575,6 +1583,30 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(putCount, 1, "isolated handle persistence performs exactly one v3 write");
   assert.equal(lastPut.schemaVersion, "ConfiguratorAdministration2D 3.0", "isolated handle persistence preserves the v3 publication contract");
   assert.ok(lastPut.stages.find((stage) => stage.id === "finishes").items.includes("handles-all"), "isolated handle persistence adds the item to Acabamentos");
+
+  current = configuration.normalizeConfiguratorSettings(
+    configuration.createDefaultAdministration(defaults, catalog, priceBook, scene), catalog, priceBook, scene);
+  const fronts = current.materialGroups.find(group => group.id === "fronts-all");
+  fronts.materialIds = ["cocoa"];
+  current.materials.forEach(material => {
+    material.groupIds = current.materialGroups.filter(group => group.materialIds.includes(material.id)).map(group => group.id);
+  });
+  current.finishes = current.finishes.filter(finish => finish.id === "cocoa");
+  Object.assign(current.finishes[0], { enabled: true, scope: "global" });
+  current.initialState.finishId = "cocoa";
+  assert.deepEqual(configuration.validateConfiguratorSettings(current, catalog, priceBook, scene), [], "last material fixture is valid");
+  putCount = 0;
+  lastPut = null;
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator('[data-admin-tab="finishes"]').click();
+  const lastMaterialRemove = page.locator('[data-material-id="cocoa"] [data-remove-material]');
+  assert.equal(await lastMaterialRemove.isDisabled(), true, "the last associated material cannot be removed");
+  const lastMaterialReason = await lastMaterialRemove.getAttribute("aria-describedby");
+  assert.ok(lastMaterialReason, "last association removal has a description");
+  assert.equal(await page.locator(`#${lastMaterialReason}`).isVisible(), true);
+  assert.equal(await page.locator(`#${lastMaterialReason}`).textContent(), materialStateCopy.lastMaterialRemovalReason);
+  assert.equal(putCount, 0, "disabled removal explanations do not save configuration");
+  assert.deepEqual(fronts.materialIds, ["cocoa"], "the last association remains unchanged");
 
   if (process.env.M2D_ADMIN_CAPTURE_REVIEW === "1") {
     const review = createVisualReview(browser, reviewDir, true, "synthetic-admin-fixture");
