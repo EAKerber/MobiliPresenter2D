@@ -307,6 +307,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/viewer/scene-adapters.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+          "detail": "A montagem real do Viewer verifica o uso do renderizador compartilhado sem preparação ou filtragem exclusivas do Configurador e preserva a cena de origem. Os pins ativos da matriz foram atualizados. O recorte não comprova equivalência visual hospedada nem encerra MD-002."
+        },
         {"source":"app/tools/test-v5-normal-save.js; app/tools/test-v5-endpoint-safety.js; tools/ci/tst-002-v5-save-crosswalk.json","sha":"9eecdd98f84800476d7c6a9f49a881d037e8cfa0","detail":"Pins do recorte ARC-12 atualizados após substituir verificações textuais sem efeito pela matriz comportamental de autorização V5. Nenhuma mudança de runtime, autorização ou fechamento global."},
         {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","detail":"Development push now validates the assertion crosswalks with the existing selector suite, including shared-scene-only changes. The regression checks the three crosswalk paths and the push command; matrix pins refresh workflow provenance. No runtime or hosted behavior changes."},
         {
