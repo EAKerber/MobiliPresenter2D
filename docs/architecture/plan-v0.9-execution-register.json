@@ -3834,7 +3834,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "docs/architecture/tokens/tok-03-candidate-audit-2026-12-02.json",
@@ -3855,9 +3855,14 @@
           "source": "docs/architecture/tokens/tok-03-candidate-audit-2026-12-02.json; scripts/verify-vis002c-product-pin-v03.mjs; tests/ci/vis002-context-pin.test.mjs",
           "sha": "7a2e1f36a571248e0b68778acce10e38fe4d760b",
           "detail": "Select the existing VIS-002C v0.3 long-copy token across three public stylesheets and ten measured light contexts. Product main and development have identical pinned artifact and consumer CSS blobs; exact DS source and scoped declarations verified. DS PR #157 defines update and retirement checks without broadening authorization. No new runtime token or visual change. Current live deployment was not rechecked."
+        },
+        {
+          "source": "https://app.netlify.com/projects/mobilipresenter2d ; design-system/pins/vis-002/context-v0.3.0/PIN.json ; tests/ci/vis002-context-pin.test.mjs",
+          "sha": "b01050d71594f9b5eb10b0470c9966f113d8c3b4",
+          "detail": "Scoped TOK-03 closure. Netlify published deploy 6b358f571ef3feaa4dbd177c is ready at b01050d. The published token artifact and all three consumer stylesheets match main and development; public HTTP readback matched main for each. The existing pin records DS-authorized VIS-002 light-only role, ten contexts, production CSSOM verification and rollback. Selection reuses the authorized shared token without expanding scope or altering the dark theme."
         }
       ],
-      "nextAction": "Preserve the selected contextual role and its exact source, consumers and rollback. Reopen only when the approved role, contexts or cascade changes."
+      "nextAction": "Preserve the selected light-only role, ten exact contexts and rollback. Reopen only when the authorized role, consumers or cascade changes."
     },
     {
       "order": 42,

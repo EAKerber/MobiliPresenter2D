@@ -155,3 +155,19 @@ test("VIS-002C rejects widened scope and mismatched measured backgrounds", async
   wrongBackground.runtimeVerification.contexts[0].effectiveBackground = "rgb(0, 0, 0)";
   assert.throws(() => validateVis002cPinLifecycle(wrongBackground, options), /backgrounds do not match/);
 });
+
+test("TOK-03 scoped closure matches the authorized published pin",async()=>{
+  const [register,pin,mapping]=await Promise.all([
+    json("docs/architecture/plan-v0.9-execution-register.json"),
+    json(root+"PIN.json"),json(root+"contextual-mapping.json")]);
+  const entry=register.entries.find(x=>x.id==="TOK-03");
+  assert.equal(entry.approvalPublication,"done");
+  assert.equal(entry.main,"done");
+  assert.equal(entry.development,"done");
+  assert.equal(pin.runtimeAuthorization.status,"authorized");
+  assert.equal(pin.runtimeStatus,"PRODUCTION_VERIFIED");
+  assert.equal(pin.theme,"light");
+  assert.equal(mapping.contexts.length,10);
+  assert.ok(entry.evidence.some(e=>e.sha==="b01050d71594f9b5eb10b0470c9966f113d8c3b4" &&
+    e.detail.includes("6b358f571ef3feaa4dbd177c")),"published scoped readback receipt");
+});
