@@ -900,13 +900,23 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "unknown",
+      "reconciliation": "done",
+      "local": "done",
       "development": "partial",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "docs/architecture/ci/md-006-authenticated-fixture-strategy-2026-12-02.md; Product PR #1685; user confirmation",
+          "sha": "ed48d3b1327e387cf6139d1bac042ca01eebe2ea",
+          "detail": "The strategy maps authorized Admin and Configurator access confirmed by the user on the exact #1685 preview (deploy 6b36bd1efd9c43e9e0201acd), hosted synthetic V5 save/readback on #1658, anonymous denials, and local authorization contracts. #1685 was closed without merging. Real invitation delivery and hosted delegated sessions remain unverified and require separate authorization and isolated storage."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53018781446; tests/access-postgres-lifecycle.test.mjs",
+          "sha": "385d5f4899eecceefd9490795033185d5172ebb8",
+          "detail": "The disposable PostgreSQL job passed 1/1 with zero skips. The unchanged test and workflow cover concurrent redemption, session, private gate, Buyer, logout and revocation using a restricted role. Identity, email, Blob and Edge transport are synthetic. This validates the strategy without sending mail or modifying production."
+        },
         {"source": "tests/access-postgres-lifecycle.test.mjs; tests/buyer-v5-browser.cjs; PR #1664 / #1667", "sha": "cdfcf6af4d7c7863bee3d6d2681b40758f41f747", "detail": "Selective main integration includes disposable PostgreSQL session-to-Buyer handler proof with synthetic Identity and Blob boundaries. Hosted Identity and email delivery remain unverified. Preview #1664 was ready at its checked head; production was not deployed."},
         {
           "source": "tests/access-postgres-lifecycle.test.mjs; netlify/functions/buyer-configuration.mjs; tools/ci/tst-002-access-boundary-crosswalk.json",
@@ -1024,7 +1034,7 @@
           "detail": "O teste de ciclo isolado compõe o gate real do Configurador, a verificação HTTP interna e o armazenamento PostgreSQL sob o papel de execução. Inclui sessão válida, inválida, segredo ausente ou incorreto, saída e revogação. Identidade e transporte são sintéticos. A execução PostgreSQL depende do job access-postgres-lifecycle; a prova hospedada de Identity e email permanece pendente."
         }
       ],
-      "nextAction": "Validate hosted Identity and authorized email delivery; reconcile remaining protected consumers. The disposable database gate covers concurrent HTTP redemption, and the current database SQL proof rolls back synthetic writes."
+      "nextAction": "Maintain the documented strategy and recheck the protected journeys when their authorization, fixture or consumer changes. Real invitation delivery and hosted delegated sessions remain unverified until an isolated database and authorized test recipient are available. Keep TST-002 and production publication separate."
     },
     {
       "order": 10,
@@ -1572,6 +1582,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": ".github/workflows/development-access-dto-boundary.yml; tests/ci/access-surface-boundaries.test.mjs; package.json",
+          "detail": "O gate existente de acesso e PostgreSQL passa a observar alterações no manifesto em push e PR para main e development. A regressão de gatilhos verifica package.json nos dois eventos; o manifesto fornece pg e os SDKs usados pelos consumidores protegidos. A prova local verifica a alcançabilidade, sem nova execução PostgreSQL ou homologação global. TST-002 e TST-004 permanecem parciais."
+        },
         {"source":"app/tools/test-v5-normal-save.js; app/tools/test-v5-endpoint-safety.js; tools/ci/tst-002-v5-save-crosswalk.json","sha":"9eecdd98f84800476d7c6a9f49a881d037e8cfa0","detail":"V5 SAVE.AUTH agora aponta às asserções comportamentais do handler real. GET/PUT V3/V5 negados por identidade ausente, Staff, principal ausente e falha de Identity não abrem storage; as comparações textuais vacuamente verdadeiras foram removidas. Testes locais passam; prova hospedada permanece separada."},
         {"source": "tests/access-postgres-lifecycle.test.mjs; tests/buyer-v5-browser.cjs; PR #1664 / #1667", "sha": "cdfcf6af4d7c7863bee3d6d2681b40758f41f747", "detail": "Main contains scoped PostgreSQL-to-Buyer consumer assertions and synthetic valid, logout and revoked cases. Local database and browser checks passed. Broader coverage and hosted identity remain open."},
         {
@@ -2119,6 +2133,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": ".github/workflows/development-access-dto-boundary.yml; tests/ci/access-surface-boundaries.test.mjs; package.json",
+          "detail": "O gate existente de acesso e PostgreSQL passa a observar alterações no manifesto em push e PR para main e development. A regressão de gatilhos verifica package.json nos dois eventos; o manifesto fornece pg e os SDKs usados pelos consumidores protegidos. A prova local verifica a alcançabilidade, sem nova execução PostgreSQL ou homologação global. TST-002 e TST-004 permanecem parciais."
+        },
         {
           "source": "tests/user-review-accessibility-browser.cjs; tools/ci/tst-004-public-navigation-crosswalk.json; tests/ci/nav005-trigger-contract.test.cjs",
           "detail": "A regressão local exige a consulta Buyer antes do estado inválido. A mutação com runtime ausente passava antes e agora falha; o navegador sem mutação passou. O contrato permanece limitado ao fluxo de carregamento e não comprova publicação ou revisão assistiva completa."
