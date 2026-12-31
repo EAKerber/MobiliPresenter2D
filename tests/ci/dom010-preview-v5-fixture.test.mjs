@@ -63,10 +63,14 @@ test("only the exact approved preview branch, PR and site may seed", () => {
   });
 });
 
-test("an unassigned review cannot seed even with a matching branch", () => {
-  const pending = "codex/v09-hosted-v5-20270101";
-  assert.equal(previewTarget(env({ HEAD: pending, REVIEW_ID: "0" })), null);
-  assert.equal(previewTarget(env({ HEAD: pending, REVIEW_ID: reviewId })), null);
+test("V5 review is restricted to its exact new branch and review", () => {
+  const target = "codex/v09-hosted-v5-20270101";
+  assert.deepEqual(previewTarget(env({ HEAD: target, REVIEW_ID: "1658" })), {
+    branch: target, reviewId: "1658", siteId: "20c0dc08-2490-4418-8eec-b298c90cfcce"
+  });
+  assert.equal(previewTarget(env({ HEAD: target, REVIEW_ID: reviewId })), null);
+  assert.equal(previewTarget(env({ HEAD: target, REVIEW_ID: "1658", CONTEXT: "production" })), null);
+  assert.equal(previewTarget(env({ HEAD: branch, REVIEW_ID: "1658" })), null);
 });
 
 test("Netlify fixture plugin is scoped only to Deploy Preview", async () => {
