@@ -1,4 +1,5 @@
 {
+  "viewerScrollSourceRefresh": {"scope":"Viewer mobile scroll state and script cache revision. Reviewed occurrences retain identical expressions, sinks, owners and routes, mapped through unchanged source lines.","sources":[{"path":"app/viewer/index.html","previous":{"gitBlob":"5ca4e18453907d2f627bc9193b6bcec2f6755fcc","sha256":"7f1539cb1086423daa487a8193327da9886772c8f361cb484600bfa34491138e"},"current":{"gitBlob":"2ca3b1435c3572d733b21a1f01ef5288a0f75147","sha256":"1ea1eca35092c6af0b44e68d1da169c358dd306b82723aa47e1603fcaf9c3e64"},"selectedCount":1}]},
   "fontReflowSourceRevalidations": [
     {
       "path": "app/index.html",
@@ -195,8 +196,8 @@
       "sha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6"
     },
     "app/viewer/index.html": {
-      "gitBlob": "5ca4e18453907d2f627bc9193b6bcec2f6755fcc",
-      "sha256": "7f1539cb1086423daa487a8193327da9886772c8f361cb484600bfa34491138e"
+      "gitBlob": "2ca3b1435c3572d733b21a1f01ef5288a0f75147",
+      "sha256": "1ea1eca35092c6af0b44e68d1da169c358dd306b82723aa47e1603fcaf9c3e64"
     }
   },
   "taxonomy": [
@@ -2097,7 +2098,7 @@
       "id": "7577644e133d8018",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "7f1539cb1086423daa487a8193327da9886772c8f361cb484600bfa34491138e",
+        "sourceSha256": "1ea1eca35092c6af0b44e68d1da169c358dd306b82723aa47e1603fcaf9c3e64",
         "line": 27,
         "column": 7,
         "sink": "attribute:aria-controls",
