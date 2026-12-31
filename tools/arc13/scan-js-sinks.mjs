@@ -219,7 +219,7 @@ const knownErrorFallbackTargets = new Map([
     fixedFailure("list", "The refresh handler selects fixed load or refresh copy without displaying the API error."),
     fixedFailure("send", "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."),
   ]]),
-  ["app/landing/landing.js::263", [
+  ["app/landing/landing.js::273", [
     fixedFailure("image", "The image rejection commits the static unavailable caption without displaying the Error."),
   ]],
   ...[82, 85].map(line => [`app/core/admin-bootstrap-retry.mjs::${line}`, [
@@ -322,7 +322,7 @@ const knownCustomErrorMessages = new Map([
     messageArgumentIndex: 1,
     target: {
       source: "app/admin/admin.js",
-      line: 1815,
+      line: 1825,
       sink: "helper:setMessage",
       expression: "adminLoadErrorMessage(error)",
       flow: "bounded-custom-error-to-admin-status",
@@ -359,7 +359,7 @@ const knownCatalogSourcePaths = new Map([
       path: ["video", "presentationTitle"], role: "video-title", binding: "uiCopy.video",
       evidence: "The fixed title names the institutional video iframe on Home and in the compiled How it works page.",
       target: {
-        source: "app/landing/landing.js", line: 147, sink: "property:title",
+        source: "app/landing/landing.js", line: 157, sink: "property:title",
         expression: "window.CASA_UI_COPY.video.presentationTitle",
         flow: "bounded-catalog-copy-to-video-iframe-title",
       },
@@ -368,7 +368,7 @@ const knownCatalogSourcePaths = new Map([
       path: ["video", "playbackFailure"], role: "video-playback-failure", binding: "uiCopy.video",
       evidence: "The Home player announces a fixed retry message after a failed or stalled playback attempt.",
       target: {
-        source: "app/landing/landing.js", line: 171, sink: "property:textContent",
+        source: "app/landing/landing.js", line: 181, sink: "property:textContent",
         expression: "window.CASA_UI_COPY.video.playbackFailure",
         flow: "bounded-catalog-copy-to-video-playback-status",
       },
@@ -400,7 +400,7 @@ const knownCatalogSourcePaths = new Map([
     evidence: "Exact fixed bootstrap failure copy is selected by code in adminLoadErrorMessage() for the Admin status.",
     target: {
       source: "app/admin/admin.js",
-      line: 1815,
+      line: 1825,
       sink: "helper:setMessage",
       expression: "adminLoadErrorMessage(error)",
       flow: "bounded-custom-error-to-admin-status",
