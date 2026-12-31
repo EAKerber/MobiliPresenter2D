@@ -350,7 +350,8 @@ async function assertSceneTagSkin(browser) {
 
 async function main() {
   fs.mkdirSync(outputDir, { recursive: true });
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true,
+    ...(process.env.M2D_CHROMIUM_CHANNEL ? { channel: process.env.M2D_CHROMIUM_CHANNEL } : {}) });
   const results = [];
 
   try {
@@ -632,7 +633,11 @@ async function main() {
                   configHeaderBackground: configHeader ? getComputedStyle(configHeader).backgroundColor : null,
                   visible: rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight,
                   complete: image.complete,
-                  naturalWidth: image.naturalWidth
+                  naturalWidth: image.naturalWidth,
+                  naturalHeight: image.naturalHeight,
+                  width: rect.width,
+                  height: rect.height,
+                  objectFit: getComputedStyle(image).objectFit
                 };
               });
             });
@@ -653,6 +658,14 @@ async function main() {
             assert(visibleBrandImages.length > 0, shell.path + " has a visible brand image in " + palette + " mode");
             assert(visibleBrandImages.every(image => image.complete && image.naturalWidth > 0),
               shell.path + " visible brand asset is loaded in " + palette + " mode");
+            for (const image of visibleBrandImages) {
+              assert.equal(image.naturalWidth, 1548, shell.path + " approved logo width");
+              assert.equal(image.naturalHeight, 553, shell.path + " approved logo height");
+              const ratioError = Math.abs((image.width / image.height) /
+                (image.naturalWidth / image.naturalHeight) - 1);
+              assert(image.objectFit === "contain" || image.objectFit === "scale-down" || ratioError < 0.03,
+                shell.path + " logo preserves its intrinsic proportions in " + palette + ": " + JSON.stringify(image));
+            }
             brandMeasurements.push({ theme: palette, images: brandReadback });
             await control.focus();
             const themeFocus = await compareFocusAlias(control, palette, "theme");

@@ -549,7 +549,7 @@
       "id": "CSS-PAINT",
       "source": {
         "path": "tests/ui-theme-browser.cjs",
-        "blobSha": "a84467817f14b26a39aff9ed74904c4bb739698f"
+        "blobSha": "6d44c9e8082c7d1847cddb6246a84ca2f99636c8"
       },
       "assertion": "actual focused control",
       "contract": "Painted focus follows active palette",
@@ -1591,7 +1591,7 @@
           {"path": "tests/viewer-secondary-header-browser-gate.mjs", "blobSha": "4406ad7aa15569fc4f81f17edb56a82ceb06792e"},
           {"path": "tests/ci/public-navigation-semantic-browser.mjs", "blobSha": "f56988937922471da263177b8ac5dbecf9fb8e42"},
           {"path": "tests/ci/access-surface-boundaries.test.mjs", "blobSha": "54474c4a23d8111d5b59202bcbf8a13be022442f"},
-          {"path": "tests/ui-theme-browser.cjs", "blobSha": "a84467817f14b26a39aff9ed74904c4bb739698f"}
+          {"path": "tests/ui-theme-browser.cjs", "blobSha": "6d44c9e8082c7d1847cddb6246a84ca2f99636c8"}
         ],
       "workflows": [
         {
@@ -1712,7 +1712,7 @@
           "assertions": [
             {
               "path": "tests/ui-theme-browser.cjs",
-              "blobSha": "a84467817f14b26a39aff9ed74904c4bb739698f",
+              "blobSha": "6d44c9e8082c7d1847cddb6246a84ca2f99636c8",
               "anchor": "restored page reads the latest theme"
             }
           ],
@@ -1859,7 +1859,7 @@
       "tests": [
         {
           "path": "tests/ui-theme-browser.cjs",
-          "blobSha": "a84467817f14b26a39aff9ed74904c4bb739698f"
+          "blobSha": "6d44c9e8082c7d1847cddb6246a84ca2f99636c8"
         },
         {
           "path": "tests/ui-theme-contract.cjs",
@@ -3722,6 +3722,7 @@
       },
       "sourceCommit": "72a79dab3d26b82b44675429d7e90096b1e9656c",
       "validation": "Page compiler check and shared theme contract verify the reviewed light/dark assets in each public consumer; exact-head gates remain required."
-    }
+    },
+    {"scope":"Verify intrinsic logo dimensions and proportion-preserving rendering in the existing themed-shell browser gate.","previousPins":{"tests/ui-theme-browser.cjs":"a84467817f14b26a39aff9ed74904c4bb739698f"},"currentPins":{"tests/ui-theme-browser.cjs":"6d44c9e8082c7d1847cddb6246a84ca2f99636c8"},"sourceCommit":"c23ee1f69d50046cb9bbf927d5cc33f7f9b82ca8","validation":"Local Chromium passed eight shells, two viewports and both themes. Existing contract ownership and runtime are unchanged."}
   ]
 }
