@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "cf4d5c793bdc80dc7ff8ea39345cd31190374c475e0a2705f229fe329f4a2bb2"
+      "sha256": "b471f7041d3875314ae094a724dfee41187d846da15ef87de8feed47c082ca2e"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -102,8 +102,8 @@
     "javascriptTextSourceRecordsDiagnostic": 77,
     "javascriptTextSourceRecordsWithSinkLinks": 160,
     "javascriptTextSourceSinkLinks": 161,
-    "javascriptTextSourceRecordsWithFailureFallbacks": 53,
-    "javascriptTextSourceFailureFallbackLinks": 57,
+    "javascriptTextSourceRecordsWithFailureFallbacks": 55,
+    "javascriptTextSourceFailureFallbackLinks": 61,
     "javascriptTextSourceRoles": {
       "catalog-accessory-description": 1,
       "catalog-accessory-title": 1,
@@ -37528,7 +37528,33 @@
       ],
       "sourceSha256": "7efadc4f8e6f1d35d987a22c24efbe38b9a8d5a2831d709a1a450d5165597584",
       "id": "7ea848b97ffdada8",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "3b84a95afe73a738",
+          "source": "app/admin/admin.js",
+          "line": 1825,
+          "sink": "helper:setMessage",
+          "expression": "adminLoadErrorMessage(error)",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "A stale session rejects the pending bootstrap; showUser() maps the failure to bounded Admin copy when its run remains current."
+        },
+        {
+          "sinkId": "d05ff5c175d5a30b",
+          "source": "app/admin/admin.js",
+          "line": 2603,
+          "sink": "helper:setMessage",
+          "expression": "adminLoadErrorMessage(error)",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The current Admin load failure is mapped to bounded status copy by adminLoadErrorMessage()."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/admin-bootstrap-retry.mjs",
@@ -37562,7 +37588,33 @@
       ],
       "sourceSha256": "7efadc4f8e6f1d35d987a22c24efbe38b9a8d5a2831d709a1a450d5165597584",
       "id": "33ddb7f62512ceb8",
-      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
+      "failureFallbackRefs": [
+        {
+          "sinkId": "3b84a95afe73a738",
+          "source": "app/admin/admin.js",
+          "line": 1825,
+          "sink": "helper:setMessage",
+          "expression": "adminLoadErrorMessage(error)",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "A stale session rejects the pending bootstrap; showUser() maps the failure to bounded Admin copy when its run remains current."
+        },
+        {
+          "sinkId": "d05ff5c175d5a30b",
+          "source": "app/admin/admin.js",
+          "line": 2603,
+          "sink": "helper:setMessage",
+          "expression": "adminLoadErrorMessage(error)",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The current Admin load failure is mapped to bounded status copy by adminLoadErrorMessage()."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/administration-v5.js",

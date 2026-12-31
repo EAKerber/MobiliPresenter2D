@@ -86,9 +86,9 @@ test("runtime failure boundaries retain exact localized consumer links", () => {
     ["app/core/private-navigation.js", [232], ["app/core/private-navigation.js:131"]],
     ["app/core/public-video-fullscreen.js", [52, 61], ["app/core/public-video-fullscreen.js:66"]],
     ["app/access/manage.js", [71, 76], ["app/access/manage.js:153", "app/access/manage.js:172", "app/access/manage.js:223"]],
-    ["app/core/admin-bootstrap-retry.mjs", [82, 85], ["app/admin/admin.js:1815", "app/admin/admin.js:2593"]],
+    ["app/core/admin-bootstrap-retry.mjs", [82, 85], ["app/admin/admin.js:1825", "app/admin/admin.js:2603"]],
     ["app/core/published-buyer-projection.js", [14, 18, 39, 204], ["app/app.js:2697"]],
-    ["app/landing/landing.js", [263], ["app/index.html:67"]]
+    ["app/landing/landing.js", [273], ["app/index.html:67"]]
   ];
   for (const [source, lines, targets] of cases) for (const line of lines) {
     const item = inventory.sourceEntries.find(entry => entry.source === source && entry.line === line
