@@ -67,6 +67,18 @@ class OpsTests(unittest.TestCase):
     def test_exact_tree_not_commit_count(self):
         rows={x['path']:x for x in ops.diff_rows(self.o)}
         self.assertNotIn('app/same.js',rows);self.assertEqual(rows['app/shared.js']['direction'],'both_changed');self.assertEqual(rows['app/reverse.js']['direction'],'main_changed');self.assertEqual(rows['app/removed.js']['direction'],'development_changed');self.assertEqual(rows['app/dev-only.js']['presence'],'development_only');self.assertEqual(len(rows),6)
+    def test_renames_preserve_both_tree_paths_in_snapshot_oracle(self):
+        g(self.repo,'checkout','-q','-b','rename-fixture')
+        g(self.repo,'mv','app/old.js','app/new.js')
+        commit(self.repo,'rename')
+        observation=ops.seal(ops.snapshot(self.repo,'development','rename-fixture',self.ds,'main'))
+        paths={row['path'] for row in ops.diff_rows(observation)}
+        self.assertEqual(paths,{'app/old.js','app/new.js'})
+        self.assertIn('R100',g(self.repo,'diff','--name-status','-M','development','rename-fixture'))
+        self.assertEqual(set(g(self.repo,'diff','--no-renames','--name-only','development','rename-fixture').splitlines()),paths)
+        workflow=(Path(__file__).resolve().parents[3]/'.github/workflows/development-m2d-ops-live-snapshot.yml').read_text(encoding='utf-8')
+        self.assertIn('git diff --no-renames --name-only "$PRODUCT_MAIN_SHA" "$PRODUCT_DEVELOPMENT_SHA"',workflow)
+
     def test_readonly_git_and_uncommitted_changes_ignored(self):
         put(self.repo,'untracked.txt','dirty');before=g(self.repo,'status','--porcelain');refs=g(self.repo,'show-ref');head=g(self.repo,'rev-parse','HEAD')
         self.assertEqual(self.capture(),self.o);self.assertEqual(g(self.repo,'status','--porcelain'),before);self.assertEqual(g(self.repo,'show-ref'),refs);self.assertEqual(g(self.repo,'rev-parse','HEAD'),head)
