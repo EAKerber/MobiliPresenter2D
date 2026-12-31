@@ -338,14 +338,19 @@ test("grant delivery failure distinguishes confirmed and unconfirmed rollback", 
 });
 
 test("grant mail is never sent without matching persisted grant confirmation", async () => {
-  let stored, sent = 0;
+  let stored, sent = 0, rollbackResult = true;
+  const rollbacks = [];
   const endpoint = await loadHandler("netlify/functions/access-grants.mjs", {
     getUser: async () => ({ id: "synthetic-admin" }), canIssueOrRevokeGrants: () => true,
     env: () => "configured", hasSameOrigin: accessHttp.hasSameOrigin,
     jsonResponse: accessHttp.jsonResponse, readJson: accessHttp.readJson,
     accessMailIsConfigured: () => true, sendAccessLink: async () => { sent++; },
     issueGrant: async (input) => typeof stored === "function" ? stored(input) : stored,
-    listRecentGrants: async () => [], revokeGrant: async () => true,
+    listRecentGrants: async () => [], revokeGrant: async (args) => {
+      rollbacks.push(args);
+      if (rollbackResult instanceof Error) throw rollbackResult;
+      return rollbackResult;
+    },
     ACCESS_SCOPE: "config", ACCESS_TTL_SECONDS: 60, createId: () => "grant-id",
     createOpaqueToken: accessTokens.createOpaqueToken, hashOpaqueToken: accessTokens.hashOpaqueToken,
     normalizeRecipientEmail: accessTokens.normalizeRecipientEmail,
@@ -356,12 +361,26 @@ test("grant mail is never sent without matching persisted grant confirmation", a
   for (stored of [null, {}, () => ({ id: "other" }),
     input => ({ ...valid(input), scope: "admin" }),
     input => ({ ...valid(input), expires_at: null })]) {
+    const before = rollbacks.length;
     const response = await endpoint.default(new Request("https://site.test/api/access/grants", {
       method: "POST", headers: { origin: "https://site.test", "content-type": "application/json" },
       body: JSON.stringify({ email: "synthetic@example.test" }),
     }));
     assert.equal(response.status, 503);
     assert.equal(sent, 0);
+    assert.equal(rollbacks.length - before, typeof stored === "function" && stored({ id: "grant-id" }).id === "grant-id" ? 1 : 0,
+      "only the request's own confirmed grant identity may be revoked");
+  }
+  assert.deepEqual(rollbacks, Array(2).fill({ grantId: "grant-id", revokedBy: "synthetic-admin" }));
+  stored = input => ({ ...valid(input), scope: "admin" });
+  for (rollbackResult of [false, new Error("synthetic rollback failure")]) {
+    const response = await endpoint.default(new Request("https://site.test/api/access/grants", {
+      method: "POST", headers: { origin: "https://site.test", "content-type": "application/json" },
+      body: JSON.stringify({ email: "synthetic@example.test" })
+    }));
+    assert.equal(response.status, 503, "unconfirmed rollback remains fail-closed");
+    assert.deepEqual(await response.json(), { error: "access_store_unconfirmed" });
+    assert.equal(sent, 0, "no invitation is sent after an unconfirmed insert");
   }
   stored = valid;
   const response = await endpoint.default(new Request("https://site.test/api/access/grants", {
