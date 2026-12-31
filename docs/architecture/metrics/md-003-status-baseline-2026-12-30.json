@@ -532,5 +532,84 @@
       "effort": 46,
       "criticality": 38
     }
+  },
+  "publicAccessibilityCalibration": {
+    "scope": "Bounded public browser zoom and default-font criteria for CMP-004 and TST-021 only. Shared browser implementation is non-additive; no completion or elapsed time is inferred.",
+    "source": {
+      "commit": "b0a4acf75459f722b92fa682498548f60c8e307c",
+      "path": "tools/ci/tst-004-public-navigation-crosswalk.json",
+      "blob": "a791897dc6b77ae64d3bfe8db4ca45fee770c89c"
+    },
+    "rules": {
+      "effort": "2 = browser runtime contract, relative planning estimate only.",
+      "criticality": "2 = public accessibility and navigation; no access authority or persistence.",
+      "consumer": "Public browser accessibility across Landing, Sobre and Como funciona"
+    },
+    "rows": [
+      {
+        "contract": "CMP-004",
+        "consumer": "public-browser-accessibility",
+        "effort": 2,
+        "criticality": 2,
+        "assertions": [
+          "public-browser-zoom",
+          "public-default-font"
+        ]
+      },
+      {
+        "contract": "TST-021",
+        "consumer": "public-browser-accessibility",
+        "effort": 2,
+        "criticality": 2,
+        "assertions": [
+          "public-browser-zoom",
+          "public-default-font"
+        ]
+      }
+    ],
+    "totals": {
+      "pairs": 2,
+      "effort": 4,
+      "criticality": 4
+    }
+  },
+  "publicNavigationCalibration": {
+    "scope": "Bounded public route state and keyboard menu criteria for NAV-004 and NAV-005. Viewer shell, carousel and browser zoom are excluded. Shared implementation is non-additive; weights are planning estimates only.",
+    "source": {
+      "commit": "b0a4acf75459f722b92fa682498548f60c8e307c",
+      "path": "tools/ci/tst-004-public-navigation-crosswalk.json",
+      "blob": "a791897dc6b77ae64d3bfe8db4ca45fee770c89c"
+    },
+    "rules": {
+      "effort": "2 = shared runtime navigation controller.",
+      "criticality": "2 = public navigation and focus; no private access authority."
+    },
+    "rows": [
+      {
+        "contract": "NAV-004",
+        "consumer": "public-header-navigation",
+        "effort": 2,
+        "criticality": 2,
+        "assertions": [
+          "nav-routes-controller-theme-state",
+          "menu-keyboard-pointer-and-focus"
+        ]
+      },
+      {
+        "contract": "NAV-005",
+        "consumer": "public-header-navigation",
+        "effort": 2,
+        "criticality": 2,
+        "assertions": [
+          "nav-routes-controller-theme-state",
+          "menu-keyboard-pointer-and-focus"
+        ]
+      }
+    ],
+    "totals": {
+      "pairs": 2,
+      "effort": 4,
+      "criticality": 4
+    }
   }
 }
