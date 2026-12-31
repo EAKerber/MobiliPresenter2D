@@ -101,6 +101,15 @@ for(const [path,selectors] of Object.entries(pageCss)){
  }
  assert.ok(text.includes("color: var(--ds-vis002c-long-copy-light);"),path+" does not consume the pinned role");
  for(const selector of selectors)assert.ok(text.includes('html[data-theme="light"] '+selector),path+" missing "+selector);
+ // The role is authorized only for the exact measured light selectors.
+ const css=text.replace(/\/\*[\s\S]*?\*\//g,"");
+ const blocks=[...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+   .filter(m=>m[2].includes("var(--ds-vis002c-long-copy-light)"));
+ assert.equal(blocks.length,1,path+" must have one scoped role block");
+ assert.equal(blocks[0][2].trim(),"color: var(--ds-vis002c-long-copy-light);");
+ const actual=blocks[0][1].split(",").map(x=>x.trim()).sort();
+ assert.deepEqual(actual,selectors.map(x=>'html[data-theme="light"] '+x).sort(),
+   path+" must retain exactly the authorized light selectors");
 }
 for(const path of ["app/index.html","app/about/index.html","app/how-it-works/index.html"]){
  const html=await read(path);
