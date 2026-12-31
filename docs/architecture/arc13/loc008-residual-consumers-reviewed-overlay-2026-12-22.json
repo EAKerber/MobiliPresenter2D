@@ -1,4 +1,5 @@
 {
+  "mobileViewStateSourceRefresh": {"scope":"Viewer mobile technical view scrolling synchronizes existing selection state; HTML changes only the script cache query. No UI copy or reviewed disposition changes.","sources":[{"path":"app/viewer/viewer.js","previous":{"gitBlob":"7dc83d1e87733b83e040b38025669738337b8e88","sha256":"1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056"},"current":{"gitBlob":"9f0bf543ce93c8b06908d986daf3412ce5762a7c","sha256":"2d9e5acfff525d159f81217ddced99a5d6874c546f93b5bf05406d278cccc11d"}}]},
   "materialRemovalFocusRefresh": {"scope": "Material removal restores keyboard focus to a neighboring material. Reviewed UI occurrences retain identical expressions, sinks, owners and routes.", "path": "app/admin/admin.js", "previous": {"gitBlob": "f240e351ff951a4304d3e31d9608a6d759840006", "sha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32"}, "current": {"gitBlob": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8", "sha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33"}, "selectedCount": 10},
   "materialRemovalReasonRefresh": {"scope": "Material removal adds accessible reasons; selected reviewed occurrences retain identical expressions, sinks, owners and routes. Source lines are mapped through unchanged lines.", "path": "app/admin/admin.js", "previous": {"gitBlob": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330", "sha256": "313fb7cc83bbeb965eb7e72de0d07ae712c2f97a5a2bcf2df3a80fe4a9a3d5e0"}, "current": {"gitBlob": "f240e351ff951a4304d3e31d9608a6d759840006", "sha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32"}, "selectedCount": 10},
   "disabledReasonSourceRevalidation": {"scope":"Expose existing disabled-control reasons to assistive technology and refresh the Configurator script cache key. Reviewed occurrence identities and semantics remain unchanged.","sources":[{"path":"app/config/index.html","previous":{"gitBlob":"9a1bb3c49f9a5d2bde179ab198ec2250cdb2c59e","sha256":"0333dee1c6a56291c212c6dbb28a1ec1adbeec418b4ffd81e81e9624819adfb4"},"current":{"gitBlob":"2ccdbf338d85dab68a92cc7cac19cac83bfc1c51","sha256":"1a41f48ab9521c523ef8ac243e429e0306ecb7990b522c004e3eb4ef7de56cc7"}}]},
@@ -120,8 +121,8 @@
       "sha256": "e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050"
     },
     "app/viewer/viewer.js": {
-      "gitBlob": "7dc83d1e87733b83e040b38025669738337b8e88",
-      "sha256": "1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056"
+      "gitBlob": "9f0bf543ce93c8b06908d986daf3412ce5762a7c",
+      "sha256": "2d9e5acfff525d159f81217ddced99a5d6874c546f93b5bf05406d278cccc11d"
     },
     "app/config/static-copy.js": {
       "gitBlob": "4828bf8c9b0ae068ad9c5e98093872ab937f3bb2",
