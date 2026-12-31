@@ -1009,6 +1009,11 @@
           "sha": "a570858c80b8fe5fc503a7267b26509c6c51f2cc",
           "detail": "After OFF restoration, the exact deploy returned unpriced no-store public DTOs, 406/400/405 for unsupported version/query/POST and 401 for anonymous admin and Buyer. The moving PR alias no longer contained the fixture marker. Email remains unverified."
         }
+      ,
+        {
+          "source": "tests/access-postgres-lifecycle.test.mjs; netlify/edge-functions/access-gate.mjs; netlify/functions/access-check.mjs",
+          "detail": "O teste de ciclo isolado compõe o gate real do Configurador, a verificação HTTP interna e o armazenamento PostgreSQL sob o papel de execução. Inclui sessão válida, inválida, segredo ausente ou incorreto, saída e revogação. Identidade e transporte são sintéticos. A execução PostgreSQL depende do job access-postgres-lifecycle; a prova hospedada de Identity e email permanece pendente."
+        }
       ],
       "nextAction": "Validate hosted Identity and authorized email delivery; reconcile remaining protected consumers. The disposable database gate covers concurrent HTTP redemption, and the current database SQL proof rolls back synthetic writes."
     },
