@@ -63,6 +63,12 @@ test("only the exact approved preview branch, PR and site may seed", () => {
   });
 });
 
+test("an unassigned review cannot seed even with a matching branch", () => {
+  const pending = "codex/v09-hosted-v5-20270101";
+  assert.equal(previewTarget(env({ HEAD: pending, REVIEW_ID: "0" })), null);
+  assert.equal(previewTarget(env({ HEAD: pending, REVIEW_ID: reviewId })), null);
+});
+
 test("Netlify fixture plugin is scoped only to Deploy Preview", async () => {
   const config = await readFile(new URL("../../netlify.toml", import.meta.url), "utf8");
   const previewPlugin = config.match(/\[\[context\.deploy-preview\.plugins\]\]\s*package\s*=\s*"([^"]+)"/);
