@@ -21,7 +21,7 @@
     "generator": "tools/arc13/scan-ui-inventory.py",
     "validationPolicy": "Match exact occurrence identity and pinned source. Other occurrences remain unreviewed."
   },
-  "pinnedSources": {"app/about/index.html":{"gitBlob":"a50ba49fa72cbe92634ea6e8f1372b73b5fa0c1f","sha256":"507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e"},"app/how-it-works/index.html":{"gitBlob":"e6ac8ed03bbf2e8f02e97c9b6fcb0c74292905fb","sha256":"1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11"},"app/index.html":{"gitBlob":"72f470c155aac40c3860ebb306b80afe45917412","sha256":"6b7ca5efc22441f2000d8b3c480e8283181893ab14ed5bbece5686f9a14eef95"},"app/viewer/index.html":{"gitBlob":"9655d35ed4ebeacb6225f9ba5535736f8a4ef231","sha256":"9725c86ddbb7d943d65beced9d52d3f215a354121a25e61b9d547e260734d1b4"}},
+  "pinnedSources": {"app/about/index.html":{"gitBlob":"aff9a948d0d174835d94795ccabf317973f2150b","sha256":"7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8"},"app/how-it-works/index.html":{"gitBlob":"b792eb1d666722c319782b41c15bc5b5542ccda3","sha256":"fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac"},"app/index.html":{"gitBlob":"0c453b9ae1d90af4bd50c7d9ff1e1af313191456","sha256":"bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6"},"app/viewer/index.html":{"gitBlob":"9655d35ed4ebeacb6225f9ba5535736f8a4ef231","sha256":"9725c86ddbb7d943d65beced9d52d3f215a354121a25e61b9d547e260734d1b4"}},
   "taxonomy": [
     "decorative-symbol",
     "editorial-seo",
@@ -37,12 +37,12 @@
   },
   "items": [
     {
-      "id": "818934853c30ed83",
+      "id": "a5766c197d5cac80",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e",
+        "sourceSha256": "7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8",
         "line": 13,
-        "column": 725,
+        "column": 750,
         "sink": "text:span",
         "expression": "↗",
         "owner": "about",
@@ -57,12 +57,12 @@
       }
     },
     {
-      "id": "adb0ff10ad06b63b",
+      "id": "8d56d89b0f2a2b26",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e",
+        "sourceSha256": "7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8",
         "line": 13,
-        "column": 737,
+        "column": 762,
         "sink": "attribute:aria-controls",
         "expression": "primaryNav",
         "owner": "about",
@@ -80,7 +80,7 @@
       "id": "32c980308d2fbea5",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e",
+        "sourceSha256": "7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8",
         "line": 15,
         "column": 3,
         "sink": "attribute:aria-labelledby",
@@ -100,7 +100,7 @@
       "id": "cba0136d007859ed",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e",
+        "sourceSha256": "7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8",
         "line": 19,
         "column": 3,
         "sink": "attribute:aria-labelledby",
@@ -120,7 +120,7 @@
       "id": "ef4e16ffad5c7a7e",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e",
+        "sourceSha256": "7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8",
         "line": 20,
         "column": 45,
         "sink": "text:span",
@@ -140,7 +140,7 @@
       "id": "f815efffca50eade",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e",
+        "sourceSha256": "7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8",
         "line": 22,
         "column": 3,
         "sink": "attribute:aria-labelledby",
@@ -160,7 +160,7 @@
       "id": "a6488223e9857f0f",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e",
+        "sourceSha256": "7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8",
         "line": 22,
         "column": 102,
         "sink": "text:strong",
@@ -180,7 +180,7 @@
       "id": "5b13de22e762e324",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e",
+        "sourceSha256": "7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8",
         "line": 22,
         "column": 111,
         "sink": "text:span",
@@ -200,7 +200,7 @@
       "id": "a3f41bc4256f87e0",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e",
+        "sourceSha256": "7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8",
         "line": 23,
         "column": 3,
         "sink": "attribute:aria-labelledby",
@@ -220,7 +220,7 @@
       "id": "590af6e23575c2bc",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e",
+        "sourceSha256": "7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8",
         "line": 23,
         "column": 133,
         "sink": "text:span",
@@ -240,7 +240,7 @@
       "id": "2abefa608db02e9a",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e",
+        "sourceSha256": "7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8",
         "line": 24,
         "column": 3,
         "sink": "attribute:aria-labelledby",
@@ -260,7 +260,7 @@
       "id": "64816ae86f0fd3ba",
       "expected": {
         "source": "app/about/index.html",
-        "sourceSha256": "507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e",
+        "sourceSha256": "7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8",
         "line": 24,
         "column": 892,
         "sink": "text:span",
@@ -277,12 +277,12 @@
       }
     },
     {
-      "id": "2947824dca642b66",
+      "id": "1aa2bc8c28262e2d",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 22,
-        "column": 740,
+        "column": 765,
         "sink": "text:span",
         "expression": "↗",
         "owner": "how-it-works",
@@ -297,12 +297,12 @@
       }
     },
     {
-      "id": "e4ba64bb855d6656",
+      "id": "db43b9a078d162d5",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 22,
-        "column": 752,
+        "column": 777,
         "sink": "attribute:aria-controls",
         "expression": "primaryNav",
         "owner": "how-it-works",
@@ -320,7 +320,7 @@
       "id": "b386d0af3b62d516",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 25,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -340,7 +340,7 @@
       "id": "6d3985f791bb0cb2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 31,
         "column": 100,
         "sink": "text:span",
@@ -360,7 +360,7 @@
       "id": "61af1d3c384bba92",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 38,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -380,7 +380,7 @@
       "id": "0dd6bddc15a770ce",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 42,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -400,7 +400,7 @@
       "id": "63eadc8054d5ddc8",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 46,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -420,7 +420,7 @@
       "id": "2ee696e5b1c6db28",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 48,
         "column": 83,
         "sink": "text:span",
@@ -440,7 +440,7 @@
       "id": "563da105fd1b5c6f",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 48,
         "column": 279,
         "sink": "text:span",
@@ -460,7 +460,7 @@
       "id": "2c2017e040519878",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 49,
         "column": 83,
         "sink": "text:span",
@@ -480,7 +480,7 @@
       "id": "0a5b8843d9b253db",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 49,
         "column": 255,
         "sink": "text:span",
@@ -500,7 +500,7 @@
       "id": "a9778e4878081eeb",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 50,
         "column": 83,
         "sink": "text:span",
@@ -520,7 +520,7 @@
       "id": "60e7305d1b15e949",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 50,
         "column": 257,
         "sink": "text:span",
@@ -540,7 +540,7 @@
       "id": "c85e089596b1cee3",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 54,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -560,7 +560,7 @@
       "id": "beaa0c4c0a1359b2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 65,
         "column": 100,
         "sink": "text:span",
@@ -580,7 +580,7 @@
       "id": "d078af41a9a3a27d",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 66,
         "column": 100,
         "sink": "text:span",
@@ -600,7 +600,7 @@
       "id": "f86eddf601d19733",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 67,
         "column": 100,
         "sink": "text:span",
@@ -620,7 +620,7 @@
       "id": "8b104a4c0bf69d52",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 68,
         "column": 100,
         "sink": "text:span",
@@ -640,7 +640,7 @@
       "id": "6e3a391d0b66e80b",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 69,
         "column": 100,
         "sink": "text:span",
@@ -660,7 +660,7 @@
       "id": "751e2130b1072002",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 70,
         "column": 100,
         "sink": "text:span",
@@ -680,7 +680,7 @@
       "id": "adfe36d6fcb04332",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 77,
         "column": 100,
         "sink": "text:span",
@@ -700,7 +700,7 @@
       "id": "a4e16e6ff1c3be53",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 78,
         "column": 100,
         "sink": "text:span",
@@ -720,7 +720,7 @@
       "id": "23d4e93d98a5fcca",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 79,
         "column": 100,
         "sink": "text:span",
@@ -740,7 +740,7 @@
       "id": "95ae2d4a50e23118",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 80,
         "column": 100,
         "sink": "text:span",
@@ -760,7 +760,7 @@
       "id": "529e87ec219fc098",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 81,
         "column": 100,
         "sink": "text:span",
@@ -780,7 +780,7 @@
       "id": "091438210ed0d67e",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 82,
         "column": 100,
         "sink": "text:span",
@@ -800,7 +800,7 @@
       "id": "978d242f280414f0",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 89,
         "column": 100,
         "sink": "text:span",
@@ -820,7 +820,7 @@
       "id": "a61ba9eab1ea80a0",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 90,
         "column": 100,
         "sink": "text:span",
@@ -840,7 +840,7 @@
       "id": "aa3d2ed77fdd7a36",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 91,
         "column": 100,
         "sink": "text:span",
@@ -860,7 +860,7 @@
       "id": "1770ea073a1b1372",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 92,
         "column": 100,
         "sink": "text:span",
@@ -880,7 +880,7 @@
       "id": "7671bf059a8b0c84",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 93,
         "column": 100,
         "sink": "text:span",
@@ -900,7 +900,7 @@
       "id": "b7120fc6dfeafcf1",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 94,
         "column": 100,
         "sink": "text:span",
@@ -920,7 +920,7 @@
       "id": "a16f9f9f110ad7a4",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 100,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -940,7 +940,7 @@
       "id": "856d575372cb5dfd",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 104,
         "column": 88,
         "sink": "text:span",
@@ -960,7 +960,7 @@
       "id": "70c8d127bfa4e742",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 105,
         "column": 91,
         "sink": "text:span",
@@ -980,7 +980,7 @@
       "id": "a3739ecd72e6e372",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 106,
         "column": 98,
         "sink": "text:span",
@@ -1000,7 +1000,7 @@
       "id": "273287a8e4de2ef7",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 110,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1020,7 +1020,7 @@
       "id": "b66246ecb4943dd3",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 129,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1040,7 +1040,7 @@
       "id": "d8d1136d2cf22ed4",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 136,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -1060,7 +1060,7 @@
       "id": "1d7efcedb6863d12",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 136,
         "column": 482,
         "sink": "text:span",
@@ -1080,7 +1080,7 @@
       "id": "879ad4c751036168",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 137,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -1100,7 +1100,7 @@
       "id": "f40b4a8c7458cd73",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 137,
         "column": 506,
         "sink": "text:span",
@@ -1120,7 +1120,7 @@
       "id": "eb826c143ead0edf",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 138,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -1140,7 +1140,7 @@
       "id": "4fefe5d30580bf80",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 138,
         "column": 483,
         "sink": "text:span",
@@ -1160,7 +1160,7 @@
       "id": "7abbe48cc78c75ad",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 139,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -1180,7 +1180,7 @@
       "id": "177ccfbb5396246b",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 139,
         "column": 508,
         "sink": "text:span",
@@ -1200,7 +1200,7 @@
       "id": "09184570f25b7f28",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 140,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -1220,7 +1220,7 @@
       "id": "bd4a4e80319f2b15",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 140,
         "column": 535,
         "sink": "text:span",
@@ -1240,7 +1240,7 @@
       "id": "89fc30d0058b6ecf",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 141,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -1260,7 +1260,7 @@
       "id": "28f643b7707b6ac4",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 141,
         "column": 507,
         "sink": "text:span",
@@ -1280,7 +1280,7 @@
       "id": "1e5cdb37e7b82630",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 147,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1300,7 +1300,7 @@
       "id": "0d54f89201eb83ee",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 154,
         "column": 99,
         "sink": "text:span",
@@ -1320,7 +1320,7 @@
       "id": "f1ad174a09a79acb",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 155,
         "column": 102,
         "sink": "text:span",
@@ -1340,7 +1340,7 @@
       "id": "2f9ee3f7be88e6fe",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 156,
         "column": 99,
         "sink": "text:span",
@@ -1360,7 +1360,7 @@
       "id": "b9634f752578c3c2",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 157,
         "column": 98,
         "sink": "text:span",
@@ -1380,7 +1380,7 @@
       "id": "2eb91bf7071ecec9",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 158,
         "column": 102,
         "sink": "text:span",
@@ -1400,7 +1400,7 @@
       "id": "79ed725835f80dab",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 162,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1420,7 +1420,7 @@
       "id": "146285e791919fe4",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 176,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1440,7 +1440,7 @@
       "id": "0796a900259d2257",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 184,
         "column": 21,
         "sink": "text:span",
@@ -1460,7 +1460,7 @@
       "id": "22a52042e7d98b1a",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 185,
         "column": 21,
         "sink": "text:span",
@@ -1480,7 +1480,7 @@
       "id": "bc15f5747b983efa",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 186,
         "column": 21,
         "sink": "text:span",
@@ -1500,7 +1500,7 @@
       "id": "6a87977019f8af59",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 187,
         "column": 21,
         "sink": "text:span",
@@ -1520,7 +1520,7 @@
       "id": "7d98aac950b311cd",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 204,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1540,7 +1540,7 @@
       "id": "395f42ec1a021f76",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 211,
         "column": 282,
         "sink": "text:span",
@@ -1560,7 +1560,7 @@
       "id": "56211c4e829272ff",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 212,
         "column": 265,
         "sink": "text:span",
@@ -1580,7 +1580,7 @@
       "id": "3f2b1dcf044e6f8c",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 213,
         "column": 371,
         "sink": "text:span",
@@ -1600,7 +1600,7 @@
       "id": "2614f2d725374623",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 214,
         "column": 257,
         "sink": "text:span",
@@ -1620,7 +1620,7 @@
       "id": "b8688bd20d661bc8",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 215,
         "column": 281,
         "sink": "text:span",
@@ -1640,7 +1640,7 @@
       "id": "87cefe410244a394",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 216,
         "column": 257,
         "sink": "text:span",
@@ -1660,7 +1660,7 @@
       "id": "57b02fd4bb10ea94",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 218,
         "column": 7,
         "sink": "attribute:aria-labelledby",
@@ -1680,7 +1680,7 @@
       "id": "22692ad804ebaf30",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 231,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1700,7 +1700,7 @@
       "id": "92620c9a533cf458",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 234,
         "column": 410,
         "sink": "text:span",
@@ -1720,7 +1720,7 @@
       "id": "f9d97b17b38846b8",
       "expected": {
         "source": "app/how-it-works/index.html",
-        "sourceSha256": "1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11",
+        "sourceSha256": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
         "line": 237,
         "column": 7,
         "sink": "attribute:aria-labelledby",
@@ -1737,12 +1737,12 @@
       }
     },
     {
-      "id": "63456dacca4ac670",
+      "id": "accc2c2df6fddfd9",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "6b7ca5efc22441f2000d8b3c480e8283181893ab14ed5bbece5686f9a14eef95",
+        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
         "line": 22,
-        "column": 746,
+        "column": 771,
         "sink": "text:span",
         "expression": "↗",
         "owner": "landing",
@@ -1757,12 +1757,12 @@
       }
     },
     {
-      "id": "8f1ed2474b92eb96",
+      "id": "a18fb18338da3fba",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "6b7ca5efc22441f2000d8b3c480e8283181893ab14ed5bbece5686f9a14eef95",
+        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
         "line": 22,
-        "column": 758,
+        "column": 783,
         "sink": "attribute:aria-controls",
         "expression": "primaryNav",
         "owner": "landing",
@@ -1780,7 +1780,7 @@
       "id": "6b6a56a25b379769",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "6b7ca5efc22441f2000d8b3c480e8283181893ab14ed5bbece5686f9a14eef95",
+        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
         "line": 25,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1800,7 +1800,7 @@
       "id": "e1c42096f821eb39",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "6b7ca5efc22441f2000d8b3c480e8283181893ab14ed5bbece5686f9a14eef95",
+        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
         "line": 32,
         "column": 108,
         "sink": "text:span",
@@ -1820,7 +1820,7 @@
       "id": "0eecdf273dc51861",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "6b7ca5efc22441f2000d8b3c480e8283181893ab14ed5bbece5686f9a14eef95",
+        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
         "line": 58,
         "column": 5,
         "sink": "attribute:aria-labelledby",
@@ -1840,7 +1840,7 @@
       "id": "df91c4c4efbff383",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "6b7ca5efc22441f2000d8b3c480e8283181893ab14ed5bbece5686f9a14eef95",
+        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
         "line": 63,
         "column": 85,
         "sink": "text:button",
@@ -1860,7 +1860,7 @@
       "id": "fb46afca25fdf586",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "6b7ca5efc22441f2000d8b3c480e8283181893ab14ed5bbece5686f9a14eef95",
+        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
         "line": 63,
         "column": 242,
         "sink": "text:button",
@@ -1880,7 +1880,7 @@
       "id": "192a2aa0c3cd0242",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "6b7ca5efc22441f2000d8b3c480e8283181893ab14ed5bbece5686f9a14eef95",
+        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
         "line": 68,
         "column": 253,
         "sink": "text:span",
@@ -1900,7 +1900,7 @@
       "id": "2437b2875bf85784",
       "expected": {
         "source": "app/index.html",
-        "sourceSha256": "6b7ca5efc22441f2000d8b3c480e8283181893ab14ed5bbece5686f9a14eef95",
+        "sourceSha256": "bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6",
         "line": 72,
         "column": 307,
         "sink": "text:span",
@@ -1938,5 +1938,7 @@
     }
   ],
   "sourceRevalidations": [
-    {"source":"app/viewer/index.html","previous":{"gitBlob":"b4322098aedbf56577f830eaa2c241e652dd7a40","sha256":"b286ec239070bbe0ec8153bd581634732c624a3a2fa752182f25d2c79170e5ea"},"current":{"gitBlob":"590c906a76579fe5813eaa58a3bc8a1b7d4c0680","sha256":"3dd4ab0e5c0585373d4cbf0108b46e82941dd4925fa84cd6900a04a729d99353"},"selectedCount":1,"scope":"Only scene stylesheet cache URLs changed. Text, sink positions, ownership and route consumers remain unchanged.","mappedIds":[]},{"source":"app/index.html","previous":{"gitBlob":"3d0ca48972fea116c27295a30f788649704b4125","sha256":"b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f"},"current":{"gitBlob":"183d64dd300f2be19c6a3b855e70d60cfc80b669","sha256":"733cf97bd413ad97a6bacfb32c244a6156e74a59907e1caf779755e80d59626d"},"selectedCount":9,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]},{"source":"app/about/index.html","previous":{"gitBlob":"01af87e16f5255f2a74c895964ef4ed79c221e62","sha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae"},"current":{"gitBlob":"d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee","sha256":"47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f"},"selectedCount":12,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]},{"source":"app/how-it-works/index.html","previous":{"gitBlob":"9f56360eb31f3029ad889e662863b72fd901b506","sha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793"},"current":{"gitBlob":"cd95ca47eec9af4fdc7380df4d722bed715c8c98","sha256":"0b1f2c460c15476ce7aff0a2193d63aa202440fdae7ccf476e134e40239d0805"},"selectedCount":73,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]},{"source":"app/viewer/index.html","previous":{"gitBlob":"5a53a030f56a83475254971562895b255c600190","sha256":"e6978cdbb9e10eb18baa6c726b52f26fc21b47a0aaa6e70955ae4a5bbafae4eb"},"current":{"gitBlob":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","sha256":"f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2"},"selectedCount":1,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]}],"headerSourceRevalidation":{"scope":"Header logo resolution and theme cache revision; reviewed text, sink and ownership preserved by exact matching.","mappedIds":[["818934853c30ed83","818934853c30ed83"],["adb0ff10ad06b63b","adb0ff10ad06b63b"],["32c980308d2fbea5","32c980308d2fbea5"],["cba0136d007859ed","cba0136d007859ed"],["ef4e16ffad5c7a7e","ef4e16ffad5c7a7e"],["f815efffca50eade","f815efffca50eade"],["a6488223e9857f0f","a6488223e9857f0f"],["5b13de22e762e324","5b13de22e762e324"],["a3f41bc4256f87e0","a3f41bc4256f87e0"],["590af6e23575c2bc","590af6e23575c2bc"],["2abefa608db02e9a","2abefa608db02e9a"],["64816ae86f0fd3ba","64816ae86f0fd3ba"],["2947824dca642b66","2947824dca642b66"],["e4ba64bb855d6656","e4ba64bb855d6656"],["b386d0af3b62d516","b386d0af3b62d516"],["6d3985f791bb0cb2","6d3985f791bb0cb2"],["61af1d3c384bba92","61af1d3c384bba92"],["0dd6bddc15a770ce","0dd6bddc15a770ce"],["63eadc8054d5ddc8","63eadc8054d5ddc8"],["2ee696e5b1c6db28","2ee696e5b1c6db28"],["563da105fd1b5c6f","563da105fd1b5c6f"],["2c2017e040519878","2c2017e040519878"],["0a5b8843d9b253db","0a5b8843d9b253db"],["a9778e4878081eeb","a9778e4878081eeb"],["60e7305d1b15e949","60e7305d1b15e949"],["c85e089596b1cee3","c85e089596b1cee3"],["beaa0c4c0a1359b2","beaa0c4c0a1359b2"],["d078af41a9a3a27d","d078af41a9a3a27d"],["f86eddf601d19733","f86eddf601d19733"],["8b104a4c0bf69d52","8b104a4c0bf69d52"],["6e3a391d0b66e80b","6e3a391d0b66e80b"],["751e2130b1072002","751e2130b1072002"],["adfe36d6fcb04332","adfe36d6fcb04332"],["a4e16e6ff1c3be53","a4e16e6ff1c3be53"],["23d4e93d98a5fcca","23d4e93d98a5fcca"],["95ae2d4a50e23118","95ae2d4a50e23118"],["529e87ec219fc098","529e87ec219fc098"],["091438210ed0d67e","091438210ed0d67e"],["978d242f280414f0","978d242f280414f0"],["a61ba9eab1ea80a0","a61ba9eab1ea80a0"],["aa3d2ed77fdd7a36","aa3d2ed77fdd7a36"],["1770ea073a1b1372","1770ea073a1b1372"],["7671bf059a8b0c84","7671bf059a8b0c84"],["b7120fc6dfeafcf1","b7120fc6dfeafcf1"],["a16f9f9f110ad7a4","a16f9f9f110ad7a4"],["856d575372cb5dfd","856d575372cb5dfd"],["70c8d127bfa4e742","70c8d127bfa4e742"],["a3739ecd72e6e372","a3739ecd72e6e372"],["273287a8e4de2ef7","273287a8e4de2ef7"],["b66246ecb4943dd3","b66246ecb4943dd3"],["d8d1136d2cf22ed4","d8d1136d2cf22ed4"],["1d7efcedb6863d12","1d7efcedb6863d12"],["879ad4c751036168","879ad4c751036168"],["f40b4a8c7458cd73","f40b4a8c7458cd73"],["eb826c143ead0edf","eb826c143ead0edf"],["4fefe5d30580bf80","4fefe5d30580bf80"],["7abbe48cc78c75ad","7abbe48cc78c75ad"],["177ccfbb5396246b","177ccfbb5396246b"],["09184570f25b7f28","09184570f25b7f28"],["bd4a4e80319f2b15","bd4a4e80319f2b15"],["89fc30d0058b6ecf","89fc30d0058b6ecf"],["28f643b7707b6ac4","28f643b7707b6ac4"],["1e5cdb37e7b82630","1e5cdb37e7b82630"],["0d54f89201eb83ee","0d54f89201eb83ee"],["f1ad174a09a79acb","f1ad174a09a79acb"],["2f9ee3f7be88e6fe","2f9ee3f7be88e6fe"],["b9634f752578c3c2","b9634f752578c3c2"],["2eb91bf7071ecec9","2eb91bf7071ecec9"],["79ed725835f80dab","79ed725835f80dab"],["146285e791919fe4","146285e791919fe4"],["0796a900259d2257","0796a900259d2257"],["22a52042e7d98b1a","22a52042e7d98b1a"],["bc15f5747b983efa","bc15f5747b983efa"],["6a87977019f8af59","6a87977019f8af59"],["7d98aac950b311cd","7d98aac950b311cd"],["395f42ec1a021f76","395f42ec1a021f76"],["56211c4e829272ff","56211c4e829272ff"],["3f2b1dcf044e6f8c","3f2b1dcf044e6f8c"],["2614f2d725374623","2614f2d725374623"],["b8688bd20d661bc8","b8688bd20d661bc8"],["87cefe410244a394","87cefe410244a394"],["57b02fd4bb10ea94","57b02fd4bb10ea94"],["22692ad804ebaf30","22692ad804ebaf30"],["92620c9a533cf458","92620c9a533cf458"],["f9d97b17b38846b8","f9d97b17b38846b8"],["63456dacca4ac670","63456dacca4ac670"],["8f1ed2474b92eb96","8f1ed2474b92eb96"],["6b6a56a25b379769","6b6a56a25b379769"],["e1c42096f821eb39","e1c42096f821eb39"],["0eecdf273dc51861","0eecdf273dc51861"],["df91c4c4efbff383","df91c4c4efbff383"],["fb46afca25fdf586","fb46afca25fdf586"],["192a2aa0c3cd0242","192a2aa0c3cd0242"],["2437b2875bf85784","2437b2875bf85784"],["7577644e133d8018","7577644e133d8018"]]}
+    {"source":"app/viewer/index.html","previous":{"gitBlob":"b4322098aedbf56577f830eaa2c241e652dd7a40","sha256":"b286ec239070bbe0ec8153bd581634732c624a3a2fa752182f25d2c79170e5ea"},"current":{"gitBlob":"590c906a76579fe5813eaa58a3bc8a1b7d4c0680","sha256":"3dd4ab0e5c0585373d4cbf0108b46e82941dd4925fa84cd6900a04a729d99353"},"selectedCount":1,"scope":"Only scene stylesheet cache URLs changed. Text, sink positions, ownership and route consumers remain unchanged.","mappedIds":[]},{"source":"app/index.html","previous":{"gitBlob":"3d0ca48972fea116c27295a30f788649704b4125","sha256":"b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f"},"current":{"gitBlob":"183d64dd300f2be19c6a3b855e70d60cfc80b669","sha256":"733cf97bd413ad97a6bacfb32c244a6156e74a59907e1caf779755e80d59626d"},"selectedCount":9,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]},{"source":"app/about/index.html","previous":{"gitBlob":"01af87e16f5255f2a74c895964ef4ed79c221e62","sha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae"},"current":{"gitBlob":"d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee","sha256":"47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f"},"selectedCount":12,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]},{"source":"app/how-it-works/index.html","previous":{"gitBlob":"9f56360eb31f3029ad889e662863b72fd901b506","sha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793"},"current":{"gitBlob":"cd95ca47eec9af4fdc7380df4d722bed715c8c98","sha256":"0b1f2c460c15476ce7aff0a2193d63aa202440fdae7ccf476e134e40239d0805"},"selectedCount":73,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]},{"source":"app/viewer/index.html","previous":{"gitBlob":"5a53a030f56a83475254971562895b255c600190","sha256":"e6978cdbb9e10eb18baa6c726b52f26fc21b47a0aaa6e70955ae4a5bbafae4eb"},"current":{"gitBlob":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","sha256":"f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2"},"selectedCount":1,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]},
+    {"source":"app/about/index.html","previous":{"gitBlob":"a50ba49fa72cbe92634ea6e8f1372b73b5fa0c1f","sha256":"507bd7cbfcfb3833bce998f1dc570725a2020f3c397f62db4d44c25d932db07e"},"current":{"gitBlob":"aff9a948d0d174835d94795ccabf317973f2150b","sha256":"7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8"},"selectedCount":12,"scope":"Reviewed high-resolution header asset substitution only. Existing main dispositions matched by source, sink, expression, owner and routes; no new classification or approval.","mappedIds":[["818934853c30ed83","a5766c197d5cac80"],["adb0ff10ad06b63b","8d56d89b0f2a2b26"],["32c980308d2fbea5","32c980308d2fbea5"],["cba0136d007859ed","cba0136d007859ed"],["ef4e16ffad5c7a7e","ef4e16ffad5c7a7e"],["f815efffca50eade","f815efffca50eade"],["a6488223e9857f0f","a6488223e9857f0f"],["5b13de22e762e324","5b13de22e762e324"],["a3f41bc4256f87e0","a3f41bc4256f87e0"],["590af6e23575c2bc","590af6e23575c2bc"],["2abefa608db02e9a","2abefa608db02e9a"],["64816ae86f0fd3ba","64816ae86f0fd3ba"]]},{"source":"app/how-it-works/index.html","previous":{"gitBlob":"e6ac8ed03bbf2e8f02e97c9b6fcb0c74292905fb","sha256":"1aa5e66d0ea6cef8e29ed14eb25295572deb9b375ae9825adb40308d33c69a11"},"current":{"gitBlob":"b792eb1d666722c319782b41c15bc5b5542ccda3","sha256":"fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac"},"selectedCount":73,"scope":"Reviewed high-resolution header asset substitution only. Existing main dispositions matched by source, sink, expression, owner and routes; no new classification or approval.","mappedIds":[["2947824dca642b66","1aa2bc8c28262e2d"],["e4ba64bb855d6656","db43b9a078d162d5"],["b386d0af3b62d516","b386d0af3b62d516"],["6d3985f791bb0cb2","6d3985f791bb0cb2"],["61af1d3c384bba92","61af1d3c384bba92"],["0dd6bddc15a770ce","0dd6bddc15a770ce"],["63eadc8054d5ddc8","63eadc8054d5ddc8"],["2ee696e5b1c6db28","2ee696e5b1c6db28"],["563da105fd1b5c6f","563da105fd1b5c6f"],["2c2017e040519878","2c2017e040519878"],["0a5b8843d9b253db","0a5b8843d9b253db"],["a9778e4878081eeb","a9778e4878081eeb"],["60e7305d1b15e949","60e7305d1b15e949"],["c85e089596b1cee3","c85e089596b1cee3"],["beaa0c4c0a1359b2","beaa0c4c0a1359b2"],["d078af41a9a3a27d","d078af41a9a3a27d"],["f86eddf601d19733","f86eddf601d19733"],["8b104a4c0bf69d52","8b104a4c0bf69d52"],["6e3a391d0b66e80b","6e3a391d0b66e80b"],["751e2130b1072002","751e2130b1072002"],["adfe36d6fcb04332","adfe36d6fcb04332"],["a4e16e6ff1c3be53","a4e16e6ff1c3be53"],["23d4e93d98a5fcca","23d4e93d98a5fcca"],["95ae2d4a50e23118","95ae2d4a50e23118"],["529e87ec219fc098","529e87ec219fc098"],["091438210ed0d67e","091438210ed0d67e"],["978d242f280414f0","978d242f280414f0"],["a61ba9eab1ea80a0","a61ba9eab1ea80a0"],["aa3d2ed77fdd7a36","aa3d2ed77fdd7a36"],["1770ea073a1b1372","1770ea073a1b1372"],["7671bf059a8b0c84","7671bf059a8b0c84"],["b7120fc6dfeafcf1","b7120fc6dfeafcf1"],["a16f9f9f110ad7a4","a16f9f9f110ad7a4"],["856d575372cb5dfd","856d575372cb5dfd"],["70c8d127bfa4e742","70c8d127bfa4e742"],["a3739ecd72e6e372","a3739ecd72e6e372"],["273287a8e4de2ef7","273287a8e4de2ef7"],["b66246ecb4943dd3","b66246ecb4943dd3"],["d8d1136d2cf22ed4","d8d1136d2cf22ed4"],["1d7efcedb6863d12","1d7efcedb6863d12"],["879ad4c751036168","879ad4c751036168"],["f40b4a8c7458cd73","f40b4a8c7458cd73"],["eb826c143ead0edf","eb826c143ead0edf"],["4fefe5d30580bf80","4fefe5d30580bf80"],["7abbe48cc78c75ad","7abbe48cc78c75ad"],["177ccfbb5396246b","177ccfbb5396246b"],["09184570f25b7f28","09184570f25b7f28"],["bd4a4e80319f2b15","bd4a4e80319f2b15"],["89fc30d0058b6ecf","89fc30d0058b6ecf"],["28f643b7707b6ac4","28f643b7707b6ac4"],["1e5cdb37e7b82630","1e5cdb37e7b82630"],["0d54f89201eb83ee","0d54f89201eb83ee"],["f1ad174a09a79acb","f1ad174a09a79acb"],["2f9ee3f7be88e6fe","2f9ee3f7be88e6fe"],["b9634f752578c3c2","b9634f752578c3c2"],["2eb91bf7071ecec9","2eb91bf7071ecec9"],["79ed725835f80dab","79ed725835f80dab"],["146285e791919fe4","146285e791919fe4"],["0796a900259d2257","0796a900259d2257"],["22a52042e7d98b1a","22a52042e7d98b1a"],["bc15f5747b983efa","bc15f5747b983efa"],["6a87977019f8af59","6a87977019f8af59"],["7d98aac950b311cd","7d98aac950b311cd"],["395f42ec1a021f76","395f42ec1a021f76"],["56211c4e829272ff","56211c4e829272ff"],["3f2b1dcf044e6f8c","3f2b1dcf044e6f8c"],["2614f2d725374623","2614f2d725374623"],["b8688bd20d661bc8","b8688bd20d661bc8"],["87cefe410244a394","87cefe410244a394"],["57b02fd4bb10ea94","57b02fd4bb10ea94"],["22692ad804ebaf30","22692ad804ebaf30"],["92620c9a533cf458","92620c9a533cf458"],["f9d97b17b38846b8","f9d97b17b38846b8"]]},{"source":"app/index.html","previous":{"gitBlob":"72f470c155aac40c3860ebb306b80afe45917412","sha256":"6b7ca5efc22441f2000d8b3c480e8283181893ab14ed5bbece5686f9a14eef95"},"current":{"gitBlob":"0c453b9ae1d90af4bd50c7d9ff1e1af313191456","sha256":"bcf50cb611de2f891af8581664d9653a43e6adf06171102561831ecdd6a98fa6"},"selectedCount":9,"scope":"Reviewed high-resolution header asset substitution only. Existing main dispositions matched by source, sink, expression, owner and routes; no new classification or approval.","mappedIds":[["63456dacca4ac670","accc2c2df6fddfd9"],["8f1ed2474b92eb96","a18fb18338da3fba"],["6b6a56a25b379769","6b6a56a25b379769"],["e1c42096f821eb39","e1c42096f821eb39"],["0eecdf273dc51861","0eecdf273dc51861"],["df91c4c4efbff383","df91c4c4efbff383"],["fb46afca25fdf586","fb46afca25fdf586"],["192a2aa0c3cd0242","192a2aa0c3cd0242"],["2437b2875bf85784","2437b2875bf85784"]]}
+  ],"headerSourceRevalidation":{"scope":"Header logo resolution and theme cache revision; reviewed text, sink and ownership preserved by exact matching.","mappedIds":[["818934853c30ed83","818934853c30ed83"],["adb0ff10ad06b63b","adb0ff10ad06b63b"],["32c980308d2fbea5","32c980308d2fbea5"],["cba0136d007859ed","cba0136d007859ed"],["ef4e16ffad5c7a7e","ef4e16ffad5c7a7e"],["f815efffca50eade","f815efffca50eade"],["a6488223e9857f0f","a6488223e9857f0f"],["5b13de22e762e324","5b13de22e762e324"],["a3f41bc4256f87e0","a3f41bc4256f87e0"],["590af6e23575c2bc","590af6e23575c2bc"],["2abefa608db02e9a","2abefa608db02e9a"],["64816ae86f0fd3ba","64816ae86f0fd3ba"],["2947824dca642b66","2947824dca642b66"],["e4ba64bb855d6656","e4ba64bb855d6656"],["b386d0af3b62d516","b386d0af3b62d516"],["6d3985f791bb0cb2","6d3985f791bb0cb2"],["61af1d3c384bba92","61af1d3c384bba92"],["0dd6bddc15a770ce","0dd6bddc15a770ce"],["63eadc8054d5ddc8","63eadc8054d5ddc8"],["2ee696e5b1c6db28","2ee696e5b1c6db28"],["563da105fd1b5c6f","563da105fd1b5c6f"],["2c2017e040519878","2c2017e040519878"],["0a5b8843d9b253db","0a5b8843d9b253db"],["a9778e4878081eeb","a9778e4878081eeb"],["60e7305d1b15e949","60e7305d1b15e949"],["c85e089596b1cee3","c85e089596b1cee3"],["beaa0c4c0a1359b2","beaa0c4c0a1359b2"],["d078af41a9a3a27d","d078af41a9a3a27d"],["f86eddf601d19733","f86eddf601d19733"],["8b104a4c0bf69d52","8b104a4c0bf69d52"],["6e3a391d0b66e80b","6e3a391d0b66e80b"],["751e2130b1072002","751e2130b1072002"],["adfe36d6fcb04332","adfe36d6fcb04332"],["a4e16e6ff1c3be53","a4e16e6ff1c3be53"],["23d4e93d98a5fcca","23d4e93d98a5fcca"],["95ae2d4a50e23118","95ae2d4a50e23118"],["529e87ec219fc098","529e87ec219fc098"],["091438210ed0d67e","091438210ed0d67e"],["978d242f280414f0","978d242f280414f0"],["a61ba9eab1ea80a0","a61ba9eab1ea80a0"],["aa3d2ed77fdd7a36","aa3d2ed77fdd7a36"],["1770ea073a1b1372","1770ea073a1b1372"],["7671bf059a8b0c84","7671bf059a8b0c84"],["b7120fc6dfeafcf1","b7120fc6dfeafcf1"],["a16f9f9f110ad7a4","a16f9f9f110ad7a4"],["856d575372cb5dfd","856d575372cb5dfd"],["70c8d127bfa4e742","70c8d127bfa4e742"],["a3739ecd72e6e372","a3739ecd72e6e372"],["273287a8e4de2ef7","273287a8e4de2ef7"],["b66246ecb4943dd3","b66246ecb4943dd3"],["d8d1136d2cf22ed4","d8d1136d2cf22ed4"],["1d7efcedb6863d12","1d7efcedb6863d12"],["879ad4c751036168","879ad4c751036168"],["f40b4a8c7458cd73","f40b4a8c7458cd73"],["eb826c143ead0edf","eb826c143ead0edf"],["4fefe5d30580bf80","4fefe5d30580bf80"],["7abbe48cc78c75ad","7abbe48cc78c75ad"],["177ccfbb5396246b","177ccfbb5396246b"],["09184570f25b7f28","09184570f25b7f28"],["bd4a4e80319f2b15","bd4a4e80319f2b15"],["89fc30d0058b6ecf","89fc30d0058b6ecf"],["28f643b7707b6ac4","28f643b7707b6ac4"],["1e5cdb37e7b82630","1e5cdb37e7b82630"],["0d54f89201eb83ee","0d54f89201eb83ee"],["f1ad174a09a79acb","f1ad174a09a79acb"],["2f9ee3f7be88e6fe","2f9ee3f7be88e6fe"],["b9634f752578c3c2","b9634f752578c3c2"],["2eb91bf7071ecec9","2eb91bf7071ecec9"],["79ed725835f80dab","79ed725835f80dab"],["146285e791919fe4","146285e791919fe4"],["0796a900259d2257","0796a900259d2257"],["22a52042e7d98b1a","22a52042e7d98b1a"],["bc15f5747b983efa","bc15f5747b983efa"],["6a87977019f8af59","6a87977019f8af59"],["7d98aac950b311cd","7d98aac950b311cd"],["395f42ec1a021f76","395f42ec1a021f76"],["56211c4e829272ff","56211c4e829272ff"],["3f2b1dcf044e6f8c","3f2b1dcf044e6f8c"],["2614f2d725374623","2614f2d725374623"],["b8688bd20d661bc8","b8688bd20d661bc8"],["87cefe410244a394","87cefe410244a394"],["57b02fd4bb10ea94","57b02fd4bb10ea94"],["22692ad804ebaf30","22692ad804ebaf30"],["92620c9a533cf458","92620c9a533cf458"],["f9d97b17b38846b8","f9d97b17b38846b8"],["63456dacca4ac670","63456dacca4ac670"],["8f1ed2474b92eb96","8f1ed2474b92eb96"],["6b6a56a25b379769","6b6a56a25b379769"],["e1c42096f821eb39","e1c42096f821eb39"],["0eecdf273dc51861","0eecdf273dc51861"],["df91c4c4efbff383","df91c4c4efbff383"],["fb46afca25fdf586","fb46afca25fdf586"],["192a2aa0c3cd0242","192a2aa0c3cd0242"],["2437b2875bf85784","2437b2875bf85784"],["7577644e133d8018","7577644e133d8018"]]}
 }
