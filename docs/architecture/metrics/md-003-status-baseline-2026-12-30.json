@@ -614,7 +614,7 @@
     }
   },
   "publicInteractionCalibration": {
-    "scope": "Remaining explicit public runtime consumers in the pinned navigation crosswalk. Viewer header, Landing carousel and public video are separate from the public header and browser accessibility. Shared implementation is non-additive; scores reuse the existing public runtime rubric, not observed effort.",
+    "scope": "Public runtime consumers in the pinned navigation crosswalk. Viewer header, Landing carousel, public video and the Como funciona disclosure are separate from the public header and browser accessibility. Shared implementation is non-additive; scores reuse the existing public runtime rubric, not observed effort.",
     "source": {
       "commit": "b0a4acf75459f722b92fa682498548f60c8e307c",
       "path": "tools/ci/tst-004-public-navigation-crosswalk.json",
@@ -643,6 +643,21 @@
           "development-carousel-and-theme-state"
         ]
       },
+        {
+          "contract": "CMP-013",
+          "consumer": "how-economy-disclosure",
+          "effort": 2,
+          "criticality": 2,
+          "assertions": [
+            "about-skip-link-and-how-economy-disclosure"
+          ],
+          "sourceLabel": "Como funciona economy disclosure semantics",
+          "authority": "Plano Diretor v0.9 CMP-013: single #economyDetail panel follows the active row and only one card is expanded. The About skip link is excluded.",
+          "supportingSource": {
+            "path": "tests/ci/public-navigation-semantic-browser.mjs",
+            "blob": "f56988937922471da263177b8ac5dbecf9fb8e42"
+          }
+        },
       {
         "contract": "TST-021",
         "consumer": "public-video-fullscreen",
@@ -654,9 +669,9 @@
       }
     ],
     "totals": {
-      "pairs": 3,
-      "effort": 6,
-      "criticality": 6
+        "pairs": 4,
+        "effort": 8,
+        "criticality": 8
     }
   }
 }

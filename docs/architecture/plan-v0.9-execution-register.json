@@ -307,6 +307,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/viewer/scene-adapters.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+          "detail": "A montagem real do Viewer verifica o uso do renderizador compartilhado sem preparação ou filtragem exclusivas do Configurador e preserva a cena de origem. Os pins ativos da matriz foram atualizados. O recorte não comprova equivalência visual hospedada nem encerra MD-002."
+        },
         {"source":"app/tools/test-v5-normal-save.js; app/tools/test-v5-endpoint-safety.js; tools/ci/tst-002-v5-save-crosswalk.json","sha":"9eecdd98f84800476d7c6a9f49a881d037e8cfa0","detail":"Pins do recorte ARC-12 atualizados após substituir verificações textuais sem efeito pela matriz comportamental de autorização V5. Nenhuma mudança de runtime, autorização ou fechamento global."},
         {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","detail":"Development push now validates the assertion crosswalks with the existing selector suite, including shared-scene-only changes. The regression checks the three crosswalk paths and the push command; matrix pins refresh workflow provenance. No runtime or hosted behavior changes."},
         {
@@ -601,6 +605,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json; tests/md002-arc-obligation-matrix.test.mjs; tests/test_md003_contract_calibration.py",
+          "detail": "A calibração de interações públicas inclui CMP-013 no consumidor do painel Como funciona, com a prova histórica de exclusividade e posição do painel. Duas auditorias verificam a fonte e a rubrica relativa. O link de salto de Quem somos fica fora do par; a estimativa não representa esforço observado nem encerra MD-003."
+        },
         {
           "source": "docs/architecture/metrics/md-003-status-baseline-2026-12-30-arc.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs",
           "sha": "127e907aec18c6e32161a249457c706311dd211f",
@@ -4326,6 +4334,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://6b36bd1efd9c43e9e0201acd--mobilipresenter2d.netlify.app/config/; https://6b36bd1efd9c43e9e0201acd--mobilipresenter2d.netlify.app/admin; PR #1685",
+          "sha": "ed48d3b1327e387cf6139d1bac042ca01eebe2ea",
+          "detail": "O usuário confirmou com o Narrador o funcionamento no Admin e no Configurador da prévia isolada, para motivos de controles bloqueados e retorno do foco ao item vizinho após remoção em rascunho sem salvar. O relato não transcreve os anúncios e não comprova publicação em produção ou todos os estados assistivos."
+        },
         {"source":"app/viewer/viewer.js; app/viewer/index.html; tests/viewer-base-price-browser-gate.mjs","sha":"0bd18cead665f567632d883d88303816aeb46094","detail":"O Viewer móvel sincroniza a vista técnica atual, contador e aria-current após rolagem manual. O gate existente passou em Chromium e WebKit locais, incluindo navegação por teclado e rolagem. A revisão assistiva humana permanece separada."},
         {"source": "app/admin/admin.js; app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs; PR #1664 / #1667", "sha": "cdfcf6af4d7c7863bee3d6d2681b40758f41f747", "detail": "Main includes catalog-backed disabled reasons for protected material removal and the last associated material. Local Chromium verified both and no configuration write. Human assistive review remains pending."},
         {
@@ -6048,6 +6061,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://6b36bd1efd9c43e9e0201acd--mobilipresenter2d.netlify.app/config/; https://6b36bd1efd9c43e9e0201acd--mobilipresenter2d.netlify.app/admin; PR #1685",
+          "sha": "ed48d3b1327e387cf6139d1bac042ca01eebe2ea",
+          "detail": "O usuário confirmou com o Narrador o funcionamento no Admin e no Configurador da prévia isolada, para motivos de controles bloqueados e retorno do foco ao item vizinho após remoção em rascunho sem salvar. O relato não transcreve os anúncios e não comprova publicação em produção ou todos os estados assistivos."
+        },
         {"source":"app/viewer/viewer.js; app/viewer/index.html; tests/viewer-base-price-browser-gate.mjs","sha":"0bd18cead665f567632d883d88303816aeb46094","detail":"O Viewer móvel sincroniza a vista técnica atual, contador e aria-current após rolagem manual. O gate existente passou em Chromium e WebKit locais, incluindo navegação por teclado e rolagem. A revisão assistiva humana permanece separada."},
         {"source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; PR #1664 / #1667", "sha": "cdfcf6af4d7c7863bee3d6d2681b40758f41f747", "detail": "Main includes the two material-removal disabled-reason browser assertions. The reviewed preview passed and the main squash tree matches. Human assistive review remains pending."},
         {
