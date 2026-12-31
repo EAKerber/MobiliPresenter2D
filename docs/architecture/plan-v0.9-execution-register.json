@@ -607,6 +607,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"docs/architecture/metrics/md-003-status-baseline-2026-12-31-readback.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs","sha":"2072625588dfd6e2ac034a8687984b48d1282d51","detail":"Duas verificações independentes recalculam as seis trilhas do registro fixado após o fechamento de MD-002/TST-002/TST-004. O readback publica denominadores aplicáveis, percentuais confirmados e limites superiores para estados parciais ou desconhecidos. As calibrações de contrato/consumidor permanecem separadas e não aditivas; a cobertura global ponderada e o esforço observado continuam desconhecidos."},
         {
           "source": "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json; tests/md002-arc-obligation-matrix.test.mjs; tests/test_md003_contract_calibration.py",
           "detail": "A calibração de interações públicas inclui CMP-013 no consumidor do painel Como funciona, com a prova histórica de exclusividade e posição do painel. Duas auditorias verificam a fonte e a rubrica relativa. O link de salto de Quem somos fica fora do par; a estimativa não representa esforço observado nem encerra MD-003."

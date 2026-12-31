@@ -1,0 +1,92 @@
+{
+  "schema": "PlanV09MetricReadback/1",
+  "capturedAt": "2026-12-31",
+  "source": {
+    "commit": "2072625588dfd6e2ac034a8687984b48d1282d51",
+    "path": "docs/architecture/plan-v0.9-execution-register.json",
+    "blob": "595a7b787a9aaace8841ef2ae363a6e2ee21d953"
+  },
+  "rules": {
+    "unit": "Registered objective per dimension; not effort or atomic contract coverage.",
+    "confirmed": "Only done receives credit. Exclude not_applicable from each denominator.",
+    "upper": "Includes partial, unknown, unreviewed and blocked as potentially complete; excludes not_present.",
+    "rounding": "Percentages rounded half up to two decimals.",
+    "effort": "Relative effort and criticality are calibrated only in the referenced contract-consumer scopes. No global weighted completion or calendar estimate is supported."
+  },
+  "dimensions": {
+    "reconciliation": {
+      "counts": {
+        "done": 122,
+        "partial": 3
+      },
+      "applicable": 125,
+      "confirmedPct": 97.6,
+      "possibleUpperPct": 100.0
+    },
+    "local": {
+      "counts": {
+        "done": 119,
+        "not_applicable": 3,
+        "partial": 2,
+        "unknown": 1
+      },
+      "applicable": 122,
+      "confirmedPct": 97.54,
+      "possibleUpperPct": 100.0
+    },
+    "development": {
+      "counts": {
+        "done": 116,
+        "not_applicable": 6,
+        "partial": 3
+      },
+      "applicable": 119,
+      "confirmedPct": 97.48,
+      "possibleUpperPct": 100.0
+    },
+    "main": {
+      "counts": {
+        "done": 107,
+        "not_applicable": 14,
+        "partial": 3,
+        "unknown": 1
+      },
+      "applicable": 111,
+      "confirmedPct": 96.4,
+      "possibleUpperPct": 100.0
+    },
+    "technicalValidation": {
+      "counts": {
+        "done": 118,
+        "not_applicable": 4,
+        "partial": 3
+      },
+      "applicable": 121,
+      "confirmedPct": 97.52,
+      "possibleUpperPct": 100.0
+    },
+    "approvalPublication": {
+      "counts": {
+        "done": 32,
+        "not_applicable": 88,
+        "partial": 2,
+        "unknown": 3
+      },
+      "applicable": 37,
+      "confirmedPct": 86.49,
+      "possibleUpperPct": 100.0
+    }
+  },
+  "contractScopes": [
+    {
+      "path": "docs/architecture/metrics/md-003-status-baseline-2026-12-30-arc.json",
+      "scope": "Declared ARC contract-consumer pairs; ARC-09 coupled to ARC-13; ARC-16 unresolved.",
+      "blob": "7144af1a570d995afea625015bc2facffb460fc2"
+    },
+    {
+      "path": "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json",
+      "scope": "Bounded lifecycle and public interaction calibrations plus non-ARC contracts. Scopes may overlap and are not additive.",
+      "blob": "2368d1fe9645402246de2d59a742238ef9b9ca9c"
+    }
+  ]
+}
