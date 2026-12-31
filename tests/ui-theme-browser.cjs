@@ -627,7 +627,9 @@ async function main() {
                 const rect = image.getBoundingClientRect();
                 return {
                   src: image.getAttribute("src"),
-                  expectedSrc: configBrand ? "/branding/logo-" + expectedVariant + "-splash-1548.png" : image.getAttribute("data-src-" + expectedVariant),
+                  expectedSrc: "/branding/logo-" + expectedVariant + "-splash-1548.png",
+                  declaredLight: image.getAttribute("data-src-light"),
+                  declaredDark: image.getAttribute("data-src-dark"),
                   configBrand,
                   theme,
                   configHeaderBackground: configHeader ? getComputedStyle(configHeader).backgroundColor : null,
@@ -652,6 +654,12 @@ async function main() {
                 "Configurator uses the logo with contrast against its actual background");
               if (palette === "light") await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
             }
+            // Compare against canonical paths independently of the page's
+            // attributes, so swapping both declarations cannot hide a regression.
+            assert(brandReadback.filter(image => !image.configBrand).every(image =>
+              image.declaredLight === "/branding/logo-light-splash-1548.png" &&
+              image.declaredDark === "/branding/logo-dark-splash-1548.png"),
+              shell.path + " declares both canonical brand variants");
             assert(brandReadback.every(image => image.src && image.src === image.expectedSrc),
               shell.path + " brand asset follows its surface contract in " + palette + " mode");
             const visibleBrandImages = brandReadback.filter(image => image.visible);
