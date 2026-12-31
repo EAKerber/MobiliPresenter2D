@@ -148,6 +148,40 @@ test("temporary access lifecycle against an isolated PostgreSQL database", { ski
   const redeemHttp = (await import("../netlify/functions/access-redeem.mjs")).default;
   const statusHttp = (await import("../netlify/functions/access-session-status.mjs")).default;
   const logoutHttp = (await import("../netlify/functions/access-session-logout.mjs")).default;
+  // Run the actual Buyer handler against the real runtime-role session store.
+  // Only Identity and Blob storage are synthetic. No production store is available.
+  const { createLocalBuyerFixture } = await import("./ci/local-buyer-config-fixture.mjs");
+  const fixture = createLocalBuyerFixture();
+  let blobOpens = 0;
+  let blobReads = 0;
+  globalThis.__m2dBuyerSessionProviders = {
+    getUser: async () => null,
+    getStore: () => { throw new Error("production store forbidden"); },
+    getDeployStore: (options) => {
+      assert.deepEqual(options, { name: "configurator-settings", consistency: "strong" });
+      blobOpens++;
+      return { getWithMetadata: async (key, options) => {
+        assert.equal(key, "published");
+        assert.deepEqual(options, { type: "text", consistency: "strong" });
+        blobReads++;
+        return { data: JSON.stringify(fixture.administration), etag: '"synthetic-v5"' };
+      } };
+    },
+  };
+  let buyerHttp;
+  try {
+    const handlerUrl = new URL("../netlify/functions/buyer-configuration.mjs", import.meta.url);
+    let source = await readFile(handlerUrl, "utf8");
+    const blobImport = 'import { getDeployStore, getStore } from "@netlify/blobs";';
+    const identityImport = 'import { getUser } from "@netlify/identity";';
+    assert.ok(source.includes(blobImport) && source.includes(identityImport));
+    source = source.replace(blobImport, 'const { getDeployStore, getStore, getUser } = globalThis.__m2dBuyerSessionProviders;')
+      .replace(identityImport, "")
+      .replace(/from "(\.\.?\/[^"]+)";/g, (_match, relative) => 'from "' + new URL(relative, handlerUrl).href + '";');
+    buyerHttp = (await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"))).default;
+  } finally {
+    delete globalThis.__m2dBuyerSessionProviders;
+  }
   const origin = "https://example.test";
   const request = (path, method, body, cookie, requestOrigin = origin) => new Request(origin + path, {
     method, headers: {
@@ -181,11 +215,26 @@ test("temporary access lifecycle against an isolated PostgreSQL database", { ski
   const cookie = setCookie.split(";")[0];
   const status = () => statusHttp(request("/api/access/session/status", "POST", undefined, cookie));
   assert.deepEqual(await (await status()).json(), { authenticated: true, email: "buyer@example.test", accessType: "temporary" });
+  const buyer = (sessionCookie) => buyerHttp(
+    request("/api/buyer-configuration", "GET", undefined, sessionCookie),
+    { deploy: { context: "deploy-preview" } },
+  );
+  const buyerResponse = await buyer(cookie);
+  assert.equal(buyerResponse.status, 200, "redeemed database session opens the Buyer projection");
+  assert.equal(buyerResponse.headers.get("cache-control"), "no-store, max-age=0");
+  assert.deepEqual(await buyerResponse.json(), fixture.payload, "only the validated Buyer projection is returned");
+  assert.equal(blobOpens, 1);
+  assert.equal(blobReads, 1);
+  assert.equal((await buyer(tokens.ACCESS_COOKIE_NAME + "=invalid")).status, 401);
+  assert.equal(blobOpens, 1, "invalid sessions are denied before opening Blob storage");
   assert.equal((await redeemHttp(request("/api/access/redeem", "POST", { token: deliveredToken }))).status, 400);
   const loggedOut = await logoutHttp(request("/api/access/session/logout", "POST", undefined, cookie));
   assert.equal(loggedOut.status, 200);
   assert.match(loggedOut.headers.get("set-cookie"), /Max-Age=0/);
   assert.deepEqual(await (await status()).json(), { authenticated: false });
+  assert.equal((await buyer(cookie)).status, 401, "logged-out database sessions cannot read Buyer data");
+  assert.equal(blobOpens, 1, "logout denial precedes Blob access");
+  assert.equal(blobReads, 1);
   const revoked = await grants(request("/api/access/grants", "DELETE", { grantId }));
   assert.equal(revoked.status, 200);
   assert.deepEqual(await revoked.json(), { ok: true, grantId });
@@ -213,9 +262,14 @@ test("temporary access lifecycle against an isolated PostgreSQL database", { ski
   const staffCookie = staffRedeem.headers.get("set-cookie").split(";")[0];
   const staffStatus = () => statusHttp(request("/api/access/session/status", "POST", undefined, staffCookie));
   assert.equal((await (await staffStatus()).json()).authenticated, true);
+  assert.equal((await buyer(staffCookie)).status, 200, "a Staff-issued grant opens the Buyer projection");
+  assert.equal(blobOpens, 2);
   const staffRevoke = await grants(request("/api/access/grants", "DELETE", { grantId: staffResult.grantId }));
   assert.equal(staffRevoke.status, 200);
   assert.deepEqual(await (await staffStatus()).json(), { authenticated: false });
+  assert.equal((await buyer(staffCookie)).status, 401, "revocation invalidates Buyer access immediately");
+  assert.equal(blobOpens, 2, "revocation denial precedes Blob access");
+  assert.equal(blobReads, 2);
   const staffStored = await owner.query("SELECT revoked_by_identity_id FROM access_control.access_grants WHERE id = $1", [staffResult.grantId]);
   assert.equal(staffStored.rows[0].revoked_by_identity_id, "synthetic-staff");
   actor = { id: "synthetic-admin", roles: ["admin"] };

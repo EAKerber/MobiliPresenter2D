@@ -899,6 +899,10 @@
       "approvalPublication": "not_applicable",
       "evidence": [
         {
+          "source": "tests/access-postgres-lifecycle.test.mjs; netlify/functions/buyer-configuration.mjs; tools/ci/tst-002-access-boundary-crosswalk.json",
+          "detail": "An isolated PostgreSQL 16.15 run exercises the actual Buyer handler after grant redemption, logout and revocation. The valid session returns the bounded projection; invalid sessions are denied before synthetic Blob access. Identity and Blob are synthetic, and hosted email remains unverified."
+        },
+        {
           "source": "tests/access-postgres-lifecycle.test.mjs; tests/sql/md006-access-lifecycle-rollback.sql",
           "sha": "f35cdaa074818bd6c5ea31970c408d078dfd6464",
           "detail": "Em 2026-12-30, o teste completo passou sem skips no checkout 52c26c5 usando PostgreSQL 16 local descartável, papel access_runtime e handlers HTTP com identidade e email sintéticos. Houve um único resgate concorrente, revogação e rollback da prova SQL sem concessões residuais. O contêiner foi removido. Identity e entrega hospedadas permanecem sem comprovação."
@@ -1553,6 +1557,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/access-postgres-lifecycle.test.mjs; netlify/functions/buyer-configuration.mjs; tools/ci/tst-002-access-boundary-crosswalk.json",
+          "detail": "An isolated PostgreSQL 16.15 run exercises the actual Buyer handler after grant redemption, logout and revocation. The valid session returns the bounded projection; invalid sessions are denied before synthetic Blob access. Identity and Blob are synthetic, and hosted email remains unverified."
+        },
         {
           "source": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52862599252",
           "detail": "Main 43473f7 ran the Admin V5 save/readback and Buyer parity flow successfully. The crosswalk distinguishes additional development assertions and hosted evidence; the signature-trigger change does not prove a complete main or hosted run."

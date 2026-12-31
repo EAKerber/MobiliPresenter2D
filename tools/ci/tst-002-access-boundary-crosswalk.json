@@ -248,6 +248,25 @@
         "kind": "concurrent HTTP redemption; hosted identity separate"
       }
     },
+    "buyerSessionProjection": {
+      "assertionId": "GRANTS.POSTGRES.BUYER.PROJECTION",
+      "consumer": "Protected Buyer configuration endpoint",
+      "risk": "A redeemed session cannot read its projection, or a revoked session opens protected storage.",
+      "source": {
+        "file": "tests/access-postgres-lifecycle.test.mjs",
+        "anchors": [
+          "assert.deepEqual(await buyerResponse.json(), fixture.payload, \"only the validated Buyer projection is returned\");",
+          "assert.equal((await buyer(cookie)).status, 401, \"logged-out database sessions cannot read Buyer data\");",
+          "assert.equal((await buyer(staffCookie)).status, 401, \"revocation invalidates Buyer access immediately\");",
+          "assert.equal(blobOpens, 2, \"revocation denial precedes Blob access\");"
+        ]
+      },
+      "fixture": "Real Buyer handler and runtime-role PostgreSQL session; synthetic Identity and isolated in-memory Blob.",
+      "evidence": {
+        "level": "E2",
+        "kind": "Local composition only; hosted Identity, email and production remain unverified."
+      }
+    },
     "staffLifecycle": {
       "assertionId": "GRANTS.POSTGRES.HTTP.STAFF",
       "consumer": "Staff grant administration and customer denial",
