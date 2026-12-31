@@ -807,6 +807,9 @@
       {
         "id": "reviewed-config-loading",
         "anchor": "unverified configurator must remain hidden before the runtime starts",
+      "additionalAnchors": [
+        "assert.equal(buyerRequests,1,\"the running configurator must receive the simulated publication failure\")"
+      ],
         "contract": "Unvalidated configuration stays hidden",
         "risk": "Configurator flashes unpublished state",
         "consumer": "Configurador",

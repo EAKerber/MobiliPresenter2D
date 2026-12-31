@@ -53,7 +53,11 @@ const server=http.createServer((req,res)=>{
   const runtimeIntercepted=new Promise(resolve=>{runtimePaused=resolve});
   const runtimeGate=new Promise(resolve=>{releaseRuntime=resolve});
   await page.route("**/app.js?*",async route=>{runtimePaused();await runtimeGate;await route.continue()});
-  await page.route("**/api/buyer-configuration",r=>r.fulfill({status:503,body:"{}"}));
+  let buyerRequests=0;
+  await page.route("**/api/buyer-configuration",r=>{
+    buyerRequests++;
+    return r.fulfill({status:503,body:"{}"});
+  });
   try {
     await page.goto(base+"/config/",{waitUntil:"commit"});
     let timeout;
@@ -68,6 +72,7 @@ const server=http.createServer((req,res)=>{
       "unverified configurator must remain hidden before the runtime starts");
   } finally { releaseRuntime(); }
   await page.waitForFunction(()=>document.documentElement.dataset.publishedConfigurationStatus==="invalid");
+  assert.equal(buyerRequests,1,"the running configurator must receive the simulated publication failure");
   assert.equal(await page.locator(".workspace").isVisible(),false);
   assert.equal(await page.locator(".published-config-error").isVisible(),true);
   console.log("Public focus, navigation, intro and fail-closed configuration passed");
