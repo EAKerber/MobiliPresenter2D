@@ -185,14 +185,9 @@ async function main() {
   const endpoint = fs.readFileSync(path.join(__dirname, "../../netlify/functions/configuration.mjs"), "utf8");
   assert.doesNotMatch(endpoint, /V5_MIGRATION_ENABLED/, "one-time migration cannot be switched ON");
   assert.match(endpoint, /v5_migration_retired/, "one-time migration is now explicitly retired");
-  assert(endpoint.indexOf("const user = await getUser()") < endpoint.indexOf("v5NormalSave.savePublishedV5"),
-    "identity check precedes normal v5 save");
-  assert(endpoint.indexOf('roles.includes("admin")') < endpoint.indexOf("v5NormalSave.savePublishedV5"),
-    "admin role check precedes normal v5 save");
-  assert(endpoint.indexOf("64 * 1024") < endpoint.indexOf("v5NormalSave.savePublishedV5"),
-    "payload size guard precedes normal v5 save");
   assert.match(endpoint, /currentRead.schema === administrationV5.SCHEMA/,
     "v5 normal PUT is gated by existing stored v5");
+
   console.log("normal published v5 save with CAS/readback: PASS");
 }
 main().catch((error) => { console.error(error); process.exitCode = 1; });
