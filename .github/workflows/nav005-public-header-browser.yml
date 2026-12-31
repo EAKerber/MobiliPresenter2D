@@ -34,6 +34,9 @@ on:
       - 'scripts/compile-primary-pages.mjs'
       - 'tests/arc03c-source-authority.test.mjs'
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'app/config/index.html'
+      - 'app/app.js'
+      - 'app/styles.css'
       - 'tests/viewer-secondary-header-browser-gate.mjs'
       - '.github/workflows/nav005-public-header-browser.yml'
 

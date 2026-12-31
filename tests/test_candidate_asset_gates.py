@@ -84,6 +84,14 @@ class CandidateAssetGateTests(unittest.TestCase):
         metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
         return metadata_path, image_path, metadata
 
+    def test_stone_test_dependencies_trigger_candidate_gate(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/candidate-assets.yml").read_text(encoding="utf-8")
+        pull_request, push = workflow.split("  pull_request:", 1)[1].split("  push:", 1)
+        push = push.split("  workflow_dispatch:", 1)[0]
+        for event in (pull_request, push):
+            for dependency in ("tools/materialize_stone_cleanplate.py", "tools/build_stone_surface_masks.py"):
+                self.assertIn("- '" + dependency + "'", event)
+
     def test_valid_review_candidate_passes_structural_gate(self):
         metadata_path, _, _ = self.make_candidate()
         record = gates.validate_candidate(metadata_path, self.roles, self.cases, self.candidate_root)
