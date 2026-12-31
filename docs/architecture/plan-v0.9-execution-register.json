@@ -1554,6 +1554,10 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": ".github/workflows/flow-layout-browser.yml; .github/workflows/keyboard-browser.yml; tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "detail": "Current scene-state-signature.js now selects both executable V5 and keyboard browser workflows on PR and push. The legacy fingerprint path remains covered. Local selector contracts passed; hosted validation and broader reachability remain separate."
+        },
+        {
           "source": "tools/ci/test-impact-bundles.json; tests/buyer-v5-browser.cjs",
           "detail": "O contrato do servico controlado e sua descricao acessivel agora tem ancora executavel no mapa existente. A prova local Admin sintetico para Buyer passou com regra ativa e reversao; nao comprova Identity hospedada."
         },
@@ -2071,6 +2075,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": ".github/workflows/flow-layout-browser.yml; .github/workflows/keyboard-browser.yml; tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "detail": "Current scene-state-signature.js now selects both executable V5 and keyboard browser workflows on PR and push. The legacy fingerprint path remains covered. Local selector contracts passed; hosted validation and broader reachability remain separate."
+        },
         {
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml",
           "detail": "O mapa vincula a regressao do servico acessivel ao gate de navegador existente em PR e push. A prova sintetica Admin para Buyer passou localmente; cobertura hospedada e humana permanecem separadas."

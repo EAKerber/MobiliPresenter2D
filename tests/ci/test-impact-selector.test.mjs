@@ -1064,7 +1064,7 @@ test('V5 persistence and retired migration sources select their offline safety g
   }
 });
 test('core runtime changes select the workflows that actually watch each source', () => {
-  const sources = ['browser-compat', 'fingerprint', 'finishes', 'item-capabilities',
+  const sources = ['browser-compat', 'fingerprint', 'scene-state-signature', 'finishes', 'item-capabilities',
     'published-configuration', 'runtime-contracts', 'state', 'stone',
     'technical-drawings', 'validation', 'visibility'];
   const workflows = {
@@ -1677,4 +1677,27 @@ test('CSS painted uncertainty inputs select the executable flow gate', () => {
       && entry.commands.includes('node --test tests/css01-uncertainty-classification.test.mjs')), file);
   }
   assert(workflow.includes('node --test tests/css01-uncertainty-classification.test.mjs'));
+});
+
+test('TST-004 current scene signature reaches the V5 and keyboard browser gates', () => {
+  const source = 'app/core/scene-state-signature.js';
+  const config = readFileSync(path.join(root, 'app/config/index.html'), 'utf8');
+  assert(config.includes('core/scene-state-signature.js?'), 'current startup dependency');
+  const selection = selectBundles([source], map);
+  assert.equal(selection.fallback.enabled, false);
+  for (const [bundleId, workflowName, command] of [
+    ['configurator-flow-layout', 'flow-layout-browser', 'node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review'],
+    ['configurator-keyboard', 'keyboard-browser', 'node tests/keyboard-browser.cjs']
+  ]) {
+    const workflowPath = `.github/workflows/${workflowName}.yml`;
+    const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+    const bundle = selection.selectedBundles.find(entry => entry.id === bundleId);
+    assert(bundle?.execution.some(entry => entry.workflow === workflowPath), bundleId);
+    for (const name of ['pull_request', 'push']) {
+      const event = workflow.events.find(entry => entry.name === name);
+      assert(event?.paths?.includes(source), workflowName + ' ' + name);
+    }
+    assert(workflow.commands.some(entry => entry.command.includes(command) && !entry.if && !entry.jobIf),
+      workflowName + ' executable browser check');
+  }
 });
