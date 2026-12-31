@@ -225,27 +225,36 @@ class ContractCalibration(unittest.TestCase):
         self.assertEqual(calibration["totals"], {"pairs": 2, "effort": 4, "criticality": 4})
 
 
-    def test_public_navigation_slice(self):
+    def test_public_navigation_and_interaction_slices(self):
         import hashlib
         baseline = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json").read_text(encoding="utf8"))
-        calibration = baseline["publicNavigationCalibration"]
-        source = calibration["source"]
+        navigation = baseline["publicNavigationCalibration"]
+        interaction = baseline["publicInteractionCalibration"]
+        self.assertEqual(navigation["source"], interaction["source"])
+        source = navigation["source"]
         raw = (ROOT / source["path"]).read_bytes().replace(b"\r\n", b"\n")
         self.assertEqual(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(), source["blob"])
         assertions = {a["assertionId"]: a for a in json.loads(raw)["assertions"]}
-        selected = ["nav-routes-controller-theme-state", "menu-keyboard-pointer-and-focus"]
-        expected = {c: selected for c in ("NAV-004", "NAV-005")}
-        for assertion_id in selected:
-            contracts = assertions[assertion_id]["contract"]
-            self.assertTrue(all(any(c == label.split()[0] for label in contracts) for c in expected))
+        expected = {
+            ("NAV-004", "public-header-navigation"): ["nav-routes-controller-theme-state", "menu-keyboard-pointer-and-focus"],
+            ("NAV-005", "public-header-navigation"): ["nav-routes-controller-theme-state", "menu-keyboard-pointer-and-focus", "public-header-fit-and-how-hero-visibility"],
+            ("NAV-005", "viewer-first-level-header"): ["viewer-shared-first-level-header"],
+            ("CMP-003", "landing-carousel"): ["development-carousel-and-theme-state"],
+            ("TST-021", "public-video-fullscreen"): ["development-public-video-fullscreen"],
+        }
         actual = {}
-        for row in calibration["rows"]:
-            self.assertEqual(row["consumer"], "public-header-navigation")
-            self.assertNotIn(row["contract"], actual)
-            self.assertEqual((row["effort"], row["criticality"]), (2, 2))
-            actual[row["contract"]] = row["assertions"]
+        for calibration in (navigation, interaction):
+            for row in calibration["rows"]:
+                key = (row["contract"], row["consumer"])
+                self.assertNotIn(key, actual)
+                self.assertEqual((row["effort"], row["criticality"]), (2, 2))
+                actual[key] = row["assertions"]
+                for assertion_id in row["assertions"]:
+                    labels = [label.split()[0] for label in assertions[assertion_id]["contract"]]
+                    self.assertIn(row["contract"], labels)
+            count = len(calibration["rows"])
+            self.assertEqual(calibration["totals"], {"pairs": count, "effort": count * 2, "criticality": count * 2})
         self.assertEqual(actual, expected)
-        self.assertEqual(calibration["totals"], {"pairs": 2, "effort": 4, "criticality": 4})
 
 
 if __name__ == "__main__":

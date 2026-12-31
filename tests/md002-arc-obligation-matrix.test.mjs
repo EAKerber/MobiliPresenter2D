@@ -674,26 +674,38 @@ test("MD-003 public accessibility calibration matches browser criteria", () => {
   assert.deepEqual(calibration.totals, {pairs: 2, effort: 4, criticality: 4});
 });
 
-test("MD-003 public navigation calibration matches controller criteria", () => {
+test("MD-003 public navigation and interaction calibration matches consumer criteria", () => {
   const baseline = JSON.parse(readFileSync(new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-30.json", import.meta.url), "utf8"));
-  const calibration = baseline.publicNavigationCalibration;
-  const source = calibration.source;
+  const navigation = baseline.publicNavigationCalibration;
+  const interaction = baseline.publicInteractionCalibration;
+  assert.deepEqual(navigation.source, interaction.source);
+  const source = navigation.source;
   const text = readFileSync(new URL("../" + source.path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
   assert.equal(createHash("sha1").update("blob " + Buffer.byteLength(text) + "\0").update(text).digest("hex"), source.blob);
   const assertions = new Map(JSON.parse(text).assertions.map(a => [a.assertionId, a]));
-  const selected = ["nav-routes-controller-theme-state", "menu-keyboard-pointer-and-focus"];
-  const contracts = ["NAV-004", "NAV-005"];
-  for (const id of selected) {
-    assert.ok(assertions.has(id), id);
-    const labels = assertions.get(id).contract.map(label => label.split(" ")[0]);
-    for (const contract of contracts) assert.ok(labels.includes(contract), id + " " + contract);
+  const expected = new Map([
+    ["NAV-004|public-header-navigation", ["nav-routes-controller-theme-state", "menu-keyboard-pointer-and-focus"]],
+    ["NAV-005|public-header-navigation", ["nav-routes-controller-theme-state", "menu-keyboard-pointer-and-focus", "public-header-fit-and-how-hero-visibility"]],
+    ["NAV-005|viewer-first-level-header", ["viewer-shared-first-level-header"]],
+    ["CMP-003|landing-carousel", ["development-carousel-and-theme-state"]],
+    ["TST-021|public-video-fullscreen", ["development-public-video-fullscreen"]]
+  ]);
+  const actual = new Map();
+  for (const calibration of [navigation, interaction]) {
+    for (const row of calibration.rows) {
+      const key = row.contract + "|" + row.consumer;
+      assert.ok(!actual.has(key), key);
+      actual.set(key, row.assertions);
+      assert.equal(row.effort, 2);
+      assert.equal(row.criticality, 2);
+      for (const id of row.assertions) {
+        assert.ok(assertions.has(id), id);
+        const labels = assertions.get(id).contract.map(label => label.split(" ")[0]);
+        assert.ok(labels.includes(row.contract), id + " " + row.contract);
+      }
+    }
+    const count = calibration.rows.length;
+    assert.deepEqual(calibration.totals, {pairs: count, effort: count * 2, criticality: count * 2});
   }
-  assert.deepEqual(calibration.rows.map(row => row.contract).sort(), contracts);
-  for (const row of calibration.rows) {
-    assert.equal(row.consumer, "public-header-navigation");
-    assert.deepEqual(row.assertions, selected);
-    assert.equal(row.effort, 2);
-    assert.equal(row.criticality, 2);
-  }
-  assert.deepEqual(calibration.totals, {pairs: 2, effort: 4, criticality: 4});
+  assert.deepEqual([...actual].sort(), [...expected].sort());
 });
