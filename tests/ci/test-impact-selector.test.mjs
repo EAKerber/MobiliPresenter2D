@@ -1244,6 +1244,15 @@ test('TST-002 V5 save assertions resolve to the reachable conditional-write gate
   assert(route);
   assert.equal(route.jobIf, null);
   assert.equal(route.if, null);
+  const authRoute = workflow.commands.find(candidate => candidate.jobId === execution.job &&
+    candidate.command.includes('node app/tools/test-v5-endpoint-safety.js'));
+  assert(authRoute && !authRoute.jobIf && !authRoute.if, 'V5 authorization assertions execute');
+  for (const eventName of execution.events) {
+    const event = workflow.events.find(candidate => candidate.name === eventName);
+    assert(event.paths.includes('app/tools/test-v5-endpoint-safety.js'), eventName + ': authorization test trigger');
+  }
+  assert.equal(crosswalk.assertions.find(row => row.assertionId === 'SAVE.AUTH').source.file,
+    'app/tools/test-v5-endpoint-safety.js');
   const ids = new Set();
   for (const assertion of crosswalk.assertions) {
     assert(!ids.has(assertion.assertionId));
