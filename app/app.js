@@ -2997,7 +2997,7 @@
       : Boolean(effective.globalSelections?.serviceIds?.includes(id));
     const override = eventOverrideForTarget(id);
     input.disabled = Boolean(override);
-    input.title = override ? uiCopy("configurator.selectionState.eventControlled") : "";
+    input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
     describeDisabledControl(input);
   }
 

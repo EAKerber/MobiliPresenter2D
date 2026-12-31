@@ -934,7 +934,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "75c25059740de803bb2aaa4740d65ea340aec3f8"
+          "blobSha": "49fc7cb631c324694701c247aff9e6e2601dfbf5"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -1011,7 +1011,7 @@
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
             "path": "app/app.js",
-            "blobSha": "75c25059740de803bb2aaa4740d65ea340aec3f8",
+            "blobSha": "49fc7cb631c324694701c247aff9e6e2601dfbf5",
             "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
           },
           "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
@@ -1386,7 +1386,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "75c25059740de803bb2aaa4740d65ea340aec3f8"
+          "blobSha": "49fc7cb631c324694701c247aff9e6e2601dfbf5"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -1754,7 +1754,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "75c25059740de803bb2aaa4740d65ea340aec3f8"
+          "blobSha": "49fc7cb631c324694701c247aff9e6e2601dfbf5"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -2147,7 +2147,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "75c25059740de803bb2aaa4740d65ea340aec3f8"
+          "blobSha": "49fc7cb631c324694701c247aff9e6e2601dfbf5"
         },
         {
           "path": "app/viewer/public-data.js",
@@ -2445,7 +2445,7 @@
             {
               "role": "Buyer initial-state controls",
               "path": "app/app.js",
-              "blobSha": "75c25059740de803bb2aaa4740d65ea340aec3f8"
+              "blobSha": "49fc7cb631c324694701c247aff9e6e2601dfbf5"
             }
           ],
           "assertions": [
@@ -2502,7 +2502,7 @@
         }
       ],
       "consumers": [
-        {"path": "app/app.js","blobSha": "75c25059740de803bb2aaa4740d65ea340aec3f8"},
+        {"path": "app/app.js","blobSha": "49fc7cb631c324694701c247aff9e6e2601dfbf5"},
         {"path": "app/viewer/viewer.js","blobSha": "7dc83d1e87733b83e040b38025669738337b8e88"},
         {
           "path": "app/index.html",
@@ -2714,7 +2714,7 @@
           "route": "/config/ runtime",
           "consumer": {
             "path": "app/app.js",
-            "blobSha": "75c25059740de803bb2aaa4740d65ea340aec3f8"
+            "blobSha": "49fc7cb631c324694701c247aff9e6e2601dfbf5"
           },
           "criterion": "Runtime copy resolves to catalog keys while preserving authored values",
           "assertions": [
@@ -3726,6 +3726,6 @@
     {"scope":"Verify intrinsic logo dimensions and proportion-preserving rendering in the existing themed-shell browser gate.","previousPins":{"tests/ui-theme-browser.cjs":"a84467817f14b26a39aff9ed74904c4bb739698f"},"currentPins":{"tests/ui-theme-browser.cjs":"6d44c9e8082c7d1847cddb6246a84ca2f99636c8"},"sourceCommit":"c23ee1f69d50046cb9bbf927d5cc33f7f9b82ca8","validation":"Local Chromium passed eight shells, two viewports and both themes. Existing contract ownership and runtime are unchanged."},
     {"scope":"Verify canonical light and dark logo paths independently of the page declarations in the existing browser gate.","previousPins":{"tests/ui-theme-browser.cjs":"6d44c9e8082c7d1847cddb6246a84ca2f99636c8"},"currentPins":{"tests/ui-theme-browser.cjs":"43e189b80553a626ffeb15e61db62227ba52a574"},"sourceCommit":"5284bc341c4de6cd48f725f0144812de69d3962d","validation":"Chromium passed eight shells, two viewports and both themes; swapping the About declarations failed the intended assertion. No runtime change or hosted proof."},
     {"scope":"Synchronize custom-stage controls with event-adjusted state and accessible feedback.","previousPins":{"app/app.js":"a2454f9867e9cce8c266d52540be933fb5626c44","tests/buyer-v5-browser.cjs":"8bebf09181aec494873f04247f9e957f26896cae"},"currentPins":{"app/app.js":"155d746631bfcc11ed03bc2c4b6c63536caa4297","tests/buyer-v5-browser.cjs":"6c4d0a37294a701d6a4332e8702a23426b77b740"},"sourceCommit":"c31794b07a3b8a4c1d95436dce9e0b0244e8967209","validation":"Local Buyer Chromium reproduced stale state before the fix and passed event activation, release and direct edit afterward."},
-    {"scope":"Preserve ARC-13 line-sensitive source authority while synchronizing custom-stage inputs.","previousPins":{"app/app.js":"155d746631bfcc11ed03bc2c4b6c63536caa4297"},"currentPins":{"app/app.js":"75c25059740de803bb2aaa4740d65ea340aec3f8"},"sourceCommit":"4301aa26eb027ed4e1336ec3caf93b4d8497cbc3","validation":"ARC-13 source authority and deterministic inventory pass."}
+    {"scope":"Preserve ARC-13 line-sensitive source authority while synchronizing custom-stage inputs.","previousPins":{"app/app.js":"155d746631bfcc11ed03bc2c4b6c63536caa4297"},"currentPins":{"app/app.js":"49fc7cb631c324694701c247aff9e6e2601dfbf5"},"sourceCommit":"4301aa26eb027ed4e1336ec3caf93b4d8497cbc3","validation":"ARC-13 source authority and deterministic inventory pass."}
   ]
 }
