@@ -2111,6 +2111,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/user-review-accessibility-browser.cjs; tools/ci/tst-004-public-navigation-crosswalk.json; tests/ci/nav005-trigger-contract.test.cjs",
+          "detail": "A regressão local exige a consulta Buyer antes do estado inválido. A mutação com runtime ausente passava antes e agora falha; o navegador sem mutação passou. O contrato permanece limitado ao fluxo de carregamento e não comprova publicação ou revisão assistiva completa."
+        },
         {"source": "tests/buyer-v5-browser.cjs; tests/admin-hierarchy-browser.cjs; PR #1664 / #1667", "sha": "cdfcf6af4d7c7863bee3d6d2681b40758f41f747", "detail": "Grouped browser assertions passed on the exact PR preview and local browser. Main squash tree matches the reviewed head. Preview is separate from production and human assistive review remains open."},
         {
           "source": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52862599252",

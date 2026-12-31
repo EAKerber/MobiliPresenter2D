@@ -89,7 +89,9 @@ test("reviewed accessibility assertions resolve to the local browser source", ()
     assert.ok(!ids.has(assertion.id)); ids.add(assertion.id);
     for (const field of ["contract", "risk", "consumer", "state"]) assert.ok(assertion[field]);
     assert.equal(typeof assertion.negative, "boolean");
-    assert.ok(source.includes(assertion.anchor), assertion.id);
+    for (const anchor of [assertion.anchor, ...(assertion.additionalAnchors || [])]) {
+      assert.ok(source.includes(anchor), assertion.id);
+    }
   }
   assert.equal(ids.size, 4);
   for (const workflowPath of regression.workflows) {

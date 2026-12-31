@@ -5,6 +5,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def pinned_bytes(test, commit, path, blob):
+    # Read the historical tree, not a later revision of the working crosswalk.
+    import hashlib
+    import subprocess
+
+    # Squash may remove the source commit from reachable history. Read the
+    # exact pinned blob when the commit is absent, and verify its hash below.
+    has_commit = not subprocess.run(["git", "cat-file", "-e", commit + "^{commit}"], cwd=ROOT, capture_output=True).returncode
+    args = ["git", "show", commit + ":" + path] if has_commit else ["git", "cat-file", "blob", blob]
+    raw = subprocess.check_output(args, cwd=ROOT)
+    test.assertEqual(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(), blob, path)
+    return raw
+
+
 class ContractCalibration(unittest.TestCase):
     def test_bounded_weights_follow_contract_consumer_risk(self):
         baseline = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json").read_text(encoding="utf8"))
@@ -181,8 +195,7 @@ class ContractCalibration(unittest.TestCase):
         aliases = calibration["rules"]["consumerNormalization"]
         expected = defaultdict(list)
         for path, blob in calibration["source"]["blobs"].items():
-            raw = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
-            self.assertEqual(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(), blob)
+            raw = pinned_bytes(self, calibration["source"]["commit"], path, blob)
             crosswalk = json.loads(raw)
             assertions = crosswalk["assertions"] + ([crosswalk["adminStaffProof"]] if "adminStaffProof" in crosswalk else [])
             for assertion in assertions:
@@ -206,8 +219,7 @@ class ContractCalibration(unittest.TestCase):
         baseline = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json").read_text(encoding="utf8"))
         calibration = baseline["publicAccessibilityCalibration"]
         source = calibration["source"]
-        raw = (ROOT / source["path"]).read_bytes().replace(b"\r\n", b"\n")
-        self.assertEqual(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(), source["blob"])
+        raw = pinned_bytes(self, source["commit"], source["path"], source["blob"])
         crosswalk = json.loads(raw)
         assertions = {a["assertionId"]: a for a in crosswalk["assertions"]}
         selected = ["public-browser-zoom", "public-default-font"]
@@ -232,8 +244,7 @@ class ContractCalibration(unittest.TestCase):
         interaction = baseline["publicInteractionCalibration"]
         self.assertEqual(navigation["source"], interaction["source"])
         source = navigation["source"]
-        raw = (ROOT / source["path"]).read_bytes().replace(b"\r\n", b"\n")
-        self.assertEqual(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(), source["blob"])
+        raw = pinned_bytes(self, source["commit"], source["path"], source["blob"])
         assertions = {a["assertionId"]: a for a in json.loads(raw)["assertions"]}
         expected = {
             ("NAV-004", "public-header-navigation"): ["nav-routes-controller-theme-state", "menu-keyboard-pointer-and-focus"],

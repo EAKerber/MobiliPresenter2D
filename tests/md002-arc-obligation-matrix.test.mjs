@@ -44,6 +44,18 @@ function executesToken(jobs, token) {
     })));
 }
 
+// Calibration is historical. Read its pinned tree even when a later change
+// updates the working-tree crosswalk. CI checks out full history.
+function pinnedText(commit, path, blob) {
+  // Squash can leave the source commit outside reachable history. The pinned
+  // blob still identifies the exact bytes in the full checkout.
+  const hasCommit = spawnSync("git", ["cat-file", "-e", commit + "^{commit}"]).status === 0;
+  const args = hasCommit ? ["show", commit + ":" + path] : ["cat-file", "blob", blob];
+  const text = execFileSync("git", args, { encoding: "utf8" });
+  assert.equal(createHash("sha1").update("blob " + Buffer.byteLength(text) + "\0").update(text).digest("hex"), blob, path + " pinned crosswalk");
+  return text;
+}
+
 test("Critical gate reachability rejects mentions and excluded inputs", () => {
   const event = { paths: ["tests/**", "!tests/private/**"], pathIgnores: null };
   assert.ok(watchesPath(event, "tests/public/example.cjs"));
@@ -621,9 +633,7 @@ test("MD-003 bounded non-ARC contracts retain their actual consumer and assertio
   const calibration = baseline.boundedNonArcCalibration;
   const expected = new Map();
   for (const [path, blob] of Object.entries(calibration.source.blobs)) {
-    const text = readFileSync(new URL("../" + path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
-    const actualBlob = createHash("sha1").update("blob " + Buffer.byteLength(text) + "\0").update(text).digest("hex");
-    assert.equal(actualBlob, blob, path + " pinned crosswalk");
+    const text = pinnedText(calibration.source.commit, path, blob);
     const crosswalk = JSON.parse(text);
     const assertions = [...crosswalk.assertions, ...(crosswalk.adminStaffProof ? [crosswalk.adminStaffProof] : [])];
     for (const assertion of assertions) {
@@ -654,8 +664,7 @@ test("MD-003 public accessibility calibration matches browser criteria", () => {
   const baseline = JSON.parse(readFileSync(new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-30.json", import.meta.url), "utf8"));
   const calibration = baseline.publicAccessibilityCalibration;
   const source = calibration.source;
-  const text = readFileSync(new URL("../" + source.path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
-  assert.equal(createHash("sha1").update("blob " + Buffer.byteLength(text) + "\0").update(text).digest("hex"), source.blob);
+  const text = pinnedText(source.commit, source.path, source.blob);
   const assertions = new Map(JSON.parse(text).assertions.map(a => [a.assertionId, a]));
   const selected = ["public-browser-zoom", "public-default-font"];
   const contracts = ["CMP-004", "TST-021"];
@@ -680,8 +689,7 @@ test("MD-003 public navigation and interaction calibration matches consumer crit
   const interaction = baseline.publicInteractionCalibration;
   assert.deepEqual(navigation.source, interaction.source);
   const source = navigation.source;
-  const text = readFileSync(new URL("../" + source.path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
-  assert.equal(createHash("sha1").update("blob " + Buffer.byteLength(text) + "\0").update(text).digest("hex"), source.blob);
+  const text = pinnedText(source.commit, source.path, source.blob);
   const assertions = new Map(JSON.parse(text).assertions.map(a => [a.assertionId, a]));
   const expected = new Map([
     ["NAV-004|public-header-navigation", ["nav-routes-controller-theme-state", "menu-keyboard-pointer-and-focus"]],
