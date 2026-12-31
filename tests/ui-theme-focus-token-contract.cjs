@@ -87,4 +87,21 @@ for (const [sheet, token, previous] of [
     assert.ok(contrast(match[1], surface) >= contrast(previous, surface), token + " preserves contrast on " + surface);
 }
 
+
+
+
+// Keep this existing contract reachable when only its own assertions change.
+const mobileWorkflow = fs.readFileSync(path.resolve(__dirname, "../.github/workflows/mobile-browser.yml"), "utf8");
+const workflowLines = mobileWorkflow.split(String.fromCharCode(10)).map(line => line.replace(/\r$/, ""));
+for (const event of ["push", "pull_request"]) {
+  const start = workflowLines.indexOf("  " + event + ":");
+  assert.ok(start >= 0, event + " exists");
+  const section = workflowLines.slice(start + 1);
+  const end = section.findIndex(line => /^  [a-z_]+:/.test(line) || /^[^ #]/.test(line));
+  assert.ok((end < 0 ? section : section.slice(0, end)).includes("      - 'tests/ui-theme-focus-token-contract.cjs'"),
+    event + " watches the focus contract");
+}
+assert.ok(workflowLines.some(line => line.trim() === "run: node tests/ui-theme-focus-token-contract.cjs"),
+  "mobile workflow executes the focus contract");
+
 console.log("P-TOKEN-02A1 focus token contract: PASS");
