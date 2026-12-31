@@ -152,13 +152,16 @@
     {
       "assertionId": "SAVE.AUTH",
       "source": {
-        "file": "app/tools/test-v5-normal-save.js",
+        "file": "app/tools/test-v5-endpoint-safety.js",
         "scope": "async function main()",
         "end": "main().catch",
         "anchors": [
-          "\"identity check precedes normal v5 save\"",
-          "\"admin role check precedes normal v5 save\"",
-          "\"payload size guard precedes normal v5 save\""
+          "await assertDenied(401, \"unauthorized\");",
+          "await assertDenied(403, \"forbidden\");",
+          "await assertDenied(503, \"identity_unavailable\");",
+          "assert.equal(previewOpens, 0, error + \" must not open preview storage\");",
+          "assert.equal(siteOpens, 0, error + \" must not open production storage\");",
+          "assert.deepEqual(tooLarge, { status: 413, body: { error: \"payload_too_large\" } });"
         ]
       },
       "contract": [
