@@ -649,3 +649,27 @@ test("MD-003 bounded non-ARC contracts retain their actual consumer and assertio
     criticality: calibration.rows.reduce((n, row) => n + row.criticality, 0),
   });
 });
+
+test("MD-003 public accessibility calibration matches browser criteria", () => {
+  const baseline = JSON.parse(readFileSync(new URL("../docs/architecture/metrics/md-003-status-baseline-2026-12-30.json", import.meta.url), "utf8"));
+  const calibration = baseline.publicAccessibilityCalibration;
+  const source = calibration.source;
+  const text = readFileSync(new URL("../" + source.path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  assert.equal(createHash("sha1").update("blob " + Buffer.byteLength(text) + "\0").update(text).digest("hex"), source.blob);
+  const assertions = new Map(JSON.parse(text).assertions.map(a => [a.assertionId, a]));
+  const selected = ["public-browser-zoom", "public-default-font"];
+  const contracts = ["CMP-004", "TST-021"];
+  for (const id of selected) {
+    assert.ok(assertions.has(id), id);
+    const labels = assertions.get(id).contract.map(label => label.split(" ")[0]);
+    for (const contract of contracts) assert.ok(labels.includes(contract), id + " " + contract);
+  }
+  assert.deepEqual(calibration.rows.map(row => row.contract).sort(), contracts);
+  for (const row of calibration.rows) {
+    assert.equal(row.consumer, "public-browser-accessibility");
+    assert.deepEqual(row.assertions, selected);
+    assert.equal(row.effort, 2);
+    assert.equal(row.criticality, 2);
+  }
+  assert.deepEqual(calibration.totals, {pairs: 2, effort: 4, criticality: 4});
+});
