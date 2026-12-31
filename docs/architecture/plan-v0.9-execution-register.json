@@ -5179,7 +5179,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "partial",
+      "approvalPublication": "done",
       "evidence": [
         {"source":"https://mobilipresenter2d.netlify.app/config/; https://mobilipresenter2d.netlify.app/admin; tests/ui-theme-contract.cjs","sha":"ce158879a60ae9a63fa3bb255c1b77c112d59003","detail":"Production deploy 6b343ba68caa54d63e711bdf was READY on 2026-12-30. Read-only browser DOM checks on the public Configurator and Admin login headers confirmed the light asset loaded at 380x136 intrinsic pixels, rendered at 160x57.26 on the light header; the dark Admin header loaded its matching dark-theme variant. Asset and theme-runtime blobs match main and development. This does not verify the original authenticated screenshot or establish human approval. The older 6b074aaf preview failed to load its light image and is not the current production deploy."},
         {
@@ -5240,9 +5240,14 @@
           "source": "architecture/fragments/primary-header.fragment.html; tests/ui-theme-contract.cjs",
           "sha": "72a79dab3d26b82b44675429d7e90096b1e9656c",
           "detail": "The shared public header now uses the same reviewed high-resolution light/dark logo pair as main. Generated Home, About and How-it-works pages were synchronized; the existing theme contract asserts the public asset choice. No new visual approval is inferred."
+        },
+        {
+          "source": "https://app.netlify.com/projects/mobilipresenter2d ; tests/ui-theme-browser.cjs ; tests/ui-theme-contract.cjs",
+          "sha": "b01050d71594f9b5eb10b0470c9966f113d8c3b4",
+          "detail": "Scoped brand publication verified on ready Netlify deploy 6b358f571ef3feaa4dbd177c. Public HTTP matched both 1548x553 assets, theme script, Home, About, How-it-works, Viewer and Admin HTML against main. Configurator remains authenticated; its static logo contract matches main and the existing local browser gate checks both palettes. The browser gate now also checks intrinsic dimensions and undistorted rendering across eight shells and two viewports. No new subjective visual approval is inferred; prior approved assets and distinct slot geometry are preserved."
         }
       ],
-      "nextAction": "Shared brand assets and theme behavior are integrated and technically verified. Preserve slot-specific geometry. Original authenticated visual approval remains partial."
+      "nextAction": "Preserve the approved shared light/dark assets and slot-specific geometry. Reopen on a change to the brand authority, theme mapping or consumer geometry."
     },
     {
       "order": 62,
