@@ -1052,8 +1052,8 @@ assert.equal(new Set(runtimeScriptRevisions).size, 1, "mask data, scene helpers,
 assert.ok(indexHtml.includes("core/pricing.js?v=runtime-v58&amp;amount-rule=1"), "pricing cache includes the amount boundary");
 assert.ok(indexHtml.includes("core/configuration.js?v=admin-config-v9&amp;requirements=1&amp;dimensions=1&amp;validation=1"), "configuration cache includes validation");
 assert.ok(indexHtml.includes("history=1&amp;price-boundary=1"), "buyer cache includes history and price boundaries");
-assert.ok(adminHtml.includes("admin/admin.bundle.js?v=admin-publication-feedback-v2"), "admin bundle includes selector copy and history revalidation");
-assert.ok(adminHtml.includes("/core/ui-copy.js?v=admin-initial-label-name-v1"), "Admin catalog cache includes pricing fallback and selector prefixes");
+assert.ok(adminHtml.includes("admin/admin.bundle.js?v=admin-material-removal-reasons-v1"), "admin bundle cache includes material removal explanations");
+assert.ok(adminHtml.includes("/core/ui-copy.js?v=admin-material-removal-reasons-v1"), "Admin catalog cache includes material removal explanations");
 const styleRevision = indexHtml.match(/styles\.css\?v=([^"]+)/)?.[1];
 assert.equal(styleRevision === runtimeScriptRevisions[0] ||
   (runtimeScriptRevisions[0] === "runtime-v58" && (styleRevision === "runtime-v59-nav-contrast-1&amp;module-scope=1&amp;scene-focus=1&amp;carousel-target=1&amp;hidden-utility=1&amp;scene-tag=1&amp;scene-mask=1" || styleRevision === "runtime-v59-nav-contrast-1&amp;module-scope=1&amp;scene-focus=1&amp;carousel-target=1&amp;hidden-utility=1&amp;scene-tag=1&amp;scene-mask=1&amp;loading-status=1")),
