@@ -19,8 +19,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330",
-      "sha256": "313fb7cc83bbeb965eb7e72de0d07ae712c2f97a5a2bcf2df3a80fe4a9a3d5e0"
+      "gitBlob": "f240e351ff951a4304d3e31d9608a6d759840006",
+      "sha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32"
     }
   },
   "taxonomy": [
@@ -33,11 +33,11 @@
   "currentSourceReview": {"source":"app/admin/admin.js","previousBlob":"a2831d0b17bdc32f6912896f3457fe7788c3c790","currentBlob":"b13f774a145a029b2d49e22a0742f95f724e720c","scope":"Pricing type and basis labels now check own catalog keys; inherited names use the raw fallback. Other selected source lines remain unchanged.","selectedCount":2},
   "items": [
     {
-      "id": "096b17a6b01e1fc1",
+      "id": "be9469c23506f795",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "313fb7cc83bbeb965eb7e72de0d07ae712c2f97a5a2bcf2df3a80fe4a9a3d5e0",
-        "line": 1199,
+        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "line": 1206,
         "column": 54,
         "sink": "property:textContent",
         "expression": "`${label} · ${materialCountLabel(selectedIds.length, materialAvailabilityCopy.selectedCount)}`",
@@ -53,11 +53,11 @@
       }
     },
     {
-      "id": "a63b94f9c02bc505",
+      "id": "64326e93e16f7e68",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "313fb7cc83bbeb965eb7e72de0d07ae712c2f97a5a2bcf2df3a80fe4a9a3d5e0",
-        "line": 1179,
+        "sourceSha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32",
+        "line": 1186,
         "column": 49,
         "sink": "property:textContent",
         "expression": "`${label} · ${materialCountLabel(selectedIds.length, materialAvailabilityCopy.availableCount)}`",

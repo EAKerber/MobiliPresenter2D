@@ -2331,7 +2331,7 @@
   }
 
   function syncConfigurationState() {
-    const effectiveState = eventAdjustedState();
+    const effectiveState = eventAdjustedState(); document.querySelectorAll("[data-custom-stage-item]").forEach(input => syncCustomStageInput(input, effectiveState));
     const resolved = visibility.resolveVisibility(scene, effectiveState);
     scene.entities.forEach((entity) => {
       const missing = requirementsForEntity(entity.id).some((id) => !selectionIsActive(id));
@@ -2988,6 +2988,17 @@
   function describeDisabledControl(input) {
     if (input.title) input.setAttribute("aria-description", input.title);
     else input.removeAttribute("aria-description");
+  }
+
+  function syncCustomStageInput(input, effective) {
+    const id = input.dataset.customStageItem;
+    input.checked = Object.hasOwn(effective.visibilityByEntity, id)
+      ? Boolean(effective.visibilityByEntity[id])
+      : Boolean(effective.globalSelections?.serviceIds?.includes(id));
+    const override = eventOverrideForTarget(id);
+    input.disabled = Boolean(override);
+    input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
+    describeDisabledControl(input);
   }
 
 })(window);

@@ -176,14 +176,14 @@ const boundedCopyTargets = {
   },
   "adminUser": {
     "source": "app/admin/admin.js",
-    "line": 1808,
+    "line": 1815,
     "sink": "helper:setMessage",
     "expression": "adminLoadErrorMessage(error)",
     "relationship": "error-to-fixed-fallback"
   },
   "adminLoad": {
     "source": "app/admin/admin.js",
-    "line": 2586,
+    "line": 2593,
     "sink": "helper:setMessage",
     "expression": "adminLoadErrorMessage(error)",
     "relationship": "error-to-fixed-fallback"
@@ -322,7 +322,7 @@ const knownCustomErrorMessages = new Map([
     messageArgumentIndex: 1,
     target: {
       source: "app/admin/admin.js",
-      line: 1808,
+      line: 1815,
       sink: "helper:setMessage",
       expression: "adminLoadErrorMessage(error)",
       flow: "bounded-custom-error-to-admin-status",
@@ -400,7 +400,7 @@ const knownCatalogSourcePaths = new Map([
     evidence: "Exact fixed bootstrap failure copy is selected by code in adminLoadErrorMessage() for the Admin status.",
     target: {
       source: "app/admin/admin.js",
-      line: 1808,
+      line: 1815,
       sink: "helper:setMessage",
       expression: "adminLoadErrorMessage(error)",
       flow: "bounded-custom-error-to-admin-status",

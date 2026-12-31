@@ -1132,7 +1132,14 @@ function renderMaterials() {
     });
     targetSelect.append(targetList); card.append(targetSelect);
     const remove = document.createElement("button"); remove.type = "button"; remove.className = "button button--secondary rule-remove"; remove.textContent = materialAvailabilityCopy.removeMaterial; remove.dataset.removeMaterial = material.id;
-    remove.disabled = (material.locked && ["base-light", "stone-existing", "none"].includes(material.id)) || material.groupIds.some((id) => model.materialGroups.find((group) => group.id === id)?.materialIds.length <= 1);
+    const lockedRemoval = material.locked && ["base-light", "stone-existing", "none"].includes(material.id);
+    const lastMaterialRemoval = material.groupIds.some((id) => model.materialGroups.find((group) => group.id === id)?.materialIds.length <= 1);
+    remove.disabled = lockedRemoval || lastMaterialRemoval;
+    if (remove.disabled) {
+      const reason = document.createElement("p"); reason.className = "admin-note"; reason.id = `material-remove-reason-${material.id}`;
+      reason.textContent = lockedRemoval ? materialAvailabilityCopy.lockedRemovalReason : materialAvailabilityCopy.lastMaterialRemovalReason;
+      remove.setAttribute("aria-describedby", reason.id); card.append(reason);
+    }
     card.append(remove); materialsList.append(card);
   });
   renderPager(byId("materialPager"), materialPageIndex, pages, (index) => { materialPageIndex = index; renderMaterials(); });
