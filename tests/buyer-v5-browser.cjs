@@ -633,6 +633,8 @@ async function main() {
       });
 
       const stateDriven = structuredClone(authoredRules);
+      stateDriven.events.push({ id: "buyer-skirting-feedback-fixture", triggerId: "move-stone",
+        when: "enabled", action: "set-enabled", targetId: "stone-skirting", enabled: true });
       stateDriven.initialState.entities["module-01"] = true;
       stateDriven.initialState.entities["module-02"] = false;
       stateDriven.initialState.entities["module-03"] = false;
@@ -643,6 +645,7 @@ async function main() {
       await openFixture("adminAuthoredStateEvent", stateDriven, async page => {
         const target = page.locator('[data-module-toggle="module-02"]');
         const trigger = page.locator('[data-global-service-id="move-stone"]');
+        const skirting = page.locator("#stoneSkirtingToggle");
         const navigation = page.locator(".flow-nav [data-step]");
         for (let index = 0; index < await navigation.count() && !await trigger.isVisible(); index += 1) {
           await navigation.nth(index).click();
@@ -657,12 +660,17 @@ async function main() {
           "the Buyer prevents direct edits while the Admin-authored event controls the target");
         assert.equal(await target.getAttribute("aria-description"),
           "Controlado por um evento da configuração.", "event-controlled selection exposes its reason to assistive technology");
+        assert.equal(await skirting.isDisabled(), true, "event-controlled service cannot be edited directly");
+        assert.equal(await skirting.getAttribute("aria-description"),
+          "Controlado por um evento da configuração.", "service control exposes the same reason");
         await trigger.uncheck();
         assert.equal(await target.isChecked(), false,
           "the inverse event state restores the configured target state");
         assert.equal(await target.isDisabled(), false);
         assert.equal(await target.getAttribute("aria-description"), null,
           "the event explanation is removed when direct editing resumes");
+        assert.equal(await skirting.isDisabled(), false, "service editing resumes");
+        assert.equal(await skirting.getAttribute("aria-description"), null, "stale service reason is removed");
         console.log("M2D_BUYER_ADMIN_AUTHORED_STATE_EVENT PASS");
         return {trigger:"move-stone",target:"module-02",enabledAndReversed:true};
       });

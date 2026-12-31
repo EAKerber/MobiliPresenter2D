@@ -6,6 +6,45 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ContractCalibration(unittest.TestCase):
+    def test_bounded_weights_follow_contract_consumer_risk(self):
+        baseline = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json").read_text(encoding="utf8"))
+        # The scoped rubric distinguishes static provenance, navigation/runtime,
+        # and authority boundaries. These weights are not measured time.
+        calibration = baseline["contractCalibration"]
+        matrix = json.loads((ROOT / calibration["matrix"]).read_text(encoding="utf8"))
+        slices = {s["id"]: s for entry in matrix["entries"]
+                  for s in entry.get("obligationSlices", []) + entry.get("lifecycleSlices", [])}
+        for row in calibration["rows"]:
+            contract, consumer = row["contract"], row["consumer"]
+            source = slices[row["id"]]
+            if contract in ("ARC-11", "ARC-12"):
+                expected = (4, 3)
+            elif contract in ("ARC-03", "ARC-06", "ARC-10", "ARC-13"):
+                runtime = contract == "ARC-06" or "runtime" in (source.get("route") or "")
+                effort = 2 if runtime or row["id"] == "ARC-10-04" else 1
+                risk = 3 if row["id"] in ("ARC-13-07", "ARC-06-private-navigation") else (
+                    1 if contract == "ARC-13" and not runtime else 2)
+                expected = (effort, risk)
+            else:
+                self.fail(f"Unclassified contract {contract}: {consumer}")
+            self.assertEqual((row["effort"], row["criticality"]), expected, row["id"])
+
+        weights = {
+            "admin-v5-save-publication": (4, 3),
+            "buyer-configuration-endpoint": (4, 3),
+            "admin-configuration-bootstrap": (4, 3),
+            "grant-administration": (4, 3),
+            "private-edge-gate": (2, 3),
+            "private-navigation": (2, 2),
+            "temporary-session-logout": (2, 3),
+            "temporary-session-redeem": (4, 3),
+            "admin-staff-grant-management": (4, 3),
+        }
+        for row in baseline["boundedNonArcCalibration"]["rows"]:
+            self.assertIn(row["consumer"], weights)
+            self.assertEqual((row["effort"], row["criticality"]), weights[row["consumer"]],
+                             (row["contract"], row["consumer"]))
+
     def test_independent_contract_consumer_readback(self):
         baseline = json.loads((ROOT / "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json").read_text(encoding="utf8"))
         calibration = baseline["contractCalibration"]

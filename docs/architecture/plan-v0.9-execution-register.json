@@ -741,7 +741,12 @@
       "sha": "d32f35599727f300aa555740c7fa2d96d0a28c26",
       "detail": "Two executable readbacks agree on 19 bounded contract/consumer candidates, effort weight sum 29 and criticality sum 35. Relative planning weights are estimates, not measured time or canonical completion. The 125-objective historical dimensions remain unchanged."
     }, {"source":"tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs; .github/workflows/development-test-impact-plan.yml","sha":"83bc047a929d74a13d342ec520c3e8a0fb99fa37","detail":"Independent Python and Node audits recalculate the 125 registered rows and verify their pinned register identity. Local Python and Node checks passed; historical ARC tree checks were skipped when their source was unavailable. This confirms the unweighted projection only. Non-ARC contract weighting and actual effort remain unresolved."}, {"source":"docs/architecture/metrics/md-003-status-baseline-2026-12-30.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs","sha":"0d489e39a13e466dc5cc99b17e3a76e4693ae33a","detail":"Independent Python and Node checks reconcile 11 bounded non-ARC contract/consumer pairs for authorization and Admin V5 save against three pinned crosswalks. Relative effort and criticality are scoped estimates, not elapsed time or additive completion. Remaining non-ARC coverage is unresolved."}, {"source":"docs/architecture/metrics/md-003-status-baseline-2026-12-30-arc.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs","sha":"a949377b77f0af85fc9e1a27fada3394d3337dae","detail":"Separate the pinned consumer source tree from the declared-matrix snapshot. Independent Python and Node audits now read the exact declared matrix revision, so later source-pin refreshes do not rewrite historical calibration. Both audits pass with the pinned commit available."},
-        {"source":"docs/architecture/metrics/md-003-status-baseline-2026-12-30.json; tools/ci/tst-002-access-boundary-crosswalk.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs","sha":"7364117e44ce2fa4124f736dcf9c87b68cfe0307","detail":"Bounded calibration now includes the existing Admin/Staff grant-management proof for MD-006 and DOM-013. Two contract-consumer pairs share one implementation; estimates are non-additive and do not establish hosted identity or elapsed effort."}
+        {"source":"docs/architecture/metrics/md-003-status-baseline-2026-12-30.json; tools/ci/tst-002-access-boundary-crosswalk.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs","sha":"7364117e44ce2fa4124f736dcf9c87b68cfe0307","detail":"Bounded calibration now includes the existing Admin/Staff grant-management proof for MD-006 and DOM-013. Two contract-consumer pairs share one implementation; estimates are non-additive and do not establish hosted identity or elapsed effort."},
+      {
+        "source": "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs",
+        "sha": "7364117e44ce2fa4124f736dcf9c87b68cfe0307",
+        "detail": "The candidate adds an independent Python check of the bounded effort and risk rubric against the existing Node audit and the pinned source slices. Local readback: 7 Python and 18 Node tests passed, with no skips. The 22 lifecycle candidates, 58 declared ARC pairs and 13 non-ARC pairs are separate scopes; package-specific ARC-16 and remaining non-ARC coverage are unresolved. The SHA identifies the baseline source, not a hosted release."
+      }
       ],
       "nextAction": "The versioned baselines calibrate 22 bounded lifecycle candidates and 58 distinct declared ARC contract/consumer pairs as separate, non-additive units. Resolve package-specific ARC-16 and remaining non-ARC consumer criteria before calculating global weighted completion. Observed effort and forecast remain unknown."
     },
@@ -1533,6 +1538,10 @@
       "evidence": [
         {
           "source": "tools/ci/test-impact-bundles.json; tests/buyer-v5-browser.cjs",
+          "detail": "O contrato do servico controlado e sua descricao acessivel agora tem ancora executavel no mapa existente. A prova local Admin sintetico para Buyer passou com regra ativa e reversao; nao comprova Identity hospedada."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/buyer-v5-browser.cjs",
           "sha": "9c0cd17e8308aa1059ef900502967412c361664f",
           "detail": "A matriz vincula as asserções reais de status de carregamento, repetição sem envio duplicado e rejeição de publicação inválida ao consumidor Buyer e ao workflow de navegador. O seletor valida os anchors e os caminhos de disparo; a evidência continua local e sintética."
         },
@@ -2040,6 +2049,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs; .github/workflows/flow-layout-browser.yml",
+          "detail": "O mapa vincula a regressao do servico acessivel ao gate de navegador existente em PR e push. A prova sintetica Admin para Buyer passou localmente; cobertura hospedada e humana permanecem separadas."
+        },
         {
           "source": "tests/ci/test-impact-selector.test.mjs; .github/workflows/development-css00-readback.yml",
           "sha": "cabc4437523240acb762514827a110e6cdab357e",
@@ -4218,6 +4231,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/buyer-v5-browser.cjs; app/app.js; https://github.com/EAKerber/MobiliPresenter2D/pull/1655",
+          "detail": "A prova local cobre a descricao acessivel do servico controlado por evento e sua remocao ao restaurar a edicao. A promocao #1655 integrou o carregamento e os motivos dos controles em main; a revisao assistiva humana permanece separada."
+        },
         {"source":"tests/ui-theme-browser.cjs","sha":"5f0ff146eec2c4424a132cb55c2502680aef9fe8","detail":"Chromium local com fixture anônimo verificou nomes acessíveis expostos para botões, links, caixas de seleção e campos em oito páginas e dois tamanhos. Não comprova navegação com tecnologia assistiva humana nem estados autenticados."},
         {
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
@@ -5242,6 +5259,10 @@
       "technicalValidation": "done",
       "approvalPublication": "partial",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1655; tests/buyer-v5-browser.cjs",
+          "detail": "A promocao seletiva #1655 integrou o feedback acessivel de carregamento e controles em main. Gates exatos e navegadores locais passaram. O deploy produtivo ainda nao foi comprovado."
+        },
         {"source":"app/app.js; app/config/index.html; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json","sha":"9eeb95cac9eb4f46fd3dc6aa23c80b19ef4864a2","detail":"The Configurator keeps the workspace closed for an explicitly invalid published configuration and does not offer a retry for that response or denied access. Transient 503 and network failures retain recovery. The existing browser suite covers these distinct outcomes; generated text identities and reviewed copy remain unchanged. Hosted and human review remain separate."},
         {"source":"app/admin/admin.css; tests/admin-v5-save-browser.cjs; .github/workflows/admin-hierarchy-browser.yml","detail":"Admin disabled controls now show unavailability, while the active login/retry and publication controls indicate waiting. The existing Chromium V5 fixture checks the publication cursor and a disabled boundary control during a held readback. Role, validation and persistence behavior are unchanged. This is contextual browser evidence, not human assistive approval."},
         {
@@ -5892,6 +5913,10 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/buyer-v5-browser.cjs; https://github.com/EAKerber/MobiliPresenter2D/pull/1655",
+          "detail": "Chromium e WebKit locais passaram os fluxos de carregamento e controle; a prova Admin para Buyer cobre a descricao do servico e sua retirada. #1655 integrou em main; a publicacao produtiva nao foi comprovada e a revisao assistiva humana continua pendente."
+        },
         {"source":"tests/buyer-v5-browser.cjs","sha":"6b9e3dcfe5af0626b50dbea4090756ccd0c6a49c","detail":"Local Chromium with synthetic Buyer responses verifies that pagehide removes the pending status, pageshow starts a new request, and a stale failure cannot remove the new status or expose the workspace. The hosted fixture marker on deploy 6b3552a94944c7e81781fe6d verifies isolated V5 storage with price publication initially off; authenticated behavior and human assistive review remain unverified."},
         {"source":"tests/ui-theme-browser.cjs","sha":"5f0ff146eec2c4424a132cb55c2502680aef9fe8","detail":"Chromium local com fixture anônimo verificou nomes acessíveis expostos para botões, links, caixas de seleção e campos em oito páginas e dois tamanhos. Não comprova navegação com tecnologia assistiva humana nem estados autenticados."},
         {
@@ -10827,6 +10852,10 @@
       "technicalValidation": "done",
       "approvalPublication": "partial",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1655; https://github.com/EAKerber/MobiliPresenter2D/pull/1637",
+          "detail": "A #1655 integrou em main em 43473f76494d10b9f27dc2189858aaf9cedd6229 e substituiu #1637, encerrada sem merge. O preview exato ficou ready; o deploy produtivo permanece pendente de autorizacao especifica para acionamento manual."
+        },
         {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json","detail":"Development push now validates the assertion crosswalks with the existing selector suite, including shared-scene-only changes. The regression checks the three crosswalk paths and the push command; matrix pins refresh workflow provenance. No runtime or hosted behavior changes."},
         {"source":"Netlify production 6b30775c01b45cc4c2b4731b; Product main #1426; GitHub live refs and public readback","sha":"9c6ee49be4956793c35f4f011bf0c119c022c365","detail":"Main integrated #1426 at 9c6ee49; production READY remains commit 103bae868b22ffc87cd4b93b7ad294d9555cc360, deploy 6b30775c01b45cc4c2b4731b. Git comparison found no differences in app, netlify, scripts, architecture/pages or netlify.toml between these commits. Public home, how-it-works, ui-theme.css and ui-copy.js returned 200 and matched main bytes; public modules returned 0.1 with 7 modules. No protected journey or new deployment is claimed. Open PR readback was empty in both repositories. Remaining ID-specific approvals and hosted validation remain separate."},
         {"source":"https://github.com/EAKerber/MobiliPresenter2D/pull/1374","sha":"240bcd926928ad09af3388736fc998646f79cd12","detail":"Main received only the audited retirement manifest. Run 51998291454 passed and read back three exact deletions; the post-merge cleanup receipt for #1374 also passed. No product runtime was changed or published. The access promotion #1373 remains a draft pending hosted validation; publication is a separate decision."},
