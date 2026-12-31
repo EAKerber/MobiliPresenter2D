@@ -117,7 +117,7 @@ test("Admin loads the current material explanation catalog before the matching b
   const bundleScript = html.match(/<script type="module" src="admin\/admin\.bundle\.js\?v=([^"]+)"/);
   assert.ok(catalogScript && bundleScript);
   assert.equal(catalogScript[1], "admin-material-removal-reasons-v1");
-  assert.equal(bundleScript[1], "admin-material-removal-reasons-v1");
+  assert.equal(bundleScript[1], "admin-rule-removal-focus-v1");
   assert.equal(copy.admin.pricing.editor.basisFallback, "Base: {basis}");
   assert.equal(typeof copy.admin.materials.lockedRemovalReason, "string");
   assert.equal(typeof copy.admin.materials.lastMaterialRemovalReason, "string");

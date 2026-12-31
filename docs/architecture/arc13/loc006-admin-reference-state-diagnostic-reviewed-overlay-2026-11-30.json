@@ -1,4 +1,5 @@
 {
+  "keyboardFocusSourceRefresh": {"scope": "Public video and Admin rule-removal keyboard focus changes. Reviewed text, sinks, owners and routes remain unchanged; occurrence lines are mapped through identical source lines.", "sources": {"app/admin.html": {"previous": {"gitBlob": "087a930e70452988beb911fe0471d40754a77745", "sha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a"}, "current": {"gitBlob": "477ae683d663980abf2880dc3fe297e8279d80c4", "sha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665"}, "selectedCount": 4}, "app/admin/admin.js": {"previous": {"gitBlob": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8", "sha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33"}, "current": {"gitBlob": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256", "sha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d"}, "selectedCount": 14}}},
   "materialRemovalFocusRefresh": {"scope": "Material removal restores keyboard focus to a neighboring material. Reviewed UI occurrences retain identical expressions, sinks, owners and routes.", "path": "app/admin/admin.js", "previous": {"gitBlob": "f240e351ff951a4304d3e31d9608a6d759840006", "sha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32"}, "current": {"gitBlob": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8", "sha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33"}, "selectedCount": 14},
   "materialRemovalReasonRefresh": {"scope": "Material removal adds accessible reasons; selected reviewed occurrences retain identical expressions, sinks, owners and routes. Source lines are mapped through unchanged lines.", "path": "app/admin/admin.js", "previous": {"gitBlob": "9d379cf17eff41b2e57c9e9f83ccf93ea9ce5330", "sha256": "313fb7cc83bbeb965eb7e72de0d07ae712c2f97a5a2bcf2df3a80fe4a9a3d5e0"}, "current": {"gitBlob": "f240e351ff951a4304d3e31d9608a6d759840006", "sha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32"}, "selectedCount": 14},
   "pricingDraftPreservationRefresh": {"scope":"Blocking Admin feedback changes announcement priority only. Exact reviewed UI occurrences remain unchanged apart from source hash.","path":"app/admin/admin.js","previous":{"gitBlob":"769acdc7f8f969657c20943d3cd2813b33fa5344","sha256":"4869bdb83fbef2f1b33c7212c9735e6914b441aa133225e143c88a29fbf99399"},"current":{"gitBlob":"26690d4fadc9ee3084d7cb36fd122e3dcaa396ac","sha256":"3472498ca2abafcf2b9d7143c0cb54ac8c9bcdff8040be97a1634f6077af8b3b"}},
@@ -23,12 +24,12 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "087a930e70452988beb911fe0471d40754a77745",
-      "sha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a"
+      "gitBlob": "477ae683d663980abf2880dc3fe297e8279d80c4",
+      "sha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665"
     },
     "app/admin/admin.js": {
-      "gitBlob": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8",
-      "sha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33"
+      "gitBlob": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256",
+      "sha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d"
     }
   },
   "taxonomy": [
@@ -50,7 +51,7 @@
       "id": "c09168c1308deb89",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 64,
         "column": 131,
         "sink": "text:code",
@@ -70,7 +71,7 @@
       "id": "58c1e4517b3c3aa5",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 80,
         "column": 214,
         "sink": "attribute:value",
@@ -90,7 +91,7 @@
       "id": "5e341181d884abbd",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 80,
         "column": 246,
         "sink": "attribute:value",
@@ -110,7 +111,7 @@
       "id": "c73f155ce1e7f142",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 80,
         "column": 280,
         "sink": "attribute:value",
@@ -130,7 +131,7 @@
       "id": "c0aaf806324418f2",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 231,
         "column": 5,
         "sink": "helper:setMessage",
@@ -150,7 +151,7 @@
       "id": "92b65d400ee04924",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 634,
         "column": 5,
         "sink": "property:textContent",
@@ -170,7 +171,7 @@
       "id": "132ff7256b94b00f",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 903,
         "column": 103,
         "sink": "property:textContent",
@@ -190,7 +191,7 @@
       "id": "cce0b965df70f6ed",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 1120,
         "column": 118,
         "sink": "property:textContent",
@@ -210,7 +211,7 @@
       "id": "4457640646fc959d",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 1438,
         "column": 7,
         "sink": "property:textContent",
@@ -230,7 +231,7 @@
       "id": "63f023af847ab440",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 1524,
         "column": 3,
         "sink": "helper:setMessage",
@@ -250,7 +251,7 @@
       "id": "ca369014ee6fadcf",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 1690,
         "column": 41,
         "sink": "helper:setMessage",
@@ -267,11 +268,11 @@
       }
     },
     {
-      "id": "aafd3c31da271511",
+      "id": "3b84a95afe73a738",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
-        "line": 1815,
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
+        "line": 1825,
         "column": 5,
         "sink": "helper:setMessage",
         "expression": "adminLoadErrorMessage(error)",
@@ -287,11 +288,11 @@
       }
     },
     {
-      "id": "069ebeb8cf4a3a92",
+      "id": "6f48ae9f7ea20195",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
-        "line": 1873,
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
+        "line": 1883,
         "column": 5,
         "sink": "helper:setMessage",
         "expression": "authenticationCopy.loginFallback",
@@ -307,11 +308,11 @@
       }
     },
     {
-      "id": "da87dd45058c369c",
+      "id": "4bf6bfcb33cfd610",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
-        "line": 1886,
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
+        "line": 1896,
         "column": 5,
         "sink": "helper:setMessage",
         "expression": "authenticationCopy.recoveryFallback",
@@ -327,11 +328,11 @@
       }
     },
     {
-      "id": "b8ae01f6a0374279",
+      "id": "5602dbae2d1fe4b5",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
-        "line": 1900,
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
+        "line": 1910,
         "column": 5,
         "sink": "helper:setMessage",
         "expression": "authenticationCopy.updatePasswordFallback",
@@ -347,11 +348,11 @@
       }
     },
     {
-      "id": "32bb4d11e885b3c9",
+      "id": "759b1915c1e991fb",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
-        "line": 2219,
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
+        "line": 2229,
         "column": 48,
         "sink": "helper:setMessage",
         "expression": "publicationFeedback(error, writeStarted ? publicationCopy.publicationOutcomeUnknown : publicationCopy.handlesFailureFallback)",
@@ -367,11 +368,11 @@
       }
     },
     {
-      "id": "5cc9236cb106e5e3",
+      "id": "3b186e6d3afc87f5",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
-        "line": 2345,
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
+        "line": 2355,
         "column": 68,
         "sink": "helper:setMessage",
         "expression": "publicationFeedback(error, writeStarted ? publicationCopy.publicationOutcomeUnknown : publicationCopy.publicationFailureFallback)",
@@ -387,11 +388,11 @@
       }
     },
     {
-      "id": "ff73145513d342b5",
+      "id": "b2a6ae8bd115da1c",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
-        "line": 2370,
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
+        "line": 2380,
         "column": 5,
         "sink": "helper:setMessage",
         "expression": "authenticationCopy.accessInitializationFallback",

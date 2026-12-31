@@ -1,4 +1,5 @@
 {
+  "keyboardFocusSourceRefresh": {"scope": "Public video and Admin rule-removal keyboard focus changes. Reviewed text, sinks, owners and routes remain unchanged; occurrence lines are mapped through identical source lines.", "sources": {"app/admin.html": {"previous": {"gitBlob": "087a930e70452988beb911fe0471d40754a77745", "sha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a"}, "current": {"gitBlob": "477ae683d663980abf2880dc3fe297e8279d80c4", "sha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665"}, "selectedCount": 17}, "app/admin/admin.js": {"previous": {"gitBlob": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8", "sha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33"}, "current": {"gitBlob": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256", "sha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d"}, "selectedCount": 10}, "app/landing/landing.js": {"previous": {"gitBlob": "06201382877b059bf06f4c57bcf8d93d9aa25b3f", "sha256": "cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad"}, "current": {"gitBlob": "5aa97b9fd59a5389533b20d50a56f90d80f16bba", "sha256": "f25ccec3ddf78733019bd0623b2fa2936e27c3411bbe12362216d6dfc55d14b1"}, "selectedCount": 11}}},
   "viewerScrollOccurrenceRefresh": {"scope":"Reconcile reviewed Viewer occurrences against the regenerated inventory after mobile scroll state synchronization. Existing expressions, sinks, owners and routes matched unchanged source lines.","path":"app/viewer/viewer.js","previous":{"gitBlob":"7dc83d1e87733b83e040b38025669738337b8e88","sha256":"1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056"},"current":{"gitBlob":"9f0bf543ce93c8b06908d986daf3412ce5762a7c","sha256":"2d9e5acfff525d159f81217ddced99a5d6874c546f93b5bf05406d278cccc11d"},"selectedCount":31},
   "mobileViewStateSourceRefresh": {"scope":"Viewer mobile technical view scrolling synchronizes existing selection state; HTML changes only the script cache query. No UI copy or reviewed disposition changes.","sources":[{"path":"app/viewer/viewer.js","previous":{"gitBlob":"7dc83d1e87733b83e040b38025669738337b8e88","sha256":"1aee68093c430b8ae8f6811c36fbfbf99add96dd1fe35972a946a4ef6cc96056"},"current":{"gitBlob":"9f0bf543ce93c8b06908d986daf3412ce5762a7c","sha256":"2d9e5acfff525d159f81217ddced99a5d6874c546f93b5bf05406d278cccc11d"}}]},
   "materialRemovalFocusRefresh": {"scope": "Material removal restores keyboard focus to a neighboring material. Reviewed UI occurrences retain identical expressions, sinks, owners and routes.", "path": "app/admin/admin.js", "previous": {"gitBlob": "f240e351ff951a4304d3e31d9608a6d759840006", "sha256": "d606c362ed436cf75990edffd5c985b56228af72247956f7a0957878d3d0ae32"}, "current": {"gitBlob": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8", "sha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33"}, "selectedCount": 10},
@@ -76,12 +77,12 @@
       "sha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881"
     },
     "app/admin.html": {
-      "gitBlob": "087a930e70452988beb911fe0471d40754a77745",
-      "sha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a"
+      "gitBlob": "477ae683d663980abf2880dc3fe297e8279d80c4",
+      "sha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665"
     },
     "app/admin/admin.js": {
-      "gitBlob": "fd07aefa387dfb52bf933cd80f10c26f8e5ec3d8",
-      "sha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33"
+      "gitBlob": "c4779a3d2bd2e3989a123013d4c1ae7ac6617256",
+      "sha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d"
     },
     "app/config/index.html": {"gitBlob":"1eb8cd2a9b2353bbe0b8ed5065af1a98eeb1248e","sha256":"9ffa706ce09442923b588f1a54cd1592c52ac2e95100e4ab22900bd1a24d39df"},
     "app/core/image-fallback.js": {
@@ -112,7 +113,7 @@
       "gitBlob": "e03b79570ed4040110e0b3da7f20f4dafb282f9d",
       "sha256": "ee254fc12695b0be9da35a4e34753791629e4ef66e224081137f7b9ba52c0025"
     },
-    "app/landing/landing.js": {"gitBlob":"06201382877b059bf06f4c57bcf8d93d9aa25b3f","sha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad"},
+    "app/landing/landing.js": {"gitBlob":"5aa97b9fd59a5389533b20d50a56f90d80f16bba","sha256":"f25ccec3ddf78733019bd0623b2fa2936e27c3411bbe12362216d6dfc55d14b1"},
     "app/viewer/scene-adapters.js": {
       "gitBlob": "eae647c55dfa7d7dfea27691bb45332d70ad3a91",
       "sha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42"
@@ -942,7 +943,7 @@
       "id": "7b0753494b736d68",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 19,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -962,7 +963,7 @@
       "id": "bbf5c710a80c36d6",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 19,
         "column": 146,
         "sink": "attribute:alt",
@@ -982,7 +983,7 @@
       "id": "e7dcac4ce10bd668",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 19,
         "column": 500,
         "sink": "text:strong",
@@ -1002,7 +1003,7 @@
       "id": "507a3e1323d0d469",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 19,
         "column": 605,
         "sink": "text:small",
@@ -1022,7 +1023,7 @@
       "id": "34b357f4b8b82539",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 21,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -1042,7 +1043,7 @@
       "id": "42744b3303a51cf3",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 22,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -1062,7 +1063,7 @@
       "id": "51446131d3e37d56",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 26,
         "column": 89,
         "sink": "text:button",
@@ -1082,7 +1083,7 @@
       "id": "80de0da5a8521d07",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 88,
         "column": 112,
         "sink": "text:h2",
@@ -1102,7 +1103,7 @@
       "id": "2e2482d5b0686127",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 88,
         "column": 206,
         "sink": "text:p",
@@ -1122,7 +1123,7 @@
       "id": "24535a736a4cab10",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 88,
         "column": 405,
         "sink": "text:button",
@@ -1142,7 +1143,7 @@
       "id": "4cf6c2327e81548e",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 89,
         "column": 124,
         "sink": "text:h2",
@@ -1162,7 +1163,7 @@
       "id": "ea3897ccde9d69d2",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 89,
         "column": 239,
         "sink": "text:p",
@@ -1182,7 +1183,7 @@
       "id": "19d6a232ead1df24",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 90,
         "column": 130,
         "sink": "text:h2",
@@ -1202,7 +1203,7 @@
       "id": "35f0c4b0a3e0819a",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 90,
         "column": 244,
         "sink": "text:p",
@@ -1222,7 +1223,7 @@
       "id": "c9e2f1afa8cd3521",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 94,
         "column": 307,
         "sink": "text:button",
@@ -1242,7 +1243,7 @@
       "id": "5b1a1a6eac86ec46",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 94,
         "column": 469,
         "sink": "text:button",
@@ -1262,7 +1263,7 @@
       "id": "9dc8f556201c4fcc",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b595b4ecd38f97f3d443b5df3be9da39094ba56fac19b8ef17d97652f4ea7e5a",
+        "sourceSha256": "c34ed848a1daffc0614e99f60ae66a610a05791d6380325c0687f5bbede2f665",
         "line": 96,
         "column": 96,
         "sink": "text:p",
@@ -1282,7 +1283,7 @@
       "id": "5dae9a371fc6e87b",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 1353,
         "column": 5,
         "sink": "helper:setMessage",
@@ -1299,11 +1300,11 @@
       }
     },
     {
-      "id": "dcebced20a606b9c",
+      "id": "28b87f253371b3c8",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
-        "line": 1777,
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
+        "line": 1787,
         "column": 5,
         "sink": "helper:setMessage",
         "expression": "error",
@@ -1319,11 +1320,11 @@
       }
     },
     {
-      "id": "90f466ea40ed12dc",
+      "id": "049759aea1d48bc0",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
-        "line": 2476,
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
+        "line": 2486,
         "column": 3,
         "sink": "property:textContent",
         "expression": "material.label",
@@ -1339,11 +1340,11 @@
       }
     },
     {
-      "id": "1ee23fe9aaa144cb",
+      "id": "00a30eab7ef3ce46",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
-        "line": 2479,
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
+        "line": 2489,
         "column": 16,
         "sink": "property:alt",
         "expression": "materialAvailabilityCopy.texturePreviewAlt.replace(\"{material}\", () => material.label)",
@@ -1359,11 +1360,11 @@
       }
     },
     {
-      "id": "bcb58753492e0959",
+      "id": "d05ff5c175d5a30b",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
-        "line": 2593,
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
+        "line": 2603,
         "column": 3,
         "sink": "helper:setMessage",
         "expression": "adminLoadErrorMessage(error)",
@@ -1379,11 +1380,11 @@
       }
     },
     {
-      "id": "7ab70260c9acf30d",
+      "id": "74ecabd81e4b9187",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
-        "line": 2598,
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
+        "line": 2608,
         "column": 3,
         "sink": "property:textContent",
         "expression": "adminLoadCopy.retryLoad",
@@ -2726,16 +2727,16 @@
     {"id":"b330f3a52d3ef2c6","expected":{"source":"app/how-it-works/how-it-works.js","sourceSha256":"5f3d294a2d9d918e48d760fff84fb2d291d0f22af6d2b7faee4593ff06ad8e10","line":26,"column":353,"sink":"property:textContent","expression":"title","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/how-it-works/how-it-works.js."}},
     {"id":"de5b96b85474f0ff","expected":{"source":"app/how-it-works/how-it-works.js","sourceSha256":"5f3d294a2d9d918e48d760fff84fb2d291d0f22af6d2b7faee4593ff06ad8e10","line":26,"column":415,"sink":"property:textContent","expression":"description","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/how-it-works/how-it-works.js."}},
     {"id":"272a8ed5143b51b1","expected":{"source":"app/landing/header-menu.js","sourceSha256":"ee254fc12695b0be9da35a4e34753791629e4ef66e224081137f7b9ba52c0025","line":19,"column":5,"sink":"call:setAttribute","expression":"label","owner":"landing","routeConsumers":["/","/about/","/how-it-works/","/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/landing/header-menu.js."}},
-    {"id":"e369fa9b5967178d","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":147,"column":7,"sink":"property:title","expression":"window.CASA_UI_COPY.video.presentationTitle","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"340767c9ce4dc78c","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":239,"column":56,"sink":"property:textContent","expression":"title","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"f868c38395dac135","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":246,"column":52,"sink":"property:textContent","expression":"item.label","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"3bf3f71f7f5a91c9","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":287,"column":9,"sink":"property:alt","expression":"environment.alt","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"The environment image alternative describes the published editorial image. Preserve the authored description as alternative text."}},
-    {"id":"b6937e310b5ae430","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":296,"column":7,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"32532d8571e90f59","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":297,"column":7,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"978f77213c611ff7","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":303,"column":9,"sink":"property:textContent","expression":"`${environment.action} `","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"847e4ce266c17532","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":340,"column":55,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"4ac4e97f7f6f0371","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":341,"column":52,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
-    {"id":"43c9edfcb0a02c5c","expected":{"source":"app/landing/landing.js","sourceSha256":"cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad","line":349,"column":7,"sink":"call:setAttribute","expression":"window.CASA_UI_COPY.publicPages.home.paginationGroup.replace(\"{number}\", String(index + 1))","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/landing/landing.js."}},
+    {"id":"0b7b030cb46b0ce8","expected":{"source":"app/landing/landing.js","sourceSha256":"f25ccec3ddf78733019bd0623b2fa2936e27c3411bbe12362216d6dfc55d14b1","line":157,"column":7,"sink":"property:title","expression":"window.CASA_UI_COPY.video.presentationTitle","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"a00dcd3fb3211c2f","expected":{"source":"app/landing/landing.js","sourceSha256":"f25ccec3ddf78733019bd0623b2fa2936e27c3411bbe12362216d6dfc55d14b1","line":249,"column":56,"sink":"property:textContent","expression":"title","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"3db3d1dbf1e10f19","expected":{"source":"app/landing/landing.js","sourceSha256":"f25ccec3ddf78733019bd0623b2fa2936e27c3411bbe12362216d6dfc55d14b1","line":256,"column":52,"sink":"property:textContent","expression":"item.label","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"4643b28d475750ee","expected":{"source":"app/landing/landing.js","sourceSha256":"f25ccec3ddf78733019bd0623b2fa2936e27c3411bbe12362216d6dfc55d14b1","line":297,"column":9,"sink":"property:alt","expression":"environment.alt","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"The environment image alternative describes the published editorial image. Preserve the authored description as alternative text."}},
+    {"id":"2a82561e5d8f5da3","expected":{"source":"app/landing/landing.js","sourceSha256":"f25ccec3ddf78733019bd0623b2fa2936e27c3411bbe12362216d6dfc55d14b1","line":306,"column":7,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"1f4421dd2b361ad7","expected":{"source":"app/landing/landing.js","sourceSha256":"f25ccec3ddf78733019bd0623b2fa2936e27c3411bbe12362216d6dfc55d14b1","line":307,"column":7,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"b6cb5105c6aee1d1","expected":{"source":"app/landing/landing.js","sourceSha256":"f25ccec3ddf78733019bd0623b2fa2936e27c3411bbe12362216d6dfc55d14b1","line":313,"column":9,"sink":"property:textContent","expression":"`${environment.action} `","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"ef9b20c77d54c89e","expected":{"source":"app/landing/landing.js","sourceSha256":"f25ccec3ddf78733019bd0623b2fa2936e27c3411bbe12362216d6dfc55d14b1","line":350,"column":55,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"e95f64929ed65b89","expected":{"source":"app/landing/landing.js","sourceSha256":"f25ccec3ddf78733019bd0623b2fa2936e27c3411bbe12362216d6dfc55d14b1","line":351,"column":52,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"84fe4ab90192fc57","expected":{"source":"app/landing/landing.js","sourceSha256":"f25ccec3ddf78733019bd0623b2fa2936e27c3411bbe12362216d6dfc55d14b1","line":359,"column":7,"sink":"call:setAttribute","expression":"window.CASA_UI_COPY.publicPages.home.paginationGroup.replace(\"{number}\", String(index + 1))","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/landing/landing.js."}},
     {"id":"398e7abba52c0f40","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":78,"column":7,"sink":"call:setAttribute","expression":"sceneCopy(\"accessibleInstruction\", \"Cena da cozinha. Use as setas para percorrer os módulos ou as teclas de 1 a 7 para selecionar pelo número.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/scene-adapters.js."}},
     {"id":"25987dea44044911","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":80,"column":83,"sink":"property:alt","expression":"sceneCopy(\"imageAlt\", \"Composição da cozinha Casa em Módulos\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/scene-adapters.js."}},
     {"id":"7d00d81fa34913b2","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":82,"column":94,"sink":"call:setAttribute","expression":"sceneCopy(\"hotspotsLabel\", \"Módulos selecionáveis na cena\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/scene-adapters.js."}},
@@ -3358,7 +3359,7 @@
       "id": "da03a1672b6fae93",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 1330,
         "column": 26,
         "sink": "call:setAttribute",
@@ -3378,7 +3379,7 @@
       "id": "e955010025af0904",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 1332,
         "column": 3,
         "sink": "property:textContent",
@@ -3403,7 +3404,7 @@
       "id": "de598d35565f0259",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 1017,
         "column": 7,
         "sink": "call:setAttribute",
@@ -3423,7 +3424,7 @@
       "id": "0483eb55316718b9",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "e66aa979b3628f905e3fe1b98d2a43e9ac011365ef8afb7f84015b9575c42b33",
+        "sourceSha256": "8120eb4b07b5e5f366881d4f7f0483cdb7cde7835996dca659d66aff7d52257d",
         "line": 1022,
         "column": 20,
         "sink": "call:setAttribute",
@@ -3460,11 +3461,11 @@
       }
     },
     {
-      "id": "b2b25ccbc60d5cc9",
+      "id": "6397467b0f30e133",
       "expected": {
         "source": "app/landing/landing.js",
-        "sourceSha256": "cc719ec76db39becbb2e1b132ea43074349354c21ec8d0922f19f3a9ea501aad",
-        "line": 171,
+        "sourceSha256": "f25ccec3ddf78733019bd0623b2fa2936e27c3411bbe12362216d6dfc55d14b1",
+        "line": 181,
         "column": 9,
         "sink": "property:textContent",
         "expression": "window.CASA_UI_COPY.video.playbackFailure",

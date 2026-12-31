@@ -358,9 +358,12 @@ async function verifyHeroVideoRecovery(browser, origin) {
       });
       await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
       const poster = page.locator("#heroPhonePoster");
-      await poster.click();
+      await poster.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await poster.evaluate(element => document.activeElement === element), true,
+        "keyboard playback keeps focus on the poster while loading");
       if (failFirstLoad) {
-        await page.waitForFunction(() => !document.querySelector("#heroPhonePoster").disabled);
+        await page.waitForFunction(() => document.querySelector("#heroPhonePoster").getAttribute("aria-disabled") !== "true");
         assert.equal(await page.locator("#casaYouTubeIframeApi").count(), 0, "failed API script is removed");
         assert.equal(await page.getByRole("status").filter({ hasText: "Não foi possível reproduzir o vídeo. Tente novamente." }).count(), 1, "failed load announces recovery");
         await poster.click();
@@ -372,6 +375,8 @@ async function verifyHeroVideoRecovery(browser, origin) {
         player.events.onStateChange({ target: player.target, data: 1 });
       });
       assert.equal(await page.locator("#heroPhoneMedia.is-playing").count(), 1, "playback is visible");
+      assert.equal(await page.locator("#heroPhoneMedia iframe").evaluate(frame => document.activeElement === frame), true,
+        "playback transfers keyboard focus to the visible player");
       await page.evaluate(() => {
         const player = window.__m2dHeroPlayers[0];
         player.events.onError({ target: player.target, data: 100 });
@@ -379,8 +384,10 @@ async function verifyHeroVideoRecovery(browser, origin) {
       assert.deepEqual(await page.evaluate(() => {
         const media = document.querySelector("#heroPhoneMedia"), poster = document.querySelector("#heroPhonePoster");
         return { playing: media.classList.contains("is-playing"), frames: media.querySelectorAll("iframe").length,
-          disabled: poster.disabled, hidden: poster.getAttribute("aria-hidden"), destroyed: window.__m2dHeroPlayers[0].destroyed };
+          disabled: poster.getAttribute("aria-disabled") === "true", hidden: poster.getAttribute("aria-hidden"), destroyed: window.__m2dHeroPlayers[0].destroyed };
       }), { playing: false, frames: 0, disabled: false, hidden: null, destroyed: true }, "failed playback restores the retry control");
+      assert.equal(await poster.evaluate(element => document.activeElement === element), true,
+        "a failed player returns keyboard focus to the retry control");
       assert.equal(await page.locator(".hero-phone-playback-status").textContent(), await page.evaluate(() => window.CASA_UI_COPY.video.playbackFailure));
       await poster.click();
       assert.equal(await page.locator(".hero-phone-playback-status").textContent(), "", "retry clears old status");
@@ -400,7 +407,7 @@ async function verifyHeroVideoRecovery(browser, origin) {
       assert.deepEqual(await page.evaluate(() => ({
         frames: document.querySelectorAll("#heroPhoneMedia iframe").length,
         playing: document.querySelector("#heroPhoneMedia").classList.contains("is-playing"),
-        disabled: document.querySelector("#heroPhonePoster").disabled,
+        disabled: document.querySelector("#heroPhonePoster").getAttribute("aria-disabled") === "true",
         destroyed: window.__m2dHeroPlayers[1].destroyed
       })), { frames: 0, playing: false, disabled: false, destroyed: true },
       "a cached page stops playback and ignores old callbacks");
@@ -411,6 +418,13 @@ async function verifyHeroVideoRecovery(browser, origin) {
         current.events.onStateChange({ target: current.target, data: 1 });
       });
       assert.equal(await page.locator("#heroPhoneMedia.is-playing iframe").count(), 1, "playback can restart after restoration");
+      await page.locator("#heroPhoneFullscreen").focus();
+      await page.evaluate(() => {
+        const current = window.__m2dHeroPlayers[2];
+        current.events.onError({ target: current.target, data: 100 });
+      });
+      assert.equal(await page.locator("#heroPhoneFullscreen").evaluate(button => document.activeElement === button), true,
+        "playback failure does not steal focus after the user moves elsewhere");
       assert.equal(apiLoads, failFirstLoad ? 2 : 1, "the API is loaded only as needed");
     } finally {
       await page.close();
@@ -459,12 +473,12 @@ async function verifySilentHeroRecovery(browser, origin, leaveWhileLoading = fal
       if (leave) window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
       else window.__m2dTimeouts[12000]();
     }, leaveWhileLoading);
-    await page.waitForFunction(() => !document.querySelector("#heroPhonePoster").disabled);
+    await page.waitForFunction(() => document.querySelector("#heroPhonePoster").getAttribute("aria-disabled") !== "true");
     assert.equal(await page.locator("#casaYouTubeIframeApi").count(), 0, "stalled API is removed");
     await poster.click();
     await page.waitForFunction(() => window.__m2dPlayers?.length === 1);
     await page.evaluate(() => window.__m2dTimeouts[20000]());
-    await page.waitForFunction(() => !document.querySelector("#heroPhonePoster").disabled);
+    await page.waitForFunction(() => document.querySelector("#heroPhonePoster").getAttribute("aria-disabled") !== "true");
     assert.equal(await page.locator("#heroPhoneMedia iframe").count(), 0, "stalled player is removed");
     await poster.click();
     await page.waitForFunction(() => window.__m2dPlayers?.length === 2);
