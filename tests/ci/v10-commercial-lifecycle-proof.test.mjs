@@ -20,10 +20,10 @@ function memoryStore() {
 
 test("unbound target and mismatched deploys never open or write a store", async () => {
   const store = memoryStore();
-  assert.equal(isCandidate(env(), TARGET), false);
+  assert.equal(isCandidate(env(), { ...TARGET, reviewId: null }), false);
   assert.equal(isCandidate(env(), target), true);
   assert.equal(isCandidate(env({ HEAD: "other", REVIEW_ID: "1" }), target), false);
-  await assert.rejects(writeProof({ env: env(), store }), /REVIEW_REQUIRED/);
+  await assert.rejects(writeProof({ env: env(), store, target: { ...TARGET, reviewId: null } }), /REVIEW_REQUIRED/);
   for (const change of [{ NETLIFY: "false" }, { CONTEXT: "production" }, { HEAD: "other" },
     { REVIEW_ID: "1" }, { SITE_ID: "other" }, { DEPLOY_ID: "" }, { COMMIT_REF: "short" }]) {
     await assert.rejects(writeProof({ env: env(change), store, target }));
