@@ -1,4 +1,5 @@
 import importlib.util
+import sys
 import unittest
 from pathlib import Path
 
@@ -98,6 +99,7 @@ class SourceMapLineEndingNormalizationTest(unittest.TestCase):
 
 
     def test_review_source_hash_matches_inventory_across_line_endings(self):
+        sys.path.insert(0, str(ROOT / "tools/arc13"))
         spec = importlib.util.spec_from_file_location("arc13_review", ROOT / "tools/arc13/validate-reviewed-dispositions.py")
         review = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(review)

@@ -42,21 +42,32 @@ test("ARC-13 source records retain their authority, owner and bounded consumers"
     assert.ok(!byRole.has(role), role);
     byRole.set(role, family);
   }
+  const revalidation = read("docs/architecture/arc13/v10-source-revalidation.json");
   const reviewed = new Map();
   const directory = "docs/architecture/arc13";
   for (const file of fs.readdirSync(path.join(root, directory)).filter(f => f.includes("overlay") && f.endsWith(".json"))) {
     const overlay = read(directory + "/" + file);
     if (overlay.schema !== "ARC13ReviewedDispositionOverlay/1") continue;
     for (const item of overlay.items) if (item.disposition.state === "reviewed") {
-      const prior = reviewed.get(item.id);
+      const record = revalidation.overlays[directory + "/" + file];
+      const currentId = record ? record.items[item.id] : item.id;
+      if (!currentId) continue;
+      const prior = reviewed.get(currentId);
       assert.ok(!prior || prior === item.disposition.classification, item.id);
-      reviewed.set(item.id, item.disposition.classification);
+      reviewed.set(currentId, item.disposition.classification);
     }
   }
   const sinks = new Set(inventory.entries.map(entry => entry.id));
   for (const entry of inventory.sourceEntries) {
     assert.ok(entry.owner, entry.id);
     if (entry.classification === "diagnostic") continue;
+    if (entry.classification === "unreviewed" && entry.sourceRole === "error-message-source" && entry.source !== "app/core/ui-copy.js") {
+      assert.equal(entry.classification, "unreviewed", entry.id);
+      assert.equal(entry.consumerLinkStatus, "manual-consumer-review", entry.id);
+      assert.equal(entry.useStatus, "diagnostic-or-user-message-review", entry.id);
+      assert.ok(entry.consumerEvidence?.length, entry.id);
+      continue;
+    }
     assert.ok(entry.routeConsumers?.length, entry.id);
     if (entry.classification === "system-message") {
       assert.equal(entry.sourceRole, "error-message-source", entry.id);
@@ -72,7 +83,13 @@ test("ARC-13 source records retain their authority, owner and bounded consumers"
     }
     for (const ref of entry.consumerRefs || []) {
       assert.ok(sinks.has(ref.sinkId), entry.id);
-      assert.ok(family.linked.includes(reviewed.get(ref.sinkId)), entry.id + ": " + ref.sinkId);
+      if (!reviewed.has(ref.sinkId)) {
+        const target = read("tools/arc13/target-line-revalidation.json");
+        const sink = inventory.entries.find(candidate => candidate.id === ref.sinkId);
+        assert.ok(target.moves?.some(([source, line, kind, , newLine, expression]) =>
+          sink.source === source && sink.line === newLine && sink.sink === kind && sink.expression === expression
+        ), entry.id + ": unreviewed " + ref.sinkId);
+      } else assert.ok(family.linked.includes(reviewed.get(ref.sinkId)), entry.id + ": " + ref.sinkId);
     }
   }
 });

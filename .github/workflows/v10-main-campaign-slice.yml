@@ -1,0 +1,76 @@
+name: Campaign context contracts and browser
+
+on:
+  pull_request:
+    branches: [main, development]
+    paths:
+      - 'app/admin/campaign-admin.mjs'
+      - 'app/config/campaign-workspace.js'
+      - 'app/core/campaign-*'
+      - 'app/core/public-campaign-context.*'
+      - 'app/landing/campaign-browser.js'
+      - 'app/viewer/**'
+      - 'app/app.js'
+      - 'app/index.html'
+      - 'app/admin.html'
+      - 'app/config/index.html'
+      - 'app/core/ui-copy.js'
+      - 'architecture/pages/**'
+      - 'architecture/generated/**'
+      - 'netlify/functions/campaign-*.mjs'
+      - 'netlify/functions/public-campaigns.mjs'
+      - 'netlify/access/commercial-stores.mjs'
+      - 'netlify.toml'
+      - 'tests/campaign-*.test.cjs'
+      - 'tests/public-campaign-context.test.mjs'
+      - 'tests/public-campaign-query.test.mjs'
+      - 'tests/campaign-disclosure-review.test.mjs'
+      - 'tests/campaign-main-browser.cjs'
+      - '.github/actions/setup-headless-chromium/**'
+      - '.github/workflows/v10-main-campaign-slice.yml'
+  push:
+    branches: [main, development]
+    paths:
+      - 'app/admin/campaign-admin.mjs'
+      - 'app/config/campaign-workspace.js'
+      - 'app/core/campaign-*'
+      - 'app/core/public-campaign-context.*'
+      - 'app/landing/campaign-browser.js'
+      - 'app/viewer/**'
+      - 'app/app.js'
+      - 'app/index.html'
+      - 'app/admin.html'
+      - 'app/config/index.html'
+      - 'app/core/ui-copy.js'
+      - 'architecture/pages/**'
+      - 'architecture/generated/**'
+      - 'netlify/functions/campaign-*.mjs'
+      - 'netlify/functions/public-campaigns.mjs'
+      - 'netlify/access/commercial-stores.mjs'
+      - 'netlify.toml'
+      - 'tests/campaign-*.test.cjs'
+      - 'tests/public-campaign-context.test.mjs'
+      - 'tests/public-campaign-query.test.mjs'
+      - 'tests/campaign-disclosure-review.test.mjs'
+      - 'tests/campaign-main-browser.cjs'
+      - '.github/actions/setup-headless-chromium/**'
+      - '.github/workflows/v10-main-campaign-slice.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/campaign-disclosure-review.test.mjs tests/public-campaign-query.test.mjs tests/campaign-contract.test.cjs tests/public-campaign-context.test.mjs
+      - run: npm run pages:check
+      - uses: ./.github/actions/setup-headless-chromium
+      - name: Verify contextual navigation against local fixture
+        env:
+          M2D_PLAYWRIGHT_MODULE: ${{ runner.temp }}/m2d-browser-tools/node_modules/playwright
+        run: node tests/campaign-main-browser.cjs

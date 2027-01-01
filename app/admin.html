@@ -75,6 +75,7 @@
           <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="objects" data-admin-shell-copy="tabs.objects"></button>
           <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="finishes" data-admin-shell-copy="tabs.finishes"></button>
           <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="rules" data-admin-shell-copy="tabs.rules"></button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="campaigns" data-admin-shell-copy="tabs.campaigns">Campanhas</button>
           <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="pricing" data-admin-shell-copy="tabs.pricing"></button>
         </nav>
         <section class="admin-tab-panel" role="tabpanel" data-admin-panel="stages"><div class="panel-toolbar"><p id="stagePanelNote" class="admin-note"></p><div class="stage-add-tools"><select id="stageKindInput"><option value="custom"></option><option value="finishes"></option><option value="services"></option></select><button id="addStageButton" class="button button--secondary" type="button"></button></div></div><div id="stagesList" class="stages-list"></div></section>
@@ -90,6 +91,7 @@
           <div class="library-section"><div class="panel-toolbar"><div><h2 data-admin-materials-copy="finishAvailabilityHeading">Disponibilidade das cores de MDF</h2><p class="admin-note" data-admin-materials-copy="finishAvailabilityGuidance">Ative as cores para clientes e escolha se cada uma vale para o conjunto todo ou para módulos específicos.</p></div></div><div id="finishAvailabilityPager" class="library-pager"></div><div id="finishesList" class="editor-grid"></div></div>
         </section>
         <section class="admin-tab-panel" role="tabpanel" data-admin-panel="rules" hidden><div class="panel-toolbar"><div><h2 id="dependenciesHeading"></h2><p id="dependenciesHint" class="admin-note"></p></div><button id="addDependencyButton" class="button button--secondary" type="button"></button></div><div id="dependenciesList" class="editor-grid"></div><div class="panel-toolbar library-section"><div><h2 id="eventsHeading"></h2><p id="eventsHint" class="admin-note"></p></div><button id="addEventButton" class="button button--secondary" type="button"></button></div><div id="eventsList" class="editor-grid"></div></section>
+        <section class="admin-tab-panel" role="tabpanel" data-admin-panel="campaigns" hidden><div data-campaign-editor></div></section>
         <section class="admin-tab-panel" role="tabpanel" data-admin-panel="pricing" hidden><div id="pricingList" class="editor-grid"></div></section>
         <div class="editor-actions"><p id="saveMessage" class="message" role="status" aria-live="polite" aria-atomic="true"></p><div class="editor-actions__buttons"><button id="persistHandlesButton" class="button button--secondary" type="button" hidden data-admin-publication-copy="actions.persistHandles">Persistir Puxadores no v3</button><button id="saveButton" class="button button--primary" type="button" data-admin-publication-copy="actions.publishConfiguration">Publicar configuração</button></div></div>
       </section>
@@ -101,6 +103,8 @@
     <script src="data/scene-data.js?v=admin-data-v3"></script>
     <script src="core/item-capabilities.js?v=cp-sd-01a-v1"></script>
     <script src="core/pricing-contract.js?v=pricing-contract-v1"></script>
+    <script src="core/campaign-contract.js?v=campaign-v1"></script>
+    <script type="module" src="/admin/campaign-admin.mjs?v=campaign-v1"></script>
     <script src="core/configuration.js?v=admin-config-v9&amp;validation=1"></script>
     <script src="core/flow-model.js?v=runtime-v9&amp;coverage=1"></script>
     <script src="core/layout-profiles.js?v=cp-sd-01c1-v1"></script>

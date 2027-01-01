@@ -1,5 +1,6 @@
 (function startConfigurator(global) {
   "use strict";
+  if (global.document.documentElement.hasAttribute("data-campaign-context")) return;
 
   function uiCopy(path, fallback) {
     const theme = global.CASA_UI_THEME;

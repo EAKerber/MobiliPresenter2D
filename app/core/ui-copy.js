@@ -98,6 +98,12 @@
     }),
     publicPages: Object.freeze({
       home: Object.freeze({
+        campaignBrowser: Object.freeze({
+          heading: "Encontre sua campanha", searchLabel: "Nome, endereço ou CEP", search: "Buscar",
+            campaign: "Campanha", room: "Ambiente ou unidade", viewer: "Ver módulos", configure: "Configurar",
+            tower: "Torre", floor: "Planta", collection: "Conjunto", unit: "Unidade",
+          switchHeading: "Trocar campanha", loading: "Buscando campanhas…", select: "Selecione campanha e ambiente.", empty: "Nenhuma campanha disponível.", unavailable: "Campanhas temporariamente indisponíveis."
+        }),
         editorial: Object.freeze({
           iModerno: "moderno",
           iInteligente: "inteligente",
@@ -668,6 +674,7 @@
           objects: "Dados dos objetos",
           finishes: "Cores e acabamentos",
           rules: "Dependências e eventos",
+          campaigns: "Campanhas",
           pricing: "Preços"
         }),
         objectSelectorPrefixes: Object.freeze({ handle: "Puxador", stone: "Pedra" }),

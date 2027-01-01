@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import functools
 import json
 import posixpath
 import re
@@ -27,6 +28,32 @@ PRIMARY_PAGE_COMPILER = ROOT / "scripts" / "compile-primary-pages.mjs"
 PRIMARY_FRAGMENT = "architecture/fragments/primary-header.fragment.html"
 PRIMARY_ROUTES = "architecture/fragments/primary-header.routes.json"
 PRIMARY_COPY = "app/core/ui-copy.js"
+TARGET_REVALIDATION = ROOT / "tools/arc13/target-line-revalidation.json"
+
+
+@functools.lru_cache(maxsize=1)
+def target_revalidation():
+    data = json.loads(TARGET_REVALIDATION.read_text(encoding="utf-8"))
+    if data.get("schema") != "M2DARC13TargetLineRevalidation/1":
+        raise ValueError("invalid ARC-13 target revalidation")
+    return data, {tuple(move[:4]): tuple(move[4:]) for move in data["moves"]}
+
+
+@functools.lru_cache(maxsize=None)
+def verify_target_source(source):
+    data, _ = target_revalidation()
+    actual = hashlib.sha256((ROOT / source).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    if actual != data["sourcePins"].get(source):
+        raise ValueError(source + ": ARC-13 target source changed; revalidate")
+
+
+def resolve_target(source, target):
+    _, moves = target_revalidation()
+    move = moves.get((source, target["line"], target["sink"], target["expression"]))
+    if move is None:
+        return target["line"], target["expression"]
+    verify_target_source(source)
+    return move[0], move[1] if len(move) > 1 else target["expression"]
 PRIMARY_MAP_SCHEMA = "M2DARC03CProvenanceMap/2"
 PRIMARY_PAGES = {
     "app/index.html": {"route": "/", "source": "architecture/pages/root.page.html"},
@@ -1164,6 +1191,7 @@ def scan(html_only: bool = False) -> dict:
             inline_script_paths.append(inline["path"])
 
     skipped: list[dict] = []
+    tracked_paths = set(subprocess.check_output(["git", "ls-files", "-z", "--", "app"], cwd=ROOT).decode("utf-8").split("\0"))
     js_paths = sorted(APP.rglob("*"))
     js_files = [
         path for path in js_paths
@@ -1187,7 +1215,8 @@ def scan(html_only: bool = False) -> dict:
             skipped.append({"source": relative, "reason": "test"})
             continue
         if ".bundle." in name or name.endswith(".min.js"):
-            skipped.append({"source": relative, "reason": "generated-or-minified"})
+            if relative in tracked_paths:
+                skipped.append({"source": relative, "reason": "generated-or-minified"})
             continue
         if html_only:
             skipped.append({"source": relative, "reason": "not-scanned-html-only"})
@@ -1326,12 +1355,13 @@ def scan(html_only: bool = False) -> dict:
         targets = entry.pop("sameTryCatchTargets", [])
         consumer_refs = entry.get("consumerRefs", [])
         for target in targets:
+            target_line, target_expression = resolve_target(entry["source"], target)
             matches = [
                 sink for sink in js_entries
                 if sink["source"] == entry["source"]
-                and sink["line"] == target["line"]
+                and sink["line"] == target_line
                 and sink["sink"] == target["sink"]
-                and sink["expression"] == target["expression"]
+                and sink["expression"] == target_expression
             ]
             consumer_refs.extend(
                 {
@@ -1355,12 +1385,13 @@ def scan(html_only: bool = False) -> dict:
         source_targets = entry.pop("consumerTargets", [])
         for target in source_targets:
             target_source = target.get("source", entry["source"])
+            target_line, target_expression = resolve_target(target_source, target)
             matches = [
                 sink for sink in js_entries
                 if sink["source"] == target_source
-                and sink["line"] == target["line"]
+                and sink["line"] == target_line
                 and sink["sink"] == target["sink"]
-                and sink["expression"] == target["expression"]
+                and sink["expression"] == target_expression
             ]
             consumer_refs.extend(
                 {
@@ -1386,12 +1417,13 @@ def scan(html_only: bool = False) -> dict:
         fallback_refs = []
         for target in fallback_targets:
             target_source = target.get("source", entry["source"])
+            target_line, target_expression = resolve_target(target_source, target)
             matches = [
                 sink for sink in entries
                 if sink["source"] == target_source
-                and sink["line"] == target["line"]
+                and sink["line"] == target_line
                 and sink["sink"] == target["sink"]
-                and sink["expression"] == target["expression"]
+                and sink["expression"] == target_expression
             ]
             if len(matches) == 1:
                 sink = matches[0]

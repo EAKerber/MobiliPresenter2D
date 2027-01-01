@@ -1,0 +1,92 @@
+{
+  "schema": "M2DARC13ErrorLineRevalidation/1",
+  "sourcePins": {
+    "app/app.js": "afdb62448e2a1a87db8a6a9ae6933c61d72e97138d470a90c6cbaaf7444321a8",
+    "app/core/ui-copy.js": "9d62c4c040771ae1c49d02260641691d607ffc66faa7c516fe8ec69bd4b3a0ed",
+    "app/viewer/public-data.js": "36306289634816897b6b1f74f3761e831d7f2d3aaa0feccd2c15c9f669752527"
+  },
+  "lines": {
+    "app/app.js": {
+      "64": {
+        "baselineLine": 63,
+        "text": "    throw new Error(\"Não foi possível carregar os dados da cena 2D.\");"
+      },
+      "2752": {
+        "baselineLine": 2751,
+        "text": "          if (response.status === 422) throw new TypeError(\"invalid published configuration returned by the server\");"
+      },
+      "2753": {
+        "baselineLine": 2752,
+        "text": "          throw new Error(\"published configuration unavailable or unauthorized\");"
+      },
+      "2927": {
+        "baselineLine": 2926,
+        "text": "      failClosedPublishedConfiguration(new Error(\"configurator_runtime_unavailable\"));"
+      }
+    },
+    "app/core/ui-copy.js": {
+      "699": {
+        "baselineLine": 692,
+        "text": "          network: \"Não foi possível conectar à administração. Tente novamente.\","
+      },
+      "700": {
+        "baselineLine": 693,
+        "text": "          unauthorized: \"Sessão ainda não confirmada. Verifique o acesso e tente novamente.\","
+      },
+      "701": {
+        "baselineLine": 694,
+        "text": "          forbidden: \"Sua conta não tem permissão administrativa.\","
+      },
+      "702": {
+        "baselineLine": 695,
+        "text": "          unavailable: \"Não foi possível carregar os dados administrativos. Tente novamente.\","
+      },
+      "703": {
+        "baselineLine": 696,
+        "text": "          invalid: \"Os dados administrativos recebidos são inválidos.\""
+      }
+    },
+    "app/viewer/public-data.js": {
+      "24": {
+        "baselineLine": 24,
+        "text": "    if (!response.ok) throw new Error(\"public_modules_unavailable\");"
+      },
+      "35": {
+        "baselineLine": 32,
+        "text": "      throw new TypeError(\"invalid_public_module_projection\");"
+      },
+      "38": {
+        "baselineLine": 35,
+        "text": "      throw new TypeError(\"invalid_public_module_visibility\");"
+      },
+      "42": {
+        "baselineLine": 39,
+        "text": "      throw new TypeError(\"invalid_public_module_membership\");"
+      },
+      "48": {
+        "baselineLine": 45,
+        "text": "      throw new TypeError(\"invalid_public_finish\");"
+      },
+      "55": {
+        "baselineLine": 52,
+        "text": "      throw new TypeError(\"invalid_public_module_visibility\");"
+      },
+      "66": {
+        "baselineLine": 63,
+        "text": "        throw new TypeError(\"invalid_public_finish\");"
+      },
+      "76": {
+        "baselineLine": 73,
+        "text": "        throw new TypeError(\"invalid_public_module_projection\");"
+      },
+      "83": {
+        "baselineLine": 80,
+        "text": "      )) throw new TypeError(\"invalid_public_base_price\");"
+      },
+      "88": {
+        "baselineLine": 85,
+        "text": "        throw new TypeError(\"invalid_public_module_dimensions\");"
+      }
+    }
+  }
+}

@@ -428,6 +428,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
       objects: "Dados dos objetos",
       finishes: "Cores e acabamentos",
       rules: "Dependências e eventos",
+      campaigns: "Campanhas",
       pricing: "Preços"
     },
     objectSelectorPrefixes: { handle: "Puxador", stone: "Pedra" },
@@ -475,7 +476,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   const stagesTab = primaryAdminTabs.locator('[data-admin-tab="stages"]');
   const objectsTab = primaryAdminTabs.locator('[data-admin-tab="objects"]');
   const pricingTab = primaryAdminTabs.locator('[data-admin-tab="pricing"]');
-  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1, -1, -1, -1],
+  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1, -1, -1, -1, -1],
     "primary tablist uses one tab stop on the selected tab");
   await stagesTab.focus();
   await page.keyboard.press("ArrowRight");
@@ -497,13 +498,13 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await page.locator('[data-admin-panel="stages"]').isVisible(), true, "wrapped activation shows the first panel");
   assert.equal(await pricingTab.getAttribute("aria-selected"), "false", "wrapped activation deselects the last tab");
   assert.equal(await page.locator('[data-admin-panel="pricing"]').isVisible(), false, "wrapped activation hides the last panel");
-  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1, -1, -1, -1],
+  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1, -1, -1, -1, -1],
     "roving tabindex follows the selected tab after ArrowRight wrap");
   await page.keyboard.press("ArrowLeft");
   assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "pricing", "ArrowLeft wraps from the first primary tab to the last");
   assert.equal(await pricingTab.getAttribute("aria-selected"), "true", "wrapped focus activates the last tab");
   assert.equal(await page.locator('[data-admin-panel="pricing"]').isVisible(), true, "wrapped activation shows the last panel");
-  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, -1, -1, -1, 0],
+  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, -1, -1, -1, -1, 0],
     "roving tabindex follows the selected tab after ArrowLeft wrap");
   assert.equal(await primaryTabButtons.evaluateAll((nodes) => nodes.filter((node) => node.getAttribute("aria-selected") === "true").length), 1,
     "primary tablist keeps exactly one selected tab");
@@ -513,7 +514,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await page.locator("#objectNext").textContent(), shellCopy.objectPager.next, "object pager next label is catalog-backed");
   await page.locator('[data-admin-tab="objects"]').click();
   await page.waitForSelector('[data-admin-panel="objects"]:not([hidden])');
-  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, 0, -1, -1, -1],
+  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, 0, -1, -1, -1, -1],
     "manual primary-tab activation moves the roving tab stop to the selected tab");
   assert.equal(await primaryAdminTabs.locator('[data-admin-tab="objects"]').getAttribute("aria-selected"), "true", "object tab behavior and selection remain intact");
   const objectTabButtons = objectTabs.locator('[role="tab"]');

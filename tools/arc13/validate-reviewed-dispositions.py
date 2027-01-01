@@ -9,6 +9,7 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+from v10_revalidation import historical, load as load_v10, verify as verify_v10, normalize
 
 ROOT = Path(__file__).resolve().parents[2]
 INVENTORY = ROOT / "architecture/arc13/ui-text-candidates.json"
@@ -20,7 +21,7 @@ def fail(message: str) -> int:
 
 
 def source_sha256(data: bytes) -> str:
-    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+    return hashlib.sha256(normalize(data)).hexdigest()
 
 
 def git_blob_sha(data: bytes) -> str:
@@ -39,10 +40,11 @@ def main() -> int:
     args = parser.parse_args()
     overlay_path = args.overlay if args.overlay.is_absolute() else ROOT / args.overlay
     try:
+        v10 = load_v10(overlay_path)
         overlay = json.loads(overlay_path.read_text(encoding="utf-8"))
-        inventory_bytes = INVENTORY.read_bytes()
+        inventory_bytes = historical("architecture/arc13/ui-text-candidates.json") if v10 else INVENTORY.read_bytes()
         inventory = json.loads(inventory_bytes)
-    except (OSError, json.JSONDecodeError) as error:
+    except (OSError, ValueError) as error:
         return fail(str(error))
 
     if overlay.get("schema") != "ARC13ReviewedDispositionOverlay/1":
@@ -60,7 +62,9 @@ def main() -> int:
 
     review_path = ROOT / overlay["sourceReview"]
     try:
-        review_bytes = review_path.read_bytes()
+        review_bytes = historical(overlay["sourceReview"]) if v10 else normalize(review_path.read_bytes())
+        if v10 and normalize(review_path.read_bytes()) != normalize(review_bytes):
+            return fail("historical source review changed; revalidate the overlay")
     except OSError as error:
         return fail(f"source review receipt unavailable: {error}")
     if git_blob_sha(review_bytes) != overlay.get("sourceReviewBlob"):
@@ -105,12 +109,12 @@ def main() -> int:
     for path, pin in overlay.get("pinnedSources", {}).items():
         source = ROOT / path
         try:
-            raw = source.read_bytes()
+            raw = historical(path) if v10 else normalize(source.read_bytes())
         except OSError as error:
             return fail(f"{path}: {error}")
         if git_blob_sha(raw) != pin.get("gitBlob"):
             return fail(f"{path}: Git blob changed; review the overlay again")
-        if source_sha256(raw) != pin.get("sha256"):
+        if hashlib.sha256(raw).hexdigest() != pin.get("sha256"):
             return fail(f"{path}: SHA-256 changed; review the overlay again")
         for item in overlay["items"]:
             if item["expected"]["source"] == path and item["expected"]["sourceSha256"] != pin["sha256"]:
@@ -121,6 +125,13 @@ def main() -> int:
     if actual_counts != expected_counts:
         return fail(f"disposition counts differ: {actual_counts!r}")
 
+    current_revalidation = None
+    if v10:
+        try:
+            current_revalidation = verify_v10(v10, overlay)
+        except (OSError, ValueError) as error:
+            return fail(str(error))
+
     print(json.dumps({
         "status": "pass",
         "reviewed": sum(count for key, count in counts.items() if key != "unknown"),
@@ -129,6 +140,7 @@ def main() -> int:
         "selectedEntriesRemainGeneratedUnreviewed": True,
         "inventoryBlobAtValidation": git_blob_sha(inventory_bytes),
         "baselineInventoryBlob": overlay["inventory"].get("baselineBlob"),
+        "v10CurrentRevalidation": current_revalidation,
     }, sort_keys=True))
     return 0
 

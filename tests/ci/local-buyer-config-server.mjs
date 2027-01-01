@@ -11,7 +11,7 @@ if(!Number.isInteger(port)||port<0||port>65535)throw new Error("CI_LOCAL_CONFIG_
 const fixture=createLocalBuyerFixture();
 const payload=fixture.payload;
 const json=JSON.stringify(payload);
-const mime={".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",
+const mime={".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",".mjs":"application/javascript; charset=utf-8",
  ".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",
  ".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",
  ".svg":"image/svg+xml",".woff2":"font/woff2",".ico":"image/x-icon"};
