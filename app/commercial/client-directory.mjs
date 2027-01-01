@@ -1,3 +1,7 @@
+export function sameDirectoryContext(requested, current) {
+  return (requested || "") === (current || "");
+}
+
 export function mountClientDirectory({target, getCampaignId, fetcher=globalThis.fetch}) {
   const doc=target.ownerDocument;
   const el=(tag,text)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
@@ -10,19 +14,25 @@ export function mountClientDirectory({target, getCampaignId, fetcher=globalThis.
   box.append(label,search,status,list);(target.closest("label") || target).after(box);
   let generation=0;
   async function load(){
-    const run=++generation;list.replaceChildren();status.textContent="Buscando clientes…";search.disabled=true;
+    const run=++generation, requestedCampaign=getCampaignId();list.replaceChildren();status.textContent="Buscando clientes…";search.disabled=true;
     try{
-      const params=new URLSearchParams(), campaignId=getCampaignId();
+      const params=new URLSearchParams(), campaignId=requestedCampaign;
       if(campaignId)params.set("campaignId",campaignId);
       if(query.value.trim())params.set("q",query.value.trim());
       const response=await fetcher("/api/commercial-clients?"+params,{credentials:"same-origin",cache:"no-store"});
       const data=await response.json();
       if(run!==generation)return;
+      if(!sameDirectoryContext(requestedCampaign,getCampaignId())){
+        status.textContent="A campanha mudou. Faça uma nova busca.";return;
+      }
       if(!response.ok||!Array.isArray(data.clients))throw Error();
       for(const client of data.clients){
         if(typeof client.id!=="string"||typeof client.name!=="string")continue;
         const item=el("li"),button=el("button",client.name+" · "+client.id);button.type="button";
         button.addEventListener("click",()=>{
+          if(target.disabled || !sameDirectoryContext(requestedCampaign,getCampaignId())){
+            list.replaceChildren();status.textContent="O contexto mudou. Faça uma nova busca.";return;
+          }
           target.value=client.id;target.dispatchEvent(new Event("input",{bubbles:true}));
           status.textContent="Cliente selecionado: "+client.name;list.replaceChildren();target.focus();
         });

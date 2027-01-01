@@ -866,9 +866,11 @@
         "app/core/commercial-resources.js",
         "app/commercial/commercial.mjs",
         "tests/commercial-service.test.mjs",
-        "tests/commercial-resources.test.cjs"
+        "tests/commercial-resources.test.cjs",
+        "tests/commercial-two-campaign-lifecycle.test.mjs",
+        "tests/commercial-campaign-eligibility.test.cjs"
       ],
-      "limitations": "Falta homologação integrada de todos os cenários em duas campanhas."
+      "limitations": "Ciclo local e resolução de vigência, vínculos explícitos e contrato histórico testados em duas campanhas; homologação hospedada permanece pendente."
     },
     {
       "id": "OPS-01",
@@ -990,9 +992,10 @@
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
-        "tests/ci/test-impact-selector.test.mjs"
+        "tests/ci/test-impact-selector.test.mjs",
+        "docs/architecture/inventories/v10-actions-cost-sample.json"
       ],
-      "limitations": "Mapear asserções e fixtures dos gates de maior custo."
+      "limitations": "Tempos reais de jobs de dois SHAs amostrados; sobreposição semântica e ganho causal ainda não comprovados."
     },
     {
       "id": "GAT-03",
@@ -1003,9 +1006,10 @@
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
-        "tests/ci/test-impact-selector.test.mjs"
+        "tests/ci/test-impact-selector.test.mjs",
+        "docs/architecture/inventories/v10-actions-cost-sample.json"
       ],
-      "limitations": "Coincidência de comandos não comprova duplicação; falta análise semântica."
+      "limitations": "Tempos reais de jobs de dois SHAs amostrados; sobreposição semântica e ganho causal ainda não comprovados."
     },
     {
       "id": "GAT-04",
@@ -1068,9 +1072,10 @@
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
-        "tests/ci/test-impact-selector.test.mjs"
+        "tests/ci/test-impact-selector.test.mjs",
+        "docs/architecture/inventories/v10-actions-cost-sample.json"
       ],
-      "limitations": "Medição comparativa de custo e cobertura pendente."
+      "limitations": "Tempos reais de jobs de dois SHAs amostrados; sobreposição semântica e ganho causal ainda não comprovados."
     },
     {
       "id": "GAT-09",
@@ -1094,9 +1099,10 @@
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
-        "tests/ci/test-impact-selector.test.mjs"
+        "tests/ci/test-impact-selector.test.mjs",
+        "docs/architecture/inventories/v10-effective-rules-2027-01-01.json"
       ],
-      "limitations": "Proteções efetivas e rulesets precisam de consulta ao GitHub."
+      "limitations": "Refs principais consultadas ao vivo sem proteção clássica ou regras efetivas; captura pontual, outras refs não verificadas."
     },
     {
       "id": "GAT-11",
@@ -1107,9 +1113,10 @@
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
-        "tests/ci/test-impact-selector.test.mjs"
+        "tests/ci/test-impact-selector.test.mjs",
+        "docs/architecture/inventories/v10-effective-rules-2027-01-01.json"
       ],
-      "limitations": "Checks exigidos e disponíveis dependem de configuração efetiva do GitHub."
+      "limitations": "Nenhum check obrigatório configurado nas refs consultadas; checks disponíveis e cobertura semântica ainda precisam de matriz completa."
     },
     {
       "id": "GAT-12",
@@ -1172,6 +1179,13 @@
       "deployId": "6b37d37a5a7d7d8d823709ff",
       "deploySeconds": 20,
       "hosted": "Duas campanhas sintéticas e navegação pública até Viewer; autenticação e concorrência hospedadas pendentes."
+    },
+    {
+      "pr": 1701,
+      "source": "fb623507065370e375b4839604110754a4be912d",
+      "development": "951e2b2882491364ce3ad2122d67dabadc766a19",
+      "workflowsPassed": 24,
+      "hosted": "Deploy Preview #1701 com status success; sem prova autenticada do diretório ou concorrência."
     }
   ],
   "progress": {

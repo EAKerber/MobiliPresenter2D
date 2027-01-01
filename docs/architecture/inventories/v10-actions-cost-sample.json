@@ -1,0 +1,106 @@
+{
+  "schema": "M2D-v10-actions-cost/1",
+  "observedAt": "2027-01-01T16:54:23.7527802Z",
+  "repository": "EAKerber/MobiliPresenter2D",
+  "source": "GitHub Actions pull_request runs and jobs by exact head SHA",
+  "reports": [
+    {
+      "sha": "0ff132c1247a95278f0c0a634c2a9b6893f52f21",
+      "workflowRuns": 32,
+      "apiTotal": 32,
+      "jobs": 43,
+      "jobElapsedSeconds": 1975,
+      "topWorkflows": [
+        {
+          "name": "Development public NAV-004 / NAV-005 semantic gate (local browsers)",
+          "jobElapsedSeconds": 341
+        },
+        {
+          "name": "Flow layout browser (local V5; protected preview separately gated)",
+          "jobElapsedSeconds": 191
+        },
+        {
+          "name": "Development nav label 500px named container gate (localhost)",
+          "jobElapsedSeconds": 130
+        },
+        {
+          "name": "Development V5 responsive boundary regression (localhost only)",
+          "jobElapsedSeconds": 114
+        },
+        {
+          "name": "Admin hierarchy browser",
+          "jobElapsedSeconds": 102
+        }
+      ],
+      "repeatedSetup": [
+        {
+          "name": "Initialize containers",
+          "count": 16,
+          "seconds": 396
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "count": 42,
+          "seconds": 131
+        },
+        {
+          "name": "Set up shared headless Chromium",
+          "count": 4,
+          "seconds": 68
+        }
+      ]
+    },
+    {
+      "sha": "fb623507065370e375b4839604110754a4be912d",
+      "workflowRuns": 24,
+      "apiTotal": 24,
+      "jobs": 31,
+      "jobElapsedSeconds": 1710,
+      "topWorkflows": [
+        {
+          "name": "Development public NAV-004 / NAV-005 semantic gate (local browsers)",
+          "jobElapsedSeconds": 352
+        },
+        {
+          "name": "Flow layout browser (local V5; protected preview separately gated)",
+          "jobElapsedSeconds": 165
+        },
+        {
+          "name": "Development nav label 500px named container gate (localhost)",
+          "jobElapsedSeconds": 147
+        },
+        {
+          "name": "Development V5 responsive boundary regression (localhost only)",
+          "jobElapsedSeconds": 128
+        },
+        {
+          "name": "Admin hierarchy browser",
+          "jobElapsedSeconds": 111
+        }
+      ],
+      "repeatedSetup": [
+        {
+          "name": "Initialize containers",
+          "count": 13,
+          "seconds": 344
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "count": 32,
+          "seconds": 90
+        },
+        {
+          "name": "Set up shared headless Chromium",
+          "count": 4,
+          "seconds": 56
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Job elapsed seconds are not billed minutes or critical-path time.",
+    "Different diffs and run counts prevent causal before/after comparison.",
+    "Repeated step names do not establish equivalent assertions.",
+    "No workflow disabled; investigate shared setup and scoped browser coverage before changes."
+  ]
+}

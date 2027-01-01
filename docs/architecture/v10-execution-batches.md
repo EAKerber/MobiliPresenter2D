@@ -35,3 +35,9 @@ O acesso temporário legado tem escopo genérico de configurador e não autoriza
 A PR #1700 foi integrada em development no squash `53bbc45d62d9a8aaa6c5341cb35c23a5af896e2e`. A árvore corresponde ao head testado `0ff132c1247a95278f0c0a634c2a9b6893f52f21`. Os 31 fluxos passaram. A prévia sintética comprovou duas campanhas e projeções públicas; Identity autenticado e concorrência hospedada permanecem sem comprovação. A branch temporária foi retirada após conferência. A PR documental #161 do Design System foi integrada em main no squash `f9adf0dc398522d82a7977006ed85de88a88233f`.
 
 O recorte local seguinte acrescenta reconciliação explícita de revisões comerciais, diretório de clientes limitado por campanha e identificação de torre, planta e conjunto no seletor. Os testes locais cobrem isolamento e navegação. A nova integração ainda depende dos checks no SHA exato. O diretório hospedado com identidade real e a concorrência continuam pendentes.
+
+## Recorte de ciclo comercial e regras efetivas
+
+A PR #1701 foi integrada em development no squash `951e2b2882491364ce3ad2122d67dabadc766a19`, com árvore idêntica ao head `fb623507065370e375b4839604110754a4be912d`. Os 24 workflows passaram e o status do preview #1701 foi success. A branch integrada foi retirada após verificação de equivalência e ausência de PR aberta.
+
+O teste local seguinte exercita duas campanhas, custos e comissões distintos, revisão de recursos, reemissão e venda com contrato anterior preservado. Não comprova persistência hospedada. A consulta de regras efetivas em 01/01 está registrada em `inventories/v10-effective-rules-2027-01-01.json`.
