@@ -113,3 +113,7 @@ A visão é gerada sob demanda e não altera os 125 IDs, estado, CI, publicaçã
 `python tools/m2d_ops/promotion_review.py registro.json` confere observações fornecidas sobre base, candidato, evidências, efeitos, recuperação, concordância e orçamento. Use `--now` para reproduzir a avaliação. O resultado é consultivo e exige verificação dos SHAs e das permissões reais antes de integrar.
 
 A função `check_agreement` compara requisitos efetivos observados na base com checks do SHA candidato e distingue ausência, ambiguidade e proteção desconhecida. Uma lista vazia confirmada significa ausência de checks exigidos e não comprova cobertura semântica.
+
+### Controle de prévias Netlify
+
+Para uma PR de desenvolvimento sem necessidade de prova hospedada, inclua `[skip netlify]` no título da PR. Para commits enviados diretamente a uma branch, inclua o marcador na mensagem do commit. A prévia exige retirar o marcador do título e enviar um novo commit. Verifique os deploys e o consumo da equipe antes de solicitar uma prévia. Consulte a [documentação do Netlify](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/#skip-a-deploy).

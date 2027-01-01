@@ -4,6 +4,22 @@
   // been explicitly reconciled. Prices are deliberately absent from this DTO.
   const validId = value => typeof value === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(value);
   const validRevision = value => Number.isSafeInteger(value) && value > 0;
+  const WORKSPACE_SCHEMA = "CampaignWorkspace 1.0";
+  const record = value => value !== null && typeof value === "object" && !Array.isArray(value);
+  const text = value => typeof value === "string" && value.trim().length > 0;
+  function validateWorkspace(value) {
+    if (!record(value) || value.schemaVersion !== WORKSPACE_SCHEMA || !record(value.objects)
+      || !Object.entries(value.objects).every(([id, item]) => validId(id) && record(item) && text(item.title))
+      || typeof value.canNegotiate !== "boolean" || typeof value.lightingAvailable !== "boolean"
+      || !Array.isArray(value.services) || !value.services.every(item => record(item) && validId(item.id) && text(item.title))
+      || !Array.isArray(value.dependencies) || !value.dependencies.every(rule => record(rule) && validId(rule.id)
+        && validId(rule.dependentId) && Array.isArray(rule.requires) && rule.requires.every(validId))
+      || !Array.isArray(value.events) || !value.events.every(rule => record(rule) && validId(rule.id)
+        && validId(rule.triggerId) && text(rule.when) && text(rule.action) && validId(rule.targetId))) {
+      throw new TypeError("invalid_campaign_workspace");
+    }
+    return value;
+  }
   function selection(search) {
     const params = new URLSearchParams(search);
     const keys = ["campaignId", "roomId", "unitId"];
@@ -71,6 +87,6 @@
     if (finishes.length !== 1) throw new TypeError("campaign_finish_mismatch");
     return { publicModules: modules, publicState: { ...rest, availableFinishes: finishes, viewerEntities: visibility } };
   }
-  global.CasaPublicCampaignContext = Object.freeze({ selection, query, validate, load, applyViewer });
+  global.CasaPublicCampaignContext = Object.freeze({ WORKSPACE_SCHEMA, validateWorkspace, selection, query, validate, load, applyViewer });
   if (typeof module !== "undefined" && module.exports) module.exports = global.CasaPublicCampaignContext;
 })(typeof window === "undefined" ? globalThis : window);

@@ -86,16 +86,24 @@ const server = http.createServer((req, res) => {
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   const browser = await chromium.launch({headless:true, executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
   try {
-    for (const viewport of [{width:1280,height:800},{width:390,height:740}]) {
+    for (const viewport of [{width:1280,height:800},{width:390,height:740},{width:320,height:256}]) {
       campaignState = {revision:0,catalog:null}; commercialState={revision:0,resources:null}; assignmentState={revision:0,assignments:[]}; assignmentConflict=false; conflict=false;
-      const context = await browser.newContext({viewport});
+      const context = await browser.newContext({viewport, hasTouch: viewport.width < 500, isMobile: viewport.width < 500});
       const page = await context.newPage();
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
       await page.goto("http://127.0.0.1:" + server.address().port + "/admin-test.html");
       await page.locator("#editorPanel").waitFor({state:"visible"});
       const nav=page.locator("[data-admin-navigation]");
-      assert.equal(await nav.evaluate(n=>getComputedStyle(n).position),"sticky");
+      assert.equal(await nav.evaluate(n=>getComputedStyle(n).position),viewport.height <= 480 ? "static" : "sticky");
+      if (viewport.height <= 480) {
+        await page.locator("#addStageButton").evaluate(n=>n.scrollIntoView({block:"start"}));
+        const bounds = await nav.evaluate(n=>({bottom:n.getBoundingClientRect().bottom, scroll:window.scrollY}));
+        const controlTop = await page.locator("#addStageButton").evaluate(n=>n.getBoundingClientRect().top);
+        assert.ok(bounds.scroll > 0 && bounds.bottom <= controlTop, "navigation does not cover the editor");
+        await context.close();
+        continue;
+      }
       for(const theme of ["light","dark"]){
         await page.evaluate(t=>{document.documentElement.dataset.theme=t;},theme);
         await page.locator("[data-admin-nav-collapse]").focus();
@@ -113,6 +121,24 @@ const server = http.createServer((req, res) => {
       assert.equal(await tab("finishes").getAttribute("aria-selected"), "true");
       await page.locator("[data-admin-favorite-toggle]").focus(); await page.keyboard.press("Enter");
       assert.equal(await page.locator("[data-admin-favorite-toggle]").getAttribute("aria-pressed"), "true");
+      if (viewport.width < 500) {
+        const cdp = await context.newCDPSession(page);
+        const touchTab = async target => {
+          await target.scrollIntoViewIfNeeded();
+          const box = await target.boundingBox();
+          assert.ok(box);
+          const point = {x:box.x+box.width/2,y:box.y+box.height/2};
+          await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[point]});
+          await page.waitForTimeout(900);
+          await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+        };
+        await touchTab(tab("objects"));
+        assert.equal(await tab("finishes").getAttribute("aria-selected"), "true", "long press does not select");
+        assert.equal(await page.locator("[data-admin-favorites] button").count(), 2, "long press favorites inactive tab");
+        await touchTab(tab("objects"));
+        assert.equal(await page.locator("[data-admin-favorites] button").count(), 1, "long press removes favorite");
+        await cdp.detach();
+      }
       await group("commercial").click();
       assert.equal(await tab("pricing").getAttribute("aria-selected"), "true");
       await page.locator("[data-admin-favorites] button").click();

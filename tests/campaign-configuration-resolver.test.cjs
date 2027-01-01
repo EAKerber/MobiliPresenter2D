@@ -90,3 +90,45 @@ test("server rejects unknown scenes, unpublished modules, invalid options and in
     Object.entries(input.campaignCatalog.priceBooks[0].moduleRules).filter(([id]) => id !== "module-07"));
   assert.equal(resolver.resolveConfiguration(input).code, "module_not_available");
 });
+
+test("missing campaign finish, handle, local or global prices cannot become a valid commercial estimate", () => {
+  for (const remove of [
+    input => { delete input.campaignCatalog.priceBooks[0].pricing.roles.frontFinishAdjustment[input.state.globalSelections.finishId]; },
+    input => { delete input.campaignCatalog.priceBooks[0].pricing.roles.handleChoiceTotal.none; },
+    input => {
+      const module = catalog.modules.find(m => input.state.visibilityByEntity[m.entityId] && m.commercial.mandatoryLocalChargeIds.length);
+      assert.ok(module);
+      delete input.campaignCatalog.priceBooks[0].pricing.roles.localAdjustment[
+        module.entityId + ":" + module.commercial.mandatoryLocalChargeIds[0]];
+    },
+    input => { delete input.campaignCatalog.priceBooks[0].pricing.roles.globalAdjustment["stone-existing"]; }
+  ]) {
+    const input = fixture();
+    remove(input);
+    assert.equal(resolver.resolveConfiguration(input).code, "price_unavailable");
+  }
+});
+
+test("campaign adjustments reach the commercial discount and net commission", () => {
+  const input = fixture();
+  const roles = input.campaignCatalog.priceBooks[0].pricing.roles;
+  const finish = input.state.globalSelections.finishId;
+  roles.frontFinishAdjustment[finish] = { type: "amount", cents: 500 };
+  roles.globalAdjustment["stone-existing"] = { type: "amount", cents: 300 };
+  const localModule = catalog.modules.find(m => input.state.visibilityByEntity[m.entityId] && m.commercial.mandatoryLocalChargeIds.length);
+  const localKey = localModule.entityId + ":" + localModule.commercial.mandatoryLocalChargeIds[0];
+  roles.localAdjustment[localKey] = { type: "amount", cents: 400 };
+  const result = resolver.resolveConfiguration(input);
+  assert.equal(result.ok, true, JSON.stringify(result));
+  assert.equal(result.estimate.breakdown.globalCents >= 300, true);
+  const entry = result.estimate.moduleEstimates.find(row => row.item.entityId === localModule.entityId);
+  assert.ok(entry.estimate.localCents >= 400);
+  assert.ok(entry.estimate.finishCents >= 500);
+  const snapshot = commercial.captureConfiguration(result.context, result.state, result.estimate);
+  const financial = commercial.calculateCommercial(snapshot, { id: "p", revision: 1, status: "approved",
+    discount: { basis: "configuration-total", maxBps: 1000 }, cost: { basis: "configuration", cents: 0 },
+    commission: { basis: "net-sale", bps: 500 }, bonus: { basis: "fixed", cents: 0 } }, 1000);
+  assert.equal(financial.grossCents, snapshot.totalCents);
+  assert.equal(financial.netCents, financial.grossCents - Math.round(financial.grossCents * 0.1));
+  assert.equal(financial.commissionCents, Math.round(financial.netCents * 0.05));
+});

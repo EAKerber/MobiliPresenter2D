@@ -3,7 +3,7 @@ import assignments from "../../app/core/commercial-assignments.js";
 import domain from "../../app/core/commercial-contract.js";
 import persistence from "../../app/core/commercial-store.js";
 import preflight from "../../app/tools/v5-publication-preflight.js";
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHash } from "node:crypto";
 
 const id = value => typeof value === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(value);
 const failure = (code, status) => ({ ok: false, code, status });
@@ -119,6 +119,7 @@ export function createCommercialService({
           saleId: row.sale?.id || null })) } };
       }
       if (action === "create") {
+        if (input.creationKey !== undefined && !id(input.creationKey)) return failure("invalid_creation_key", 422);
         const campaignId = input.selection?.campaignId;
         const ownerSellerId = roles.has("admin") ? input.ownerSellerId : user.id;
         const resource = { campaignId, ownerSellerId };
@@ -130,7 +131,9 @@ export function createCommercialService({
         const configuration = domain.captureConfiguration(resolved.context, resolved.state, resolved.estimate);
         const client = await resolveClient({ clientId: input.clientId, resource, user });
         if (!client || client.id !== input.clientId) return failure("client_unavailable", 422);
-        value = domain.createNegotiation({ id: makeId("negotiation"), sellerId: ownerSellerId,
+        const negotiationId = input.creationKey === undefined ? makeId("negotiation")
+          : "neg-" + createHash("sha256").update(JSON.stringify([user.id, input.creationKey])).digest("hex");
+        value = domain.createNegotiation({ id: negotiationId, sellerId: ownerSellerId,
           client, configuration, actorId: user.id, at });
         expectedRevision = 0;
       } else {
@@ -198,6 +201,17 @@ export function createCommercialService({
       }
       const saved = await persistence.saveNegotiation({ store: negotiationStore, expectedRevision, negotiation: value });
       if (!saved.ok) {
+        // An identical creation may have committed before its response was lost.
+        if (action === "create" && input.creationKey !== undefined
+          && ["revision_conflict", "source_etag_conflict", "readback_etag_conflict"].includes(saved.code)) {
+          const latest = await persistence.readNegotiation(negotiationStore, value.id);
+          if (latest.kind === "valid" && can(capability, latest.value) && latest.value.revision === 1
+            && latest.value.ownerSellerId === value.ownerSellerId && latest.value.campaignId === value.campaignId
+            && latest.value.client.id === value.client.id
+            && configurationSourceDigest(latest.value.configuration) === configurationSourceDigest(value.configuration)) {
+            return { ok: true, status: 200, data: project(latest.value, user, grants, at) };
+          }
+        }
         // An identical confirmation racing another request may already have
         // committed. Re-read and recognize only the same idempotent operation.
         if (action === "confirm" && ["revision_conflict", "source_etag_conflict", "readback_etag_conflict"].includes(saved.code)) {

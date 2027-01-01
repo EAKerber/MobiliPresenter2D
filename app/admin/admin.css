@@ -243,6 +243,11 @@ html[data-theme="light"] .hierarchy-item .initial-state-option { color: var(--co
   .admin-navigation { border-bottom:1px solid var(--border); }
 }
 
+/* A sticky navigation can cover the editor at high zoom or in landscape. */
+@media(max-height:480px) {
+  .admin-navigation { position:static; }
+}
+
 .campaign-fieldset { min-width:0; border:1px solid var(--border); border-radius:12px; padding:14px; margin:12px 0; }
 .campaign-fieldset legend { color:var(--text); font-weight:700; padding:0 5px; }
 .campaign-fieldset .admin-field,.campaign-entry .admin-field { margin:8px 0; }

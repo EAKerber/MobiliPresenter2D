@@ -179,9 +179,11 @@
         "app/core/scene-context.js",
         "app/data/laundry-study.js",
         "tests/scene-context.test.mjs",
-        "app/viewer/scene-adapters.test.mjs"
+        "app/viewer/scene-adapters.test.mjs",
+        "app/core/state.js",
+        "app/data/scene-data.js"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Defaults de cena isolados e troca de contexto cobertos localmente. Capacidades comerciais e publicação da segunda cena continuam condicionadas aos gates próprios."
     },
     {
       "id": "SCN-04",
@@ -230,9 +232,11 @@
         "app/core/scene-context.js",
         "app/data/laundry-study.js",
         "tests/scene-context.test.mjs",
-        "app/viewer/scene-adapters.test.mjs"
+        "app/viewer/scene-adapters.test.mjs",
+        "app/core/campaign-public.js",
+        "tests/campaign-contract.test.cjs"
       ],
-      "limitations": "Estudo local não está homologado para exposição pública ou comercial."
+      "limitations": "A projeção pública rejeita vínculos de cena não reconhecidos em teste local. A segunda cena ainda não está homologada para exposição pública ou comercial."
     },
     {
       "id": "SCN-08",
@@ -258,9 +262,11 @@
         "app/core/scene-context.js",
         "app/data/laundry-study.js",
         "tests/scene-context.test.mjs",
-        "app/viewer/scene-adapters.test.mjs"
+        "app/viewer/scene-adapters.test.mjs",
+        "app/core/state.js",
+        "app/data/scene-data.js"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Defaults de cena isolados e troca de contexto cobertos localmente. Capacidades comerciais e publicação da segunda cena continuam condicionadas aos gates próprios."
     },
     {
       "id": "CAM-01",
@@ -412,7 +418,7 @@
         "tests/campaign-contract.test.cjs",
         "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Teste local cobre preços obrigatórios ausentes e cálculo de ajustes, desconto e comissão líquida. Prova hospedada permanece pendente."
     },
     {
       "id": "ADM-01",
@@ -497,9 +503,10 @@
         "app/admin/campaign-admin.mjs",
         "app/admin/commercial-assignments-admin.mjs",
         "app/admin/commercial-resources-admin.mjs",
-        "tests/admin-navigation-browser.cjs"
+        "tests/admin-navigation-browser.cjs",
+        "app/admin/admin.css"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Toque prolongado e navegação em altura reduzida testados localmente. Homologação nos ambientes de destino permanece pendente."
     },
     {
       "id": "ADM-07",
@@ -512,9 +519,10 @@
         "app/admin/campaign-admin.mjs",
         "app/admin/commercial-assignments-admin.mjs",
         "app/admin/commercial-resources-admin.mjs",
-        "tests/admin-navigation-browser.cjs"
+        "tests/admin-navigation-browser.cjs",
+        "app/admin/admin.css"
       ],
-      "limitations": "Testes locais de navegador não substituem revisão visual hospedada."
+      "limitations": "Toque prolongado e navegação em altura reduzida testados localmente. Homologação nos ambientes de destino permanece pendente."
     },
     {
       "id": "ADM-08",
@@ -718,7 +726,7 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Criação idempotente por chave escopada ao ator e recuperação de resposta incerta testadas localmente. A chave pendente existe apenas na aba; após recarregar, consultar a lista. Prova hospedada permanece pendente."
     },
     {
       "id": "COM-03",
@@ -732,9 +740,11 @@
         "app/core/commercial-resources.js",
         "app/commercial/commercial.mjs",
         "tests/commercial-service.test.mjs",
-        "tests/commercial-resources.test.cjs"
+        "tests/commercial-resources.test.cjs",
+        "app/core/campaign-configuration-resolver.js",
+        "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Teste local cobre preços obrigatórios ausentes e cálculo de ajustes, desconto e comissão líquida. Prova hospedada permanece pendente."
     },
     {
       "id": "COM-04",

@@ -79,6 +79,7 @@ function resolveConfiguration({ campaignCatalog, selection, at, state, published
     const visible = visibility.resolveVisibility(scene, effective);
     if (!context.modules.some(module => visible[module.id]?.visible)) return fail("empty_configuration");
     const estimate = campaign.calculateCampaignEstimate(context, scene, effective, catalog, visible, pricing);
+    if (estimate.status !== "estimate") return fail("price_unavailable");
     return { ok: true, context: { ...context, administrationRevision: published.revision }, state: effective, estimate };
   } catch (error) {
     return fail("configuration_unavailable");
