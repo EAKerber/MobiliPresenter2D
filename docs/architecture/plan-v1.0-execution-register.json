@@ -11,7 +11,7 @@
     "designSystemMain": "5c8e494bbde4a313e32b4165d58082ced8138f8a"
   },
   "buildBudget": {
-    "observedAt": "2027-01-01T23:34:18Z",
+    "observedAt": "2027-01-01T23:47:00Z",
     "source": "https://app.netlify.com/teams/eakerber/builds/insights",
     "displayedUsed": 8,
     "displayedAllowance": 300,
@@ -20,25 +20,25 @@
     "measurementLatency": "Painel atualizado por hora; consumo pode estar defasado.",
     "recentBuildsSeconds": [
       21,
+      21,
       15,
       20,
       19,
       19,
       15,
       21,
-      16,
-      20
+      16
     ],
     "action": "Estimar antes de cada lote; reservar 15 min para imprevistos. Sem builds opcionais. Reconsultar após o lote.",
     "concurrent": 0,
     "latestPreviewObservation": {
-      "deployId": "6b3835aea6336ba2cfcd0bb7",
+      "deployId": "6b383860dedb353b46718c4f",
       "durationSeconds": 21,
       "beforeDisplayedUsed": 8,
-      "beforeObservedAt": "2027-01-01T23:15:16.518Z",
+      "beforeObservedAt": "2027-01-01T23:34:18Z",
       "beforeConcurrent": 0,
       "afterDisplayedUsed": 8,
-      "afterObservedAt": "2027-01-01T23:34:18Z",
+      "afterObservedAt": "2027-01-01T23:47:00Z",
       "afterConcurrent": 0,
       "displayedAllowance": 300,
       "billedIncrement": null,
@@ -255,7 +255,7 @@
         "app/core/campaign-public.js",
         "tests/campaign-contract.test.cjs"
       ],
-      "limitations": "A projeção pública rejeita vínculos de cena não reconhecidos em teste local. A segunda cena ainda não está homologada para exposição pública ou comercial."
+      "limitations": "A projeção pública exige correspondência de identidade e versão da cena física com o vínculo revisado. Estudo local continua sem publicação; prova hospedada permanece pendente."
     },
     {
       "id": "SCN-08",
@@ -292,7 +292,7 @@
         "tests/fixtures/scene-lab/lab.js",
         "tests/ci/scene-lab-browser.cjs"
       ],
-      "limitations": "Vínculo entre coleção e cena física parametrizado por identidade e versão da cena, com testes locais de coleções distintas. Homologação da segunda cena permanece pendente. Estudo local reutiliza o renderer com seleção e visibilidade sem acabamento ou preço. Testes Chromium locais cobrem troca e retorno; sem exposição pública."
+      "limitations": "Projeção pública rejeita revisão física divergente; testes cobrem cena real e estudo não publicado. Persistem dependências específicas da primeira cena a revisar por recorte."
     },
     {
       "id": "CAM-01",
@@ -871,9 +871,11 @@
         "tests/admin-navigation-browser.cjs",
         "app/commercial/commercial-client.mjs",
         "tests/commercial-contract-compare.test.mjs",
-        "tests/commercial-contract-compare.browser.test.mjs"
+        "tests/commercial-contract-compare.browser.test.mjs",
+        "app/core/commercial-template-render.js",
+        "tests/commercial-template-preview.test.mjs"
       ],
-      "limitations": "Comparação local exibe alterações textuais, posições e cláusulas de snapshots históricos, com teste em Chromium. Homologação hospedada permanece separada."
+      "limitations": "Prévia local de cláusulas condicionais usa o mesmo renderizador da emissão, com dados sintéticos e sem aprovação ou gravação. Testes locais cobrem presença e ausência; homologação hospedada permanece pendente."
     },
     {
       "id": "COM-07",
@@ -1442,6 +1444,13 @@
       "development": "8322328a63b890e2bca02b956c2ab201de20e660",
       "workflowsPassed": 14,
       "hosted": "Preview 6b3835aea6336ba2cfcd0bb7 (21s), SHA exato; 2 workflows ignorados. Foco Admin e projeção por escopo validados localmente. Sem prova autenticada hospedada."
+    },
+    {
+      "pr": 1730,
+      "source": "d72b03c22628e6fa23c57bf4e28da3d9f7b5c2aa",
+      "development": "968716b78cca42c8124dcecbec9e89c66df12750",
+      "workflowsPassed": 16,
+      "hosted": "Prévia 6b383860dedb353b46718c4f (21s), SHA exato; 1 workflow ignorado. Laboratório e cobertura de preços testados localmente. Sem prova autenticada hospedada."
     }
   ],
   "progress": {

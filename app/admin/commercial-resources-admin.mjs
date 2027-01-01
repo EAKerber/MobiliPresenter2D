@@ -1,4 +1,20 @@
 import { mountCommercialAssignments } from "./commercial-assignments-admin.mjs";
+import "../core/commercial-template-render.js";
+
+// Preview uses synthetic values only and never approves or publishes a model.
+export function previewCommercialTemplate(template, { modules = [], services = [] } = {}) {
+  const id = value => typeof value === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(value);
+  const revision = value => Number.isSafeInteger(value) && value > 0;
+  const text = value => typeof value === "string" && value.trim().length > 0;
+  const requireValue = (condition, code) => { if (!condition) throw new Error(code); };
+  requireValue(Array.isArray(modules) && modules.every(id) && Array.isArray(services) && services.every(id)
+    && id(template?.campaignId), "invalid_preview");
+  const render = globalThis.CasaCommercialTemplateRenderer.createRenderer({ requireValue, id, revision, text });
+  return render(template, { modules: modules.map(id => ({ id })),
+    state: { globalSelections: { serviceIds: services } }, context: { campaignId: template.campaignId } },
+    { id: "preview-client", name: "Cliente de exemplo" }, { netCents: 100000 });
+}
+
 const labels={clients:"Clientes",sellers:"Vendedores",policies:"Políticas comerciais",templates:"Modelos de contrato"};
 const empty=()=>({clients:[],sellers:[],policies:[],templates:[]});
 const clone=value=>structuredClone(value);
@@ -72,6 +88,7 @@ function initialize(){
   const dirty=()=>draft && JSON.stringify(draft)!==JSON.stringify(base || empty());
   function changed(){
     confirmation=false;notice="";
+    root.querySelectorAll("[data-template-preview]").forEach(node=>node.replaceChildren());
     reviewedTemplates.clear();recovery=null;
     root.querySelector("[data-commercial-recovery]")?.remove();
     root.querySelectorAll("[data-template-review]").forEach(node=>{node.checked=false;});
@@ -191,6 +208,23 @@ function initialize(){
           confirmation=false;root.querySelector("[data-commercial-confirm]")?.remove();
         });
       }
+      const preview=group(parent,"Prévia do modelo");
+      preview.append(el("p","Simulação com Cliente de exemplo e total de R$ 1.000,00. Não publica nem aprova o texto.", {class:"admin-note"}));
+      const moduleIds=field(preview,"IDs de módulos presentes, separados por vírgula",el("input",null,{type:"text"}));
+      const serviceIds=field(preview,"IDs de serviços presentes, separados por vírgula",el("input",null,{type:"text"}));
+      const output=el("div",null,{"aria-live":"polite","data-template-preview":""});
+      for(const field of [moduleIds,serviceIds])field.addEventListener("input",()=>output.replaceChildren());
+      preview.append(button("Gerar prévia",()=>{
+        output.replaceChildren();
+        const parse=value=>value.split(",").map(item=>item.trim()).filter(Boolean);
+        try {
+          const document=previewCommercialTemplate(row,{modules:parse(moduleIds.value),services:parse(serviceIds.value)});
+          for(const section of document.sections){
+            output.append(el("h4",section.title));
+            for(const clause of section.clauses)output.append(el("p",clause.text));
+          }
+        } catch { output.append(el("p","Confira identificadores, seções, cláusulas e variáveis do modelo antes de gerar a prévia.")); }
+      }),output);
       const sections=group(parent,"Seções");
       row.sections.forEach((section,index)=>{
         const card=el("div",null,{class:"editor-card campaign-entry"});sections.append(card);
