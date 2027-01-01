@@ -2,11 +2,15 @@
   "use strict";
   const api = window.CasaPublicCampaignContext;
   if (!api) return;
+  const copy = window.CASA_UI_COPY?.publicPages?.home?.campaignBrowser;
+  if (!copy) return;
   let host = document.getElementById("campaignBrowser");
   if (!host && document.documentElement.hasAttribute("data-campaign-context")) {
     host = document.createElement("section"); host.id = "campaignBrowser"; host.className = "campaign-browser";
-    host.setAttribute("aria-label", "Trocar campanha");
-    host.innerHTML = '<h2>Trocar campanha</h2><form><label>Nome, endereço ou CEP <input type="search" maxlength="160"></label><button type="submit">Buscar</button></form><div class="campaign-fields"><label>Campanha <select data-campaign disabled></select></label><label>Ambiente ou unidade <select data-room disabled></select></label></div><p data-address></p><p role="status"></p><div class="campaign-links"><a data-viewer hidden>Ver módulos</a><a data-config hidden>Configurar</a></div>';
+    host.setAttribute("aria-label", copy.switchHeading);
+    host.innerHTML = '<h2></h2><form><label><span data-copy="searchLabel"></span> <input type="search" maxlength="160"></label><button type="submit" data-copy="search"></button></form><div class="campaign-fields"><label><span data-copy="campaign"></span> <select data-campaign disabled></select></label><label><span data-copy="room"></span> <select data-room disabled></select></label></div><p data-address></p><p role="status"></p><div class="campaign-links"><a data-viewer data-copy="viewer" hidden></a><a data-config data-copy="configure" hidden></a></div>';
+    host.querySelector("h2").textContent = copy.switchHeading;
+    for (const element of host.querySelectorAll("[data-copy]")) element.textContent = copy[element.dataset.copy];
     document.querySelector(".campaign-workspace").before(host);
   }
   if (!host) return;
@@ -40,7 +44,7 @@
     const current = ++generation;
     controller?.abort(); controller = new AbortController();
     campaign.disabled = room.disabled = true; viewer.hidden = config.hidden = true;
-    status.textContent = "Buscando campanhas…";
+    status.textContent = copy.loading;
     try {
       const response = await fetch("/api/public-campaigns?q=" + encodeURIComponent(search.value.trim().slice(0,160)),
         { cache: "no-store", credentials: "same-origin", signal: controller.signal });
@@ -60,9 +64,9 @@
         const index = row?.contexts.findIndex(c => c.roomId === currentContext.roomId && (c.unitId ?? null) === currentContext.unitId);
         if (index >= 0) { room.value = String(index); links(); }
       }
-      status.textContent = records.length ? "Selecione campanha e ambiente." : "Nenhuma campanha disponível.";
+      status.textContent = records.length ? copy.select : copy.empty;
     } catch (error) {
-      if (current === generation && error.name !== "AbortError") status.textContent = "Campanhas temporariamente indisponíveis.";
+      if (current === generation && error.name !== "AbortError") status.textContent = copy.unavailable;
     }
   }
   host.hidden = false;

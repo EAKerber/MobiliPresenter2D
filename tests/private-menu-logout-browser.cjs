@@ -153,7 +153,7 @@ async function verifyHeaderSessions(browser, origin) {
   const admin = { email: "admin@example.test", app_metadata: { roles: ["admin"] } };
   const staff = { email: "staff@example.test", roles: ["staff"] };
   const denied = { email: "denied@example.test", roles: ["buyer"] };
-  const privateRoutes = ["/config/", "/admin.html", "/access/manage.html"];
+  const privateRoutes = ["/config/", "/admin.html", "/access/manage.html", "/commercial/"];
   const publicRoutes = ["/#ambientes", "/viewer/", "/how-it-works/", "/about/", "https://wa.me/"];
   for (const shell of shells) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -251,6 +251,14 @@ async function verifyHeaderSessions(browser, origin) {
       assert.equal(await toggle.evaluate(button => document.activeElement === button), true,
         shell.route + " removed private link returns focus to menu toggle");
       await expectState([],copy.privateAccessState.denied,denied.email);
+      // A seller receives the commercial entry only after the server confirms a grant.
+      await page.route("**/api/commercial-access", route => route.fulfill({
+        status: 200, contentType: "application/json", body: JSON.stringify({ allowed: true })
+      }));
+      await emit("login", { id: "seller-1", email: "seller@example.test", roles: ["seller"] });
+      await privateGroup.locator('a[href="/commercial/"]').waitFor({ state: "visible" });
+      await expectState(["/commercial/"], null, "seller@example.test");
+      await page.unroute("**/api/commercial-access");
 
       // Old temporary success arrives after newer lookup failure.
       await emit("logout",null);

@@ -340,7 +340,7 @@ test("public editorial scripts do not own the shared menu selectors",async()=>{
 test("public metadata and accessible illustrations retain page-specific catalog provenance",async()=>{
  const {pages}=await projectPages();
  const specs={
-  "app/index.html":{page:"home",labels:["introLabel","introWords","moreInformationLabel"]},
+  "app/index.html":{page:"home",labels:["introLabel","introWords","moreInformationLabel",...["heading","searchLabel","search","campaign","room","viewer","configure"].map(key=>"campaignBrowser/"+key)]},
   "app/about/index.html":{page:"about",labels:["productionExperienceLabel"]},
   "app/how-it-works/index.html":{page:"howItWorks",labels:["studyAspects","receivingOptions","launchNotice","launchDuration"],
    images:["openingRoom","moduleDimensions","floorPlan","wallCabinet","tallUnit","sinkBase","twoDoorCabinet","moduleComposition","panels","platform","repeatedModules","sheetCutting","spaceStudy","inspection","finishSamples","linearHandles","knobHandles","closingRoom"]}
@@ -355,8 +355,9 @@ test("public metadata and accessible illustrations retain page-specific catalog 
    const key=segment.origin.pointer.slice(prefix.length),value=key.split("/").reduce((node,part)=>node[part],catalog.publicPages[page]);
    const chars=Array.from(result.html),start=segment.output.start,end=segment.output.end;
    assert.equal(chars.slice(start,end).join(""),escapeHtml(value),segment.origin.pointer);
-   const before=chars.slice(Math.max(0,start-12),start).join("");
-   const sink=key==="description"?'content="':key==="title"?"<title>":key.startsWith("images/")?'alt="':'aria-label="';
+   const before=chars.slice(Math.max(0,start-100),start).join("");
+   const campaignSinks={heading:'<h2 id="campaignBrowserTitle">',searchLabel:"<label>",search:'<button type="submit">',campaign:"<label>",room:"<label>",viewer:"<a data-viewer hidden>",configure:"<a data-config hidden>"};
+   const sink=key.startsWith("campaignBrowser/")?campaignSinks[key.split("/")[1]]:key==="description"?'content="':key==="title"?"<title>":key.startsWith("images/")?'alt="':'aria-label="';
    assert.ok(before.endsWith(sink),segment.origin.pointer+" retains its intended sink");
   }
  }

@@ -115,21 +115,21 @@ if (header) {
         privateGroup.append(makeLink("/config/", copy("navigation.privateMenu.configurator", "Configurador")));
         privateGroup.append(makeLink("/admin.html", copy("navigation.privateMenu.administration", "Administração")));
         privateGroup.append(makeLink("/access/manage.html", copy("navigation.privateMenu.manageAccesses", "Gerenciar acessos")));
-        privateGroup.append(makeLink("/commercial/", "Negociações"));
+        privateGroup.append(makeLink("/commercial/", copy("navigation.privateMenu.commercial", "Negociações")));
       } else if (roles.has("staff")) {
         privateGroup.append(makeLink("/config/", copy("navigation.privateMenu.configurator", "Configurador")));
         privateGroup.append(makeLink("/access/manage.html", copy("navigation.privateMenu.manageAccesses", "Gerenciar acessos")));
       } else if (roles.has("seller")) {
         const note = document.createElement("p");
         note.className = "private-menu__note";
-        note.textContent = "Verificando acesso comercial…"; privateGroup.append(note);
+        note.textContent = copy("navigation.commercialAccess.loading", "Verificando acesso comercial…"); privateGroup.append(note);
         fetch("/api/commercial-access", { credentials: "same-origin", cache: "no-store" })
           .then(response => response.ok ? response.json() : null).then(result => {
             if (!privateGroup.isConnected || activeUser !== user) return;
             note.remove();
-            if (result?.allowed === true) privateGroup.append(makeLink("/commercial/", "Negociações"));
-            else { note.textContent = "Nenhum acesso comercial ativo."; privateGroup.append(note); }
-          }).catch(() => { if (privateGroup.isConnected) note.textContent = "Não foi possível verificar o acesso comercial."; });
+            if (result?.allowed === true) privateGroup.append(makeLink("/commercial/", copy("navigation.privateMenu.commercial", "Negociações")));
+            else { note.textContent = copy("navigation.commercialAccess.denied", "Nenhum acesso comercial ativo."); privateGroup.append(note); }
+          }).catch(() => { if (privateGroup.isConnected) note.textContent = copy("navigation.commercialAccess.failure", "Não foi possível verificar o acesso comercial."); });
       } else if (user?.temporarySession) {
         privateGroup.append(makeLink("/config/", copy("navigation.privateMenu.configurator", "Configurador")));
       } else if (loading) {

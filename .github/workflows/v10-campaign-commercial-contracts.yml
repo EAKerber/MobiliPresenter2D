@@ -14,6 +14,8 @@ on:
       - 'app/core/scene-context.js'
       - 'app/data/laundry-study.js'
       - 'tests/scene-context.test.mjs'
+      - 'tests/public-viewer-context-startup.test.cjs'
+      - 'app/landing/campaign-browser.js'
       - 'app/viewer/scene-adapters.test.mjs'
       - 'app/commercial/**'
       - 'netlify/access/commercial-*.mjs'
@@ -35,6 +37,8 @@ on:
       - 'app/core/scene-context.js'
       - 'app/data/laundry-study.js'
       - 'tests/scene-context.test.mjs'
+      - 'tests/public-viewer-context-startup.test.cjs'
+      - 'app/landing/campaign-browser.js'
       - 'app/viewer/scene-adapters.test.mjs'
       - 'app/commercial/**'
       - 'netlify/access/commercial-*.mjs'
@@ -56,4 +60,4 @@ jobs:
         with:
           node-version: '22'
       - name: Validate local campaign and commercial contracts
-        run: node --test tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/public-campaign-context.test.mjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-resources.test.cjs tests/commercial-service.test.mjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-ui.test.mjs tests/scene-context.test.mjs app/viewer/scene-adapters.test.mjs
+        run: node --test tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/public-campaign-context.test.mjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-resources.test.cjs tests/commercial-service.test.mjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-ui.test.mjs tests/scene-context.test.mjs tests/public-viewer-context-startup.test.cjs app/viewer/scene-adapters.test.mjs

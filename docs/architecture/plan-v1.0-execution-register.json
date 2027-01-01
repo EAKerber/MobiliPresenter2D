@@ -51,9 +51,11 @@
       "scope": "Inventariar requisitos da emenda comercial e dos protótipos, distinguindo pedido, sugestão e mock. Fechar mapa de rastreabilidade",
       "dependencies": "GOV-01",
       "owner": "product/design-system",
-      "state": "not_started",
-      "evidence": [],
-      "limitations": "Falta conferir os originais da Library e distinguir integralmente pedido, sugestão e mock."
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/v10-source-component-review.md"
+      ],
+      "limitations": "Fontes locais e matriz revisadas; faltam originais da Library e revisão hospedada dos consumidores."
     },
     {
       "id": "GOV-03",
@@ -117,9 +119,11 @@
       "scope": "Mapear componentes, CSS, controladores, textos, consumidores e acessibilidade nos SHAs de destino. Atualizar as 26 áreas e identificar mocks, fontes e limites de cada protótipo",
       "dependencies": "GOV-02",
       "owner": "product/design-system",
-      "state": "not_started",
-      "evidence": [],
-      "limitations": "Mapa dos cinco editores existe; inventário das 26 áreas e dos protótipos ainda incompleto."
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/v10-source-component-review.md"
+      ],
+      "limitations": "Fontes locais e matriz revisadas; faltam originais da Library e revisão hospedada dos consumidores."
     },
     {
       "id": "GOV-09",
@@ -1133,7 +1137,17 @@
       "node app/tools/test-core.js"
     ],
     "hosted": "pending",
-    "integration": "local only"
+    "integration": "local only",
+    "broad": {
+      "tests": 530,
+      "passed": 529,
+      "skipped": 1,
+      "skipReason": "PostgreSQL isolado não configurado",
+      "browser": [
+        "admin-navigation-browser.cjs",
+        "private-menu-logout-browser.cjs"
+      ]
+    }
   },
   "workflowBaseline": {
     "product": {

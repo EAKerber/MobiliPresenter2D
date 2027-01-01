@@ -27,14 +27,14 @@ function refreshDraftStatus() {
   if (!status) return;
   const dirty = hasDraft();
   status.hidden = !dirty;
-  if (dirty) status.textContent = window.CASA_UI_COPY.admin.shell.navigation.unsaved;
+  if (dirty) status.textContent = window.CASA_UI_COPY.admin.shell.adminNavigation.unsaved;
 }
 
 function initializeNavigation() {
   const root = document.querySelector("[data-admin-navigation]");
   const list = document.querySelector("#adminSectionNavigation");
   if (!root || !list) return;
-  const copy = window.CASA_UI_COPY.admin.shell.navigation;
+  const copy = window.CASA_UI_COPY.admin.shell.adminNavigation;
   const tabs = [...list.querySelectorAll("[data-admin-tab]")];
   const groupButtons = [...root.querySelectorAll("[data-admin-group]")];
   const favoriteToggle = root.querySelector("[data-admin-favorite-toggle]");

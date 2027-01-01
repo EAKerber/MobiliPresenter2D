@@ -13,6 +13,7 @@ export const DEFAULT_ROUTES = Object.freeze([
   ["viewer","viewer/index.html"],
   ["config","config/index.html"],
   ["admin","admin.html"],
+  ["commercial","commercial/index.html"],
   ["access","access/index.html"],
   ["access-manage","access/manage.html"]
 ]);
@@ -74,10 +75,10 @@ export function inspect({appRoot=resolve("app"),routes=DEFAULT_ROUTES,focus=null
   function evidence(path,kind){
     if(!files.has(path)){
       const absolute=resolve(root,path);
-      if(!existsSync(absolute)){
-        files.set(path,buildOutputs.has(path)?
-          {path,kind,status:"DECLARED_BUILD_OUTPUT_NOT_IN_SOURCE",provenance:"package.json:scripts"}:
-          {path,kind,status:"MISSING"});
+      if(buildOutputs.has(path)){
+        files.set(path,{path,kind,status:"DECLARED_BUILD_OUTPUT_NOT_IN_SOURCE",provenance:"package.json:scripts"});
+      } else if(!existsSync(absolute)){
+        files.set(path,{path,kind,status:"MISSING"});
       }
       else{
         const content=readFileSync(absolute,"utf8");

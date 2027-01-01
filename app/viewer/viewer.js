@@ -207,10 +207,18 @@
     if (restoreFocus) loading.focus({ preventScroll: true });
     Promise.resolve().then(async () => {
       const api = window.CasaPublicCampaignContext;
+      // Legacy links still use the existing published projection. A contextual
+      // link must fail closed if its context adapter is missing or invalid.
+      if (!api) {
+        const params = new URLSearchParams(window.location.search);
+        if (["campaignId", "roomId", "unitId"].some(key => params.has(key))) throw new Error("campaign_context_unavailable");
+        return window.CASA_PUBLIC_VIEWER_DATA.load();
+      }
       const selected = api.selection(window.location.search);
-      const context = selected ? await api.load(selected, window.CASA_EM_MODULOS_SCENE) : null;
-      const projection = await window.CASA_PUBLIC_VIEWER_DATA.load({ includePrices: !context });
-      return context ? api.applyViewer(projection, context) : projection;
+      if (!selected) return window.CASA_PUBLIC_VIEWER_DATA.load();
+      const context = await api.load(selected, window.CASA_EM_MODULOS_SCENE);
+      const projection = await window.CASA_PUBLIC_VIEWER_DATA.load({ includePrices: false });
+      return api.applyViewer(projection, context);
     })
       .then((projection) => {
         if (suspended) return;
