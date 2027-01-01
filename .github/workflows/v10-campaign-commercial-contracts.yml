@@ -133,7 +133,7 @@ jobs:
           node tests/admin-navigation-browser.cjs
           node tests/ci/pub05-context-browser.cjs
           npm install --prefix "$RUNNER_TEMP/m2d-browser-tools" --no-save --no-audit --no-fund playwright@1.62.1 esbuild@0.28.2
-          node --test tests/commercial-create-recovery.browser.test.mjs
+          node --test tests/commercial-create-recovery.browser.test.mjs tests/commercial-unsaved.browser.test.mjs
       - name: Verify scene switching and mask isolation in local browser
         if: steps.browser_scope.outputs.scene == 'true'
         env:
