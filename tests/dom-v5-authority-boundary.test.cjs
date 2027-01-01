@@ -109,13 +109,14 @@ test("DOM-001: endpoint authority maps keep administration, Buyer and public acc
   }
   const admin = { id: "fixture-admin", roles: ["admin"] };
   const staff = { id: "fixture-staff", roles: ["staff"] };
-  const temporarySession = { id: "fixture", grant_id: "grant", expires_at: "future", scope: "config" };
+  const temporarySession = { id: "fixture", grant_id: "grant", expires_at: "2099-01-01T00:00:00Z", scope: "config" };
   assert.equal(policy.canManageAdministration(admin), true);
   assert.equal(policy.canManageAdministration(staff), false);
   assert.equal(policy.canManageAdministration({ roles: ["admin"] }), false);
   assert.equal(policy.canUseConfigurator({ user: staff }), true);
   assert.equal(policy.canUseConfigurator({ temporarySession }), true);
   assert.equal(policy.canUseConfigurator({ temporarySession: { ...temporarySession, scope: "other" } }), false);
+  assert.equal(policy.canUseConfigurator({ temporarySession: { ...temporarySession, expires_at: "invalid" } }), false);
   assert.equal(policy.canUseConfigurator({}), false);
 });
 

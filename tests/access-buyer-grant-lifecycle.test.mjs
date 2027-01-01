@@ -110,6 +110,7 @@ test("temporary Buyer grant redemption reaches a protected published configurati
     cookieValue: accessHttp.cookieValue,
     hasSameOrigin: accessHttp.hasSameOrigin,
     jsonResponse: accessHttp.jsonResponse,
+    isActiveConfiguratorSession: identityPolicy.isActiveConfiguratorSession,
     findActiveSession: fixture.findActiveSession.bind(fixture),
     ACCESS_COOKIE_NAME: accessTokens.ACCESS_COOKIE_NAME,
   });
