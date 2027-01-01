@@ -11,7 +11,7 @@ import { createCommercialService } from "../../netlify/access/commercial-service
 import { TARGET } from "./v10-commercial-lifecycle-target.mjs";
 export { TARGET, isCandidate } from "./v10-commercial-lifecycle-target.mjs";
 
-export const STORE = "v10-synthetic-commercial-lifecycle-proof";
+export const STORE = "v10com";
 export const MARKER = "M2DCommercialLifecycleProof/1";
 
 // Call only after exact deploy validation. All mutations remain in this one
