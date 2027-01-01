@@ -29,3 +29,9 @@ O responsável aprovou endereço por empreendimento e inclusão manual explícit
 O lote inclui também recuperação de rascunhos de campanha após conflitos e prova local dos contextos de cena. A validação hospedada continua vinculada ao SHA exato da prévia e não substitui o teste local.
 
 O acesso temporário legado tem escopo genérico de configurador e não autoriza uma campanha específica. A rota contextual exige identidade interna ou vendedor com atribuição válida à campanha. A rota legada mantém seu contrato. Catálogos antigos sem endereço vinculado continuam legíveis para correção explícita, com novas publicações e resolução estritas.
+
+## Integração do lote anterior e recorte seguinte
+
+A PR #1700 foi integrada em development no squash `53bbc45d62d9a8aaa6c5341cb35c23a5af896e2e`. A árvore corresponde ao head testado `0ff132c1247a95278f0c0a634c2a9b6893f52f21`. Os 31 fluxos passaram. A prévia sintética comprovou duas campanhas e projeções públicas; Identity autenticado e concorrência hospedada permanecem sem comprovação. A branch temporária foi retirada após conferência. A PR documental #161 do Design System foi integrada em main no squash `f9adf0dc398522d82a7977006ed85de88a88233f`.
+
+O recorte local seguinte acrescenta reconciliação explícita de revisões comerciais, diretório de clientes limitado por campanha e identificação de torre, planta e conjunto no seletor. Os testes locais cobrem isolamento e navegação. A nova integração ainda depende dos checks no SHA exato. O diretório hospedado com identidade real e a concorrência continuam pendentes.

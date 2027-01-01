@@ -87,7 +87,7 @@ jobs:
         with:
           node-version: '22'
       - name: Validate local campaign and commercial contracts
-        run: node --test tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/campaign-admin-reconcile.test.mjs tests/campaign-configurator-policy.test.mjs tests/public-campaign-context.test.mjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-resources.test.cjs tests/commercial-service.test.mjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-ui.test.mjs tests/scene-context.test.mjs tests/public-viewer-context-startup.test.cjs app/viewer/scene-adapters.test.mjs
+        run: node --test tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/campaign-admin-reconcile.test.mjs tests/campaign-configurator-policy.test.mjs tests/public-campaign-context.test.mjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-resources.test.cjs tests/commercial-resources-reconcile.test.mjs tests/commercial-client-directory.test.mjs tests/commercial-service.test.mjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-ui.test.mjs tests/scene-context.test.mjs tests/public-viewer-context-startup.test.cjs app/viewer/scene-adapters.test.mjs
 
       - name: Detect changes affecting browser behavior
         id: browser_scope

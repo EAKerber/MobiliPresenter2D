@@ -23,3 +23,5 @@ O inventário estático dos SHAs de base contém 37 workflows em main, 76 em dev
 ## Pendências imediatas
 
 Revisar o lote e os checks em development; validar acesso autenticado, persistência, isolamento e concorrência em ambiente hospedado; conferir os documentos originais de apoio e a matriz de componentes. Medir custo efetivo dos gates e confirmar proteções e checks exigidos. As decisões de endereço, inclusão, comissão e texto contratual estão registradas em `v10-execution-batches.md`.
+
+O lote #1700 já foi integrado em development. O recorte seguinte permanece local até a revisão dos checks. A evidência hospedada sintética do lote anterior não comprova autenticação nem concorrência do novo recorte.

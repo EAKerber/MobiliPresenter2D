@@ -21,7 +21,8 @@ async function verifyExplicitCampaignSelection(browser) {
     { id: "a2", street: "Rua B", number: "2", city: "Campinas", region: "SP", postalCode: "13000-000" }
   ], contexts: [
     { roomId: "room-1", unitId: null, developmentId: "dev-1", developmentName: "Primeiro", addressId: "a1" },
-    { roomId: "room-2", unitId: "unit-2", developmentId: "dev-2", developmentName: "Segundo", addressId: "a2" }
+    { roomId: "room-2", unitId: "unit-2", developmentId: "dev-2", developmentName: "Segundo", addressId: "a2",
+      towerId: "tower-2", floorPlanId: "floor-2", collectionId: "kitchen", collectionRevision: 2 }
   ] }];
   try {
     await page.route("**/*", route => {
@@ -33,7 +34,8 @@ async function verifyExplicitCampaignSelection(browser) {
     await page.goto(origin + "/campaign-test");
     await page.addScriptTag({ path: path.join(root, "app/core/public-campaign-context.js") });
     await page.evaluate(() => { window.CASA_UI_COPY = { publicPages: { home: { campaignBrowser: {
-      campaign: "Campanha", room: "Ambiente", loading: "Carregando", select: "Selecione", empty: "Vazio", unavailable: "Indisponível"
+      campaign: "Campanha", room: "Ambiente", tower: "Torre", floor: "Planta", collection: "Conjunto", unit: "Unidade",
+      loading: "Carregando", select: "Selecione", empty: "Vazio", unavailable: "Indisponível"
     } } } }; });
     await page.addScriptTag({ path: path.join(root, "app/landing/campaign-browser.js") });
     await page.getByText("Selecione", { exact: true }).waitFor();
@@ -43,6 +45,7 @@ async function verifyExplicitCampaignSelection(browser) {
     assert.equal(await page.locator("[data-room]").inputValue(), "");
     assert.equal(await page.locator("[data-config]").isHidden(), true);
     await page.locator("[data-room]").selectOption("1");
+    assert.match(await page.locator("[data-room] option:checked").textContent(), /Torre tower-2.*Planta floor-2.*Unidade unit-2.*Conjunto kitchen/);
     assert.match(await page.locator("[data-address]").textContent(), /Rua B.*Campinas/);
     assert.equal(await page.locator("[data-viewer]").getAttribute("href"), "/viewer/?campaignId=campaign-1&roomId=room-2&unitId=unit-2");
   } finally { await page.close(); }
@@ -56,6 +59,10 @@ async function verifyExplicitCampaignSelection(browser) {
     await page.route("**/*", async route => {
       const url = new URL(route.request().url());
       if (url.origin !== origin) return route.abort();
+      if (url.pathname === "/api/commercial-clients") {
+        assert.equal(url.searchParams.get("q"), "Cliente");
+        return route.fulfill({ json: { clients: [{ id: "client-1", name: "Cliente sintético", campaignIds: ["campaign-1"] }], truncated: false } });
+      }
       if (url.pathname === "/api/commercial-negotiations") {
         if (route.request().method() === "GET") return route.fulfill({ json: draft });
         const body = route.request().postDataJSON();
@@ -84,7 +91,7 @@ async function verifyExplicitCampaignSelection(browser) {
           .replace("</head>", '<script type="module" src="/commercial/commercial.mjs"></script></head>');
         return route.fulfill({ contentType: "text/html", body: html });
       }
-      if (/^\/commercial\/(commercial|commercial-client|selection-handoff)\.mjs$/.test(url.pathname)) {
+      if (/^\/commercial\/(commercial|commercial-client|selection-handoff|client-directory)\.mjs$/.test(url.pathname)) {
         let source = fs.readFileSync(path.join(root, "app", url.pathname), "utf8");
         if (url.pathname.endsWith("/commercial.mjs")) {
           source = source.replace('import { getUser } from "@netlify/identity";', 'const getUser = async () => ({ id: "test-user" });');
@@ -94,6 +101,10 @@ async function verifyExplicitCampaignSelection(browser) {
       return route.fulfill({ status: 200, contentType: "text/plain", body: "" });
     });
     await page.goto(origin + "/commercial/");
+    await page.getByRole("searchbox", { name: "Buscar cliente por nome ou ID" }).fill("Cliente");
+    await page.getByRole("button", { name: "Buscar clientes" }).click();
+    await page.getByRole("button", { name: "Cliente sintético · client-1" }).click();
+    assert.equal(await page.locator("#clientId").inputValue(), "client-1");
     await page.locator("#openId").fill("neg-1");
     await page.locator("#openForm button").click();
     await page.locator("#issue").waitFor({ state: "visible" });

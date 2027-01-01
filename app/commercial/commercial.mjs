@@ -1,3 +1,4 @@
+import { mountClientDirectory } from "./client-directory.mjs";
 import { getUser } from "@netlify/identity";
 import { createCommercialClient, discountToBps, moneyBRL } from "./commercial-client.mjs";
 import { normalizeSelection, selectionFromNegotiation, readCommercialSelection, clearCommercialSelection } from "./selection-handoff.mjs";
@@ -6,6 +7,9 @@ const $ = id => document.getElementById(id);
 const api = createCommercialClient();
 let current = null, staged = readCommercialSelection(), busy = false, signedIn = false, uncertain = false;
 const staleDrafts = new Set();
+const resetClientDirectory=mountClientDirectory({target:document.getElementById("clientId"),
+  getCampaignId:()=>staged?.campaignId || current?.configuration?.context?.campaignId || ""});
+
 const field = id => $(id).value.trim();
 const selected = () => current?.contracts?.find(item => item.id === $("contractSelect").value);
 function node(tag, text) {
@@ -141,6 +145,7 @@ $("listForm").addEventListener("submit", async event => {
 $("new").addEventListener("click", () => {
   if (busy) return;
   if (uncertain && !window.confirm("O resultado anterior ainda é incerto. Abrir uma nova negociação pode duplicar o registro. Continuar?")) return;
+  resetClientDirectory();
   uncertain = false; current = null; $("clientId").value = ""; $("sellerId").value = ""; $("openId").value = "";
   render(); message("Nova negociação.");
 });

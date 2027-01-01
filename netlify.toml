@@ -112,6 +112,12 @@
   force = true
 
 [[redirects]]
+  from = "/api/commercial-clients"
+  to = "/.netlify/functions/commercial-clients"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/api/commercial-resources"
   to = "/.netlify/functions/commercial-resources"
   status = 200
