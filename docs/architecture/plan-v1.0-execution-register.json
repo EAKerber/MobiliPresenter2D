@@ -109,9 +109,12 @@
       "owner": "product/design-system",
       "state": "partial",
       "evidence": [
-        "docs/architecture/v10-execution-batches.md"
+        "docs/architecture/v10-execution-batches.md",
+        "docs/architecture/inventories/v10-actions-cost-sample.json",
+        "tests/ci/test-impact-selector.test.mjs",
+        "tools/m2d_ops/tests/test_promotion_review.py"
       ],
-      "limitations": "Lotes e causas de falha registrados; medir o efeito após integração e consultar consumo atualizado."
+      "limitations": "Amostras de duração e revisão consultiva disponíveis. Falta medir o efeito causal das mudanças e o consumo real após cada lote."
     },
     {
       "id": "GOV-08",
@@ -133,9 +136,10 @@
       "evidence": [
         "docs/architecture/v10-migration-assessment.md",
         "tests/campaign-configuration-resolver.test.cjs",
-        "tests/scene-context.test.mjs"
+        "tests/scene-context.test.mjs",
+        "tests/commercial-two-campaign-lifecycle.test.mjs"
       ],
-      "limitations": "Adaptação V5 sem migração automática demonstrada localmente; dados hospedados ainda precisam de validação."
+      "limitations": "Compatibilidade V5 e ciclos comerciais têm testes locais; migração de dados reais e recuperação hospedada exigem validação própria."
     },
     {
       "id": "SCN-01",
@@ -890,7 +894,7 @@
         "tools/m2d_ops/build_budget.py",
         "tools/m2d_ops/tests/test_build_budget.py"
       ],
-      "limitations": "Projeção local consultiva testada com observação fornecida pelo operador; saldo e concorrência reais exigem leitura do painel da equipe."
+      "limitations": "Projeção local testada; a leitura do ciclo e consumo de toda a equipe permanece uma observação externa por lote."
     },
     {
       "id": "OPS-02",
@@ -903,7 +907,7 @@
         "tools/m2d_ops/build_budget.py",
         "tools/m2d_ops/tests/test_build_budget.py"
       ],
-      "limitations": "Projeção local consultiva testada com observação fornecida pelo operador; saldo e concorrência reais exigem leitura do painel da equipe."
+      "limitations": "Estimativa e margem verificadas com entradas sintéticas; duração do deploy não comprova minutos faturados após o lote."
     },
     {
       "id": "OPS-03",
@@ -912,9 +916,11 @@
       "owner": "product/design-system",
       "state": "partial",
       "evidence": [
-        "docs/architecture/v10-local-delivery.md"
+        "docs/architecture/v10-local-delivery.md",
+        "tools/m2d_ops/tests/test_build_budget.py",
+        "docs/architecture/inventories/v10-actions-cost-sample.json"
       ],
-      "limitations": "Build local e testes agrupados; registrar efeitos reais após lote."
+      "limitations": "Testes locais e lotes registrados; a necessidade de prévia e o consumo efetivo devem ser registrados em cada lote."
     },
     {
       "id": "OPS-04",
@@ -923,9 +929,11 @@
       "owner": "product/design-system",
       "state": "partial",
       "evidence": [
-        "docs/architecture/v10-local-delivery.md"
+        "docs/architecture/v10-local-delivery.md",
+        "tests/ci/workflow-inventory.test.mjs",
+        "docs/architecture/inventories/v10-actions-cost-sample.json"
       ],
-      "limitations": "Fluxo documentado; confirmar acionamentos reais no primeiro lote."
+      "limitations": "Inventário de gatilhos e amostras de execução disponíveis; conferir os efeitos reais para cada alteração de fluxo."
     },
     {
       "id": "OPS-05",
@@ -936,9 +944,10 @@
       "evidence": [
         "docs/architecture/v10-local-delivery.md",
         "tools/m2d_ops/build_budget.py",
-        "tools/m2d_ops/tests/test_build_budget.py"
+        "tools/m2d_ops/tests/test_build_budget.py",
+        "tools/m2d_ops/tests/test_promotion_review.py"
       ],
-      "limitations": "Projeção local consultiva testada com observação fornecida pelo operador; saldo e concorrência reais exigem leitura do painel da equipe."
+      "limitations": "Projeção pede revisão para excesso ou medição antiga; não bloqueia builds nem verifica o painel por conta própria."
     },
     {
       "id": "OPS-06",
@@ -949,9 +958,10 @@
       "evidence": [
         "docs/architecture/v10-local-delivery.md",
         "tools/m2d_ops/build_budget.py",
-        "tools/m2d_ops/tests/test_build_budget.py"
+        "tools/m2d_ops/tests/test_build_budget.py",
+        "docs/architecture/inventories/v10-actions-cost-sample.json"
       ],
-      "limitations": "Projeção local consultiva testada com observação fornecida pelo operador; saldo e concorrência reais exigem leitura do painel da equipe."
+      "limitations": "O cálculo aceita observações de concorrência e reserva; não coleta automaticamente os builds de todos os projetos."
     },
     {
       "id": "OPS-07",
@@ -960,9 +970,11 @@
       "owner": "product/design-system",
       "state": "partial",
       "evidence": [
-        "docs/architecture/v10-local-delivery.md"
+        "docs/architecture/v10-local-delivery.md",
+        "tools/m2d_ops/promotion_review.py",
+        "tools/m2d_ops/tests/test_promotion_review.py"
       ],
-      "limitations": "Registrar revisão e recuperação antes de promoção à main."
+      "limitations": "Revisão local exige base, candidato, efeitos, responsável e recuperação; não autoriza nem executa promoção ou reversão."
     },
     {
       "id": "OPS-08",
@@ -973,9 +985,11 @@
       "evidence": [
         "docs/architecture/v10-local-delivery.md",
         "tools/m2d_ops/build_budget.py",
-        "tools/m2d_ops/tests/test_build_budget.py"
+        "tools/m2d_ops/tests/test_build_budget.py",
+        "tools/m2d_ops/promotion_review.py",
+        "tools/m2d_ops/tests/test_promotion_review.py"
       ],
-      "limitations": "Projeção local consultiva testada com observação fornecida pelo operador; saldo e concorrência reais exigem leitura do painel da equipe."
+      "limitations": "A projeção e a revisão de promoção cobrem reserva e observações antigas; a concorrência da equipe deve ser conferida externamente."
     },
     {
       "id": "GAT-01",
@@ -986,9 +1000,10 @@
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
-        "tests/ci/test-impact-selector.test.mjs"
+        "tests/ci/test-impact-selector.test.mjs",
+        "tests/ci/workflow-inventory.test.mjs"
       ],
-      "limitations": "Inventário estático dos SHAs base gerado; inspeção de efeitos externos e Design System ainda necessária."
+      "limitations": "Inventário estático e testes cobrem definições do Produto; efeitos externos e definições do Design System precisam de revisão própria."
     },
     {
       "id": "GAT-02",
@@ -1000,9 +1015,10 @@
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
-        "docs/architecture/inventories/v10-actions-cost-sample.json"
+        "docs/architecture/inventories/v10-actions-cost-sample.json",
+        "tests/ci/workflow-inventory.test.mjs"
       ],
-      "limitations": "Tempos reais de jobs de dois SHAs amostrados; sobreposição semântica e ganho causal ainda não comprovados."
+      "limitations": "Mapas e cruzamentos cobrem contratos selecionados; a cobertura semântica de todos os gates ainda não foi demonstrada."
     },
     {
       "id": "GAT-03",
@@ -1014,9 +1030,10 @@
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
-        "docs/architecture/inventories/v10-actions-cost-sample.json"
+        "docs/architecture/inventories/v10-actions-cost-sample.json",
+        "tests/ci/workflow-inventory.test.mjs"
       ],
-      "limitations": "Tempos reais de jobs de dois SHAs amostrados; sobreposição semântica e ganho causal ainda não comprovados."
+      "limitations": "Amostras de execução não provam duplicação de asserções. Comparar contexto e risco antes de retirar qualquer gate."
     },
     {
       "id": "GAT-04",
@@ -1027,9 +1044,10 @@
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
-        "tests/ci/test-impact-selector.test.mjs"
+        "tests/ci/test-impact-selector.test.mjs",
+        "tests/ci/workflow-inventory.test.mjs"
       ],
-      "limitations": "Seletor existente passou testes locais; validar incidência dos novos caminhos."
+      "limitations": "Seletor consultivo e fallback conservador testados; confirmar incidência dos caminhos novos e resultados no CI."
     },
     {
       "id": "GAT-05",
@@ -1040,9 +1058,10 @@
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
-        "tests/ci/test-impact-selector.test.mjs"
+        "tests/ci/test-impact-selector.test.mjs",
+        "tests/ci/workflow-inventory.test.mjs"
       ],
-      "limitations": "Política de evidência e equivalência ainda requer revisão por gate."
+      "limitations": "Há comparação consultiva de evidências e testes de seleção; falta revisão de equivalência e reexecução para cada gate."
     },
     {
       "id": "GAT-06",
@@ -1053,9 +1072,11 @@
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
-        "tests/ci/test-impact-selector.test.mjs"
+        "tests/ci/test-impact-selector.test.mjs",
+        "tests/ci/workflow-inventory.test.mjs",
+        "docs/architecture/inventories/v10-actions-cost-sample.json"
       ],
-      "limitations": "Inventário indica eventos; conferir deploy e efeitos por fluxo."
+      "limitations": "Inventário identifica gatilhos e sinais de escrita; confirmar efeitos externos, deploy e custo antes de integrar."
     },
     {
       "id": "GAT-07",
@@ -1066,9 +1087,10 @@
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
-        "tests/ci/test-impact-selector.test.mjs"
+        "tests/ci/test-impact-selector.test.mjs",
+        "tests/ci/workflow-inventory.test.mjs"
       ],
-      "limitations": "Seletor existente passou 76 testes locais; novo workflow ainda precisa de CI."
+      "limitations": "Testes locais cobrem caminhos conhecidos, desconhecidos e infraestrutura; confirmação do novo workflow no CI continua separada."
     },
     {
       "id": "GAT-08",
@@ -1080,9 +1102,10 @@
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
-        "docs/architecture/inventories/v10-actions-cost-sample.json"
+        "docs/architecture/inventories/v10-actions-cost-sample.json",
+        "tests/ci/workflow-inventory.test.mjs"
       ],
-      "limitations": "Tempos reais de jobs de dois SHAs amostrados; sobreposição semântica e ganho causal ainda não comprovados."
+      "limitations": "Amostras por SHA medem duração de jobs, não economia causal nem minutos faturados. Falta comparação controlada antes/depois."
     },
     {
       "id": "GAT-09",
@@ -1093,9 +1116,12 @@
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
-        "tests/ci/test-impact-selector.test.mjs"
+        "tests/ci/test-impact-selector.test.mjs",
+        "tests/ci/workflow-inventory.test.mjs",
+        "tools/m2d_ops/promotion_review.py",
+        "tools/m2d_ops/tests/test_promotion_review.py"
       ],
-      "limitations": "Revisões especiais de development e main ainda pendentes."
+      "limitations": "Revisão local confere observações fornecidas para base, candidato, evidências e efeitos; ainda requer revisão e autorização ao vivo."
     },
     {
       "id": "GAT-10",
@@ -1107,9 +1133,10 @@
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
-        "docs/architecture/inventories/v10-effective-rules-2027-01-01.json"
+        "docs/architecture/inventories/v10-effective-rules-2027-01-01.json",
+        "tests/ci/workflow-inventory.test.mjs"
       ],
-      "limitations": "Refs principais consultadas ao vivo sem proteção clássica ou regras efetivas; captura pontual, outras refs não verificadas."
+      "limitations": "Snapshot de 01/01 registra regras das refs consultadas antes das integrações recentes; não comprova a proteção atual ou de outras refs."
     },
     {
       "id": "GAT-11",
@@ -1121,9 +1148,12 @@
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
-        "docs/architecture/inventories/v10-effective-rules-2027-01-01.json"
+        "docs/architecture/inventories/v10-effective-rules-2027-01-01.json",
+        "tests/ci/workflow-inventory.test.mjs",
+        "tools/m2d_ops/promotion_review.py",
+        "tools/m2d_ops/tests/test_promotion_review.py"
       ],
-      "limitations": "Nenhum check obrigatório configurado nas refs consultadas; checks disponíveis e cobertura semântica ainda precisam de matriz completa."
+      "limitations": "Comparador local distingue regras desconhecidas, checks ausentes e emissor/SHA divergentes. A matriz completa de cobertura semântica e checks ao vivo permanece pendente."
     },
     {
       "id": "GAT-12",
@@ -1134,9 +1164,12 @@
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
-        "tests/ci/test-impact-selector.test.mjs"
+        "tests/ci/test-impact-selector.test.mjs",
+        "tests/ci/workflow-inventory.test.mjs",
+        "tools/m2d_ops/promotion_review.py",
+        "tools/m2d_ops/tests/test_promotion_review.py"
       ],
-      "limitations": "Revisar efeitos externos antes de cada promoção."
+      "limitations": "Revisor local exige efeitos e recuperação declarados; a verificação da árvore, workflows e permissões efetivas continua externa."
     }
   ],
   "localVerification": {
