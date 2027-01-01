@@ -128,3 +128,12 @@ test("a single change cannot invent multiple historical revisions", async () => 
   data.clients.push({ ...data.clients[0], revision: 2, name: "Second" });
   assert.equal((await save(memoryStore(), data)).code, "multiple_versions_in_one_change");
 });
+
+test("new policies require net commission; legacy gross policies cannot resolve for new sales", async () => {
+  const data = fixture();
+  data.policies[0].commission.basis = "gross-sale";
+  assert.equal((await save(memoryStore(), data)).code, "commission_basis_not_allowed");
+  assert.equal(resources.validResources(data), true);
+  assert.equal(resources.resolvePolicy(data, { resource: { campaignId: "alpha" },
+    negotiation: { configuration: config() } }), null);
+});

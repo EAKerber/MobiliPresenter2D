@@ -4,7 +4,7 @@
 
 A linha de base está fixada em `plan-v1.0-execution-register.json`. O plano v0.9 e suas emendas continuam no Design System. O registro separa recortes locais de integração e homologação hospedada. Os 79 IDs não representam 79 entregas concluídas.
 
-O laboratório de lavanderia é local e não está publicado. O contexto comercial usa os contratos existentes do Viewer e V5. A administração de campanhas, vínculos e recursos comerciais e a área de negociações exigem Identity e armazenamento Netlify válidos. A autorização e os cálculos são refeitos no servidor. A política comercial, a assinatura jurídica e o endereçamento automático de múltiplos empreendimentos exigem decisões específicas.
+O laboratório de lavanderia é local e não está publicado. O contexto comercial usa os contratos existentes do Viewer e V5. A administração de campanhas, vínculos e recursos comerciais e a área de negociações exigem Identity e armazenamento Netlify válidos. A autorização e os cálculos são refeitos no servidor. O responsável decidiu pelo endereço por empreendimento, inclusão manual de unidades, comissão sobre o líquido após desconto e contrato imprimível com revisão manual. Assinatura permanece futura.
 
 ## Verificação
 
@@ -22,4 +22,4 @@ O inventário estático dos SHAs de base contém 37 workflows em main, 76 em dev
 
 ## Pendências imediatas
 
-Revisar o lote e os checks em development; validar acesso autenticado, persistência, isolamento e concorrência em ambiente hospedado; conferir os documentos originais de apoio e a matriz de componentes. Medir custo efetivo dos gates e confirmar proteções e checks exigidos. Obter decisões sobre endereçamento automático e escopo de comissão antes de declarar os respectivos IDs concluídos.
+Revisar o lote e os checks em development; validar acesso autenticado, persistência, isolamento e concorrência em ambiente hospedado; conferir os documentos originais de apoio e a matriz de componentes. Medir custo efetivo dos gates e confirmar proteções e checks exigidos. As decisões de endereço, inclusão, comissão e texto contratual estão registradas em `v10-execution-batches.md`.

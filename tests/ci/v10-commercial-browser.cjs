@@ -14,10 +14,44 @@ let draft = { id: "neg-1", revision: 1, state: "draft", client: { id: "client-1"
     campaignRevision: 1, collectionRevision: 1, priceBookRevision: 1 },
     state, modules: [{ id: "M01", totalCents: 100 }], globalItems: [], totalCents: 100 }, contracts: [] };
 const writes = [];
+async function verifyExplicitCampaignSelection(browser) {
+  const page = await browser.newPage({ locale: "pt-BR" });
+  const campaigns = [{ id: "campaign-1", name: "Campanha", addresses: [
+    { id: "a1", street: "Rua A", number: "1", city: "São Paulo", region: "SP", postalCode: "01000-000" },
+    { id: "a2", street: "Rua B", number: "2", city: "Campinas", region: "SP", postalCode: "13000-000" }
+  ], contexts: [
+    { roomId: "room-1", unitId: null, developmentId: "dev-1", developmentName: "Primeiro", addressId: "a1" },
+    { roomId: "room-2", unitId: "unit-2", developmentId: "dev-2", developmentName: "Segundo", addressId: "a2" }
+  ] }];
+  try {
+    await page.route("**/*", route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== origin) return route.abort();
+      if (url.pathname === "/api/public-campaigns") return route.fulfill({ json: { ok: true, campaigns } });
+      return route.fulfill({ contentType: "text/html", body: '<section id="campaignBrowser"><form><input><button>Buscar</button></form><select data-campaign></select><select data-room></select><p data-address></p><p role="status"></p><a data-viewer hidden></a><a data-config hidden></a></section>' });
+    });
+    await page.goto(origin + "/campaign-test");
+    await page.addScriptTag({ path: path.join(root, "app/core/public-campaign-context.js") });
+    await page.evaluate(() => { window.CASA_UI_COPY = { publicPages: { home: { campaignBrowser: {
+      campaign: "Campanha", room: "Ambiente", loading: "Carregando", select: "Selecione", empty: "Vazio", unavailable: "Indisponível"
+    } } } }; });
+    await page.addScriptTag({ path: path.join(root, "app/landing/campaign-browser.js") });
+    await page.getByText("Selecione", { exact: true }).waitFor();
+    assert.equal(await page.locator("[data-campaign]").inputValue(), "");
+    assert.equal(await page.locator("[data-viewer]").isHidden(), true);
+    await page.locator("[data-campaign]").selectOption("campaign-1");
+    assert.equal(await page.locator("[data-room]").inputValue(), "");
+    assert.equal(await page.locator("[data-config]").isHidden(), true);
+    await page.locator("[data-room]").selectOption("1");
+    assert.match(await page.locator("[data-address]").textContent(), /Rua B.*Campinas/);
+    assert.equal(await page.locator("[data-viewer]").getAttribute("href"), "/viewer/?campaignId=campaign-1&roomId=room-2&unitId=unit-2");
+  } finally { await page.close(); }
+}
 (async () => {
   const browser = await chromium.launch({ headless: true, ...(process.env.M2D_CHROMIUM_EXECUTABLE
     ? { executablePath: process.env.M2D_CHROMIUM_EXECUTABLE } : {}) });
   try {
+    await verifyExplicitCampaignSelection(browser);
     const page = await browser.newPage({ locale: "pt-BR" });
     await page.route("**/*", async route => {
       const url = new URL(route.request().url());

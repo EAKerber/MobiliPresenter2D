@@ -24,6 +24,7 @@ function initialize(){
   const resetAssignments=mountCommercialAssignments(assignmentRoot,tab);
   let epoch=0, revision=0, base=null, draft=null, choices={campaigns:[],collections:[]};
   let kind="clients", selected=-1, busy=false, uncertain=false, confirmation=false, notice="";
+  const reviewedTemplates=new Map();
   function el(tag,text,attrs={}){
     const node=document.createElement(tag);
     if(text!==null && text!==undefined)node.textContent=text;
@@ -37,6 +38,8 @@ function initialize(){
   const dirty=()=>draft && JSON.stringify(draft)!==JSON.stringify(base || empty());
   function changed(){
     confirmation=false;notice="";
+    reviewedTemplates.clear();
+    root.querySelectorAll("[data-template-review]").forEach(node=>{node.checked=false;});
     root.querySelector("[data-commercial-confirm]")?.remove();
     const publish=root.querySelector("[data-commercial-publish]");
     if(publish)publish.disabled=busy||uncertain||!dirty();
@@ -56,11 +59,11 @@ function initialize(){
     node.addEventListener("input",()=>{update(type==="checkbox"?node.checked:type==="number"?(node.value===""?null:Number(node.value)):node.value);changed();});
     return field(parent,label,node);
   }
-  function select(parent,label,value,options,update,disabled=false){
+  function select(parent,label,value,options,update,disabled=false,track=true){
     const node=el("select");node.disabled=disabled;
     for(const [key,name] of options){const option=el("option",name);option.value=key;node.append(option);}
     node.value=value??"";
-    node.addEventListener("change",()=>{update(node.value);changed();render();});
+    node.addEventListener("change",()=>{update(node.value);if(track)changed();render();});
     return field(parent,label,node);
   }
   function group(parent,title){
@@ -117,7 +120,8 @@ function initialize(){
       if(!locked){mapEditor(cost,row.cost.moduleCents,"Módulos");mapEditor(cost,row.cost.globalCents,"Itens globais por grupo",true);}
       else cost.append(el("pre",JSON.stringify(row.cost,null,2)));
       const commission=group(parent,"Comissão");
-      select(commission,"Base",row.commission.basis,[["gross-sale","Venda bruta"],["net-sale","Venda líquida"]],v=>{row.commission.basis=v;},locked);
+      commission.append(el("p",locked && row.commission.basis==="gross-sale"
+        ? "Base histórica: venda bruta." : "Base fixa: venda líquida após desconto."));
       input(commission,"Pontos-base",row.commission.bps,v=>{row.commission.bps=v;},"number",locked);
       const bonus=group(parent,"Bônus");
       select(bonus,"Base",row.bonus.basis,[["fixed","Fixo"],["gross-sale","Venda bruta"],["net-sale","Venda líquida"]],v=>{
@@ -127,6 +131,16 @@ function initialize(){
       input(bonus,fixed?"Valor em centavos":"Pontos-base",fixed?row.bonus.cents:row.bonus.bps,
         v=>{if(fixed)row.bonus.cents=v;else row.bonus.bps=v;},"number",locked);
     }else{
+      if(!locked && row.status==="approved"){
+        const review=el("input",null,{type:"checkbox","data-template-review":""});
+        const key=JSON.stringify([row.id,row.revision]);
+        review.checked=reviewedTemplates.get(key)===JSON.stringify(row);
+        field(parent,"Revisei e aprovo manualmente o texto deste modelo",review);
+        review.addEventListener("change",()=>{
+          if(review.checked)reviewedTemplates.set(key,JSON.stringify(row));else reviewedTemplates.delete(key);
+          confirmation=false;root.querySelector("[data-commercial-confirm]")?.remove();
+        });
+      }
       const sections=group(parent,"Seções");
       row.sections.forEach((section,index)=>{
         const card=el("div",null,{class:"editor-card campaign-entry"});sections.append(card);
@@ -160,10 +174,10 @@ function initialize(){
     root.append(el("p","Crie versões de clientes, vendedores, políticas e modelos. Versões publicadas são preservadas.",{class:"admin-note"}));
     root.append(el("p",notice,{"data-commercial-status":"",role:"status","aria-live":"polite"}));
     if(!draft){const loadButton=button(busy?"Carregando…":"Carregar recursos",load);loadButton.disabled=busy;root.append(loadButton);return;}
-    select(root,"Tipo de recurso",kind,Object.entries(labels),v=>{kind=v;selected=-1;});
+    select(root,"Tipo de recurso",kind,Object.entries(labels),v=>{kind=v;selected=-1;},false,false);
     const rows=draft[kind];
     select(root,"Registro",String(selected),[["-1","Selecione"],...rows.map((row,i)=>[String(i),(row.name||row.id||"Novo")+" · revisão "+row.revision])],
-      v=>{selected=Number(v);});
+      v=>{selected=Number(v);},false,false);
     root.append(button("Adicionar registro",()=>{rows.push(newRow(kind));selected=rows.length-1;changed();render();}));
     const row=rows[selected];
     if(row){
@@ -175,6 +189,7 @@ function initialize(){
           if(rows.some(r=>r.id===row.id && r.revision>row.revision))return;
           const next=clone(row);next.revision=latest+1;
           if(kind==="policies" || kind==="templates"){next.status="draft";next.approval=null;}
+          if(kind==="policies")next.commission.basis="net-sale";
           rows.push(next);selected=rows.length-1;changed();render();
         }));
       }else card.append(button("Remover rascunho",()=>{rows.splice(selected,1);selected=-1;changed();render();}));
@@ -202,16 +217,21 @@ function initialize(){
       if(!response.ok || !Number.isSafeInteger(data.revision) || data.revision<0 || !data.choices
         || (data.resources!==null && !Object.keys(labels).every(k=>Array.isArray(data.resources?.[k]))))throw Error();
       revision=data.revision;base=data.resources?clone(data.resources):null;draft=base?clone(base):empty();
-      choices=data.choices;selected=-1;uncertain=confirmation=false;notice=base?"Recursos carregados.":"Nenhum recurso publicado.";
+      reviewedTemplates.clear();choices=data.choices;selected=-1;uncertain=confirmation=false;notice=base?"Recursos carregados.":"Nenhum recurso publicado.";
     }catch{if(run===epoch)notice="Não foi possível carregar os recursos.";}
     finally{if(run===epoch){busy=false;render();}}
   }
   async function save(){
     if(busy||uncertain||!dirty())return;
+    const approved=draft.templates.filter(row=>row.status==="approved" && !base?.templates.some(old=>old.id===row.id && old.revision===row.revision));
+    if(approved.some(row=>reviewedTemplates.get(JSON.stringify([row.id,row.revision]))!==JSON.stringify(row))){
+      notice="Revise e confirme manualmente cada novo modelo aprovado antes de publicar.";render();return;
+    }
+    const reviewed=approved.map(({id,revision})=>({id,revision}));
     const run=++epoch;busy=true;confirmation=false;notice="Publicando…";render();
     try{
       const response=await fetch("/api/commercial-resources",{method:"PUT",credentials:"same-origin",cache:"no-store",
-        headers:{"Content-Type":"application/json"},body:JSON.stringify({expectedRevision:revision,resources:draft})});
+        headers:{"Content-Type":"application/json"},body:JSON.stringify({expectedRevision:revision,resources:draft,reviewedTemplates:reviewed})});
       const data=await response.json();
       if(run!==epoch)return;
       if(response.status===409){uncertain=true;notice="Conflito de revisão. Preserve o rascunho e recarregue antes de publicar.";return;}
@@ -220,11 +240,11 @@ function initialize(){
       const read=await fetch("/api/commercial-resources",{credentials:"same-origin",cache:"no-store"});
       const confirmed=await read.json();
       if(!read.ok||confirmed.revision!==data.revision||JSON.stringify(confirmed.resources)!==JSON.stringify(data.resources))throw Error();
-      revision=data.revision;base=clone(data.resources);draft=clone(base);choices=confirmed.choices;notice="Publicação confirmada.";
+      revision=data.revision;base=clone(data.resources);draft=clone(base);choices=confirmed.choices;reviewedTemplates.clear();notice="Publicação confirmada.";
     }catch{if(run===epoch){uncertain=true;notice="Resultado não confirmado. Recarregue antes de tentar novamente.";}}
     finally{if(run===epoch){busy=false;render();}}
   }
-  reset=()=>{resetAssignments();++epoch;revision=0;base=draft=null;choices={campaigns:[],collections:[]};kind="clients";selected=-1;busy=uncertain=confirmation=false;notice="";root.replaceChildren();};
+  reset=()=>{reviewedTemplates.clear();resetAssignments();++epoch;revision=0;base=draft=null;choices={campaigns:[],collections:[]};kind="clients";selected=-1;busy=uncertain=confirmation=false;notice="";root.replaceChildren();};
   tab.addEventListener("click",()=>{if(!draft&&!busy)load();});
   window.addEventListener("beforeunload",event=>{if(dirty()){event.preventDefault();event.returnValue="";}});
 }

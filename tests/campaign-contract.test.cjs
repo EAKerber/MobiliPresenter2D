@@ -30,7 +30,7 @@ function fixture() {
   return {
     schemaVersion: campaign.SCHEMA,
     campaigns: [makeCampaign("alpha"), makeCampaign("beta")],
-    developments: [{ id: "d1", campaignId: "alpha" }, { id: "d2", campaignId: "beta" }],
+    developments: [{ id: "d1", campaignId: "alpha", addressId: "address" }, { id: "d2", campaignId: "beta", addressId: "address" }],
     towers: [{ id: "t1", developmentId: "d1" }, { id: "t2", developmentId: "d2" }],
     floorPlans: [{ id: "f1", towerId: "t1" }, { id: "f2", towerId: "t2" }],
     rooms: [{ id: "r1", floorPlanId: "f1" }, { id: "r2", floorPlanId: "f2" }],
@@ -58,6 +58,31 @@ test("same module resolves distinct campaign prices using typed V5 rules without
   assert.deepEqual(catalog, original);
   assert.equal(select(catalog, "alpha", "r2").code, "binding_unavailable");
   assert.equal(select(catalog, "alpha", "r1", "u2").code, "invalid_context");
+});
+
+test("each development must explicitly reference an address in its own campaign", () => {
+  const catalog = fixture();
+  catalog.campaigns[0].addresses.push({ id: "second", street: "Rua B", number: "2", city: "São Paulo", region: "SP", postalCode: "01002000" });
+  catalog.campaigns[1].addresses[0] = { ...catalog.campaigns[1].addresses[0], id: "beta-address" };
+  catalog.developments[1].addressId = "beta-address";
+  catalog.developments.push({ id: "d3", campaignId: "alpha", addressId: "second" });
+  assert.deepEqual(campaign.validateCatalog(catalog), []);
+  for (const addressId of [undefined, "beta-address", "missing"]) {
+    catalog.developments[2].addressId = addressId;
+    assert.ok(campaign.validateCatalog(catalog).includes("invalid:development"));
+    assert.equal(select(catalog).code, "invalid_catalog");
+  }
+});
+
+test("a room binding never enrolls an unbound unit on the same floor plan", () => {
+  const catalog = fixture();
+  assert.equal(select(catalog).ok, true);
+  assert.equal(select(catalog, "alpha", "r1", "u1").code, "binding_unavailable");
+  catalog.bindings.push({ campaignId: "alpha", roomId: "r1", unitId: "u1",
+    collectionId: "kitchen", collectionRevision: 1, priceBookRevision: 1 });
+  assert.equal(select(catalog, "alpha", "r1", "u1").ok, true);
+  catalog.units.push({ id: "u3", floorPlanId: "f1" });
+  assert.equal(select(catalog, "alpha", "r1", "u3").code, "binding_unavailable");
 });
 
 test("inclusive local dates, post price and unavailable before campaign", () => {
@@ -250,6 +275,7 @@ test("public campaign projection requires explicit disclosure and never exposes 
   assert.deepEqual(projection.projectPublicCampaigns(catalog).campaigns, []);
   assert.equal(projection.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1" }, at).code, "context_not_disclosed");
   catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1, enabled: true, approved: true }];
+  catalog.bindings.push({ ...catalog.bindings[0], unitId: "u1" });
   const listing = projection.projectPublicCampaigns(catalog, "01001");
   assert.equal(listing.campaigns.length, 1);
   assert.equal(listing.campaigns[0].id, "alpha");
@@ -292,4 +318,56 @@ test("price disclosure is opt-in per campaign and collection, with no rule leaka
   assert.equal(JSON.stringify(alpha).includes("pricing"), false);
   catalog.disclosures[0].approved = false;
   assert.equal(projection.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1" }, at).ok, false);
+});
+
+test("public address search returns only explicitly bound developments and their addresses", () => {
+  const projection = require("../app/core/campaign-public.js"), catalog = fixture();
+  catalog.campaigns[0].addresses.push({ id: "second", street: "Rua B", number: "2", city: "Campinas", region: "SP", postalCode: "13000000" });
+  catalog.developments.push({ id: "d3", campaignId: "alpha", addressId: "second", name: "Segundo" });
+  catalog.towers.push({ id: "t3", developmentId: "d3" });
+  catalog.floorPlans.push({ id: "f3", towerId: "t3" });
+  catalog.rooms.push({ id: "r3", floorPlanId: "f3" });
+  catalog.bindings.push({ campaignId: "alpha", roomId: "r3", unitId: null,
+    collectionId: "kitchen", collectionRevision: 1, priceBookRevision: 1 });
+  catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1, enabled: true, approved: true }];
+  const all = projection.projectPublicCampaigns(catalog, "alpha").campaigns[0];
+  assert.equal(all.addresses.length, 2);
+  assert.equal(all.contexts.length, 2);
+  const found = projection.projectPublicCampaigns(catalog, "13000").campaigns[0];
+  assert.deepEqual(found.addresses.map(a => a.id), ["second"]);
+  assert.deepEqual(projection.projectPublicCampaigns(catalog, "13000-000").campaigns[0].addresses.map(a => a.id), ["second"]);
+  assert.deepEqual(found.contexts.map(c => [c.roomId, c.developmentId, c.addressId]), [["r3", "d3", "second"]]);
+  assert.equal(projection.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1", unitId: "u1" }, at).code,
+    "binding_unavailable");
+});
+
+test("legacy address links remain readable in history but require explicit repair before publication or resolution", async () => {
+  const publication = require("../app/core/campaign-publication.js");
+  const corrected = fixture(), legacy = structuredClone(corrected);
+  legacy.developments.forEach(row => { delete row.addressId; });
+  assert.ok(campaign.validateCatalog(legacy).includes("invalid:development"));
+  assert.deepEqual(campaign.validateCatalog(legacy, { allowLegacyDevelopmentAddress: true }), []);
+  assert.equal(select(legacy).code, "invalid_catalog");
+  const invalid = structuredClone(legacy);
+  invalid.developments[0].addressId = "wrong";
+  assert.ok(campaign.validateCatalog(invalid, { allowLegacyDevelopmentAddress: true }).includes("invalid:development"));
+  let value = { schemaVersion: publication.SCHEMA, revision: 2, catalog: structuredClone(legacy),
+    history: [{ revision: 1, catalog: structuredClone(legacy) }] };
+  let etag = "old";
+  const store = {
+    async getWithMetadata() { return { data: JSON.stringify(value), etag }; },
+    async setJSON(key, next, condition) {
+      assert.equal(key, "published");
+      if (condition.onlyIfMatch !== etag) return { modified: false };
+      value = structuredClone(next); etag = "new"; return { modified: true, etag };
+    }
+  };
+  assert.equal((await publication.readCampaignPublication(store)).kind, "valid");
+  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 2, catalog: legacy })).code,
+    "invalid_campaign_catalog");
+  const repaired = await publication.publishCampaignCatalog({ store, expectedRevision: 2, catalog: corrected });
+  assert.equal(repaired.code, "published_verified");
+  assert.deepEqual(repaired.value.history[0].catalog, legacy);
+  assert.deepEqual(repaired.value.history[1].catalog, legacy);
+  assert.deepEqual(repaired.value.catalog, corrected);
 });

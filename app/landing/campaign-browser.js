@@ -26,8 +26,9 @@
     const address = host.querySelector("[data-address]") || (() => {
       const node = document.createElement("p"); node.dataset.address = ""; status.before(node); return node;
     })();
-    address.textContent = (chosen?.addresses || []).map(a => [a.street, a.number, a.city, a.region, a.postalCode].filter(Boolean).join(", ")).join(" · ");
-    const context = chosen?.contexts[Number(room.value)];
+    const context = room.value === "" ? null : chosen?.contexts[Number(room.value)];
+    const selectedAddress = chosen?.addresses?.find(a => a.id === context?.addressId);
+    address.textContent = selectedAddress ? [selectedAddress.street, selectedAddress.number, selectedAddress.city, selectedAddress.region, selectedAddress.postalCode].filter(Boolean).join(", ") : "";
     if (!context) { viewer.hidden = config.hidden = true; return; }
     const query = api.query({ campaignId: chosen.id, roomId: context.roomId, unitId: context.unitId });
     viewer.href = "/viewer/?" + query; config.href = "/config/?" + query;
@@ -35,9 +36,10 @@
   }
   function rooms() {
     room.replaceChildren();
+    option(room, "", copy.room);
     const row = records.find(item => item.id === campaign.value);
     (row?.contexts || []).forEach((context, index) => option(room, String(index),
-      context.roomId + (context.unitId ? " · " + context.unitId : "")));
+      (context.developmentName || context.developmentId) + " · " + context.roomId + (context.unitId ? " · " + context.unitId : "")));
     room.disabled = !row?.contexts.length; links();
   }
   async function load() {
@@ -55,7 +57,7 @@
       records = data.campaigns.filter(row => typeof row.id === "string" && typeof row.name === "string"
         && Array.isArray(row.contexts) && row.contexts.length
         && row.contexts.every(c => typeof c.roomId === "string" && (c.unitId === null || typeof c.unitId === "string")));
-      campaign.replaceChildren(); records.forEach(row => option(campaign, row.id, row.name));
+      campaign.replaceChildren(); option(campaign, "", copy.campaign); records.forEach(row => option(campaign, row.id, row.name));
       const currentContext = api.selection(location.search);
       if (currentContext && records.some(row => row.id === currentContext.campaignId)) campaign.value = currentContext.campaignId;
       campaign.disabled = !records.length; rooms();

@@ -27,7 +27,7 @@ const schemas = {
     changes: list(object({ kind: choice("Alteração", ["extended", "reduced"]), recordedAt: text("Registro UTC"),
       reason: text("Motivo"), period }))
   }),
-  developments: object({ id, campaignId: text("ID da campanha"), name: text("Nome") }),
+  developments: object({ id, campaignId: text("ID da campanha"), addressId: text("ID do endereço na campanha"), name: text("Nome") }),
   towers: object({ id, developmentId: text("ID do empreendimento"), name: text("Nome") }),
   floorPlans: object({ id, towerId: text("ID da torre"), name: text("Nome") }),
   rooms: object({ id, floorPlanId: text("ID da planta"), name: text("Nome") }),
@@ -92,6 +92,41 @@ const keyOf = (kind, row) => kind === "priceBooks" ? JSON.stringify([row.campaig
   : kind === "bindings" ? JSON.stringify([row.campaignId,row.roomId,row.unitId])
   : kind === "disclosures" ? JSON.stringify([row.campaignId,row.collectionId,row.collectionRevision]) : row.id;
 
+// Merge whole records only. Concurrent edits to the same record require review.
+export function reconcileCampaignDraft(base, local, remote, schemaVersion) {
+  const empty = () => emptyCampaignCatalog(schemaVersion);
+  const original = base || empty(), latest = remote || empty();
+  const result = clone(latest), conflicts = [], details = [];
+  if ([original, local, latest].some(c => !c || c.schemaVersion !== schemaVersion)) {
+    return { catalog: null, conflicts: ["schemaVersion"] };
+  }
+  for (const kind of Object.keys(schemas)) {
+    const index = rows => {
+      if (!Array.isArray(rows)) return null;
+      const map = new Map();
+      for (const row of rows) {
+        if (!row || typeof row !== "object") return null;
+        const key = keyOf(kind, row);
+        if (!key || map.has(key)) return null;
+        map.set(key, row);
+      }
+      return map;
+    };
+    const before = index(original[kind]), ours = index(local[kind]), theirs = index(latest[kind]);
+    if (!before || !ours || !theirs) { conflicts.push(kind); continue; }
+    const merged = new Map(theirs);
+    for (const key of new Set([...before.keys(), ...ours.keys()])) {
+      const old = before.get(key), mine = ours.get(key), current = theirs.get(key);
+      if (equal(mine, old) || equal(mine, current)) continue;
+      if (!equal(current, old)) { conflicts.push(kind); details.push({ kind, key }); continue; }
+      if (mine === undefined) merged.delete(key);
+      else merged.set(key, clone(mine));
+    }
+    result[kind] = [...merged.values()];
+  }
+  return { catalog: conflicts.length ? null : result, conflicts: [...new Set(conflicts)], details };
+}
+
 export function prepareCampaignDraft(draft, base) {
   const result = clone(draft);
   for (const row of result.campaigns) {
@@ -111,7 +146,7 @@ function initialize() {
   const contract = window.CasaModulesCampaignContract;
   if (!contract) return;
   let epoch = 0, revision = 0, base = null, draft = null, kind = "campaigns", selected = -1;
-  let busy = false, uncertain = false, confirmPublish = false, notice = "";
+  let busy = false, uncertain = false, conflict = false, reconciliation = null, confirmPublish = false, notice = "";
   const element = (tag, textContent, attrs = {}) => {
     const node = document.createElement(tag);
     if (textContent != null) node.textContent = textContent;
@@ -128,7 +163,7 @@ function initialize() {
     const status = root.querySelector("[data-campaign-status]");
     if (status) status.textContent = notice || (dirty() ? "Há alterações de campanha não publicadas." : "");
     const publish = root.querySelector("[data-campaign-publish]");
-    if (publish) publish.disabled = busy || uncertain || !dirty();
+    if (publish) publish.disabled = busy || uncertain || conflict || !dirty();
   };
   function field(parent, label, input) {
     const wrapper = element("label", null, {class:"admin-field"});
@@ -243,8 +278,9 @@ function initialize() {
     return kind === "campaigns" && selected >= 0 && Boolean(base?.campaigns.some(x => x.id === draft?.campaigns[selected]?.id));
   }
   function changed() {
-    notice = ""; confirmPublish = false;
+    notice = ""; confirmPublish = false; reconciliation = null;
     root.querySelector("[data-campaign-confirm]")?.remove();
+    root.querySelector("[data-campaign-reconciliation]")?.remove();
     refreshStatus();
   }
   function render() {
@@ -314,7 +350,22 @@ function initialize() {
       confirmPublish=true; render();
     },"button button--primary");
     publish.setAttribute("data-campaign-publish","");
-    publish.disabled=busy || uncertain || !dirty(); actions.append(publish);
+    publish.disabled=busy || uncertain || conflict || !dirty(); actions.append(publish);
+    if (conflict) {
+      const recover = button("Comparar com catálogo publicado", compareLatest);
+      recover.disabled = busy; actions.append(recover);
+      if (reconciliation) {
+        const panel = element("div", null, { class: "editor-card", "data-campaign-reconciliation": "" }); root.append(panel);
+        panel.append(element("p", "Rascunho reconciliado disponível. Revise os registros antes de publicar."));
+        panel.append(button("Usar rascunho reconciliado", () => {
+          if (!reconciliation) return;
+          revision = reconciliation.revision; base = clone(reconciliation.base);
+          draft = clone(reconciliation.catalog); reconciliation = null;
+          conflict = uncertain = confirmPublish = false; selected = -1;
+          notice = "Rascunho reconciliado. Valide e publique explicitamente quando estiver pronto."; render();
+        }));
+      }
+    }
     if (confirmPublish) {
       const confirm=element("div",null,{class:"editor-card","data-campaign-confirm":""}); root.append(confirm);
       confirm.append(element("p","A publicação altera o catálogo ativo para esta revisão. Confirmar?"));
@@ -338,15 +389,47 @@ function initialize() {
       if (current !== epoch) return;
       if (!response.ok) throw new Error(response.status === 403 ? "Sem permissão para gerenciar campanhas." : "Não foi possível carregar o catálogo.");
       if (!Number.isSafeInteger(payload.revision) || payload.revision < 0 ||
-        (payload.catalog === null ? payload.revision !== 0 : contract.validateCatalog(payload.catalog).length > 0)) throw new Error("Resposta de catálogo inválida.");
+        (payload.catalog === null ? payload.revision !== 0 : contract.validateCatalog(payload.catalog, { allowLegacyDevelopmentAddress: true }).length > 0)) throw new Error("Resposta de catálogo inválida.");
       revision=payload.revision; base=payload.catalog ? clone(payload.catalog) : null;
       draft=base ? clone(base) : emptyCampaignCatalog(contract.SCHEMA);
-      selected=-1; uncertain=false; confirmPublish=false; notice=base ? "Catálogo carregado." : "Nenhum catálogo publicado.";
+      selected=-1; uncertain=false; conflict=false; reconciliation=null; confirmPublish=false; notice=base ? "Catálogo carregado." : "Nenhum catálogo publicado.";
     } catch (error) { if (current === epoch) { notice=error.message || "Falha ao carregar."; } }
     finally { if (current === epoch) { busy=false; render(); } }
   }
+  async function compareLatest() {
+    if (busy || !conflict || !draft) return;
+    const current = ++epoch; busy = true; reconciliation = null;
+    notice = "Comparando catálogo publicado…"; render();
+    try {
+      const response = await fetch("/api/campaign-catalog", { credentials: "same-origin", cache: "no-store" });
+      const payload = await response.json();
+      if (current !== epoch) return;
+      if (!response.ok || !Number.isSafeInteger(payload.revision) || payload.revision < revision
+        || (payload.catalog === null ? payload.revision !== 0 : contract.validateCatalog(payload.catalog, { allowLegacyDevelopmentAddress: true }).length > 0)) {
+        throw new Error("Não foi possível conferir o catálogo publicado.");
+      }
+      const merged = reconcileCampaignDraft(base, draft, payload.catalog, contract.SCHEMA);
+      if (!merged.catalog) {
+        notice = "Há alterações simultâneas nos mesmos registros: "
+          + (merged.details?.length ? merged.details.map(d => (labels[d.kind] || d.kind) + " " + d.key).join(", ")
+            : merged.conflicts.map(k => labels[k] || k).join(", "))
+          + ". O rascunho foi preservado. Revise os registros ou recarregue descartando o rascunho.";
+        return;
+      }
+      const candidate = prepareCampaignDraft(merged.catalog, payload.catalog);
+      const errors = contract.validateCatalog(candidate);
+      if (errors.length || !candidate.campaigns.length || JSON.stringify(candidate).includes('"":')) {
+        notice = "A combinação contém vínculos inválidos. O rascunho foi preservado. Revise os registros antes de tentar novamente.";
+        return;
+      }
+      reconciliation = { revision: payload.revision, base: payload.catalog, catalog: merged.catalog };
+      notice = "Comparação concluída. Nenhuma publicação foi feita.";
+    } catch (error) {
+      if (current === epoch) notice = error.message || "Falha na comparação. O rascunho foi preservado.";
+    } finally { if (current === epoch) { busy = false; render(); } }
+  }
   async function publishDraft() {
-    if (busy || uncertain || validate().length) return;
+    if (busy || uncertain || conflict || validate().length) return;
     const current=++epoch, candidate=prepareCampaignDraft(draft,base);
     busy=true; confirmPublish=false; notice="Publicando…"; render();
     try {
@@ -354,7 +437,8 @@ function initialize() {
         headers:{"Content-Type":"application/json"},body:JSON.stringify({expectedRevision:revision,catalog:candidate})});
       const payload=await response.json();
       if (current !== epoch) return;
-      if (response.status === 409) { uncertain=true; notice="Conflito de revisão. Preserve o rascunho e recarregue antes de publicar."; return; }
+      if (response.status === 409 && ["revision_conflict", "source_etag_conflict", "readback_etag_conflict"].includes(payload.error)) { conflict=true; reconciliation=null; notice="Conflito de revisão. Compare o catálogo publicado para recuperar o rascunho."; return; }
+      if (response.status === 409 && payload.error === "history_conflict") { notice="A alteração modificaria o histórico publicado. Revise o rascunho antes de publicar."; return; }
       if (!response.ok || payload.revision !== revision+1 || !equal(payload.catalog,candidate)) throw new Error("unconfirmed");
       const read=await fetch("/api/campaign-catalog",{credentials:"same-origin",cache:"no-store"});
       const confirmed=await read.json();
@@ -365,7 +449,7 @@ function initialize() {
     } catch { if (current === epoch) { uncertain=true; notice="Resultado da publicação não confirmado. Recarregue para verificar antes de tentar novamente."; } }
     finally { if (current === epoch) { busy=false; render(); } }
   }
-  reset = () => { ++epoch; revision=0; base=draft=null; selected=-1; kind="campaigns"; busy=uncertain=confirmPublish=false; notice=""; root.replaceChildren(); };
+  reset = () => { ++epoch; revision=0; base=draft=null; selected=-1; kind="campaigns"; busy=uncertain=conflict=confirmPublish=false; reconciliation=null; notice=""; root.replaceChildren(); };
   tab.addEventListener("click", () => { if (!draft && !busy) load(); });
   window.addEventListener("beforeunload", event => { if (dirty()) { event.preventDefault(); event.returnValue=""; } });
 }

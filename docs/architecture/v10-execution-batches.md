@@ -21,3 +21,11 @@ A projeção local aceita uma observação JSON pelo comando `python tools/m2d_o
 O SHA `15f2d31e1afd8d013410724ca8e37a16f8e5a5b1` gerou o deploy `6b37cdc00f12fbee5a31de3e`, pronto em 21 segundos. O gate de fixture confirmou duas campanhas e preços distintos na origem imutável, sem campos privados. A medição é do deploy, não do faturamento. O painel da equipe ainda mostrava 0/300 e zero concorrentes às 16h UTC, com atraso horário.
 
 A auditoria ARC-13 encontrou testes que usavam linhas antigas após mudanças nos controles. O lote seguinte revalida os vínculos de origem, mantém ocorrências sem prova pendentes e cobre a recuperação de rascunho comercial no Chromium local com respostas sintéticas. O gate de comparação de evidência continua consultivo e não dispensa checks. A prévia anterior não comprova o novo SHA.
+
+## Decisões de produto do lote seguinte
+
+O responsável aprovou endereço por empreendimento e inclusão manual explícita de cada unidade. A base inicial da comissão é o valor líquido da venda após desconto. Contratos são documentos imprimíveis com texto aprovado manualmente; assinatura fica para uma etapa futura. A publicação de um novo texto aprovado exige confirmação específica de revisão. O histórico existente permanece preservado.
+
+O lote inclui também recuperação de rascunhos de campanha após conflitos e prova local dos contextos de cena. A validação hospedada continua vinculada ao SHA exato da prévia e não substitui o teste local.
+
+O acesso temporário legado tem escopo genérico de configurador e não autoriza uma campanha específica. A rota contextual exige identidade interna ou vendedor com atribuição válida à campanha. A rota legada mantém seu contrato. Catálogos antigos sem endereço vinculado continuam legíveis para correção explícita, com novas publicações e resolução estritas.

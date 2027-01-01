@@ -9,25 +9,35 @@ function projectPublicCampaigns(catalog, query = "") {
   const needle = String(query).trim().slice(0, 160).toLocaleLowerCase("pt-BR");
   const digits = needle.replace(/\D/g, "");
   const campaigns = [];
+  const rooms = new Map(catalog.rooms.map(row => [row.id, row]));
+  const floors = new Map(catalog.floorPlans.map(row => [row.id, row]));
+  const towers = new Map(catalog.towers.map(row => [row.id, row]));
+  const developments = new Map(catalog.developments.map(row => [row.id, row]));
   for (const campaign of catalog.campaigns) {
-    const bindings = catalog.bindings.filter(binding => binding.campaignId === campaign.id
-      && Array.isArray(catalog.disclosures) && catalog.disclosures.some(policy =>
+    const addressById = new Map(campaign.addresses.map(row => [row.id, row]));
+    const contexts = [];
+    for (const binding of catalog.bindings) {
+      if (binding.campaignId !== campaign.id || !catalog.disclosures?.some(policy =>
         policy.campaignId === campaign.id && policy.collectionId === binding.collectionId
-        && policy.collectionRevision === binding.collectionRevision && policy.enabled === true
-        && policy.approved === true));
-    if (!bindings.length) continue;
-    const addresses = campaign.addresses.filter(address => !needle
-      || [campaign.name, address.street, address.number, address.city, address.region, address.postalCode]
-        .join(" ").toLocaleLowerCase("pt-BR").includes(needle)
-      || (digits.length >= 3 && /^\d[\d .-]*$/.test(needle) && address.postalCode.replace(/\D/g, "").includes(digits)));
-    if (!addresses.length) continue;
-    campaigns.push({
-      id: campaign.id, name: campaign.name,
-      addresses: addresses.map(({ id, street, number, city, region, postalCode }) =>
-        ({ id, street, number, city, region, postalCode })),
-      contexts: bindings.map(({ roomId, unitId, collectionId, collectionRevision }) =>
-        ({ roomId, unitId, collectionId, collectionRevision }))
-    });
+        && policy.collectionRevision === binding.collectionRevision && policy.enabled === true && policy.approved === true)) continue;
+      const room = rooms.get(binding.roomId), floor = floors.get(room?.floorPlanId);
+      const tower = towers.get(floor?.towerId), development = developments.get(tower?.developmentId);
+      const address = addressById.get(development?.addressId);
+      if (!development || !address) continue;
+      const matches = !needle || campaign.name.toLocaleLowerCase("pt-BR").includes(needle)
+        || [address.street, address.number, address.city, address.region, address.postalCode]
+          .join(" ").toLocaleLowerCase("pt-BR").includes(needle)
+        || (digits.length >= 3 && /^\d[\d .-]*$/.test(needle) && address.postalCode.replace(/\D/g, "").includes(digits));
+      if (!matches) continue;
+      const { roomId, unitId, collectionId, collectionRevision } = binding;
+      contexts.push({ roomId, unitId, collectionId, collectionRevision,
+        developmentId: development.id, developmentName: development.name || development.id, addressId: address.id });
+    }
+    if (!contexts.length) continue;
+    const addressIds = new Set(contexts.map(context => context.addressId));
+    const addresses = campaign.addresses.filter(address => addressIds.has(address.id))
+      .map(({ id, street, number, city, region, postalCode }) => ({ id, street, number, city, region, postalCode }));
+    campaigns.push({ id: campaign.id, name: campaign.name, addresses, contexts });
   }
   return { ok: true, campaigns };
 }
@@ -38,10 +48,9 @@ function publicCampaignContext(catalog, selection, at) {
   const projection = projectPublicCampaigns(catalog);
   if (!projection.ok) return projection;
   const campaign = projection.campaigns.find(row => row.id === resolved.campaignId);
-  // A unit may inherit a room binding, whose disclosure still applies.
-  const binding = (resolved.unitId && catalog.bindings.find(row => row.campaignId === resolved.campaignId
-    && row.roomId === resolved.roomId && row.unitId === resolved.unitId))
-    || catalog.bindings.find(row => row.campaignId === resolved.campaignId && row.roomId === resolved.roomId && row.unitId === null);
+  // Unit enrollment is explicit. A plant binding never grants a unit access.
+  const binding = catalog.bindings.find(row => row.campaignId === resolved.campaignId
+    && row.roomId === resolved.roomId && row.unitId === resolved.unitId);
   if (!binding || !campaign?.contexts.some(row => row.roomId === binding.roomId && row.unitId === binding.unitId
     && row.collectionId === resolved.collectionId && row.collectionRevision === resolved.collectionRevision)) {
     return { ok: false, code: "context_not_disclosed" };

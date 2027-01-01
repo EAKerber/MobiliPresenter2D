@@ -152,3 +152,15 @@ test("uncertain write is never retried", async () => {
   assert.equal(result.code, "negotiation_outcome_unknown");
   assert.equal(writes, 1);
 });
+
+test("new contracts require commission on net sale after discount", () => {
+  const financial = commercial.calculateCommercial(capture(), policy(), 500);
+  assert.equal(financial.netCents, 11400);
+  assert.equal(financial.commissionCents, 570);
+  assert.throws(() => commercial.issueContract(draft(), { expectedRevision: 1, actorId: "seller", at,
+    contractId: "legacy", policy: { ...policy(), commission: { basis: "gross-sale", bps: 500 } },
+    discountBps: 500, template: template() }), error("invalid_financial_policy"));
+  // Existing snapshots can still be verified using their original basis.
+  assert.equal(commercial.calculateCommercial(capture(), { ...policy(),
+    commission: { basis: "gross-sale", bps: 500 } }, 500).commissionCents, 600);
+});

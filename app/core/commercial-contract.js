@@ -259,6 +259,7 @@ function issueContract(value, { expectedRevision, actorId, at, contractId, polic
   requireValue(value?.state === "draft" && id(contractId)
     && !value.contracts.some(contract => contract.id === contractId), "contract_not_issuable");
   validateNegotiation(value);
+  requireValue(policy?.commission?.basis === "net-sale", "invalid_financial_policy");
   const financial = calculateCommercial(value.configuration, policy, discountBps);
   const document = renderTemplate(template, value.configuration, value.client, financial);
   const body = { schemaVersion: "CommercialContractSnapshot 1.0", id: contractId, issuedAt: at,

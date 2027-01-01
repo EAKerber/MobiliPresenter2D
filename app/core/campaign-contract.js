@@ -106,7 +106,7 @@
 
   function key(...parts) { return JSON.stringify(parts); }
 
-  function validateCatalog(catalog) {
+  function validateCatalog(catalog, { allowLegacyDevelopmentAddress = false } = {}) {
     const errors = [];
     if (!record(catalog) || catalog.schemaVersion !== SCHEMA) return ["catalog_schema"];
     const lists = ["campaigns", "developments", "towers", "floorPlans", "rooms", "units", "collections", "priceBooks", "bindings"];
@@ -125,8 +125,14 @@
     };
     const identity = row => id(row.id);
     const campaigns = index(catalog.campaigns, row => row.id, "campaign", row => !validateCampaign(row).length);
-    const developments = index(catalog.developments, row => row.id, "development",
-      row => identity(row) && id(row.campaignId) && campaigns.has(row.campaignId));
+    const developments = index(catalog.developments, row => row.id, "development", row => {
+      const campaign = campaigns.get(row.campaignId);
+      // Historical publications may predate explicit address links. This
+      // exception is only for reading their immutable history. Resolution and
+      // new publications always use the strict default.
+      return identity(row) && campaign && ((allowLegacyDevelopmentAddress && row.addressId === undefined)
+        || (id(row.addressId) && campaign.addresses.some(address => address.id === row.addressId)));
+    });
     const towers = index(catalog.towers, row => row.id, "tower",
       row => identity(row) && id(row.developmentId) && developments.has(row.developmentId));
     const floorPlans = index(catalog.floorPlans, row => row.id, "floorPlan",
@@ -207,8 +213,10 @@
     if (!campaign || !room || (selection.unitId != null && (!unit || unit.floorPlanId !== room.floorPlanId))) {
       return { ok: false, code: "invalid_context" };
     }
-    const binding = (unit && catalog.bindings.find(row => row.campaignId === campaign.id && row.roomId === room.id && row.unitId === unit.id))
-      || catalog.bindings.find(row => row.campaignId === campaign.id && row.roomId === room.id && row.unitId === null);
+    // A floor-plan room binding does not enroll every apartment on that plan.
+    // Unit access requires an explicit, independently versioned binding.
+    const binding = catalog.bindings.find(row => row.campaignId === campaign.id && row.roomId === room.id
+      && row.unitId === (unit?.id || null));
     if (!binding) return { ok: false, code: "binding_unavailable" };
     const collection = catalog.collections.find(row => row.id === binding.collectionId && row.revision === binding.collectionRevision);
     const book = catalog.priceBooks.find(row => row.campaignId === campaign.id && row.collectionId === collection.id

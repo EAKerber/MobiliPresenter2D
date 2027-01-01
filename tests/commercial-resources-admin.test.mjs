@@ -34,7 +34,8 @@ assert.equal(data.revision,0);assert.equal(data.resources,null);assert.equal(dat
 const resources={clients:[{id:"client-1",revision:1,name:"Cliente",active:true,campaignIds:["campaign-1"]}],sellers:[],policies:[],
   templates:[{id:"template-1",revision:1,campaignId:"campaign-1",status:"approved",approval:null,
     sections:[{id:"section-1",title:"Termos",clauses:[{id:"clause-1",text:"Olá {{clientName}}",when:null}]}]}]};
-response=await handler(req("PUT",{expectedRevision:0,resources}));assert.equal(response.status,200);
+assert.equal((await handler(req("PUT",{expectedRevision:0,resources}))).status,422);
+response=await handler(req("PUT",{expectedRevision:0,resources,reviewedTemplates:[{id:"template-1",revision:1}]}));assert.equal(response.status,200);
 data=await response.json();assert.equal(data.resources.templates[0].approval.actorId,"admin-1");
 assert.equal((await handler(req("PUT",{expectedRevision:0,resources}))).status,409);
 const tampered=structuredClone(data.resources);tampered.clients[0].name="Alterado";

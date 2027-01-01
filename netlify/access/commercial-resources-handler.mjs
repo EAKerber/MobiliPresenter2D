@@ -35,12 +35,18 @@ return async function handler(request, context) {
     const resources=structuredClone(input.resources);
     const at=new Date().toISOString();
     const previous=current.value?.resources || {clients:[],sellers:[],policies:[],templates:[]};
+    const reviewed=input.reviewedTemplates;
+    if (reviewed!==undefined && (!Array.isArray(reviewed) || reviewed.some(r=>!r || typeof r.id!=="string" || !Number.isSafeInteger(r.revision))))
+      return jsonResponse({error:"template_review_required"},422);
+    const reviewKeys=new Set((reviewed || []).map(r=>JSON.stringify([r.id,r.revision])));
     for (const kind of ["clients","sellers","policies","templates"]) {
       if (!Array.isArray(resources[kind])) return jsonResponse({error:"invalid_resources"},422);
       for (const row of resources[kind]) {
         if (!row || typeof row!=="object") return jsonResponse({error:"invalid_resources"},422);
         const exists=previous[kind].some(old=>old.id===row.id && old.revision===row.revision);
         if (!exists && row.status==="approved") {
+          if (kind==="templates" && !reviewKeys.has(JSON.stringify([row.id,row.revision])))
+            return jsonResponse({error:"template_review_required"},422);
           if (row.approval!==null) return jsonResponse({error:"approval_actor_mismatch"},422);
           row.approval={actorId:user.id,at};
         }

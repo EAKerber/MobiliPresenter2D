@@ -11,13 +11,13 @@
     "designSystemMain": "5c8e494bbde4a313e32b4165d58082ced8138f8a"
   },
   "buildBudget": {
-    "observedAt": "2027-01-01T15:07:56.506Z",
+    "observedAt": "2027-01-01T16:21:36.000Z",
     "source": "https://app.netlify.com/teams/eakerber/builds/insights",
-    "displayedUsed": 0,
+    "displayedUsed": 1,
     "displayedAllowance": 300,
     "previousPeriodUsed": 444,
     "billingPeriodVerified": true,
-    "measurementLatency": "painel atualizado de hora em hora",
+    "measurementLatency": "painel atualizado por hora; consumo pode estar defasado",
     "recentBuildsSeconds": [
       15,
       20,
@@ -29,7 +29,8 @@
       20,
       18
     ],
-    "action": "Estimar antes de cada lote; reservar 15 min para imprevistos. Sem builds opcionais. Reconsultar após o lote."
+    "action": "Estimar antes de cada lote; reservar 15 min para imprevistos. Sem builds opcionais. Reconsultar após o lote.",
+    "concurrent": 0
   },
   "scopeHistory": "v0.9 and amendments remain in Design System; prior reconciliation does not establish v1 implementation.",
   "items": [
@@ -1177,5 +1178,10 @@
       "method": "tools/ci/build-workflow-inventory.mjs",
       "note": "Inventário estático, não mede custo nem prova redundância."
     }
+  },
+  "productDecisions": {
+    "address": "Endereço por empreendimento; inclusão manual explícita de unidades.",
+    "commission": "Valor líquido da venda após desconto.",
+    "contract": "Documento imprimível com texto aprovado manualmente; assinatura futura."
   }
 }

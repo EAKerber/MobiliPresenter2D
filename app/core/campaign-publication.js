@@ -33,14 +33,18 @@ function preservesHistory(previous, candidate) {
   return true;
 }
 
+// Older catalogs remain readable for explicit repair, without inferring an
+// address or permitting their use as a new publication.
+const validHistoricalCatalog = catalog => !campaign.validateCatalog(catalog, { allowLegacyDevelopmentAddress: true }).length;
+
 function validEnvelope(value) {
   if (!value || value.schemaVersion !== SCHEMA || !Number.isSafeInteger(value.revision) || value.revision < 1
     || !Array.isArray(value.history) || value.history.length !== value.revision - 1
-    || campaign.validateCatalog(value.catalog).length) return false;
+    || !validHistoricalCatalog(value.catalog)) return false;
   let previous = null;
   for (let i = 0; i < value.history.length; i++) {
     const row = value.history[i];
-    if (!row || row.revision !== i + 1 || campaign.validateCatalog(row.catalog).length
+    if (!row || row.revision !== i + 1 || !validHistoricalCatalog(row.catalog)
       || (previous && !preservesHistory(previous, row.catalog))) return false;
     previous = row.catalog;
   }

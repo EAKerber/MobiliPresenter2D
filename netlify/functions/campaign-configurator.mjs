@@ -1,9 +1,8 @@
+import { canUseCampaignConfigurator } from "../access/campaign-configurator-policy.mjs";
 import { getUser } from "@netlify/identity";
 import { privateStore } from "../access/commercial-stores.mjs";
-import { canUseConfigurator, canUseInternalPages, hasCapability, identityRoles } from "../access/identity-policy.mjs";
-import { cookieValue, jsonResponse } from "../access/http.mjs";
-import { findActiveSession } from "../access/postgres-store.mjs";
-import { ACCESS_COOKIE_NAME } from "../access/tokens.mjs";
+import { hasCapability, identityRoles } from "../access/identity-policy.mjs";
+import { jsonResponse } from "../access/http.mjs";
 import assignments from "../../app/core/commercial-assignments.js";
 import publication from "../../app/core/campaign-publication.js";
 import publicCampaign from "../../app/core/campaign-public.js";
@@ -32,20 +31,15 @@ export default async (request, context) => {
   }
   try {
     const user = await getUser();
-    let temporarySession = null;
-    if (!canUseInternalPages(user)) {
-      const token = cookieValue(request, ACCESS_COOKIE_NAME);
-      if (token) temporarySession = await findActiveSession(token);
-    }
-    let authorized = canUseConfigurator({ user, temporarySession });
+    // Legacy temporary grants have only the generic "config" scope. They
+    // cannot authorize a campaign or collection without a scoped grant.
     let canNegotiate = identityRoles(user).has("admin");
     if (identityRoles(user).has("seller") && !canNegotiate) {
       const grants = await assignments.readAssignments(privateStore(context, "commercial-assignments-v1"));
       canNegotiate = grants.kind === "valid" && hasCapability({ user, capability: "commercial.negotiation.write",
         resource: { campaignId: selection.campaignId, ownerSellerId: user.id }, sellerAssignments: grants.assignments });
-      authorized ||= canNegotiate;
     }
-    if (!authorized) return jsonResponse({ error: user ? "forbidden" : "unauthorized" }, user ? 403 : 401);
+    if (!canUseCampaignConfigurator({ user, canNegotiate })) return jsonResponse({ error: user ? "forbidden" : "unauthorized" }, user ? 403 : 401);
     const [campaign, settings] = await Promise.all([
       publication.readCampaignPublication(privateStore(context, "campaign-catalog-v1")),
       published.readRawPublished(privateStore(context, "configurator-settings"))

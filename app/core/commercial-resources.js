@@ -160,6 +160,7 @@ async function saveCommercialResources({ store, expectedRevision, resources, act
       changedIds.add(row.id);
       const campaigns = kind === "clients" || kind === "sellers" ? row.campaignIds : [row.campaignId];
       if (campaigns.some(campaignId => !campaignIds.includes(campaignId))) return fail("unknown_campaign");
+      if (kind === "policies" && row.commission.basis !== "net-sale") return fail("commission_basis_not_allowed");
       if (row.status === "approved" && (row.approval.actorId !== actorId || row.approval.at !== at)) return fail("approval_actor_mismatch");
       added.push({ kind, id: row.id, revision: row.revision });
     }
@@ -204,6 +205,7 @@ function resolvePolicy(resources, { resource, negotiation }) {
     && item.collectionId === c.collectionId && item.collectionRevision === c.collectionRevision);
   if (rows.length !== 1) return null;
   const row = rows[0], costs = [];
+  if (row.commission.basis !== "net-sale") return null;
   for (const module of config.modules) {
     if (!Object.hasOwn(row.cost.moduleCents, module.id)) return null;
     costs.push(row.cost.moduleCents[module.id]);

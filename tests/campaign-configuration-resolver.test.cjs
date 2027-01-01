@@ -20,7 +20,7 @@ function fixture() {
     campaigns: [{ id: "camp", revision: 1, name: "Teste", timeZone: "America/Sao_Paulo",
       addresses: [{ id: "a", street: "Rua", number: "1", city: "São Paulo", region: "SP", postalCode: "01001000" }],
       originalPeriod: { start: "2027-01-01", end: "2027-01-31" }, changes: [] }],
-    developments: [{ id: "d", campaignId: "camp" }], towers: [{ id: "t", developmentId: "d" }],
+    developments: [{ id: "d", campaignId: "camp", addressId: "a" }], towers: [{ id: "t", developmentId: "d" }],
     floorPlans: [{ id: "f", towerId: "t" }], rooms: [{ id: "r", floorPlanId: "f" }], units: [],
     collections: [{ id: "kitchen", revision: 1, sceneId: "kitchen-scene", sceneVersion: 1, modules }],
     priceBooks: [{ campaignId: "camp", collectionId: "kitchen", collectionRevision: 1, revision: 1,
@@ -45,6 +45,17 @@ test("server resolves published V5 and campaign prices, capturing source revisio
   input.state.pricing = { fake: 1 };
   const again = resolver.resolveConfiguration(input);
   assert.equal(again.estimate.totalCents, snapshot.totalCents);
+});
+
+test("server requires explicit enrollment for each unit, even on a bound floor plan", () => {
+  const input = fixture();
+  input.campaignCatalog.units.push({ id: "u", floorPlanId: "f" });
+  input.selection.unitId = "u";
+  assert.equal(resolver.resolveConfiguration(input).code, "binding_unavailable");
+  input.campaignCatalog.bindings.push({ ...input.campaignCatalog.bindings[0], unitId: "u" });
+  assert.equal(resolver.resolveConfiguration(input).ok, true);
+  input.campaignCatalog.developments[0].addressId = "other";
+  assert.equal(resolver.resolveConfiguration(input).code, "invalid_catalog");
 });
 
 test("server rejects unknown scenes, unpublished modules, invalid options and invalid publication", () => {

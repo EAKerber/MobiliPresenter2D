@@ -39,7 +39,7 @@ export function prepareCampaigns() {
       timeZone: "America/Sao_Paulo", addresses: [{ id: "address-" + index, street: "Rua Sintética " + (index + 1),
         number: "1", city: "Cidade de teste", region: "SP", postalCode: "00000000" }],
       originalPeriod: { start: "2000-01-01", end: "2099-12-31" }, changes: [] })),
-    developments: ids.map((campaignId, i) => ({ id: "development-" + i, campaignId })),
+    developments: ids.map((campaignId, i) => ({ id: "development-" + i, campaignId, addressId: "address-" + i })),
     towers: ids.map((_, i) => ({ id: "tower-" + i, developmentId: "development-" + i })),
     floorPlans: ids.map((_, i) => ({ id: "floor-" + i, towerId: "tower-" + i })),
     rooms: ids.map((_, i) => ({ id: "room-" + i, floorPlanId: "floor-" + i })), units: [],
