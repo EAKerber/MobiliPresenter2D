@@ -164,7 +164,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "b184878c2506da4dc017651f4d2ec78bd760b9ad"
+          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
         },
         "commandToken": "access-manager-session.test.mjs"
       },
@@ -187,7 +187,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "b184878c2506da4dc017651f4d2ec78bd760b9ad"
+          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
         },
         "commandToken": "access-manager-session.test.mjs"
       },
@@ -1650,7 +1650,7 @@
         },
         {
           "path": "tests/ci/access-surface-boundaries.test.mjs",
-          "blobSha": "c117f0f34381996bb6afd434d1c440392c73e3b9"
+          "blobSha": "899ee481e192d327515e80dd239ee5d5570cc99f"
         },
         {
           "path": "tests/ui-theme-browser.cjs",
@@ -1676,7 +1676,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "b184878c2506da4dc017651f4d2ec78bd760b9ad"
+          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
         },
         {
           "path": ".github/workflows/development-viewer-nav005-semantic.yml",
@@ -1758,13 +1758,13 @@
           "assertions": [
             {
               "path": "tests/ci/access-surface-boundaries.test.mjs",
-              "blobSha": "c117f0f34381996bb6afd434d1c440392c73e3b9",
+              "blobSha": "899ee481e192d327515e80dd239ee5d5570cc99f",
               "anchor": "auth callbacks cannot reopen a suspended menu"
             }
           ],
           "workflow": {
             "path": ".github/workflows/development-access-dto-boundary.yml",
-            "blobSha": "b184878c2506da4dc017651f4d2ec78bd760b9ad"
+            "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
           },
           "canonicalDenominator": false
         },
@@ -2399,7 +2399,7 @@
         },
         {
           "path": "netlify/functions/access-grants.mjs",
-          "blobSha": "f6de94c5820fe1f4ad40ff8d9ebf682e46d2c6ac"
+          "blobSha": "309e8712958caa8fed64fc3fb1279be7d1309d21"
         },
         {
           "path": "netlify/functions/access-redeem.mjs",
@@ -2474,7 +2474,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "b184878c2506da4dc017651f4d2ec78bd760b9ad"
+          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
         },
         {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
@@ -2559,7 +2559,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "8001378600ddb55938e225517987c7a18e4af3bb"
+          "blobSha": "a2aaa2973453891a732d732a558bc413ea68f8e2"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -2903,7 +2903,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "b184878c2506da4dc017651f4d2ec78bd760b9ad"
+          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
@@ -2973,7 +2973,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "b184878c2506da4dc017651f4d2ec78bd760b9ad"
+          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
@@ -5898,6 +5898,23 @@
         "tools/arc13/scan-js-sinks.mjs": "8001378600ddb55938e225517987c7a18e4af3bb"
       },
       "validation": "Existing CMP-001 and MD-002 exact-source checks and test-impact job; historical receipts retained."
+    },
+    {
+      "scope": "Reconcile current pins to exact Git tree bytes, including mixed line endings.",
+      "previousPins": {
+        "tests/ci/access-surface-boundaries.test.mjs": "c117f0f34381996bb6afd434d1c440392c73e3b9",
+        ".github/workflows/development-access-dto-boundary.yml": "b184878c2506da4dc017651f4d2ec78bd760b9ad",
+        "netlify/functions/access-grants.mjs": "f6de94c5820fe1f4ad40ff8d9ebf682e46d2c6ac",
+        "tools/arc13/scan-js-sinks.mjs": "8001378600ddb55938e225517987c7a18e4af3bb"
+      },
+      "currentPins": {
+        "tests/ci/access-surface-boundaries.test.mjs": "899ee481e192d327515e80dd239ee5d5570cc99f",
+        ".github/workflows/development-access-dto-boundary.yml": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95",
+        "netlify/functions/access-grants.mjs": "309e8712958caa8fed64fc3fb1279be7d1309d21",
+        "tools/arc13/scan-js-sinks.mjs": "a2aaa2973453891a732d732a558bc413ea68f8e2"
+      },
+      "sourceCommit": "50ef2261517e594449af5de2a4e7eccdad13f78b",
+      "validation": "Git tree object identities; historical receipts preserved."
     }
   ],
   "v10Revision": {
