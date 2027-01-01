@@ -109,7 +109,7 @@
         <section class="admin-tab-panel" role="tabpanel" data-admin-panel="campaigns" hidden><div data-campaign-editor></div></section>
         <section class="admin-tab-panel" role="tabpanel" data-admin-panel="commercial-resources" hidden><div data-commercial-resources></div></section>
         <p class="admin-draft-status" role="status" aria-live="polite" data-admin-draft-status hidden></p>
-        <div class="editor-actions"><p id="saveMessage" class="message" role="status" aria-live="polite" aria-atomic="true"></p><div class="editor-actions__buttons"><button id="persistHandlesButton" class="button button--secondary" type="button" hidden data-admin-publication-copy="actions.persistHandles">Persistir Puxadores no v3</button><button id="saveButton" class="button button--primary" type="button" data-admin-publication-copy="actions.publishConfiguration">Publicar configuração</button></div></div>
+        <div class="editor-actions"><p id="saveMessage" class="message" role="status" aria-live="polite" aria-atomic="true"></p><div class="editor-actions__buttons"><button id="reloadPublishedButton" class="button button--secondary" type="button">Recarregar publicação</button><button id="persistHandlesButton" class="button button--secondary" type="button" hidden data-admin-publication-copy="actions.persistHandles">Persistir Puxadores no v3</button><button id="saveButton" class="button button--primary" type="button" data-admin-publication-copy="actions.publishConfiguration">Publicar configuração</button></div></div>
       </section>
       <noscript><style>#loginForm, #passwordActionForm { display: none !important; }</style><p>Ative o JavaScript para acessar o painel administrativo.</p></noscript>
     </main>
@@ -131,7 +131,7 @@
     <script src="core/legacy-stage-repair.js?v=cp-ux-05a0-v1"></script>
     <script src="core/runtime-contracts.js?v=runtime-contracts-v2"></script>
     <script type="module" src="/core/private-navigation.bundle.js?v=private-menu-session-v4"></script>
-    <script type="module" src="admin/admin.bundle.js?v=admin-rule-removal-focus-v1"></script>
+    <script type="module" src="admin/admin.bundle.js?v=admin-rule-removal-focus-v1&amp;reload-published=1"></script>
     <script type="module" src="admin/admin-tabs-keyboard.js?v=admin-primary-tabs-keyboard-v1"></script>
   </body>
 </html>

@@ -14,7 +14,7 @@ export function markAdminDraftBaseline(model, getModel) {
   refreshDraftStatus();
 }
 
-function hasDraft() {
+export function hasAdminDraft() {
   const model = readModel();
   return Boolean(model && baseline !== null && (
     JSON.stringify(model) !== baseline ||
@@ -25,7 +25,7 @@ function hasDraft() {
 function refreshDraftStatus() {
   const status = document.querySelector("[data-admin-draft-status]");
   if (!status) return;
-  const dirty = hasDraft();
+  const dirty = hasAdminDraft();
   status.hidden = !dirty;
   if (dirty) status.textContent = window.CASA_UI_COPY.admin.shell.adminNavigation.unsaved;
 }
@@ -173,7 +173,7 @@ function initializeNavigation() {
 
   for (const type of ["input", "change", "click"]) document.querySelector("#editorPanel")?.addEventListener(type, () => queueMicrotask(refreshDraftStatus));
   window.addEventListener("beforeunload", event => {
-    if (!hasDraft()) return;
+    if (!hasAdminDraft()) return;
     event.preventDefault();
     event.returnValue = "";
   });

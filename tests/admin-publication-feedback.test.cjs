@@ -123,6 +123,7 @@ test("invalid publication candidates use public copy and never write", async () 
   }, { get: (target, key) => target[key] || String(key) });
   const original = { schemaVersion: "v3" };
   const ctx = {
+    byId: () => ({ addEventListener: () => {} }),
     persistHandlesButton: { addEventListener: (_, fn) => { handles = fn; } },
     saveButton: { addEventListener: (_, fn) => { save = fn; } },
     editorPublicationState: null, publishedSource: original, model: {},
@@ -160,6 +161,7 @@ test("handle repair failures use bounded UI copy and never write", async () => {
     const original = { schemaVersion: "v3" };
     const copy = new Proxy({}, { get: (_, key) => String(key) });
     const ctx = {
+      byId: () => ({ addEventListener: () => {} }),
       persistHandlesButton: { addEventListener: (_, fn) => { handles = fn; } },
       saveButton: { addEventListener: () => {} },
       editorPublicationState: null, publishedSource: original, model: {},

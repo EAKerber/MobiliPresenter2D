@@ -254,14 +254,14 @@
     "app/access/manage.html": "27c315a7781f899ab9a6423cb9f93ceeed8d95de",
     "app/access/manage.js": "4779012071b08e7b6909fa75c84a5e7324ccdc3e",
     "app/access/static-copy.js": "44a79ef8d74ce81e94b02613125823f92ac38c12",
-    "app/admin.html": "1b25b6c9280180a7c61959a5a93ce34bedfb7d0f",
+    "app/admin.html": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c",
     "app/admin/admin-tabs-keyboard.js": "e67cea810a5054d106482903714a382fcee9d1ac",
     "app/admin/admin.css": "2d74707a8d87e0b29f3b4af8239bc7287820c179",
-    "app/admin/admin.js": "6d77abad05f6f0ecf248026b45e6dc581ef6d3c5",
+    "app/admin/admin.js": "8b2e4b796a15a90515c1dc35afa6688381da4578",
     "app/app.js": "50362541dd99a7ab828488c4c91afd265af8a57e",
     "app/commercial/commercial.css": "50f393054c9cb0559ba9c6f30dd1cf77335a23a1",
-    "app/commercial/commercial.mjs": "6a7e492332487485450cfcc704ab8248ec1f30c2",
-    "app/commercial/index.html": "a2a5f498a82a45c72a74000a4b198e3e85231345",
+    "app/commercial/commercial.mjs": "91f7f176b478ea23ed3c9a5c7709054f4262259b",
+    "app/commercial/index.html": "5d54919e1ff56718696fefc7c5f045301131baa0",
     "app/config/campaign-workspace.js": "51df46c6952f17d4bccb820e5febe200e4a4633c",
     "app/config/index.html": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8",
     "app/config/static-copy.js": "4828bf8c9b0ae068ad9c5e98093872ab937f3bb2",
@@ -339,7 +339,7 @@
     "scripts/compile-primary-pages.mjs": "1f9444a009840880231377e073d47a1895b28a39",
     "tests/access-buyer-grant-lifecycle.test.mjs": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7",
     "tests/admin-hierarchy-browser.cjs": "cb315ef82057367d5e12659d87f8620f069ad81c",
-    "tests/admin-publication-feedback.test.cjs": "5027a10d54dcd8a902e9971f28faacde74395492",
+    "tests/admin-publication-feedback.test.cjs": "6dd8ca372216b0df0752157520b7a1871e32b2c4",
     "tests/admin-published-configuration-read.test.mjs": "863c33cc4ffaa90b1c0af5d8aac21929e93b356d",
     "tests/admin-v5-save-browser.cjs": "ba9333ca15b189d68819afa8f322c71d072de68d",
     "tests/arc13-public-copy-authority.test.mjs": "195a6c46b4dd8cb5ce7035a7f42d5cf081f383ad",
@@ -362,6 +362,6 @@
     "app/commercial/client-directory.mjs": "ba570d11d958adeef587b2b56fa14cf0fe29deac",
     "app/admin/campaign-admin.mjs": "32528efae6c8e64b32a692a37908b56c0b4a92fa",
     "app/core/campaign-public.js": "dbfb5077a064c89ed3ee334f19816a403ff4b7a4",
-    "app/commercial/commercial-client.mjs": "afd5f2abedae4213011a99ad070833a24ce857c1"
+    "app/commercial/commercial-client.mjs": "e711d980b5ccf6438bc0d0192695b6b062ccb701"
   }
 }

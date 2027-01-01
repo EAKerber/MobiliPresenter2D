@@ -2,14 +2,28 @@
   "schema": "M2DARC13SourceRevalidation/1",
   "baselineCommit": "9e046a7644a1dacdee844f402ef6d03167496b1d",
   "policy": "Exact source, sink, expression, owner, route consumers and unchanged source line/column only. Absent entries are superseded and remain unreviewed in the current inventory.",
+  "positionMoves": {
+    "c9e2f1afa8cd3521": [
+      94,
+      307,
+      112,
+      419
+    ],
+    "5b1a1a6eac86ec46": [
+      94,
+      469,
+      112,
+      581
+    ]
+  },
   "sourcePins": {
-    "app/admin/admin.js": "d46cc9bdea3264a338af61891a9ce88fe97161b59d53aed6b7a0ffd7c6eef3bf",
+    "app/admin/admin.js": "293fd0c445d847f87e0dc0db2b73a50776b6c7dba2b8763ea6bdcd1d6d836895",
     "app/app.js": "83f05aa7d9a7551bd7ebffdc64e0184076063524a3b2c0fd713c866ed3619368",
     "app/about/index.html": "7db7ee5739789eb572d0c9caec7cfe229d7689ad56ed75dc3a3ae2fce1ae71b8",
     "app/how-it-works/index.html": "fd4a15ea7b721b5b864d059e158d7e7e6cdcf8726b402aa0a5753ec17ee7f4ac",
     "app/index.html": "7f518177debc1a38208f6822a23adebf87ef1ca5a6811db088573ee793224642",
     "app/viewer/index.html": "14337bb75a539f487df235c22c14b55d1f9dbd9709edd37b9ede29d5c9271c31",
-    "app/admin.html": "c9bbdd1fa2315476aa35f3e91b8e0bea9e72e8b7a154fb825bb51051c203d577",
+    "app/admin.html": "d978af3539707891b07c6bb2e4ed495d3f6045d2fdf6cd7bf8085cb4d106dd4d",
     "app/core/private-navigation.js": "73e113d6cf1391963016be7417d9fd90034219cb88a83618c51c475f51ec4676",
     "app/core/ui-theme.js": "cbea016ef42e11edf0fd923407bda988d07c18f1470e5296044007eb91032185",
     "app/core/browser-compat.js": "0eab41427aea9684c52d8ea2b3c1f5e4019a527a7ab37f444ccf61372fed1926",
@@ -780,12 +794,12 @@
         "aac98eead13ecd81": "ebfc28d0128c8ed3",
         "be1285de2959d64d": "e861a9ac04bc23ea",
         "83c019e66790e387": "f284436e8921b670",
-        "6e57ac75b4c9ca64": "a060e82d9f4989ec",
-        "c0a408ce449ab088": "fbd05f7b5e843a3c",
-        "b4d4037670b57426": "d78606b5a93c166c",
-        "84f17b225fd46b9f": "134cbcd4a591954b",
-        "b48377280695ef5d": "3222e4c41ec82ec2",
-        "a5db74717124776d": "e9b4033f78fc2333",
+        "6e57ac75b4c9ca64": "3a87ea17c1f876b4",
+        "c0a408ce449ab088": "8a26a1b22e8f8003",
+        "b4d4037670b57426": "3a37b3924162e420",
+        "84f17b225fd46b9f": "5c1a53acbfc6892a",
+        "b48377280695ef5d": "424a9fd7e25e1472",
+        "a5db74717124776d": "38f7bae81008fa62",
         "d49834399afb3aa2": null,
         "f290be0c31e40331": null,
         "f431fd90c75c398f": null,
@@ -881,8 +895,8 @@
         "4bf6bfcb33cfd610": "af7bcd85a2074cff",
         "5602dbae2d1fe4b5": "9a7431453497177d",
         "759b1915c1e991fb": "d893b92f70dcb339",
-        "3b186e6d3afc87f5": "300289c6e00bf0b5",
-        "b2a6ae8bd115da1c": "6662f5eff8b25ad3"
+        "3b186e6d3afc87f5": "232a785e1000d4ae",
+        "b2a6ae8bd115da1c": "9d6fe7667b83a2bf"
       }
     },
     "docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-reviewed-overlay-2026-11-30.json": {
@@ -923,7 +937,7 @@
     "docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json": {
       "baselineBlob": "476b99156216041eaf1218d15cdd0f1ee0b863bd",
       "items": {
-        "2cd6b021513ec50d": "ce59405cb20a5e50"
+        "2cd6b021513ec50d": "aae282945a264b64"
       }
     },
     "docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json": {
@@ -1045,15 +1059,15 @@
         "ea3897ccde9d69d2": "fa5b3419a96d72d5",
         "19d6a232ead1df24": "db6ef36aba404c91",
         "35f0c4b0a3e0819a": "b7e85399a8322a02",
-        "c9e2f1afa8cd3521": "cce6f0666cb0fdfb",
-        "5b1a1a6eac86ec46": "58169ac076a67d26",
+        "c9e2f1afa8cd3521": "0cd7074853e1c053",
+        "5b1a1a6eac86ec46": "21fe84dc9b74894f",
         "9dc8f556201c4fcc": "c52ad51c0be93e35",
         "5dae9a371fc6e87b": "b812dc556d6d630f",
         "28b87f253371b3c8": "af2970dfa01f2d01",
-        "049759aea1d48bc0": "4ec28d6da0f05ba7",
-        "00a30eab7ef3ce46": "7bcc63b746d35ade",
-        "d05ff5c175d5a30b": "11c1f337d9b242b2",
-        "74ecabd81e4b9187": "b35559f333f72bd4",
+        "049759aea1d48bc0": "c881c7402a397072",
+        "00a30eab7ef3ce46": "0538df9e2d52342f",
+        "d05ff5c175d5a30b": "a2b2308e6872c359",
+        "74ecabd81e4b9187": "68591d00656220f3",
         "946cdaee2a2cdeac": "946cdaee2a2cdeac",
         "74408301be7ae582": "74408301be7ae582",
         "9d663e3db8de55c1": "c1cb55ca5fa2f6a8",
