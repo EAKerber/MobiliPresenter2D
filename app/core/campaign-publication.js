@@ -88,6 +88,7 @@ async function publishCampaignCatalog({ store, expectedRevision, catalog }) {
   if (current.kind === "invalid") return fail("stored_publication_invalid", 409);
   if ((current.kind === "missing" ? 0 : current.value.revision) !== expectedRevision) return fail("revision_conflict", 409);
   if (current.kind === "valid" && !preservesHistory(current.value.catalog, catalog)) return fail("history_conflict", 409);
+  if (current.kind === "missing" && catalog.campaigns.some(campaign => campaign.revision !== 1)) return fail("history_conflict", 409);
   const revision = expectedRevision + 1;
   if (!Number.isSafeInteger(revision)) return fail("revision_overflow", 409);
   const history = current.kind === "valid"

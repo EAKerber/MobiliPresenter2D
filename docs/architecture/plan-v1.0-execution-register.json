@@ -196,7 +196,7 @@
         "app/core/state.js",
         "app/data/scene-data.js"
       ],
-      "limitations": "Defaults e troca de contexto têm cobertura local. A alteração de estado que lança erro invalida o cache em finally, com teste de regressão. Capacidades comerciais e publicação da segunda cena continuam condicionadas aos gates próprios."
+      "limitations": "O contexto valida e mantém uma cópia imutável dos dados de domínio. Alterações posteriores do chamador não invalidam o estado e o cache já criados. Capacidades comerciais e publicação da segunda cena seguem seus gates."
     },
     {
       "id": "SCN-04",
@@ -281,7 +281,7 @@
         "app/core/state.js",
         "app/data/scene-data.js"
       ],
-      "limitations": "Troca de contexto e invalidação de cache após mutação interrompida têm teste local. A segunda cena permanece condicionada aos gates próprios."
+      "limitations": "Snapshots locais isolam os dados de cena, catálogo, máscaras, preços e capacidades. O chamador pode criar nova revisão sem alterar a anterior. A segunda cena permanece condicionada aos gates próprios."
     },
     {
       "id": "CAM-01",
@@ -409,7 +409,7 @@
         "app/core/campaign-public.js",
         "tests/campaign-disclosure-review.test.mjs"
       ],
-      "limitations": "Publicação e conflito locais testados. Revisão explícita de endereço e preços públicos e término por vigência cobertos localmente. Leitura e persistência hospedadas permanecem pendentes."
+      "limitations": "A publicação inicial exige revisão 1 por campanha em teste local. Histórico e conflito continuam validados; leitura e persistência hospedadas permanecem pendentes."
     },
     {
       "id": "CAM-09",

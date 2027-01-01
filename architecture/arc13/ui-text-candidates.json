@@ -102,11 +102,11 @@
     "javascriptFilesScanned": 86,
     "inlineJavaScriptBlocksScanned": 5,
     "javascriptSinkSites": 616,
-    "javascriptTextSourceRecords": 431,
+    "javascriptTextSourceRecords": 433,
     "javascriptTextSourceRecordsActive": 303,
     "javascriptTextSourceRecordsPassedButUnused": 0,
     "javascriptTextSourceRecordsUnconsumed": 0,
-    "javascriptTextSourceRecordsNeedsFlowReview": 49,
+    "javascriptTextSourceRecordsNeedsFlowReview": 51,
     "javascriptTextSourceRecordsDiagnostic": 78,
     "javascriptTextSourceRecordsWithSinkLinks": 160,
     "javascriptTextSourceSinkLinks": 161,
@@ -135,7 +135,7 @@
       "config-default-section-label": 8,
       "config-default-stage-label": 4,
       "detail-heading": 2,
-      "error-message-source": 133,
+      "error-message-source": 135,
       "fixed-configurator-copy": 122,
       "fixed-viewer-copy": 19,
       "pricebook-disclaimer": 1,
@@ -45056,7 +45056,69 @@
     },
     {
       "source": "app/core/scene-context.js",
-      "line": 10,
+      "line": 11,
+      "column": 27,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"Scene context requires plain domain data\"",
+      "value": "Scene context requires plain domain data",
+      "literalSegments": [
+        "Scene context requires plain domain data"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"Scene context requires plain domain data\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [],
+      "sourceRouteOwnership": "unresolved",
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "7f4342ae1e881702"
+    },
+    {
+      "source": "app/core/scene-context.js",
+      "line": 13,
+      "column": 50,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"Cyclic scene context\"",
+      "value": "Cyclic scene context",
+      "literalSegments": [
+        "Cyclic scene context"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"Cyclic scene context\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [],
+      "sourceRouteOwnership": "unresolved",
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "97248db59a757c9e"
+    },
+    {
+      "source": "app/core/scene-context.js",
+      "line": 36,
       "column": 80,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -45082,12 +45144,12 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66",
-      "id": "addcbe38322a3fc6"
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "51d68cbd6047bae6"
     },
     {
       "source": "app/core/scene-context.js",
-      "line": 13,
+      "line": 39,
       "column": 82,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -45113,12 +45175,12 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66",
-      "id": "6d6fc91531364234"
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "f66141bf4e1ca56b"
     },
     {
       "source": "app/core/scene-context.js",
-      "line": 15,
+      "line": 41,
       "column": 38,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -45144,12 +45206,12 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66",
-      "id": "4dda4c430f94f980"
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "ff82679c8e2e13ef"
     },
     {
       "source": "app/core/scene-context.js",
-      "line": 19,
+      "line": 45,
       "column": 86,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -45175,12 +45237,12 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66",
-      "id": "4686432ad6c52e62"
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "bab4587f66b2f01c"
     },
     {
       "source": "app/core/scene-context.js",
-      "line": 22,
+      "line": 48,
       "column": 58,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -45206,12 +45268,12 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66",
-      "id": "3ef60136d0300a56"
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "7372368b428026ae"
     },
     {
       "source": "app/core/scene-context.js",
-      "line": 25,
+      "line": 51,
       "column": 57,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -45237,12 +45299,12 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66",
-      "id": "0a0d9777fbe04b1d"
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "023c88e2121090b9"
     },
     {
       "source": "app/core/scene-context.js",
-      "line": 29,
+      "line": 55,
       "column": 82,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -45268,12 +45330,12 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66",
-      "id": "64d0d57e7c58f784"
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "529d911528fada66"
     },
     {
       "source": "app/core/scene-context.js",
-      "line": 31,
+      "line": 57,
       "column": 47,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -45299,12 +45361,12 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66",
-      "id": "5fd6fc93084e3d00"
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "ddf30fe1f53a5902"
     },
     {
       "source": "app/core/scene-context.js",
-      "line": 38,
+      "line": 64,
       "column": 29,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -45330,12 +45392,12 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66",
-      "id": "dc3e6281aef09522"
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "7ce0ea6a5e737740"
     },
     {
       "source": "app/core/scene-context.js",
-      "line": 44,
+      "line": 70,
       "column": 29,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -45361,12 +45423,12 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66",
-      "id": "05803d815ef410c6"
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "51fc1f1c27020a57"
     },
     {
       "source": "app/core/scene-context.js",
-      "line": 47,
+      "line": 73,
       "column": 65,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -45392,12 +45454,12 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66",
-      "id": "6595edfd01b2d396"
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "5578a7e8eb6eb579"
     },
     {
       "source": "app/core/scene-context.js",
-      "line": 48,
+      "line": 74,
       "column": 82,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -45423,12 +45485,12 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66",
-      "id": "cdd7b9ea3259689d"
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "640c42ff85c47b40"
     },
     {
       "source": "app/core/scene-context.js",
-      "line": 56,
+      "line": 82,
       "column": 53,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -45454,8 +45516,8 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66",
-      "id": "5dbf151a7cd2c03c"
+      "sourceSha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b",
+      "id": "566703a98c7a0755"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -59950,7 +60012,7 @@
     },
     {
       "path": "app/core/campaign-publication.js",
-      "sha256": "c0b1f6e03438d76dbe897d64a9c7c09d481bdfd498de350980c8d3733f314c5d"
+      "sha256": "b95c86b8b88e9054a2dd6f6020678766577aff540cc888e12baa201f82da4d76"
     },
     {
       "path": "app/core/campaign-scene-bindings.js",
@@ -60066,7 +60128,7 @@
     },
     {
       "path": "app/core/scene-context.js",
-      "sha256": "55959b4c19d23e10171cebf9a7850867404604dace88d55f447bbb2001b41a66"
+      "sha256": "15000e3677751a9cb985d5f431f28d379d1b52ee42d651b63b1ef7da7984717b"
     },
     {
       "path": "app/core/scene-geometry.js",
