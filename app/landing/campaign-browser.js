@@ -38,8 +38,14 @@
     room.replaceChildren();
     option(room, "", copy.room);
     const row = records.find(item => item.id === campaign.value);
-    (row?.contexts || []).forEach((context, index) => option(room, String(index),
-      (context.developmentName || context.developmentId) + " · " + context.roomId + (context.unitId ? " · " + context.unitId : "")));
+    (row?.contexts || []).forEach((context, index) => option(room, String(index), [
+      context.developmentName || context.developmentId,
+      context.towerId && copy.tower + " " + context.towerId,
+      context.floorPlanId && copy.floor + " " + context.floorPlanId,
+      context.roomId,
+      context.unitId && copy.unit + " " + context.unitId,
+      context.collectionId && copy.collection + " " + context.collectionId + " (" + context.collectionRevision + ")"
+    ].filter(Boolean).join(" · ")));
     room.disabled = !row?.contexts.length; links();
   }
   async function load() {

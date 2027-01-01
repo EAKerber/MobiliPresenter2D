@@ -31,7 +31,8 @@ function projectPublicCampaigns(catalog, query = "") {
       if (!matches) continue;
       const { roomId, unitId, collectionId, collectionRevision } = binding;
       contexts.push({ roomId, unitId, collectionId, collectionRevision,
-        developmentId: development.id, developmentName: development.name || development.id, addressId: address.id });
+        developmentId: development.id, developmentName: development.name || development.id, addressId: address.id,
+        towerId: tower.id, floorPlanId: floor.id });
     }
     if (!contexts.length) continue;
     const addressIds = new Set(contexts.map(context => context.addressId));

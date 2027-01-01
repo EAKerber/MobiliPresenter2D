@@ -39,13 +39,12 @@
       "scope": "Congelar refs e registrar linha histórica 0.9, emendas, aplicabilidade, lacunas e fontes sem alterar seus critérios",
       "dependencies": "Nenhuma",
       "owner": "product/design-system",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
-        "docs/architecture/plan-v1.0-execution-register.json",
-        "docs/architecture/admin-v10-navigation.md",
-        "docs/architecture/scene-v10-capabilities.md"
+        "docs/architecture/v10-migration-assessment.md",
+        "docs/architecture/plan-v1.0-execution-register.json"
       ],
-      "limitations": "Refs observadas e histórico preservado; falta registrar integração e validação hospedada."
+      "limitations": "Refs de base e histórico 0.9 preservados; integração #1700 registrada separadamente."
     },
     {
       "id": "GOV-02",
@@ -63,50 +62,45 @@
       "scope": "Registrar escopo aprovado e procedimento de emenda com ID, motivo, impacto, testes e decisão",
       "dependencies": "GOV-02",
       "owner": "product/design-system",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
-        "docs/architecture/v10-migration-assessment.md"
+        "docs/architecture/v10-migration-assessment.md",
+        "docs/architecture/v10-execution-batches.md"
       ],
-      "limitations": "Escopo técnico e procedimento de emenda registrados; decisões de produto e fontes pendentes continuam separadas."
+      "limitations": "Procedimento de emenda e decisões de produto registrados em v10-migration-assessment e v10-execution-batches."
     },
     {
       "id": "GOV-04",
       "scope": "Manter registro leve dos IDs 1.0 com evidências, estágio e bloqueios. Contar conclusões e parciais separadamente",
       "dependencies": "GOV-03",
       "owner": "product/design-system",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
-        "docs/architecture/plan-v1.0-execution-register.json",
-        "docs/architecture/admin-v10-navigation.md",
-        "docs/architecture/scene-v10-capabilities.md"
+        "docs/architecture/plan-v1.0-execution-register.json"
       ],
-      "limitations": "Atualizar evidência e estados após cada integração e homologação."
+      "limitations": "Os 79 IDs têm estado, evidência e limitações separados. O registro deve ser atualizado a cada lote."
     },
     {
       "id": "GOV-05",
       "scope": "Implementar por lotes pequenos, em development como buffer, com testes apropriados e descrição de limitações",
       "dependencies": "Contínuo",
       "owner": "product/design-system",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
-        "docs/architecture/plan-v1.0-execution-register.json",
-        "docs/architecture/admin-v10-navigation.md",
-        "docs/architecture/scene-v10-capabilities.md"
+        "docs/architecture/v10-execution-batches.md"
       ],
-      "limitations": "Lote local validado; integração em development e revisão especial pendentes."
+      "limitations": "PR #1700 integrada em development após revisão de diff, 31 workflows e prévia sintética."
     },
     {
       "id": "GOV-06",
       "scope": "Desenvolver e revisar em paralelo quando arquivos, dados e contratos permitirem. Integrar com um responsável por alteração conflitante",
       "dependencies": "Contínuo",
       "owner": "product/design-system",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
-        "docs/architecture/plan-v1.0-execution-register.json",
-        "docs/architecture/admin-v10-navigation.md",
-        "docs/architecture/scene-v10-capabilities.md"
+        "docs/architecture/v10-execution-batches.md"
       ],
-      "limitations": "Recortes independentes revisados localmente; revisar integração conjunta."
+      "limitations": "Frentes de campanha, comercial, acesso, cena e gates foram revisadas em paralelo e integradas pelo responsável do lote."
     },
     {
       "id": "GOV-07",
@@ -155,7 +149,7 @@
         "tests/scene-context.test.mjs",
         "app/viewer/scene-adapters.test.mjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "SCN-02",
@@ -169,7 +163,7 @@
         "tests/scene-context.test.mjs",
         "app/viewer/scene-adapters.test.mjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "SCN-03",
@@ -183,49 +177,44 @@
         "tests/scene-context.test.mjs",
         "app/viewer/scene-adapters.test.mjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "SCN-04",
       "scope": "Renderizar a segunda cena localmente com as interações declaradas disponíveis. Documentar funções indisponíveis",
       "dependencies": "SCN-02, SCN-03",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
-        "app/core/scene-context.js",
-        "app/data/laundry-study.js",
-        "tests/scene-context.test.mjs",
-        "app/viewer/scene-adapters.test.mjs"
+        "docs/architecture/scene-v10-capabilities.md",
+        "tests/ci/scene-lab-browser.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Laboratório local de cozinha e lavanderia com seleção e camadas. A lavanderia não foi publicada."
     },
     {
       "id": "SCN-05",
       "scope": "Tratar valores e capacidades ausentes como indisponíveis, sem inventar preço, dados ou sucesso",
       "dependencies": "SCN-02, SCN-03",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
-        "app/core/scene-context.js",
-        "app/data/laundry-study.js",
         "tests/scene-context.test.mjs",
-        "app/viewer/scene-adapters.test.mjs"
+        "docs/architecture/scene-v10-capabilities.md"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Estudo declara preço e acabamentos indisponíveis; testes cobrem ausência sem valores artificiais."
     },
     {
       "id": "SCN-06",
       "scope": "Testar regressão da primeira cena e alternância de contexto, inclusive seleções, máscaras e referências",
       "dependencies": "SCN-03, SCN-04",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
-        "app/core/scene-context.js",
-        "app/data/laundry-study.js",
         "tests/scene-context.test.mjs",
-        "app/viewer/scene-adapters.test.mjs"
+        "app/viewer/scene-adapters.test.mjs",
+        "tests/ci/scene-lab-browser.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Testes de contexto e navegador local cobrem troca, camadas e retorno à cozinha em desktop e móvel."
     },
     {
       "id": "SCN-07",
@@ -267,7 +256,7 @@
         "tests/scene-context.test.mjs",
         "app/viewer/scene-adapters.test.mjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "CAM-01",
@@ -282,7 +271,7 @@
         "tests/campaign-contract.test.cjs",
         "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "CAM-02",
@@ -297,7 +286,7 @@
         "tests/campaign-contract.test.cjs",
         "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "CAM-03",
@@ -312,7 +301,7 @@
         "tests/campaign-contract.test.cjs",
         "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "CAM-04",
@@ -327,7 +316,7 @@
         "tests/campaign-contract.test.cjs",
         "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "CAM-05",
@@ -342,7 +331,7 @@
         "tests/campaign-contract.test.cjs",
         "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "CAM-06",
@@ -357,7 +346,7 @@
         "tests/campaign-contract.test.cjs",
         "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "CAM-07",
@@ -394,15 +383,12 @@
       "scope": "Definir endereçamento de múltiplos empreendimentos e inscrição automática de unidades antes da funcionalidade depender dessas escolhas",
       "dependencies": "CAM-03",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
-        "app/core/campaign-contract.js",
-        "app/core/campaign-publication.js",
-        "app/core/campaign-configuration-resolver.js",
-        "tests/campaign-contract.test.cjs",
-        "tests/campaign-configuration-resolver.test.cjs"
+        "docs/architecture/v10-execution-batches.md",
+        "tests/campaign-contract.test.cjs"
       ],
-      "limitations": "Escolha de endereçamento de múltiplos empreendimentos e inscrição automática exige decisão."
+      "limitations": "Decisão explícita do responsável em 01/01/2027: endereço por empreendimento e inclusão manual por unidade."
     },
     {
       "id": "CAM-10",
@@ -417,22 +403,19 @@
         "tests/campaign-contract.test.cjs",
         "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "ADM-01",
       "scope": "Mapear todos os comandos atuais e seus novos destinos, com rastreabilidade dos cinco editores",
       "dependencies": "GOV-08",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
-        "app/admin/admin-navigation.mjs",
-        "app/admin/campaign-admin.mjs",
-        "app/admin/commercial-assignments-admin.mjs",
-        "app/admin/commercial-resources-admin.mjs",
-        "tests/admin-navigation-browser.cjs"
+        "docs/architecture/admin-v10-navigation.md",
+        "app/admin/admin-navigation.mjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Os cinco editores e suas ações estão mapeados aos destinos preservados na navegação."
     },
     {
       "id": "ADM-02",
@@ -447,7 +430,7 @@
         "app/admin/commercial-resources-admin.mjs",
         "tests/admin-navigation-browser.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "ADM-03",
@@ -462,7 +445,7 @@
         "app/admin/commercial-resources-admin.mjs",
         "tests/admin-navigation-browser.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "ADM-04",
@@ -507,7 +490,7 @@
         "app/admin/commercial-resources-admin.mjs",
         "tests/admin-navigation-browser.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "ADM-07",
@@ -537,7 +520,7 @@
         "app/admin/commercial-resources-admin.mjs",
         "tests/admin-navigation-browser.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "ACE-01",
@@ -551,21 +534,19 @@
         "app/tools/test-access-policy.mjs",
         "tests/commercial-service.test.mjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "ACE-02",
       "scope": "Definir papéis iniciais de administração e vendedor, evitando assumir que staff já equivale a vendedor",
       "dependencies": "ACE-01",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "netlify/access/identity-policy.mjs",
-        "app/core/commercial-assignments.js",
-        "app/tools/test-access-policy.mjs",
-        "tests/commercial-service.test.mjs"
+        "app/tools/test-access-policy.mjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Papéis de admin, staff e vendedor separados no contrato; vendedor depende de atribuição válida por campanha."
     },
     {
       "id": "ACE-03",
@@ -579,7 +560,7 @@
         "app/tools/test-access-policy.mjs",
         "tests/commercial-service.test.mjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "ACE-04",
@@ -593,7 +574,7 @@
         "app/tools/test-access-policy.mjs",
         "tests/commercial-service.test.mjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "ACE-05",
@@ -614,15 +595,13 @@
       "scope": "Adicionar seleção pública explícita de campanha e busca contextual por nome, endereço e CEP, exibindo campanha e endereço",
       "dependencies": "CAM-01, ADM-05",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
-        "app/core/campaign-public.js",
-        "app/core/public-campaign-context.js",
         "app/landing/campaign-browser.js",
-        "app/viewer/public-data.js",
-        "tests/public-campaign-context.test.mjs"
+        "app/core/campaign-public.js",
+        "tests/ci/v10-commercial-browser.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Seleção explícita e busca contextual verificadas com duas campanhas sintéticas na prévia #1700."
     },
     {
       "id": "PUB-02",
@@ -637,7 +616,7 @@
         "app/viewer/public-data.js",
         "tests/public-campaign-context.test.mjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "PUB-03",
@@ -652,7 +631,7 @@
         "app/viewer/public-data.js",
         "tests/public-campaign-context.test.mjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "PUB-04",
@@ -667,7 +646,7 @@
         "app/viewer/public-data.js",
         "tests/public-campaign-context.test.mjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "PUB-05",
@@ -682,7 +661,7 @@
         "app/viewer/public-data.js",
         "tests/public-campaign-context.test.mjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "PUB-06",
@@ -713,7 +692,7 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "COM-02",
@@ -729,7 +708,7 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "COM-03",
@@ -745,7 +724,7 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "COM-04",
@@ -777,7 +756,7 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "COM-06",
@@ -809,7 +788,7 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs"
       ],
-      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
     },
     {
       "id": "COM-08",
@@ -1183,5 +1162,23 @@
     "address": "Endereço por empreendimento; inclusão manual explícita de unidades.",
     "commission": "Valor líquido da venda após desconto.",
     "contract": "Documento imprimível com texto aprovado manualmente; assinatura futura."
+  },
+  "integratedBatches": [
+    {
+      "pr": 1700,
+      "source": "0ff132c1247a95278f0c0a634c2a9b6893f52f21",
+      "development": "53bbc45d62d9a8aaa6c5341cb35c23a5af896e2e",
+      "workflowsPassed": 31,
+      "deployId": "6b37d37a5a7d7d8d823709ff",
+      "deploySeconds": 20,
+      "hosted": "Duas campanhas sintéticas e navegação pública até Viewer; autenticação e concorrência hospedadas pendentes."
+    }
+  ],
+  "progress": {
+    "completed": 12,
+    "partial": 67,
+    "not_started": 0,
+    "blocked": 0,
+    "not_applicable": 0
   }
 }
