@@ -175,6 +175,17 @@ const server = http.createServer((req, res) => {
       await editor.getByText("Publicação confirmada.").waitFor();
       assert.equal(campaignWrites,writesBefore+1);
       assert.equal(campaignState.catalog.campaigns[0].revision,1);
+      // Link a development to the draft campaign and its explicit address.
+      await editor.getByRole("combobox",{name:"Tipo de registro"}).selectOption("developments");
+      await editor.getByRole("button",{name:"Adicionar registro"}).click();
+      const development=editor.getByRole("group",{name:"Empreendimentos",exact:true});
+      await development.getByLabel("Identificador",{exact:true}).fill("dev-1");
+      await development.getByLabel("ID da campanha").selectOption("camp-1");
+      assert.equal(await development.getByLabel("ID do endereço na campanha").locator("option").count(),2);
+      await development.getByLabel("ID do endereço na campanha").selectOption("addr-1");
+      await development.getByLabel("Nome",{exact:true}).fill("Empreendimento teste");
+      await development.getByRole("button",{name:"Remover registro"}).click();
+      await editor.getByRole("combobox",{name:"Tipo de registro"}).selectOption("campaigns");
       await editor.getByRole("combobox",{name:"Registro",exact:true}).selectOption("0");
       await campaign.getByLabel("Nome",{exact:true}).fill("Nome alterado");
       conflict=true;

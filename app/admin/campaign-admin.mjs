@@ -68,6 +68,30 @@ const errorLabels = {
   campaign_changes:"Confira o histórico de vigência.", campaign_change:"Confira data, motivo e período da alteração.",
   campaign_change_kind:"A classificação deve corresponder à extensão ou redução do período."
 };
+// Reference choices come from the draft, so newly added records can be linked
+// before publication. The server still validates every reference.
+export function campaignReferenceOptions(catalog, field, owner = {}) {
+  const lists = { campaignId: "campaigns", developmentId: "developments", towerId: "towers",
+    floorPlanId: "floorPlans", roomId: "rooms", unitId: "units", collectionId: "collections" };
+  let rows;
+  if (field === "addressId") {
+    rows = catalog?.campaigns?.find(row => row.id === owner.campaignId)?.addresses || [];
+  } else if (Object.prototype.hasOwnProperty.call(lists, field)) {
+    rows = catalog?.[lists[field]] || [];
+    if (field === "unitId" && owner.roomId) {
+      const room = catalog?.rooms?.find(row => row.id === owner.roomId);
+      if (room) rows = rows.filter(row => row.floorPlanId === room.floorPlanId);
+    }
+  } else return null;
+  const unique = new Map();
+  for (const row of rows) {
+    if (!row || typeof row.id !== "string" || !row.id || unique.has(row.id)) continue;
+    const name = row.name || (field === "addressId" ? [row.street, row.number, row.city].filter(Boolean).join(", ") : "");
+    unique.set(row.id, name ? name + " (" + row.id + ")" : row.id);
+  }
+  return [...unique].map(([id, label]) => ({ id, label }));
+}
+
 function blank(schema) {
   switch (schema.type) {
     case "constant": return schema.value;
@@ -254,7 +278,21 @@ function initialize() {
       return;
     }
     let input;
-    if (schema.type === "choice") {
+    const references = ["text","nullableText"].includes(schema.type)
+      ? campaignReferenceOptions(draft, label, draft?.[kind]?.[selected]) : null;
+    if (references !== null) {
+      input = element("select");
+      const placeholder = element("option", schema.type === "nullableText" ? "Sem unidade específica" : "Selecione uma referência");
+      placeholder.value = ""; input.append(placeholder);
+      for (const ref of references) {
+        const option = element("option", ref.label); option.value = ref.id; input.append(option);
+      }
+      if (value && !references.some(ref => ref.id === value)) {
+        const missing = element("option", value + " (referência indisponível)");
+        missing.value = value; input.append(missing);
+      }
+      input.value = value ?? "";
+    } else if (schema.type === "choice") {
       input = element("select");
       for (const v of schema.values) { const opt = element("option", choiceLabels[v] || v); opt.value=v; input.append(opt); }
       input.value = value ?? "";
@@ -274,6 +312,7 @@ function initialize() {
       if (["nullableDate","nullableText"].includes(schema.type) && next === "") next = null;
       update(next); changed();
     });
+    if (references !== null) input.addEventListener("change", () => render());
   }
   function selectedPublishedCampaign() {
     return kind === "campaigns" && selected >= 0 && Boolean(base?.campaigns.some(x => x.id === draft?.campaigns[selected]?.id));

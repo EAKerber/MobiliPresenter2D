@@ -458,9 +458,10 @@
         "app/admin/campaign-admin.mjs",
         "app/admin/commercial-assignments-admin.mjs",
         "app/admin/commercial-resources-admin.mjs",
-        "tests/admin-navigation-browser.cjs"
+        "tests/admin-navigation-browser.cjs",
+        "tests/campaign-admin-references.test.mjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Seleção local de referências respeita campanha e planta, preservando valores legados indisponíveis para reparo. Publicação e homologação autenticada permanecem pendentes."
     },
     {
       "id": "ADM-04",
