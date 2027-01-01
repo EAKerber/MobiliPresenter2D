@@ -1132,15 +1132,16 @@
       "scope": "Manter matriz de incidência por mudança e fallback conservador, com seletor advisory até qualquer evolução validada",
       "dependencies": "GAT-02, GOV-07",
       "owner": "product/design-system",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
         "tests/ci/workflow-inventory.test.mjs",
-        "tools/ci/test-impact-bundles.json"
+        "tools/ci/test-impact-bundles.json",
+        ".github/workflows/development-test-impact-plan.yml"
       ],
-      "limitations": "O mapa agora encaminha fontes e testes da cena ao gate existente, com teste de incidência e fallback conservador. Confirmar resultados do CI do lote."
+      "limitations": "Matriz consultiva com incidência de cena e fallback conservador para caminhos desconhecidos ou infraestrutura. O seletor não cancela verificações existentes. CI no SHA e727d8da, run 53209392546."
     },
     {
       "id": "GAT-05",
@@ -1178,14 +1179,16 @@
       "scope": "Validar alterações do próprio CI e de sua seleção com caminhos positivos, negativos e não classificados",
       "dependencies": "GAT-04",
       "owner": "product/design-system",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
-        "tests/ci/workflow-inventory.test.mjs"
+        "tests/ci/workflow-inventory.test.mjs",
+        "tools/ci/test-impact-bundles.json",
+        ".github/workflows/development-test-impact-plan.yml"
       ],
-      "limitations": "Testes locais cobrem caminhos conhecidos, desconhecidos e infraestrutura; confirmação do novo workflow no CI continua separada."
+      "limitations": "Testes positivos, negativos, de caminhos desconhecidos e de alterações da infraestrutura verificam a seleção conservadora. O workflow executa os testes em PRs de development; CI no SHA e727d8da, run 53209392546."
     },
     {
       "id": "GAT-08",
@@ -1379,11 +1382,18 @@
       "development": "410faef3a57058295fab81bb1ca4219c410f1a98",
       "workflowsPassed": 15,
       "hosted": "Sem nova prévia. Um workflow ignorado; testes locais e CI no SHA exato."
+    },
+    {
+      "pr": 1725,
+      "source": "5f873af0a2d9b3199b5775ad64582fc8db8f9b13",
+      "development": "8abcc08d8c6cc84c11036322aa6495bc8e76f9f7",
+      "workflowsPassed": 18,
+      "hosted": "Preview 6b382a75283bbd96883061d3 criado apesar do pedido de skip. Sem validação autenticada."
     }
   ],
   "progress": {
-    "completed": 28,
-    "partial": 51,
+    "completed": 30,
+    "partial": 49,
     "not_started": 0,
     "blocked": 0,
     "not_applicable": 0

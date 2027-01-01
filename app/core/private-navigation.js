@@ -116,10 +116,15 @@ if (header) {
         privateGroup.append(makeLink("/admin.html", copy("navigation.privateMenu.administration", "Administração")));
         privateGroup.append(makeLink("/access/manage.html", copy("navigation.privateMenu.manageAccesses", "Gerenciar acessos")));
         privateGroup.append(makeLink("/commercial/", copy("navigation.privateMenu.commercial", "Negociações")));
-      } else if (roles.has("staff")) {
+      } else if (roles.has("staff") && !roles.has("seller")) {
         privateGroup.append(makeLink("/config/", copy("navigation.privateMenu.configurator", "Configurador")));
         privateGroup.append(makeLink("/access/manage.html", copy("navigation.privateMenu.manageAccesses", "Gerenciar acessos")));
       } else if (roles.has("seller")) {
+        // Staff access does not replace a separately authorized seller grant.
+        if (roles.has("staff")) {
+          privateGroup.append(makeLink("/config/", copy("navigation.privateMenu.configurator", "Configurador")));
+          privateGroup.append(makeLink("/access/manage.html", copy("navigation.privateMenu.manageAccesses", "Gerenciar acessos")));
+        }
         const note = document.createElement("p");
         note.className = "private-menu__note";
         note.textContent = copy("navigation.commercialAccess.loading", "Verificando acesso comercial…"); privateGroup.append(note);
