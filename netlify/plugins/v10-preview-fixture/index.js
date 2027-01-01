@@ -1,7 +1,9 @@
 // This plugin can access deploy-scoped stores only. It never seeds identities.
 export async function onPostBuild({ constants }) {
-  const fixture = await import("../../../scripts/ci/v10-preview-fixture.mjs");
+
   const env = { ...process.env, SITE_ID: constants.SITE_ID || process.env.SITE_ID || process.env.NETLIFY_SITE_ID };
+  const future = await import("../../../scripts/ci/v10-access-campaign-preview-fixture.mjs");
+  const fixture = future.isCandidate(env) ? future : await import("../../../scripts/ci/v10-preview-fixture.mjs");
   if (!fixture.isCandidate(env)) return;
   fixture.validateEnvironment(env);
   if (constants.IS_LOCAL || !constants.PUBLISH_DIR) throw new Error("V10_FIXTURE_REQUIRES_HOSTED_PUBLISH_DIR");

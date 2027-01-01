@@ -51,13 +51,16 @@
       component.renderHotspots(scene, products, hotspots);
       const list = el("fieldset"); list.append(el("legend", "Módulos disponíveis")); host.append(list);
       const controls = new Map();
+      const serviceControls = new Map();
+      const serviceIds = new Set(buyer.services.map(service => service.id));
       const status = el("p"); status.setAttribute("role", "status");
       let negotiateButton = null, validSelection = true;
       function sync() {
         const effective = window.CasaModulesConfiguration.resolveEventState(scene, state, buyer.events, buyer.dependencies);
         const active = id => Object.hasOwn(effective.visibilityByEntity, id)
           ? effective.visibilityByEntity[id] : effective.globalSelections.serviceIds.includes(id);
-        validSelection = scene.entities.every(entity => !active(entity.id) || (
+        validSelection = effective.globalSelections.serviceIds.every(id => serviceIds.has(id)) &&
+          scene.entities.every(entity => !active(entity.id) || (
           (entity.kind !== "module" || allowed.has(entity.id))
           && (entity.kind !== "lighting" || buyer.lightingAvailable)
           && window.CasaModulesConfiguration.requirementsForEntity(scene, entity.id, buyer.dependencies).every(active)));
@@ -69,7 +72,8 @@
           layer.classList.toggle("is-hidden", !visible); layer.setAttribute("aria-hidden", String(!visible));
         });
         component.updateHotspots(hotspots, resolved, state.selectedEntityId);
-        controls.forEach((input, id) => { input.checked = Boolean(state.visibilityByEntity[id]); });
+        controls.forEach((input, id) => { input.checked = active(id); });
+        serviceControls.forEach((input, id) => { input.checked = active(id); });
         if (!validSelection) status.textContent = "A seleção exige itens indisponíveis nesta campanha. Revise os módulos.";
       }
       let dirty = false;
@@ -108,7 +112,10 @@
         if (checked) applyRequired(id); else removeDependents(id);
         core.setEntityVisibility(state, id, checked); state.selectedEntityId = id;
         markDirty();
-        sync(); status.textContent = checked ? "Módulo incluído na simulação." : "Módulo removido da simulação.";
+        sync();
+        if (validSelection) status.textContent = state.visibilityByEntity[id] !== controls.get(id)?.checked
+          ? "Seleção ajustada pelas regras da configuração."
+          : checked ? "Módulo incluído na simulação." : "Módulo removido da simulação.";
       }
       products.forEach(product => {
         const label = el("label"), input = el("input"); input.type = "checkbox";
@@ -125,7 +132,16 @@
       for (const service of buyer.services) {
         const label = el("label"), input = el("input"); input.type = "checkbox";
         input.checked = state.globalSelections.serviceIds.includes(service.id);
-        input.addEventListener("change", () => { core.setGlobalService(state, service.id, input.checked); markDirty(); });
+        input.addEventListener("change", () => {
+          const requested = input.checked;
+          core.setGlobalService(state, service.id, requested);
+          markDirty();
+          sync();
+          if (validSelection) status.textContent = input.checked !== requested
+            ? "Seleção ajustada pelas regras da configuração."
+            : requested ? "Serviço incluído na simulação." : "Serviço removido da simulação.";
+        });
+        serviceControls.set(service.id, input);
         label.append(input, document.createTextNode(service.title)); serviceList.append(label);
       }
       if (buyer.services.length) host.append(serviceList);

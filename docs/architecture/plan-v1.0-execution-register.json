@@ -716,7 +716,7 @@
         "scripts/ci/v10-access-campaign-preview-attest.mjs",
         "tests/ci/v10-access-campaign-preview-fixture.test.mjs"
       ],
-      "limitations": "Chromium local verificou seletor real, aviso de saída e troca de contexto com dados sintéticos. Fixture hospedada preparada, desabilitada até fixar o número exato da PR; homologação hospedada permanece pendente."
+      "limitations": "Chromium local verificou seletor real, aviso de saída e troca de contexto com dados sintéticos. Fixture hospedada vinculada à PR #1722; homologação depende da atestação no preview exato."
     },
     {
       "id": "PUB-06",
