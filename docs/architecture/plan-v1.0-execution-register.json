@@ -732,9 +732,11 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs",
         "tests/commercial-unsaved.test.mjs",
-        "tests/commercial-unsaved.browser.test.mjs"
+        "tests/commercial-unsaved.browser.test.mjs",
+        "tests/commercial-client-recovery.test.mjs",
+        "tests/commercial-client-recovery.browser.test.mjs"
       ],
-      "limitations": "Criacao idempotente e recuperacao local verificadas. A emissao bloqueia alteracoes nao salvas ate gravar a revisao. Prova hospedada permanece pendente."
+      "limitations": "Recuperacao explicita da edicao do cliente verificada localmente quando a base permanece igual. Outros conflitos exigem revisao. Prova hospedada permanece pendente."
     },
     {
       "id": "COM-03",
@@ -1165,9 +1167,10 @@
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
         "docs/architecture/inventories/v10-effective-rules-2027-01-01.json",
-        "tests/ci/workflow-inventory.test.mjs"
+        "tests/ci/workflow-inventory.test.mjs",
+        "docs/architecture/ci/v10-live-gate-snapshot-20270101.json"
       ],
-      "limitations": "Snapshot de 01/01 registra regras das refs consultadas antes das integrações recentes; não comprova a proteção atual ou de outras refs."
+      "limitations": "Amostra ao vivo de 01/01 registra protecao classica, regras e checks dos SHAs observados. O Design System nao possui development. A cobertura semantica e a verificacao no momento de cada promocao permanecem necessarias."
     },
     {
       "id": "GAT-11",
@@ -1182,9 +1185,10 @@
         "docs/architecture/inventories/v10-effective-rules-2027-01-01.json",
         "tests/ci/workflow-inventory.test.mjs",
         "tools/m2d_ops/promotion_review.py",
-        "tools/m2d_ops/tests/test_promotion_review.py"
+        "tools/m2d_ops/tests/test_promotion_review.py",
+        "docs/architecture/ci/v10-live-gate-snapshot-20270101.json"
       ],
-      "limitations": "Comparador local distingue regras desconhecidas, checks ausentes e emissor/SHA divergentes. A matriz completa de cobertura semântica e checks ao vivo permanece pendente."
+      "limitations": "Amostra ao vivo de 01/01 registra protecao classica, regras e checks dos SHAs observados. O Design System nao possui development. A cobertura semantica e a verificacao no momento de cada promocao permanecem necessarias."
     },
     {
       "id": "GAT-12",
