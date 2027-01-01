@@ -1,0 +1,31 @@
+# Lotes da execução 1.0
+
+## Lote inicial
+
+Base observada em `development` `9e046a7644a1dacdee844f402ef6d03167496b1d` e em `main` `3f79d4ffa7a85231f865fdaf3c0dc3678d82af7f`. A PR #1700 reúne os contratos de campanha e comerciais, contexto da cena local, navegação do Admin e consumidores públicos. A integração em development depende da revisão do SHA final e dos checks aplicáveis.
+
+Os primeiros checks identificaram divergências de catálogo de textos, de proveniência e de seleção de um gate hospedado de fixture restrita. As correções foram agrupadas. O SHA `73431a7407921589db85bb135a85c5629eaadab1` produziu o deploy de prévia `6b37c8f39e8340a0d96d1ceb`, com `deploy_time` de 15 segundos. O valor é duração do deploy, não uma medição individual de minutos faturados. O painel da equipe tem atualização horária.
+
+Nesse SHA, o navegador público exibiu o seletor de campanha sem registros publicados. A navegação local em Chromium passou com zoom de 100%, 200% e 400% e fonte padrão ampliada. O Admin passou no navegador local. A revisão dos checks ainda apontou divergências na proveniência do inventário; a correção é necessária antes da integração. A sessão autenticada e a persistência hospedada seguem pendentes.
+
+## Método
+
+Agrupar correções relacionadas antes de novo push. Reusar testes locais e preservar o gate hospedado restrito aos alvos autorizados. Verificar consumo, margem e builds concorrentes antes do próximo lote. Registrar SHA, duração, resultado e limitações após cada publicação. Não gerar evidências volumosas sem consumidor.
+
+Na consulta seguinte em 01/01/2027, o painel ainda mostrava 0/300 minutos e zero builds concorrentes. A atualização é horária. O próximo lote reúne a reconciliação ARC-13, a revalidação comercial na emissão, a projeção local de orçamento e uma fixture sintética restrita à prévia #1700. A fixture usa apenas stores do deploy e não cria identidades. O gate lê a prévia imutável e confere projeções públicas, preços distintos e ausência de campos privados.
+
+A projeção local aceita uma observação JSON pelo comando `python tools/m2d_ops/build_budget.py <arquivo.json>`. O operador informa ciclo, horário da medição, consumo da equipe, minutos ainda não contabilizados e durações dos builds em andamento e planejados. A ferramenta pede revisão para dados antigos, virada de ciclo ou excesso com reserva. Ela não substitui o painel oficial.
+
+## Revisão da prévia
+
+O SHA `15f2d31e1afd8d013410724ca8e37a16f8e5a5b1` gerou o deploy `6b37cdc00f12fbee5a31de3e`, pronto em 21 segundos. O gate de fixture confirmou duas campanhas e preços distintos na origem imutável, sem campos privados. A medição é do deploy, não do faturamento. O painel da equipe ainda mostrava 0/300 e zero concorrentes às 16h UTC, com atraso horário.
+
+A auditoria ARC-13 encontrou testes que usavam linhas antigas após mudanças nos controles. O lote seguinte revalida os vínculos de origem, mantém ocorrências sem prova pendentes e cobre a recuperação de rascunho comercial no Chromium local com respostas sintéticas. O gate de comparação de evidência continua consultivo e não dispensa checks. A prévia anterior não comprova o novo SHA.
+
+## Decisões de produto do lote seguinte
+
+O responsável aprovou endereço por empreendimento e inclusão manual explícita de cada unidade. A base inicial da comissão é o valor líquido da venda após desconto. Contratos são documentos imprimíveis com texto aprovado manualmente; assinatura fica para uma etapa futura. A publicação de um novo texto aprovado exige confirmação específica de revisão. O histórico existente permanece preservado.
+
+O lote inclui também recuperação de rascunhos de campanha após conflitos e prova local dos contextos de cena. A validação hospedada continua vinculada ao SHA exato da prévia e não substitui o teste local.
+
+O acesso temporário legado tem escopo genérico de configurador e não autoriza uma campanha específica. A rota contextual exige identidade interna ou vendedor com atribuição válida à campanha. A rota legada mantém seu contrato. Catálogos antigos sem endereço vinculado continuam legíveis para correção explícita, com novas publicações e resolução estritas.

@@ -583,8 +583,8 @@ test("missing prepared structure masks leave the previous scene intact", () => {
   const scene = {
     baseAsset: "new-base.png", canvas: { width: 100, height: 80 },
     entities: [
-      { id: "module-01", zIndex: 1, maskAsset: "first.png" },
-      { id: "module-02", zIndex: 2, maskAsset: "second.png" }
+      { id: "module-01", zIndex: 1, maskAsset: "first.png", structureMasks: { shadow: "assets/kitchen/masks/structure-01-shadow.png", highlight: "assets/kitchen/masks/structure-01-highlight.png" } },
+      { id: "module-02", zIndex: 2, maskAsset: "second.png", structureMasks: { shadow: "assets/kitchen/masks/structure-02-shadow.png", highlight: "assets/kitchen/masks/structure-02-highlight.png" } }
     ]
   };
   const base = { src: "previous.png", width: 10, height: 10 };

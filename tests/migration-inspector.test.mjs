@@ -75,5 +75,6 @@ test("real product smoke: route discovery and focus evidence, not homologation",
   assert.equal(config.unresolved.some(x=>x.path?.startsWith("config/core/")),false);
   assert.ok(config.generated.includes("core/private-navigation.bundle.js"),"generated bundle is declared by npm build, not a missing source");
   assert.equal(result.summary.missingReferences,0,"build artifacts are classified independently of missing source references");
-  assert.equal(result.summary.declaredGeneratedAssets,3,"three output bundles are declared by the root build");
+  assert.equal(result.summary.declaredGeneratedAssets,4,"four output bundles are declared by the root build");
+  assert.equal(result.routes.find(r=>r.id==="commercial")?.status,"FOUND");
 });

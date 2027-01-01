@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import functools
 import json
 import posixpath
 import re
@@ -27,6 +28,32 @@ PRIMARY_PAGE_COMPILER = ROOT / "scripts" / "compile-primary-pages.mjs"
 PRIMARY_FRAGMENT = "architecture/fragments/primary-header.fragment.html"
 PRIMARY_ROUTES = "architecture/fragments/primary-header.routes.json"
 PRIMARY_COPY = "app/core/ui-copy.js"
+TARGET_REVALIDATION = ROOT / "tools/arc13/target-line-revalidation.json"
+
+
+@functools.lru_cache(maxsize=1)
+def target_revalidation():
+    data = json.loads(TARGET_REVALIDATION.read_text(encoding="utf-8"))
+    if data.get("schema") != "M2DARC13TargetLineRevalidation/1":
+        raise ValueError("invalid ARC-13 target revalidation")
+    return data, {tuple(move[:4]): tuple(move[4:]) for move in data["moves"]}
+
+
+@functools.lru_cache(maxsize=None)
+def verify_target_source(source):
+    data, _ = target_revalidation()
+    actual = hashlib.sha256((ROOT / source).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    if actual != data["sourcePins"].get(source):
+        raise ValueError(source + ": ARC-13 target source changed; revalidate")
+
+
+def resolve_target(source, target):
+    _, moves = target_revalidation()
+    move = moves.get((source, target["line"], target["sink"], target["expression"]))
+    if move is None:
+        return target["line"], target["expression"]
+    verify_target_source(source)
+    return move[0], move[1] if len(move) > 1 else target["expression"]
 PRIMARY_MAP_SCHEMA = "M2DARC03CProvenanceMap/2"
 PRIMARY_PAGES = {
     "app/index.html": {"route": "/", "source": "architecture/pages/root.page.html"},
@@ -49,6 +76,13 @@ PRIMARY_PAGE_COPY_KEYS = {
         "copy.home.footer.environmentsLink",
     },
     "architecture/pages/root.page.html": {
+        "copy.publicPages.home.campaignBrowser.heading",
+        "copy.publicPages.home.campaignBrowser.searchLabel",
+        "copy.publicPages.home.campaignBrowser.search",
+        "copy.publicPages.home.campaignBrowser.campaign",
+        "copy.publicPages.home.campaignBrowser.room",
+        "copy.publicPages.home.campaignBrowser.viewer",
+        "copy.publicPages.home.campaignBrowser.configure",
         "copy.publicPages.home.editorial.iModerno",
         "copy.publicPages.home.editorial.iInteligente",
         "copy.publicPages.home.editorial.iInovador",
@@ -879,7 +913,7 @@ def owner_for_source(source: str) -> str:
         area = parts[1]
         if area in {"core", "data"}:
             return "shared-runtime"
-        if area in {"viewer", "config", "admin", "access", "landing", "about", "how-it-works"}:
+        if area in {"viewer", "config", "admin", "access", "landing", "about", "how-it-works", "commercial"}:
             return area
     return "unassigned"
 
@@ -1326,12 +1360,13 @@ def scan(html_only: bool = False) -> dict:
         targets = entry.pop("sameTryCatchTargets", [])
         consumer_refs = entry.get("consumerRefs", [])
         for target in targets:
+            target_line, target_expression = resolve_target(entry["source"], target)
             matches = [
                 sink for sink in js_entries
                 if sink["source"] == entry["source"]
-                and sink["line"] == target["line"]
+                and sink["line"] == target_line
                 and sink["sink"] == target["sink"]
-                and sink["expression"] == target["expression"]
+                and sink["expression"] == target_expression
             ]
             consumer_refs.extend(
                 {
@@ -1355,12 +1390,13 @@ def scan(html_only: bool = False) -> dict:
         source_targets = entry.pop("consumerTargets", [])
         for target in source_targets:
             target_source = target.get("source", entry["source"])
+            target_line, target_expression = resolve_target(target_source, target)
             matches = [
                 sink for sink in js_entries
                 if sink["source"] == target_source
-                and sink["line"] == target["line"]
+                and sink["line"] == target_line
                 and sink["sink"] == target["sink"]
-                and sink["expression"] == target["expression"]
+                and sink["expression"] == target_expression
             ]
             consumer_refs.extend(
                 {
@@ -1386,12 +1422,13 @@ def scan(html_only: bool = False) -> dict:
         fallback_refs = []
         for target in fallback_targets:
             target_source = target.get("source", entry["source"])
+            target_line, target_expression = resolve_target(target_source, target)
             matches = [
                 sink for sink in entries
                 if sink["source"] == target_source
-                and sink["line"] == target["line"]
+                and sink["line"] == target_line
                 and sink["sink"] == target["sink"]
-                and sink["expression"] == target["expression"]
+                and sink["expression"] == target_expression
             ]
             if len(matches) == 1:
                 sink = matches[0]
@@ -1492,6 +1529,8 @@ def scan(html_only: bool = False) -> dict:
         tool_package_path,
         TOOL_DIR / "scan-ui-inventory.py",
         TOOL_DIR / "scan-js-sinks.mjs",
+        TARGET_REVALIDATION,
+        TOOL_DIR / "error-line-revalidation.json",
         PRIMARY_PAGE_COMPILER,
         PRIMARY_PAGE_MANIFEST,
         ROOT / PRIMARY_FRAGMENT,

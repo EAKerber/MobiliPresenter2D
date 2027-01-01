@@ -69,7 +69,8 @@
       if (module.dimensionLabel) footer.append(element("p", "dimension-pill", module.dimensionLabel));
       if (hasBasePrice) {
         const amount = element("div", "overview-base-price");
-        amount.append(element("span", "overview-base-price__label", viewerText("overview.basePrice", "Valor base do módulo")));
+        amount.append(element("span", "overview-base-price__label", module.campaignPriceKind === "post_campaign"
+          ? "Valor pós-campanha do módulo" : viewerText("overview.basePrice", "Valor base do módulo")));
         amount.append(element("strong", "overview-base-price__amount",
           new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(basePriceCents / 100)));
         footer.append(amount);
@@ -204,7 +205,21 @@
     loading.tabIndex = -1;
     root.replaceChildren(loading);
     if (restoreFocus) loading.focus({ preventScroll: true });
-    window.CASA_PUBLIC_VIEWER_DATA.load()
+    Promise.resolve().then(async () => {
+      const api = window.CasaPublicCampaignContext;
+      // Legacy links still use the existing published projection. A contextual
+      // link must fail closed if its context adapter is missing or invalid.
+      if (!api) {
+        const params = new URLSearchParams(window.location.search);
+        if (["campaignId", "roomId", "unitId"].some(key => params.has(key))) throw new Error("campaign_context_unavailable");
+        return window.CASA_PUBLIC_VIEWER_DATA.load();
+      }
+      const selected = api.selection(window.location.search);
+      if (!selected) return window.CASA_PUBLIC_VIEWER_DATA.load();
+      const context = await api.load(selected, window.CASA_EM_MODULOS_SCENE);
+      const projection = await window.CASA_PUBLIC_VIEWER_DATA.load({ includePrices: false });
+      return api.applyViewer(projection, context);
+    })
       .then((projection) => {
         if (suspended) return;
         const keepFocus = document.activeElement === loading;

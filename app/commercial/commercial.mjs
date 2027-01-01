@@ -1,0 +1,211 @@
+import { getUser } from "@netlify/identity";
+import { createCommercialClient, discountToBps, moneyBRL } from "./commercial-client.mjs";
+import { normalizeSelection, selectionFromNegotiation, readCommercialSelection, clearCommercialSelection } from "./selection-handoff.mjs";
+
+const $ = id => document.getElementById(id);
+const api = createCommercialClient();
+let current = null, staged = readCommercialSelection(), busy = false, signedIn = false, uncertain = false;
+const staleDrafts = new Set();
+const field = id => $(id).value.trim();
+const selected = () => current?.contracts?.find(item => item.id === $("contractSelect").value);
+function node(tag, text) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+function fillDocument(target, contract) {
+  target.replaceChildren();
+  if (!contract) return;
+  target.append(node("h2", "Contrato " + contract.id),
+    node("p", contract.client.name + " · " + new Date(contract.issuedAt).toLocaleDateString("pt-BR")));
+  for (const section of contract.document.sections) {
+    const group = node("section");
+    group.append(node("h3", section.title));
+    for (const clause of section.clauses) group.append(node("p", clause.text));
+    target.append(group);
+  }
+  target.append(node("p", "Valor bruto: " + moneyBRL(contract.financial.grossCents)),
+    node("p", "Desconto: " + moneyBRL(contract.financial.discountCents)),
+    node("p", "Valor final: " + moneyBRL(contract.financial.netCents)));
+}
+function render() {
+  $("selectionStatus").textContent = staged
+    ? "Configuração recebida · Campanha " + staged.campaignId + " · Ambiente " + staged.roomId
+    : "Sem nova configuração. Prepare uma no configurador ou importe uma seleção.";
+  $("clearSelection").disabled = busy || !staged;
+  $("save").textContent = current ? "Salvar revisão" : "Criar negociação";
+  $("save").disabled = busy || uncertain || !signedIn || (current ? current.state !== "draft" : !staged);
+  $("sellerLabel").hidden = !!current;
+  $("detail").hidden = !current;
+  if (!current) return;
+  $("summary").textContent = current.id + " · Revisão " + current.revision + " · "
+    + ({ draft: "Rascunho", issued: "Emitida", sold: "Vendida" }[current.state] || current.state)
+    + (current.client ? " · " + current.client.name : "");
+  const summary = $("configurationSummary"), configuration = current.configuration;
+  summary.replaceChildren();
+  if (configuration) {
+    const context = configuration.context;
+    summary.append(node("h3", "Configuração validada"),
+      node("p", "Campanha " + context.campaignId + " · Ambiente " + context.roomId
+        + (context.unitId ? " · Unidade " + context.unitId : "")),
+      node("p", "Revisões da campanha " + context.campaignRevision + ", coleção " + context.collectionRevision
+        + " e preços " + context.priceBookRevision));
+    const list = node("ul");
+    for (const module of configuration.modules || []) list.append(node("li", module.id + " · " + moneyBRL(module.totalCents)));
+    for (const item of configuration.globalItems || []) list.append(node("li", item.id + " · " + moneyBRL(item.cents)));
+    summary.append(list, node("p", "Estimativa total: " + moneyBRL(configuration.totalCents)));
+  }
+  const stale = current.state === "draft" && staleDrafts.has(current.id);
+  $("staleNotice").hidden = !stale;
+  $("refreshDraft").hidden = !stale;
+  $("refreshDraft").disabled = busy || uncertain || !selectionFromNegotiation(current) || !current.client?.id;
+  $("issue").disabled = busy || uncertain || stale || current.state !== "draft";
+  $("reopen").disabled = busy || uncertain || current.state !== "issued";
+  $("confirm").disabled = busy || uncertain || current.state !== "issued";
+  $("clientId").disabled = busy || current.state !== "draft";
+  const previous = $("contractSelect").value;
+  $("contractSelect").replaceChildren();
+  for (const contract of current.contracts || []) {
+    const option = node("option", contract.id);
+    option.value = contract.id;
+    $("contractSelect").append(option);
+  }
+  $("contractSelect").value = (current.contracts || []).some(c => c.id === previous)
+    ? previous : (current.currentContractId || current.contracts?.at(-1)?.id || "");
+  $("print").disabled = !selected();
+  fillDocument($("documentPreview"), selected());
+}
+function message(text) { $("status").textContent = text; }
+const errors = {
+  unauthorized: "Entre na sua conta para continuar.",
+  forbidden: "Sua conta não tem acesso a esta operação.",
+  negotiation_unavailable: "Negociação não encontrada ou sem acesso.",
+  revision_conflict: "A negociação mudou. Abra novamente antes de continuar.",
+  configuration_unavailable: "A configuração não está disponível para esta campanha.",
+  configuration_stale: "A configuração mudou. Atualize o rascunho antes de emitir.",
+  client_unavailable: "Cliente indisponível para esta campanha.",
+  seller_unavailable: "Informe um vendedor ativo autorizado para a campanha.",
+  template_unavailable: "Modelo aprovado indisponível para esta campanha.",
+  discount_not_allowed: "Desconto fora da política aprovada."
+};
+async function run(action, input, { refresh = false } = {}) {
+  if (busy || !signedIn) return;
+  busy = true; render();
+  message("Aguarde…");
+  try {
+    const result = await api.request(action, input);
+    current = result;
+    uncertain = false;
+    if (action === "revise") staleDrafts.delete(result.id);
+    if (action === "create" || (action === "revise" && !refresh)) {
+      clearCommercialSelection(); staged = null;
+    }
+    $("clientId").value = result.client?.id || "";
+    $("openId").value = result.id;
+    message(refresh ? "Rascunho atualizado. Confira o resumo antes de emitir." : "Operação concluída.");
+  } catch (error) {
+    const ambiguous = action !== "read" && (!error.status || error.status >= 500 || error.code === "invalid_response");
+    if (ambiguous) uncertain = true;
+    if (action === "issue" && error.code === "configuration_stale" && current) staleDrafts.add(current.id);
+    message(ambiguous
+      ? "Não foi possível confirmar o resultado. Consulte a negociação antes de repetir a operação."
+      : errors[error.code] || "Não foi possível concluir. Confira os dados e tente novamente.");
+  } finally { busy = false; render(); }
+}
+$("openForm").addEventListener("submit", event => {
+  event.preventDefault(); run("read", { negotiationId: field("openId") });
+});
+$("listForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!signedIn || busy) return;
+  const params = new URLSearchParams();
+  for (const [key, element] of [["campaignId", "filterCampaign"], ["clientId", "filterClient"], ["state", "filterState"]]) {
+    if (field(element)) params.set(key, field(element));
+  }
+  busy = true; render(); message("Buscando negociações…");
+  const list = $("negotiationList"); list.replaceChildren();
+  try {
+    const response = await fetch("/api/commercial-negotiations?" + params, { credentials: "same-origin", cache: "no-store" });
+    const data = await response.json();
+    if (!response.ok || !Array.isArray(data.negotiations)) throw new Error();
+    for (const row of data.negotiations) {
+      const item = node("li"), button = node("button", row.id + " · " + row.client.name + " · " + row.state
+        + (row.saleId ? " · Venda " + row.saleId : "") + " · " + row.contracts.length + " contrato(s)" );
+      button.type = "button"; button.addEventListener("click", () => run("read", { negotiationId: row.id }));
+      item.append(button); list.append(item);
+    }
+    message(data.negotiations.length ? "Negociações carregadas." : "Nenhuma negociação encontrada.");
+  } catch { message("Não foi possível listar as negociações autorizadas."); }
+  finally { busy = false; render(); }
+});
+$("new").addEventListener("click", () => {
+  if (busy) return;
+  if (uncertain && !window.confirm("O resultado anterior ainda é incerto. Abrir uma nova negociação pode duplicar o registro. Continuar?")) return;
+  uncertain = false; current = null; $("clientId").value = ""; $("sellerId").value = ""; $("openId").value = "";
+  render(); message("Nova negociação.");
+});
+$("editForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const selection = staged || (current?.configuration && normalizeSelection({
+    ...current.configuration.context, state: current.configuration.state
+  }));
+  if (!selection) { message("Prepare uma configuração no configurador."); return; }
+  const input = { selection, clientId: field("clientId") };
+  if (current) Object.assign(input, { negotiationId: current.id, expectedRevision: current.revision });
+  else if (field("sellerId")) input.ownerSellerId = field("sellerId");
+  run(current ? "revise" : "create", input);
+});
+$("refreshDraft").addEventListener("click", () => {
+  if (!current || current.state !== "draft" || !current.client?.id) return;
+  const selection = selectionFromNegotiation(current);
+  if (!selection) { message("Não foi possível recuperar a configuração do rascunho."); return; }
+  run("revise", { negotiationId: current.id, expectedRevision: current.revision,
+    clientId: current.client.id, selection }, { refresh: true });
+});
+$("issueForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const discountBps = discountToBps(field("discount"));
+  if (discountBps === null) { message("Informe um percentual válido entre 0 e 100."); return; }
+  run("issue", { negotiationId: current.id, expectedRevision: current.revision, templateId: field("templateId"), discountBps });
+});
+$("reopen").addEventListener("click", () => run("reopen", { negotiationId: current.id, expectedRevision: current.revision }));
+$("confirmForm").addEventListener("submit", event => {
+  event.preventDefault();
+  if (!current?.currentContractId || !window.confirm("Confirmar a venda deste contrato?")) return;
+  const keyName = "m2d:commercial-confirm:" + current.id + ":" + current.currentContractId;
+  let key = sessionStorage.getItem(keyName);
+  if (!key) {
+    key = crypto.randomUUID();
+    sessionStorage.setItem(keyName, key);
+  }
+  run("confirm", { negotiationId: current.id, expectedRevision: current.revision,
+    contractId: current.currentContractId, idempotencyKey: key });
+});
+$("contractSelect").addEventListener("change", render);
+$("print").addEventListener("click", () => {
+  if (!selected()) return;
+  fillDocument($("printDocument"), selected());
+  window.print();
+});
+$("clearSelection").addEventListener("click", () => { clearCommercialSelection(); staged = null; render(); });
+$("selectionFile").addEventListener("change", async event => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  try {
+    if (file.size > 65536) throw new Error();
+    const value = normalizeSelection(JSON.parse(await file.text()));
+    if (!value) throw new Error();
+    staged = value; message("Seleção importada. Ela será validada pelo servidor."); render();
+  } catch { message("Arquivo de seleção inválido."); }
+  event.target.value = "";
+});
+render();
+async function checkSession() {
+  try {
+    const user = await getUser();
+    signedIn = !!user;
+    $("auth").textContent = user ? "Sessão autenticada." : "Entre pelo Admin e volte a esta página.";
+  } catch { $("auth").textContent = "Não foi possível verificar a sessão."; }
+  render();
+}
+checkSession();

@@ -50,7 +50,8 @@ assert.deepEqual(JSON.parse(JSON.stringify(copy.navigation.privateMenu)), {
   publicPages: "Páginas públicas",
   configurator: "Configurador",
   administration: "Administração",
-  manageAccesses: "Gerenciar acessos"
+  manageAccesses: "Gerenciar acessos",
+  commercial: "Negociações"
 });
 assert.deepEqual(JSON.parse(JSON.stringify(copy.navigation.privateAccessState)), {
   loading: "Verificando acesso…",
@@ -213,7 +214,8 @@ for (const [key, fallback] of [
   ["publicPages", "Páginas públicas"],
   ["configurator", "Configurador"],
   ["administration", "Administração"],
-  ["manageAccesses", "Gerenciar acessos"]
+  ["manageAccesses", "Gerenciar acessos"],
+  ["commercial", "Negociações"]
 ]) {
   assert(privateMenuCode.includes(`copy("navigation.privateMenu.${key}", "${fallback}")`), `private menu ${key} uses its catalog key and static fallback`);
 }

@@ -48,10 +48,21 @@ class PublicStructureAuthority(unittest.TestCase):
         entries = [e for e in inventory["entries"] if e["source"] in sources
                    and e["authoring"]["origin"]["kind"] != "catalog-key"]
         items = {item["id"]: item for item in overlay["items"]}
-        self.assertEqual(len(entries), len(items))
+        revalidation = json.loads((ROOT / "docs/architecture/arc13/v10-source-revalidation.json").read_text(encoding="utf-8"))
+        mapping = revalidation["overlays"][str(Path(str(BASE) + "-reviewed-overlay-2026-12-22.json").relative_to(ROOT)).replace("\\", "/")]["items"]
+        self.assertEqual(set(mapping), set(items))
+        current = {new: items[old] for old, new in mapping.items() if new is not None}
+        self.assertEqual(len(current), sum(new is not None for new in mapping.values()))
+        self.assertTrue(set(current).issubset({entry["id"] for entry in entries}))
         for entry in entries:
             with self.subTest(id=entry["id"]):
-                disposition = items[entry["id"]]["disposition"]
+                if entry["id"] not in current:
+                    self.assertEqual(entry["classification"], "unreviewed")
+                    if entry["sink"] in {"attribute:aria-labelledby", "attribute:aria-describedby"}:
+                        for target in entry["value"].split():
+                            self.assertEqual(sources[entry["source"]].ids[target], 1, target)
+                    continue
+                disposition = current[entry["id"]]["disposition"]
                 rule = disposition["rationale"].rsplit("Rule: ", 1)[1].rstrip(".")
                 self.assertEqual(disposition["classification"], review["rules"][rule]["classification"])
                 if rule == "references":

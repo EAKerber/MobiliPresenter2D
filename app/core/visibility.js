@@ -102,4 +102,4 @@
     getVisibleEntities,
     resolveVisibility
   });
-})(window);
+})(typeof window === "undefined" ? globalThis : window);

@@ -1,0 +1,125 @@
+name: Campaign and commercial contracts
+
+on:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - 'app/core/campaign-*.js'
+      - 'app/core/commercial-*.js'
+      - 'app/core/public-campaign-context.js'
+      - 'app/config/campaign-workspace.js'
+      - 'app/admin/campaign-admin.mjs'
+      - 'app/admin/commercial-*.mjs'
+      - 'app/viewer/**'
+      - 'app/data/**'
+      - 'app/assets/**'
+      - 'app/core/scene-component.*'
+      - 'app/core/scene-geometry.js'
+      - 'app/core/state.js'
+      - 'app/core/visibility.js'
+      - 'app/core/validation.js'
+      - 'app/core/scene-context.js'
+      - 'app/data/laundry-study.js'
+      - 'tests/scene-context.test.mjs'
+      - 'tests/public-viewer-context-startup.test.cjs'
+      - 'app/landing/campaign-browser.js'
+      - 'app/commercial/**'
+      - 'netlify/access/commercial-*.mjs'
+      - 'netlify/access/campaign-*.mjs'
+      - 'netlify/access/identity-policy.mjs'
+      - 'netlify/functions/*commercial*.mjs'
+      - 'netlify/functions/*campaign*.mjs'
+      - 'tests/*campaign*.test.*'
+      - 'tests/*commercial*.test.*'
+      - 'tests/ci/v10-commercial-browser.cjs'
+      - 'tests/ci/scene-lab-browser.cjs'
+      - 'tests/fixtures/scene-lab/**'
+      - '.github/actions/setup-headless-chromium/**'
+      - '.github/workflows/v10-campaign-commercial-contracts.yml'
+  push:
+    branches: [development, main]
+    paths:
+      - 'app/core/campaign-*.js'
+      - 'app/core/commercial-*.js'
+      - 'app/core/public-campaign-context.js'
+      - 'app/config/campaign-workspace.js'
+      - 'app/admin/campaign-admin.mjs'
+      - 'app/admin/commercial-*.mjs'
+      - 'app/viewer/**'
+      - 'app/data/**'
+      - 'app/assets/**'
+      - 'app/core/scene-component.*'
+      - 'app/core/scene-geometry.js'
+      - 'app/core/state.js'
+      - 'app/core/visibility.js'
+      - 'app/core/validation.js'
+      - 'app/core/scene-context.js'
+      - 'app/data/laundry-study.js'
+      - 'tests/scene-context.test.mjs'
+      - 'tests/public-viewer-context-startup.test.cjs'
+      - 'app/landing/campaign-browser.js'
+      - 'app/commercial/**'
+      - 'netlify/access/commercial-*.mjs'
+      - 'netlify/access/campaign-*.mjs'
+      - 'netlify/access/identity-policy.mjs'
+      - 'netlify/functions/*commercial*.mjs'
+      - 'netlify/functions/*campaign*.mjs'
+      - 'tests/*campaign*.test.*'
+      - 'tests/*commercial*.test.*'
+      - 'tests/ci/v10-commercial-browser.cjs'
+      - 'tests/ci/scene-lab-browser.cjs'
+      - 'tests/fixtures/scene-lab/**'
+      - '.github/actions/setup-headless-chromium/**'
+      - '.github/workflows/v10-campaign-commercial-contracts.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate local campaign and commercial contracts
+        run: node --test tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/campaign-admin-reconcile.test.mjs tests/campaign-configurator-policy.test.mjs tests/public-campaign-context.test.mjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-resources.test.cjs tests/commercial-service.test.mjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-ui.test.mjs tests/scene-context.test.mjs tests/public-viewer-context-startup.test.cjs app/viewer/scene-adapters.test.mjs
+
+      - name: Detect changes affecting browser behavior
+        id: browser_scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "commercial=true" >> "$GITHUB_OUTPUT"
+            echo "scene=true" >> "$GITHUB_OUTPUT"
+          else
+            if git diff --quiet "$BASE" "$HEAD" -- app/commercial app/core/commercial-*.js app/landing/campaign-browser.js tests/ci/v10-commercial-browser.cjs .github/actions/setup-headless-chromium .github/workflows/v10-campaign-commercial-contracts.yml; then
+              echo "commercial=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "commercial=true" >> "$GITHUB_OUTPUT"
+            fi
+            if git diff --quiet "$BASE" "$HEAD" -- app/viewer app/data app/assets 'app/core/scene-component.*' app/core/scene-geometry.js app/core/state.js app/core/visibility.js app/core/validation.js app/core/scene-context.js tests/scene-context.test.mjs tests/ci/scene-lab-browser.cjs tests/fixtures/scene-lab .github/actions/setup-headless-chromium .github/workflows/v10-campaign-commercial-contracts.yml; then
+              echo "scene=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "scene=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+      - name: Set up shared headless Chromium
+        if: steps.browser_scope.outputs.commercial == 'true' || steps.browser_scope.outputs.scene == 'true'
+        uses: ./.github/actions/setup-headless-chromium
+      - name: Verify commercial draft recovery in local browser
+        if: steps.browser_scope.outputs.commercial == 'true'
+        env:
+          NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
+        run: node tests/ci/v10-commercial-browser.cjs
+      - name: Verify scene switching and mask isolation in local browser
+        if: steps.browser_scope.outputs.scene == 'true'
+        env:
+          NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
+        run: node tests/ci/scene-lab-browser.cjs

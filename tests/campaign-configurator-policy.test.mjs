@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { canUseCampaignConfigurator as allowed } from "../netlify/access/campaign-configurator-policy.mjs";
+import { canUseConfigurator } from "../netlify/access/identity-policy.mjs";
+const temporarySession={id:"session",grant_id:"grant",expires_at:"2099-01-01",scope:"config"};
+assert.equal(canUseConfigurator({temporarySession}),true,"legacy route retains generic grant");
+assert.equal(allowed({temporarySession}),false,"generic grant cannot access a campaign");
+assert.equal(allowed({user:{id:"admin",roles:["admin"]}}),true);
+assert.equal(allowed({user:{id:"staff",roles:["staff"]}}),true);
+assert.equal(allowed({user:{id:"seller",roles:["seller"]}}),false);
+assert.equal(allowed({user:{id:"seller",roles:["seller"]},canNegotiate:true}),true);
+assert.equal(allowed({canNegotiate:true}),false);
+console.log("Campaign configurator scope PASS");

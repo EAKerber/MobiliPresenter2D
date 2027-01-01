@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudo local de cenas</title>
+<link rel="stylesheet" href="../../../app/core/scene-component.css">
+<style>
+body{font:16px system-ui;margin:2rem auto;max-width:850px;padding:0 1rem;color:#292620;background:#f3eee7}
+button,select{font:inherit;padding:.5rem} .stage{position:relative;overflow:hidden;background:#ddd;aspect-ratio:4/3}
+.stage .layers{position:absolute;inset:0}.stage .scene-hotspot{border:2px solid transparent}
+.stage .scene-hotspot:focus-visible,.stage .scene-hotspot.is-selected{border-color:#6b451b}
+.stage .scene-hotspot__tag{opacity:1;color:white;transform:none;top:0;left:0}
+</style>
+<h1>Estudo local de cenas</h1>
+<p>Experimento sem publicação, preços ou dados comerciais.</p>
+<label>Cena <select id="scene"><option value="cozinha-01">Cozinha</option><option value="lavanderia-estudo">Lavanderia · estudo</option></select></label>
+<p id="status" role="status"></p>
+<div class="stage"><img class="scene-layer" id="base" alt=""><div class="layers" id="layers"></div><div class="scene-hotspots" id="hotspots"></div></div>
+<div id="controls"></div>
+<script src="../../../app/core/scene-geometry.js"></script>
+<script src="../../../app/core/validation.js"></script>
+<script src="../../../app/core/state.js"></script>
+<script src="../../../app/core/visibility.js"></script>
+<script src="../../../app/core/scene-component.js"></script>
+<script src="../../../app/core/scene-context.js"></script>
+<script src="../../../app/data/scene-data.js"></script>
+<script src="../../../app/data/catalog-data.js"></script>
+<script src="../../../app/data/mask-data.js"></script>
+<script src="../../../app/data/laundry-study.js"></script>
+<script src="lab.js"></script>
+</html>

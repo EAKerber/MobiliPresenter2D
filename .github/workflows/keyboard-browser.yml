@@ -3,6 +3,14 @@ on:
   push:
     branches: [main]
     paths:
+      - 'app/core/public-campaign-context.css'
+      - 'app/core/public-campaign-context.js'
+      - 'app/core/campaign-scene-bindings.js'
+      - 'app/config/campaign-workspace.js'
+      - 'app/landing/campaign-browser.js'
+      - 'app/admin/admin-navigation.mjs'
+      - 'app/admin/campaign-admin.mjs'
+      - 'app/admin/commercial-resources-admin.mjs'
       - 'app/data/hierarchy-defaults.js'
       - 'app/core/flow-model.js'
       - 'app/core/layout-profiles.js'
@@ -63,6 +71,14 @@ on:
       - 'tests/ci/assert-local-v5-url.cjs'
   pull_request:
     paths:
+      - 'app/core/public-campaign-context.css'
+      - 'app/core/public-campaign-context.js'
+      - 'app/core/campaign-scene-bindings.js'
+      - 'app/config/campaign-workspace.js'
+      - 'app/landing/campaign-browser.js'
+      - 'app/admin/admin-navigation.mjs'
+      - 'app/admin/campaign-admin.mjs'
+      - 'app/admin/commercial-resources-admin.mjs'
       - 'app/data/hierarchy-defaults.js'
       - 'app/core/flow-model.js'
       - 'app/core/layout-profiles.js'

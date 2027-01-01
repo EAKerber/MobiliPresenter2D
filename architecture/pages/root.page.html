@@ -14,6 +14,7 @@
   <title>{{copy.publicPages.home.title}}</title>
   <link rel="preload" as="image" href="/landing/assets/hero/lifestyle-phone-expanded.svg">
   <link rel="stylesheet" href="/public-theme.css?v=gold-system-r1">
+  <link rel="stylesheet" href="/core/public-campaign-context.css?v=campaign-v1">
   <link rel="stylesheet" href="/landing/landing.css?v=landing-responsive-v26">
 <link rel="stylesheet" href="/ui-theme.css?v=ui-theme-shared-r3">
 </head>
@@ -57,6 +58,17 @@
 
     <section class="environments-section" id="ambientes" aria-labelledby="environmentsTitle">
       <div class="section-heading"><p class="eyebrow">{{copy.home.environments.eyebrow}}</p><h2 id="environmentsTitle">{{copy.home.environments.heading}}</h2></div>
+<section id="campaignBrowser" class="campaign-browser" aria-labelledby="campaignBrowserTitle" hidden>
+  <h2 id="campaignBrowserTitle">{{copy.publicPages.home.campaignBrowser.heading}}</h2>
+  <form><label>{{copy.publicPages.home.campaignBrowser.searchLabel}} <input type="search" maxlength="160"></label><button type="submit">{{copy.publicPages.home.campaignBrowser.search}}</button></form>
+  <div class="campaign-fields">
+    <label>{{copy.publicPages.home.campaignBrowser.campaign}} <select data-campaign disabled></select></label>
+    <label>{{copy.publicPages.home.campaignBrowser.room}} <select data-room disabled></select></label>
+  </div>
+  <p role="status"></p>
+  <div class="campaign-links"><a data-viewer hidden>{{copy.publicPages.home.campaignBrowser.viewer}}</a><a data-config hidden>{{copy.publicPages.home.campaignBrowser.configure}}</a></div>
+</section>
+
       <div class="environment-browser" id="environmentBrowser">
         <div class="environment-window" id="environmentWindow"><div class="environment-track" id="environmentTrack"></div></div>
         <div class="carousel-controls" id="carouselControls" hidden>
@@ -72,6 +84,7 @@
     <section class="story-section" id="como-funciona"><p class="eyebrow">{{copy.home.story.eyebrow}}</p><h2>{{copy.home.story.heading}}</h2><p>{{copy.home.story.description}}</p><a href="/#ambientes">{{copy.home.story.action}}<span aria-hidden="true">→</span></a></section>
   </main>
   <footer class="site-footer" id="quem-somos"><img data-brand-variant data-src-light="/branding/logo-light-splash-1548.png" data-src-dark="/branding/logo-dark-splash-1548.png" src="/branding/logo-light-splash-1548.png" width="1548" height="553" alt="{{copy.brand.logoAlt}}"><span>{{copy.footer.tagline}}</span><a href="/#ambientes">{{copy.home.footer.environmentsLink}}</a></footer>
+  <script src="/core/campaign-scene-bindings.js?v=campaign-v1"></script><script src="/core/public-campaign-context.js?v=campaign-v1"></script><script src="/landing/campaign-browser.js?v=campaign-v1"></script>
   <script src="/landing/data.js?v=root-environment-copy-1"></script><script src="/landing/header-menu.js?v=public-menu-lifecycle-3"></script><script src="/core/public-video-fullscreen.js?v=public-video-fullscreen-v4"></script><script src="/landing/landing.js?v=landing-lifecycle-v11"></script>
 <script src="/core/image-fallback.js?v=public-image-fallback-v2"></script>
 </body>

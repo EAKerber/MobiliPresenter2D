@@ -4,6 +4,7 @@ import {execFileSync} from "node:child_process";
 import {existsSync, readFileSync} from "node:fs";
 
 const inventory = JSON.parse(readFileSync("docs/architecture/cmp-001-component-inventory.json", "utf8"));
+const current = JSON.parse(readFileSync("docs/architecture/inventories/v10-cmp001-current-overlay.json", "utf8"));
 const git = (...args) => execFileSync("git", args, {encoding:"utf8", maxBuffer:32*1024*1024});
 const classes = new Set(["shared-existing","shared-candidate","variant-of-shared","domain-specific","editorial-specific","homonym","unresolved"]);
 
@@ -18,28 +19,35 @@ test("CMP-001 pins the analyzed tree and every shell, source and test", () => {
     assert.equal(tree.get(path), blob, path);
     assert.ok(existsSync(path), "Missing current file: " + path);
   }
-  const shells = new Set(inventory.shells.map(s => s.route));
-  assert.equal(shells.size, inventory.shells.length);
+  assert.equal(current.schema, "M2DComponentInventoryCurrentOverlay/1");
+  assert.equal(current.historicalSourceCommit, inventory.sourceCommit);
+  const currentEntries = Object.entries(current.currentSourceBlobs);
+  const paths = currentEntries.map(([path]) => path);
+  const actualBlobs = git("hash-object", "--", ...paths).trim().split("\n");
+  const rawBlobs = git("hash-object", "--no-filters", "--", ...paths).trim().split("\n");
+  currentEntries.forEach(([path, blob], index) => assert.ok(actualBlobs[index] === blob || rawBlobs[index] === blob, path + " current source"));
+  const shells = new Set(current.shells.map(s => s.route));
+  assert.equal(shells.size, current.shells.length);
   const trackedShells = git("ls-files","app/*.html").trim().split("\n").sort();
-  assert.deepEqual(inventory.shells.map(s => s.html).sort(), trackedShells);
-  for (const shell of inventory.shells) {
+  assert.deepEqual(current.shells.map(s => s.html).sort(), trackedShells);
+  for (const shell of current.shells) {
     for (const path of [shell.html,shell.authoring,...shell.css,...shell.scripts]) {
-      assert.ok(inventory.sourceBlobs[path] || inventory.generatedBundles[path], shell.route + ": " + path);
+      assert.ok(current.currentSourceBlobs[path] || current.generatedBundles[path], shell.route + ": " + path);
     }
   }
   const build = JSON.parse(readFileSync("package.json","utf8")).scripts.build;
-  for (const [bundle, source] of Object.entries(inventory.generatedBundles)) {
-    assert.ok(inventory.sourceBlobs[source], source);
+  for (const [bundle, source] of Object.entries(current.generatedBundles)) {
+    assert.ok(current.currentSourceBlobs[source], source);
     assert.ok(build.includes(source) && build.includes(bundle), bundle);
   }
   // The browser-safe alias is also checked in so local static servers work before a build.
   assert.deepEqual(readFileSync("app/core/scene-state-signature.js"),
-    readFileSync(inventory.generatedBundles["app/core/scene-state-signature.js"]));
+    readFileSync(current.generatedBundles["app/core/scene-state-signature.js"]));
 });
 
 test("CMP-001 maps prioritized components to owners, state, routes and tests", () => {
   const ids = new Set();
-  const routes = new Set(inventory.shells.map(s => s.route));
+  const routes = new Set(current.shells.map(s => s.route));
   for (const component of inventory.components) {
     assert.ok(!ids.has(component.id), component.id);
     ids.add(component.id);
@@ -49,7 +57,7 @@ test("CMP-001 maps prioritized components to owners, state, routes and tests", (
     }
     for (const field of ["sources","tests"]) {
       assert.ok(component[field]?.length, component.id + ": " + field);
-      for (const path of component[field]) assert.ok(inventory.sourceBlobs[path], component.id + ": " + path);
+      for (const path of component[field]) assert.ok(current.currentSourceBlobs[path], component.id + ": " + path);
     }
     assert.ok(component.consumers.length && component.consumers.every(route => routes.has(route)), component.id);
     assert.ok(Number.isInteger(component.migrationOrder) && component.migrationOrder > 0, component.id);
@@ -59,7 +67,7 @@ test("CMP-001 maps prioritized components to owners, state, routes and tests", (
 });
 
 test("CMP-001 records stylesheet and script loading order for each route shell", () => {
-  for (const shell of inventory.shells) {
+  for (const shell of current.shells) {
     let base = new URL("/" + shell.html.slice(4), "https://local.invalid");
     const css = [], scripts = [];
     const html = readFileSync(shell.html, "utf8").replace(/<!--[\s\S]*?-->/g, "");

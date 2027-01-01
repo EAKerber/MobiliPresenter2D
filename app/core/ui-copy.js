@@ -82,7 +82,13 @@
         publicPages: "Páginas públicas",
         configurator: "Configurador",
         administration: "Administração",
-        manageAccesses: "Gerenciar acessos"
+        manageAccesses: "Gerenciar acessos",
+        commercial: "Negociações"
+      }),
+      commercialAccess: Object.freeze({
+        loading: "Verificando acesso comercial…",
+        denied: "Nenhum acesso comercial ativo.",
+        failure: "Não foi possível verificar o acesso comercial."
       }),
       privateAccessState: Object.freeze({
         loading: "Verificando acesso…",
@@ -113,6 +119,11 @@
         introLabel: "Casa em Módulos",
         introWords: "Moderno, inteligente, inovador e econômico",
         moreInformationLabel: "Mais informações",
+        campaignBrowser: Object.freeze({
+          heading: "Encontre sua campanha", searchLabel: "Nome, endereço ou CEP", search: "Buscar",
+          campaign: "Campanha", room: "Ambiente ou unidade", viewer: "Ver módulos", configure: "Configurar",
+          switchHeading: "Trocar campanha", loading: "Buscando campanhas…", select: "Selecione campanha e ambiente.", empty: "Nenhuma campanha disponível.", unavailable: "Campanhas temporariamente indisponíveis."
+        }),
         paginationGroup: "Mostrar grupo {number}",
       }),
       about: Object.freeze({
@@ -663,6 +674,13 @@
         heading: "Administração do catálogo",
         intro: "Configure etapas, conteúdo dos objetos, acabamentos e valores publicados.",
         tablistLabel: "Áreas de administração",
+        adminNavigation: Object.freeze({
+          groupsLabel: "Grupos de administração",
+          management: "Gestão", commercial: "Comercial", technical: "Catálogo técnico", access: "Acessos",
+          favorite: "Adicionar seção aos favoritos", unfavorite: "Remover seção dos favoritos",
+          favorites: "Favoritos", collapse: "Recolher navegação", expand: "Expandir navegação",
+          unsaved: "Há alterações não publicadas.", leave: "Há alterações não publicadas. Sair desta página?"
+        }),
         tabs: Object.freeze({
           stages: "Etapas",
           objects: "Dados dos objetos",

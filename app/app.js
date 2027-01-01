@@ -16,6 +16,8 @@
       .replace(/\{(finish|module)\}/g, (match, name) =>
         Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match);
   }
+  // Contextual sessions use the dedicated, fail-closed campaign workspace.
+  if (global.document.documentElement.hasAttribute("data-campaign-context")) return;
   if (!ensureRuntimeAvailable()) return;
   let scene = structuredClone(global.CASA_EM_MODULOS_SCENE);
   const inlineMasks = global.CASA_EM_MODULOS_MASK_DATA;

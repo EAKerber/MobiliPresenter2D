@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#eee7dc"/><stop offset="1" stop-color="#d9cbb9"/></linearGradient></defs>
+<path fill="url(#wall)" d="M0 0h800v480H0z"/><path fill="#b2a18d" d="M0 480h800v120H0z"/>
+<path fill="none" stroke="#c4b7a7" stroke-width="2" d="M0 120h800M0 240h800M0 360h800M100 0v480M250 0v480M400 0v480M550 0v480M700 0v480"/>
+<path fill="none" stroke="#8d7d6b" stroke-width="2" d="M0 480h800M120 600l80-120m110 120 30-120m150 120-30-120m220 120-80-120M0 540h800"/>
+</svg>

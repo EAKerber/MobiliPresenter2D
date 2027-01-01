@@ -9,6 +9,9 @@ import {
   updateUser
 } from "@netlify/identity";
 import { AdminBootstrapRequestError, fetchAdminBootstrap, createAdminBootstrapSession } from "../core/admin-bootstrap-retry.mjs";
+import { markAdminDraftBaseline } from "./admin-navigation.mjs";
+import { resetCampaignEditor } from "./campaign-admin.mjs";
+import { resetCommercialResources } from "./commercial-resources-admin.mjs";
 const catalog = window.CASA_EM_MODULOS_CATALOG;
 let priceBook = null;
 const pricingContract = window.CasaModulesPricingContract;
@@ -1518,7 +1521,7 @@ async function loadSettings(runId) {
   if (runId !== adminViewRun) return;
 
   publishedSource = structuredClone(published);
-  model = baselineHierarchyFor(published);
+  model = baselineHierarchyFor(published); markAdminDraftBaseline(model, () => model);
   setAdminRevisionLabel(model.revision);
   const repair = refreshHandlesRepairState();
   setMessage(
@@ -1535,6 +1538,7 @@ async function loadSettings(runId) {
 document.querySelector(".admin-tabs").addEventListener("click", (event) => {
   const button = event.target.closest("[data-admin-tab]");
   if (!button) return; refreshMaterialPresentation();
+  document.querySelector(".editor-actions").hidden = ["campaigns", "commercial-resources"].includes(button.dataset.adminTab);
   document.querySelectorAll("[data-admin-tab]").forEach((tab) => {
     const active = tab === button;
     tab.classList.toggle("is-active", active);
@@ -2159,7 +2163,7 @@ persistHandlesButton.addEventListener("click", async () => {
 
     if (JSON.stringify(fresh) !== JSON.stringify(publishedSource)) {
       publishedSource = structuredClone(fresh);
-      model = baselineHierarchyFor(fresh);
+      model = baselineHierarchyFor(fresh); markAdminDraftBaseline(model, () => model);
       refreshHandlesRepairState();
       renderAdminTabs();
       throw new AdminPublicationError(publicationCopy.handlesReloadBeforeRetry);
@@ -2169,7 +2173,7 @@ persistHandlesButton.addEventListener("click", async () => {
     if (!plan?.ok) throw new AdminPublicationError(plan?.code === "unsupported_source" ? publicationCopy.handlesRequireV3 : publicationCopy.handlesPlanFallback);
     if (!plan.needed) {
       publishedSource = structuredClone(fresh);
-      model = baselineHierarchyFor(fresh);
+      model = baselineHierarchyFor(fresh); markAdminDraftBaseline(model, () => model);
       refreshHandlesRepairState();
       renderAdminTabs();
       setMessage(saveMessage, publicationCopy.handlesAlreadyPersisted, "success");
@@ -2216,7 +2220,7 @@ persistHandlesButton.addEventListener("click", async () => {
     }
 
     publishedSource = structuredClone(readback);
-    model = baselineHierarchyFor(readback);
+    model = baselineHierarchyFor(readback); markAdminDraftBaseline(model, () => model);
     setAdminRevisionLabel(model.revision);
     refreshHandlesRepairState();
     renderAdminTabs();
@@ -2287,7 +2291,7 @@ saveButton.addEventListener("click", async () => {
         throw new AdminPublicationError(publicationCopy.hierarchyReadbackMismatch);
       }
       publishedSource = structuredClone(readback);
-      model = baselineHierarchyFor(readback);
+      model = baselineHierarchyFor(readback); markAdminDraftBaseline(model, () => model);
       setAdminRevisionLabel(model.revision);
       refreshHandlesRepairState();
       renderAdminTabs();
@@ -2345,7 +2349,7 @@ saveButton.addEventListener("click", async () => {
       if (payload?.error === "hierarchy_publication_required") throw new AdminPublicationError(publicationCopy.hierarchyCheckpointBlocked);
       throw new AdminPublicationError(publicationResponseFailure(response, payload, publicationCopy.compatiblePayloadRejected));
     }
-    model = hierarchyCore.upgrade(await confirmLegacyPublication(payload, projection.value, publishedSource, publicationLock), configurationCore, flowCore, catalog, priceBook, scene, hierarchyDefaults);
+    model = hierarchyCore.upgrade(await confirmLegacyPublication(payload, projection.value, publishedSource, publicationLock), configurationCore, flowCore, catalog, priceBook, scene, hierarchyDefaults); markAdminDraftBaseline(model, () => model);
     publishedSource = structuredClone(payload);
     setAdminRevisionLabel(model.revision);
     refreshHandlesRepairState();
@@ -2469,6 +2473,8 @@ function beginAdminView(user) {
   const runId = ++adminViewRun;
   const owner = activeAdminOwner = user && isAdmin(user) ? (user.id ? "id:" + user.id : user.email ? "email:" + user.email.toLowerCase() : user) : null;
   if (adminBootstrapSession.select(owner) || !owner) {
+    resetCampaignEditor();
+    resetCommercialResources();
     priceBook = null;
     catalogPricing = null;
     publishedSource = null;

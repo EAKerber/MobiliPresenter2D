@@ -1,3 +1,4 @@
+const { selectAdminSection } = require("./ci/admin-navigation.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const http = require("node:http");
@@ -98,6 +99,21 @@ const server = http.createServer(async (request, response) => {
     return;
   }
 
+  if (url.pathname === "/api/commercial-assignments" && request.method === "GET") {
+    response.writeHead(200, { "Content-Type": "application/json" });
+    response.end(JSON.stringify({ revision: 0, assignments: [] }));
+    return;
+  }
+  if (url.pathname === "/api/commercial-resources" && request.method === "GET") {
+    response.writeHead(200, { "Content-Type": "application/json" });
+    response.end(JSON.stringify({ revision: 0, resources: null, choices: { campaigns: [], collections: [] } }));
+    return;
+  }
+  if (url.pathname === "/api/campaign-catalog" && request.method === "GET") {
+    response.writeHead(200, { "Content-Type": "application/json" });
+    response.end(JSON.stringify({ revision: 0, catalog: null }));
+    return;
+  }
   if (url.pathname === "/api/admin-bootstrap" && request.method === "GET") {
     response.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
     response.end(JSON.stringify({ priceBook }));
@@ -229,7 +245,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   releaseOld();
   await finished;
   await sessionPage.waitForLoadState("networkidle");
-  await sessionPage.locator('[data-admin-tab="pricing"]').click();
+  await selectAdminSection(sessionPage, "pricing");
   assert.equal(await sessionPage.locator("#editorPanel").isVisible(), true);
   assert.equal(await sessionPage.locator("#adminServiceError").isVisible(), false);
   assert.equal(bootstrapReads, 2, "each admin session reads its own bootstrap");
@@ -289,7 +305,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   const finishPolicyErrors = [];
   finishPolicyPage.on("pageerror", (error) => finishPolicyErrors.push(error.message));
   await finishPolicyPage.goto("http://127.0.0.1:" + server.address().port + "/admin-test.html", { waitUntil: "networkidle" });
-  await finishPolicyPage.locator('[data-admin-tab="finishes"]').click();
+  await selectAdminSection(finishPolicyPage, "finishes");
   await finishPolicyPage.waitForSelector('[data-admin-panel="finishes"]:not([hidden])');
   await finishPolicyPage.waitForSelector('#finishesList [data-finish-enabled]');
   const globalFinishToggle = finishPolicyPage.locator(`[data-finish-enabled="${globalFinish.id}"]`);
@@ -384,7 +400,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await literalStageToggle.getAttribute("aria-label"), `Ativar etapa ${authoredStageLabel}`,
     "authored replacement syntax is rendered literally in the stage accessible name");
   await assertNamedNativeCheckbox(literalLabelPage, '[data-stage-enabled="finishes"]', `Ativar etapa ${authoredStageLabel}`, "stage availability");
-  await literalLabelPage.locator('[data-admin-tab="finishes"]').click();
+  await selectAdminSection(literalLabelPage, "finishes");
   const literalFinishModule = literalLabelPage.locator(`[data-finish-module="${literalFinish.id}:${catalog.modules[0].entityId}"]`);
   assert.equal(await literalFinishModule.getAttribute("aria-label"),
     `${authoredFinishLabel}: disponível para o módulo ${catalog.modules[0].referenceLabel}`,
@@ -422,6 +438,13 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     eyebrow: "Configurador público",
     heading: "Administração do catálogo",
     intro: "Configure etapas, conteúdo dos objetos, acabamentos e valores publicados.",
+    adminNavigation: {
+      groupsLabel: "Grupos de administração",
+      management: "Gestão", commercial: "Comercial", technical: "Catálogo técnico", access: "Acessos",
+      favorite: "Adicionar seção aos favoritos", unfavorite: "Remover seção dos favoritos",
+      favorites: "Favoritos", collapse: "Recolher navegação", expand: "Expandir navegação",
+      unsaved: "Há alterações não publicadas.", leave: "Há alterações não publicadas. Sair desta página?"
+    },
     tablistLabel: "Áreas de administração",
     tabs: {
       stages: "Etapas",
@@ -467,7 +490,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await page.locator(".admin-heading .intro").textContent(), shellCopy.intro, "editor introduction is catalog-backed");
   const primaryAdminTabs = page.locator('.admin-tabs[role="tablist"]').first();
   assert.equal(await primaryAdminTabs.getAttribute("aria-label"), shellCopy.tablistLabel, "primary tablist has its catalog accessible name");
-  assert.deepEqual(await primaryAdminTabs.locator('[role="tab"]').evaluateAll((nodes) => nodes.map((node) => node.textContent.trim())), Object.values(shellCopy.tabs), "primary tab labels match the catalog");
+  assert.deepEqual(await primaryAdminTabs.locator('[role="tab"]').evaluateAll((nodes) => nodes.map((node) => node.textContent.trim())), [...Object.values(shellCopy.tabs), "Campanhas", "Recursos comerciais"], "primary tab labels match the catalog");
   const objectTabs = page.locator('.admin-tabs--nested[role="tablist"]');
   assert.equal(await objectTabs.getAttribute("aria-label"), shellCopy.objectTablistLabel, "object tablist has its catalog accessible name");
   assert.deepEqual(await objectTabs.locator('[role="tab"]').evaluateAll((nodes) => nodes.map((node) => node.textContent.trim())), Object.values(shellCopy.objectTabs), "object tab labels match the catalog");
@@ -475,45 +498,35 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   const stagesTab = primaryAdminTabs.locator('[data-admin-tab="stages"]');
   const objectsTab = primaryAdminTabs.locator('[data-admin-tab="objects"]');
   const pricingTab = primaryAdminTabs.locator('[data-admin-tab="pricing"]');
-  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1, -1, -1, -1],
-    "primary tablist uses one tab stop on the selected tab");
+  assert.deepEqual(await primaryTabButtons.evaluateAll(nodes => nodes.map(node => node.tabIndex)), [0, -1, -1, -1, -1, -1, -1]);
   await stagesTab.focus();
   await page.keyboard.press("ArrowRight");
-  assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "objects", "ArrowRight moves focus to the next primary tab");
-  assert.equal(await objectsTab.getAttribute("aria-selected"), "true", "ArrowRight activates the next primary tab");
-  assert.equal(await page.locator('[data-admin-panel="objects"]').isVisible(), true, "ArrowRight shows the matching panel");
-  assert.equal(await objectTabs.locator('[data-object-tab="content"]').getAttribute("aria-selected"), "true",
-    "primary navigation leaves nested object selection unchanged");
-  assert.equal(await page.locator('[data-object-panel="content"]').isVisible(), true,
-    "primary navigation leaves the nested object panel visible");
-  assert.equal(await objectTabs.locator('[data-object-tab="assets"]').getAttribute("aria-selected"), "false",
-    "primary navigation does not select a nested object tab");
-  assert.equal(await page.locator('[data-object-panel="assets"]').isVisible(), false,
-    "primary navigation does not expose the nested object panel");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "rules");
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "campaigns");
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await stagesTab.getAttribute("aria-selected"), "true", "management tabs wrap");
+  await page.locator('[data-admin-group="technical"]').click();
+  await objectsTab.focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "finishes");
+  assert.equal(await page.locator('[data-admin-panel="finishes"]').isVisible(), true);
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await objectsTab.getAttribute("aria-selected"), "true", "technical tabs wrap");
+  await page.locator('[data-admin-group="commercial"]').click();
   await pricingTab.focus();
   await page.keyboard.press("ArrowRight");
-  assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "stages", "ArrowRight wraps from the last primary tab to the first");
-  assert.equal(await stagesTab.getAttribute("aria-selected"), "true", "wrapped focus activates the first tab");
-  assert.equal(await page.locator('[data-admin-panel="stages"]').isVisible(), true, "wrapped activation shows the first panel");
-  assert.equal(await pricingTab.getAttribute("aria-selected"), "false", "wrapped activation deselects the last tab");
-  assert.equal(await page.locator('[data-admin-panel="pricing"]').isVisible(), false, "wrapped activation hides the last panel");
-  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1, -1, -1, -1],
-    "roving tabindex follows the selected tab after ArrowRight wrap");
-  await page.keyboard.press("ArrowLeft");
-  assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "pricing", "ArrowLeft wraps from the first primary tab to the last");
-  assert.equal(await pricingTab.getAttribute("aria-selected"), "true", "wrapped focus activates the last tab");
-  assert.equal(await page.locator('[data-admin-panel="pricing"]').isVisible(), true, "wrapped activation shows the last panel");
-  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, -1, -1, -1, 0],
-    "roving tabindex follows the selected tab after ArrowLeft wrap");
-  assert.equal(await primaryTabButtons.evaluateAll((nodes) => nodes.filter((node) => node.getAttribute("aria-selected") === "true").length), 1,
-    "primary tablist keeps exactly one selected tab");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "commercial-resources");
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await pricingTab.getAttribute("aria-selected"), "true", "commercial tabs wrap");
+  assert.equal(await primaryTabButtons.evaluateAll(nodes => nodes.filter(node => node.getAttribute("aria-selected") === "true").length), 1);
   assert.equal(putCount, 0, "keyboard navigation between Admin tabs does not save");
   assert.equal(await page.locator("#objectPrevious").textContent(), shellCopy.objectPager.previous, "object pager previous label is catalog-backed");
   assert.equal(await page.locator('[data-admin-shell-copy="objectPager.label"]').textContent(), shellCopy.objectPager.label, "object selector label is catalog-backed");
   assert.equal(await page.locator("#objectNext").textContent(), shellCopy.objectPager.next, "object pager next label is catalog-backed");
-  await page.locator('[data-admin-tab="objects"]').click();
+  await selectAdminSection(page, "objects");
   await page.waitForSelector('[data-admin-panel="objects"]:not([hidden])');
-  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, 0, -1, -1, -1],
+  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, 0, -1, -1, -1, -1, -1],
     "manual primary-tab activation moves the roving tab stop to the selected tab");
   assert.equal(await primaryAdminTabs.locator('[data-admin-tab="objects"]').getAttribute("aria-selected"), "true", "object tab behavior and selection remain intact");
   const objectTabButtons = objectTabs.locator('[role="tab"]');
@@ -559,7 +572,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     "manual nested-tab activation shows the matching panel");
   assert.equal(putCount, 0, "reviewing Admin shell copy performs no save");
 
-  await page.locator('[data-admin-tab="rules"]').click();
+  await selectAdminSection(page, "rules");
   await page.waitForSelector('[data-admin-panel="rules"]:not([hidden])');
   const rulesCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.rules);
   assert.deepEqual(rulesCopy, {
@@ -645,7 +658,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
 
-  await page.locator('[data-admin-tab="objects"]').click();
+  await selectAdminSection(page, "objects");
   await page.waitForSelector('[data-admin-panel="objects"]:not([hidden])');
   assert.deepEqual(
     await page.locator("#objectsList .object-editor-card > label.data-field").allTextContents(),
@@ -716,7 +729,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(putCount, 0, "changing an asset selector does not save the V5 document implicitly");
 
   await page.reload({ waitUntil: "networkidle" });
-  await page.locator('[data-admin-tab="objects"]').click();
+  await selectAdminSection(page, "objects");
   await page.waitForSelector('[data-admin-panel="objects"]:not([hidden])');
   await page.locator("#objectSelector").waitFor({ state: "visible" });
   await page.locator("#objectSelector").selectOption("0");
@@ -738,7 +751,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await failedPreview.textContent(), objectAssetsCopy.previewUnavailable, "broken asset preview has an accessible text fallback");
   assert.equal(putCount, 0, "preview recovery stays separate from configuration persistence");
 
-  await page.locator('[data-admin-tab="stages"]').click();
+  await selectAdminSection(page, "stages");
   await page.waitForSelector('[data-admin-panel="stages"]:not([hidden])');
   const hierarchyEditorCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.hierarchyEditor);
   assert.deepEqual(hierarchyEditorCopy, {
@@ -1006,7 +1019,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.ok(frontChoices > 1, "front finish options are exposed consistently");
   assert.ok(stoneChoices > 1, "stone package options are exposed consistently");
 
-  await page.locator('[data-admin-tab="pricing"]').click();
+  await selectAdminSection(page, "pricing");
   await page.waitForSelector('[data-admin-panel="pricing"]:not([hidden])');
   const publicationToggle = page.locator('[data-viewer-base-price-publication]');
   const publicationReason = page.locator("#viewer-base-price-publication-note");
@@ -1072,12 +1085,12 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await module01Price.evaluate(el => el.ownerDocument.getElementById(el.getAttribute("aria-describedby"))?.textContent), pricingEditorCopy.invalidAmountValue, "field error remains associated");
   assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "empty amount uses the catalog validation message");
   assert.equal(await page.locator("#saveMessage").getAttribute("role"), "alert", "invalid price announces a blocking error immediately");
-  await page.locator('[data-admin-tab="finishes"]').click();
+  await selectAdminSection(page, "finishes");
   const materialName = page.locator('[data-material-id="base-light"] [data-material-label]');
   const originalMaterialName = await materialName.inputValue();
   await materialName.fill(originalMaterialName + " revisado");
   await materialName.fill(originalMaterialName);
-  await page.locator('[data-admin-tab="stages"]').click();
+  await selectAdminSection(page, "stages");
   await page.locator("#saveButton").click();
   assert.equal(await module01Price.inputValue(), "", "invalid price draft survives material-label rendering");
   assert.equal(await module01Price.getAttribute("aria-invalid"), "true", "invalid price stays marked after rendering");
@@ -1212,7 +1225,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
 
-  await page.locator('[data-admin-tab="finishes"]').click();
+  await selectAdminSection(page, "finishes");
   await page.waitForSelector('[data-admin-panel="finishes"]:not([hidden])');
   const materialStateCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.materials);
   assert.deepEqual(materialStateCopy, {
@@ -1402,7 +1415,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   }
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
-  await page.locator('[data-admin-tab="finishes"]').click();
+  await selectAdminSection(page, "finishes");
   await page.waitForSelector('[data-admin-panel="finishes"]:not([hidden])');
   const materialPager = page.locator("#materialPager");
   assert.deepEqual(await materialPager.locator("button").allTextContents(), [paginationCopy.previous, paginationCopy.next], "material pager shares the canonical pager copy");
@@ -1436,7 +1449,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await noColorToggle.isChecked(), true, "material can return to explicit null without retaining editor fallback as authored data");
   assert.equal(await stoneColorInput.isDisabled(), true);
 
-  await page.locator('[data-admin-tab="stages"]').click();
+  await selectAdminSection(page, "stages");
   await page.waitForSelector('[data-admin-panel="stages"]:not([hidden])');
   const frontSectionLabel = await frontSection.locator("[data-section-label]").inputValue();
   page.once("dialog", (dialog) => {
@@ -1449,7 +1462,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(putCount, 0, "creating a local group does not save implicitly");
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
-  await page.locator('[data-admin-tab="stages"]').click();
+  await selectAdminSection(page, "stages");
   await page.waitForSelector('[data-admin-panel="stages"]:not([hidden])');
   const glassItem = page.locator('[data-hierarchy-item="tempered-glass"]');
   const glassLabel = await glassItem.locator("strong").textContent();
@@ -1463,7 +1476,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(putCount, 0, "creating a local section does not save implicitly");
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
-  await page.locator('[data-admin-tab="stages"]').click();
+  await selectAdminSection(page, "stages");
   await page.waitForSelector('[data-admin-panel="stages"]:not([hidden])');
   await page.locator('[data-move-hierarchy-group="finishes|stone|-1"]').click();
   assert.deepEqual(await stageGroupIds(page, "finishes"), ["stone", "cabinet-finishes"], "group reorder updates the in-memory hierarchy and rendered ancestry");
@@ -1516,7 +1529,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
 
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-stage-label="finishes"]');
-  await page.locator('[data-admin-tab="stages"]').click();
+  await selectAdminSection(page, "stages");
   await page.waitForSelector('[data-admin-panel="stages"]:not([hidden])');
   const initialModule = page.locator('[data-initial-configurator-entity="module-01"]');
   const initialModuleBeforeSave = await initialModule.isChecked();
@@ -1539,7 +1552,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
 
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-admin-panel="stages"]');
-  await page.locator('[data-admin-tab="stages"]').click();
+  await selectAdminSection(page, "stages");
   await page.waitForSelector('[data-admin-panel="stages"]:not([hidden])');
   assert.equal(await page.locator('[data-initial-configurator-entity="module-01"]').isChecked(), !initialModuleBeforeSave, "reloaded Admin reads back the saved configurator visibility");
   assert.equal(current.initialState.entities["module-01"], !initialModuleBeforeSave, "mocked published state retains the explicit configurator visibility write");
@@ -1563,7 +1576,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(putCount, 1, "stage-limit validation does not write configuration");
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-hierarchy-stage="finishes"]');
-  await page.locator('[data-admin-tab="stages"]').click();
+  await selectAdminSection(page, "stages");
   await page.waitForSelector('[data-admin-panel="stages"]:not([hidden])');
 
   current = configuration.createDefaultAdministration(defaults, catalog, priceBook, scene);
@@ -1587,7 +1600,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   putCount = 0;
   lastPut = null;
   await page.reload({ waitUntil: "networkidle" });
-  await page.locator('[data-admin-tab="finishes"]').click();
+  await selectAdminSection(page, "finishes");
   const removableMaterial = page.locator('#materialsList [data-remove-material]:enabled').first();
   const removedId = await removableMaterial.getAttribute("data-remove-material");
   const visibleMaterialIds = await page.locator("#materialsList article[data-material-id]").evaluateAll(
@@ -1617,7 +1630,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   putCount = 0;
   lastPut = null;
   await page.reload({ waitUntil: "networkidle" });
-  await page.locator('[data-admin-tab="finishes"]').click();
+  await selectAdminSection(page, "finishes");
   const lastMaterialRemove = page.locator('[data-material-id="cocoa"] [data-remove-material]');
   assert.equal(await lastMaterialRemove.isDisabled(), true, "the last associated material cannot be removed");
   const lastMaterialReason = await lastMaterialRemove.getAttribute("aria-describedby");

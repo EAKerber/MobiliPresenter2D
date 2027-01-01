@@ -1,0 +1,158 @@
+{
+  "schema": "M2DARC13ErrorLineRevalidation/1",
+  "sourcePins": {
+    "app/app.js": "83f05aa7d9a7551bd7ebffdc64e0184076063524a3b2c0fd713c866ed3619368",
+    "app/viewer/public-data.js": "36306289634816897b6b1f74f3761e831d7f2d3aaa0feccd2c15c9f669752527",
+    "app/viewer/scene-adapters.js": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
+    "app/core/published-buyer-projection.js": "d296b397e5b940132621083c631ff5f8ed754000fe20c9d2b3d425212a745497",
+    "app/core/private-navigation.js": "73e113d6cf1391963016be7417d9fd90034219cb88a83618c51c475f51ec4676"
+  },
+  "lines": {
+    "app/app.js": {
+      "2753": {
+        "baselineLine": 2751,
+        "text": "          if (response.status === 422) throw new TypeError(\"invalid published configuration returned by the server\");"
+      },
+      "2754": {
+        "baselineLine": 2752,
+        "text": "          throw new Error(\"published configuration unavailable or unauthorized\");"
+      },
+      "2928": {
+        "baselineLine": 2926,
+        "text": "      failClosedPublishedConfiguration(new Error(\"configurator_runtime_unavailable\"));"
+      }
+    },
+    "app/viewer/public-data.js": {
+      "24": {
+        "baselineLine": 24,
+        "text": "    if (!response.ok) throw new Error(\"public_modules_unavailable\");"
+      },
+      "35": {
+        "baselineLine": 32,
+        "text": "      throw new TypeError(\"invalid_public_module_projection\");"
+      },
+      "38": {
+        "baselineLine": 35,
+        "text": "      throw new TypeError(\"invalid_public_module_visibility\");"
+      },
+      "42": {
+        "baselineLine": 39,
+        "text": "      throw new TypeError(\"invalid_public_module_membership\");"
+      },
+      "48": {
+        "baselineLine": 45,
+        "text": "      throw new TypeError(\"invalid_public_finish\");"
+      },
+      "55": {
+        "baselineLine": 52,
+        "text": "      throw new TypeError(\"invalid_public_module_visibility\");"
+      },
+      "66": {
+        "baselineLine": 63,
+        "text": "        throw new TypeError(\"invalid_public_finish\");"
+      },
+      "76": {
+        "baselineLine": 73,
+        "text": "        throw new TypeError(\"invalid_public_module_projection\");"
+      },
+      "83": {
+        "baselineLine": 80,
+        "text": "      )) throw new TypeError(\"invalid_public_base_price\");"
+      },
+      "88": {
+        "baselineLine": 85,
+        "text": "        throw new TypeError(\"invalid_public_module_dimensions\");"
+      }
+    },
+    "app/viewer/scene-adapters.js": {
+      "102": {
+        "baselineLine": 101,
+        "text": "        [base, layers, hotspots, frame].forEach((node) => { node.hidden = true; }); fallback.hidden = false;"
+      },
+      "110": {
+        "baselineLine": 109,
+        "text": "        if (!baseFinish) throw new Error(\"Acabamento inicial ausente do catálogo: \" + selectedFinishId);"
+      },
+      "198": {
+        "baselineLine": 197,
+        "text": "        if (stage) throw new Error(\"Viewer scene already mounted on another element\");"
+      },
+      "249": {
+        "baselineLine": 248,
+        "text": "      throw new Error(\"Contratos Scene2D/ProductCatalog2D incompletos para a integração pública.\");"
+      },
+      "255": {
+        "baselineLine": 254,
+        "text": "      throw new Error(\"Componente compartilhado da cena incompatível com o viewer.\");"
+      },
+      "258": {
+        "baselineLine": 257,
+        "text": "      throw new Error(\"Contrato de acabamentos incompatível com as máscaras da cena.\");"
+      },
+      "268": {
+        "baselineLine": 267,
+        "text": "        throw new TypeError(\"Unknown or invalid published module: \" + entry?.id);"
+      },
+      "284": {
+        "baselineLine": 283,
+        "text": "      throw new TypeError(\"Duplicate published module\");"
+      },
+      "286": {
+        "baselineLine": 285,
+        "text": "    if (!modules.length) throw new Error(\"O catálogo não contém módulos associados à cena.\");"
+      },
+      "304": {
+        "baselineLine": 303,
+        "text": "            throw new TypeError(\"Invalid public module visibility: \" + id);"
+      },
+      "310": {
+        "baselineLine": 309,
+        "text": "        if (typeof publicState.selectedEntityId !== \"string\") throw new TypeError(\"Invalid public module selection\");"
+      },
+      "316": {
+        "baselineLine": 315,
+        "text": "          throw new TypeError(\"Unknown public finish: \" + publicState.finishId);"
+      },
+      "325": {
+        "baselineLine": 324,
+        "text": "      throw new TypeError(\"Invalid public finish options\");"
+      },
+      "336": {
+        "baselineLine": 335,
+        "text": "          throw new TypeError(\"Invalid published finish\");"
+      },
+      "347": {
+        "baselineLine": 346,
+        "text": "      throw new TypeError(\"Invalid public finish availability or selected finish\");"
+      }
+    },
+    "app/core/published-buyer-projection.js": {
+      "14": {
+        "baselineLine": 14,
+        "text": "      throw new TypeError(\"published buyer configuration is required\");"
+      },
+      "18": {
+        "baselineLine": 18,
+        "text": "    if (!isV3 && !isV5) throw new TypeError(\"unsupported published buyer configuration schema\");"
+      },
+      "39": {
+        "baselineLine": 39,
+        "text": "        if (!declared) throw new TypeError(\"published stage missing from normalized flow: \" + stage.id);"
+      },
+      "204": {
+        "baselineLine": 204,
+        "text": "      throw new TypeError(\"invalid published buyer payload\");"
+      }
+    },
+    "app/core/private-navigation.js": {
+      "86": {
+        "baselineLine": 86,
+        "text": "        if (!response.ok) throw new Error(\"session_revocation_failed\");"
+      },
+      "244": {
+        "baselineLine": 232,
+        "text": "      if (!response.ok) throw new Error(\"session_lookup_failed\");"
+      }
+    }
+  }
+}

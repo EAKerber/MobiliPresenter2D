@@ -1,0 +1,113 @@
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const http = require("node:http");
+const path = require("node:path");
+const { chromium } = require("playwright");
+const root = path.resolve(__dirname, "../..");
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
+  ".webp": "image/webp", ".avif": "image/avif" };
+
+function serve(req, res) {
+  let pathname;
+  try { pathname = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname); }
+  catch { res.writeHead(400).end(); return; }
+  const file = path.resolve(root, "." + pathname);
+  if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
+  fs.readFile(file, (error, data) => {
+    if (error) { res.writeHead(404).end(); return; }
+    res.writeHead(200, { "content-type": types[path.extname(file)] || "application/octet-stream" }).end(data);
+  });
+}
+async function assertLoaded(page) {
+  await page.waitForFunction(() => {
+    const images = [...document.querySelectorAll(".stage img")];
+    return images.length > 1 && images.every(image => image.complete && image.naturalWidth > 0);
+  });
+}
+async function scenario(browser, url, viewport) {
+  const context = await browser.newContext({ viewport });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("response", response => { if (response.status() >= 400) errors.push(response.status() + " " + response.url()); });
+  page.on("requestfailed", request => errors.push(request.url() + " " + request.failure()?.errorText));
+  try {
+    await page.goto(url);
+    await assertLoaded(page);
+    const scene = page.locator("#scene");
+    assert.equal(await scene.inputValue(), "cozinha-01");
+    const kitchenMasks = await page.locator(".finish-layer[data-mask-asset]").count();
+    assert.ok(kitchenMasks > 0, "kitchen masks are present");
+    for (const layer of await page.locator(".finish-layer[data-mask-asset]").all()) {
+      assert.match(await layer.evaluate(node => node.style.getPropertyValue("--mask-image")), /^url\(/);
+    }
+    const mask = page.locator(".finish-layer[data-mask-asset]").first();
+    const maskedId = await mask.evaluate(node => node.closest(".layer-group").dataset.entityId);
+    const maskedIndex = await page.evaluate(id => CASA_EM_MODULOS_CATALOG.modules.findIndex(m => m.entityId === id), maskedId);
+    assert.ok(maskedIndex >= 0, "masked group has a catalog control");
+    assert.match(await mask.evaluate(node => getComputedStyle(node).maskImage), /^url\(/);
+    const maskedToggle = page.locator("#controls input").nth(maskedIndex);
+    const maskedGroup = page.locator('.layer-group[data-entity-id="' + maskedId + '"]');
+    await maskedToggle.uncheck();
+    assert.equal(await maskedGroup.isHidden(), true, "mask group hides with its entity");
+    await maskedToggle.check();
+    assert.equal(await maskedGroup.isVisible(), true, "mask group returns with its entity");
+    const kitchenFirst = page.locator('[data-select-scene-entity="module-01"]');
+    await kitchenFirst.focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await kitchenFirst.getAttribute("aria-pressed"), "true");
+    const kitchenToggle = page.locator("#controls label").first().locator("input");
+    await kitchenToggle.uncheck();
+    assert.equal(await page.locator('.layer-group[data-entity-id="module-01"]').isHidden(), true);
+    assert.equal(await kitchenFirst.isDisabled(), true);
+    assert.equal(await kitchenFirst.getAttribute("aria-pressed"), "false");
+
+    await scene.selectOption("lavanderia-estudo");
+    await assertLoaded(page);
+    assert.equal(await page.locator(".finish-layer").count(), 0, "no kitchen masks leak into laundry");
+    assert.equal(await page.locator(".layer-group").count(), 2);
+    assert.equal(await page.locator("#controls input:checked").count(), 2);
+    const upper = page.locator('[data-select-scene-entity="laundry-upper"]');
+    const base = page.locator('[data-select-scene-entity="laundry-base"]');
+    assert.equal(await upper.getAttribute("aria-pressed"), "true");
+    await base.focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await base.getAttribute("aria-pressed"), "true");
+    assert.equal(await upper.getAttribute("aria-pressed"), "false");
+    const baseToggle = page.locator("#controls label").nth(1).locator("input");
+    await baseToggle.uncheck();
+    assert.equal(await page.locator('.layer-group[data-entity-id="laundry-base"]').isHidden(), true);
+    assert.equal(await base.isDisabled(), true);
+    assert.equal(await base.getAttribute("aria-pressed"), "false");
+    await baseToggle.check();
+    assert.equal(await base.isEnabled(), true);
+    assert.equal(await page.locator('.layer-group[data-entity-id="laundry-base"]').isVisible(), true);
+
+    await scene.selectOption("cozinha-01");
+    await assertLoaded(page);
+    assert.equal(await page.locator(".finish-layer[data-mask-asset]").count(), kitchenMasks);
+    assert.equal(await page.locator("#controls input:checked").count(), await page.locator("#controls input").count());
+    assert.equal(await kitchenFirst.getAttribute("aria-pressed"), "true");
+    assert.equal(await kitchenFirst.isEnabled(), true);
+    assert.equal(await page.locator('[data-select-scene-entity="laundry-base"]').count(), 0);
+    assert.deepEqual(errors, [], "no page or asset errors");
+  } finally { await context.close(); }
+}
+(async () => {
+  const server = http.createServer(serve);
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  let browser;
+  try {
+    browser = await chromium.launch({ headless: true });
+    const url = "http://127.0.0.1:" + server.address().port + "/tests/fixtures/scene-lab/index.html";
+    for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+      await scenario(browser, url, viewport);
+      console.log("SCN04-06 local scene lab PASS", viewport.width + "x" + viewport.height);
+    }
+  } finally {
+    if (browser) await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

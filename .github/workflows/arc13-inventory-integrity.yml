@@ -15,6 +15,12 @@ on:
       - 'architecture/fragments/primary-header.routes.json'
       - 'architecture/generated/primary-pages.manifest.json'
       - 'architecture/arc13/ui-text-candidates.json'
+      - 'docs/architecture/arc13/v10-source-revalidation.json'
+      - 'tools/arc13/v10_revalidation.py'
+      - 'tools/arc13/target-line-revalidation.json'
+      - 'tools/arc13/error-line-revalidation.json'
+      - 'tests/arc13-v10-test-helpers.cjs'
+      - 'tests/arc13_v10_revalidation_test.py'
       - 'docs/architecture/arc13/loc006-admin-runtime-copy-adjudication-2026-11-30.json'
       - 'docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json'
       - 'docs/architecture/arc13/loc006-admin-product-configuration-adjudication-2026-11-30.json'
@@ -82,6 +88,12 @@ on:
       - 'architecture/fragments/primary-header.routes.json'
       - 'architecture/generated/primary-pages.manifest.json'
       - 'architecture/arc13/ui-text-candidates.json'
+      - 'docs/architecture/arc13/v10-source-revalidation.json'
+      - 'tools/arc13/v10_revalidation.py'
+      - 'tools/arc13/target-line-revalidation.json'
+      - 'tools/arc13/error-line-revalidation.json'
+      - 'tests/arc13-v10-test-helpers.cjs'
+      - 'tests/arc13_v10_revalidation_test.py'
       - 'docs/architecture/arc13/loc006-admin-runtime-copy-adjudication-2026-11-30.json'
       - 'docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json'
       - 'docs/architecture/arc13/loc006-admin-product-configuration-adjudication-2026-11-30.json'
@@ -150,6 +162,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch pinned ARC-13 historical source for v1.0 revalidation
+        run: git fetch --no-tags --depth=1 origin 9e046a7644a1dacdee844f402ef6d03167496b1d
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -160,6 +174,8 @@ jobs:
         run: node --test tests/ci/workflow-readiness-contract.test.cjs
       - name: Install the pinned parser
         run: npm ci --prefix tools/arc13
+      - name: Verify v1.0 source revalidation rejects drift
+        run: python tests/arc13_v10_revalidation_test.py
       - name: Verify source-map normalization and catalog whitespace mapping
         run: python tests/arc13_line_ending_normalization_test.py
       - name: Verify canonical catalog structure and reject ambiguous authored keys

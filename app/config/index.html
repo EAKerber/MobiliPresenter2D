@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head><script>document.documentElement.classList.add("js-config-loading");</script><style>html.js-config-loading:not([data-published-configuration-status="validated"]) .workspace { visibility: hidden !important; }</style>
+  <head><script>document.documentElement.classList.add("js-config-loading"); if (["campaignId","roomId","unitId"].some(function(k){return new URLSearchParams(location.search).has(k)})) document.documentElement.dataset.campaignContext="true";</script><style>html.js-config-loading:not([data-published-configuration-status="validated"]) .workspace { visibility: hidden !important; }</style>
 <script src="/core/ui-copy.js?v=published-retry-2"></script><script src="/core/ui-theme.js?v=theme-history-v0002"></script>
 <link rel="icon" type="image/x-icon" href="/branding/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/branding/favicon-32.png">
@@ -42,6 +42,7 @@
         opacity: .58;
       }
     </style>
+  <link rel="stylesheet" href="/core/public-campaign-context.css?v=campaign-v1">
   <link rel="stylesheet" href="/ui-theme.css?v=ui-theme-shared-r3">
 </head>
   <body>
@@ -228,20 +229,20 @@
       </aside>
     </main>
 
-    <script src="data/scene-data.js?v=runtime-v58"></script>
+    <script src="data/scene-data.js?v=runtime-v58&amp;structure=1"></script>
     <script src="data/catalog-data.js?v=runtime-v58"></script>
     <script src="data/configurator-settings.js?v=admin-config-v2"></script>
     <script src="data/hierarchy-defaults.js?v=hierarchy-defaults-v2"></script>
     <script src="data/mock-price-book.js?v=runtime-v58"></script>
     <script src="data/mask-data.js?v=runtime-v58"></script>
-    <script src="core/state.js?v=runtime-v58"></script>
+    <script src="core/state.js?v=runtime-v58&amp;scene-context=1"></script>
     <script src="core/visibility.js?v=runtime-v58"></script>
     <script src="core/validation.js?v=runtime-v58"></script>
     <script src="core/scene-state-signature.js?v=runtime-v58"></script>
     <script src="core/finishes.js?v=runtime-v58"></script>
     <script src="core/scene-geometry.js?v=runtime-v58"></script>
     <script src="core/technical-drawings.js?v=runtime-v58"></script>
-    <script src="core/scene-component.js?v=scene-selection-copy-1"></script>
+    <script src="core/scene-component.js?v=scene-selection-copy-1&amp;structure=1"></script>
     <script src="core/pricing-contract.js?v=runtime-v58"></script>
     <script src="core/pricing.js?v=runtime-v58&amp;amount-rule=1"></script>
     <script src="core/item-capabilities.js?v=cp-sd-01a-v1"></script>
@@ -258,6 +259,8 @@
     <script src="data/stone-data.js?v=runtime-v58"></script>
     <script src="core/stone.js?v=runtime-v58"></script>
     <script src="config/static-copy.js?v=3"></script>
+    <script src="../core/campaign-scene-bindings.js?v=campaign-v1"></script><script src="../core/public-campaign-context.js?v=campaign-v1"></script>
+    <script src="/config/campaign-workspace.js?v=campaign-v1"></script><script src="../landing/campaign-browser.js?v=campaign-v1"></script>
     <script src="app.js?v=runtime-v58&amp;finish-feedback=1&amp;focus=1&amp;requirements=1&amp;dimensions=1&amp;dimension-copy=1&amp;history=1&amp;price-boundary=1&amp;estimate-text=1&amp;control-focus=1&amp;summary-copy=1&amp;count-agreement=1&amp;startup-guard=1&amp;dimension-catalog=1&amp;handle-count=1&amp;carousel-motion=1&amp;detail-focus=1&amp;published-retry=4&amp;disabled-reason=1"></script>
     <script type="module" src="/core/private-navigation.bundle.js?v=private-menu-session-v4"></script>
     <script>
