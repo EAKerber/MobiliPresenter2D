@@ -320,6 +320,16 @@ const server = http.createServer((req, res) => {
       await template.getByRole("button",{name:"Mover seção para cima"}).nth(1).click();
       assert.equal(await template.getByLabel("Identificador da seção").first().inputValue(),"section-2");
       assert.equal(await page.evaluate(()=>document.activeElement.dataset.templateOrder),"section:0");
+      const writesBeforePreview=commercialWrites;
+      await template.getByLabel("Condicional").first().check();
+      await template.getByLabel("Identificador da condição").fill("cabinet");
+      const preview=template.getByRole("group",{name:"Prévia do modelo"});
+      await preview.getByRole("button",{name:"Gerar prévia"}).click();
+      assert.equal(await preview.getByText("Segunda",{exact:true}).count(),0);
+      await preview.getByLabel("IDs de módulos presentes, separados por vírgula").fill("cabinet");
+      await preview.getByRole("button",{name:"Gerar prévia"}).click();
+      await preview.getByText("Segunda",{exact:true}).waitFor();
+      assert.equal(commercialWrites,writesBeforePreview,"preview does not publish or approve");
       await template.getByLabel("Estado").selectOption("approved");
       await template.getByLabel("Revisei e aprovo manualmente o texto deste modelo").check();
       await resources.getByRole("button",{name:"Publicar recursos"}).click();

@@ -509,3 +509,34 @@ test("public disclosure remains scoped for a separately named collection using a
   collection.sceneVersion = 2;
   assert.equal(publicCampaign.publicCampaignContext(catalog, selection, at).code, "context_not_disclosed");
 });
+
+
+test("public disclosure fails closed when the physical scene revision no longer matches its binding", () => {
+  const { readFileSync } = require("node:fs");
+  const { runInNewContext } = require("node:vm");
+  const physical = require("../app/data/scene-data.js");
+  const source = readFileSync(require.resolve("../app/core/campaign-public.js"), "utf8");
+  const catalog = fixture();
+  catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1,
+    enabled: true, approved: true, showPrices: true }];
+  for (const changed of [{ ...physical, manifestVersion: "unreviewed-revision" }, { ...physical, id: "other-scene" }]) {
+    const module = { exports: {} };
+    runInNewContext(source, { module, require: path => path === "../data/scene-data.js" ? changed : require("../app/core/" + path.slice(2)) });
+    const api = module.exports;
+    assert.equal(api.projectPublicCampaigns(catalog, "", at).campaigns.length, 0);
+    assert.equal(api.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1" }, at).code, "context_not_disclosed");
+  }
+});
+
+test("the actual local laundry study cannot be disclosed as a commercial scene", () => {
+  require("../app/data/laundry-study.js");
+  const study = globalThis.CASA_LAUNDRY_STUDY;
+  const catalog = fixture();
+  catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1,
+    enabled: true, approved: true, showPrices: true }];
+  catalog.collections[0].sceneId = study.scene.id;
+  catalog.collections[0].sceneVersion = 1;
+  assert.equal(publicCampaign.projectPublicCampaigns(catalog, "", at).campaigns.length, 0);
+  assert.equal(publicCampaign.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1" }, at).code, "context_not_disclosed");
+  assert.equal(study.capabilities.public, false);
+});
