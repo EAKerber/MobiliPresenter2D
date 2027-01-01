@@ -152,3 +152,22 @@ test("CAM-10 campaign handle price reaches the commercial snapshot", () => {
   assert.equal(snapshot.totalCents, result.estimate.totalCents);
   assert.equal(snapshot.state.globalSelections.handleId, product.id);
 });
+
+test("distinct published collections and revisions can use the same reviewed scene", () => {
+  const input = fixture();
+  const second = structuredClone(input.campaignCatalog.collections[0]);
+  second.id = "laundry-furniture"; second.revision = 2;
+  // Revisions are sequential for each collection.
+  input.campaignCatalog.collections.push({ ...structuredClone(second), revision: 1 }, second);
+  const book = structuredClone(input.campaignCatalog.priceBooks[0]);
+  book.collectionId = second.id; book.collectionRevision = 2;
+  input.campaignCatalog.priceBooks.push(book);
+  Object.assign(input.campaignCatalog.bindings[0], { collectionId: second.id, collectionRevision: 2 });
+  const result = resolver.resolveConfiguration(input);
+  assert.equal(result.ok, true, JSON.stringify(result));
+  assert.equal(result.context.collectionId, second.id);
+  assert.equal(result.context.collectionRevision, 2);
+  assert.ok(result.estimate.totalCents > 0);
+  input.campaignCatalog.collections.find(row => row.id === second.id && row.revision === 2).sceneVersion = 999;
+  assert.equal(resolver.resolveConfiguration(input).code, "scene_unavailable");
+});

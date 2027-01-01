@@ -64,16 +64,18 @@ test("legacy URLs remain unchanged and partial or repeated contexts fail", () =>
     assert.throws(() => api.selection(search));
   }
 });
-test("scene bindings require exact collection, scene and revision", () => {
+test("scene bindings require a reviewed scene and valid collection revision", () => {
   assert.equal(bindings.resolve("kitchen", 1, "kitchen-scene", 1).sceneId, scene.id);
-  assert.equal(bindings.resolve("kitchen", 2, "kitchen-scene", 1), null);
+  assert.equal(bindings.resolve("another-collection", 2, "kitchen-scene", 1).sceneId, scene.id);
+  assert.equal(bindings.resolve("kitchen", 0, "kitchen-scene", 1), null);
+  assert.equal(bindings.resolve("__proto__", 1, "kitchen-scene", 1), null);
   assert.equal(bindings.resolve("kitchen", 1, "other-scene", 1), null);
   assert.equal(bindings.resolve("kitchen", 1, "kitchen-scene", 2), null);
 });
 test("context rejects mismatches and unknown or duplicate modules", () => {
   assert.equal(api.validate(payload, requested, scene).modules.length, 2);
   for (const patch of [{ ok: false }, { campaignId: "other" }, { roomId: "other" },
-    { unitId: "u1" }, { collectionRevision: 2 }, { sceneVersion: 2 }, { campaignRevision: 0 },
+    { unitId: "u1" }, { collectionRevision: 0 }, { sceneVersion: 2 }, { campaignRevision: 0 },
     { modules: [{ id: "unknown", status: "available" }] },
     { modules: [{ id: "module-01", status: "available" }, { id: "module-01", status: "available" }] },
     { modules: [{ id: "module-01", status: "unknown" }] }]) {

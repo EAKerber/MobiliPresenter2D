@@ -424,3 +424,65 @@ test("first publication cannot invent a campaign revision history",async()=>{
   const result=await publication.publishCampaignCatalog({store,expectedRevision:0,catalog});
   assert.equal(result.code,"history_conflict");assert.equal(writes,0);
 });
+
+test("authorized publication requires explicit disclosure review and re-review of changed scope", async () => {
+  const { campaignCatalogHandler } = await import("../netlify/access/campaign-catalog-handler.mjs");
+  let value = null, etag = "0", writes = 0;
+  const store = {
+    async getWithMetadata() { return value && { data: JSON.stringify(value), etag }; },
+    async setJSON(key, next, condition) {
+      assert.equal(key, "published");
+      if (condition.onlyIfNew ? value !== null : condition.onlyIfMatch !== etag) return { modified: false };
+      value = structuredClone(next); etag = String(++writes);
+      return { modified: true, etag };
+    }
+  };
+  const handler = campaignCatalogHandler({ getUser: async () => ({ id: "admin", app_metadata: { roles: ["admin"] } }),
+    campaignStore: () => store });
+  const put = (catalog, expectedRevision, disclosureApproved) => handler(new Request("https://example.test/api/campaign-catalog", {
+    method: "PUT", headers: { origin: "https://example.test", "content-type": "application/json" },
+    body: JSON.stringify({ catalog, expectedRevision, disclosureApproved })
+  }));
+  const catalog = fixture();
+  catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1,
+    enabled: true, approved: true, showPrices: false }];
+  for (const flag of [undefined, false, "true"]) {
+    const response = await put(catalog, 0, flag);
+    assert.equal(response.status, 409);
+    assert.equal((await response.json()).error, "disclosure_review_required");
+  }
+  assert.equal(writes, 0);
+  assert.equal((await put(catalog, 0, true)).status, 200);
+  const changed = structuredClone(catalog);
+  changed.campaigns[0].addresses = [{ ...changed.campaigns[0].addresses[0], number: "2" }];
+  changed.campaigns[0].revision++;
+  assert.equal((await put(changed, 1)).status, 409);
+  assert.equal(writes, 1);
+  assert.equal((await put(changed, 1, true)).status, 200);
+  const withdrawn = structuredClone(changed);
+  withdrawn.disclosures[0].enabled = false;
+  assert.equal((await put(withdrawn, 2)).status, 200);
+  assert.equal(value.history.length, 2);
+});
+
+test("public disclosure remains scoped for a separately named collection using a reviewed scene", () => {
+  const catalog = fixture();
+  const collection = structuredClone(catalog.collections[0]);
+  collection.id = "other-furniture";
+  catalog.collections.push(collection);
+  const book = structuredClone(catalog.priceBooks[0]);
+  book.collectionId = collection.id;
+  catalog.priceBooks.push(book);
+  catalog.bindings[0].collectionId = collection.id;
+  catalog.disclosures = [{ campaignId: "alpha", collectionId: collection.id, collectionRevision: 1,
+    enabled: true, approved: false, showPrices: true }];
+  const selection = { campaignId: "alpha", roomId: "r1" };
+  assert.equal(publicCampaign.publicCampaignContext(catalog, selection, at).code, "context_not_disclosed");
+  catalog.disclosures[0].approved = true;
+  const result = publicCampaign.publicCampaignContext(catalog, selection, at);
+  assert.equal(result.ok, true);
+  assert.equal(result.collectionId, collection.id);
+  assert.equal(result.modules[0].priceCents, 10000);
+  collection.sceneVersion = 2;
+  assert.equal(publicCampaign.publicCampaignContext(catalog, selection, at).code, "context_not_disclosed");
+});

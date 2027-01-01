@@ -74,7 +74,8 @@ export async function writeV10Fixture({ env, configurationStore, campaignStore }
   const catalog = prepareCampaigns();
   const v5 = await writeDeployFixture({ env, store: configurationStore, targets });
   assert.equal(v5.status, "DOM010_DEPLOY_STORE_V5_VERIFIED", "V10_FIXTURE_V5_WRITE_FAILED");
-  const saved = await publication.publishCampaignCatalog({ store: campaignStore, expectedRevision: 0, catalog });
+  // Synthetic fixture only, after the exact deploy target and empty stores were verified.
+  const saved = await publication.publishCampaignCatalog({ store: campaignStore, expectedRevision: 0, catalog, disclosureApproved: true });
   assert.equal(saved.ok, true, "V10_FIXTURE_CAMPAIGN_WRITE_FAILED");
   const readback = await publication.readCampaignPublication(campaignStore);
   assert.equal(readback.kind, "valid", "V10_FIXTURE_CAMPAIGN_READBACK_INVALID");
