@@ -1,3 +1,10 @@
+import "../core/campaign-disclosure-review.js";
+const { disclosuresRequiringReview } = globalThis.CasaCampaignDisclosureReview;
+export { disclosuresRequiringReview };
+// A confirmation applies only to the exact draft displayed to the operator.
+export function hasCurrentDisclosureApproval(base, candidate, reviewed) {
+  return disclosuresRequiringReview(base, candidate).length > 0 && reviewed === JSON.stringify(candidate);
+}
 const text = (label, type = "text") => ({ label, type });
 const number = label => text(label, "number");
 const object = fields => ({ type: "object", fields });
@@ -102,24 +109,6 @@ export function campaignRevisionOptions(catalog, field, owner = {}) {
 }
 
 // A changed public disclosure needs a fresh review, including price visibility.
-export function disclosuresRequiringReview(base, candidate) {
-  const key = row => JSON.stringify([row.campaignId, row.collectionId, row.collectionRevision]);
-  const previous = new Map((base?.disclosures || []).map(row => [key(row), row]));
-  const disclosureScope = (catalog, row) => {
-    const bindings = (catalog?.bindings || []).filter(b => b.campaignId === row.campaignId
-      && b.collectionId === row.collectionId && b.collectionRevision === row.collectionRevision);
-    const roomIds = new Set(bindings.map(b => b.roomId));
-    const floors = (catalog?.rooms || []).filter(r => roomIds.has(r.id)).map(r => r.floorPlanId);
-    const towers = (catalog?.floorPlans || []).filter(f => floors.includes(f.id)).map(f => f.towerId);
-    const developments = (catalog?.towers || []).filter(t => towers.includes(t.id)).map(t => t.developmentId);
-    return [catalog?.campaigns?.find(c => c.id === row.campaignId)?.addresses, bindings,
-      (catalog?.developments || []).filter(d => developments.includes(d.id))];
-  };
-  return (candidate?.disclosures || []).filter(row => row.enabled === true && row.approved === true
-    && (JSON.stringify(previous.get(key(row))) !== JSON.stringify(row)
-      || JSON.stringify(disclosureScope(base, row)) !== JSON.stringify(disclosureScope(candidate, row))));
-}
-
 function blank(schema) {
   switch (schema.type) {
     case "constant": return schema.value;
@@ -568,15 +557,17 @@ function initialize() {
     if (busy || uncertain || conflict || validate().length) return;
     const current=++epoch, candidate=prepareCampaignDraft(draft,base);
     const disclosures = disclosuresRequiringReview(base, candidate);
-    if (disclosures.length && reviewedDisclosure !== JSON.stringify(candidate)) return;
+    const disclosureApproved = hasCurrentDisclosureApproval(base, candidate, reviewedDisclosure);
+    if (disclosures.length && !disclosureApproved) return;
     reviewedDisclosure = null;
     busy=true; confirmPublish=false; notice="Publicando…"; render();
     try {
       const response=await fetch("/api/campaign-catalog",{method:"PUT",credentials:"same-origin",cache:"no-store",
-        headers:{"Content-Type":"application/json"},body:JSON.stringify({expectedRevision:revision,catalog:candidate})});
+        headers:{"Content-Type":"application/json"},body:JSON.stringify({expectedRevision:revision,catalog:candidate,disclosureApproved})});
       const payload=await response.json();
       if (current !== epoch) return;
       if (response.status === 409 && ["revision_conflict", "source_etag_conflict", "readback_etag_conflict"].includes(payload.error)) { conflict=true; reconciliation=null; notice="Conflito de revisão. Compare o catálogo publicado para recuperar o rascunho."; return; }
+      if (response.status === 409 && payload.error === "disclosure_review_required") { notice="Confirme novamente a divulgação pública antes de publicar."; return; }
       if (response.status === 409 && payload.error === "history_conflict") { notice="A alteração modificaria o histórico publicado. Revise o rascunho antes de publicar."; return; }
       if (!response.ok || payload.revision !== revision+1 || !equal(payload.catalog,candidate)) throw new Error("unconfirmed");
       const read=await fetch("/api/campaign-catalog",{credentials:"same-origin",cache:"no-store"});

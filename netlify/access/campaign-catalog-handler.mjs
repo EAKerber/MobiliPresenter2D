@@ -36,7 +36,8 @@ export function campaignCatalogHandler({ getUser, campaignStore }) {
   catch { return respond({ error: "invalid_json" }, 400); }
   try {
     const result = await publication.publishCampaignCatalog({
-      store: campaignStore(context), expectedRevision: payload?.expectedRevision, catalog: payload?.catalog
+      store: campaignStore(context), expectedRevision: payload?.expectedRevision, catalog: payload?.catalog,
+      disclosureApproved: payload?.disclosureApproved
     });
     if (!result.ok) return respond({ error: result.code }, result.status);
     return respond(publication.selectPublicationSnapshot(result.value, new URLSearchParams()).value);

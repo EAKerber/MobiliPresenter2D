@@ -1510,9 +1510,24 @@
         "app/data/hierarchy-defaults.js",
         "app/data/configurator-settings.js",
         "app/data/mask-data.js",
-        "app/data/stone-data.js"
+        "app/data/stone-data.js",
+        "app/core/scene-context.js",
+        "app/data/laundry-study.js",
+        "tests/scene-context.test.mjs",
+        "tests/scene-capability-matrix.test.mjs",
+        "docs/architecture/scene-v10-capability-matrix.json",
+        "tests/ci/scene-lab-browser.cjs",
+        "tests/fixtures/scene-lab/**"
       ],
       "execution": [
+        {
+          "workflow": ".github/workflows/v10-campaign-commercial-contracts.yml",
+          "scope": "pull_request and push on main/development; scene browser runs for scene changes",
+          "commands": [
+            "node tests/ci/scene-lab-browser.cjs"
+          ],
+          "assertion": "Local second-scene switching, visibility, keyboard selection and mask isolation; no hosted publication."
+        },
         {
           "workflow": ".github/workflows/stone-browser.yml",
           "scope": "pull_request on all bases and push on main for app changes",

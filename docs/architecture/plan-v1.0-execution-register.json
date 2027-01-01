@@ -194,9 +194,11 @@
         "tests/scene-context.test.mjs",
         "app/viewer/scene-adapters.test.mjs",
         "app/core/state.js",
-        "app/data/scene-data.js"
+        "app/data/scene-data.js",
+        "app/core/campaign-scene-bindings.js",
+        "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "O contexto valida e mantém uma cópia imutável dos dados de domínio. Alterações posteriores do chamador não invalidam o estado e o cache já criados. Capacidades comerciais e publicação da segunda cena seguem seus gates."
+      "limitations": "Coleções publicadas distintas e novas revisões podem usar uma cena física revisada. Cenas desconhecidas continuam indisponíveis. A segunda cena ainda depende dos gates comerciais e hospedados."
     },
     {
       "id": "SCN-04",
@@ -279,9 +281,11 @@
         "tests/scene-context.test.mjs",
         "app/viewer/scene-adapters.test.mjs",
         "app/core/state.js",
-        "app/data/scene-data.js"
+        "app/data/scene-data.js",
+        "app/core/campaign-scene-bindings.js",
+        "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "Snapshots locais isolam os dados de cena, catálogo, máscaras, preços e capacidades. O chamador pode criar nova revisão sem alterar a anterior. A segunda cena permanece condicionada aos gates próprios."
+      "limitations": "Vínculo entre coleção e cena física parametrizado por identidade e versão da cena, com testes locais de coleções distintas. Homologação da segunda cena permanece pendente."
     },
     {
       "id": "CAM-01",
@@ -480,9 +484,12 @@
         "app/admin/commercial-resources-admin.mjs",
         "tests/admin-navigation-browser.cjs",
         "tests/campaign-admin-references.test.mjs",
-        "tests/campaign-revision-options.test.mjs"
+        "tests/campaign-revision-options.test.mjs",
+        "app/core/campaign-disclosure-review.js",
+        "tests/campaign-disclosure-review.test.mjs",
+        "tests/campaign-contract.test.cjs"
       ],
-      "limitations": "Selecao local de referencias e revisoes respeita campanha, colecao e planta. Publicacao e homologacao autenticada permanecem pendentes."
+      "limitations": "A confirmação de divulgação é exigida pelo servidor para novo escopo e a interface invalida a confirmação ao alterar o rascunho. Homologação autenticada e publicação permanecem separadas."
     },
     {
       "id": "ADM-04",
@@ -668,9 +675,11 @@
         "app/core/public-campaign-context.js",
         "app/landing/campaign-browser.js",
         "app/viewer/public-data.js",
-        "tests/public-campaign-context.test.mjs"
+        "tests/public-campaign-context.test.mjs",
+        "app/core/campaign-disclosure-review.js",
+        "tests/campaign-contract.test.cjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "O servidor exige confirmação explícita para nova divulgação ou mudança de endereço, vínculo ou vigência. Testes locais cobrem retirada e extensão. Homologação hospedada permanece pendente."
     },
     {
       "id": "PUB-03",
@@ -1128,9 +1137,10 @@
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
-        "tests/ci/workflow-inventory.test.mjs"
+        "tests/ci/workflow-inventory.test.mjs",
+        "tools/ci/test-impact-bundles.json"
       ],
-      "limitations": "Seletor consultivo e fallback conservador testados; confirmar incidência dos caminhos novos e resultados no CI."
+      "limitations": "O mapa agora encaminha fontes e testes da cena ao gate existente, com teste de incidência e fallback conservador. Confirmar resultados do CI do lote."
     },
     {
       "id": "GAT-05",
@@ -1362,6 +1372,13 @@
       "development": "9562b1249814dc52ae551b5bff70cb8b138f2847",
       "workflowsPassed": 17,
       "hosted": "Build hospedado dispensado. Um workflow de prova específica foi skipped; gates de inventário e impacto passaram após revalidação das fontes."
+    },
+    {
+      "pr": 1724,
+      "source": "afcab4d6c273ae19108d544928c26a5c717af574",
+      "development": "410faef3a57058295fab81bb1ca4219c410f1a98",
+      "workflowsPassed": 15,
+      "hosted": "Sem nova prévia. Um workflow ignorado; testes locais e CI no SHA exato."
     }
   ],
   "progress": {

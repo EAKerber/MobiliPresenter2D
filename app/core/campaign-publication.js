@@ -3,6 +3,7 @@
 const { readRawPublished } = require("./published-configuration.js");
 const { digestJson } = require("../tools/v5-publication-preflight.js");
 const campaign = require("./campaign-contract.js");
+const { disclosuresRequiringReview } = require("./campaign-disclosure-review.js");
 
 const SCHEMA = "CampaignPublication 1.0";
 const fail = (code, status = 422) => ({ ok: false, code, status });
@@ -79,7 +80,7 @@ async function readCampaignPublication(store) {
   return { kind: "valid", value: raw.value, etag: raw.etag };
 }
 
-async function publishCampaignCatalog({ store, expectedRevision, catalog }) {
+async function publishCampaignCatalog({ store, expectedRevision, catalog, disclosureApproved }) {
   if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0) return fail("revision_required");
   if (campaign.validateCatalog(catalog).length) return fail("invalid_campaign_catalog");
   let current;
@@ -89,6 +90,8 @@ async function publishCampaignCatalog({ store, expectedRevision, catalog }) {
   if ((current.kind === "missing" ? 0 : current.value.revision) !== expectedRevision) return fail("revision_conflict", 409);
   if (current.kind === "valid" && !preservesHistory(current.value.catalog, catalog)) return fail("history_conflict", 409);
   if (current.kind === "missing" && catalog.campaigns.some(campaign => campaign.revision !== 1)) return fail("history_conflict", 409);
+  if (disclosuresRequiringReview(current.kind === "valid" ? current.value.catalog : null, catalog).length
+    && disclosureApproved !== true) return fail("disclosure_review_required", 409);
   const revision = expectedRevision + 1;
   if (!Number.isSafeInteger(revision)) return fail("revision_overflow", 409);
   const history = current.kind === "valid"

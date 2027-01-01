@@ -1761,3 +1761,35 @@ test('v1 register evidence resolves and progress reflects recorded states', () =
     assert(register.items.find(item => item.id === id)?.evidence.includes(evidence), id + ': ' + evidence);
   }
 });
+
+test('scene context changes reach the existing scene lab and contract gates', () => {
+  const workflowPath = '.github/workflows/v10-campaign-commercial-contracts.yml';
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  const paths = [
+    'app/core/scene-context.js', 'app/data/laundry-study.js', 'tests/scene-context.test.mjs',
+    'tests/scene-capability-matrix.test.mjs', 'docs/architecture/scene-v10-capability-matrix.json',
+    'tests/ci/scene-lab-browser.cjs', 'tests/fixtures/scene-lab/lab.js'
+  ];
+  const sceneScope = readFileSync(path.join(root, workflowPath), 'utf8').split('git diff --quiet "$BASE" "$HEAD" -- app/viewer')[1];
+  assert(sceneScope, 'scene browser change detection');
+  for (const file of paths) {
+    const selection = selectBundles([file], map);
+    assert.equal(selection.fallback.enabled, false, file);
+    const bundle = selection.selectedBundles.find(item => item.id === 'shared-scene');
+    assert(bundle?.execution.some(entry => entry.workflow === workflowPath
+      && entry.commands.includes('node tests/ci/scene-lab-browser.cjs')), file);
+    const watched = file.startsWith('app/data/') ? 'app/data/**'
+      : file.startsWith('tests/fixtures/scene-lab/') ? 'tests/fixtures/scene-lab/**' : file;
+    for (const name of ['pull_request', 'push']) {
+      assert(workflow.events.find(event => event.name === name)?.paths?.includes(watched), name + ': ' + file);
+    }
+    const browserPath = file.startsWith('tests/fixtures/scene-lab/') ? 'tests/fixtures/scene-lab'
+      : file.startsWith('app/data/') ? 'app/data' : file;
+    assert(sceneScope.split('then')[0].includes(browserPath), 'browser scope: ' + file);
+  }
+  const browserStep = readFileSync(path.join(root, workflowPath), 'utf8')
+    .split('- name: Verify scene switching and mask isolation in local browser')[1];
+  assert(browserStep?.includes("if: steps.browser_scope.outputs.scene == 'true'")
+    && workflow.commands.some(entry => entry.command === 'node tests/ci/scene-lab-browser.cjs'),
+  'scene browser executes when scene scope changes');
+});
