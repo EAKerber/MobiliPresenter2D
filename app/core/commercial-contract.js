@@ -156,7 +156,7 @@ function renderTemplate(template, configuration, client, financial) {
   // Lighting is selected through scene visibility and priced as a service,
   // while ordinary services are selected through serviceIds.
   const services = new Set([...configuration.state.globalSelections.serviceIds,
-    ...configuration.globalItems.filter(item => item.scope === "service").map(item => item.id)]);
+    ...(configuration.globalItems || []).filter(item => item.scope === "service").map(item => item.id)]);
   const values = { clientName: client.name, campaignId: configuration.context.campaignId,
     totalBRL: new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(financial.netCents / 100) };
   const sectionIds = new Set(), clauseIds = new Set();
