@@ -9,6 +9,13 @@ const newRow=kind=>kind==="clients" || kind==="sellers"
       discount:{basis:"configuration-total",maxBps:0},cost:{basis:"module-and-global",moduleCents:{},globalCents:{}},
       commission:{basis:"net-sale",bps:0},bonus:{basis:"fixed",cents:0}}
     : {id:"",revision:1,campaignId:"",status:"draft",approval:null,sections:[]};
+export function moveTemplateItem(items,index,offset){
+  const target=index+offset;
+  if(!Array.isArray(items)||!Number.isInteger(index)||![-1,1].includes(offset)
+    ||index<0||index>=items.length||target<0||target>=items.length)return false;
+  [items[index],items[target]]=[items[target],items[index]];
+  return true;
+}
 export function reconcileCommercialResources(base,local,remote){
   const result={}, key=r=>JSON.stringify([r.id,r.revision]), same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   for(const kind of ["clients","sellers","policies","templates"]){
@@ -121,6 +128,21 @@ function initialize(){
     select(parent,"Campanha",row.campaignId,[["","Selecione"],...choices.campaigns.map(c=>[c.id,c.name+" ("+c.id+")"])],
       v=>{row.campaignId=v;},locked);
   }
+  function orderButtons(parent,items,index,label,key){
+    for(const [offset,caption] of [[-1,"Mover "+label+" para cima"],[1,"Mover "+label+" para baixo"]]){
+      const control=button(caption,()=>{
+        if(moveTemplateItem(items,index,offset)){
+          changed();render();
+          const nextKey=key(index+offset);
+          const controls=[...root.querySelectorAll("[data-template-order]")].filter(n=>n.dataset.templateOrder===nextKey);
+          (controls.find(n=>n.dataset.direction===String(offset)&&!n.disabled)||controls.find(n=>!n.disabled))?.focus();
+        }
+      });
+      control.dataset.templateOrder=key(index);control.dataset.direction=String(offset);
+      control.disabled=index+offset<0||index+offset>=items.length;
+      parent.append(control);
+    }
+  }
   function renderRow(parent,row,locked){
     input(parent,"Identificador",row.id,v=>{row.id=v;},"text",locked);
     input(parent,"Revisão",row.revision,()=>{},"number",true);
@@ -174,6 +196,7 @@ function initialize(){
         const card=el("div",null,{class:"editor-card campaign-entry"});sections.append(card);
         input(card,"Identificador da seção",section.id,v=>{section.id=v;},"text",locked);
         input(card,"Título",section.title,v=>{section.title=v;},"text",locked);
+        if(!locked)orderButtons(card,row.sections,index,"seção",i=>"section:"+i);
         const clauses=group(card,"Cláusulas");
         section.clauses.forEach((clause,i)=>{
           const item=el("div",null,{class:"editor-card campaign-entry"});clauses.append(item);
@@ -186,6 +209,7 @@ function initialize(){
             input(item,"Identificador da condição",clause.when.id,v=>{clause.when.id=v;},"text",locked);
             input(item,"Deve estar presente",clause.when.present,v=>{clause.when.present=v;},"checkbox",locked);
           }
+          if(!locked)orderButtons(item,section.clauses,i,"cláusula",j=>"clause:"+index+":"+j);
           if(!locked)item.append(button("Remover cláusula",()=>{section.clauses.splice(i,1);changed();render();}));
         });
         if(!locked)clauses.append(button("Adicionar cláusula",()=>{section.clauses.push({id:"",text:"",when:null});changed();render();}));
