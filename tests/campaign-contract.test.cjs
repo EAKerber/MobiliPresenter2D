@@ -272,11 +272,11 @@ test("publication does not retry uncertain writes or accept invalid readback", a
 test("public campaign projection requires explicit disclosure and never exposes financial data", () => {
   const projection = require("../app/core/campaign-public.js");
   const catalog = fixture();
-  assert.deepEqual(projection.projectPublicCampaigns(catalog).campaigns, []);
+  assert.deepEqual(projection.projectPublicCampaigns(catalog, "", at).campaigns, []);
   assert.equal(projection.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1" }, at).code, "context_not_disclosed");
   catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1, enabled: true, approved: true }];
   catalog.bindings.push({ ...catalog.bindings[0], unitId: "u1" });
-  const listing = projection.projectPublicCampaigns(catalog, "01001");
+  const listing = projection.projectPublicCampaigns(catalog, "01001", at);
   assert.equal(listing.campaigns.length, 1);
   assert.equal(listing.campaigns[0].id, "alpha");
   const context = projection.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1", unitId: "u1" }, at);
@@ -289,7 +289,7 @@ test("public campaign projection requires explicit disclosure and never exposes 
     }
   }
   catalog.disclosures[0].approved = false;
-  assert.deepEqual(projection.projectPublicCampaigns(catalog).campaigns, []);
+  assert.deepEqual(projection.projectPublicCampaigns(catalog, "", at).campaigns, []);
   catalog.disclosures.push({ ...catalog.disclosures[0] });
   assert.ok(campaign.validateCatalog(catalog).includes("invalid:disclosure"));
 });
@@ -330,12 +330,12 @@ test("public address search returns only explicitly bound developments and their
   catalog.bindings.push({ campaignId: "alpha", roomId: "r3", unitId: null,
     collectionId: "kitchen", collectionRevision: 1, priceBookRevision: 1 });
   catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1, enabled: true, approved: true }];
-  const all = projection.projectPublicCampaigns(catalog, "alpha").campaigns[0];
+  const all = projection.projectPublicCampaigns(catalog, "alpha", at).campaigns[0];
   assert.equal(all.addresses.length, 2);
   assert.equal(all.contexts.length, 2);
-  const found = projection.projectPublicCampaigns(catalog, "13000").campaigns[0];
+  const found = projection.projectPublicCampaigns(catalog, "13000", at).campaigns[0];
   assert.deepEqual(found.addresses.map(a => a.id), ["second"]);
-  assert.deepEqual(projection.projectPublicCampaigns(catalog, "13000-000").campaigns[0].addresses.map(a => a.id), ["second"]);
+  assert.deepEqual(projection.projectPublicCampaigns(catalog, "13000-000", at).campaigns[0].addresses.map(a => a.id), ["second"]);
   assert.deepEqual(found.contexts.map(c => [c.roomId, c.developmentId, c.addressId]), [["r3", "d3", "second"]]);
   assert.equal(projection.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1", unitId: "u1" }, at).code,
     "binding_unavailable");
@@ -370,4 +370,43 @@ test("legacy address links remain readable in history but require explicit repai
   assert.deepEqual(repaired.value.history[0].catalog, legacy);
   assert.deepEqual(repaired.value.history[1].catalog, legacy);
   assert.deepEqual(repaired.value.catalog, corrected);
+});
+
+test("public disclosure rejects a collection without a canonical scene binding", () => {
+  const projection = require("../app/core/campaign-public.js");
+  const catalog = fixture();
+  catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1, enabled: true, approved: true }];
+  assert.equal(projection.projectPublicCampaigns(catalog, "", at).campaigns.length, 1);
+  catalog.collections[0].sceneVersion = 2;
+  assert.deepEqual(campaign.validateCatalog(catalog), []);
+  assert.deepEqual(projection.projectPublicCampaigns(catalog, "", at), { ok: true, campaigns: [] });
+  assert.equal(projection.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1" }, at).ok, false);
+});
+
+test("public campaign expiry follows effective local dates without changing private post-campaign pricing", () => {
+  const projection = require("../app/core/campaign-public.js"), catalog = fixture();
+  catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1,
+    enabled: true, approved: true, showPrices: true }];
+  const selection = { campaignId: "alpha", roomId: "r1" };
+  const last = "2027-02-01T02:59:59.999Z", after = "2027-02-01T03:00:00.000Z";
+  assert.equal(projection.projectPublicCampaigns(catalog, "", last).campaigns.length, 1);
+  assert.equal(projection.publicCampaignContext(catalog, selection, last).modules[0].priceCents, 10000);
+  assert.deepEqual(projection.projectPublicCampaigns(catalog, "", after).campaigns, []);
+  assert.equal(projection.publicCampaignContext(catalog, selection, after).code, "context_not_disclosed");
+  assert.equal(campaign.resolveCampaignContext(catalog, selection, after).modules[0].priceKind, "post_campaign");
+  assert.equal(amount(campaign.resolveCampaignContext(catalog, selection, after)), 15000);
+  assert.equal(projection.projectPublicCampaigns(catalog, "", "bad").code, "invalid_time");
+  catalog.campaigns[0].changes = [{ kind: "extended", recordedAt: "2027-01-20T12:00:00.000Z",
+    reason: "Extension", period: { start: "2027-01-01", end: "2027-02-10" } }];
+  assert.equal(projection.projectPublicCampaigns(catalog, "", after).campaigns.length, 1);
+});
+
+test("full public addresses require explicit approval for the specific collection", () => {
+  const projection = require("../app/core/campaign-public.js"), catalog = fixture();
+  assert.deepEqual(projection.projectPublicCampaigns(catalog, "", at).campaigns, []);
+  catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1, enabled: true, approved: false }];
+  assert.deepEqual(projection.projectPublicCampaigns(catalog, "Rua A", at).campaigns, []);
+  catalog.disclosures[0].approved = true;
+  assert.deepEqual(projection.projectPublicCampaigns(catalog, "01001000", at).campaigns[0].addresses,
+    [{ id: "address", street: "Rua A", number: "1", city: "São Paulo", region: "SP", postalCode: "01001000" }]);
 });

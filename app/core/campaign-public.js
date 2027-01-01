@@ -1,10 +1,11 @@
 "use strict";
 
 const contract = require("./campaign-contract.js");
+const sceneBindings = require("./campaign-scene-bindings.js");
 
 // Disclosure is opt-in per campaign/collection revision. Prices remain private
 // unless a separately approved display policy is recorded.
-function projectPublicCampaigns(catalog, query = "") {
+function projectPublicCampaigns(catalog, query = "", at = new Date().toISOString()) {
   if (contract.validateCatalog(catalog).length) return { ok: false, code: "invalid_catalog" };
   const needle = String(query).trim().slice(0, 160).toLocaleLowerCase("pt-BR");
   const digits = needle.replace(/\D/g, "");
@@ -14,12 +15,21 @@ function projectPublicCampaigns(catalog, query = "") {
   const towers = new Map(catalog.towers.map(row => [row.id, row]));
   const developments = new Map(catalog.developments.map(row => [row.id, row]));
   for (const campaign of catalog.campaigns) {
+    let timing;
+    try { timing = contract.campaignStatus(campaign, at); }
+    catch { return { ok: false, code: "invalid_time" }; }
+    if (timing.status === "ended") continue;
     const addressById = new Map(campaign.addresses.map(row => [row.id, row]));
     const contexts = [];
     for (const binding of catalog.bindings) {
       if (binding.campaignId !== campaign.id || !catalog.disclosures?.some(policy =>
         policy.campaignId === campaign.id && policy.collectionId === binding.collectionId
         && policy.collectionRevision === binding.collectionRevision && policy.enabled === true && policy.approved === true)) continue;
+      const collection = catalog.collections.find(row =>
+        row.id === binding.collectionId && row.revision === binding.collectionRevision);
+      // Disclosure approval alone cannot make an unverified physical scene public.
+      if (!collection || !sceneBindings.resolve(collection.id, collection.revision,
+        collection.sceneId, collection.sceneVersion)) continue;
       const room = rooms.get(binding.roomId), floor = floors.get(room?.floorPlanId);
       const tower = towers.get(floor?.towerId), development = developments.get(tower?.developmentId);
       const address = addressById.get(development?.addressId);
@@ -46,7 +56,7 @@ function projectPublicCampaigns(catalog, query = "") {
 function publicCampaignContext(catalog, selection, at) {
   const resolved = contract.resolveCampaignContext(catalog, selection, at);
   if (!resolved.ok) return { ok: false, code: resolved.code };
-  const projection = projectPublicCampaigns(catalog);
+  const projection = projectPublicCampaigns(catalog, "", at);
   if (!projection.ok) return projection;
   const campaign = projection.campaigns.find(row => row.id === resolved.campaignId);
   // Unit enrollment is explicit. A plant binding never grants a unit access.

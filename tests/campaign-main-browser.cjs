@@ -17,7 +17,7 @@ const context = { ok: true, ...selection, campaignRevision: 1, campaignStatus: "
 const listing = { campaigns: [{ id: "alpha", name: "Campanha Alpha",
   addresses: [{id:"a",street:"Rua A",number:"1",city:"São Paulo",region:"SP",postalCode:"01001000"}],
   contexts: [{ roomId:"room-1",unitId:null,addressId:"a",collectionId:"kitchen",collectionRevision:1 }] }] };
-const buyer = { objects: { "module-01": { title: "Módulo 01" } }, dependencies: [], events: [],
+const buyer = { schemaVersion: "CampaignWorkspace 1.0", objects: { "module-01": { title: "Módulo 01" } }, dependencies: [], events: [],
   services: [], lightingAvailable: false, canNegotiate: false };
 const root = path.resolve(__dirname, "../app");
 const types = { ".html":"text/html", ".js":"text/javascript", ".mjs":"text/javascript", ".css":"text/css",

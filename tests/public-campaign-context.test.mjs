@@ -15,6 +15,47 @@ const payload = { ok: true, ...requested, campaignRevision: 2, campaignStatus: "
   collectionId: "kitchen", collectionRevision: 1, sceneId: "kitchen-scene", sceneVersion: 1,
   modules: [{ id: "module-01", status: "available" }, { id: "module-02", status: "unavailable" }] };
 
+test("campaign workspace accepts only its published transport schema", () => {
+  const workspace = { schemaVersion: api.WORKSPACE_SCHEMA, objects: { "module-01": { title: "Aéreo" } },
+    canNegotiate: false, lightingAvailable: true, services: [{ id: "service", title: "Serviço" }],
+    dependencies: [{ id: "dep", dependentId: "module-01", requires: [] }],
+    events: [{ id: "event", triggerId: "module-01", when: "enabled", action: "set-enabled", targetId: "module-02" }] };
+  assert.equal(api.validateWorkspace(workspace), workspace);
+  for (const patch of [{ schemaVersion: undefined }, { schemaVersion: "CampaignWorkspace 2.0" },
+    { objects: [] }, { objects: { "module-01": {} } }, { services: [{}] },
+    { dependencies: [{ id: "dep", dependentId: "module-01" }] }, { events: [{}] },
+    { canNegotiate: "true" }, { lightingAvailable: null }]) {
+    assert.throws(() => api.validateWorkspace({ ...workspace, ...patch }));
+  }
+});
+
+test("workspace loads scene context only for the supported published DTO version", async () => {
+  class Element {
+    setAttribute() {}
+    addEventListener() {}
+    append() {}
+    replaceChildren() {}
+  }
+  const source = readFileSync(new URL("../app/config/campaign-workspace.js", import.meta.url), "utf8");
+  for (const [schemaVersion, expectedLoads] of [[api.WORKSPACE_SCHEMA, 1], ["CampaignWorkspace 2.0", 0]]) {
+    let contextLoads = 0;
+    const browser = {
+    window: { CasaPublicCampaignContext: { selection: () => requested, query: () => "query",
+      validateWorkspace: api.validateWorkspace, load: async () => { contextLoads++; throw Error("stop"); } } },
+    document: { documentElement: { hasAttribute: () => true }, createElement: () => new Element(),
+      querySelector: () => ({ before() {} }) },
+    location: { search: "?campaignId=alpha&roomId=room-1" },
+    fetch: async () => ({ ok: true, json: async () => ({
+      schemaVersion, objects: {}, dependencies: [], events: [], services: [],
+      canNegotiate: false, lightingAvailable: false
+    }) })
+    };
+    vm.runInNewContext(source, browser);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(contextLoads, expectedLoads);
+  }
+});
+
 test("legacy URLs remain unchanged and partial or repeated contexts fail", () => {
   assert.equal(api.selection("?other=1"), null);
   assert.deepEqual(api.selection("?campaignId=alpha&roomId=room-1"), requested);

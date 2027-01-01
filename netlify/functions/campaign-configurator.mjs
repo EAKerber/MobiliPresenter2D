@@ -3,6 +3,7 @@ import { privateStore } from "../access/commercial-stores.mjs";
 import { canUseInternalPages } from "../access/identity-policy.mjs";
 import { jsonResponse } from "../access/http.mjs";
 import publication from "../../app/core/campaign-publication.js";
+import campaignContext from "../../app/core/public-campaign-context.js";
 import publicCampaign from "../../app/core/campaign-public.js";
 import published from "../../app/core/published-configuration.js";
 import configuration from "../../app/core/configuration.js";
@@ -51,7 +52,8 @@ export default async (request, context) => {
     const services = catalog.services.filter(item => flow.itemAvailable(normalizedFlow, item.id))
       .map(({ id, title }) => ({ id, title }));
     const lightingAvailable = flow.itemAvailable(normalizedFlow, "lighting-08");
-    return jsonResponse({ objects, canNegotiate, services, lightingAvailable,
-      dependencies: inspected.value.dependencies, events: inspected.value.events });
+    return jsonResponse(campaignContext.validateWorkspace({ schemaVersion: campaignContext.WORKSPACE_SCHEMA,
+      objects, canNegotiate, services, lightingAvailable,
+      dependencies: inspected.value.dependencies, events: inspected.value.events }));
   } catch { return jsonResponse({ error: "context_unavailable" }, 503); }
 };
