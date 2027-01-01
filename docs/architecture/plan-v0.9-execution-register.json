@@ -603,11 +603,11 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "not_applicable",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
-        {"source": "docs/architecture/metrics/md-003-baseline-acceptance-2027-01-01.md; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs", "sha": "53b3a1e67192e9bf69ae81deeb10b5e3d79a461d", "detail": "A baseline mantém 125 objetivos como denominador operacional, trilhas independentes e limites de incerteza. Os pares contrato/consumidor calibrados têm pesos relativos explícitos, verificados por duas implementações independentes sobre as mesmas fontes fixadas. Não há estimativa global ponderada nem esforço observado; os escopos não são somados como trabalho. A entrega documental aguarda integração seletiva na main."},
+        {"source": "docs/architecture/metrics/md-003-baseline-acceptance-2027-01-01.md; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs", "sha": "53b3a1e67192e9bf69ae81deeb10b5e3d79a461d", "detail": "A baseline mantém 125 objetivos como denominador operacional, trilhas independentes e limites de incerteza. Os pares contrato/consumidor calibrados têm pesos relativos explícitos, verificados por duas implementações independentes sobre as mesmas fontes fixadas. Não há estimativa global ponderada nem esforço observado; os escopos não são somados como trabalho. O registro metodológico tem autoridade na development e não participa do runtime ou do deploy da main."},
         {"source": "docs/architecture/metrics/md-003-bounded-weighted-readback-2027-01-01.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs", "sha": "c6f5b3bb76cc618a561d989618d79a1f29a9260d", "detail": "Duas auditorias independentes reproduzem pesos relativos de esforço e criticidade para 21 pares contrato/consumidor delimitados. A projeção usa estados do registro, mantém contratos externos desconhecidos e separa incerteza por trilha. Escopos com implementação compartilhada não são aditivos; a cobertura global continua sem denominador comprovado."},
         {"source":"docs/architecture/metrics/md-003-status-baseline-2026-12-31-readback.json; tests/test_md003_contract_calibration.py; tests/md002-arc-obligation-matrix.test.mjs","sha":"2072625588dfd6e2ac034a8687984b48d1282d51","detail":"Duas verificações independentes recalculam as seis trilhas do registro fixado após o fechamento de MD-002/TST-002/TST-004. O readback publica denominadores aplicáveis, percentuais confirmados e limites superiores para estados parciais ou desconhecidos. As calibrações de contrato/consumidor permanecem separadas e não aditivas; a cobertura global ponderada e o esforço observado continuam desconhecidos."},
         {
@@ -762,7 +762,7 @@
         "detail": "The candidate adds an independent Python check of the bounded effort and risk rubric against the existing Node audit and the pinned source slices. Local readback: 7 Python and 18 Node tests passed, with no skips. The 22 lifecycle candidates, 58 declared ARC pairs and 13 non-ARC pairs are separate scopes; package-specific ARC-16 and remaining non-ARC coverage are unresolved. The SHA identifies the baseline source, not a hosted release."
       }
       ],
-      "nextAction": "Integrar seletivamente a baseline metodológica na main e confirmar o readback. Revisar apenas após alteração efetiva de cobertura; manter esforço observado e consumidores não mapeados como desconhecidos."
+      "nextAction": "Recalibrar apenas quando houver mudança efetiva de cobertura. O registro e a baseline operacional pertencem à development; não há mudança executável a promover à main. Manter esforço observado e consumidores não mapeados como desconhecidos."
     },
     {
       "order": 7,
