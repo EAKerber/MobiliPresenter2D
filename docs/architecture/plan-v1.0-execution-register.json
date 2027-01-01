@@ -183,7 +183,7 @@
         "app/core/state.js",
         "app/data/scene-data.js"
       ],
-      "limitations": "Defaults de cena isolados e troca de contexto cobertos localmente. Capacidades comerciais e publicação da segunda cena continuam condicionadas aos gates próprios."
+      "limitations": "Defaults e troca de contexto têm cobertura local. A alteração de estado que lança erro invalida o cache em finally, com teste de regressão. Capacidades comerciais e publicação da segunda cena continuam condicionadas aos gates próprios."
     },
     {
       "id": "SCN-04",
@@ -268,7 +268,7 @@
         "app/core/state.js",
         "app/data/scene-data.js"
       ],
-      "limitations": "Defaults de cena isolados e troca de contexto cobertos localmente. Capacidades comerciais e publicação da segunda cena continuam condicionadas aos gates próprios."
+      "limitations": "Troca de contexto e invalidação de cache após mutação interrompida têm teste local. A segunda cena permanece condicionada aos gates próprios."
     },
     {
       "id": "CAM-01",
@@ -561,9 +561,13 @@
         "netlify/access/identity-policy.mjs",
         "app/core/commercial-assignments.js",
         "app/tools/test-access-policy.mjs",
-        "tests/commercial-service.test.mjs"
+        "tests/commercial-service.test.mjs",
+        "app/core/private-navigation.js",
+        "tests/private-menu-logout-browser.cjs",
+        "tests/ci/access-surface-boundaries.test.mjs",
+        "netlify/functions/commercial-access.mjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Menu comercial distingue ausência de acesso de falha de consulta e permite nova tentativa. Prova local restrita; matriz completa e homologação hospedada permanecem abertas."
     },
     {
       "id": "ACE-02",
@@ -675,7 +679,7 @@
         "app/viewer/public-data.js",
         "tests/public-campaign-context.test.mjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "A projeção local rejeita módulos duplicados no contexto publicado. A homologação hospedada e as demais condições de publicação permanecem pendentes."
     },
     {
       "id": "PUB-05",
@@ -778,7 +782,7 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs"
       ],
-      "limitations": "Escopo de comissão e bônus por campanha exige homologação de produto."
+      "limitations": "Política aprovada permanece efetiva diante de uma nova revisão em rascunho, coberta localmente. O escopo de comissão e bônus por campanha ainda exige homologação de produto."
     },
     {
       "id": "COM-05",

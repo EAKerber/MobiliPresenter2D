@@ -5,7 +5,7 @@
     "app/viewer/public-data.js": "36306289634816897b6b1f74f3761e831d7f2d3aaa0feccd2c15c9f669752527",
     "app/viewer/scene-adapters.js": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
     "app/core/published-buyer-projection.js": "d296b397e5b940132621083c631ff5f8ed754000fe20c9d2b3d425212a745497",
-    "app/core/private-navigation.js": "73e113d6cf1391963016be7417d9fd90034219cb88a83618c51c475f51ec4676",
+    "app/core/private-navigation.js": "875c5f3c2121852839c636f4b1c031ac58fb8586806359128ff389aa7f587da6",
     "app/access/manage.js": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
   },
   "lines": {
@@ -150,7 +150,7 @@
         "baselineLine": 86,
         "text": "        if (!response.ok) throw new Error(\"session_revocation_failed\");"
       },
-      "244": {
+      "279": {
         "baselineLine": 232,
         "text": "      if (!response.ok) throw new Error(\"session_lookup_failed\");"
       }
