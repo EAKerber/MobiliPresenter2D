@@ -710,9 +710,13 @@
         "app/viewer/public-data.js",
         "tests/public-campaign-context.test.mjs",
         "tests/ci/pub05-context-browser.cjs",
-        "app/config/campaign-workspace.js"
+        "app/config/campaign-workspace.js",
+        "tests/campaign-workspace-selection.test.mjs",
+        "scripts/ci/v10-access-campaign-preview-fixture.mjs",
+        "scripts/ci/v10-access-campaign-preview-attest.mjs",
+        "tests/ci/v10-access-campaign-preview-fixture.test.mjs"
       ],
-      "limitations": "Chromium local verificou seletor real, aviso de saída, cancelamento e troca de contexto com API e renderização sintéticas. Homologação hospedada permanece separada."
+      "limitations": "Chromium local verificou seletor real, aviso de saída e troca de contexto com dados sintéticos. Fixture hospedada vinculada à PR #1722; homologação depende da atestação no preview exato."
     },
     {
       "id": "PUB-06",

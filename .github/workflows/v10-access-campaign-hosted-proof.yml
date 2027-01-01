@@ -1,0 +1,48 @@
+name: V10 access campaign hosted proof
+
+on:
+  pull_request:
+    branches: [development]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  checks: read
+  pull-requests: read
+
+jobs:
+  hosted-proof:
+    if: github.event.pull_request.head.ref == 'codex/v10-access-campaign-proof-20270101' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify local fixture and workflow contracts
+        run: node --test tests/ci/v10-access-campaign-preview-fixture.test.mjs tests/ci/v10-access-campaign-hosted-workflow.test.mjs tests/ci/resolve-exact-netlify-preview.test.mjs
+      - name: Require pinned exact PR target
+        env:
+          V10_REVIEW_ID: ${{ github.event.pull_request.number }}
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict"; import { TARGET } from "./scripts/ci/v10-access-campaign-preview-fixture.mjs"; assert.match(String(TARGET.reviewId || ""), /^[1-9][0-9]*$/, "V10_FIXTURE_REVIEW_REQUIRED"); assert.equal(TARGET.reviewId, process.env.V10_REVIEW_ID, "V10_FIXTURE_REVIEW_MISMATCH");'
+      - name: Resolve exact PR head preview
+        id: preview
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          M2D_PUBLIC_REPOSITORY: ${{ github.repository }}
+          M2D_PUBLIC_PR_NUMBER: ${{ github.event.pull_request.number }}
+          M2D_PUBLIC_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          M2D_PUBLIC_BASE_REF: development
+        run: node tests/ci/resolve-exact-netlify-preview.mjs
+      - name: Attest synthetic campaign readback
+        env:
+          V10_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+          V10_SOURCE_BRANCH: ${{ github.event.pull_request.head.ref }}
+          V10_REVIEW_ID: ${{ github.event.pull_request.number }}
+          V10_IMMUTABLE_PREVIEW_URL: ${{ steps.preview.outputs.base_url }}
+        run: node scripts/ci/v10-access-campaign-preview-attest.mjs
