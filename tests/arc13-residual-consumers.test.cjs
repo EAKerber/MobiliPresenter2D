@@ -384,11 +384,16 @@ test("Viewer startup adapter errors link to the startup alert only where proven"
     assert.equal(item.failureFallbackRefs[0].line, targetLine("app/viewer/viewer.js", 228));
     assert.ok(inventory.entries.some(sink => sink.id === item.failureFallbackRefs[0].sinkId));
   }
-  for (const line of [109, 197]) {
+  for (const line of [197]) {
     const item = sources.find(source => source.line === sourceLine("app/viewer/scene-adapters.js", line));
     assert.equal(item.classification, "diagnostic");
     assert.notEqual(item.consumerLinkStatus, "fixed-fallback-only");
   }
+  // The changed local-study guard is a new occurrence, without inherited approval.
+  const changed = sources.filter(item => item.value?.startsWith("Acabamento inicial ausente"));
+  assert.equal(changed.length, 1);
+  assert.equal(changed[0].classification, "unreviewed");
+  assert.equal(changed[0].consumerLinkStatus, "manual-consumer-review");
 });
 
 test("runtime failure boundaries retain exact localized consumer links", () => {

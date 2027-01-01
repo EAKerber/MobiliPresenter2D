@@ -13,7 +13,8 @@ button,select{font:inherit;padding:.5rem} .stage{position:relative;overflow:hidd
 <p>Experimento sem publicação, preços ou dados comerciais.</p>
 <label>Cena <select id="scene"><option value="cozinha-01">Cozinha</option><option value="lavanderia-estudo">Lavanderia · estudo</option></select></label>
 <p id="status" role="status"></p>
-<div class="stage"><img class="scene-layer" id="base" alt=""><div class="layers" id="layers"></div><div class="scene-hotspots" id="hotspots"></div></div>
+<div class="stage" id="kitchen-stage"><img class="scene-layer" id="base" alt=""><div class="layers" id="layers"></div><div class="scene-hotspots" id="hotspots"></div></div>
+<div class="stage" id="study-stage" hidden></div>
 <div id="controls"></div>
 <script src="../../../app/core/scene-geometry.js"></script>
 <script src="../../../app/core/validation.js"></script>
@@ -21,6 +22,7 @@ button,select{font:inherit;padding:.5rem} .stage{position:relative;overflow:hidd
 <script src="../../../app/core/visibility.js"></script>
 <script src="../../../app/core/scene-component.js"></script>
 <script src="../../../app/core/scene-context.js"></script>
+<script src="../../../app/viewer/scene-adapters.js"></script>
 <script src="../../../app/data/scene-data.js"></script>
 <script src="../../../app/data/catalog-data.js"></script>
 <script src="../../../app/data/mask-data.js"></script>

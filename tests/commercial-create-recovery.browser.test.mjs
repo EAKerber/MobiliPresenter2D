@@ -41,6 +41,12 @@ test("lost creation response retries the identical key and payload in Chromium",
     await page.locator("#save").click();
     await page.locator("#retryCreate").waitFor({state:"visible"});
     assert.equal(calls.length,1);
+    // Opening a different record must not clear an unresolved creation.
+    await page.locator("#openId").fill("neg-other");
+    await page.locator("#openForm button").click();
+    assert.match(await page.locator("#status").textContent(), /Confirme a criação anterior/);
+    assert.equal(await page.locator("#retryCreate").isVisible(), true);
+    assert.equal(calls.length,1);
     await page.locator("#retryCreate").click();
     await page.locator("#retryCreate").waitFor({state:"hidden"});
     assert.equal(calls.length,2);

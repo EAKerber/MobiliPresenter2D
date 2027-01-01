@@ -56,13 +56,14 @@
     const isAvailable = (id) => modules.some((module) => module.id === id) && resolvedVisibility[id]?.visible;
     const selectedIdFromData = [options.initialSelectedId, sceneState.selectedEntityId,
       ...visibleModules().map((module) => module.id)].find((id) => isAvailable(id));
-    let selectedId = selectedIdFromData || null;
+    let selectedId = options.localStudy === true && options.initialSelectedId === null
+      ? null : selectedIdFromData || null;
     sceneState.selectedEntityId = selectedId;
     const allowedFinishIds = options.allowedFinishIds || finishes.filter((finish) => finish.status === "published").map((finish) => finish.id);
     function getState() {
       return Object.freeze({
         selectedEntityId: selectedId,
-        finishId: core.globalFinishId(sceneState),
+        finishId: options.localStudy === true ? null : core.globalFinishId(sceneState),
         visibleModuleIds: Object.freeze(visibleModules().map((module) => module.id))
       });
     }
@@ -76,9 +77,13 @@
       if (!stage) return;
       stage.tabIndex = 0;
       stage.dataset.keyboardGlobal = "true";
-      stage.setAttribute("aria-label", sceneCopy("accessibleInstruction", "Cena da cozinha. Use as setas para percorrer os módulos ou as teclas de 1 a 7 para selecionar pelo número."));
+      const localStudy = options.localStudy === true;
+      stage.setAttribute("aria-label", localStudy
+        ? `Cena de estudo: ${renderScene.label}. Use as setas para percorrer os módulos.`
+        : sceneCopy("accessibleInstruction", "Cena da cozinha. Use as setas para percorrer os módulos ou as teclas de 1 a 7 para selecionar pelo número."));
       delete stage.dataset.sceneImageUnavailable;
-      const base = document.createElement("img"); base.className = "scene-layer"; base.alt = sceneCopy("imageAlt", "Composição da cozinha Casa em Módulos"); base.draggable = false;
+      const base = document.createElement("img"); base.className = "scene-layer";
+      base.alt = localStudy ? renderScene.label : sceneCopy("imageAlt", "Composição da cozinha Casa em Módulos"); base.draggable = false;
       const layers = document.createElement("div");
       const hotspots = document.createElement("div"); hotspots.className = "scene-hotspots"; hotspots.setAttribute("aria-label", sceneCopy("hotspotsLabel", "Módulos selecionáveis na cena"));
       const frame = sceneComponent.createSelectionFrame();
@@ -95,19 +100,21 @@
       fallbackStatus.textContent = sceneCopy("fallbackStatus", "Imagem indisponível");
       const fallbackDescription = document.createElement("span");
       fallbackDescription.className = "scene-image-fallback__description";
-      fallbackDescription.textContent = sceneCopy("fallbackDescription", "A composição completa da cozinha não pôde ser exibida.");
+      fallbackDescription.textContent = localStudy ? "A cena de estudo não pôde ser exibida."
+        : sceneCopy("fallbackDescription", "A composição completa da cozinha não pôde ser exibida.");
       fallback.append(fallbackIcon, fallbackStatus, fallbackDescription);
       function coverScene() {
         if (stage.contains(document.activeElement) && document.activeElement !== stage) stage.focus({ preventScroll: true });
         [base, layers, hotspots, frame].forEach((node) => { node.hidden = true; }); fallback.hidden = false;
         stage.tabIndex = -1; stage.dataset.sceneImageUnavailable = "true";
-        stage.setAttribute("aria-label", sceneCopy("fallbackAccessibleLabel", "Cena da cozinha indisponível. A composição completa não pôde ser exibida."));
+        stage.setAttribute("aria-label", localStudy ? "Cena de estudo indisponível."
+          : sceneCopy("fallbackAccessibleLabel", "Cena da cozinha indisponível. A composição completa não pôde ser exibida."));
       }
       try {
         sceneComponent.renderLayers(renderScene, base, layers, options.inlineMasks || null, options.assetPrefix || "");
         const selectedFinishId = core.globalFinishId(sceneState);
         const baseFinish = finishes.find((finish) => finish.id === selectedFinishId);
-        if (!baseFinish) throw new Error("Acabamento inicial ausente do catálogo: " + selectedFinishId);
+        if (!localStudy && !baseFinish) throw new Error("Acabamento inicial ausente do catálogo: " + selectedFinishId);
         if (baseFinish && options.inlineMasks && finishApi) sceneComponent.applyFinishAppearance({
           scene: renderScene, layers, products: sceneProducts, inlineMasks: options.inlineMasks,
           resolved: resolvedVisibility, finish: baseFinish, finishApi, assetPrefix: options.assetPrefix || ""
@@ -116,6 +123,7 @@
         layers.querySelectorAll(".layer-group").forEach((layer) => {
           const result = resolvedVisibility[layer.dataset.entityId];
           const visible = Boolean(result?.visible);
+          if (localStudy) layer.hidden = !visible;
           layer.classList.toggle("is-hidden", !visible); layer.setAttribute("aria-hidden", String(!visible));
         });
         sceneComponent.updateHotspots(hotspots, resolvedVisibility, selectedId);
@@ -354,10 +362,30 @@
     });
   }
 
+  // Local studies use the same renderer without granting commercial or public
+  // capabilities. The caller must supply a validated scene context explicitly.
+  function createLocalStudyAdapter(input, options = {}) {
+    const contexts = global.CasaSceneContexts;
+    if (!contexts?.createContext) throw new Error("Validação da cena de estudo indisponível.");
+    const context = contexts.createContext(input);
+    const c = context.capabilities;
+    if (c.render !== true || c.selection !== true || c.visibility !== true ||
+        c.finishes !== false || c.pricing !== false || c.public !== false || c.seller !== false) {
+      throw new TypeError("O estudo local exige capacidades não comerciais explícitas.");
+    }
+    const byId = new Map(context.scene.entities.map(entity => [entity.id, entity]));
+    const modules = context.catalog.modules.map(product => normalizeModule(product, byId.get(product.entityId)));
+    return createAdapter(context.scene, modules, {
+      ...options, scene: context.scene, products: context.catalog.modules,
+      finishes: [], allowedFinishIds: [], inlineMasks: context.masks, localStudy: true
+    });
+  }
+
   global.CASA_PUBLIC_SCENE_ADAPTERS = Object.freeze({
     contractVersion: "PublicSceneAdapter 0.5",
     createStandaloneAdapter,
     createRepositoryAdapter,
+    createLocalStudyAdapter,
     create(options = {}) {
       if (options.scene && options.catalog) return createRepositoryAdapter(options);
       return createStandaloneAdapter(options.initialSelectedId, options.publicState, options.publicModules);
