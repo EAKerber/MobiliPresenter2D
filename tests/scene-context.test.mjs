@@ -102,3 +102,25 @@ test("a failed scene update invalidates cached results after a partial mutation"
   }), /interrupted/);
   assert.equal(visible(), false);
 });
+
+test("validated context owns immutable domain snapshots without freezing caller data", () => {
+  const input = structuredClone(laundryInput);
+  const context = api.createContext(input);
+  const session = api.createSession([context], context.id);
+  const original = context.scene.entities[0].alphaBounds.x;
+  const cached = () => session.cached("bounds", current => current.scene.entities[0].alphaBounds.x);
+  assert.equal(cached(), original);
+  input.scene.entities[0].alphaBounds.x = original + 20;
+  input.catalog.modules[0].entityId = "changed";
+  input.capabilities.render = false;
+  const mask = Object.keys(input.masks)[0];
+  if (mask) input.masks[mask] = "changed";
+  assert.equal(cached(), original);
+  assert.notEqual(context.catalog.modules[0].entityId, "changed");
+  assert.notEqual(context.capabilities.render, false);
+  if (mask) assert.notEqual(context.masks[mask], "changed");
+  assert.ok(Object.isFrozen(context.scene.entities[0].alphaBounds));
+  assert.throws(() => { context.scene.entities[0].alphaBounds.x = 999; }, TypeError);
+  assert.equal(Object.isFrozen(input.scene), false);
+  assert.throws(() => api.createContext({ ...input, masks: { binary: new Uint8Array(4) } }), /plain domain data/);
+});

@@ -1,9 +1,35 @@
 (function registerSceneContexts(global) {
   "use strict";
 
+  // Domain data is plain objects, arrays and scalar values. Assets are paths
+  // or immutable strings, so copying the structure never copies image files.
+  function snapshot(value, copies = new WeakMap(), visiting = new WeakSet()) {
+    if (value === null || value === undefined || typeof value === "string" ||
+        typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value))) return value;
+    if (typeof value !== "object" || (!Array.isArray(value) &&
+        Object.getPrototypeOf(value) !== Object.prototype && Object.getPrototypeOf(value) !== null)) {
+      throw new TypeError("Scene context requires plain domain data");
+    }
+    if (visiting.has(value)) throw new TypeError("Cyclic scene context");
+    if (copies.has(value)) return copies.get(value);
+    const copy = Array.isArray(value) ? [] : {};
+    copies.set(value, copy);
+    visiting.add(value);
+    for (const key of Object.keys(value)) {
+      Object.defineProperty(copy, key, { value: snapshot(value[key], copies, visiting),
+        enumerable: true, writable: true, configurable: true });
+    }
+    visiting.delete(value);
+    return Object.freeze(copy);
+  }
+
   // A context is one revision of all inputs needed to render a scene. Never
   // carry entity selections or cached prices across context revisions.
   function createContext({ scene, catalog, masks = {}, priceBook = null, capabilities, source }) {
+    // Validate the same immutable data that the session will consume. The
+    // caller remains free to edit its inputs and create a new revision.
+    ({ scene, catalog, masks, priceBook, capabilities } =
+      snapshot({ scene, catalog, masks, priceBook, capabilities }));
     if (!scene || typeof scene.id !== "string" || !scene.id ||
         typeof scene.manifestVersion !== "string" || !scene.manifestVersion ||
         typeof source !== "string" || !source || !catalog || !Array.isArray(catalog.modules) ||

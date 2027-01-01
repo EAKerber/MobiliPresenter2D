@@ -415,3 +415,12 @@ test("public disclosure expires at the effective local campaign end, including e
   assert.equal(publicCampaign.projectPublicCampaigns(catalog, "", after).campaigns.length, 1);
   assert.deepEqual(publicCampaign.projectPublicCampaigns(catalog, "", "2027-02-06T03:00:00.000Z").campaigns, []);
 });
+
+test("first publication cannot invent a campaign revision history",async()=>{
+  const publication=require("../app/core/campaign-publication.js");
+  const catalog=fixture();catalog.campaigns[0].revision=2;
+  let writes=0;
+  const store={async getWithMetadata(){return null;},async setJSON(){writes++;return {modified:true,etag:"x"};}};
+  const result=await publication.publishCampaignCatalog({store,expectedRevision:0,catalog});
+  assert.equal(result.code,"history_conflict");assert.equal(writes,0);
+});
