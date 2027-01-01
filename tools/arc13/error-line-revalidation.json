@@ -3,7 +3,7 @@
   "sourcePins": {
     "app/app.js": "83f05aa7d9a7551bd7ebffdc64e0184076063524a3b2c0fd713c866ed3619368",
     "app/viewer/public-data.js": "36306289634816897b6b1f74f3761e831d7f2d3aaa0feccd2c15c9f669752527",
-    "app/viewer/scene-adapters.js": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
+    "app/viewer/scene-adapters.js": "3153f94a7e55016766b86bb6298a7cb2201c590ab8cde655f8312d684f7e175b",
     "app/core/published-buyer-projection.js": "d296b397e5b940132621083c631ff5f8ed754000fe20c9d2b3d425212a745497",
     "app/core/private-navigation.js": "4ea1abcc778140c7852214a0d2d50f40757d0fcfa8f873b48d736ade485c55dd",
     "app/access/manage.js": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
@@ -66,63 +66,59 @@
       }
     },
     "app/viewer/scene-adapters.js": {
-      "102": {
+      "108": {
         "baselineLine": 101,
         "text": "        [base, layers, hotspots, frame].forEach((node) => { node.hidden = true; }); fallback.hidden = false;"
       },
-      "110": {
-        "baselineLine": 109,
-        "text": "        if (!baseFinish) throw new Error(\"Acabamento inicial ausente do catálogo: \" + selectedFinishId);"
-      },
-      "198": {
+      "206": {
         "baselineLine": 197,
         "text": "        if (stage) throw new Error(\"Viewer scene already mounted on another element\");"
       },
-      "249": {
+      "257": {
         "baselineLine": 248,
         "text": "      throw new Error(\"Contratos Scene2D/ProductCatalog2D incompletos para a integração pública.\");"
       },
-      "255": {
+      "263": {
         "baselineLine": 254,
         "text": "      throw new Error(\"Componente compartilhado da cena incompatível com o viewer.\");"
       },
-      "258": {
+      "266": {
         "baselineLine": 257,
         "text": "      throw new Error(\"Contrato de acabamentos incompatível com as máscaras da cena.\");"
       },
-      "268": {
+      "276": {
         "baselineLine": 267,
         "text": "        throw new TypeError(\"Unknown or invalid published module: \" + entry?.id);"
       },
-      "284": {
+      "292": {
         "baselineLine": 283,
         "text": "      throw new TypeError(\"Duplicate published module\");"
       },
-      "286": {
+      "294": {
         "baselineLine": 285,
         "text": "    if (!modules.length) throw new Error(\"O catálogo não contém módulos associados à cena.\");"
       },
-      "304": {
+      "312": {
         "baselineLine": 303,
         "text": "            throw new TypeError(\"Invalid public module visibility: \" + id);"
       },
-      "310": {
+      "318": {
         "baselineLine": 309,
         "text": "        if (typeof publicState.selectedEntityId !== \"string\") throw new TypeError(\"Invalid public module selection\");"
       },
-      "316": {
+      "324": {
         "baselineLine": 315,
         "text": "          throw new TypeError(\"Unknown public finish: \" + publicState.finishId);"
       },
-      "325": {
+      "333": {
         "baselineLine": 324,
         "text": "      throw new TypeError(\"Invalid public finish options\");"
       },
-      "336": {
+      "344": {
         "baselineLine": 335,
         "text": "          throw new TypeError(\"Invalid published finish\");"
       },
-      "347": {
+      "355": {
         "baselineLine": 346,
         "text": "      throw new TypeError(\"Invalid public finish availability or selected finish\");"
       }

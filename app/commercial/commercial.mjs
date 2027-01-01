@@ -157,6 +157,12 @@ const errors = {
 };
 async function run(action, input, { refresh = false } = {}) {
   if (busy || !signedIn) return;
+  // An unrelated read cannot resolve a creation whose response was lost.
+  // Retrying the original key or explicitly abandoning it is required.
+  if (uncertain && pendingCreate && action !== "create") {
+    message("Confirme a criação anterior antes de abrir outra negociação.");
+    return;
+  }
   busy = true; render();
   message("Aguarde…");
   try {

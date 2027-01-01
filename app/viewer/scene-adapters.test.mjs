@@ -15,6 +15,8 @@ for (const pathname of [
   "core/state.js",
   "core/visibility.js",
   "core/validation.js",
+  "core/scene-context.js",
+  "data/laundry-study.js",
   "core/finishes.js",
   "core/scene-geometry.js",
   "core/scene-component.js",
@@ -654,6 +656,55 @@ test("shared scene rendering accepts consumer geometry without rewriting the sou
     assert.deepEqual(configured.layers.children.map((group) => group.children[0].src), ["configured/first.png", "configured/second.png"]);
     assert.deepEqual(configured.layers.children.map((group) => group.style.zIndex), ["1", "2"]);
     assert(viewer.layers.children.every((group) => group.style.zIndex === undefined));
+  } finally {
+    if (previousDocument === undefined) delete fixture.document;
+    else fixture.document = previousDocument;
+  }
+});
+
+test("local laundry study mounts real layers and keyboard selection without kitchen finishes", () => {
+  const previousDocument = fixture.document;
+  const listeners = new Map();
+  const document = {
+    activeElement: null,
+    body: new SceneFallbackTestElement("body"),
+    documentElement: new SceneFallbackTestElement("html"),
+    createElement: tag => new SceneFallbackTestElement(tag),
+    addEventListener(type, listener) {
+      const items = listeners.get(type) || [];
+      items.push(listener); listeners.set(type, items);
+    },
+    removeEventListener(type, listener) {
+      listeners.set(type, (listeners.get(type) || []).filter(item => item !== listener));
+    }
+  };
+  fixture.document = document;
+  try {
+    const study = fixture.CASA_LAUNDRY_STUDY;
+    const adapter = factory.createLocalStudyAdapter(study);
+    const stage = new SceneFallbackTestElement("section");
+    adapter.mount(stage);
+    assert.match(stage.getAttribute("aria-label"), /Lavanderia/);
+    assert.equal(stage.children[0].src, study.scene.baseAsset);
+    const buttons = stage.querySelectorAll("[data-select-scene-entity]");
+    assert.deepEqual(buttons.map(button => button.dataset.entityId), ["laundry-upper", "laundry-base"]);
+    assert.equal(buttons[0].getAttribute("aria-pressed"), "true");
+    document.activeElement = stage;
+    let prevented = false;
+    listeners.get("keydown")[0]({ key: "ArrowRight", target: stage, preventDefault() { prevented = true; } });
+    assert.equal(prevented, true);
+    assert.equal(adapter.getState().selectedEntityId, "laundry-base");
+    assert.equal(buttons[1].getAttribute("aria-pressed"), "true");
+    assert.equal(adapter.getState().finishId, null);
+    assert.equal(adapter.getFinishes().length, 0);
+    assert.equal(adapter.setGlobalFinish("cocoa"), false);
+    adapter.unmount();
+    assert.equal((listeners.get("keydown") || []).length, 0);
+    assert.equal(stage.children.length, 0);
+    const exposed = vm.runInContext("({ ...CASA_LAUNDRY_STUDY, capabilities: { ...CASA_LAUNDRY_STUDY.capabilities, public: true } })", fixture);
+    const priced = vm.runInContext("({ ...CASA_LAUNDRY_STUDY, capabilities: { ...CASA_LAUNDRY_STUDY.capabilities, pricing: true } })", fixture);
+    assert.throws(() => factory.createLocalStudyAdapter(exposed), /não comerciais/);
+    assert.throws(() => factory.createLocalStudyAdapter(priced), /price book/);
   } finally {
     if (previousDocument === undefined) delete fixture.document;
     else fixture.document = previousDocument;

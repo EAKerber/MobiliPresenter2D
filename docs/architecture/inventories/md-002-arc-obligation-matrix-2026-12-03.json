@@ -451,7 +451,7 @@
       "id": "SCENE-ERROR",
       "source": {
         "path": "app/viewer/scene-adapters.test.mjs",
-        "blobSha": "a581048fe985a79f8ccf63a91677ae7bb22bb721"
+        "blobSha": "99ad76ab6817f99df04d2bfd0803b7c1b4796833"
       },
       "assertion": "scene asset errors cover the stage only for the base or a visible layer",
       "contract": "Only visible scene failures cover stage",
@@ -977,7 +977,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "2c7335af3a32db37a41881bbabb6053a6b9cd379"
+          "blobSha": "c8a22cb558d63af23cc451790ea19fe0ae8d86a8"
         },
         {
           "path": "app/data/scene-data.js",
@@ -1013,7 +1013,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "a581048fe985a79f8ccf63a91677ae7bb22bb721"
+          "blobSha": "99ad76ab6817f99df04d2bfd0803b7c1b4796833"
         },
         {
           "path": "tests/viewer-base-price-browser-gate.mjs",
@@ -1089,7 +1089,7 @@
           "runtimeOwner": "Product public Viewer page and rendering in app/viewer/viewer.js; shared scene geometry/rendering remains in app/core/scene-component.js.",
           "adapter": {
             "path": "app/viewer/scene-adapters.js",
-            "blobSha": "2c7335af3a32db37a41881bbabb6053a6b9cd379",
+            "blobSha": "c8a22cb558d63af23cc451790ea19fe0ae8d86a8",
             "role": "Maps public scene/product state to shared rendering, selection and finish APIs."
           },
           "variant": "Published public Viewer consumer with module selection and presentation data; it is separate from Configurator authoring and does not start app/app.js.",
@@ -1118,7 +1118,7 @@
           "assertions": [
             {
               "path": "app/viewer/scene-adapters.test.mjs",
-              "blobSha": "a581048fe985a79f8ccf63a91677ae7bb22bb721",
+              "blobSha": "99ad76ab6817f99df04d2bfd0803b7c1b4796833",
               "scope": "Viewer adapter mount, selection and remount assertions; not hosted rendering or complete visual equivalence."
             },
             {
@@ -1429,7 +1429,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "2c7335af3a32db37a41881bbabb6053a6b9cd379"
+          "blobSha": "c8a22cb558d63af23cc451790ea19fe0ae8d86a8"
         }
       ],
       "consumers": [
@@ -1449,7 +1449,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "a581048fe985a79f8ccf63a91677ae7bb22bb721"
+          "blobSha": "99ad76ab6817f99df04d2bfd0803b7c1b4796833"
         }
       ],
       "workflows": [
@@ -1494,7 +1494,7 @@
           ],
           "assertion": {
             "path": "app/viewer/scene-adapters.test.mjs",
-            "blobSha": "a581048fe985a79f8ccf63a91677ae7bb22bb721",
+            "blobSha": "99ad76ab6817f99df04d2bfd0803b7c1b4796833",
             "anchor": "missing prepared structure masks leave the previous scene intact"
           },
           "workflow": {
@@ -1503,7 +1503,7 @@
           },
           "additionalAssertion": {
             "path": "app/viewer/scene-adapters.test.mjs",
-            "blobSha": "a581048fe985a79f8ccf63a91677ae7bb22bb721",
+            "blobSha": "99ad76ab6817f99df04d2bfd0803b7c1b4796833",
             "anchor": "shared scene rendering accepts consumer geometry without rewriting the source scene"
           },
           "canonicalDenominator": false
@@ -1533,7 +1533,7 @@
           ],
           "assertion": {
             "path": "app/viewer/scene-adapters.test.mjs",
-            "blobSha": "a581048fe985a79f8ccf63a91677ae7bb22bb721",
+            "blobSha": "99ad76ab6817f99df04d2bfd0803b7c1b4796833",
             "anchor": "repeated unmount is safe"
           },
           "workflow": {
@@ -1565,7 +1565,7 @@
           ],
           "assertion": {
             "path": "app/viewer/scene-adapters.test.mjs",
-            "blobSha": "a581048fe985a79f8ccf63a91677ae7bb22bb721",
+            "blobSha": "99ad76ab6817f99df04d2bfd0803b7c1b4796833",
             "anchor": "a later missing finish mask cannot partially change earlier layers"
           },
           "workflow": {
@@ -1590,7 +1590,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "2c7335af3a32db37a41881bbabb6053a6b9cd379"
+          "blobSha": "c8a22cb558d63af23cc451790ea19fe0ae8d86a8"
         },
         {
           "path": "app/viewer/viewer.js",
@@ -1616,7 +1616,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "2c7335af3a32db37a41881bbabb6053a6b9cd379"
+          "blobSha": "c8a22cb558d63af23cc451790ea19fe0ae8d86a8"
         },
         {
           "path": "app/about/index.html",
@@ -1630,7 +1630,7 @@
       "tests": [
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "a581048fe985a79f8ccf63a91677ae7bb22bb721"
+          "blobSha": "99ad76ab6817f99df04d2bfd0803b7c1b4796833"
         },
         {
           "path": "tests/ci/viewer-price-wire-contract.test.cjs",
@@ -1703,7 +1703,7 @@
           },
           "source": {
             "path": "app/viewer/scene-adapters.js",
-            "blobSha": "2c7335af3a32db37a41881bbabb6053a6b9cd379"
+            "blobSha": "c8a22cb558d63af23cc451790ea19fe0ae8d86a8"
           },
           "assertions": [
             {
@@ -1829,7 +1829,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "2c7335af3a32db37a41881bbabb6053a6b9cd379"
+          "blobSha": "c8a22cb558d63af23cc451790ea19fe0ae8d86a8"
         }
       ],
       "consumers": [
@@ -1861,7 +1861,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "a581048fe985a79f8ccf63a91677ae7bb22bb721"
+          "blobSha": "99ad76ab6817f99df04d2bfd0803b7c1b4796833"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -2061,7 +2061,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "2c7335af3a32db37a41881bbabb6053a6b9cd379"
+          "blobSha": "c8a22cb558d63af23cc451790ea19fe0ae8d86a8"
         },
         {
           "path": "app/config/index.html",
@@ -2232,7 +2232,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "2c7335af3a32db37a41881bbabb6053a6b9cd379"
+          "blobSha": "c8a22cb558d63af23cc451790ea19fe0ae8d86a8"
         },
         {
           "path": "app/viewer/viewer.js",
@@ -2272,7 +2272,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "a581048fe985a79f8ccf63a91677ae7bb22bb721"
+          "blobSha": "99ad76ab6817f99df04d2bfd0803b7c1b4796833"
         },
         {
           "path": "app/tools/test-published-buyer-projection.js",
@@ -2627,7 +2627,7 @@
         },
         {
           "path": "tests/arc13-residual-consumers.test.cjs",
-          "blobSha": "f4f4255b97ad6f112ad044a70ca12bf32f0808ba"
+          "blobSha": "5c6882abe2b6f737d6e309ba25cee9d71cde6338"
         },
         {
           "path": "tests/ci/admin-static-copy.test.cjs",
@@ -2738,7 +2738,7 @@
           "assertions": [
             {
               "path": "tests/arc13-residual-consumers.test.cjs",
-              "blobSha": "f4f4255b97ad6f112ad044a70ca12bf32f0808ba",
+              "blobSha": "5c6882abe2b6f737d6e309ba25cee9d71cde6338",
               "anchor": "Viewer overview and details keep authored values literal and interface labels separate"
             }
           ],
@@ -2779,7 +2779,7 @@
             },
             {
               "path": "tests/arc13-residual-consumers.test.cjs",
-              "blobSha": "f4f4255b97ad6f112ad044a70ca12bf32f0808ba",
+              "blobSha": "5c6882abe2b6f737d6e309ba25cee9d71cde6338",
               "anchor": "Admin rule selections preserve authored labels and fixed option copy as text"
             }
           ],
@@ -2955,7 +2955,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "a581048fe985a79f8ccf63a91677ae7bb22bb721"
+          "blobSha": "99ad76ab6817f99df04d2bfd0803b7c1b4796833"
         },
         {
           "path": "tests/ci/browser-setup-contract.test.cjs",
@@ -6037,7 +6037,7 @@
       },
       "app/viewer/scene-adapters.test.mjs": {
         "previous": "9701056c84cfa5b693330b11e6e9c2527395b6c0",
-        "current": "a581048fe985a79f8ccf63a91677ae7bb22bb721",
+        "current": "99ad76ab6817f99df04d2bfd0803b7c1b4796833",
         "baseline": "9701056c84cfa5b693330b11e6e9c2527395b6c0"
       },
       "tests/ci/public-navigation-semantic-browser.mjs": {
@@ -6077,7 +6077,7 @@
       },
       "app/viewer/scene-adapters.js": {
         "previous": "eae647c55dfa7d7dfea27691bb45332d70ad3a91",
-        "current": "2c7335af3a32db37a41881bbabb6053a6b9cd379",
+        "current": "c8a22cb558d63af23cc451790ea19fe0ae8d86a8",
         "baseline": "eae647c55dfa7d7dfea27691bb45332d70ad3a91"
       },
       "app/data/scene-data.js": {
@@ -6232,7 +6232,7 @@
       },
       "tests/arc13-residual-consumers.test.cjs": {
         "previous": "a85516ffba85d046d45eb9ed7892de8aa8367219",
-        "current": "f4f4255b97ad6f112ad044a70ca12bf32f0808ba",
+        "current": "5c6882abe2b6f737d6e309ba25cee9d71cde6338",
         "baseline": "a85516ffba85d046d45eb9ed7892de8aa8367219"
       },
       "tests/ci/admin-static-copy.test.cjs": {

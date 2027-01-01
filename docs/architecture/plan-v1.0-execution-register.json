@@ -11,13 +11,13 @@
     "designSystemMain": "5c8e494bbde4a313e32b4165d58082ced8138f8a"
   },
   "buildBudget": {
-    "observedAt": "2027-01-01T16:21:36.000Z",
+    "observedAt": "2027-01-01T23:15:16.518Z",
     "source": "https://app.netlify.com/teams/eakerber/builds/insights",
-    "displayedUsed": 1,
+    "displayedUsed": 8,
     "displayedAllowance": 300,
     "previousPeriodUsed": 444,
     "billingPeriodVerified": true,
-    "measurementLatency": "painel atualizado por hora; consumo pode estar defasado",
+    "measurementLatency": "Painel atualizado por hora; consumo pode estar defasado.",
     "recentBuildsSeconds": [
       15,
       20,
@@ -43,7 +43,8 @@
       "displayedAllowance": 300,
       "billedIncrement": null,
       "note": "Horarios aproximados. Painel horario; a diferenca nao e atribuivel exclusivamente ao lote. A transicao para pronta tambem gerou preview preparatorio."
-    }
+    },
+    "observedConcurrent": 0
   },
   "scopeHistory": "v0.9 and amendments remain in Design System; prior reconciliation does not establish v1 implementation.",
   "items": [
@@ -196,9 +197,12 @@
         "app/core/state.js",
         "app/data/scene-data.js",
         "app/core/campaign-scene-bindings.js",
-        "tests/campaign-configuration-resolver.test.cjs"
+        "tests/campaign-configuration-resolver.test.cjs",
+        "app/viewer/scene-adapters.js",
+        "tests/fixtures/scene-lab/lab.js",
+        "tests/ci/scene-lab-browser.cjs"
       ],
-      "limitations": "Coleções publicadas distintas e novas revisões podem usar uma cena física revisada. Cenas desconhecidas continuam indisponíveis. A segunda cena ainda depende dos gates comerciais e hospedados."
+      "limitations": "Coleções publicadas distintas e novas revisões podem usar uma cena física revisada. Cenas desconhecidas continuam indisponíveis. A segunda cena ainda depende dos gates comerciais e hospedados. Estudo local reutiliza o renderer com seleção e visibilidade sem acabamento ou preço. Testes Chromium locais cobrem troca e retorno; sem exposição pública."
     },
     {
       "id": "SCN-04",
@@ -283,9 +287,12 @@
         "app/core/state.js",
         "app/data/scene-data.js",
         "app/core/campaign-scene-bindings.js",
-        "tests/campaign-configuration-resolver.test.cjs"
+        "tests/campaign-configuration-resolver.test.cjs",
+        "app/viewer/scene-adapters.js",
+        "tests/fixtures/scene-lab/lab.js",
+        "tests/ci/scene-lab-browser.cjs"
       ],
-      "limitations": "Vínculo entre coleção e cena física parametrizado por identidade e versão da cena, com testes locais de coleções distintas. Homologação da segunda cena permanece pendente."
+      "limitations": "Vínculo entre coleção e cena física parametrizado por identidade e versão da cena, com testes locais de coleções distintas. Homologação da segunda cena permanece pendente. Estudo local reutiliza o renderer com seleção e visibilidade sem acabamento ou preço. Testes Chromium locais cobrem troca e retorno; sem exposição pública."
     },
     {
       "id": "CAM-01",
@@ -412,9 +419,11 @@
         "app/admin/campaign-admin.mjs",
         "app/core/campaign-public.js",
         "tests/campaign-disclosure-review.test.mjs",
-        "scripts/ci/v10-access-campaign-preview-attest.mjs"
+        "scripts/ci/v10-access-campaign-preview-attest.mjs",
+        "scripts/ci/v10-commercial-lifecycle-proof.mjs",
+        "scripts/ci/v10-commercial-lifecycle-attest.mjs"
       ],
-      "limitations": "Revisão inicial e conflito validados localmente. Preview #1722 atestou leitura pública sintética; publicação autenticada e persistência concorrente hospedada continuam pendentes."
+      "limitations": "CAS de publicação e conflito verificados no store sintético do deploy 6b383035e0c0c827b60f09a2, SHA 6a4249ebcaaee76e7ad09705e61a54aa6d2500f8. Publicação autenticada continua pendente."
     },
     {
       "id": "CAM-09",
@@ -783,9 +792,10 @@
         "tests/commercial-unsaved.test.mjs",
         "tests/commercial-unsaved.browser.test.mjs",
         "tests/commercial-client-recovery.test.mjs",
-        "tests/commercial-client-recovery.browser.test.mjs"
+        "tests/commercial-client-recovery.browser.test.mjs",
+        "tests/commercial-create-recovery.browser.test.mjs"
       ],
-      "limitations": "Recuperacao explicita da edicao do cliente verificada localmente quando a base permanece igual. Outros conflitos exigem revisao. Prova hospedada permanece pendente."
+      "limitations": "Recuperacao explicita da edicao do cliente verificada localmente quando a base permanece igual. Outros conflitos exigem revisao. Prova hospedada permanece pendente. Abertura de outro registro não apaga criação incerta; retry conserva a chave original, com abandono explícito."
     },
     {
       "id": "COM-03",
@@ -883,7 +893,7 @@
       "scope": "Confirmar venda com referência à revisão válida e proteção transacional contra duplicação",
       "dependencies": "COM-07",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/commercial-contract.js",
         "netlify/access/commercial-service.mjs",
@@ -895,9 +905,10 @@
         "tests/commercial-sale-summary.test.mjs",
         "tests/commercial-sale-receipt.browser.test.mjs",
         "scripts/ci/v10-commercial-lifecycle-proof.mjs",
-        "tests/ci/v10-commercial-lifecycle-proof.test.mjs"
+        "tests/ci/v10-commercial-lifecycle-proof.test.mjs",
+        "scripts/ci/v10-commercial-lifecycle-attest.mjs"
       ],
-      "limitations": "CAS e idempotência locais, com recibo da venda confirmada verificado no navegador local. Atomicidade no armazenamento hospedado permanece pendente. Prova sintética preparada, ainda sem atestação hospedada."
+      "limitations": "Prova sintética hospedada no deploy 6b383035e0c0c827b60f09a2, SHA 6a4249ebcaaee76e7ad09705e61a54aa6d2500f8, atesta o recorte em development. Identidade e publicação em main são verificações separadas."
     },
     {
       "id": "COM-09",
@@ -964,7 +975,7 @@
       "scope": "Demonstrar duas campanhas, um mesmo módulo, mudança de vigência, ausência de vínculo, nova proposta e contrato histórico",
       "dependencies": "CAM-06, COM-07",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/commercial-contract.js",
         "netlify/access/commercial-service.mjs",
@@ -975,9 +986,10 @@
         "tests/commercial-two-campaign-lifecycle.test.mjs",
         "tests/commercial-campaign-eligibility.test.cjs",
         "scripts/ci/v10-commercial-lifecycle-proof.mjs",
-        "tests/ci/v10-commercial-lifecycle-proof.test.mjs"
+        "tests/ci/v10-commercial-lifecycle-proof.test.mjs",
+        "scripts/ci/v10-commercial-lifecycle-attest.mjs"
       ],
-      "limitations": "Ciclo local e resolução de vigência, vínculos explícitos e contrato histórico testados em duas campanhas; homologação hospedada permanece pendente. Prova sintética preparada, ainda sem atestação hospedada."
+      "limitations": "Prova sintética hospedada no deploy 6b383035e0c0c827b60f09a2, SHA 6a4249ebcaaee76e7ad09705e61a54aa6d2500f8, atesta o recorte em development. Identidade e publicação em main são verificações separadas."
     },
     {
       "id": "OPS-01",
@@ -1402,13 +1414,37 @@
       "development": "48cad2459db5096317a341fb07b7a54e36e98bca",
       "workflowsPassed": 16,
       "hosted": "Prévia criada apesar de skip; 1 workflow ignorado. Correção de compatibilidade validada em 162 testes comerciais."
+    },
+    {
+      "pr": 1727,
+      "source": "6a4249ebcaaee76e7ad09705e61a54aa6d2500f8",
+      "development": "ee0919221635f1bc66424e28838586cb6b90e2b0",
+      "workflowsPassed": 14,
+      "hosted": "Deploy 6b383035e0c0c827b60f09a2 (18s), atestado por v10-commercial-lifecycle-attest.mjs. CAS, repetição, duas campanhas, vigência, ausência de vínculo e contrato histórico em store sintético isolado. Sem Identity real."
     }
   ],
   "progress": {
-    "completed": 30,
-    "partial": 49,
+    "completed": 32,
+    "partial": 47,
     "not_started": 0,
     "blocked": 0,
     "not_applicable": 0
+  },
+  "hostedAccessObservation": {
+    "observedAt": "2027-01-01T23:06:27.923Z",
+    "commit": "3e96b109c49d2ecc234cf4353ba1e8982f589d39",
+    "deployId": "6b37fd9c12739d2c008c51b5",
+    "scope": "anonymous read-only",
+    "results": [
+      {
+        "path": "/api/campaign-catalog",
+        "status": 401
+      },
+      {
+        "path": "/api/campaign-configurator?campaignId=synthetic&roomId=synthetic",
+        "status": 401
+      }
+    ],
+    "limitation": "Não comprova autenticação ou papéis reais."
   }
 }
