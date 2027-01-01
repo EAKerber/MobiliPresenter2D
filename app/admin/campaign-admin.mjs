@@ -128,6 +128,21 @@ export function emptyCampaignCatalog(schemaVersion) {
 }
 const equal = (a,b) => JSON.stringify(a) === JSON.stringify(b);
 const clone = value => structuredClone(value);
+
+// A readback can confirm only the exact attempted revision and content.
+// A later revision needs normal conflict reconciliation.
+export function classifyCampaignReadback(attempt, payload, contract) {
+  if (!attempt || !Number.isSafeInteger(attempt.revision) || attempt.revision < 0 ||
+      !payload || !Number.isSafeInteger(payload.revision) || payload.revision < 0 ||
+      (payload.catalog === null ? payload.revision !== 0 :
+        !payload.catalog || contract.validateCatalog(payload.catalog, { allowLegacyDevelopmentAddress: true }).length)) {
+    return "unconfirmed";
+  }
+  if (payload.revision === attempt.revision + 1 && equal(payload.catalog, attempt.candidate)) return "confirmed";
+  if (payload.revision === attempt.revision && equal(payload.catalog, attempt.base)) return "unchanged";
+  if (payload.revision > attempt.revision) return "conflict";
+  return "unconfirmed";
+}
 const keyOf = (kind, row) => kind === "priceBooks" ? JSON.stringify([row.campaignId,row.collectionId,row.collectionRevision,row.revision])
   : kind === "collections" ? JSON.stringify([row.id,row.revision])
   : kind === "bindings" ? JSON.stringify([row.campaignId,row.roomId,row.unitId])
@@ -189,6 +204,7 @@ function initialize() {
   let epoch = 0, revision = 0, base = null, draft = null, kind = "campaigns", selected = -1;
   let busy = false, uncertain = false, conflict = false, reconciliation = null, confirmPublish = false, notice = "";
   let historyView = null, reviewedDisclosure = null;
+  let pendingPublication = null;
   const element = (tag, textContent, attrs = {}) => {
     const node = document.createElement(tag);
     if (textContent != null) node.textContent = textContent;
@@ -454,6 +470,10 @@ function initialize() {
         root.append(panel);
       }
     }
+    if (uncertain && pendingPublication) {
+      const verify = button("Verificar resultado da publicação", verifyPublication);
+      verify.disabled = busy; actions.append(verify);
+    }
     if (conflict) {
       const recover = button("Comparar com catálogo publicado", compareLatest);
       recover.disabled = busy; actions.append(recover);
@@ -517,7 +537,7 @@ function initialize() {
         (payload.catalog === null ? payload.revision !== 0 : contract.validateCatalog(payload.catalog, { allowLegacyDevelopmentAddress: true }).length > 0)) throw new Error("Resposta de catálogo inválida.");
       historyView=null; revision=payload.revision; base=payload.catalog ? clone(payload.catalog) : null;
       draft=base ? clone(base) : emptyCampaignCatalog(contract.SCHEMA);
-      selected=-1; uncertain=false; conflict=false; reconciliation=null; confirmPublish=false; notice=base ? "Catálogo carregado." : "Nenhum catálogo publicado.";
+      selected=-1; pendingPublication=null; uncertain=false; conflict=false; reconciliation=null; confirmPublish=false; notice=base ? "Catálogo carregado." : "Nenhum catálogo publicado.";
     } catch (error) { if (current === epoch) { notice=error.message || "Falha ao carregar."; } }
     finally { if (current === epoch) { busy=false; render(); } }
   }
@@ -553,6 +573,39 @@ function initialize() {
       if (current === epoch) notice = error.message || "Falha na comparação. O rascunho foi preservado.";
     } finally { if (current === epoch) { busy = false; render(); } }
   }
+  async function verifyPublication() {
+    if (busy || !uncertain || !pendingPublication) return;
+    const attempt = pendingPublication, current = ++epoch;
+    busy = true; notice = "Verificando publicação…"; render();
+    try {
+      const response = await fetch("/api/campaign-catalog", { credentials: "same-origin", cache: "no-store" });
+      const payload = await response.json();
+      if (current !== epoch) return;
+      if (!response.ok) throw new Error("unconfirmed");
+      const result = classifyCampaignReadback(attempt, payload, contract);
+      if (result === "confirmed") {
+        const edited = !equal(prepareCampaignDraft(draft, base), attempt.candidate);
+        if (edited) {
+          uncertain = false; conflict = true; reconciliation = null;
+          notice = "A publicação foi confirmada, mas o rascunho mudou. Compare com o catálogo publicado antes de continuar.";
+        } else {
+          revision = payload.revision; base = clone(payload.catalog); draft = clone(base);
+          selected = -1; uncertain = conflict = false; pendingPublication = null;
+          notice = "Publicação confirmada pela leitura do catálogo.";
+        }
+      } else if (result === "unchanged") {
+        uncertain = false; pendingPublication = null;
+        notice = "A revisão anterior continua publicada. O rascunho foi preservado; valide antes de tentar novamente.";
+      } else if (result === "conflict") {
+        uncertain = false; conflict = true; reconciliation = null; pendingPublication = null;
+        notice = "Outra revisão foi publicada. Compare o catálogo antes de continuar; o rascunho foi preservado.";
+      } else throw new Error("unconfirmed");
+    } catch {
+      if (current === epoch) notice = "Não foi possível confirmar a publicação. O rascunho foi preservado. Verifique novamente.";
+    } finally {
+      if (current === epoch) { busy = false; render(); }
+    }
+  }
   async function publishDraft() {
     if (busy || uncertain || conflict || validate().length) return;
     const current=++epoch, candidate=prepareCampaignDraft(draft,base);
@@ -560,6 +613,7 @@ function initialize() {
     const disclosureApproved = hasCurrentDisclosureApproval(base, candidate, reviewedDisclosure);
     if (disclosures.length && !disclosureApproved) return;
     reviewedDisclosure = null;
+    pendingPublication = { revision, base: clone(base), candidate: clone(candidate) };
     busy=true; confirmPublish=false; notice="Publicando…"; render();
     try {
       const response=await fetch("/api/campaign-catalog",{method:"PUT",credentials:"same-origin",cache:"no-store",
@@ -574,12 +628,12 @@ function initialize() {
       const confirmed=await read.json();
       if (current !== epoch) return;
       if (!read.ok || confirmed.revision !== payload.revision || !equal(confirmed.catalog,candidate)) throw new Error("unconfirmed");
-      historyView=null; revision=confirmed.revision; base=clone(confirmed.catalog); draft=clone(base);
+      historyView=null; pendingPublication=null; revision=confirmed.revision; base=clone(confirmed.catalog); draft=clone(base);
       notice="Publicação confirmada.";
     } catch { if (current === epoch) { uncertain=true; notice="Resultado da publicação não confirmado. Recarregue para verificar antes de tentar novamente."; } }
     finally { if (current === epoch) { busy=false; render(); } }
   }
-  reset = () => { ++epoch; historyView=null; revision=0; base=draft=null; selected=-1; kind="campaigns"; busy=uncertain=conflict=confirmPublish=false; reconciliation=null; notice=""; root.replaceChildren(); };
+  reset = () => { ++epoch; historyView=null; pendingPublication=null; revision=0; base=draft=null; selected=-1; kind="campaigns"; busy=uncertain=conflict=confirmPublish=false; reconciliation=null; notice=""; root.replaceChildren(); };
   tab.addEventListener("click", () => { if (!draft && !busy) load(); });
   window.addEventListener("beforeunload", event => { if (dirty()) { event.preventDefault(); event.returnValue=""; } });
 }
