@@ -22,6 +22,7 @@ const buyer = { objects: { "module-01": { title: "Módulo 01" } }, dependencies:
 const root = path.resolve(__dirname, "../app");
 const types = { ".html":"text/html", ".js":"text/javascript", ".mjs":"text/javascript", ".css":"text/css",
   ".svg":"image/svg+xml", ".png":"image/png", ".webp":"image/webp", ".jpg":"image/jpeg", ".json":"application/json" };
+const emptyCatalog = { schemaVersion:"CampaignCatalog 1.0", campaigns:[], developments:[], towers:[], floorPlans:[], rooms:[], units:[], collections:[], priceBooks:[], bindings:[], disclosures:[] };
 let authorized = true, editorAllowed = true, editorWrites = 0;
 const server = http.createServer((req,res) => {
   const url = new URL(req.url, "http://localhost");
@@ -33,7 +34,7 @@ const server = http.createServer((req,res) => {
     let body, status=200;
     if (url.pathname === "/api/public-campaigns") body = url.searchParams.has("campaignId") ? context : listing;
     else if (url.pathname === "/api/public-modules") body = published;
-    else if (url.pathname === "/api/campaign-catalog") { if (req.method === "PUT") editorWrites++; body = editorAllowed ? {revision:0,catalog:null} : {error:"forbidden"}; status = editorAllowed ? 200 : 403; }
+    else if (url.pathname === "/api/campaign-catalog") { if (req.method === "PUT") editorWrites++; body = editorAllowed ? {revision:url.searchParams.has("revision") ? 1 : 2,catalog:emptyCatalog} : {error:"forbidden"}; status = editorAllowed ? 200 : 403; }
     else if (url.pathname === "/api/campaign-configurator") { body = authorized ? buyer : {error:"unauthorized"}; status = authorized ? 200 : 401; }
     else { body={}; status=404; }
     res.writeHead(status,{"content-type":"application/json"}); res.end(JSON.stringify(body)); return;
@@ -68,7 +69,11 @@ const server = http.createServer((req,res) => {
     assert.equal(await page.locator(".campaign-workspace input[type=checkbox]").count(),0);
     await page.goto(base+"/admin-campaign-test");
     await page.getByRole("button",{name:"Campanhas"}).first().click();
-    await page.getByText("Nenhum catálogo publicado.").waitFor();
+    await page.getByText("Catálogo carregado.").waitFor();
+    await page.getByRole("button",{name:"Consultar histórico"}).click();
+    await page.getByRole("button",{name:"Consultar revisão"}).click();
+    await page.getByText("Revisão 1 (somente leitura).").waitFor();
+    await page.getByRole("button",{name:"Fechar histórico"}).click();
     await page.getByRole("button",{name:"Adicionar registro"}).click();
     await page.getByRole("button",{name:"Validar rascunho"}).click();
     assert.equal(editorWrites,0);

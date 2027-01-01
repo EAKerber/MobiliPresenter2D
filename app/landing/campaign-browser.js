@@ -53,7 +53,11 @@
   async function load() {
     const current = ++generation;
     controller?.abort(); controller = new AbortController();
+    records = [];
+    campaign.replaceChildren(); room.replaceChildren();
     campaign.disabled = room.disabled = true; viewer.hidden = config.hidden = true;
+    viewer.removeAttribute("href"); config.removeAttribute("href");
+    host.querySelector("[data-address]")?.replaceChildren();
     status.textContent = copy.loading;
     try {
       const response = await fetch("/api/public-campaigns?q=" + encodeURIComponent(search.value.trim().slice(0,160)),
@@ -66,7 +70,9 @@
         && Array.isArray(row.contexts) && row.contexts.length
         && row.contexts.every(c => typeof c.roomId === "string" && (c.unitId === null || typeof c.unitId === "string")));
       campaign.replaceChildren(); option(campaign, "", copy.campaign); records.forEach(row => option(campaign, row.id, row.name));
-      const currentContext = api.selection(location.search);
+      let currentContext = null;
+      try { currentContext = api.selection(location.search); }
+      catch { /* An invalid URL must not prevent selecting a valid context. */ }
       if (currentContext && records.some(row => row.id === currentContext.campaignId)) campaign.value = currentContext.campaignId;
       campaign.disabled = !records.length; rooms();
       if (currentContext) {
