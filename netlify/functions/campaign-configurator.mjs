@@ -1,4 +1,5 @@
 import { canUseCampaignConfigurator } from "../access/campaign-configurator-policy.mjs";
+import { projectWorkspaceRules } from "../access/campaign-workspace-projection.mjs";
 import { getUser } from "@netlify/identity";
 import { privateStore } from "../access/commercial-stores.mjs";
 import { hasCapability, identityRoles } from "../access/identity-policy.mjs";
@@ -61,8 +62,11 @@ export default async (request, context) => {
     const services = catalog.services.filter(item => flow.itemAvailable(normalizedFlow, item.id))
       .map(({ id, title }) => ({ id, title }));
     const lightingAvailable = flow.itemAvailable(normalizedFlow, "lighting-08");
+    const rules = projectWorkspaceRules({ objects, services, lightingAvailable,
+      dependencies: inspected.value.dependencies, events: inspected.value.events });
+    if (!rules) return jsonResponse({ error: "context_unavailable" }, 503);
     return jsonResponse(campaignContext.validateWorkspace({ schemaVersion: campaignContext.WORKSPACE_SCHEMA,
       objects, canNegotiate, services, lightingAvailable,
-      dependencies: inspected.value.dependencies, events: inspected.value.events }));
+      ...rules }));
   } catch { return jsonResponse({ error: "context_unavailable" }, 503); }
 };

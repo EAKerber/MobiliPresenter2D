@@ -527,9 +527,10 @@
         "app/admin/campaign-admin.mjs",
         "app/admin/commercial-assignments-admin.mjs",
         "app/admin/commercial-resources-admin.mjs",
-        "tests/admin-navigation-browser.cjs"
+        "tests/admin-navigation-browser.cjs",
+        "app/admin/admin.css"
       ],
-      "limitations": "Validar cascata, temas e foco no ambiente de destino."
+      "limitations": "Chromium local verificou foco de controles e abas nos temas claro e escuro, em desktop e móvel. A validação de cascata, variantes e foco no ambiente de destino permanece pendente."
     },
     {
       "id": "ADM-06",
@@ -602,9 +603,12 @@
         "app/core/private-navigation.js",
         "tests/private-menu-logout-browser.cjs",
         "tests/ci/access-surface-boundaries.test.mjs",
-        "netlify/functions/commercial-access.mjs"
+        "netlify/functions/commercial-access.mjs",
+        "netlify/access/campaign-workspace-projection.mjs",
+        "netlify/functions/campaign-configurator.mjs",
+        "tests/campaign-configurator-policy.test.mjs"
       ],
-      "limitations": "Menu comercial distingue ausência de acesso de falha de consulta e permite nova tentativa. Prova local restrita; matriz completa e homologação hospedada permanecem abertas."
+      "limitations": "Menu comercial distingue ausência de acesso de falha de consulta e permite nova tentativa. A projeção de regras por campanha recusa entradas fora do escopo em testes locais. Matriz completa e homologação hospedada permanecem abertas."
     },
     {
       "id": "ACE-02",
@@ -644,9 +648,12 @@
         "app/tools/test-access-policy.mjs",
         "tests/commercial-service.test.mjs",
         "tests/ci/access-dto-boundary.test.mjs",
-        "tests/ci/access-surface-boundaries.test.mjs"
+        "tests/ci/access-surface-boundaries.test.mjs",
+        "netlify/access/campaign-workspace-projection.mjs",
+        "netlify/functions/campaign-configurator.mjs",
+        "tests/campaign-configurator-policy.test.mjs"
       ],
-      "limitations": "Política e consumidores recusam sessão temporária inválida, expirada ou fora de escopo em testes locais. Revogação depende da consulta ao banco; prova autenticada hospedada permanece pendente."
+      "limitations": "Política e consumidores recusam sessão temporária inválida, expirada ou fora de escopo em testes locais. A projeção de campanha recusa regras com entradas fora do escopo; o acesso temporário genérico não autoriza uma campanha. Revogação depende da consulta ao banco; prova autenticada hospedada permanece pendente."
     },
     {
       "id": "ACE-05",
@@ -1421,6 +1428,13 @@
       "development": "ee0919221635f1bc66424e28838586cb6b90e2b0",
       "workflowsPassed": 14,
       "hosted": "Deploy 6b383035e0c0c827b60f09a2 (18s), atestado por v10-commercial-lifecycle-attest.mjs. CAS, repetição, duas campanhas, vigência, ausência de vínculo e contrato histórico em store sintético isolado. Sem Identity real."
+    },
+    {
+      "pr": 1728,
+      "source": "3b1770af5c2bfdff157e2ca99d9b39b3b3fd2b65",
+      "development": "2dabed75b9cf02361e83e79da6703e29deb9b2ca",
+      "workflowsPassed": 14,
+      "hosted": "Prévia 6b383398b2954b4136ce1262 criada; 1 workflow ignorado. Sem prova autenticada hospedada. Foco e temas do Admin e projeção de regras por escopo validados localmente."
     }
   ],
   "progress": {
