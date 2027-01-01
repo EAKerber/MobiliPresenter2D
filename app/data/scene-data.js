@@ -34,6 +34,11 @@
         "lighting-08"
       ],
       decorVisible: [],
+      // The kitchen starts with the complete quoted package; options can be removed.
+      globalSelections: {
+        finishId: "base-light", handleId: "none", stonePackageId: "stone-existing",
+        serviceIds: ["move-stone", "stone-skirting", "tempered-glass"]
+      },
       gridVisible: false
     },
     entities: [

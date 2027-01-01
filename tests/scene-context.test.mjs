@@ -75,3 +75,18 @@ test("invalid contexts fail closed before they can be selected", () => {
   const context = api.createContext(laundryInput);
   assert.throws(() => api.createSession([context, context], context.id), /Duplicate scene/);
 });
+
+test("a scene without commercial defaults never inherits kitchen selections", () => {
+  const input = structuredClone(laundryInput);
+  delete input.scene.defaultConfiguration.globalSelections;
+  const kitchen = api.createContext(kitchenInput);
+  const laundry = api.createContext(input);
+  const session = api.createSession([kitchen, laundry], kitchen.id);
+  assert.deepEqual(session.get().state.globalSelections, {
+    finishId: "base-light", handleId: "none", stonePackageId: "stone-existing",
+    serviceIds: ["move-stone", "stone-skirting", "tempered-glass"]
+  });
+  const switched = session.select(laundry.id).state;
+  assert.deepEqual(switched.globalSelections, { finishId: "base-light", handleId: "none", serviceIds: [] });
+  assert.equal(session.select(kitchen.id).state.globalSelections.stonePackageId, "stone-existing");
+});

@@ -6,6 +6,7 @@
 
   function createInitialState(scene) {
     const visibleDefaults = new Set(scene.defaultConfiguration.visible);
+    const selections = scene.defaultConfiguration.globalSelections || {};
     const visibilityByEntity = {};
     scene.entities.forEach((entity) => {
       visibilityByEntity[entity.id] = visibleDefaults.has(entity.id);
@@ -17,12 +18,8 @@
       globalSelections: {
         finishId: BASE_FINISH_ID,
         handleId: BASE_HANDLE_ID,
-        stonePackageId: "stone-existing",
-        // Optional, quoted components start selected so the first estimate
-        // represents the complete package. They can always be opted out.
-        serviceIds: ["move-stone", "stone-skirting", "tempered-glass"],
-        ...(scene.defaultConfiguration.globalSelections ? { ...scene.defaultConfiguration.globalSelections,
-          serviceIds: [...(scene.defaultConfiguration.globalSelections.serviceIds || [])] } : {})
+        ...selections,
+        serviceIds: [...(selections.serviceIds || [])]
       },
       localSelections: { finishByEntityId: {} },
       selectedEntityId: null,
