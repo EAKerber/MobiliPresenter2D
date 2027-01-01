@@ -81,3 +81,11 @@ export function canRecoverClientEdit(base,latest,staged){
     && base.ownerSellerId===latest.ownerSellerId
     && JSON.stringify(base.configuration)===JSON.stringify(latest.configuration));
 }
+
+export function confirmedSaleSummary(negotiation){
+  const sale=negotiation?.sale;
+  if(negotiation?.state!=="sold" || !sale?.id || !sale.contractId || !Number.isFinite(Date.parse(sale.confirmedAt)))return null;
+  const contract=negotiation.contracts?.find(c=>c.id===sale.contractId);
+  if(!contract || !Number.isSafeInteger(contract.financial?.netCents))return null;
+  return {id:sale.id,contractId:sale.contractId,confirmedAt:sale.confirmedAt,netCents:contract.financial.netCents};
+}

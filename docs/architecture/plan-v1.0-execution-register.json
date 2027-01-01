@@ -389,9 +389,12 @@
         "app/core/campaign-publication.js",
         "app/core/campaign-configuration-resolver.js",
         "tests/campaign-contract.test.cjs",
-        "tests/campaign-configuration-resolver.test.cjs"
+        "tests/campaign-configuration-resolver.test.cjs" ,
+        "app/admin/campaign-admin.mjs",
+        "app/core/campaign-public.js",
+        "tests/campaign-disclosure-review.test.mjs"
       ],
-      "limitations": "Publicação e conflito local testados; faltam leitura e persistência hospedadas."
+      "limitations": "Publicação e conflito locais testados. Revisão explícita de endereço e preços públicos e término por vigência cobertos localmente. Leitura e persistência hospedadas permanecem pendentes."
     },
     {
       "id": "CAM-09",
@@ -836,9 +839,12 @@
         "app/core/commercial-resources.js",
         "app/commercial/commercial.mjs",
         "tests/commercial-service.test.mjs",
-        "tests/commercial-resources.test.cjs"
+        "tests/commercial-resources.test.cjs" ,
+        "app/commercial/commercial-client.mjs",
+        "tests/commercial-sale-summary.test.mjs",
+        "tests/commercial-sale-receipt.browser.test.mjs"
       ],
-      "limitations": "CAS e idempotência locais; validar atomicidade no armazenamento hospedado."
+      "limitations": "CAS e idempotência locais, com recibo da venda confirmada verificado no navegador local. Atomicidade no armazenamento hospedado permanece pendente."
     },
     {
       "id": "COM-09",

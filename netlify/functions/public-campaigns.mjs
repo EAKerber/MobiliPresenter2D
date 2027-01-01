@@ -28,7 +28,7 @@ export default async (request, context) => {
       ? respond({ error: "context_unavailable" }, 404) : respond({ campaigns: [] });
     if (current.kind !== "valid") return respond({ error: "publication_unavailable" }, 503);
     const result = selection ? projection.publicCampaignContext(current.value.catalog, selection, new Date().toISOString())
-      : projection.projectPublicCampaigns(current.value.catalog, query);
+      : projection.projectPublicCampaigns(current.value.catalog, query, new Date().toISOString());
     return result.ok ? respond(result) : respond({ error: "context_unavailable" }, 404);
   } catch { return respond({ error: "publication_unavailable" }, 503); }
 };

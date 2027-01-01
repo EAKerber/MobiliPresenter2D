@@ -8,7 +8,7 @@ const sceneBindings = require("./campaign-scene-bindings.js");
 const searchText = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLocaleLowerCase("pt-BR").trim().replace(/\s+/g, " ");
 
-function projectPublicCampaigns(catalog, query = "") {
+function projectPublicCampaigns(catalog, query = "", at = new Date().toISOString()) {
   if (contract.validateCatalog(catalog).length) return { ok: false, code: "invalid_catalog" };
   const needle = searchText(String(query).slice(0, 160));
   const digits = needle.replace(/\D/g, "");
@@ -18,6 +18,11 @@ function projectPublicCampaigns(catalog, query = "") {
   const towers = new Map(catalog.towers.map(row => [row.id, row]));
   const developments = new Map(catalog.developments.map(row => [row.id, row]));
   for (const campaign of catalog.campaigns) {
+    // Disclosure expires at the campaign's local end date, including extensions.
+    let timing;
+    try { timing = contract.campaignStatus(campaign, at); }
+    catch { continue; }
+    if (timing.status === "ended") continue;
     const addressById = new Map(campaign.addresses.map(row => [row.id, row]));
     const contexts = [];
     for (const binding of catalog.bindings) {
@@ -55,7 +60,7 @@ function projectPublicCampaigns(catalog, query = "") {
 function publicCampaignContext(catalog, selection, at) {
   const resolved = contract.resolveCampaignContext(catalog, selection, at);
   if (!resolved.ok) return { ok: false, code: resolved.code };
-  const projection = projectPublicCampaigns(catalog);
+  const projection = projectPublicCampaigns(catalog, "", at);
   if (!projection.ok) return projection;
   const campaign = projection.campaigns.find(row => row.id === resolved.campaignId);
   // Unit enrollment is explicit. A plant binding never grants a unit access.

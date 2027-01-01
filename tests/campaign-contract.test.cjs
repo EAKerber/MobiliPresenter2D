@@ -400,3 +400,18 @@ test("public search matches development and address names without accents and st
   assert.deepEqual(find("condominio privado"), []);
   assert.deepEqual(find("01001").map(c => c.id), ["alpha"]);
 });
+
+test("public disclosure expires at the effective local campaign end, including extensions", () => {
+  const catalog = fixture();
+  catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1,
+    enabled: true, approved: true, showPrices: true }];
+  const before = "2027-02-01T02:59:59.999Z";
+  const after = "2027-02-01T03:00:00.000Z";
+  const selection = { campaignId: "alpha", roomId: "r1" };
+  assert.equal(publicCampaign.projectPublicCampaigns(catalog, "", before).campaigns.length, 1);
+  assert.deepEqual(publicCampaign.projectPublicCampaigns(catalog, "", after).campaigns, []);
+  assert.equal(publicCampaign.publicCampaignContext(catalog, selection, after).code, "context_not_disclosed");
+  catalog.campaigns[0].changes = [{ kind: "extended", recordedAt: "2027-01-10T12:00:00.000Z", reason: "Extension", period: { start: "2027-01-01", end: "2027-02-05" } }];
+  assert.equal(publicCampaign.projectPublicCampaigns(catalog, "", after).campaigns.length, 1);
+  assert.deepEqual(publicCampaign.projectPublicCampaigns(catalog, "", "2027-02-06T03:00:00.000Z").campaigns, []);
+});

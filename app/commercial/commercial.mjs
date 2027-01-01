@@ -1,6 +1,6 @@
 import { mountClientDirectory } from "./client-directory.mjs";
 import { getUser } from "@netlify/identity";
-import { createCommercialClient, discountToBps, moneyBRL, contractPrintReferences, negotiationEventLabels, contractScopeLines, hasUnsavedCommercialDraft, canRecoverClientEdit } from "./commercial-client.mjs";
+import { createCommercialClient, discountToBps, moneyBRL, contractPrintReferences, negotiationEventLabels, contractScopeLines, confirmedSaleSummary, hasUnsavedCommercialDraft, canRecoverClientEdit } from "./commercial-client.mjs";
 import { normalizeSelection, selectionFromNegotiation, readCommercialSelection, clearCommercialSelection } from "./selection-handoff.mjs";
 
 const $ = id => document.getElementById(id);
@@ -94,6 +94,11 @@ function render() {
   $("reopen").disabled = busy || uncertain || current.state !== "issued";
   $("confirm").disabled = busy || uncertain || current.state !== "issued";
   $("clientId").disabled = busy || current.state !== "draft";
+  const receipt = $("saleReceipt"), sale = confirmedSaleSummary(current);
+  receipt.replaceChildren(); receipt.hidden = !sale;
+  if (sale) receipt.append(node("h3","Venda confirmada · " + sale.id),
+    node("p","Contrato " + sale.contractId + " · " + new Date(sale.confirmedAt).toLocaleString("pt-BR")),
+    node("p","Valor final " + moneyBRL(sale.netCents)));
   const previous = $("contractSelect").value;
   $("contractSelect").replaceChildren();
   for (const contract of current.contracts || []) {
