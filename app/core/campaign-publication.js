@@ -11,6 +11,25 @@ const same = (a, b) => digestJson(a) === digestJson(b);
 const bookKey = book => JSON.stringify([book.campaignId, book.collectionId, book.collectionRevision, book.revision]);
 const collectionKey = collection => JSON.stringify([collection.id, collection.revision]);
 
+// A bound collection must have an explicit rule and base amount for each
+// module. Runtime resolution already rejects missing prices, but accepting
+// such a publication leaves its advertised workspace unusable.
+function hasBoundPriceCoverage(catalog) {
+  const collections = new Map(catalog.collections.map(row => [collectionKey(row), row]));
+  const books = new Map(catalog.priceBooks.map(row => [bookKey(row), row]));
+  return catalog.bindings.every(binding => {
+    const collection = collections.get(JSON.stringify([binding.collectionId, binding.collectionRevision]));
+    const book = books.get(JSON.stringify([binding.campaignId, binding.collectionId,
+      binding.collectionRevision, binding.priceBookRevision]));
+    return collection && book && collection.modules.every(module => {
+      const rule = Object.hasOwn(book.moduleRules, module.id) ? book.moduleRules[module.id] : null;
+      const amount = Object.hasOwn(book.pricing.roles.itemBase, module.priceKey)
+        ? book.pricing.roles.itemBase[module.priceKey] : null;
+      return rule?.moduleRevision === module.revision && amount?.type === "amount";
+    });
+  });
+}
+
 // Previously published versions are immutable. A campaign can change only
 // through a new revision; its original period and change history survive.
 function preservesHistory(previous, candidate) {
@@ -83,6 +102,7 @@ async function readCampaignPublication(store) {
 async function publishCampaignCatalog({ store, expectedRevision, catalog, disclosureApproved }) {
   if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0) return fail("revision_required");
   if (campaign.validateCatalog(catalog).length) return fail("invalid_campaign_catalog");
+  if (!hasBoundPriceCoverage(catalog)) return fail("campaign_price_coverage_missing");
   let current;
   try { current = await readCampaignPublication(store); }
   catch { return fail("publication_read_unavailable", 503); }

@@ -23,6 +23,8 @@
     return Object.freeze(copy);
   }
 
+  const validatedContexts = new WeakSet();
+
   // A context is one revision of all inputs needed to render a scene. Never
   // carry entity selections or cached prices across context revisions.
   function createContext({ scene, catalog, masks = {}, priceBook = null, capabilities, source }) {
@@ -83,13 +85,16 @@
     }
     if (capabilities.pricing && !priceBook) throw new TypeError("Pricing capability requires a price book");
     if (capabilities.finishes && !scene.finishGroups.length) throw new TypeError("Finish capability requires groups");
-    return Object.freeze({ id: scene.id, revision: scene.manifestVersion, scene, catalog,
+    const context = Object.freeze({ id: scene.id, revision: scene.manifestVersion, scene, catalog,
       masks, priceBook, source, capabilities: Object.freeze({ ...capabilities }) });
+    validatedContexts.add(context);
+    return context;
   }
 
   function createSession(contexts, initialId, core = global.CasaModulesCore) {
     const byId = new Map();
     for (const context of contexts) {
+      if (!validatedContexts.has(context)) throw new TypeError("Validated scene context required");
       if (byId.has(context.id)) throw new TypeError("Duplicate scene: " + context.id);
       byId.set(context.id, context);
     }
@@ -107,6 +112,23 @@
       cache = new Map();
       return { context: current, state, changed: true };
     }
+    function replaceContext(next, expectedRevision) {
+      if (!validatedContexts.has(next)) throw new TypeError("Validated scene context required");
+      const previous = byId.get(next.id);
+      if (!previous || previous.revision !== expectedRevision) throw new RangeError("Scene revision changed");
+      if (previous === next) return { context: current, state, changed: false };
+      if (previous.revision === next.revision) throw new RangeError("Scene revision must change");
+      // Build the active state first. A failed initialization leaves the registry,
+      // current state and cached calculations untouched.
+      const nextState = current === previous ? core.createInitialState(next.scene) : state;
+      byId.set(next.id, next);
+      if (current === previous) {
+        current = next;
+        state = nextState;
+        cache = new Map();
+      }
+      return { context: current, state, changed: true };
+    }
     function update(mutator) {
       // A mutator may change state before throwing. Never retain its old cache.
       try { return mutator(state); }
@@ -117,7 +139,7 @@
       return cache.get(key);
     }
     select(initialId);
-    return Object.freeze({ select, update, cached, get: () => ({ context: current, state }) });
+    return Object.freeze({ select, replaceContext, update, cached, get: () => ({ context: current, state }) });
   }
 
   global.CasaSceneContexts = Object.freeze({ createContext, createSession });
