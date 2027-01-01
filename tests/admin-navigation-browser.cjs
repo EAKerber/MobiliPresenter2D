@@ -110,6 +110,16 @@ const server = http.createServer((req, res) => {
         await page.keyboard.press("Tab"); await page.keyboard.press("Shift+Tab");
         assert.equal(await page.locator("[data-admin-nav-collapse]").evaluate(n=>getComputedStyle(n).outlineStyle!=="none"),true);
         assert.equal(await nav.evaluate(n=>getComputedStyle(n).backgroundColor!=="rgba(0, 0, 0, 0)"),true);
+        // Native selects and details summaries need the same visible focus as buttons.
+        const expectedFocus = theme === "light" ? "rgb(104, 77, 30)" : "rgb(224, 196, 120)";
+        for (const control of [page.locator("#stageKindInput"), page.locator("[data-hierarchy-choice-list] summary").first()]) {
+          await control.focus(); await page.keyboard.press("Tab"); await page.keyboard.press("Shift+Tab");
+          const ring = await control.evaluate(n => { const css=getComputedStyle(n); return [n.matches(":focus-visible"),css.outlineStyle,css.outlineColor]; });
+          assert.deepEqual(ring,[true,"solid",expectedFocus],theme+" native control focus");
+        }
+        const selectedTab=page.locator('[data-admin-tab][aria-selected="true"]');
+        await selectedTab.focus(); await page.keyboard.press("Tab"); await page.keyboard.press("Shift+Tab");
+        assert.equal(await selectedTab.evaluate(n=>getComputedStyle(n).outlineOffset),"-3px","scrolling tabs keep focus inside");
       }
 
       if (viewport.width === 1280) {

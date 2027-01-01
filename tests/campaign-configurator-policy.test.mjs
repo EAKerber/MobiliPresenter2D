@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { canUseCampaignConfigurator as allowed } from "../netlify/access/campaign-configurator-policy.mjs";
 import { canUseConfigurator } from "../netlify/access/identity-policy.mjs";
+import { projectWorkspaceRules } from "../netlify/access/campaign-workspace-projection.mjs";
+import campaignContext from "../app/core/public-campaign-context.js";
+import { readFileSync } from "node:fs";
+import test from "node:test";
 const temporarySession={id:"session",grant_id:"grant",expires_at:"2099-01-01",scope:"config"};
 assert.equal(canUseConfigurator({temporarySession}),true,"legacy route retains generic grant");
 assert.equal(allowed({temporarySession}),false,"generic grant cannot access a campaign");
@@ -10,3 +14,43 @@ assert.equal(allowed({user:{id:"seller",roles:["seller"]}}),false);
 assert.equal(allowed({user:{id:"seller",roles:["seller"]},canNegotiate:true}),true);
 assert.equal(allowed({canNegotiate:true}),false);
 console.log("Campaign configurator scope PASS");
+
+test("campaign workspace projects only applicable rules and rejects cross-scope inputs", () => {
+  const input = { objects: { "module-01": { title: "A" }, "module-02": { title: "B" } },
+    services: [], lightingAvailable: false,
+    dependencies: [
+      { id: "dep", dependentId: "module-01", requires: ["module-02"], privateNote: "internal" },
+      { id: "unrelated", dependentId: "module-09", requires: ["module-10"] }],
+    events: [
+      { id: "event", triggerId: "module-01", when: "enabled", action: "set-enabled", targetId: "module-02", enabled: true, privateNote: "internal" },
+      { id: "other", triggerId: "module-09", when: "disabled", action: "set-depth", targetId: "module-10", valueMm: 400 }] };
+  assert.deepEqual(projectWorkspaceRules(input), {
+    dependencies: [{ id: "dep", dependentId: "module-01", requires: ["module-02"] }],
+    events: [{ id: "event", triggerId: "module-01", when: "enabled", action: "set-enabled", targetId: "module-02", enabled: true }] });
+  assert.equal(projectWorkspaceRules({ ...input, dependencies: [{ id: "dep", dependentId: "module-01", requires: ["module-09"] }] }), null);
+  assert.equal(projectWorkspaceRules({ ...input, events: [{ id: "event", triggerId: "module-09", targetId: "module-01" }] }), null);
+});
+
+test("campaign configurator consumes the scoped projection and fails closed on cross-scope rules", async () => {
+  const source = readFileSync(new URL("../netlify/functions/campaign-configurator.mjs", import.meta.url), "utf8")
+    .replace(/^import .*;\r?$/gm, "").replace("export default async", "return async");
+  const rules = { dependencies: [{ id: "dep", dependentId: "module-01", requires: ["module-09"] }], events: [] };
+  const bindings = {
+    canUseCampaignConfigurator: () => true, projectWorkspaceRules, getUser: async () => ({ id: "admin" }),
+    privateStore: () => ({}), hasCapability: () => true, identityRoles: () => new Set(["admin"]),
+    jsonResponse: (body, status = 200) => new Response(JSON.stringify(body), { status }), assignments: {},
+    publication: { readCampaignPublication: async () => ({ kind: "valid", value: { catalog: {} } }) },
+    publicCampaign: { publicCampaignContext: () => ({ ok: true, modules: [{ id: "module-01", status: "available" }] }) },
+    campaignContext, published: { readRawPublished: async () => ({}), inspectPublishedRaw: () => ({ kind: "valid", schema: "v5", value: { objects: { "module-01": { title: "A" } }, ...rules } }) },
+    configuration: { itemRegistry: () => new Map() }, administrationV5: { SCHEMA: "v5" },
+    catalog: { services: [] }, priceBook: {}, scene: {}, hierarchy: {},
+    flow: { normalizeFlow: () => ({}), itemAvailable: () => false }
+  };
+  const handler = new Function(...Object.keys(bindings), source)(...Object.values(bindings));
+  const request = () => handler(new Request("https://site.test/api/campaign-configurator?campaignId=c&roomId=r"), {});
+  assert.equal((await request()).status, 503);
+  rules.dependencies = [];
+  const response = await request();
+  assert.equal(response.status, 200);
+  assert.deepEqual((await response.json()).dependencies, []);
+});
