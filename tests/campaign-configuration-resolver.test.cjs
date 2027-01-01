@@ -47,6 +47,30 @@ test("server resolves published V5 and campaign prices, capturing source revisio
   assert.equal(again.estimate.totalCents, snapshot.totalCents);
 });
 
+test("issued conditional service clauses follow the actual priced lighting selection", () => {
+  const template = { id: "template", revision: 1, status: "approved", sections: [{ id: "terms", title: "Termos", clauses: [
+    { id: "light", text: "Iluminação incluída", when: { kind: "service", id: "lighting-08", present: true } },
+    { id: "no-light", text: "Sem iluminação", when: { kind: "service", id: "lighting-08", present: false } }
+  ] }] };
+  const policy = { id: "policy", revision: 1, status: "approved", discount: { basis: "configuration-total", maxBps: 0 },
+    cost: { basis: "configuration", cents: 0 }, commission: { basis: "net-sale", bps: 0 }, bonus: { basis: "fixed", cents: 0 } };
+  for (const enabled of [true, false]) {
+    const input = fixture();
+    input.state.visibilityByEntity["lighting-08"] = enabled;
+    const resolved = resolver.resolveConfiguration(input);
+    assert.equal(resolved.ok, true, JSON.stringify(resolved));
+    assert.equal(resolved.state.globalSelections.serviceIds.includes("lighting-08"), false);
+    assert.equal(resolved.estimate.global.items.some(row => row.id === "lighting-08" && row.scope === "service"), enabled);
+    const configuration = commercial.captureConfiguration(resolved.context, resolved.state, resolved.estimate);
+    const draft = commercial.createNegotiation({ id: "neg", sellerId: "seller", client: { id: "client", name: "Cliente" },
+      configuration, actorId: "seller", at: input.at });
+    const issued = commercial.issueContract(draft, { expectedRevision: 1, actorId: "seller", at: input.at,
+      contractId: "contract", policy, discountBps: 0, template });
+    assert.deepEqual(issued.contracts[0].document.sections[0].clauses.map(row => row.id), [enabled ? "light" : "no-light"]);
+    assert.equal(commercial.validateNegotiation(issued), true);
+  }
+});
+
 test("server requires explicit enrollment for each unit, even on a bound floor plan", () => {
   const input = fixture();
   input.campaignCatalog.units.push({ id: "u", floorPlanId: "f" });

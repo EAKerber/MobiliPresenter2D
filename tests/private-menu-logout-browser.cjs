@@ -268,6 +268,21 @@ async function verifyHeaderSessions(browser, origin) {
       assert.equal(await privateGroup.locator('a[href="/commercial/"]').evaluate(el => document.activeElement === el), true);
       await expectState(["/commercial/"], null, "seller@example.test");
       await page.unroute("**/api/commercial-access");
+      // Staff and Seller permissions are additive, but seller access
+      // still requires the server's assignment decision.
+      let allowMixed = false;
+      await page.route("**/api/commercial-access", route => route.fulfill({
+        status: 200, contentType: "application/json", body: JSON.stringify({ allowed: allowMixed })
+      }));
+      const mixed = { id: "mixed-1", email: "mixed@example.test", roles: ["staff", "seller"] };
+      await emit("login", mixed);
+      await privateGroup.getByText(copy.commercialAccess.denied).waitFor({ state: "visible" });
+      await expectState(["/config/", "/access/manage.html"], copy.commercialAccess.denied, mixed.email);
+      allowMixed = true;
+      await emit("login", { ...mixed });
+      await privateGroup.locator('a[href="/commercial/"]').waitFor({ state: "visible" });
+      await expectState(["/config/", "/access/manage.html", "/commercial/"], null, mixed.email);
+      await page.unroute("**/api/commercial-access");
 
       // Old temporary success arrives after newer lookup failure.
       await emit("logout",null);
