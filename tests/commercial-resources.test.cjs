@@ -155,3 +155,30 @@ test("draft policy revisions preserve approved scope until approval or retiremen
   assert.equal(resources.resolvePolicy(data,args),null);
   assert.equal(resources.resolvePolicy(data,{...args,resource:{campaignId:"beta"}}),null);
 });
+
+test("draft template revisions preserve approved text until approval or retirement", () => {
+  const data = fixture(), args = { templateId: "template", resource: { campaignId: "alpha" } };
+  const draft = structuredClone(data.templates[0]);
+  draft.revision = 2; draft.status = "draft"; draft.approval = null;
+  draft.sections[0].clauses[0].text = "Novo texto {{clientName}}";
+  data.templates.push(draft);
+  assert.equal(resources.validResources(data), true);
+  assert.equal(resources.resolveTemplate(data, args).revision, 1);
+  const configuration = config();
+  const negotiation = commercial.createNegotiation({ id: "neg", sellerId: "seller", client: { id: "client", name: "Ana" },
+    configuration, actorId: "seller", at });
+  const issued = commercial.issueContract(negotiation, { expectedRevision: 1, actorId: "seller", at,
+    contractId: "contract", policy: resources.resolvePolicy(data, { resource: args.resource, negotiation }),
+    discountBps: 0, template: resources.resolveTemplate(data, args) });
+  assert.equal(issued.contracts[0].document.revision, 1);
+  assert.ok(issued.contracts[0].document.sections[0].clauses[0].text.startsWith("Ana "));
+  assert.notEqual(resources.resolveTemplate(data, args).sections[0].clauses[0].text, draft.sections[0].clauses[0].text);
+  assert.equal(resources.resolveTemplate(data, { ...args, resource: { campaignId: "beta" } }), null);
+  const approved = { ...structuredClone(draft), revision: 3, status: "approved", approval };
+  data.templates.push(approved);
+  assert.equal(resources.resolveTemplate(data, args).revision, 3);
+  data.templates.push({ ...structuredClone(approved), revision: 4, status: "retired", approval: null });
+  data.templates.push({ ...structuredClone(draft), revision: 5 });
+  assert.equal(resources.validResources(data), true);
+  assert.equal(resources.resolveTemplate(data, args), null);
+});
