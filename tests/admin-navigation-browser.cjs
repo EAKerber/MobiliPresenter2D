@@ -247,6 +247,18 @@ const server = http.createServer((req, res) => {
       await template.getByRole("button",{name:"Adicionar cláusula"}).click();
       await template.getByLabel("Identificador da cláusula").fill("clause-1");
       await template.getByLabel("Texto",{exact:true}).fill("Olá {{clientName}}");
+      await template.getByRole("button",{name:"Adicionar cláusula"}).click();
+      await template.getByLabel("Identificador da cláusula").nth(1).fill("clause-2");
+      await template.getByLabel("Texto",{exact:true}).nth(1).fill("Segunda");
+      await template.getByRole("button",{name:"Mover cláusula para cima"}).nth(1).click();
+      assert.equal(await template.getByLabel("Identificador da cláusula").first().inputValue(),"clause-2");
+      assert.equal(await page.evaluate(()=>document.activeElement.dataset.templateOrder),"clause:0:0");
+      await template.getByRole("button",{name:"Adicionar seção"}).click();
+      await template.getByLabel("Identificador da seção").nth(1).fill("section-2");
+      await template.getByLabel("Título").nth(1).fill("Segunda seção");
+      await template.getByRole("button",{name:"Mover seção para cima"}).nth(1).click();
+      assert.equal(await template.getByLabel("Identificador da seção").first().inputValue(),"section-2");
+      assert.equal(await page.evaluate(()=>document.activeElement.dataset.templateOrder),"section:0");
       await template.getByLabel("Estado").selectOption("approved");
       await template.getByLabel("Revisei e aprovo manualmente o texto deste modelo").check();
       await resources.getByRole("button",{name:"Publicar recursos"}).click();

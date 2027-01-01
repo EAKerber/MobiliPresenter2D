@@ -679,9 +679,11 @@
         "app/core/public-campaign-context.js",
         "app/landing/campaign-browser.js",
         "app/viewer/public-data.js",
-        "tests/public-campaign-context.test.mjs"
+        "tests/public-campaign-context.test.mjs",
+        "tests/ci/pub05-context-browser.cjs",
+        "app/config/campaign-workspace.js"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Chromium local verificou seletor real, aviso de saída, cancelamento e troca de contexto com API e renderização sintéticas. Homologação hospedada permanece separada."
     },
     {
       "id": "PUB-06",
@@ -792,9 +794,11 @@
         "app/core/commercial-resources.js",
         "app/commercial/commercial.mjs",
         "tests/commercial-service.test.mjs",
-        "tests/commercial-resources.test.cjs"
+        "tests/commercial-resources.test.cjs",
+        "tests/commercial-template-order.test.mjs",
+        "tests/admin-navigation-browser.cjs"
       ],
-      "limitations": "Edição e regras locais precisam de homologação de modelos publicados."
+      "limitations": "Rascunhos permitem reordenar seções e cláusulas com foco preservado; versões publicadas permanecem bloqueadas. Aprovação de texto e homologação hospedada seguem separadas."
     },
     {
       "id": "COM-07",
