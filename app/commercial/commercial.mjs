@@ -1,6 +1,6 @@
 import { mountClientDirectory } from "./client-directory.mjs";
 import { getUser } from "@netlify/identity";
-import { createCommercialClient, discountToBps, moneyBRL, contractPrintReferences, negotiationEventLabels, contractScopeLines } from "./commercial-client.mjs";
+import { createCommercialClient, discountToBps, moneyBRL, contractPrintReferences, negotiationEventLabels, contractScopeLines, hasUnsavedCommercialDraft } from "./commercial-client.mjs";
 import { normalizeSelection, selectionFromNegotiation, readCommercialSelection, clearCommercialSelection } from "./selection-handoff.mjs";
 
 const $ = id => document.getElementById(id);
@@ -85,7 +85,9 @@ function render() {
   $("staleNotice").hidden = !stale;
   $("refreshDraft").hidden = !stale;
   $("refreshDraft").disabled = busy || uncertain || !selectionFromNegotiation(current) || !current.client?.id;
-  $("issue").disabled = busy || uncertain || stale || current.state !== "draft";
+  const unsaved = hasUnsavedCommercialDraft(current, field("clientId"), staged);
+  $("unsavedDraftNotice").hidden = !unsaved;
+  $("issue").disabled = busy || uncertain || stale || unsaved || current.state !== "draft";
   $("reopen").disabled = busy || uncertain || current.state !== "issued";
   $("confirm").disabled = busy || uncertain || current.state !== "issued";
   $("clientId").disabled = busy || current.state !== "draft";
@@ -205,8 +207,10 @@ $("refreshDraft").addEventListener("click", () => {
   run("revise", { negotiationId: current.id, expectedRevision: current.revision,
     clientId: current.client.id, selection }, { refresh: true });
 });
+$("clientId").addEventListener("input", render);
 $("issueForm").addEventListener("submit", event => {
   event.preventDefault();
+  if (hasUnsavedCommercialDraft(current, field("clientId"), staged)) { message("Salve a revisão antes de emitir."); return; }
   const discountBps = discountToBps(field("discount"));
   if (discountBps === null) { message("Informe um percentual válido entre 0 e 100."); return; }
   run("issue", { negotiationId: current.id, expectedRevision: current.revision, templateId: field("templateId"), discountBps });

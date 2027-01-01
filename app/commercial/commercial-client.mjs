@@ -67,3 +67,8 @@ export function contractScopeLines(contract) {
       .map(row => (row.scope === "service" ? "Serviço" : "Item adicional") + " · " + row.id + " · " + moneyBRL(row.cents))
   ];
 }
+
+// Issuance must use the saved client, never an uncommitted edit.
+export function hasUnsavedCommercialDraft(current,clientId,staged){
+  return Boolean(current?.state==="draft" && (staged || clientId.trim()!==(current.client?.id || "")));
+}

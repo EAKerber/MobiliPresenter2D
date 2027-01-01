@@ -728,9 +728,11 @@
         "app/core/commercial-resources.js",
         "app/commercial/commercial.mjs",
         "tests/commercial-service.test.mjs",
-        "tests/commercial-resources.test.cjs"
+        "tests/commercial-resources.test.cjs",
+        "tests/commercial-unsaved.test.mjs",
+        "tests/commercial-unsaved.browser.test.mjs"
       ],
-      "limitations": "Criação idempotente por chave escopada ao ator e recuperação de resposta incerta testadas localmente. A chave pendente existe apenas na aba; após recarregar, consultar a lista. Prova hospedada permanece pendente."
+      "limitations": "Criacao idempotente e recuperacao local verificadas. A emissao bloqueia alteracoes nao salvas ate gravar a revisao. Prova hospedada permanece pendente."
     },
     {
       "id": "COM-03",
@@ -1041,9 +1043,10 @@
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
         "docs/architecture/inventories/v10-actions-cost-sample.json",
-        "tests/ci/workflow-inventory.test.mjs"
+        "tests/ci/workflow-inventory.test.mjs",
+        "docs/architecture/ci/gat-02-03-access-assertion-review.md"
       ],
-      "limitations": "Mapas e cruzamentos cobrem contratos selecionados; a cobertura semântica de todos os gates ainda não foi demonstrada."
+      "limitations": "Revisao limitada das assercoes de acesso distingue recursos e efeitos. A cobertura semantica dos demais gates permanece parcial."
     },
     {
       "id": "GAT-03",
@@ -1056,9 +1059,10 @@
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
         "docs/architecture/inventories/v10-actions-cost-sample.json",
-        "tests/ci/workflow-inventory.test.mjs"
+        "tests/ci/workflow-inventory.test.mjs",
+        "docs/architecture/ci/gat-02-03-access-assertion-review.md"
       ],
-      "limitations": "Amostras de execução não provam duplicação de asserções. Comparar contexto e risco antes de retirar qualquer gate."
+      "limitations": "Revisao limitada das assercoes de acesso distingue recursos e efeitos. A cobertura semantica dos demais gates permanece parcial."
     },
     {
       "id": "GAT-04",
