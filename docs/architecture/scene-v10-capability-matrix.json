@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "note": "Capacidades do laboratório local; não autorizam exposição em produção.",
+  "scenes": {
+    "lavanderia-estudo": {
+      "revision": "lavanderia-estudo@r1",
+      "scope": "laboratório local",
+      "source": "app/data/laundry-study.js",
+      "capabilities": {
+        "render": {
+          "available": true,
+          "owner": "Engenharia de cena",
+          "test": "tests/scene-context.test.mjs"
+        },
+        "selection": {
+          "available": true,
+          "owner": "Engenharia de interface",
+          "test": "tests/scene-context.test.mjs"
+        },
+        "visibility": {
+          "available": true,
+          "owner": "Engenharia de cena",
+          "test": "app/viewer/scene-adapters.test.mjs"
+        },
+        "finishes": {
+          "available": false,
+          "owner": "Engenharia comercial",
+          "test": "tests/scene-context.test.mjs",
+          "next": "Definir grupos e variantes de acabamento da cena"
+        },
+        "pricing": {
+          "available": false,
+          "owner": "Engenharia comercial",
+          "test": "tests/scene-context.test.mjs",
+          "next": "Vincular tabela versionada e validar ausência de preço"
+        },
+        "public": {
+          "available": false,
+          "owner": "Produto e segurança",
+          "test": "tests/campaign-contract.test.cjs",
+          "next": "Homologar projeção pública, acesso e campanha antes de expor"
+        },
+        "seller": {
+          "available": false,
+          "owner": "Produto e segurança",
+          "test": "tests/campaign-contract.test.cjs",
+          "next": "Homologar projeção e escopo do vendedor antes de expor"
+        }
+      }
+    },
+    "cozinha-01": {
+      "revision": "cozinha-01@r6-stone-color",
+      "scope": "laboratório local",
+      "source": "tests/fixtures/scene-lab/lab.js",
+      "capabilities": {
+        "render": {
+          "available": true,
+          "owner": "Engenharia de cena",
+          "test": "tests/scene-context.test.mjs"
+        },
+        "selection": {
+          "available": true,
+          "owner": "Engenharia de interface",
+          "test": "tests/scene-context.test.mjs"
+        },
+        "visibility": {
+          "available": true,
+          "owner": "Engenharia de cena",
+          "test": "app/viewer/scene-adapters.test.mjs"
+        },
+        "finishes": {
+          "available": true,
+          "owner": "Engenharia comercial",
+          "test": "tests/scene-context.test.mjs"
+        },
+        "pricing": {
+          "available": false,
+          "owner": "Engenharia comercial",
+          "test": "tests/scene-context.test.mjs",
+          "next": "Vincular tabela versionada e validar ausência de preço"
+        },
+        "public": {
+          "available": false,
+          "owner": "Produto e segurança",
+          "test": "tests/campaign-contract.test.cjs",
+          "next": "Homologar projeção pública, acesso e campanha antes de expor"
+        },
+        "seller": {
+          "available": false,
+          "owner": "Produto e segurança",
+          "test": "tests/campaign-contract.test.cjs",
+          "next": "Homologar projeção e escopo do vendedor antes de expor"
+        }
+      }
+    }
+  }
+}

@@ -5,7 +5,8 @@
     "app/admin/admin.js": "d46cc9bdea3264a338af61891a9ce88fe97161b59d53aed6b7a0ffd7c6eef3bf",
     "app/core/private-navigation.js": "73e113d6cf1391963016be7417d9fd90034219cb88a83618c51c475f51ec4676",
     "app/viewer/viewer.js": "0ec17aa861cbd4fbf611c7cfba99f7523d19c9980e24968befaff9635485344e",
-    "app/index.html": "7f518177debc1a38208f6822a23adebf87ef1ca5a6811db088573ee793224642"
+    "app/index.html": "7f518177debc1a38208f6822a23adebf87ef1ca5a6811db088573ee793224642",
+    "app/access/manage.js": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
   },
   "moves": [
     [
@@ -645,6 +646,27 @@
       "viewerText(\"overview.basePrice\", \"Valor base do módulo\")",
       72,
       "module.campaignPriceKind === \"post_campaign\"\n          ? \"Valor pós-campanha do módulo\" : viewerText(\"overview.basePrice\", \"Valor base do módulo\")"
+    ],
+    [
+      "app/access/manage.js",
+      153,
+      "property:textContent",
+      "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
+      165
+    ],
+    [
+      "app/access/manage.js",
+      172,
+      "property:textContent",
+      "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
+      188
+    ],
+    [
+      "app/access/manage.js",
+      223,
+      "property:textContent",
+      "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
+      240
     ]
   ]
 }

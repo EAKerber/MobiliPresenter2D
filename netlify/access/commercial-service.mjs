@@ -102,8 +102,9 @@ export function createCommercialService({
     try {
       let value, expectedRevision;
       if (action === "list") {
-        if (Object.keys(input).some(key => !["campaignId", "clientId", "state"].includes(key))
+        if (Object.keys(input).some(key => !["campaignId", "clientId", "state", "contractId", "saleId"].includes(key))
           || (input.campaignId && !id(input.campaignId)) || (input.clientId && !id(input.clientId))
+          || (input.contractId !== undefined && !id(input.contractId)) || (input.saleId !== undefined && !id(input.saleId))
           || (input.state && !["draft", "issued", "sold"].includes(input.state))) return failure("invalid_filter", 422);
         if (!roles.has("admin") && !grants.some(grant => can(capability, { campaignId: grant.campaignId, ownerSellerId: user.id }))) {
           return failure("forbidden", 403);
@@ -112,7 +113,9 @@ export function createCommercialService({
         if (listing.kind !== "valid") return failure("negotiation_listing_unavailable", 503);
         const rows = listing.values.filter(row => can(capability, { campaignId: row.campaignId, ownerSellerId: row.ownerSellerId })
           && (!input.campaignId || row.campaignId === input.campaignId) && (!input.clientId || row.client.id === input.clientId)
-          && (!input.state || row.state === input.state));
+          && (!input.state || row.state === input.state)
+          && (!input.contractId || row.contracts.some(contract => contract.id === input.contractId))
+          && (!input.saleId || row.sale?.id === input.saleId));
         return { ok: true, status: 200, data: { negotiations: rows.map(row => ({ id: row.id, revision: row.revision,
           campaignId: row.campaignId, client: { id: row.client.id, name: row.client.name }, state: row.state,
           contracts: row.contracts.map(contract => ({ id: contract.id, issuedAt: contract.issuedAt })),

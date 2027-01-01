@@ -164,7 +164,7 @@ $("listForm").addEventListener("submit", async event => {
   event.preventDefault();
   if (!signedIn || busy) return;
   const params = new URLSearchParams();
-  for (const [key, element] of [["campaignId", "filterCampaign"], ["clientId", "filterClient"], ["state", "filterState"]]) {
+  for (const [key, element] of [["campaignId", "filterCampaign"], ["clientId", "filterClient"], ["state", "filterState"], ["contractId", "filterContract"], ["saleId", "filterSale"]]) {
     if (field(element)) params.set(key, field(element));
   }
   busy = true; render(); message("Buscando negociações…");

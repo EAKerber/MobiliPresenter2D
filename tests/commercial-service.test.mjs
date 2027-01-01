@@ -260,3 +260,16 @@ test("a creation key cannot be reused for a different owner", async () => {
   assert.equal(changed.code, "revision_conflict");
   assert.equal((await f.execute("list", admin, {})).data.negotiations.length, 1);
 });
+
+test("contract and sale reference filters respect authorization",async()=>{
+  const f=fixture();await f.setup();
+  const created=await f.create(), negotiationId=created.data.id;
+  const issued=await f.execute("issue",seller,{negotiationId,expectedRevision:1,templateId:"template",discountBps:0});
+  const contractId=issued.data.currentContractId;
+  const sold=await f.execute("confirm",seller,{negotiationId,expectedRevision:2,contractId,idempotencyKey:"key-1"});
+  const saleId=sold.data.sale.id;
+  assert.equal((await f.execute("list",seller,{contractId,saleId})).data.negotiations.length,1);
+  assert.equal((await f.execute("list",seller,{saleId:"other"})).data.negotiations.length,0);
+  assert.equal((await f.execute("list",other,{saleId})).status,403);
+  assert.equal((await f.execute("list",seller,{contractId:"../invalid"})).status,422);
+});

@@ -1,3 +1,4 @@
+import { validGrantCursor } from "../../netlify/access/grant-pagination.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -151,11 +152,11 @@ test("grant administration enforces roles before storage and does not log email 
   const email = "private.fixture@example.test";
   const logs = [];
   const endpoint = await loadHandler("netlify/functions/access-grants.mjs", [
-    "getUser", "canIssueOrRevokeGrants", "env", "hasSameOrigin", "jsonResponse", "readJson",
-    "accessMailIsConfigured", "sendAccessLink", "issueGrant", "listRecentGrants", "revokeGrant",
+    "validGrantCursor", "getUser", "canIssueOrRevokeGrants", "env", "hasSameOrigin", "jsonResponse", "readJson",
+    "accessMailIsConfigured", "sendAccessLink", "issueGrant", "listGrantPage", "revokeGrant",
     "ACCESS_SCOPE", "ACCESS_TTL_SECONDS", "createId", "createOpaqueToken", "hashOpaqueToken", "normalizeRecipientEmail", "console",
   ], {
-    async getUser() { return actor; },
+    validGrantCursor, async getUser() { return actor; },
     canIssueOrRevokeGrants: policy.canIssueOrRevokeGrants,
     env(name) { return name === "DATABASE_URL" ? "local-fixture" : undefined; },
     hasSameOrigin,
@@ -168,10 +169,10 @@ test("grant administration enforces roles before storage and does not log email 
       issueCalls += 1;
       return { id: invalidReceipt === "other-id" ? "other-id" : id, recipient_email: invalidReceipt ? "wrong@example.test" : recipientEmail, scope: "config", expires_at: expiresAt };
     },
-    async listRecentGrants() {
+    async listGrantPage() {
       listCalls += 1;
       if (listFailure) throw Object.assign(new Error(`${email} ${token}`), { code: "08006" });
-      return [];
+      return {grants:[],nextCursor:null};
     },
     async revokeGrant(input) { rollbacks.push(input); if (rollbackResult === "throw") throw new Error("store offline"); return rollbackResult; },
     ACCESS_TTL_SECONDS,

@@ -83,7 +83,7 @@
       "id": "AUTH-REDEEM",
       "source": {
         "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-        "blobSha": "0eeaf61c78a6f2b966d8c8b4461ed91c6cf1f8bf"
+        "blobSha": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7"
       },
       "assertion": "redemption refuses malformed store success without issuing a session cookie",
       "contract": "Grant redemption requires affirmative storage",
@@ -106,7 +106,7 @@
       "id": "AUTH-ISSUE",
       "source": {
         "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-        "blobSha": "0eeaf61c78a6f2b966d8c8b4461ed91c6cf1f8bf"
+        "blobSha": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7"
       },
       "assertion": "grant mail is never sent without matching persisted grant confirmation",
       "contract": "Issue before delivery",
@@ -129,7 +129,7 @@
       "id": "AUTH-REVOKE",
       "source": {
         "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-        "blobSha": "0eeaf61c78a6f2b966d8c8b4461ed91c6cf1f8bf"
+        "blobSha": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7"
       },
       "assertion": "revocation requires an affirmative store result for the requested grant",
       "contract": "Revocation matches the grant",
@@ -164,7 +164,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "f9bcd6a4e639f6a3c48e1258bbbb1627c7175a7b"
+          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
         },
         "commandToken": "access-manager-session.test.mjs"
       },
@@ -187,7 +187,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "f9bcd6a4e639f6a3c48e1258bbbb1627c7175a7b"
+          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
         },
         "commandToken": "access-manager-session.test.mjs"
       },
@@ -1650,7 +1650,7 @@
         },
         {
           "path": "tests/ci/access-surface-boundaries.test.mjs",
-          "blobSha": "164e784e6274294f61b33dd542c0671f6a8427db"
+          "blobSha": "899ee481e192d327515e80dd239ee5d5570cc99f"
         },
         {
           "path": "tests/ui-theme-browser.cjs",
@@ -1676,7 +1676,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "f9bcd6a4e639f6a3c48e1258bbbb1627c7175a7b"
+          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
         },
         {
           "path": ".github/workflows/development-viewer-nav005-semantic.yml",
@@ -1758,13 +1758,13 @@
           "assertions": [
             {
               "path": "tests/ci/access-surface-boundaries.test.mjs",
-              "blobSha": "164e784e6274294f61b33dd542c0671f6a8427db",
+              "blobSha": "899ee481e192d327515e80dd239ee5d5570cc99f",
               "anchor": "auth callbacks cannot reopen a suspended menu"
             }
           ],
           "workflow": {
             "path": ".github/workflows/development-access-dto-boundary.yml",
-            "blobSha": "f9bcd6a4e639f6a3c48e1258bbbb1627c7175a7b"
+            "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
           },
           "canonicalDenominator": false
         },
@@ -2399,7 +2399,7 @@
         },
         {
           "path": "netlify/functions/access-grants.mjs",
-          "blobSha": "56fa82162b63e22a9aca66987d3cacb90eb5eaeb"
+          "blobSha": "309e8712958caa8fed64fc3fb1279be7d1309d21"
         },
         {
           "path": "netlify/functions/access-redeem.mjs",
@@ -2433,7 +2433,7 @@
         },
         {
           "path": "app/access/manage.html",
-          "blobSha": "bad4b18355cca6f2b2c0dd736f2f0cf7df26d44e"
+          "blobSha": "27c315a7781f899ab9a6423cb9f93ceeed8d95de"
         },
         {
           "path": "app/config/index.html",
@@ -2451,7 +2451,7 @@
         },
         {
           "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-          "blobSha": "0eeaf61c78a6f2b966d8c8b4461ed91c6cf1f8bf"
+          "blobSha": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7"
         },
         {
           "path": "tests/buyer-configuration-endpoint.test.mjs",
@@ -2474,7 +2474,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "f9bcd6a4e639f6a3c48e1258bbbb1627c7175a7b"
+          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
         },
         {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
@@ -2559,7 +2559,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "5cafc688ee38731fc480b615f11fae5b007b8a3e"
+          "blobSha": "a2aaa2973453891a732d732a558bc413ea68f8e2"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -2903,7 +2903,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "f9bcd6a4e639f6a3c48e1258bbbb1627c7175a7b"
+          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
@@ -2947,7 +2947,7 @@
         },
         {
           "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-          "blobSha": "0eeaf61c78a6f2b966d8c8b4461ed91c6cf1f8bf"
+          "blobSha": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7"
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
@@ -2973,7 +2973,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "f9bcd6a4e639f6a3c48e1258bbbb1627c7175a7b"
+          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
@@ -5878,6 +5878,43 @@
         "app/viewer/scene-adapters.test.mjs": "9701056c84cfa5b693330b11e6e9c2527395b6c0"
       },
       "validation": "Real Viewer mount exercises shared renderer and preserves authored scene; existing Viewer scene tests pass."
+    },
+    {
+      "scope": "Current access pagination, commercial filters, and exact validation source revalidation.",
+      "previousPins": {
+        "tests/ci/access-surface-boundaries.test.mjs": "164e784e6274294f61b33dd542c0671f6a8427db",
+        ".github/workflows/development-access-dto-boundary.yml": "f9bcd6a4e639f6a3c48e1258bbbb1627c7175a7b",
+        "netlify/functions/access-grants.mjs": "56fa82162b63e22a9aca66987d3cacb90eb5eaeb",
+        "app/access/manage.html": "bad4b18355cca6f2b2c0dd736f2f0cf7df26d44e",
+        "tests/access-buyer-grant-lifecycle.test.mjs": "0eeaf61c78a6f2b966d8c8b4461ed91c6cf1f8bf",
+        "tools/arc13/scan-js-sinks.mjs": "5cafc688ee38731fc480b615f11fae5b007b8a3e"
+      },
+      "currentPins": {
+        "tests/ci/access-surface-boundaries.test.mjs": "c117f0f34381996bb6afd434d1c440392c73e3b9",
+        ".github/workflows/development-access-dto-boundary.yml": "b184878c2506da4dc017651f4d2ec78bd760b9ad",
+        "netlify/functions/access-grants.mjs": "f6de94c5820fe1f4ad40ff8d9ebf682e46d2c6ac",
+        "app/access/manage.html": "27c315a7781f899ab9a6423cb9f93ceeed8d95de",
+        "tests/access-buyer-grant-lifecycle.test.mjs": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7",
+        "tools/arc13/scan-js-sinks.mjs": "8001378600ddb55938e225517987c7a18e4af3bb"
+      },
+      "validation": "Existing CMP-001 and MD-002 exact-source checks and test-impact job; historical receipts retained."
+    },
+    {
+      "scope": "Reconcile current pins to exact Git tree bytes, including mixed line endings.",
+      "previousPins": {
+        "tests/ci/access-surface-boundaries.test.mjs": "c117f0f34381996bb6afd434d1c440392c73e3b9",
+        ".github/workflows/development-access-dto-boundary.yml": "b184878c2506da4dc017651f4d2ec78bd760b9ad",
+        "netlify/functions/access-grants.mjs": "f6de94c5820fe1f4ad40ff8d9ebf682e46d2c6ac",
+        "tools/arc13/scan-js-sinks.mjs": "8001378600ddb55938e225517987c7a18e4af3bb"
+      },
+      "currentPins": {
+        "tests/ci/access-surface-boundaries.test.mjs": "899ee481e192d327515e80dd239ee5d5570cc99f",
+        ".github/workflows/development-access-dto-boundary.yml": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95",
+        "netlify/functions/access-grants.mjs": "309e8712958caa8fed64fc3fb1279be7d1309d21",
+        "tools/arc13/scan-js-sinks.mjs": "a2aaa2973453891a732d732a558bc413ea68f8e2"
+      },
+      "sourceCommit": "50ef2261517e594449af5de2a4e7eccdad13f78b",
+      "validation": "Git tree object identities; historical receipts preserved."
     }
   ],
   "v10Revision": {

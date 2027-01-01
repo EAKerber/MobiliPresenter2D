@@ -243,14 +243,16 @@
       "scope": "Manter matriz de capacidades por cena e plano de adaptação incremental, com responsável e teste para cada lacuna",
       "dependencies": "SCN-01",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/scene-context.js",
         "app/data/laundry-study.js",
         "tests/scene-context.test.mjs",
-        "app/viewer/scene-adapters.test.mjs"
+        "app/viewer/scene-adapters.test.mjs",
+        "docs/architecture/scene-v10-capability-matrix.json",
+        "tests/scene-capability-matrix.test.mjs"
       ],
-      "limitations": "Matriz inicial no documento de cena; ampliar responsáveis e lacunas por capacidade."
+      "limitations": "Matriz por cena e capacidade restrita ao laboratório local, com responsáveis e testes; não autoriza publicação."
     },
     {
       "id": "SCN-09",
@@ -389,7 +391,7 @@
         "app/core/campaign-publication.js",
         "app/core/campaign-configuration-resolver.js",
         "tests/campaign-contract.test.cjs",
-        "tests/campaign-configuration-resolver.test.cjs" ,
+        "tests/campaign-configuration-resolver.test.cjs",
         "app/admin/campaign-admin.mjs",
         "app/core/campaign-public.js",
         "tests/campaign-disclosure-review.test.mjs"
@@ -542,9 +544,11 @@
         "app/admin/commercial-assignments-admin.mjs",
         "app/admin/commercial-resources-admin.mjs",
         "tests/admin-navigation-browser.cjs",
-        "tests/commercial-assignment-recovery.test.mjs"
+        "tests/commercial-assignment-recovery.test.mjs",
+        "netlify/access/grant-pagination.mjs",
+        "tests/access-grant-pagination.test.mjs"
       ],
-      "limitations": "Recuperação local de rascunho de atribuições cobre conflitos independentes e preserva revisão manual nos demais. Homologação hospedada permanece pendente."
+      "limitations": "Recuperação local de rascunho de atribuições cobre conflitos independentes e preserva revisão manual nos demais. Homologação hospedada permanece pendente. A lista de acessos pagina registros antigos com cursor estável; a consulta SQL ainda exige validação em PostgreSQL real."
     },
     {
       "id": "ACE-01",
@@ -839,7 +843,7 @@
         "app/core/commercial-resources.js",
         "app/commercial/commercial.mjs",
         "tests/commercial-service.test.mjs",
-        "tests/commercial-resources.test.cjs" ,
+        "tests/commercial-resources.test.cjs",
         "app/commercial/commercial-client.mjs",
         "tests/commercial-sale-summary.test.mjs",
         "tests/commercial-sale-receipt.browser.test.mjs"
@@ -879,9 +883,11 @@
         "netlify/functions/commercial-clients.mjs",
         "netlify/access/commercial-client-directory.mjs",
         "tests/commercial-client-directory.test.mjs",
-        "tests/commercial-client-directory-ux.test.mjs"
+        "tests/commercial-client-directory-ux.test.mjs",
+        "netlify/access/commercial-service.mjs",
+        "tests/commercial-service.test.mjs"
       ],
-      "limitations": "Diretório independente de clientes autorizado e filtro de negociações já existem. Permanecem pendentes a homologação hospedada e a verificação dos fluxos completos entre campanhas."
+      "limitations": "Diretório independente de clientes autorizado e filtro de negociações já existem. Permanecem pendentes a homologação hospedada e a verificação dos fluxos completos entre campanhas. Busca por referência de contrato ou venda integrada ao serviço e à tela; prova hospedada permanece pendente."
     },
     {
       "id": "COM-11",
@@ -1277,8 +1283,8 @@
     }
   ],
   "progress": {
-    "completed": 26,
-    "partial": 53,
+    "completed": 27,
+    "partial": 52,
     "not_started": 0,
     "blocked": 0,
     "not_applicable": 0

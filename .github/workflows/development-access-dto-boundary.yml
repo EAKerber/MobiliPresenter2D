@@ -56,6 +56,7 @@ on:
       - 'tests/ci/access-dto-boundary.test.mjs'
       - 'tests/access-session-browser.cjs'
       - 'tests/private-menu-logout-browser.cjs'
+      - 'tests/access-grant-pagination.test.mjs'
       - 'tests/ci/access-surface-boundaries.test.mjs'
       - 'tests/ci/access-manager-session.test.mjs'
       - 'tests/auth-first-login-recovery.test.mjs'
@@ -117,6 +118,7 @@ on:
       - 'tests/ci/access-dto-boundary.test.mjs'
       - 'tests/access-session-browser.cjs'
       - 'tests/private-menu-logout-browser.cjs'
+      - 'tests/access-grant-pagination.test.mjs'
       - 'tests/ci/access-surface-boundaries.test.mjs'
       - 'tests/ci/access-manager-session.test.mjs'
       - 'tests/auth-first-login-recovery.test.mjs'
@@ -151,6 +153,7 @@ jobs:
           node app/tools/test-access-policy.mjs
           node app/tools/test-v5-endpoint-safety.js
           node --test tests/ci/access-dto-boundary.test.mjs
+          node --test tests/access-grant-pagination.test.mjs
           node --test tests/ci/access-surface-boundaries.test.mjs
           node --test tests/ci/access-manager-session.test.mjs
           node app/tools/test-published-buyer-projection.js
