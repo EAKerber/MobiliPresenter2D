@@ -70,7 +70,7 @@
     },
     "workflow": {
       "path": ".github/workflows/development-test-impact-plan.yml",
-      "blobSha": "e6e54cf88cf41b2311bafeffcbc9def89a0a469a",
+      "blobSha": "8330baa4d36c57aee2f8dc3385b65d84d0cd7140",
       "triggers": [
         "pull_request",
         "push"
@@ -210,7 +210,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
+          "blobSha": "bce11f7396a04f1b22ecba7f5e3945d966dd1eea"
         },
         "commandToken": "access-confirmation-copy.test.mjs"
       },
@@ -532,7 +532,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
+          "blobSha": "bce11f7396a04f1b22ecba7f5e3945d966dd1eea"
         },
         "commandToken": "arc03c-source-authority.test.mjs"
       },
@@ -647,7 +647,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
+          "blobSha": "bce11f7396a04f1b22ecba7f5e3945d966dd1eea"
         },
         "commandToken": "ui-copy-contract.test.mjs"
       },
@@ -670,7 +670,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
+          "blobSha": "bce11f7396a04f1b22ecba7f5e3945d966dd1eea"
         },
         "commandToken": "technical-drawings-copy.test.cjs"
       },
@@ -693,7 +693,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
+          "blobSha": "bce11f7396a04f1b22ecba7f5e3945d966dd1eea"
         },
         "commandToken": "tests/ui-copy-consumer-contract.test.cjs"
       },
@@ -2021,7 +2021,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
+          "blobSha": "bce11f7396a04f1b22ecba7f5e3945d966dd1eea"
         }
       ],
       "editorialBoundary": {
@@ -2559,11 +2559,11 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "8e5524fe76046427ce6333ce6cbf4a61cb49eddd"
+          "blobSha": "5cafc688ee38731fc480b615f11fae5b007b8a3e"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
-          "blobSha": "c476032defe7ff4fdf461bbef75b7250ae6d0a3b"
+          "blobSha": "4e42515a4002636189fec5b3ff3e8d7424646674"
         },
         {
           "path": "tools/arc13/validate-reviewed-dispositions.py",
@@ -2627,7 +2627,7 @@
         },
         {
           "path": "tests/arc13-residual-consumers.test.cjs",
-          "blobSha": "a85516ffba85d046d45eb9ed7892de8aa8367219"
+          "blobSha": "f4f4255b97ad6f112ad044a70ca12bf32f0808ba"
         },
         {
           "path": "tests/ci/admin-static-copy.test.cjs",
@@ -2639,13 +2639,13 @@
         },
         {
           "path": "tests/configurator-copy-contract.test.cjs",
-          "blobSha": "bb89703a1939cd613c83092eb073939e81084017"
+          "blobSha": "3ae1d5e7f7aa38a9de37366bc6128dbf8c1d6201"
         }
       ],
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
+          "blobSha": "bce11f7396a04f1b22ecba7f5e3945d966dd1eea"
         }
       ],
       "state": "partial",
@@ -2738,7 +2738,7 @@
           "assertions": [
             {
               "path": "tests/arc13-residual-consumers.test.cjs",
-              "blobSha": "a85516ffba85d046d45eb9ed7892de8aa8367219",
+              "blobSha": "f4f4255b97ad6f112ad044a70ca12bf32f0808ba",
               "anchor": "Viewer overview and details keep authored values literal and interface labels separate"
             }
           ],
@@ -2779,7 +2779,7 @@
             },
             {
               "path": "tests/arc13-residual-consumers.test.cjs",
-              "blobSha": "a85516ffba85d046d45eb9ed7892de8aa8367219",
+              "blobSha": "f4f4255b97ad6f112ad044a70ca12bf32f0808ba",
               "anchor": "Admin rule selections preserve authored labels and fixed option copy as text"
             }
           ],
@@ -2815,12 +2815,12 @@
           "assertions": [
             {
               "path": "tests/configurator-copy-contract.test.cjs",
-              "blobSha": "bb89703a1939cd613c83092eb073939e81084017",
+              "blobSha": "3ae1d5e7f7aa38a9de37366bc6128dbf8c1d6201",
               "anchor": "literal runtime copy fallbacks match the shared pt-BR catalog"
             },
             {
               "path": "tests/configurator-copy-contract.test.cjs",
-              "blobSha": "bb89703a1939cd613c83092eb073939e81084017",
+              "blobSha": "3ae1d5e7f7aa38a9de37366bc6128dbf8c1d6201",
               "anchor": "configurator detail, selection, summary and custom stage preserve catalog fallbacks"
             }
           ],
@@ -2911,7 +2911,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
+          "blobSha": "bce11f7396a04f1b22ecba7f5e3945d966dd1eea"
         },
         {
           "path": ".github/actions/setup-headless-chromium/action.yml",
@@ -2981,7 +2981,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
+          "blobSha": "bce11f7396a04f1b22ecba7f5e3945d966dd1eea"
         },
         {
           "path": ".github/workflows/stone-browser.yml",
@@ -3037,7 +3037,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-test-impact-plan.yml",
-          "blobSha": "e6e54cf88cf41b2311bafeffcbc9def89a0a469a"
+          "blobSha": "8330baa4d36c57aee2f8dc3385b65d84d0cd7140"
         }
       ],
       "state": "partial",
@@ -5886,7 +5886,7 @@
     "changes": {
       ".github/workflows/development-test-impact-plan.yml": {
         "previous": "e6e54cf88cf41b2311bafeffcbc9def89a0a469a",
-        "current": "e6e54cf88cf41b2311bafeffcbc9def89a0a469a",
+        "current": "8330baa4d36c57aee2f8dc3385b65d84d0cd7140",
         "baseline": "e6e54cf88cf41b2311bafeffcbc9def89a0a469a"
       },
       ".github/workflows/development-access-dto-boundary.yml": {
@@ -5896,7 +5896,7 @@
       },
       ".github/workflows/arc13-inventory-integrity.yml": {
         "previous": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044",
-        "current": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc",
+        "current": "bce11f7396a04f1b22ecba7f5e3945d966dd1eea",
         "baseline": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
       },
       "tests/admin-publication-feedback.test.cjs": {
@@ -6116,12 +6116,12 @@
       },
       "tools/arc13/scan-js-sinks.mjs": {
         "previous": "8e5524fe76046427ce6333ce6cbf4a61cb49eddd",
-        "current": "8e5524fe76046427ce6333ce6cbf4a61cb49eddd",
+        "current": "5cafc688ee38731fc480b615f11fae5b007b8a3e",
         "baseline": "8e5524fe76046427ce6333ce6cbf4a61cb49eddd"
       },
       "tests/arc13-residual-consumers.test.cjs": {
         "previous": "a85516ffba85d046d45eb9ed7892de8aa8367219",
-        "current": "a85516ffba85d046d45eb9ed7892de8aa8367219",
+        "current": "f4f4255b97ad6f112ad044a70ca12bf32f0808ba",
         "baseline": "a85516ffba85d046d45eb9ed7892de8aa8367219"
       },
       "tests/ci/admin-static-copy.test.cjs": {
@@ -6136,7 +6136,7 @@
       },
       "tests/configurator-copy-contract.test.cjs": {
         "previous": "bb89703a1939cd613c83092eb073939e81084017",
-        "current": "bb89703a1939cd613c83092eb073939e81084017",
+        "current": "3ae1d5e7f7aa38a9de37366bc6128dbf8c1d6201",
         "baseline": "bb89703a1939cd613c83092eb073939e81084017"
       },
       "tests/ci/browser-setup-contract.test.cjs": {
@@ -6156,7 +6156,7 @@
       },
       "tools/arc13/scan-ui-inventory.py": {
         "previous": "0a8984fd03de38c644c0087044417b8b61c2c625",
-        "current": "c476032defe7ff4fdf461bbef75b7250ae6d0a3b",
+        "current": "4e42515a4002636189fec5b3ff3e8d7424646674",
         "baseline": "0a8984fd03de38c644c0087044417b8b61c2c625"
       },
       "tools/arc13/validate-reviewed-dispositions.py": {

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createCommercialClient, discountToBps, moneyBRL } from "../app/commercial/commercial-client.mjs";
-import { normalizeSelection, stageCommercialSelection, readCommercialSelection, clearCommercialSelection } from "../app/commercial/selection-handoff.mjs";
+import { normalizeSelection, selectionFromNegotiation, stageCommercialSelection, readCommercialSelection, clearCommercialSelection } from "../app/commercial/selection-handoff.mjs";
 
 const selection = () => ({ campaignId: "campaign-1", roomId: "room-1", unitId: null,
   state: { schemaVersion: "ViewerState2D 2.2", visibilityByEntity: { M01: true },
@@ -54,4 +54,12 @@ test("discount input is bounded and converted to basis points", () => {
   assert.equal(discountToBps("100"), 10000);
   for (const value of ["101", "-1", "1.001", "", "NaN"]) assert.equal(discountToBps(value), null);
   assert.match(moneyBRL(1234), /12,34/);
+});
+
+test("refresh uses only saved selectors and rejects incomplete drafts", () => {
+  const saved = selection();
+  const negotiation = { configuration: { context: { ...saved, totalCents: 1 }, state: saved.state, totalCents: 99 }, client: { id: "c1" } };
+  assert.deepEqual(selectionFromNegotiation(negotiation), saved);
+  assert.equal(selectionFromNegotiation({ configuration: { context: {} } }), null);
+  assert.equal(selectionFromNegotiation(null), null);
 });

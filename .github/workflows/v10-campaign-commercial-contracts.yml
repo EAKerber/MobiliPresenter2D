@@ -23,6 +23,8 @@ on:
       - 'netlify/functions/*campaign*.mjs'
       - 'tests/*campaign*.test.*'
       - 'tests/*commercial*.test.*'
+      - 'tests/ci/v10-commercial-browser.cjs'
+      - '.github/actions/setup-headless-chromium/**'
       - '.github/workflows/v10-campaign-commercial-contracts.yml'
   push:
     branches: [development, main]
@@ -46,6 +48,8 @@ on:
       - 'netlify/functions/*campaign*.mjs'
       - 'tests/*campaign*.test.*'
       - 'tests/*commercial*.test.*'
+      - 'tests/ci/v10-commercial-browser.cjs'
+      - '.github/actions/setup-headless-chromium/**'
       - '.github/workflows/v10-campaign-commercial-contracts.yml'
 
 permissions:
@@ -56,8 +60,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Validate local campaign and commercial contracts
         run: node --test tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/public-campaign-context.test.mjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-resources.test.cjs tests/commercial-service.test.mjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-ui.test.mjs tests/scene-context.test.mjs tests/public-viewer-context-startup.test.cjs app/viewer/scene-adapters.test.mjs
+
+      - name: Detect changes affecting commercial browser behavior
+        id: browser_scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet "$BASE" "$HEAD" -- app/commercial tests/ci/v10-commercial-browser.cjs .github/actions/setup-headless-chromium; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Set up shared headless Chromium
+        if: steps.browser_scope.outputs.run == 'true'
+        uses: ./.github/actions/setup-headless-chromium
+      - name: Verify commercial draft recovery in local browser
+        if: steps.browser_scope.outputs.run == 'true'
+        env:
+          NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
+        run: node tests/ci/v10-commercial-browser.cjs

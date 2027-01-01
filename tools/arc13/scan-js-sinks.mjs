@@ -1,6 +1,19 @@
 import { parse } from "acorn";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 
+const errorLineRevalidation = JSON.parse(fs.readFileSync(new URL("./error-line-revalidation.json", import.meta.url), "utf8"));
+if (errorLineRevalidation.schema !== "M2DARC13ErrorLineRevalidation/1") throw Error("Invalid error-line revalidation");
+function reviewedErrorSourceKey(file, line) {
+  const pin = errorLineRevalidation.sourcePins[file.path];
+  if (!pin) return file.path + "::" + line;
+  const source = file.source.replace(/\r\n/g, "\n");
+  if (createHash("sha256").update(source).digest("hex") !== pin) throw Error(file.path + ": error source changed; revalidate");
+  const match = errorLineRevalidation.lines[file.path]?.[line];
+  if (!match) return file.path + "::unreviewed";
+  if (source.split("\n")[line - 1] !== match.text) throw Error(file.path + ": error line changed");
+  return file.path + "::" + match.baselineLine;
+}
 const input = JSON.parse(fs.readFileSync(0, "utf8"));
 const entries = [];
 const sourceEntries = [];
@@ -1035,7 +1048,7 @@ function visitSources(node, file) {
     const sourceNodes = staticStringNodes(messageArgument);
     for (const item of sourceNodes) {
       const sourceLine = item.node.loc?.start?.line + (file.lineOffset || 0);
-      const sourceKey = file.path + "::" + sourceLine;
+      const sourceKey = reviewedErrorSourceKey(file, sourceLine);
       const fallbackTargets = [
         ...(knownErrorFallbackTargets.get(sourceKey) || []),
         ...(knownBoundedServerFailureFlows.get(sourceKey) || []),

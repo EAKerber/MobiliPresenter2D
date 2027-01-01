@@ -1,10 +1,11 @@
 import { getUser } from "@netlify/identity";
 import { createCommercialClient, discountToBps, moneyBRL } from "./commercial-client.mjs";
-import { normalizeSelection, readCommercialSelection, clearCommercialSelection } from "./selection-handoff.mjs";
+import { normalizeSelection, selectionFromNegotiation, readCommercialSelection, clearCommercialSelection } from "./selection-handoff.mjs";
 
 const $ = id => document.getElementById(id);
 const api = createCommercialClient();
 let current = null, staged = readCommercialSelection(), busy = false, signedIn = false, uncertain = false;
+const staleDrafts = new Set();
 const field = id => $(id).value.trim();
 const selected = () => current?.contracts?.find(item => item.id === $("contractSelect").value);
 function node(tag, text) {
@@ -54,7 +55,11 @@ function render() {
     for (const item of configuration.globalItems || []) list.append(node("li", item.id + " · " + moneyBRL(item.cents)));
     summary.append(list, node("p", "Estimativa total: " + moneyBRL(configuration.totalCents)));
   }
-  $("issue").disabled = busy || uncertain || current.state !== "draft";
+  const stale = current.state === "draft" && staleDrafts.has(current.id);
+  $("staleNotice").hidden = !stale;
+  $("refreshDraft").hidden = !stale;
+  $("refreshDraft").disabled = busy || uncertain || !selectionFromNegotiation(current) || !current.client?.id;
+  $("issue").disabled = busy || uncertain || stale || current.state !== "draft";
   $("reopen").disabled = busy || uncertain || current.state !== "issued";
   $("confirm").disabled = busy || uncertain || current.state !== "issued";
   $("clientId").disabled = busy || current.state !== "draft";
@@ -77,12 +82,13 @@ const errors = {
   negotiation_unavailable: "Negociação não encontrada ou sem acesso.",
   revision_conflict: "A negociação mudou. Abra novamente antes de continuar.",
   configuration_unavailable: "A configuração não está disponível para esta campanha.",
+  configuration_stale: "A configuração mudou. Atualize o rascunho antes de emitir.",
   client_unavailable: "Cliente indisponível para esta campanha.",
   seller_unavailable: "Informe um vendedor ativo autorizado para a campanha.",
   template_unavailable: "Modelo aprovado indisponível para esta campanha.",
   discount_not_allowed: "Desconto fora da política aprovada."
 };
-async function run(action, input) {
+async function run(action, input, { refresh = false } = {}) {
   if (busy || !signedIn) return;
   busy = true; render();
   message("Aguarde…");
@@ -90,15 +96,17 @@ async function run(action, input) {
     const result = await api.request(action, input);
     current = result;
     uncertain = false;
-    if (action === "create" || action === "revise") {
+    if (action === "revise") staleDrafts.delete(result.id);
+    if (action === "create" || (action === "revise" && !refresh)) {
       clearCommercialSelection(); staged = null;
     }
     $("clientId").value = result.client?.id || "";
     $("openId").value = result.id;
-    message("Operação concluída.");
+    message(refresh ? "Rascunho atualizado. Confira o resumo antes de emitir." : "Operação concluída.");
   } catch (error) {
     const ambiguous = action !== "read" && (!error.status || error.status >= 500 || error.code === "invalid_response");
     if (ambiguous) uncertain = true;
+    if (action === "issue" && error.code === "configuration_stale" && current) staleDrafts.add(current.id);
     message(ambiguous
       ? "Não foi possível confirmar o resultado. Consulte a negociação antes de repetir a operação."
       : errors[error.code] || "Não foi possível concluir. Confira os dados e tente novamente.");
@@ -146,6 +154,13 @@ $("editForm").addEventListener("submit", event => {
   if (current) Object.assign(input, { negotiationId: current.id, expectedRevision: current.revision });
   else if (field("sellerId")) input.ownerSellerId = field("sellerId");
   run(current ? "revise" : "create", input);
+});
+$("refreshDraft").addEventListener("click", () => {
+  if (!current || current.state !== "draft" || !current.client?.id) return;
+  const selection = selectionFromNegotiation(current);
+  if (!selection) { message("Não foi possível recuperar a configuração do rascunho."); return; }
+  run("revise", { negotiationId: current.id, expectedRevision: current.revision,
+    clientId: current.client.id, selection }, { refresh: true });
 });
 $("issueForm").addEventListener("submit", event => {
   event.preventDefault();

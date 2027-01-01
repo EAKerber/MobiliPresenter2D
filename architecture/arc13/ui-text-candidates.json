@@ -8,15 +8,19 @@
     },
     {
       "path": "tools/arc13/scan-ui-inventory.py",
-      "sha256": "061cde403df5b04ee587ed3179f2d8997eed1a456fd5746d1379bf44d1cdae12"
+      "sha256": "26f99640b4a7e9a7b7e0ee7bc47ebf942dbee1c1ed9e79ee33f9302ad577dc14"
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "b471f7041d3875314ae094a724dfee41187d846da15ef87de8feed47c082ca2e"
+      "sha256": "6a70f16f149995d0da083dd99cf9bf094b9c57900f9606bf4eaeb163895055ea"
     },
     {
       "path": "tools/arc13/target-line-revalidation.json",
       "sha256": "4fb303bbaf5f2658b6305e83a119e7865155b2cf45a554f549549e12acdf8111"
+    },
+    {
+      "path": "tools/arc13/error-line-revalidation.json",
+      "sha256": "88b3382e0d9f2c24606f043a526ebf90c0527c80c26c17b6f4c876cdc74fae32"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -93,7 +97,7 @@
   ],
   "summary": {
     "htmlFilesScanned": 9,
-    "htmlOccurrences": 646,
+    "htmlOccurrences": 648,
     "excludedHtmlOccurrences": 14,
     "javascriptFilesScanned": 84,
     "inlineJavaScriptBlocksScanned": 5,
@@ -102,12 +106,12 @@
     "javascriptTextSourceRecordsActive": 303,
     "javascriptTextSourceRecordsPassedButUnused": 0,
     "javascriptTextSourceRecordsUnconsumed": 0,
-    "javascriptTextSourceRecordsNeedsFlowReview": 66,
-    "javascriptTextSourceRecordsDiagnostic": 50,
+    "javascriptTextSourceRecordsNeedsFlowReview": 40,
+    "javascriptTextSourceRecordsDiagnostic": 76,
     "javascriptTextSourceRecordsWithSinkLinks": 160,
     "javascriptTextSourceSinkLinks": 161,
-    "javascriptTextSourceRecordsWithFailureFallbacks": 31,
-    "javascriptTextSourceFailureFallbackLinks": 37,
+    "javascriptTextSourceRecordsWithFailureFallbacks": 55,
+    "javascriptTextSourceFailureFallbackLinks": 61,
     "javascriptTextSourceRoles": {
       "catalog-accessory-description": 1,
       "catalog-accessory-title": 1,
@@ -153,14 +157,14 @@
     "unassignedRouteSites": 0,
     "primaryPageAuthoringMappedOccurrences": 447,
     "primaryPageAuthoringUnresolvedOccurrences": 0,
-    "unreviewedOccurrences": 1233,
+    "unreviewedOccurrences": 1235,
     "htmlReferenceOccurrences": 54,
     "altTextOccurrences": 40,
-    "distinctExactExpressions": 968,
+    "distinctExactExpressions": 970,
     "exactExpressionDuplicateGroups": 103,
     "exactExpressionDuplicateOccurrences": 367,
     "exactExpressionOccurrencesBeyondFirst": 264,
-    "distinctExactStaticValues": 506,
+    "distinctExactStaticValues": 508,
     "exactStaticValueDuplicateGroups": 58,
     "exactStaticValueDuplicateOccurrences": 229,
     "exactStaticValueOccurrencesBeyondFirst": 171
@@ -16041,7 +16045,7 @@
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 12,
+      "line": 13,
       "column": 27,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16058,12 +16062,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "5298383db12062a5e4e96c6baa235f7663eaa4aa58ed568765b20e7e09517720",
-      "id": "4df0cbe7daca3a70"
+      "sourceSha256": "b5c25b85a7efa608c9ab44db60583cee1787816cab4e3bafe79d552d2af9fe47",
+      "id": "2b474acd81d468e7"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 31,
+      "line": 32,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16085,12 +16089,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "5298383db12062a5e4e96c6baa235f7663eaa4aa58ed568765b20e7e09517720",
-      "id": "259debb9ee40be6f"
+      "sourceSha256": "b5c25b85a7efa608c9ab44db60583cee1787816cab4e3bafe79d552d2af9fe47",
+      "id": "9e9aec3e8905c6ba"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 35,
+      "line": 36,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16110,12 +16114,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "5298383db12062a5e4e96c6baa235f7663eaa4aa58ed568765b20e7e09517720",
-      "id": "6e06a4167a5dff1c"
+      "sourceSha256": "b5c25b85a7efa608c9ab44db60583cee1787816cab4e3bafe79d552d2af9fe47",
+      "id": "2e1da574fd558d18"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 40,
+      "line": 41,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16139,12 +16143,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "5298383db12062a5e4e96c6baa235f7663eaa4aa58ed568765b20e7e09517720",
-      "id": "622ff661e8ad90b3"
+      "sourceSha256": "b5c25b85a7efa608c9ab44db60583cee1787816cab4e3bafe79d552d2af9fe47",
+      "id": "8f9fc651fd8d9a3d"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 73,
+      "line": 78,
       "column": 26,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16161,12 +16165,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "5298383db12062a5e4e96c6baa235f7663eaa4aa58ed568765b20e7e09517720",
-      "id": "ac1b82a027666c36"
+      "sourceSha256": "b5c25b85a7efa608c9ab44db60583cee1787816cab4e3bafe79d552d2af9fe47",
+      "id": "698eb17b688eb0db"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 135,
+      "line": 143,
       "column": 21,
       "kind": "javascript-sink",
       "sink": "native-dialog:confirm",
@@ -16185,12 +16189,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "5298383db12062a5e4e96c6baa235f7663eaa4aa58ed568765b20e7e09517720",
-      "id": "7e9b4fc447e273ec"
+      "sourceSha256": "b5c25b85a7efa608c9ab44db60583cee1787816cab4e3bafe79d552d2af9fe47",
+      "id": "f91c2361e74eb930"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 159,
+      "line": 174,
       "column": 39,
       "kind": "javascript-sink",
       "sink": "native-dialog:confirm",
@@ -16209,12 +16213,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "5298383db12062a5e4e96c6baa235f7663eaa4aa58ed568765b20e7e09517720",
-      "id": "e817a621429e364a"
+      "sourceSha256": "b5c25b85a7efa608c9ab44db60583cee1787816cab4e3bafe79d552d2af9fe47",
+      "id": "b48d1f6bf674c505"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 192,
+      "line": 207,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16234,12 +16238,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "5298383db12062a5e4e96c6baa235f7663eaa4aa58ed568765b20e7e09517720",
-      "id": "4620290a34b4e906"
+      "sourceSha256": "b5c25b85a7efa608c9ab44db60583cee1787816cab4e3bafe79d552d2af9fe47",
+      "id": "16cea521ddacd8f6"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 193,
+      "line": 208,
       "column": 13,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16258,8 +16262,8 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "5298383db12062a5e4e96c6baa235f7663eaa4aa58ed568765b20e7e09517720",
-      "id": "db880bc33b7455b8"
+      "sourceSha256": "b5c25b85a7efa608c9ab44db60583cee1787816cab4e3bafe79d552d2af9fe47",
+      "id": "42c08fd1c3164801"
     },
     {
       "source": "app/commercial/index.html",
@@ -16283,7 +16287,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "754640ec927eddf8"
     },
     {
@@ -16308,7 +16312,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "13337300913a4749"
     },
     {
@@ -16333,7 +16337,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "e3798d4bdab4f1c6"
     },
     {
@@ -16358,7 +16362,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "29dba80220b6fb55"
     },
     {
@@ -16383,7 +16387,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "11125147e11fb6eb"
     },
     {
@@ -16408,7 +16412,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "824d7ab11f041fb2"
     },
     {
@@ -16433,7 +16437,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "6f702819ab794492"
     },
     {
@@ -16458,7 +16462,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "773eb8a3c4be049a"
     },
     {
@@ -16483,7 +16487,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "20f87da4c44daaa4"
     },
     {
@@ -16508,7 +16512,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "b8cf9f088c8fd822"
     },
     {
@@ -16533,7 +16537,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "653f1fdea0e0c769"
     },
     {
@@ -16558,7 +16562,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "3b9948bc5dfaa774"
     },
     {
@@ -16583,7 +16587,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "fab60ec570effb42"
     },
     {
@@ -16608,7 +16612,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "f3b48c9906c8100b"
     },
     {
@@ -16633,7 +16637,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "259f3aa0ba9ae737"
     },
     {
@@ -16658,7 +16662,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "977a54ba00eaf13e"
     },
     {
@@ -16683,7 +16687,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "d37e29ccb48ace46"
     },
     {
@@ -16706,7 +16710,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "99d2c1a3aa8e1153"
     },
     {
@@ -16731,7 +16735,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "6a1dfa2e754ab0cf"
     },
     {
@@ -16756,7 +16760,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "ef3c84f5437cacbb"
     },
     {
@@ -16781,7 +16785,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "63c089d1577f4c59"
     },
     {
@@ -16806,7 +16810,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "5ffe95062dc87ac5"
     },
     {
@@ -16831,7 +16835,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "f3e6e9df1f42827a"
     },
     {
@@ -16856,7 +16860,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "5252152189ea7d4d"
     },
     {
@@ -16881,7 +16885,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "efa011b5b390836e"
     },
     {
@@ -16906,7 +16910,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "390548f6948b00e4"
     },
     {
@@ -16931,7 +16935,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "d7a281ee132014ea"
     },
     {
@@ -16956,7 +16960,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "77d4fe5fa39de6c6"
     },
     {
@@ -16981,7 +16985,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "dda76c4c45665714"
     },
     {
@@ -17006,7 +17010,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "7840495d9db44bba"
     },
     {
@@ -17031,7 +17035,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "8f50731429b1369b"
     },
     {
@@ -17056,7 +17060,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "fe1dff2f6a8a4b60"
     },
     {
@@ -17081,7 +17085,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "9ff749354ab194f1"
     },
     {
@@ -17106,7 +17110,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "e60fb200809f3f4f"
     },
     {
@@ -17131,7 +17135,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "775ce93eeec71e62"
     },
     {
@@ -17156,7 +17160,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "4eb5f010099d9021"
     },
     {
@@ -17181,7 +17185,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "ae11236530556dd9"
     },
     {
@@ -17206,12 +17210,62 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
       "id": "26069008f4b65ffe"
     },
     {
       "source": "app/commercial/index.html",
+      "line": 57,
+      "column": 34,
+      "routeConsumers": [
+        "/commercial/"
+      ],
+      "owner": "commercial",
+      "kind": "html-text",
+      "sink": "text:p",
+      "attribute": null,
+      "elementTag": "p",
+      "metadataField": null,
+      "expression": "Os dados publicados mudaram. Atualize o rascunho e confira o novo resumo antes de emitir.",
+      "value": "Os dados publicados mudaram. Atualize o rascunho e confira o novo resumo antes de emitir.",
+      "literalSegments": [
+        "Os dados publicados mudaram. Atualize o rascunho e confira o novo resumo antes de emitir."
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "visible-or-accessible-ui"
+      ],
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
+      "id": "ecfc5339ec0e721a"
+    },
+    {
+      "source": "app/commercial/index.html",
       "line": 58,
+      "column": 54,
+      "routeConsumers": [
+        "/commercial/"
+      ],
+      "owner": "commercial",
+      "kind": "html-text",
+      "sink": "text:button",
+      "attribute": null,
+      "elementTag": "button",
+      "metadataField": null,
+      "expression": "Atualizar configuração do rascunho",
+      "value": "Atualizar configuração do rascunho",
+      "literalSegments": [
+        "Atualizar configuração do rascunho"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "visible-or-accessible-ui"
+      ],
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
+      "id": "0c65ff06bb00e7b1"
+    },
+    {
+      "source": "app/commercial/index.html",
+      "line": 60,
       "column": 16,
       "routeConsumers": [
         "/commercial/"
@@ -17231,12 +17285,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
-      "id": "3979281815132dc1"
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
+      "id": "bd37327de10f0fc0"
     },
     {
       "source": "app/commercial/index.html",
-      "line": 59,
+      "line": 61,
       "column": 16,
       "routeConsumers": [
         "/commercial/"
@@ -17256,12 +17310,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
-      "id": "ae4c8b6f006c1f86"
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
+      "id": "3c540d1ec102abf5"
     },
     {
       "source": "app/commercial/index.html",
-      "line": 60,
+      "line": 62,
       "column": 28,
       "routeConsumers": [
         "/commercial/"
@@ -17281,12 +17335,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
-      "id": "4f866ad0f77eb9dc"
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
+      "id": "ce12a82195d142c4"
     },
     {
       "source": "app/commercial/index.html",
-      "line": 62,
+      "line": 64,
       "column": 41,
       "routeConsumers": [
         "/commercial/"
@@ -17306,12 +17360,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
-      "id": "6ed033517b93a09a"
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
+      "id": "eec982f264b7158d"
     },
     {
       "source": "app/commercial/index.html",
-      "line": 64,
+      "line": 66,
       "column": 12,
       "routeConsumers": [
         "/commercial/"
@@ -17331,12 +17385,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
-      "id": "ff760bf01b02ce05"
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
+      "id": "4b45ab9b6df082a8"
     },
     {
       "source": "app/commercial/index.html",
-      "line": 65,
+      "line": 67,
       "column": 30,
       "routeConsumers": [
         "/commercial/"
@@ -17356,12 +17410,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
-      "id": "011afd8884faff3a"
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
+      "id": "116b2591408b23d0"
     },
     {
       "source": "app/commercial/index.html",
-      "line": 67,
+      "line": 69,
       "column": 14,
       "routeConsumers": [
         "/commercial/"
@@ -17381,12 +17435,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
-      "id": "2882fc3131f59106"
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
+      "id": "461e60cfed76fec6"
     },
     {
       "source": "app/commercial/index.html",
-      "line": 68,
+      "line": 70,
       "column": 40,
       "routeConsumers": [
         "/commercial/"
@@ -17406,12 +17460,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
-      "id": "3aafb3b5bf70efd8"
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
+      "id": "8bd2798eb9f5c93e"
     },
     {
       "source": "app/commercial/index.html",
-      "line": 72,
+      "line": 74,
       "column": 3,
       "routeConsumers": [
         "/commercial/"
@@ -17431,8 +17485,8 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e",
-      "id": "04a30e263f595a23"
+      "sourceSha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128",
+      "id": "a4a0e88d5aaa037f"
     },
     {
       "source": "app/config/campaign-workspace.js",
@@ -40867,14 +40921,14 @@
       "literalSegments": [
         "invalid published configuration returned by the server"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."
       ],
       "sourceExpression": "\"invalid published configuration returned by the server\"",
       "selectionOperators": [],
@@ -40883,7 +40937,22 @@
         "/config/"
       ],
       "sourceSha256": "83f05aa7d9a7551bd7ebffdc64e0184076063524a3b2c0fd713c866ed3619368",
-      "id": "f453cf4b4a3a6129"
+      "id": "f453cf4b4a3a6129",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "23c4f6f30979e9a8",
+          "source": "app/app.js",
+          "line": 2699,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/app.js",
@@ -40899,14 +40968,14 @@
       "literalSegments": [
         "published configuration unavailable or unauthorized"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."
       ],
       "sourceExpression": "\"published configuration unavailable or unauthorized\"",
       "selectionOperators": [],
@@ -40915,7 +40984,22 @@
         "/config/"
       ],
       "sourceSha256": "83f05aa7d9a7551bd7ebffdc64e0184076063524a3b2c0fd713c866ed3619368",
-      "id": "ea427e30d99bdcaa"
+      "id": "ea427e30d99bdcaa",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "23c4f6f30979e9a8",
+          "source": "app/app.js",
+          "line": 2699,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/app.js",
@@ -40931,14 +41015,14 @@
       "literalSegments": [
         "configurator_runtime_unavailable"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."
       ],
       "sourceExpression": "\"configurator_runtime_unavailable\"",
       "selectionOperators": [],
@@ -40947,7 +41031,22 @@
         "/config/"
       ],
       "sourceSha256": "83f05aa7d9a7551bd7ebffdc64e0184076063524a3b2c0fd713c866ed3619368",
-      "id": "10a636b6019ba596"
+      "id": "10a636b6019ba596",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "23c4f6f30979e9a8",
+          "source": "app/app.js",
+          "line": 2699,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/commercial/selection-handoff.mjs",
@@ -40978,7 +41077,7 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "bc547447c304156b867fccd371af15c3a500f3bb34d359694c6194289ae4aadb",
+      "sourceSha256": "80f06a4c7f2508ccce8ae6c1949cffa4f3656bb26a8303ae9522296f31060a5d",
       "id": "2e6b05d445cd56eb"
     },
     {
@@ -42026,14 +42125,14 @@
       "literalSegments": [
         "session_lookup_failed"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "syncFromAuth() catches the session lookup rejection and renders the fixed retry note."
       ],
       "sourceExpression": "\"session_lookup_failed\"",
       "selectionOperators": [],
@@ -42046,7 +42145,26 @@
         "/config/"
       ],
       "sourceSha256": "73e113d6cf1391963016be7417d9fd90034219cb88a83618c51c475f51ec4676",
-      "id": "ce8e74716c31ef90"
+      "id": "ce8e74716c31ef90",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "8e4648d5ddecb0e9",
+          "source": "app/core/private-navigation.js",
+          "line": 143,
+          "sink": "property:textContent",
+          "expression": "copy(\"navigation.privateAccessState.lookupFailure\", \"Não foi possível verificar o acesso. Feche e abra o menu para tentar novamente.\")",
+          "routeConsumers": [
+            "/access/",
+            "/access/manage",
+            "/admin",
+            "/commercial/",
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "syncFromAuth() catches the session lookup rejection and renders the fixed retry note."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-campaign-context.js",
@@ -57297,14 +57415,14 @@
       "literalSegments": [
         "invalid_public_module_visibility"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_module_visibility\"",
       "selectionOperators": [],
@@ -57313,7 +57431,22 @@
         "/viewer/"
       ],
       "sourceSha256": "36306289634816897b6b1f74f3761e831d7f2d3aaa0feccd2c15c9f669752527",
-      "id": "897de7d33f82e047"
+      "id": "897de7d33f82e047",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -57329,14 +57462,14 @@
       "literalSegments": [
         "invalid_public_module_membership"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_module_membership\"",
       "selectionOperators": [],
@@ -57345,7 +57478,22 @@
         "/viewer/"
       ],
       "sourceSha256": "36306289634816897b6b1f74f3761e831d7f2d3aaa0feccd2c15c9f669752527",
-      "id": "cd1018d6cedc0746"
+      "id": "cd1018d6cedc0746",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -57361,14 +57509,14 @@
       "literalSegments": [
         "invalid_public_finish"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_finish\"",
       "selectionOperators": [],
@@ -57377,7 +57525,22 @@
         "/viewer/"
       ],
       "sourceSha256": "36306289634816897b6b1f74f3761e831d7f2d3aaa0feccd2c15c9f669752527",
-      "id": "10fb7c337c329101"
+      "id": "10fb7c337c329101",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -57393,14 +57556,14 @@
       "literalSegments": [
         "invalid_public_module_visibility"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_module_visibility\"",
       "selectionOperators": [],
@@ -57409,7 +57572,22 @@
         "/viewer/"
       ],
       "sourceSha256": "36306289634816897b6b1f74f3761e831d7f2d3aaa0feccd2c15c9f669752527",
-      "id": "08fffac37ad1b237"
+      "id": "08fffac37ad1b237",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -57425,14 +57603,14 @@
       "literalSegments": [
         "invalid_public_finish"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_finish\"",
       "selectionOperators": [],
@@ -57441,7 +57619,22 @@
         "/viewer/"
       ],
       "sourceSha256": "36306289634816897b6b1f74f3761e831d7f2d3aaa0feccd2c15c9f669752527",
-      "id": "55edc1cbfff79008"
+      "id": "55edc1cbfff79008",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -57457,14 +57650,14 @@
       "literalSegments": [
         "invalid_public_module_projection"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_module_projection\"",
       "selectionOperators": [],
@@ -57473,7 +57666,22 @@
         "/viewer/"
       ],
       "sourceSha256": "36306289634816897b6b1f74f3761e831d7f2d3aaa0feccd2c15c9f669752527",
-      "id": "91cb722dffe8394b"
+      "id": "91cb722dffe8394b",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -57489,14 +57697,14 @@
       "literalSegments": [
         "invalid_public_base_price"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_base_price\"",
       "selectionOperators": [],
@@ -57505,7 +57713,22 @@
         "/viewer/"
       ],
       "sourceSha256": "36306289634816897b6b1f74f3761e831d7f2d3aaa0feccd2c15c9f669752527",
-      "id": "7a247877154e6784"
+      "id": "7a247877154e6784",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -57521,14 +57744,14 @@
       "literalSegments": [
         "invalid_public_module_dimensions"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_module_dimensions\"",
       "selectionOperators": [],
@@ -57537,7 +57760,22 @@
         "/viewer/"
       ],
       "sourceSha256": "36306289634816897b6b1f74f3761e831d7f2d3aaa0feccd2c15c9f669752527",
-      "id": "0900c1bd063523b6"
+      "id": "0900c1bd063523b6",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -57553,14 +57791,14 @@
       "literalSegments": [
         "Acabamento inicial ausente do catálogo: "
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "conditional-scene-invariant"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "manual-unlinked-conditional",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The missing initial finish is rethrown by renderSurface(), but that function also runs after startup. No single fixed UI fallback is guaranteed for every invocation."
       ],
       "sourceExpression": "\"Acabamento inicial ausente do catálogo: \" + selectedFinishId",
       "selectionOperators": [],
@@ -57585,14 +57823,14 @@
       "literalSegments": [
         "Viewer scene already mounted on another element"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "adapter-lifecycle-diagnostic"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "manual-no-ui-link",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "mount() rejects reuse on a different element. The Viewer creates a new adapter during startup; this guard is an adapter lifecycle invariant."
       ],
       "sourceExpression": "\"Viewer scene already mounted on another element\"",
       "selectionOperators": [],
@@ -57617,14 +57855,14 @@
       "literalSegments": [
         "Contratos Scene2D/ProductCatalog2D incompletos para a integração pública."
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Contratos Scene2D/ProductCatalog2D incompletos para a integração pública.\"",
       "selectionOperators": [],
@@ -57633,7 +57871,22 @@
         "/viewer/"
       ],
       "sourceSha256": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
-      "id": "6c55412017f35b0a"
+      "id": "6c55412017f35b0a",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -57649,14 +57902,14 @@
       "literalSegments": [
         "Componente compartilhado da cena incompatível com o viewer."
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Componente compartilhado da cena incompatível com o viewer.\"",
       "selectionOperators": [],
@@ -57665,7 +57918,22 @@
         "/viewer/"
       ],
       "sourceSha256": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
-      "id": "befdba444fc979f0"
+      "id": "befdba444fc979f0",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -57681,14 +57949,14 @@
       "literalSegments": [
         "Contrato de acabamentos incompatível com as máscaras da cena."
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Contrato de acabamentos incompatível com as máscaras da cena.\"",
       "selectionOperators": [],
@@ -57697,7 +57965,22 @@
         "/viewer/"
       ],
       "sourceSha256": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
-      "id": "9420833580dc0351"
+      "id": "9420833580dc0351",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -57713,14 +57996,14 @@
       "literalSegments": [
         "Unknown or invalid published module: "
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Unknown or invalid published module: \" + entry?.id",
       "selectionOperators": [],
@@ -57729,7 +58012,22 @@
         "/viewer/"
       ],
       "sourceSha256": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
-      "id": "ee3faadfe8665426"
+      "id": "ee3faadfe8665426",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -57745,14 +58043,14 @@
       "literalSegments": [
         "Duplicate published module"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Duplicate published module\"",
       "selectionOperators": [],
@@ -57761,7 +58059,22 @@
         "/viewer/"
       ],
       "sourceSha256": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
-      "id": "bfb35fc92a93045d"
+      "id": "bfb35fc92a93045d",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -57777,14 +58090,14 @@
       "literalSegments": [
         "O catálogo não contém módulos associados à cena."
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"O catálogo não contém módulos associados à cena.\"",
       "selectionOperators": [],
@@ -57793,7 +58106,22 @@
         "/viewer/"
       ],
       "sourceSha256": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
-      "id": "2bfd1e395dae157d"
+      "id": "2bfd1e395dae157d",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -57809,14 +58137,14 @@
       "literalSegments": [
         "Invalid public module visibility: "
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Invalid public module visibility: \" + id",
       "selectionOperators": [],
@@ -57825,7 +58153,22 @@
         "/viewer/"
       ],
       "sourceSha256": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
-      "id": "d649553c803ff2ef"
+      "id": "d649553c803ff2ef",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -57841,14 +58184,14 @@
       "literalSegments": [
         "Invalid public module selection"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Invalid public module selection\"",
       "selectionOperators": [],
@@ -57857,7 +58200,22 @@
         "/viewer/"
       ],
       "sourceSha256": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
-      "id": "c5a46872779198d4"
+      "id": "c5a46872779198d4",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -57873,14 +58231,14 @@
       "literalSegments": [
         "Unknown public finish: "
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Unknown public finish: \" + publicState.finishId",
       "selectionOperators": [],
@@ -57889,7 +58247,22 @@
         "/viewer/"
       ],
       "sourceSha256": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
-      "id": "6269abe25c48540d"
+      "id": "6269abe25c48540d",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -57905,14 +58278,14 @@
       "literalSegments": [
         "Invalid public finish options"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Invalid public finish options\"",
       "selectionOperators": [],
@@ -57921,7 +58294,22 @@
         "/viewer/"
       ],
       "sourceSha256": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
-      "id": "5e41bbb3643dec18"
+      "id": "5e41bbb3643dec18",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -57937,14 +58325,14 @@
       "literalSegments": [
         "Invalid published finish"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Invalid published finish\"",
       "selectionOperators": [],
@@ -57953,7 +58341,22 @@
         "/viewer/"
       ],
       "sourceSha256": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
-      "id": "e73b3dca5a0d3c70"
+      "id": "e73b3dca5a0d3c70",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -57969,14 +58372,14 @@
       "literalSegments": [
         "Invalid public finish availability or selected finish"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Invalid public finish availability or selected finish\"",
       "selectionOperators": [],
@@ -57985,7 +58388,22 @@
         "/viewer/"
       ],
       "sourceSha256": "d9be84cd722425bdf4abfe40371a9329eaa19a7d2c5ac902ad57a6eaa9cd1ce8",
-      "id": "2d65e02115a63324"
+      "id": "2d65e02115a63324",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "00054b72ed197e86",
+          "source": "app/viewer/viewer.js",
+          "line": 243,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/viewer.js",
@@ -58087,15 +58505,15 @@
     },
     {
       "path": "app/commercial/commercial.mjs",
-      "sha256": "5298383db12062a5e4e96c6baa235f7663eaa4aa58ed568765b20e7e09517720"
+      "sha256": "b5c25b85a7efa608c9ab44db60583cee1787816cab4e3bafe79d552d2af9fe47"
     },
     {
       "path": "app/commercial/index.html",
-      "sha256": "e5482cadfc93dc4c846af3d09ee9e77d887a346598cf65ffcf47e7163fdf7f1e"
+      "sha256": "84645603da050e1df21fe9c13475352fe68082ba22fb8942cfb9ed191aeb9128"
     },
     {
       "path": "app/commercial/selection-handoff.mjs",
-      "sha256": "bc547447c304156b867fccd371af15c3a500f3bb34d359694c6194289ae4aadb"
+      "sha256": "80f06a4c7f2508ccce8ae6c1949cffa4f3656bb26a8303ae9522296f31060a5d"
     },
     {
       "path": "app/config/campaign-workspace.js",

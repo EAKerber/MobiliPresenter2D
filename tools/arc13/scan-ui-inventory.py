@@ -1530,6 +1530,7 @@ def scan(html_only: bool = False) -> dict:
         TOOL_DIR / "scan-ui-inventory.py",
         TOOL_DIR / "scan-js-sinks.mjs",
         TARGET_REVALIDATION,
+        TOOL_DIR / "error-line-revalidation.json",
         PRIMARY_PAGE_COMPILER,
         PRIMARY_PAGE_MANIFEST,
         ROOT / PRIMARY_FRAGMENT,

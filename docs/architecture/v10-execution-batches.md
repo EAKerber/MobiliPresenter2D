@@ -15,3 +15,9 @@ Agrupar correções relacionadas antes de novo push. Reusar testes locais e pres
 Na consulta seguinte em 01/01/2027, o painel ainda mostrava 0/300 minutos e zero builds concorrentes. A atualização é horária. O próximo lote reúne a reconciliação ARC-13, a revalidação comercial na emissão, a projeção local de orçamento e uma fixture sintética restrita à prévia #1700. A fixture usa apenas stores do deploy e não cria identidades. O gate lê a prévia imutável e confere projeções públicas, preços distintos e ausência de campos privados.
 
 A projeção local aceita uma observação JSON pelo comando `python tools/m2d_ops/build_budget.py <arquivo.json>`. O operador informa ciclo, horário da medição, consumo da equipe, minutos ainda não contabilizados e durações dos builds em andamento e planejados. A ferramenta pede revisão para dados antigos, virada de ciclo ou excesso com reserva. Ela não substitui o painel oficial.
+
+## Revisão da prévia
+
+O SHA `15f2d31e1afd8d013410724ca8e37a16f8e5a5b1` gerou o deploy `6b37cdc00f12fbee5a31de3e`, pronto em 21 segundos. O gate de fixture confirmou duas campanhas e preços distintos na origem imutável, sem campos privados. A medição é do deploy, não do faturamento. O painel da equipe ainda mostrava 0/300 e zero concorrentes às 16h UTC, com atraso horário.
+
+A auditoria ARC-13 encontrou testes que usavam linhas antigas após mudanças nos controles. O lote seguinte revalida os vínculos de origem, mantém ocorrências sem prova pendentes e cobre a recuperação de rascunho comercial no Chromium local com respostas sintéticas. O gate de comparação de evidência continua consultivo e não dispensa checks. A prévia anterior não comprova o novo SHA.

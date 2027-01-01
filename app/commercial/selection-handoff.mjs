@@ -29,3 +29,9 @@ export function readCommercialSelection(storage = globalThis.sessionStorage) {
   try { return normalizeSelection(JSON.parse(storage.getItem(KEY))); } catch { return null; }
 }
 export function clearCommercialSelection(storage = globalThis.sessionStorage) { storage.removeItem(KEY); }
+
+// Rebuild only the persisted selection when refreshing an existing draft.
+export function selectionFromNegotiation(negotiation) {
+  const configuration = negotiation?.configuration;
+  return normalizeSelection({ ...configuration?.context, state: configuration?.state });
+}
