@@ -151,6 +151,29 @@ const server = http.createServer((req, res) => {
       await page.locator("[data-admin-favorites] button").click();
       await page.locator("[data-admin-favorite-toggle]").click();
       assert.equal(await page.locator("[data-admin-favorites]").isVisible(), false);
+      await group("technical").click(); await tab("finishes").click();
+      // A real material picker scrolls independently, then hands wheel
+      // scrolling back to the page at its boundary.
+      const picker = page.locator("details.multi-picker").first();
+      await picker.locator("summary").click();
+      const list = picker.locator(".multi-picker__list");
+      const metrics = await list.evaluate(n=>({height:n.clientHeight, content:n.scrollHeight}));
+      assert.ok(metrics.content > metrics.height, "fixture has an overflowing picker");
+      await list.hover();
+      const outerBefore = await page.evaluate(()=>window.scrollY);
+      await page.mouse.wheel(0, 140);
+      await page.waitForFunction(n=>n.scrollTop > 0, await list.elementHandle());
+      assert.equal(await page.evaluate(()=>window.scrollY), outerBefore, "wheel scrolls the inner list first");
+      const lastOption = list.locator("input").last();
+      await lastOption.focus();
+      assert.equal(await lastOption.evaluate(n=>document.activeElement===n), true, "keyboard reaches last option");
+      assert.ok(await list.evaluate(n=>n.scrollTop > 0), "focus scrolls the inner list");
+      await list.evaluate(n=>{n.scrollTop=n.scrollHeight;});
+      await list.hover();
+      const boundaryOuter = await page.evaluate(()=>window.scrollY);
+      await page.mouse.wheel(0, 500);
+      await page.waitForFunction(y=>window.scrollY > y, boundaryOuter);
+      await picker.locator("summary").click();
       await group("management").click(); await tab("campaigns").click();
       const editor = page.locator("[data-campaign-editor]");
       await editor.getByText("Nenhum catálogo publicado.").waitFor();

@@ -410,7 +410,7 @@
       "scope": "Versionar ajustes de acabamento, puxador, adicionais locais e globais e testar cálculo completo, incluindo indisponibilidade",
       "dependencies": "CAM-07",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/campaign-contract.js",
         "app/core/campaign-publication.js",
@@ -418,7 +418,7 @@
         "tests/campaign-contract.test.cjs",
         "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "Teste local cobre preços obrigatórios ausentes e cálculo de ajustes, desconto e comissão líquida. Prova hospedada permanece pendente."
+      "limitations": "Contrato e cálculo V5 locais cobrem ajustes de acabamento, puxador não zero, adicionais locais e globais e indisponibilidade. A prova hospedada permanece separada."
     },
     {
       "id": "ADM-01",
@@ -437,15 +437,16 @@
       "scope": "Organizar Admin por tarefas de gestão, comercial, catálogo técnico e acesso, preservando as funções existentes",
       "dependencies": "ADM-01",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/admin/admin-navigation.mjs",
         "app/admin/campaign-admin.mjs",
         "app/admin/commercial-assignments-admin.mjs",
         "app/admin/commercial-resources-admin.mjs",
-        "tests/admin-navigation-browser.cjs"
+        "tests/admin-navigation-browser.cjs",
+        "docs/architecture/admin-v10-navigation.md"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Os cinco editores existentes e os destinos de gestão, comercial, catálogo e acesso estão mapeados e exercitados no navegador local. A publicação hospedada é registrada nos IDs próprios."
     },
     {
       "id": "ADM-03",
@@ -498,7 +499,7 @@
       "scope": "Implementar abas, opções responsivas, favoritos por gesto e alternativa de teclado, sem estrela por opção",
       "dependencies": "ADM-02",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/admin/admin-navigation.mjs",
         "app/admin/campaign-admin.mjs",
@@ -507,14 +508,14 @@
         "tests/admin-navigation-browser.cjs",
         "app/admin/admin.css"
       ],
-      "limitations": "Toque prolongado e navegação em altura reduzida testados localmente. Homologação nos ambientes de destino permanece pendente."
+      "limitations": "Abas responsivas, recolhimento, favoritos por toque prolongado e alternativa por teclado passaram em Chromium local em larguras desktop e móvel."
     },
     {
       "id": "ADM-07",
       "scope": "Testar menu fixo, rolagem interna e externa, recolhimento, foco, teclado, temas e móvel",
       "dependencies": "ADM-06",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/admin/admin-navigation.mjs",
         "app/admin/campaign-admin.mjs",
@@ -523,7 +524,7 @@
         "tests/admin-navigation-browser.cjs",
         "app/admin/admin.css"
       ],
-      "limitations": "Toque prolongado e navegação em altura reduzida testados localmente. Homologação nos ambientes de destino permanece pendente."
+      "limitations": "Chromium local verificou menu fixo e recolhido, rolagem interna e externa com transferência no limite, foco por teclado, temas e telas móveis."
     },
     {
       "id": "ADM-08",
@@ -1256,8 +1257,8 @@
     }
   ],
   "progress": {
-    "completed": 22,
-    "partial": 57,
+    "completed": 26,
+    "partial": 53,
     "not_started": 0,
     "blocked": 0,
     "not_applicable": 0

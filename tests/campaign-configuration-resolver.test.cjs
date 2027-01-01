@@ -132,3 +132,23 @@ test("campaign adjustments reach the commercial discount and net commission", ()
   assert.equal(financial.netCents, financial.grossCents - Math.round(financial.grossCents * 0.1));
   assert.equal(financial.commissionCents, Math.round(financial.netCents * 0.05));
 });
+
+test("CAM-10 campaign handle price reaches the commercial snapshot", () => {
+  const input = fixture();
+  const product = input.published.handleProducts.find(item => item.enabled !== false && item.id !== "none");
+  assert.ok(product);
+  input.state.globalSelections.handleId = product.id;
+  const roles = input.campaignCatalog.priceBooks[0].pricing.roles;
+  roles.handleChoiceTotal[product.id] = { type: "amount", cents: 12345 };
+  const result = resolver.resolveConfiguration(input);
+  assert.equal(result.ok, true, JSON.stringify(result));
+  const baseline = structuredClone(input);
+  baseline.campaignCatalog.priceBooks[0].pricing.roles.handleChoiceTotal[product.id] = { type: "amount", cents: 0 };
+  const zero = resolver.resolveConfiguration(baseline);
+  assert.equal(zero.ok, true, JSON.stringify(zero));
+  assert.ok(result.estimate.breakdown.handlesCents > 0);
+  assert.equal(result.estimate.totalCents - zero.estimate.totalCents, result.estimate.breakdown.handlesCents);
+  const snapshot = commercial.captureConfiguration(result.context, result.state, result.estimate);
+  assert.equal(snapshot.totalCents, result.estimate.totalCents);
+  assert.equal(snapshot.state.globalSelections.handleId, product.id);
+});
