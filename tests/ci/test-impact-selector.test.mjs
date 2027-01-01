@@ -1735,3 +1735,29 @@ test('TST-004 Home and Admin focus assertions retain their existing browser rout
     assert.equal(row.evidence, 'E3', id);
   }
 });
+
+test('v1 register evidence resolves and progress reflects recorded states', () => {
+  const register = JSON.parse(readFileSync(
+    path.join(root, 'docs/architecture/plan-v1.0-execution-register.json'), 'utf8'));
+  const ids = new Set();
+  const counts = Object.fromEntries(Object.keys(register.progress).map(state => [state, 0]));
+  for (const item of register.items) {
+    assert(!ids.has(item.id), 'Duplicate ID: ' + item.id);
+    ids.add(item.id);
+    assert(Object.hasOwn(counts, item.state), 'Unknown state: ' + item.id);
+    counts[item.state]++;
+    assert(item.evidence.length > 0, 'Missing evidence: ' + item.id);
+    for (const evidence of item.evidence) {
+      assert(existsSync(path.join(root, evidence)), item.id + ': ' + evidence);
+    }
+  }
+  assert.deepEqual(counts, register.progress);
+  for (const [id, evidence] of [
+    ['OPS-08', 'tools/m2d_ops/tests/test_build_budget.py'],
+    ['OPS-07', 'tools/m2d_ops/tests/test_promotion_review.py'],
+    ['GAT-08', 'docs/architecture/inventories/v10-actions-cost-sample.json'],
+    ['GAT-11', 'tools/m2d_ops/tests/test_promotion_review.py']
+  ]) {
+    assert(register.items.find(item => item.id === id)?.evidence.includes(evidence), id + ': ' + evidence);
+  }
+});

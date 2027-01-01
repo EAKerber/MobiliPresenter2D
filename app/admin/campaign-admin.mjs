@@ -147,6 +147,7 @@ function initialize() {
   if (!contract) return;
   let epoch = 0, revision = 0, base = null, draft = null, kind = "campaigns", selected = -1;
   let busy = false, uncertain = false, conflict = false, reconciliation = null, confirmPublish = false, notice = "";
+  let historyView = null;
   const element = (tag, textContent, attrs = {}) => {
     const node = document.createElement(tag);
     if (textContent != null) node.textContent = textContent;
@@ -351,6 +352,41 @@ function initialize() {
     },"button button--primary");
     publish.setAttribute("data-campaign-publish","");
     publish.disabled=busy || uncertain || conflict || !dirty(); actions.append(publish);
+    if (revision > 1) {
+      actions.append(button(historyView ? "Fechar histórico" : "Consultar histórico", () => {
+        historyView = historyView ? null : { revision: String(revision - 1), snapshot: null, message: "", loading: false };
+        render();
+      }));
+      if (historyView) {
+        const view = historyView;
+        const panel = element("div", null, { class: "editor-card", "data-campaign-history": "" });
+        const label = element("label", "Revisão publicada ");
+        const input = element("input", null, { type: "number", min: "1", max: String(revision - 1), step: "1" });
+        input.value = view.revision;
+        input.addEventListener("input", () => { view.revision = input.value; });
+        label.append(input); panel.append(label);
+        const consult = button("Consultar revisão", async () => {
+          const requested = view.revision;
+          if (!/^[1-9][0-9]*$/.test(requested) || !Number.isSafeInteger(Number(requested)) || Number(requested) >= revision) {
+            view.message = "Informe uma revisão anterior válida."; view.snapshot = null; render(); return;
+          }
+          view.loading = true; view.snapshot = null; view.message = "Consultando…"; render();
+          try {
+            const response = await fetch("/api/campaign-catalog?revision=" + encodeURIComponent(requested),
+              { credentials: "same-origin", cache: "no-store" });
+            const payload = await response.json();
+            if (!response.ok || payload.revision !== Number(requested) ||
+                contract.validateCatalog(payload.catalog, { allowLegacyDevelopmentAddress: true }).length) throw new Error("invalid");
+            view.snapshot = payload.catalog; view.message = "Revisão " + requested + " (somente leitura).";
+          } catch { view.message = "Não foi possível consultar essa revisão."; }
+          finally { view.loading = false; if (historyView === view) render(); }
+        });
+        consult.disabled = view.loading; panel.append(consult);
+        if (view.message) panel.append(element("p", view.message));
+        if (view.snapshot) panel.append(element("pre", JSON.stringify(view.snapshot, null, 2)));
+        root.append(panel);
+      }
+    }
     if (conflict) {
       const recover = button("Comparar com catálogo publicado", compareLatest);
       recover.disabled = busy; actions.append(recover);
@@ -390,7 +426,7 @@ function initialize() {
       if (!response.ok) throw new Error(response.status === 403 ? "Sem permissão para gerenciar campanhas." : "Não foi possível carregar o catálogo.");
       if (!Number.isSafeInteger(payload.revision) || payload.revision < 0 ||
         (payload.catalog === null ? payload.revision !== 0 : contract.validateCatalog(payload.catalog, { allowLegacyDevelopmentAddress: true }).length > 0)) throw new Error("Resposta de catálogo inválida.");
-      revision=payload.revision; base=payload.catalog ? clone(payload.catalog) : null;
+      historyView=null; revision=payload.revision; base=payload.catalog ? clone(payload.catalog) : null;
       draft=base ? clone(base) : emptyCampaignCatalog(contract.SCHEMA);
       selected=-1; uncertain=false; conflict=false; reconciliation=null; confirmPublish=false; notice=base ? "Catálogo carregado." : "Nenhum catálogo publicado.";
     } catch (error) { if (current === epoch) { notice=error.message || "Falha ao carregar."; } }
@@ -444,12 +480,12 @@ function initialize() {
       const confirmed=await read.json();
       if (current !== epoch) return;
       if (!read.ok || confirmed.revision !== payload.revision || !equal(confirmed.catalog,candidate)) throw new Error("unconfirmed");
-      revision=confirmed.revision; base=clone(confirmed.catalog); draft=clone(base);
+      historyView=null; revision=confirmed.revision; base=clone(confirmed.catalog); draft=clone(base);
       notice="Publicação confirmada.";
     } catch { if (current === epoch) { uncertain=true; notice="Resultado da publicação não confirmado. Recarregue para verificar antes de tentar novamente."; } }
     finally { if (current === epoch) { busy=false; render(); } }
   }
-  reset = () => { ++epoch; revision=0; base=draft=null; selected=-1; kind="campaigns"; busy=uncertain=conflict=confirmPublish=false; reconciliation=null; notice=""; root.replaceChildren(); };
+  reset = () => { ++epoch; historyView=null; revision=0; base=draft=null; selected=-1; kind="campaigns"; busy=uncertain=conflict=confirmPublish=false; reconciliation=null; notice=""; root.replaceChildren(); };
   tab.addEventListener("click", () => { if (!draft && !busy) load(); });
   window.addEventListener("beforeunload", event => { if (dirty()) { event.preventDefault(); event.returnValue=""; } });
 }

@@ -51,6 +51,24 @@ function validEnvelope(value) {
   return !previous || preservesHistory(previous, value.catalog);
 }
 
+// Return a single authorized snapshot. History stays inside the stored envelope.
+function selectPublicationSnapshot(value, params) {
+  if ([...params.keys()].some(key => key !== "revision") || params.getAll("revision").length > 1) {
+    return { ok: false, status: 400, code: "invalid_revision" };
+  }
+  if (!params.has("revision")) {
+    return { ok: true, value: value ? { revision: value.revision, catalog: value.catalog } : { revision: 0, catalog: null } };
+  }
+  const raw = params.get("revision");
+  const revision = Number(raw);
+  if (!/^[1-9][0-9]*$/.test(raw) || !Number.isSafeInteger(revision)) {
+    return { ok: false, status: 400, code: "invalid_revision" };
+  }
+  const snapshot = value && (revision === value.revision ? value : value.history.find(row => row.revision === revision));
+  return snapshot ? { ok: true, value: { revision: snapshot.revision, catalog: snapshot.catalog } }
+    : { ok: false, status: 404, code: "revision_not_found" };
+}
+
 // Store is a dedicated campaign store, never the V5 configuration store.
 // Caller MUST authorize the operation server-side before invoking this API.
 // Missing storage is a distinct state, and onlyIfNew/onlyIfMatch are mandatory.
@@ -94,4 +112,4 @@ async function publishCampaignCatalog({ store, expectedRevision, catalog }) {
   return { ok: true, status: 200, code: "published_verified", value: readback.value };
 }
 
-module.exports = Object.freeze({ SCHEMA, validEnvelope, preservesHistory, readCampaignPublication, publishCampaignCatalog });
+module.exports = Object.freeze({ SCHEMA, validEnvelope, preservesHistory, selectPublicationSnapshot, readCampaignPublication, publishCampaignCatalog });
