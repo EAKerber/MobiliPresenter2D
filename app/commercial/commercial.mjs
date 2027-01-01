@@ -1,6 +1,6 @@
 import { mountClientDirectory } from "./client-directory.mjs";
 import { getUser } from "@netlify/identity";
-import { createCommercialClient, discountToBps, moneyBRL } from "./commercial-client.mjs";
+import { createCommercialClient, discountToBps, moneyBRL, contractPrintReferences, negotiationEventLabels } from "./commercial-client.mjs";
 import { normalizeSelection, selectionFromNegotiation, readCommercialSelection, clearCommercialSelection } from "./selection-handoff.mjs";
 
 const $ = id => document.getElementById(id);
@@ -29,6 +29,8 @@ function fillDocument(target, contract) {
   if (!contract) return;
   target.append(node("h2", "Contrato " + contract.id),
     node("p", contract.client.name + " · " + new Date(contract.issuedAt).toLocaleDateString("pt-BR")));
+  const references = contractPrintReferences(contract);
+  if (references.length) target.append(node("p", references.join(" · ")));
   for (const section of contract.document.sections) {
     const group = node("section");
     group.append(node("h3", section.title));
@@ -85,6 +87,8 @@ function render() {
     ? previous : (current.currentContractId || current.contracts?.at(-1)?.id || "");
   $("print").disabled = !selected();
   fillDocument($("documentPreview"), selected());
+  const history = $("eventHistory"); history.replaceChildren();
+  for (const label of negotiationEventLabels(current.events)) history.append(node("li", label));
 }
 function message(text) { $("status").textContent = text; }
 const errors = {

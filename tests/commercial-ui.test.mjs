@@ -63,3 +63,25 @@ test("refresh uses only saved selectors and rejects incomplete drafts", () => {
   assert.equal(selectionFromNegotiation({ configuration: { context: {} } }), null);
   assert.equal(selectionFromNegotiation(null), null);
 });
+
+test("print references use the selected immutable contract and exclude financial internals", async () => {
+  const { contractPrintReferences } = await import("../app/commercial/commercial-client.mjs");
+  const contract = { id: "c1", negotiationRevision: 3, document: { id: "terms", revision: 2 },
+    configuration: { context: { campaignId: "alpha", roomId: "room", unitId: "u1" } },
+    financial: { costCents: 123, commissionCents: 456 } };
+  assert.deepEqual(contractPrintReferences(contract), ["Revisão da negociação 3", "Modelo terms · revisão 2",
+    "Campanha alpha", "Ambiente room", "Unidade u1"]);
+  assert.deepEqual(contractPrintReferences(null), []);
+  assert.deepEqual(contractPrintReferences({ ...contract, configuration: { context: { campaignId: "beta" } } }),
+    ["Revisão da negociação 3", "Modelo terms · revisão 2", "Campanha beta"]);
+});
+
+test("history labels expose only projected event information", async () => {
+  const { negotiationEventLabels } = await import("../app/commercial/commercial-client.mjs");
+  const labels = negotiationEventLabels([{ type: "created", revision: 1, at: "2027-01-01T12:00:00.000Z", actorId: "private" },
+    { type: "unknown", revision: 2, at: "bad" }]);
+  assert.equal(labels.length, 1);
+  assert.match(labels[0], /Revisão 1 · Criada/);
+  assert.equal(labels[0].includes("private"), false);
+  assert.deepEqual(negotiationEventLabels(null), []);
+});

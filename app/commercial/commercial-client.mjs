@@ -32,3 +32,26 @@ export function discountToBps(value) {
   const result = Math.round(Number(normalized) * 100);
   return result >= 0 && result <= 10000 ? result : null;
 }
+
+// Only public contract metadata belongs in the printable document.
+export function contractPrintReferences(contract) {
+  if (!contract?.id || !contract.document?.id || !Number.isSafeInteger(contract.document.revision)) return [];
+  const refs = ["Modelo " + contract.document.id + " · revisão " + contract.document.revision];
+  if (Number.isSafeInteger(contract.negotiationRevision)) refs.unshift("Revisão da negociação " + contract.negotiationRevision);
+  const context = contract.configuration?.context;
+  if (context?.campaignId) refs.push("Campanha " + context.campaignId);
+  if (context?.roomId) refs.push("Ambiente " + context.roomId);
+  if (context?.unitId) refs.push("Unidade " + context.unitId);
+  return refs;
+}
+
+export function negotiationEventLabels(events) {
+  const names = { created: "Criada", revised: "Revisada", issued: "Contrato emitido",
+    reopened: "Reaberta", sold: "Venda confirmada" };
+  if (!Array.isArray(events)) return [];
+  return events.filter(event => event && Object.prototype.hasOwnProperty.call(names, event.type)
+    && Number.isSafeInteger(event.revision) && event.revision > 0
+    && Number.isFinite(Date.parse(event.at)))
+    .map(event => "Revisão " + event.revision + " · " + names[event.type] + " · "
+      + new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(new Date(event.at)));
+}
