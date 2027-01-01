@@ -107,3 +107,9 @@ A visão é gerada sob demanda e não altera os 125 IDs, estado, CI, publicaçã
 ## Saúde operacional do Actions (consultiva)
 
 `python tools/m2d_ops/ops.py actions-health /tmp/actions-observation.json` lê uma observação fornecida (`M2DActionsObservation/1`: repository, observedAt UTC, coverage e runs com IDs REST, timestamps, status/conclusion, jobs e jobsComplete). O adaptador de coleta é externo à CLI; o job de readback existente captura em modo sombra, com `actions: read`, e inclui o diagnóstico no resumo/log, sem novo workflow, alterações ao registro, cancelamentos ou retries. A coleta é limitada aos primeiros 100 registros por estado ativo e aos 100 concluídos mais recentes, com até 30 consultas de jobs de candidatos. Cobertura incompleta ou consultas falhas são explicitadas; ausência de achados não comprova saúde. A janela de 30 minutos é desde a última atualização, não tempo efetivo de fila. `waiting` é distinguido de uma fila sem jobs; todos os jobs concluídos só é afirmado para uma lista completa observada no mesmo attempt/estado. Sucesso posterior é por workflow ID, não grupo de concorrência (a API não fornece o grupo resolvido). O diagnóstico não atribui causa raiz ou autoriza gate, mutação ou encerramento. Incidente de 2/7 de dezembro de 2026 motivou os testes sintéticos; não usar IDs históricos como configuração.
+
+### Revisão local de promoção
+
+`python tools/m2d_ops/promotion_review.py registro.json` confere observações fornecidas sobre base, candidato, evidências, efeitos, recuperação, concordância e orçamento. Use `--now` para reproduzir a avaliação. O resultado é consultivo e exige verificação dos SHAs e das permissões reais antes de integrar.
+
+A função `check_agreement` compara requisitos efetivos observados na base com checks do SHA candidato e distingue ausência, ambiguidade e proteção desconhecida. Uma lista vazia confirmada significa ausência de checks exigidos e não comprova cobertura semântica.

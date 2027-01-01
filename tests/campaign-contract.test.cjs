@@ -371,3 +371,17 @@ test("legacy address links remain readable in history but require explicit repai
   assert.deepEqual(repaired.value.history[1].catalog, legacy);
   assert.deepEqual(repaired.value.catalog, corrected);
 });
+
+test("public search matches development and address names without accents and stays disclosure scoped", () => {
+  const projection = require("../app/core/campaign-public.js");
+  const catalog = fixture();
+  catalog.developments[0].name = "Residencial São João";
+  catalog.developments[1].name = "Condomínio Privado";
+  catalog.campaigns[0].addresses[0].city = "São Paulo";
+  catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1, enabled: true, approved: true }];
+  const find = q => projection.projectPublicCampaigns(catalog, q).campaigns;
+  assert.deepEqual(find("sao joao").map(c => c.id), ["alpha"]);
+  assert.deepEqual(find("  SAO   PAULO ").map(c => c.id), ["alpha"]);
+  assert.deepEqual(find("condominio privado"), []);
+  assert.deepEqual(find("01001").map(c => c.id), ["alpha"]);
+});
