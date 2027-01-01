@@ -487,9 +487,10 @@
         "tests/campaign-revision-options.test.mjs",
         "app/core/campaign-disclosure-review.js",
         "tests/campaign-disclosure-review.test.mjs",
-        "tests/campaign-contract.test.cjs"
+        "tests/campaign-contract.test.cjs",
+        "tests/campaign-publication-readback.test.mjs"
       ],
-      "limitations": "A confirmação de divulgação é exigida pelo servidor para novo escopo e a interface invalida a confirmação ao alterar o rascunho. Homologação autenticada e publicação permanecem separadas."
+      "limitations": "A confirmação de divulgação é exigida pelo servidor para novo escopo e a interface invalida a confirmação ao alterar o rascunho. Homologação autenticada e publicação permanecem separadas. Recuperação de publicação incerta por leitura exata validada localmente."
     },
     {
       "id": "ADM-04",
@@ -573,9 +574,10 @@
         "tests/configuration-draft-recovery.test.mjs",
         "tests/admin-v5-save-browser.cjs",
         "app/admin/event-draft.mjs",
-        "tests/admin-event-draft.test.mjs"
+        "tests/admin-event-draft.test.mjs",
+        "tests/campaign-publication-readback.test.mjs"
       ],
-      "limitations": "Recuperação de rascunho e seleção de alvos livres de eventos verificadas localmente. Homologação autenticada hospedada permanece pendente."
+      "limitations": "Recuperação de rascunho e seleção de alvos livres de eventos verificadas localmente. Homologação autenticada hospedada permanece pendente. Recuperação de publicação incerta por leitura exata validada localmente."
     },
     {
       "id": "ACE-01",
@@ -891,9 +893,11 @@
         "tests/commercial-resources.test.cjs",
         "app/commercial/commercial-client.mjs",
         "tests/commercial-sale-summary.test.mjs",
-        "tests/commercial-sale-receipt.browser.test.mjs"
+        "tests/commercial-sale-receipt.browser.test.mjs",
+        "scripts/ci/v10-commercial-lifecycle-proof.mjs",
+        "tests/ci/v10-commercial-lifecycle-proof.test.mjs"
       ],
-      "limitations": "CAS e idempotência locais, com recibo da venda confirmada verificado no navegador local. Atomicidade no armazenamento hospedado permanece pendente."
+      "limitations": "CAS e idempotência locais, com recibo da venda confirmada verificado no navegador local. Atomicidade no armazenamento hospedado permanece pendente. Prova sintética preparada, ainda sem atestação hospedada."
     },
     {
       "id": "COM-09",
@@ -969,9 +973,11 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs",
         "tests/commercial-two-campaign-lifecycle.test.mjs",
-        "tests/commercial-campaign-eligibility.test.cjs"
+        "tests/commercial-campaign-eligibility.test.cjs",
+        "scripts/ci/v10-commercial-lifecycle-proof.mjs",
+        "tests/ci/v10-commercial-lifecycle-proof.test.mjs"
       ],
-      "limitations": "Ciclo local e resolução de vigência, vínculos explícitos e contrato histórico testados em duas campanhas; homologação hospedada permanece pendente."
+      "limitations": "Ciclo local e resolução de vigência, vínculos explícitos e contrato histórico testados em duas campanhas; homologação hospedada permanece pendente. Prova sintética preparada, ainda sem atestação hospedada."
     },
     {
       "id": "OPS-01",
@@ -1389,6 +1395,13 @@
       "development": "8abcc08d8c6cc84c11036322aa6495bc8e76f9f7",
       "workflowsPassed": 18,
       "hosted": "Preview 6b382a75283bbd96883061d3 criado apesar do pedido de skip. Sem validação autenticada."
+    },
+    {
+      "pr": 1726,
+      "source": "14a2c6663a20ca5b5d7b418b07f8a74169a09c02",
+      "development": "48cad2459db5096317a341fb07b7a54e36e98bca",
+      "workflowsPassed": 16,
+      "hosted": "Prévia criada apesar de skip; 1 workflow ignorado. Correção de compatibilidade validada em 162 testes comerciais."
     }
   ],
   "progress": {
