@@ -223,4 +223,4 @@
     globalAdjustments,
     itemEstimate
   });
-})(window);
+})(typeof window === "undefined" ? globalThis : window);

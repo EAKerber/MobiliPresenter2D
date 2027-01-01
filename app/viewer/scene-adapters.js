@@ -30,7 +30,8 @@
       internalLayoutAxis: product.internalLayoutAxis || (product.technicalLayout?.internalFront ? "width" : null),
       views,
       ...(Number.isSafeInteger(publicPrice) && publicPrice > 0
-        && publicPrice <= 100000000 ? { basePriceCents: publicPrice } : {})
+        && publicPrice <= 100000000 ? { basePriceCents: publicPrice,
+          ...(product.campaignPriceKind ? { campaignPriceKind: product.campaignPriceKind } : {}) } : {})
     };
   }
 
@@ -271,7 +272,7 @@
         nominalMm: { ...physical.dimensions.nominalMm, ...entry.nominalDimensionsMm },
         display: entry.dimensionLabel || physical.dimensions.display
       } : physical.dimensions;
-      return { ...physical, dimensions, title: entry.title, description: entry.description || "",
+      return { ...physical, dimensions, campaignPriceKind: entry.campaignPriceKind, title: entry.title, description: entry.description || "",
         benefits: entry.benefits || [], components: entry.components || [], requirements: entry.requirements || [] };
     }) : catalog.modules;
     // Physical catalog fields cannot authorize publication of a price.

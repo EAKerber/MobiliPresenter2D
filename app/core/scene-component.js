@@ -23,9 +23,7 @@
         if (!maskSource) throw missingMaskError(entity.maskAsset);
         const finishLayer = document.createElement("div"); finishLayer.className = "finish-layer";
         finishLayer.style.setProperty("--mask-image", `url("${maskSource}")`); finishLayer.dataset.maskAsset = entity.maskAsset; group.append(finishLayer);
-        const key = /^module-(\d{2})$/.exec(entity.id)?.[1];
-        if (key) ["shadow", "highlight"].forEach((kind) => {
-          const structureAsset = `assets/kitchen/masks/structure-${key}-${kind}.png`;
+        Object.entries(entity.structureMasks || {}).forEach(([kind, structureAsset]) => {
           const structureMask = inlineMasks[structureAsset];
           if (!structureMask) throw missingMaskError(structureAsset);
           const structureLayer = document.createElement("div"); structureLayer.className = `structure-layer structure-layer--${kind}`;
@@ -139,11 +137,8 @@
     for (const entity of entities) {
       if (!entity.maskAsset) continue;
       if (!inlineMasks[entity.maskAsset]) throw missingMaskError(entity.maskAsset);
-      const key = /^module-(\d{2})$/.exec(entity.id)?.[1];
-      if (!key) continue;
-      for (const kind of ["shadow", "highlight"]) {
-        const asset = `assets/kitchen/masks/structure-${key}-${kind}.png`;
-        if (!inlineMasks[asset]) throw missingMaskError(asset);
+      for (const [kind, asset] of Object.entries(entity.structureMasks || {})) {
+        if (!["shadow", "highlight"].includes(kind) || !inlineMasks[asset]) throw missingMaskError(asset);
       }
     }
   }

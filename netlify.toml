@@ -82,3 +82,45 @@
 # One exact development PR uses a deploy-scoped synthetic V5 fixture for DOM-010.
 [[context.deploy-preview.plugins]]
   package = "./netlify/plugins/dom010-preview-v5-fixture"
+
+[[redirects]]
+  from = "/api/campaign-catalog"
+  to = "/.netlify/functions/campaign-catalog"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/public-campaigns"
+  to = "/.netlify/functions/public-campaigns"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/commercial-assignments"
+  to = "/.netlify/functions/commercial-assignments"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/commercial-negotiations"
+  to = "/.netlify/functions/commercial-negotiations"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/commercial-resources"
+  to = "/.netlify/functions/commercial-resources"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/campaign-configurator"
+  to = "/.netlify/functions/campaign-configurator"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/commercial-access"
+  to = "/.netlify/functions/commercial-access"
+  status = 200
+  force = true

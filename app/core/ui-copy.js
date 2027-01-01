@@ -663,6 +663,13 @@
         heading: "Administração do catálogo",
         intro: "Configure etapas, conteúdo dos objetos, acabamentos e valores publicados.",
         tablistLabel: "Áreas de administração",
+        navigation: Object.freeze({
+          groupsLabel: "Grupos de administração",
+          management: "Gestão", commercial: "Comercial", technical: "Catálogo técnico", access: "Acessos",
+          favorite: "Adicionar seção aos favoritos", unfavorite: "Remover seção dos favoritos",
+          favorites: "Favoritos", collapse: "Recolher navegação", expand: "Expandir navegação",
+          unsaved: "Há alterações não publicadas.", leave: "Há alterações não publicadas. Sair desta página?"
+        }),
         tabs: Object.freeze({
           stages: "Etapas",
           objects: "Dados dos objetos",

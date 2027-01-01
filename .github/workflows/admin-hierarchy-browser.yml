@@ -3,6 +3,18 @@ on:
   push:
     branches: [main]
     paths:
+      - 'app/core/campaign-contract.js'
+      - 'app/core/campaign-publication.js'
+      - 'app/core/commercial-resources.js'
+      - 'app/core/commercial-assignments.js'
+      - 'app/core/public-campaign-context.css'
+      - 'app/core/public-campaign-context.js'
+      - 'app/core/campaign-scene-bindings.js'
+      - 'app/config/campaign-workspace.js'
+      - 'app/landing/campaign-browser.js'
+      - 'app/admin/admin-navigation.mjs'
+      - 'app/admin/campaign-admin.mjs'
+      - 'app/admin/commercial-resources-admin.mjs'
       - 'app/admin.html'
       - 'app/core/ui-theme.js'
       - 'app/ui-theme.css'
@@ -43,6 +55,18 @@ on:
       - '.github/workflows/admin-hierarchy-browser.yml'
   pull_request:
     paths:
+      - 'app/core/campaign-contract.js'
+      - 'app/core/campaign-publication.js'
+      - 'app/core/commercial-resources.js'
+      - 'app/core/commercial-assignments.js'
+      - 'app/core/public-campaign-context.css'
+      - 'app/core/public-campaign-context.js'
+      - 'app/core/campaign-scene-bindings.js'
+      - 'app/config/campaign-workspace.js'
+      - 'app/landing/campaign-browser.js'
+      - 'app/admin/admin-navigation.mjs'
+      - 'app/admin/campaign-admin.mjs'
+      - 'app/admin/commercial-resources-admin.mjs'
       - 'app/admin.html'
       - 'app/core/ui-theme.js'
       - 'app/ui-theme.css'

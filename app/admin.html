@@ -70,12 +70,27 @@
           <div><p class="eyebrow" data-admin-shell-copy="eyebrow"></p><h1 id="adminEditorHeading" tabindex="-1" data-admin-shell-copy="heading"></h1><p class="intro" data-admin-shell-copy="intro"></p></div>
           <div class="admin-heading__meta"><span id="revisionLabel"></span><span id="userLabel"></span></div>
         </div>
-        <nav class="admin-tabs" role="tablist" data-admin-shell-aria-label="tablistLabel">
+        <div class="admin-navigation" data-admin-navigation>
+          <div class="admin-navigation__groups" role="group" data-admin-shell-aria-label="navigation.groupsLabel">
+            <button type="button" data-admin-group="management" data-admin-shell-copy="navigation.management"></button>
+            <button type="button" data-admin-group="commercial" data-admin-shell-copy="navigation.commercial"></button>
+            <button type="button" data-admin-group="technical" data-admin-shell-copy="navigation.technical"></button>
+            <a href="/access/manage.html" data-admin-shell-copy="navigation.access"></a>
+          </div>
+          <div class="admin-navigation__tools">
+            <button type="button" class="text-button" data-admin-favorite-toggle aria-pressed="false"></button>
+            <button type="button" class="text-button" data-admin-nav-collapse aria-expanded="true" aria-controls="adminSectionNavigation" data-admin-shell-copy="navigation.collapse"></button>
+          </div>
+          <div class="admin-navigation__favorites" data-admin-favorites hidden></div>
+        </div>
+        <nav id="adminSectionNavigation" class="admin-tabs" role="tablist" data-admin-shell-aria-label="tablistLabel">
           <button class="admin-tab is-active" type="button" role="tab" aria-selected="true" data-admin-tab="stages" data-admin-shell-copy="tabs.stages"></button>
           <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="objects" data-admin-shell-copy="tabs.objects"></button>
           <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="finishes" data-admin-shell-copy="tabs.finishes"></button>
           <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="rules" data-admin-shell-copy="tabs.rules"></button>
           <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="pricing" data-admin-shell-copy="tabs.pricing"></button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="campaigns">Campanhas</button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-admin-tab="commercial-resources">Recursos comerciais</button>
         </nav>
         <section class="admin-tab-panel" role="tabpanel" data-admin-panel="stages"><div class="panel-toolbar"><p id="stagePanelNote" class="admin-note"></p><div class="stage-add-tools"><select id="stageKindInput"><option value="custom"></option><option value="finishes"></option><option value="services"></option></select><button id="addStageButton" class="button button--secondary" type="button"></button></div></div><div id="stagesList" class="stages-list"></div></section>
         <section class="admin-tab-panel" role="tabpanel" data-admin-panel="objects" hidden>
@@ -91,6 +106,9 @@
         </section>
         <section class="admin-tab-panel" role="tabpanel" data-admin-panel="rules" hidden><div class="panel-toolbar"><div><h2 id="dependenciesHeading"></h2><p id="dependenciesHint" class="admin-note"></p></div><button id="addDependencyButton" class="button button--secondary" type="button"></button></div><div id="dependenciesList" class="editor-grid"></div><div class="panel-toolbar library-section"><div><h2 id="eventsHeading"></h2><p id="eventsHint" class="admin-note"></p></div><button id="addEventButton" class="button button--secondary" type="button"></button></div><div id="eventsList" class="editor-grid"></div></section>
         <section class="admin-tab-panel" role="tabpanel" data-admin-panel="pricing" hidden><div id="pricingList" class="editor-grid"></div></section>
+        <section class="admin-tab-panel" role="tabpanel" data-admin-panel="campaigns" hidden><div data-campaign-editor></div></section>
+        <section class="admin-tab-panel" role="tabpanel" data-admin-panel="commercial-resources" hidden><div data-commercial-resources></div></section>
+        <p class="admin-draft-status" role="status" aria-live="polite" data-admin-draft-status hidden></p>
         <div class="editor-actions"><p id="saveMessage" class="message" role="status" aria-live="polite" aria-atomic="true"></p><div class="editor-actions__buttons"><button id="persistHandlesButton" class="button button--secondary" type="button" hidden data-admin-publication-copy="actions.persistHandles">Persistir Puxadores no v3</button><button id="saveButton" class="button button--primary" type="button" data-admin-publication-copy="actions.publishConfiguration">Publicar configuração</button></div></div>
       </section>
       <noscript><style>#loginForm, #passwordActionForm { display: none !important; }</style><p>Ative o JavaScript para acessar o painel administrativo.</p></noscript>
@@ -101,6 +119,7 @@
     <script src="data/scene-data.js?v=admin-data-v3"></script>
     <script src="core/item-capabilities.js?v=cp-sd-01a-v1"></script>
     <script src="core/pricing-contract.js?v=pricing-contract-v1"></script>
+    <script src="core/campaign-contract.js?v=campaign-contract-v1"></script>
     <script src="core/configuration.js?v=admin-config-v9&amp;validation=1"></script>
     <script src="core/flow-model.js?v=runtime-v9&amp;coverage=1"></script>
     <script src="core/layout-profiles.js?v=cp-sd-01c1-v1"></script>

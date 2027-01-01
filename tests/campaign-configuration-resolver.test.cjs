@@ -1,0 +1,81 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const resolver = require("../app/core/campaign-configuration-resolver.js");
+const commercial = require("../app/core/commercial-contract.js");
+const campaign = require("../app/core/campaign-contract.js");
+const configuration = require("../app/core/configuration.js");
+const administration = require("../app/core/administration-v5.js");
+const flow = require("../app/core/flow-model.js");
+const catalog = require("../app/data/catalog-data.js");
+const priceBook = require("../app/data/mock-price-book.js");
+const scene = require("../app/data/scene-data.js");
+const defaults = require("../app/data/configurator-settings.js");
+const hierarchy = require("../app/data/hierarchy-defaults.js");
+
+function fixture() {
+  const published = administration.upgrade(configuration.createDefaultAdministration(defaults, catalog, priceBook, scene),
+    configuration, flow, catalog, priceBook, scene, hierarchy);
+  const modules = catalog.modules.map(m => ({ id: m.entityId, revision: 1, priceKey: m.entityId }));
+  const campaignCatalog = { schemaVersion: campaign.SCHEMA,
+    campaigns: [{ id: "camp", revision: 1, name: "Teste", timeZone: "America/Sao_Paulo",
+      addresses: [{ id: "a", street: "Rua", number: "1", city: "São Paulo", region: "SP", postalCode: "01001000" }],
+      originalPeriod: { start: "2027-01-01", end: "2027-01-31" }, changes: [] }],
+    developments: [{ id: "d", campaignId: "camp" }], towers: [{ id: "t", developmentId: "d" }],
+    floorPlans: [{ id: "f", towerId: "t" }], rooms: [{ id: "r", floorPlanId: "f" }], units: [],
+    collections: [{ id: "kitchen", revision: 1, sceneId: "kitchen-scene", sceneVersion: 1, modules }],
+    priceBooks: [{ campaignId: "camp", collectionId: "kitchen", collectionRevision: 1, revision: 1,
+      pricing: structuredClone(published.pricing), moduleRules: Object.fromEntries(modules.map(m => [m.id, { moduleRevision: 1 }])) }],
+    bindings: [{ campaignId: "camp", roomId: "r", unitId: null, collectionId: "kitchen", collectionRevision: 1, priceBookRevision: 1 }] };
+  const state = { schemaVersion: "ViewerState2D 2.2",
+    visibilityByEntity: Object.fromEntries(scene.entities.map(e => [e.id, scene.defaultConfiguration.visible.includes(e.id)])),
+    globalSelections: { finishId: published.initialState.finishId, handleId: "none",
+      stonePackageId: "stone-existing", serviceIds: [] }, localSelections: { finishByEntityId: {} } };
+  return { published, campaignCatalog, state, selection: { campaignId: "camp", roomId: "r" }, at: "2027-01-15T12:00:00.000Z" };
+}
+
+test("server resolves published V5 and campaign prices, capturing source revision", () => {
+  const input = fixture();
+  const result = resolver.resolveConfiguration(input);
+  assert.equal(result.ok, true, JSON.stringify(result));
+  assert.equal(result.estimate.status, "estimate");
+  const snapshot = commercial.captureConfiguration(result.context, result.state, result.estimate);
+  assert.equal(snapshot.context.administrationRevision, input.published.revision);
+  assert.ok(snapshot.totalCents > 0);
+  input.state.totalCents = 1;
+  input.state.pricing = { fake: 1 };
+  const again = resolver.resolveConfiguration(input);
+  assert.equal(again.estimate.totalCents, snapshot.totalCents);
+});
+
+test("server rejects unknown scenes, unpublished modules, invalid options and invalid publication", () => {
+  let input = fixture();
+  input.campaignCatalog.collections[0].sceneVersion = 2;
+  assert.equal(resolver.resolveConfiguration(input).code, "scene_unavailable");
+  input = fixture();
+  input.state.globalSelections.finishId = "private";
+  assert.equal(resolver.resolveConfiguration(input).code, "selection_not_available");
+  input = fixture();
+  input.state.localSelections.finishByEntityId["module-01"] = input.state.globalSelections.finishId;
+  assert.equal(resolver.resolveConfiguration(input).code, "selection_not_available");
+  input = fixture();
+  input.state.visibilityByEntity["module-04"] = false;
+  input.state.visibilityByEntity["lighting-08"] = true;
+  assert.equal(resolver.resolveConfiguration(input).code, "selection_requirements_unmet");
+  input = fixture();
+  for (const entity of scene.entities.filter(item => item.controllable)) input.state.visibilityByEntity[entity.id] = false;
+  assert.equal(resolver.resolveConfiguration(input).code, "empty_configuration");
+  input = fixture();
+  input.state.visibilityByEntity["unknown"] = true;
+  assert.equal(resolver.resolveConfiguration(input).code, "invalid_visibility");
+  input = fixture();
+  input.state.visibilityByEntity["approved-stone-02"] = false;
+  assert.equal(resolver.resolveConfiguration(input).code, "invalid_visibility");
+  input = fixture();
+  input.published.schemaVersion = "old";
+  assert.equal(resolver.resolveConfiguration(input).code, "published_configuration_invalid");
+  input = fixture();
+  input.campaignCatalog.collections[0].modules.pop();
+  input.campaignCatalog.priceBooks[0].moduleRules = Object.fromEntries(
+    Object.entries(input.campaignCatalog.priceBooks[0].moduleRules).filter(([id]) => id !== "module-07"));
+  assert.equal(resolver.resolveConfiguration(input).code, "module_not_available");
+});

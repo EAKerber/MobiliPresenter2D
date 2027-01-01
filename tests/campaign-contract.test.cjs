@@ -1,0 +1,295 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const campaign = require("../app/core/campaign-contract.js");
+const pricing = require("../app/core/pricing-contract.js");
+
+function priceBook(campaignId, base, post) {
+  return {
+    campaignId, collectionId: "kitchen", collectionRevision: 1, revision: 1,
+    pricing: {
+      schemaVersion: pricing.SCHEMA,
+      roles: {
+        itemBase: { "cabinet-v1": { type: "amount", cents: base } },
+        handleChoiceTotal: {}, frontFinishAdjustment: {}, localAdjustment: {}, globalAdjustment: {}
+      },
+      allocation: { handleFrontTotal: 1 }
+    },
+    moduleRules: { cabinet: { moduleRevision: 2, postCampaign: { enabled: true, cents: post, startsOn: null } } }
+  };
+}
+
+function fixture() {
+  const address = { id: "address", street: "Rua A", number: "1", city: "São Paulo", region: "SP", postalCode: "01001000" };
+  const makeCampaign = id => ({
+    id, revision: 1, name: id, timeZone: "America/Sao_Paulo", addresses: [address],
+    originalPeriod: { start: "2027-01-01", end: "2027-01-31" }, changes: []
+  });
+  const binding = (campaignId, roomId, unitId = null) => ({
+    campaignId, roomId, unitId, collectionId: "kitchen", collectionRevision: 1, priceBookRevision: 1
+  });
+  return {
+    schemaVersion: campaign.SCHEMA,
+    campaigns: [makeCampaign("alpha"), makeCampaign("beta")],
+    developments: [{ id: "d1", campaignId: "alpha" }, { id: "d2", campaignId: "beta" }],
+    towers: [{ id: "t1", developmentId: "d1" }, { id: "t2", developmentId: "d2" }],
+    floorPlans: [{ id: "f1", towerId: "t1" }, { id: "f2", towerId: "t2" }],
+    rooms: [{ id: "r1", floorPlanId: "f1" }, { id: "r2", floorPlanId: "f2" }],
+    units: [{ id: "u1", floorPlanId: "f1" }, { id: "u2", floorPlanId: "f2" }],
+    collections: [{ id: "kitchen", revision: 1, sceneId: "kitchen-scene", sceneVersion: 1,
+      modules: [{ id: "cabinet", revision: 2, priceKey: "cabinet-v1" }] }],
+    priceBooks: [priceBook("alpha", 10000, 15000), priceBook("beta", 20000, 25000)],
+    bindings: [binding("alpha", "r1"), binding("beta", "r2")]
+  };
+}
+
+const at = "2027-01-15T12:00:00.000Z";
+const select = (catalog, campaignId = "alpha", roomId = "r1", unitId = null, time = at) =>
+  campaign.resolveCampaignContext(catalog, { campaignId, roomId, unitId }, time);
+const amount = result => result.pricing.roles.itemBase["cabinet-v1"]?.cents;
+
+test("same module resolves distinct campaign prices using typed V5 rules without mutation", () => {
+  const catalog = fixture(), original = structuredClone(catalog);
+  assert.deepEqual(campaign.validateCatalog(catalog), []);
+  const alpha = select(catalog), beta = select(catalog, "beta", "r2");
+  assert.equal(alpha.ok, true);
+  assert.equal(amount(alpha), 10000);
+  assert.equal(amount(beta), 20000);
+  assert.deepEqual(pricing.validate(alpha.pricing), []);
+  assert.deepEqual(catalog, original);
+  assert.equal(select(catalog, "alpha", "r2").code, "binding_unavailable");
+  assert.equal(select(catalog, "alpha", "r1", "u2").code, "invalid_context");
+});
+
+test("inclusive local dates, post price and unavailable before campaign", () => {
+  const catalog = fixture();
+  assert.equal(select(catalog, "alpha", "r1", null, "2027-01-01T02:59:59.999Z").campaignStatus, "upcoming");
+  assert.equal(amount(select(catalog, "alpha", "r1", null, "2027-01-01T02:59:59.999Z")), undefined);
+  assert.equal(amount(select(catalog, "alpha", "r1", null, "2027-02-01T02:59:59.999Z")), 10000);
+  const after = select(catalog, "alpha", "r1", null, "2027-02-01T03:00:00.000Z");
+  assert.equal(after.campaignStatus, "ended");
+  assert.equal(after.modules[0].priceKind, "post_campaign");
+  assert.equal(amount(after), 15000);
+  assert.equal(select(catalog, "alpha", "r1", null, "bad").code, "invalid_time");
+});
+
+test("period changes preserve original dates and move default post start", () => {
+  const catalog = fixture();
+  catalog.campaigns[0].changes = [
+    { kind: "extended", recordedAt: "2027-01-10T12:00:00.000Z", reason: "Extension",
+      period: { start: "2027-01-01", end: "2027-02-10" } },
+    { kind: "reduced", recordedAt: "2027-01-11T12:00:00.000Z", reason: "Reduction",
+      period: { start: "2027-01-01", end: "2027-02-05" } }
+  ];
+  assert.deepEqual(campaign.validateCatalog(catalog), []);
+  assert.equal(catalog.campaigns[0].originalPeriod.end, "2027-01-31");
+  assert.equal(amount(select(catalog, "alpha", "r1", null, "2027-02-04T12:00:00.000Z")), 10000);
+  assert.equal(amount(select(catalog, "alpha", "r1", null, "2027-02-06T12:00:00.000Z")), 15000);
+  catalog.campaigns[0].changes[0].kind = "reduced";
+  assert.ok(campaign.validateCatalog(catalog).includes("invalid:campaign"));
+});
+
+test("post toggle, override and explicit start fail closed on unavailable periods", () => {
+  const catalog = fixture(), rule = catalog.priceBooks[0].moduleRules.cabinet;
+  rule.postCampaign.enabled = false;
+  const after = select(catalog, "alpha", "r1", null, "2027-02-02T12:00:00.000Z");
+  assert.equal(amount(after), undefined);
+  assert.equal(after.modules[0].status, "unavailable");
+  rule.postCampaign = { enabled: true, cents: 12000, startsOn: "2027-01-20" };
+  assert.equal(amount(select(catalog, "alpha", "r1", null, "2027-01-20T12:00:00.000Z")), 12000);
+  rule.availability = { mode: "override", active: false, period: { start: "2027-01-01", end: "2027-03-01" } };
+  assert.equal(select(catalog).modules[0].reason, "module_inactive");
+  rule.availability.active = true;
+  assert.equal(amount(select(catalog, "alpha", "r1", null, "2027-02-02T12:00:00.000Z")), 12000);
+  assert.equal(amount(select(catalog, "alpha", "r1", null, "2027-03-02T12:00:00.000Z")), undefined);
+});
+
+test("unit override pins collection and price revisions; missing links never fall back", () => {
+  const catalog = fixture();
+  const collection = structuredClone(catalog.collections[0]);
+  collection.revision = 2;
+  catalog.collections.push(collection);
+  const book = priceBook("alpha", 30000, 35000);
+  book.collectionRevision = 2;
+  catalog.priceBooks.push(book);
+  catalog.bindings.push({ campaignId: "alpha", roomId: "r1", unitId: "u1",
+    collectionId: "kitchen", collectionRevision: 2, priceBookRevision: 1 });
+  assert.equal(amount(select(catalog, "alpha", "r1", "u1")), 30000);
+  assert.equal(amount(select(catalog)), 10000);
+  catalog.bindings.at(-1).priceBookRevision = 99;
+  assert.equal(select(catalog).code, "invalid_catalog");
+});
+
+test("reject duplicate bindings, bad dates, stale module revision and ambiguous references", () => {
+  for (const corrupt of [
+    c => c.bindings.push(structuredClone(c.bindings[0])),
+    c => { c.campaigns[0].originalPeriod.start = "2027-02-30"; },
+    c => { c.campaigns[0].timeZone = "Invalid/Zone"; },
+    c => { c.priceBooks[0].moduleRules.cabinet.moduleRevision = 1; },
+    c => { c.collections[0].modules.push(structuredClone(c.collections[0].modules[0])); },
+    c => { c.bindings[0].unitId = "u2"; },
+    c => { c.priceBooks[0].moduleRules.cabinet.postCampaign.cents = -1; }
+  ]) {
+    const catalog = fixture();
+    corrupt(catalog);
+    assert.equal(select(catalog).code, "invalid_catalog");
+  }
+});
+
+test("missing module price is unavailable rather than zero or another campaign's price", () => {
+  const catalog = fixture();
+  delete catalog.priceBooks[0].moduleRules.cabinet;
+  const result = select(catalog);
+  assert.equal(result.modules[0].reason, "price_unavailable");
+  assert.equal(amount(result), undefined);
+  assert.equal(amount(select(catalog, "beta", "r2")), 20000);
+});
+
+test("resolved campaign prices reach the actual V5 estimate engine with scoped item mapping", () => {
+  const fs = require("node:fs"), vm = require("node:vm"), path = require("node:path");
+  const browser = { CasaModulesPricingContract: pricing };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../app/core/pricing.js"), "utf8"), { window: browser });
+  const catalog = fixture();
+  for (const book of catalog.priceBooks) book.pricing.roles.globalAdjustment["stone-existing"] = { type: "amount", cents: 0 };
+  const scene = { id: "cozinha-01", manifestVersion: "cozinha-01@r6-stone-color", entities: [{ id: "cabinet" }] };
+  const items = { modules: [{ entityId: "cabinet", commercial: { finishEligible: false, handleEligible: false, handleFrontCount: 0 } }] };
+  const visible = { cabinet: { visible: true } };
+  const state = { globalSelections: {}, localSelections: {} };
+  const estimate = (context, itemCatalog = items) => campaign.calculateCampaignEstimate(
+    context, scene, state, itemCatalog, visible, browser.CasaModulesPricing
+  );
+  assert.equal(estimate(select(catalog)).totalCents, 10000);
+  assert.equal(estimate(select(catalog, "beta", "r2")).totalCents, 20000);
+  catalog.priceBooks[0].moduleRules.cabinet.postCampaign.enabled = false;
+  assert.equal(estimate(select(catalog, "alpha", "r1", null, "2027-02-03T12:00:00.000Z")).status, "unavailable");
+  const other = { modules: [...items.modules, { entityId: "other" }] };
+  const mismatch = campaign.calculateCampaignEstimate(select(catalog), { entities: [{ id: "other" }] },
+    state, other, { other: { visible: true } }, browser.CasaModulesPricing);
+  assert.equal(mismatch.code, "collection_scene_mismatch");
+  assert.equal(campaign.calculateCampaignEstimate(select(catalog), { ...scene, manifestVersion: "old" },
+    state, items, visible, browser.CasaModulesPricing).code, "collection_scene_mismatch");
+});
+
+test("module price keys cannot reuse the lighting charge", () => {
+  const catalog = fixture();
+  catalog.collections[0].modules[0].priceKey = "lighting-08";
+  assert.ok(campaign.validateCatalog(catalog).includes("invalid:collection"));
+  for (const reserved of ["constructor", "toString"]) {
+    const invalid = fixture();
+    invalid.collections[0].modules[0].id = reserved;
+    assert.ok(campaign.validateCatalog(invalid).includes("invalid:collection"));
+  }
+});
+
+test("publication uses conditional writes, immutable revisions and readback", async () => {
+  const publication = require("../app/core/campaign-publication.js");
+  let value = null, etag = null, counter = 0, writes = 0;
+  const store = {
+    async getWithMetadata(key) {
+      assert.equal(key, "published");
+      return value === null ? null : { data: JSON.stringify(value), etag };
+    },
+    async setJSON(key, candidate, condition) {
+      assert.equal(key, "published");
+      writes++;
+      const matches = condition.onlyIfNew === true ? value === null
+        : typeof condition.onlyIfMatch === "string" && condition.onlyIfMatch === etag;
+      if (!matches) return { modified: false };
+      value = structuredClone(candidate);
+      etag = "etag-" + (++counter);
+      return { modified: true, etag };
+    }
+  };
+  const catalog = fixture();
+  const first = await publication.publishCampaignCatalog({ store, expectedRevision: 0, catalog });
+  assert.equal(first.code, "published_verified");
+  assert.equal(first.value.revision, 1);
+  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 0, catalog })).code, "revision_conflict");
+  const changed = structuredClone(catalog);
+  changed.campaigns[0].changes.push({ kind: "extended", recordedAt: "2027-01-12T12:00:00.000Z",
+    reason: "Extension", period: { start: "2027-01-01", end: "2027-02-10" } });
+  changed.campaigns[0].revision++;
+  const second = await publication.publishCampaignCatalog({ store, expectedRevision: 1, catalog: changed });
+  assert.equal(second.value.revision, 2);
+  assert.deepEqual(second.value.history[0].catalog, catalog);
+  const tampered = structuredClone(changed);
+  tampered.priceBooks[0].pricing.roles.itemBase["cabinet-v1"].cents++;
+  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 2, catalog: tampered })).code, "history_conflict");
+  const erased = structuredClone(changed);
+  erased.campaigns[0].changes = [];
+  erased.campaigns[0].revision++;
+  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 2, catalog: erased })).code, "history_conflict");
+  assert.equal(writes, 2);
+  const concurrent = structuredClone(changed);
+  concurrent.campaigns[1].name = "Beta updated";
+  concurrent.campaigns[1].revision++;
+  const results = await Promise.all([1, 2].map(() => publication.publishCampaignCatalog({ store, expectedRevision: 2, catalog: concurrent })));
+  assert.equal(results.filter(result => result.ok).length, 1);
+  assert.equal(results.filter(result => result.code === "source_etag_conflict").length, 1);
+  assert.equal((await publication.readCampaignPublication(store)).value.revision, 3);
+});
+
+test("publication does not retry uncertain writes or accept invalid readback", async () => {
+  const publication = require("../app/core/campaign-publication.js");
+  let writes = 0;
+  const store = {
+    async getWithMetadata() { return null; },
+    async setJSON() { writes++; throw new Error("connection lost after write"); }
+  };
+  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 0, catalog: fixture() })).code,
+    "publication_outcome_unknown");
+  assert.equal(writes, 1);
+  const lost = { ...store, async setJSON() { return { modified: true, etag: "new" }; } };
+  assert.equal((await publication.publishCampaignCatalog({ store: lost, expectedRevision: 0, catalog: fixture() })).code,
+    "readback_invalid");
+  assert.equal(publication.validEnvelope({ schemaVersion: publication.SCHEMA, revision: 2, history: [], catalog: fixture() }), false);
+});
+
+test("public campaign projection requires explicit disclosure and never exposes financial data", () => {
+  const projection = require("../app/core/campaign-public.js");
+  const catalog = fixture();
+  assert.deepEqual(projection.projectPublicCampaigns(catalog).campaigns, []);
+  assert.equal(projection.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1" }, at).code, "context_not_disclosed");
+  catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1, enabled: true, approved: true }];
+  const listing = projection.projectPublicCampaigns(catalog, "01001");
+  assert.equal(listing.campaigns.length, 1);
+  assert.equal(listing.campaigns[0].id, "alpha");
+  const context = projection.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1", unitId: "u1" }, at);
+  assert.equal(context.ok, true);
+  assert.equal(context.unitId, "u1");
+  for (const value of [listing, context]) {
+    const json = JSON.stringify(value);
+    for (const privateKey of ["pricing", "cents", "cost", "margin", "priceBookRevision", "postCampaign"]) {
+      assert.equal(json.includes(privateKey), false);
+    }
+  }
+  catalog.disclosures[0].approved = false;
+  assert.deepEqual(projection.projectPublicCampaigns(catalog).campaigns, []);
+  catalog.disclosures.push({ ...catalog.disclosures[0] });
+  assert.ok(campaign.validateCatalog(catalog).includes("invalid:disclosure"));
+});
+
+test("unit override must be disclosed independently of its room", () => {
+  const projection = require("../app/core/campaign-public.js");
+  const catalog = fixture();
+  catalog.collections.push({ ...structuredClone(catalog.collections[0]), id: "other" });
+  catalog.priceBooks.push({ ...structuredClone(catalog.priceBooks[0]), collectionId: "other" });
+  catalog.bindings.push({ campaignId: "alpha", roomId: "r1", unitId: "u1",
+    collectionId: "other", collectionRevision: 1, priceBookRevision: 1 });
+  catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1, enabled: true, approved: true }];
+  assert.equal(projection.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1", unitId: "u1" }, at).code,
+    "context_not_disclosed");
+});
+
+test("price disclosure is opt-in per campaign and collection, with no rule leakage", () => {
+  const projection = require("../app/core/campaign-public.js"), catalog = fixture();
+  catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1,
+    enabled: true, approved: true, showPrices: true },
+  { campaignId: "beta", collectionId: "kitchen", collectionRevision: 1, enabled: true, approved: true }];
+  const alpha = projection.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1" }, at);
+  const beta = projection.publicCampaignContext(catalog, { campaignId: "beta", roomId: "r2" }, at);
+  assert.deepEqual(alpha.modules, [{ id: "cabinet", status: "available", priceCents: 10000, priceKind: "base" }]);
+  assert.deepEqual(beta.modules, [{ id: "cabinet", status: "available" }]);
+  assert.equal(JSON.stringify(alpha).includes("pricing"), false);
+  catalog.disclosures[0].approved = false;
+  assert.equal(projection.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1" }, at).ok, false);
+});

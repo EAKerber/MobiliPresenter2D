@@ -48,3 +48,29 @@ assert.match(cookieForSession(token), /; SameSite=Lax/);
 assert.match(clearSessionCookie(), /Max-Age=0/);
 
 console.log("temporary access roles, tokens and cookie contract: PASS");
+
+import { hasCapability } from "../../netlify/access/identity-policy.mjs";
+const seller = { id: "seller-1", app_metadata: { roles: ["seller"] } };
+const scope = { campaignId: "campaign-a", ownerSellerId: "seller-1" };
+const assignment = { identityId: "seller-1", campaignId: "campaign-a", active: true,
+  capabilities: ["commercial.negotiation.read"], expiresAt: "2030-01-01T00:00:00Z" };
+const read = (overrides = {}) => hasCapability({ user: seller, capability: "commercial.negotiation.read",
+  resource: scope, sellerAssignments: [assignment], now: Date.parse("2029-01-01T00:00:00Z"), ...overrides });
+assert.equal(read(), true);
+assert.equal(read({ sellerAssignments: [] }), false);
+assert.equal(read({ resource: { ...scope, ownerSellerId: "seller-2" } }), false);
+assert.equal(read({ resource: { ...scope, campaignId: "campaign-b" } }), false);
+assert.equal(read({ sellerAssignments: [{ ...assignment, active: false }] }), false);
+assert.equal(read({ sellerAssignments: [{ ...assignment, identityId: "seller-2" }] }), false);
+assert.equal(read({ now: Date.parse("2030-01-01T00:00:00Z") }), false);
+assert.equal(read({ sellerAssignments: [{ ...assignment, expiresAt: "invalid" }] }), false);
+assert.equal(read({ capability: "commercial.negotiation.write" }), false);
+assert.equal(read({ user: staff }), false);
+assert.equal(read({ user: buyer }), false);
+assert.equal(read({ user: null }), false);
+assert.equal(read({ user: admin, resource: null }), false);
+assert.equal(read({ user: admin }), true);
+assert.equal(hasCapability({ user: admin, capability: "unknown" }), false);
+assert.equal(hasCapability({ user: staff, capability: "commercial.financial.manage" }), false);
+assert.equal(hasCapability({ user: seller, capability: "internal.pages" }), false);
+console.log("scoped commercial authorization and deny-by-default: PASS");

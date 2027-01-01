@@ -1,0 +1,1149 @@
+{
+  "schema": "M2D execution register 1.0",
+  "source": {
+    "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+    "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_v1.0.md",
+    "blob": "fcbbd24572279ecf558cd86c25a385dec3005514"
+  },
+  "baseline": {
+    "productDevelopment": "9e046a7644a1dacdee844f402ef6d03167496b1d",
+    "productMain": "3f79d4ffa7a85231f865fdaf3c0dc3678d82af7f",
+    "designSystemMain": "5c8e494bbde4a313e32b4165d58082ced8138f8a"
+  },
+  "buildBudget": {
+    "observedAt": "2027-01-01T15:07:56.506Z",
+    "source": "https://app.netlify.com/teams/eakerber/builds/insights",
+    "displayedUsed": 0,
+    "displayedAllowance": 300,
+    "previousPeriodUsed": 444,
+    "billingPeriodVerified": true,
+    "measurementLatency": "painel atualizado de hora em hora",
+    "recentBuildsSeconds": [
+      15,
+      20,
+      19,
+      19,
+      15,
+      21,
+      16,
+      20,
+      18
+    ],
+    "action": "Estimar antes de cada lote; reservar 15 min para imprevistos. Sem builds opcionais. Reconsultar após o lote."
+  },
+  "scopeHistory": "v0.9 and amendments remain in Design System; prior reconciliation does not establish v1 implementation.",
+  "items": [
+    {
+      "id": "GOV-01",
+      "scope": "Congelar refs e registrar linha histórica 0.9, emendas, aplicabilidade, lacunas e fontes sem alterar seus critérios",
+      "dependencies": "Nenhuma",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/plan-v1.0-execution-register.json",
+        "docs/architecture/admin-v10-navigation.md",
+        "docs/architecture/scene-v10-capabilities.md"
+      ],
+      "limitations": "Refs observadas e histórico preservado; falta registrar integração e validação hospedada."
+    },
+    {
+      "id": "GOV-02",
+      "scope": "Inventariar requisitos da emenda comercial e dos protótipos, distinguindo pedido, sugestão e mock. Fechar mapa de rastreabilidade",
+      "dependencies": "GOV-01",
+      "owner": "product/design-system",
+      "state": "not_started",
+      "evidence": [],
+      "limitations": "Falta conferir os originais da Library e distinguir integralmente pedido, sugestão e mock."
+    },
+    {
+      "id": "GOV-03",
+      "scope": "Registrar escopo aprovado e procedimento de emenda com ID, motivo, impacto, testes e decisão",
+      "dependencies": "GOV-02",
+      "owner": "product/design-system",
+      "state": "not_started",
+      "evidence": [],
+      "limitations": "Procedimento de emenda e decisão de produto ainda precisam ser vinculados ao histórico."
+    },
+    {
+      "id": "GOV-04",
+      "scope": "Manter registro leve dos IDs 1.0 com evidências, estágio e bloqueios. Contar conclusões e parciais separadamente",
+      "dependencies": "GOV-03",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/plan-v1.0-execution-register.json",
+        "docs/architecture/admin-v10-navigation.md",
+        "docs/architecture/scene-v10-capabilities.md"
+      ],
+      "limitations": "Atualizar evidência e estados após cada integração e homologação."
+    },
+    {
+      "id": "GOV-05",
+      "scope": "Implementar por lotes pequenos, em development como buffer, com testes apropriados e descrição de limitações",
+      "dependencies": "Contínuo",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/plan-v1.0-execution-register.json",
+        "docs/architecture/admin-v10-navigation.md",
+        "docs/architecture/scene-v10-capabilities.md"
+      ],
+      "limitations": "Lote local validado; integração em development e revisão especial pendentes."
+    },
+    {
+      "id": "GOV-06",
+      "scope": "Desenvolver e revisar em paralelo quando arquivos, dados e contratos permitirem. Integrar com um responsável por alteração conflitante",
+      "dependencies": "Contínuo",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/plan-v1.0-execution-register.json",
+        "docs/architecture/admin-v10-navigation.md",
+        "docs/architecture/scene-v10-capabilities.md"
+      ],
+      "limitations": "Recortes independentes revisados localmente; revisar integração conjunta."
+    },
+    {
+      "id": "GOV-07",
+      "scope": "Melhorar o método durante cada lote, registrando custo, resultado e regressões. Adotar somente ajustes que preservem gates e reduzam trabalho redundante",
+      "dependencies": "Contínuo",
+      "owner": "product/design-system",
+      "state": "not_started",
+      "evidence": [],
+      "limitations": "Registrar custo real após execução hospedada."
+    },
+    {
+      "id": "GOV-08",
+      "scope": "Mapear componentes, CSS, controladores, textos, consumidores e acessibilidade nos SHAs de destino. Atualizar as 26 áreas e identificar mocks, fontes e limites de cada protótipo",
+      "dependencies": "GOV-02",
+      "owner": "product/design-system",
+      "state": "not_started",
+      "evidence": [],
+      "limitations": "Mapa dos cinco editores existe; inventário das 26 áreas e dos protótipos ainda incompleto."
+    },
+    {
+      "id": "GOV-09",
+      "scope": "Investigar necessidade de migração, diagnosticar formatos e compatibilidade, especificar adaptação necessária e registrar evidência. Uma interface de migração só entra quando houver necessidade demonstrada",
+      "dependencies": "GOV-02",
+      "owner": "product/design-system",
+      "state": "not_started",
+      "evidence": [],
+      "limitations": "Diagnóstico de compatibilidade de dados existentes ainda precisa de mapa e testes."
+    },
+    {
+      "id": "SCN-01",
+      "scope": "Identificar cena e versão, origem dos dados, assets e capacidades. A seleção usa IDs estáveis",
+      "dependencies": "Nenhuma",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/scene-context.js",
+        "app/data/laundry-study.js",
+        "tests/scene-context.test.mjs",
+        "app/viewer/scene-adapters.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "SCN-02",
+      "scope": "Validar schema, referências, geometria, vínculos e máscaras necessárias. Erros apontam a origem e impedem uso inseguro",
+      "dependencies": "SCN-01",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/scene-context.js",
+        "app/data/laundry-study.js",
+        "tests/scene-context.test.mjs",
+        "app/viewer/scene-adapters.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "SCN-03",
+      "scope": "Encapsular cena, máscaras, catálogo, defaults, políticas e preços compatíveis em um contexto. Troca invalida ou recompõe estado e cache incompatíveis",
+      "dependencies": "SCN-01",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/scene-context.js",
+        "app/data/laundry-study.js",
+        "tests/scene-context.test.mjs",
+        "app/viewer/scene-adapters.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "SCN-04",
+      "scope": "Renderizar a segunda cena localmente com as interações declaradas disponíveis. Documentar funções indisponíveis",
+      "dependencies": "SCN-02, SCN-03",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/scene-context.js",
+        "app/data/laundry-study.js",
+        "tests/scene-context.test.mjs",
+        "app/viewer/scene-adapters.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "SCN-05",
+      "scope": "Tratar valores e capacidades ausentes como indisponíveis, sem inventar preço, dados ou sucesso",
+      "dependencies": "SCN-02, SCN-03",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/scene-context.js",
+        "app/data/laundry-study.js",
+        "tests/scene-context.test.mjs",
+        "app/viewer/scene-adapters.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "SCN-06",
+      "scope": "Testar regressão da primeira cena e alternância de contexto, inclusive seleções, máscaras e referências",
+      "dependencies": "SCN-03, SCN-04",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/scene-context.js",
+        "app/data/laundry-study.js",
+        "tests/scene-context.test.mjs",
+        "app/viewer/scene-adapters.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "SCN-07",
+      "scope": "Disponibilizar a segunda cena ao público ou vendedor somente com acesso, projeção e gates do uso pretendido comprovados",
+      "dependencies": "SCN-05, SCN-06, ACE aplicável",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/scene-context.js",
+        "app/data/laundry-study.js",
+        "tests/scene-context.test.mjs",
+        "app/viewer/scene-adapters.test.mjs"
+      ],
+      "limitations": "Estudo local não está homologado para exposição pública ou comercial."
+    },
+    {
+      "id": "SCN-08",
+      "scope": "Manter matriz de capacidades por cena e plano de adaptação incremental, com responsável e teste para cada lacuna",
+      "dependencies": "SCN-01",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/scene-context.js",
+        "app/data/laundry-study.js",
+        "tests/scene-context.test.mjs",
+        "app/viewer/scene-adapters.test.mjs"
+      ],
+      "limitations": "Matriz inicial no documento de cena; ampliar responsáveis e lacunas por capacidade."
+    },
+    {
+      "id": "SCN-09",
+      "scope": "Remover ou parametrizar, por recorte, dependências fixas que bloqueiem outra cena, preservando a primeira. A regressão de cada recorte alimenta SCN-06",
+      "dependencies": "SCN-01 e recorte necessário de SCN-03",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/scene-context.js",
+        "app/data/laundry-study.js",
+        "tests/scene-context.test.mjs",
+        "app/viewer/scene-adapters.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "CAM-01",
+      "scope": "Modelar campanha com ID, nome, endereços de origem explícita e datas originais e efetivas",
+      "dependencies": "GOV-02",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-contract.js",
+        "app/core/campaign-publication.js",
+        "app/core/campaign-configuration-resolver.js",
+        "tests/campaign-contract.test.cjs",
+        "tests/campaign-configuration-resolver.test.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "CAM-02",
+      "scope": "Registrar mudança de vigência com motivo, data e classificação, preservando o histórico",
+      "dependencies": "CAM-01",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-contract.js",
+        "app/core/campaign-publication.js",
+        "app/core/campaign-configuration-resolver.js",
+        "tests/campaign-contract.test.cjs",
+        "tests/campaign-configuration-resolver.test.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "CAM-03",
+      "scope": "Modelar empreendimento, torre, planta, unidade e ambiente com referências válidas",
+      "dependencies": "CAM-01",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-contract.js",
+        "app/core/campaign-publication.js",
+        "app/core/campaign-configuration-resolver.js",
+        "tests/campaign-contract.test.cjs",
+        "tests/campaign-configuration-resolver.test.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "CAM-04",
+      "scope": "Vincular versão de coleção por ambiente de planta, representando exceção por unidade sem exigir editor inicial de apartamento",
+      "dependencies": "CAM-03",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-contract.js",
+        "app/core/campaign-publication.js",
+        "app/core/campaign-configuration-resolver.js",
+        "tests/campaign-contract.test.cjs",
+        "tests/campaign-configuration-resolver.test.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "CAM-05",
+      "scope": "Definir preço base e pós por campanha, versão de coleção e revisão de módulo, rejeitando vínculo ausente e ambíguo",
+      "dependencies": "CAM-04",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-contract.js",
+        "app/core/campaign-publication.js",
+        "app/core/campaign-configuration-resolver.js",
+        "tests/campaign-contract.test.cjs",
+        "tests/campaign-configuration-resolver.test.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "CAM-06",
+      "scope": "Homologar vigência, fuso, mudança de período, override e ativo/inativo. Cobrir datas-limite e duas campanhas",
+      "dependencies": "CAM-02, CAM-05",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-contract.js",
+        "app/core/campaign-publication.js",
+        "app/core/campaign-configuration-resolver.js",
+        "tests/campaign-contract.test.cjs",
+        "tests/campaign-configuration-resolver.test.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "CAM-07",
+      "scope": "Reutilizar leitor, validador e cálculo V5 reais por adaptador versionado, demonstrando equivalência aplicável",
+      "dependencies": "CAM-05",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-contract.js",
+        "app/core/campaign-publication.js",
+        "app/core/campaign-configuration-resolver.js",
+        "tests/campaign-contract.test.cjs",
+        "tests/campaign-configuration-resolver.test.cjs"
+      ],
+      "limitations": "Equivalência com V5 real precisa de revisão integrada no ambiente de destino."
+    },
+    {
+      "id": "CAM-08",
+      "scope": "Versionar e publicar campanha com referências, cobertura, revisão e conflito concorrente validados",
+      "dependencies": "CAM-04 a CAM-07",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-contract.js",
+        "app/core/campaign-publication.js",
+        "app/core/campaign-configuration-resolver.js",
+        "tests/campaign-contract.test.cjs",
+        "tests/campaign-configuration-resolver.test.cjs"
+      ],
+      "limitations": "Publicação e conflito local testados; faltam leitura e persistência hospedadas."
+    },
+    {
+      "id": "CAM-09",
+      "scope": "Definir endereçamento de múltiplos empreendimentos e inscrição automática de unidades antes da funcionalidade depender dessas escolhas",
+      "dependencies": "CAM-03",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-contract.js",
+        "app/core/campaign-publication.js",
+        "app/core/campaign-configuration-resolver.js",
+        "tests/campaign-contract.test.cjs",
+        "tests/campaign-configuration-resolver.test.cjs"
+      ],
+      "limitations": "Escolha de endereçamento de múltiplos empreendimentos e inscrição automática exige decisão."
+    },
+    {
+      "id": "CAM-10",
+      "scope": "Versionar ajustes de acabamento, puxador, adicionais locais e globais e testar cálculo completo, incluindo indisponibilidade",
+      "dependencies": "CAM-07",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-contract.js",
+        "app/core/campaign-publication.js",
+        "app/core/campaign-configuration-resolver.js",
+        "tests/campaign-contract.test.cjs",
+        "tests/campaign-configuration-resolver.test.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "ADM-01",
+      "scope": "Mapear todos os comandos atuais e seus novos destinos, com rastreabilidade dos cinco editores",
+      "dependencies": "GOV-08",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/admin/admin-navigation.mjs",
+        "app/admin/campaign-admin.mjs",
+        "app/admin/commercial-assignments-admin.mjs",
+        "app/admin/commercial-resources-admin.mjs",
+        "tests/admin-navigation-browser.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "ADM-02",
+      "scope": "Organizar Admin por tarefas de gestão, comercial, catálogo técnico e acesso, preservando as funções existentes",
+      "dependencies": "ADM-01",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/admin/admin-navigation.mjs",
+        "app/admin/campaign-admin.mjs",
+        "app/admin/commercial-assignments-admin.mjs",
+        "app/admin/commercial-resources-admin.mjs",
+        "tests/admin-navigation-browser.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "ADM-03",
+      "scope": "Criar consulta e edição de campanha, hierarquia, vínculos, preços, publicação e histórico em fatias. Cada fatia depende apenas dos contratos CAM que consome. A conclusão integral inclui CAM-01 a CAM-08",
+      "dependencies": "CAM pertinente a cada fatia",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/admin/admin-navigation.mjs",
+        "app/admin/campaign-admin.mjs",
+        "app/admin/commercial-assignments-admin.mjs",
+        "app/admin/commercial-resources-admin.mjs",
+        "tests/admin-navigation-browser.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "ADM-04",
+      "scope": "Disponibilizar administração de pessoas, vendedores, clientes e seus vínculos de campanha conforme escopo autorizado",
+      "dependencies": "ACE-02",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/admin/admin-navigation.mjs",
+        "app/admin/campaign-admin.mjs",
+        "app/admin/commercial-assignments-admin.mjs",
+        "app/admin/commercial-resources-admin.mjs",
+        "tests/admin-navigation-browser.cjs"
+      ],
+      "limitations": "Vínculos locais implementados; falta homologação autenticada de papéis e escopos."
+    },
+    {
+      "id": "ADM-05",
+      "scope": "Reutilizar tema, textos, estilos e componentes com validação de cascata, foco e variantes. Novas folhas ficam escopadas",
+      "dependencies": "GOV-08",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/admin/admin-navigation.mjs",
+        "app/admin/campaign-admin.mjs",
+        "app/admin/commercial-assignments-admin.mjs",
+        "app/admin/commercial-resources-admin.mjs",
+        "tests/admin-navigation-browser.cjs"
+      ],
+      "limitations": "Validar cascata, temas e foco no ambiente de destino."
+    },
+    {
+      "id": "ADM-06",
+      "scope": "Implementar abas, opções responsivas, favoritos por gesto e alternativa de teclado, sem estrela por opção",
+      "dependencies": "ADM-02",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/admin/admin-navigation.mjs",
+        "app/admin/campaign-admin.mjs",
+        "app/admin/commercial-assignments-admin.mjs",
+        "app/admin/commercial-resources-admin.mjs",
+        "tests/admin-navigation-browser.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "ADM-07",
+      "scope": "Testar menu fixo, rolagem interna e externa, recolhimento, foco, teclado, temas e móvel",
+      "dependencies": "ADM-06",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/admin/admin-navigation.mjs",
+        "app/admin/campaign-admin.mjs",
+        "app/admin/commercial-assignments-admin.mjs",
+        "app/admin/commercial-resources-admin.mjs",
+        "tests/admin-navigation-browser.cjs"
+      ],
+      "limitations": "Testes locais de navegador não substituem revisão visual hospedada."
+    },
+    {
+      "id": "ADM-08",
+      "scope": "Mostrar estados de carregamento, vazio, erro, conflito, alteração não salva e falta de acesso",
+      "dependencies": "ADM-02",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/admin/admin-navigation.mjs",
+        "app/admin/campaign-admin.mjs",
+        "app/admin/commercial-assignments-admin.mjs",
+        "app/admin/commercial-resources-admin.mjs",
+        "tests/admin-navigation-browser.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "ACE-01",
+      "scope": "Centralizar capacidade, escopo e projeção no servidor. Documentar sitemap, jornadas por perfil e matriz de ações, com navegação refletindo a autorização",
+      "dependencies": "GOV-02",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "netlify/access/identity-policy.mjs",
+        "app/core/commercial-assignments.js",
+        "app/tools/test-access-policy.mjs",
+        "tests/commercial-service.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "ACE-02",
+      "scope": "Definir papéis iniciais de administração e vendedor, evitando assumir que staff já equivale a vendedor",
+      "dependencies": "ACE-01",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "netlify/access/identity-policy.mjs",
+        "app/core/commercial-assignments.js",
+        "app/tools/test-access-policy.mjs",
+        "tests/commercial-service.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "ACE-03",
+      "scope": "Garantir que vendedor leia e altere somente negociações autorizadas e não receba custo ou margem em qualquer resposta",
+      "dependencies": "ACE-01, ACE-02",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "netlify/access/identity-policy.mjs",
+        "app/core/commercial-assignments.js",
+        "app/tools/test-access-policy.mjs",
+        "tests/commercial-service.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "ACE-04",
+      "scope": "Preservar páginas públicas e restringir acesso temporário ao Configurador conforme o escopo de conjunto efetivamente concedido",
+      "dependencies": "ACE-01",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "netlify/access/identity-policy.mjs",
+        "app/core/commercial-assignments.js",
+        "app/tools/test-access-policy.mjs",
+        "tests/commercial-service.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "ACE-05",
+      "scope": "Mapear gestão futura de grupos e permissões por e-mail, página, seção e ação. Implementar inicialmente se couber no mecanismo atual sem atrasar o essencial",
+      "dependencies": "ACE-01",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "netlify/access/identity-policy.mjs",
+        "app/core/commercial-assignments.js",
+        "app/tools/test-access-policy.mjs",
+        "tests/commercial-service.test.mjs"
+      ],
+      "limitations": "Mapeamento de permissões futuras; não há gestão genérica de grupos homologada."
+    },
+    {
+      "id": "PUB-01",
+      "scope": "Adicionar seleção pública explícita de campanha e busca contextual por nome, endereço e CEP, exibindo campanha e endereço",
+      "dependencies": "CAM-01, ADM-05",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-public.js",
+        "app/core/public-campaign-context.js",
+        "app/landing/campaign-browser.js",
+        "app/viewer/public-data.js",
+        "tests/public-campaign-context.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "PUB-02",
+      "scope": "Exigir regra explícita de divulgação e controle de preço por campanha e coleção, sem vazar custo em HTML, DTO, logs ou cache",
+      "dependencies": "CAM-08, ACE-01",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-public.js",
+        "app/core/public-campaign-context.js",
+        "app/landing/campaign-browser.js",
+        "app/viewer/public-data.js",
+        "tests/public-campaign-context.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "PUB-03",
+      "scope": "Encaminhar cada móvel ao contexto correto, selecionando conjunto quando houver mais de um, preservando rota existente quando aplicável",
+      "dependencies": "CAM-04, PUB-01",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-public.js",
+        "app/core/public-campaign-context.js",
+        "app/landing/campaign-browser.js",
+        "app/viewer/public-data.js",
+        "tests/public-campaign-context.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "PUB-04",
+      "scope": "Viewer recebe contexto versionado e disponibilidade, preserva cena e vistas existentes e trata indisponibilidade",
+      "dependencies": "SCN-03, PUB-02",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-public.js",
+        "app/core/public-campaign-context.js",
+        "app/landing/campaign-browser.js",
+        "app/viewer/public-data.js",
+        "tests/public-campaign-context.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "PUB-05",
+      "scope": "Configurador alterna campanha, torre, unidade e conjunto permitidos, alerta antes de perder alterações e trata seleções compatíveis",
+      "dependencies": "SCN-03, ACE-04",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-public.js",
+        "app/core/public-campaign-context.js",
+        "app/landing/campaign-browser.js",
+        "app/viewer/public-data.js",
+        "tests/public-campaign-context.test.mjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "PUB-06",
+      "scope": "Validar acesso público, sem campanha publicada, múltiplas campanhas, preço oculto, troca de contexto e falha de serviço",
+      "dependencies": "PUB-01 a PUB-05",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/campaign-public.js",
+        "app/core/public-campaign-context.js",
+        "app/landing/campaign-browser.js",
+        "app/viewer/public-data.js",
+        "tests/public-campaign-context.test.mjs"
+      ],
+      "limitations": "Testes locais cobrem projeção e falha; acesso hospedado ainda pendente."
+    },
+    {
+      "id": "COM-01",
+      "scope": "Capturar configuração validada, fatos, versão, contexto e estimativa completos. Exibir resumo e permitir retorno autorizado",
+      "dependencies": "CAM-07, ACE-01",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/commercial-contract.js",
+        "netlify/access/commercial-service.mjs",
+        "app/core/commercial-resources.js",
+        "app/commercial/commercial.mjs",
+        "tests/commercial-service.test.mjs",
+        "tests/commercial-resources.test.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "COM-02",
+      "scope": "Criar negociação com responsável, cliente, campanha, estado e revisão. Cobrir conflito de edição",
+      "dependencies": "COM-01, ACE-03",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/commercial-contract.js",
+        "netlify/access/commercial-service.mjs",
+        "app/core/commercial-resources.js",
+        "app/commercial/commercial.mjs",
+        "tests/commercial-service.test.mjs",
+        "tests/commercial-resources.test.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "COM-03",
+      "scope": "Modelar desconto autorizado e recalcular no servidor com preço resolvido. Ausência de dado obrigatório bloqueia emissão",
+      "dependencies": "COM-02, CAM-10",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/commercial-contract.js",
+        "netlify/access/commercial-service.mjs",
+        "app/core/commercial-resources.js",
+        "app/commercial/commercial.mjs",
+        "tests/commercial-service.test.mjs",
+        "tests/commercial-resources.test.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "COM-04",
+      "scope": "Versionar custo, comissão, bônus e sua incidência, mantendo campos privados em projeções administrativas. O escopo por campanha da comissão e bônus demonstrado na v4 depende de homologação",
+      "dependencies": "COM-02, ACE-03",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/commercial-contract.js",
+        "netlify/access/commercial-service.mjs",
+        "app/core/commercial-resources.js",
+        "app/commercial/commercial.mjs",
+        "tests/commercial-service.test.mjs",
+        "tests/commercial-resources.test.cjs"
+      ],
+      "limitations": "Escopo de comissão e bônus por campanha exige homologação de produto."
+    },
+    {
+      "id": "COM-05",
+      "scope": "Modelar serviços, preço, custo e revisão por contrato de domínio aprovado",
+      "dependencies": "COM-04",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/commercial-contract.js",
+        "netlify/access/commercial-service.mjs",
+        "app/core/commercial-resources.js",
+        "app/commercial/commercial.mjs",
+        "tests/commercial-service.test.mjs",
+        "tests/commercial-resources.test.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "COM-06",
+      "scope": "Editar, versionar e publicar modelos, seções e cláusulas condicionais por presença ou ausência de módulo e serviço, com IDs, ordem, prévia e autorização",
+      "dependencies": "COM-01, COM-05",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/commercial-contract.js",
+        "netlify/access/commercial-service.mjs",
+        "app/core/commercial-resources.js",
+        "app/commercial/commercial.mjs",
+        "tests/commercial-service.test.mjs",
+        "tests/commercial-resources.test.cjs"
+      ],
+      "limitations": "Edição e regras locais precisam de homologação de modelos publicados."
+    },
+    {
+      "id": "COM-07",
+      "scope": "Emitir snapshot imutável de configuração, cliente, cálculo, template e texto. Testar alteração posterior sem reescrita",
+      "dependencies": "COM-03, COM-06",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/commercial-contract.js",
+        "netlify/access/commercial-service.mjs",
+        "app/core/commercial-resources.js",
+        "app/commercial/commercial.mjs",
+        "tests/commercial-service.test.mjs",
+        "tests/commercial-resources.test.cjs"
+      ],
+      "limitations": "Recorte local implementado ou testado; faltam revisão integrada e evidência no destino."
+    },
+    {
+      "id": "COM-08",
+      "scope": "Confirmar venda com referência à revisão válida e proteção transacional contra duplicação",
+      "dependencies": "COM-07",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/commercial-contract.js",
+        "netlify/access/commercial-service.mjs",
+        "app/core/commercial-resources.js",
+        "app/commercial/commercial.mjs",
+        "tests/commercial-service.test.mjs",
+        "tests/commercial-resources.test.cjs"
+      ],
+      "limitations": "CAS e idempotência locais; validar atomicidade no armazenamento hospedado."
+    },
+    {
+      "id": "COM-09",
+      "scope": "Registrar eventos comerciais e administrativos essenciais com autor, entidade, hora, revisão e projeção autorizada",
+      "dependencies": "COM-02",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/commercial-contract.js",
+        "netlify/access/commercial-service.mjs",
+        "app/core/commercial-resources.js",
+        "app/commercial/commercial.mjs",
+        "tests/commercial-service.test.mjs",
+        "tests/commercial-resources.test.cjs"
+      ],
+      "limitations": "Eventos locais precisam de revisão de projeção e retenção hospedadas."
+    },
+    {
+      "id": "COM-10",
+      "scope": "Entregar listagem e filtros de clientes, negociações, vendas e contratos entre campanhas autorizadas",
+      "dependencies": "COM-02, ACE-03",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/commercial-contract.js",
+        "netlify/access/commercial-service.mjs",
+        "app/core/commercial-resources.js",
+        "app/commercial/commercial.mjs",
+        "tests/commercial-service.test.mjs",
+        "tests/commercial-resources.test.cjs"
+      ],
+      "limitations": "Listagem de negociações inclui vendas e contratos; falta consulta independente de clientes."
+    },
+    {
+      "id": "COM-11",
+      "scope": "Compor documento legível e imprimível com folha escopada. Assinatura real e cláusulas jurídicas dependem de contrato próprio",
+      "dependencies": "COM-07",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/commercial-contract.js",
+        "netlify/access/commercial-service.mjs",
+        "app/core/commercial-resources.js",
+        "app/commercial/commercial.mjs",
+        "tests/commercial-service.test.mjs",
+        "tests/commercial-resources.test.cjs"
+      ],
+      "limitations": "Impressão local; assinatura e cláusulas jurídicas exigem contrato próprio."
+    },
+    {
+      "id": "COM-12",
+      "scope": "Demonstrar duas campanhas, um mesmo módulo, mudança de vigência, ausência de vínculo, nova proposta e contrato histórico",
+      "dependencies": "CAM-06, COM-07",
+      "owner": "product",
+      "state": "partial",
+      "evidence": [
+        "app/core/commercial-contract.js",
+        "netlify/access/commercial-service.mjs",
+        "app/core/commercial-resources.js",
+        "app/commercial/commercial.mjs",
+        "tests/commercial-service.test.mjs",
+        "tests/commercial-resources.test.cjs"
+      ],
+      "limitations": "Falta homologação integrada de todos os cenários em duas campanhas."
+    },
+    {
+      "id": "OPS-01",
+      "scope": "Identificar o ciclo de faturamento, o consumo de build minutes da equipe e os dados dos builds antes de cada lote hospedado. Controlar o limite operacional de 300 minutos por mês",
+      "dependencies": "Nenhuma",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/v10-local-delivery.md"
+      ],
+      "limitations": "Saldo observado no painel; reconsultar antes de cada lote."
+    },
+    {
+      "id": "OPS-02",
+      "scope": "Antes de acionar builds hospedados, registrar minutos já usados pela equipe, tempo estimado do lote e margem. Após os builds, registrar duração e total atualizado",
+      "dependencies": "OPS-01",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/v10-local-delivery.md"
+      ],
+      "limitations": "Estimativa registrada no registro; coletar duração e saldo após lote."
+    },
+    {
+      "id": "OPS-03",
+      "scope": "Reunir mudanças em lotes, testar localmente e gerar preview somente quando necessário para gate ou comportamento hospedado",
+      "dependencies": "GOV-05",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/v10-local-delivery.md"
+      ],
+      "limitations": "Build local e testes agrupados; registrar efeitos reais após lote."
+    },
+    {
+      "id": "OPS-04",
+      "scope": "Definir e testar fluxo real de development, CI e deploy automático para evitar preview ou produção involuntários. Não alterar configurações sem avaliar o fluxo ativo",
+      "dependencies": "OPS-03",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/v10-local-delivery.md"
+      ],
+      "limitations": "Fluxo documentado; confirmar acionamentos reais no primeiro lote."
+    },
+    {
+      "id": "OPS-05",
+      "scope": "Evitar novos builds quando o consumo de minutos estiver indisponível ou a projeção exceder 300 minutos no período. Continuar desenvolvimento e testes locais e verificar alternativas proporcionais",
+      "dependencies": "OPS-01, OPS-02",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/v10-local-delivery.md"
+      ],
+      "limitations": "Regra operacional documentada; medição indisponível impede novos builds opcionais."
+    },
+    {
+      "id": "OPS-06",
+      "scope": "Acompanhar builds de todos os projetos da equipe, builds automáticos e concorrentes, incluindo builds fracassados quando contados pelo medidor aplicável. Registrar a latência de medição e a margem disponível",
+      "dependencies": "OPS-01",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/v10-local-delivery.md"
+      ],
+      "limitations": "Painel agrega a equipe e atualiza por hora; reconsultar após lote."
+    },
+    {
+      "id": "OPS-07",
+      "scope": "Registro de promoção e recuperação",
+      "dependencies": "Manter lote, SHA anterior e candidato, evidências, efeito esperado, responsável e reversão por novo commit/PR. Reverter produção somente pelo fluxo autorizado e verificado",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/v10-local-delivery.md"
+      ],
+      "limitations": "Registrar revisão e recuperação antes de promoção à main."
+    },
+    {
+      "id": "OPS-08",
+      "scope": "Controle de concorrência e orçamento",
+      "dependencies": "Registrar consumo conhecido e builds em andamento antes de hospedagem. Reservar margem para builds concorrentes, falhas e atraso de medição. Se o total não for verificável, suspender novos builds opcionais",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/v10-local-delivery.md"
+      ],
+      "limitations": "Registrar builds concorrentes e reserva antes de cada lote."
+    },
+    {
+      "id": "GAT-01",
+      "scope": "Inventariar gates, scripts, eventos, filtros, jobs, comandos, resultados e efeitos externos nos SHAs de destino dos dois repositórios",
+      "dependencies": "GOV-01",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "tools/ci/build-workflow-inventory.mjs",
+        "tools/ci/select-test-bundles.mjs",
+        "tests/ci/test-impact-selector.test.mjs"
+      ],
+      "limitations": "Inventário estático dos SHAs base gerado; inspeção de efeitos externos e Design System ainda necessária."
+    },
+    {
+      "id": "GAT-02",
+      "scope": "Mapear cada gate aos contratos, consumidores, risco, fixtures e testes positivos/negativos. Identificar lacunas",
+      "dependencies": "GAT-01",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "tools/ci/build-workflow-inventory.mjs",
+        "tools/ci/select-test-bundles.mjs",
+        "tests/ci/test-impact-selector.test.mjs"
+      ],
+      "limitations": "Mapear asserções e fixtures dos gates de maior custo."
+    },
+    {
+      "id": "GAT-03",
+      "scope": "Identificar sobreposições por asserção e contexto, separando coincidência de comando de duplicação comprovada",
+      "dependencies": "GAT-02",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "tools/ci/build-workflow-inventory.mjs",
+        "tools/ci/select-test-bundles.mjs",
+        "tests/ci/test-impact-selector.test.mjs"
+      ],
+      "limitations": "Coincidência de comandos não comprova duplicação; falta análise semântica."
+    },
+    {
+      "id": "GAT-04",
+      "scope": "Manter matriz de incidência por mudança e fallback conservador, com seletor advisory até qualquer evolução validada",
+      "dependencies": "GAT-02, GOV-07",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "tools/ci/build-workflow-inventory.mjs",
+        "tools/ci/select-test-bundles.mjs",
+        "tests/ci/test-impact-selector.test.mjs"
+      ],
+      "limitations": "Seletor existente passou testes locais; validar incidência dos novos caminhos."
+    },
+    {
+      "id": "GAT-05",
+      "scope": "Registrar política de evidência, equivalência e reexecução por alteração relevante, respeitando checks obrigatórios",
+      "dependencies": "GAT-01",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "tools/ci/build-workflow-inventory.mjs",
+        "tools/ci/select-test-bundles.mjs",
+        "tests/ci/test-impact-selector.test.mjs"
+      ],
+      "limitations": "Política de evidência e equivalência ainda requer revisão por gate."
+    },
+    {
+      "id": "GAT-06",
+      "scope": "Revisar acionadores de preview, produção, limpeza e seus efeitos, integrando orçamento de build minutes",
+      "dependencies": "GAT-01, OPS-01",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "tools/ci/build-workflow-inventory.mjs",
+        "tools/ci/select-test-bundles.mjs",
+        "tests/ci/test-impact-selector.test.mjs"
+      ],
+      "limitations": "Inventário indica eventos; conferir deploy e efeitos por fluxo."
+    },
+    {
+      "id": "GAT-07",
+      "scope": "Validar alterações do próprio CI e de sua seleção com caminhos positivos, negativos e não classificados",
+      "dependencies": "GAT-04",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "tools/ci/build-workflow-inventory.mjs",
+        "tools/ci/select-test-bundles.mjs",
+        "tests/ci/test-impact-selector.test.mjs"
+      ],
+      "limitations": "Seletor existente passou 76 testes locais; novo workflow ainda precisa de CI."
+    },
+    {
+      "id": "GAT-08",
+      "scope": "Medir custo e cobertura antes/depois de otimizações e manter alternativa conservadora para regressões",
+      "dependencies": "GAT-03, GAT-04",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "tools/ci/build-workflow-inventory.mjs",
+        "tools/ci/select-test-bundles.mjs",
+        "tests/ci/test-impact-selector.test.mjs"
+      ],
+      "limitations": "Medição comparativa de custo e cobertura pendente."
+    },
+    {
+      "id": "GAT-09",
+      "scope": "Registrar revisão especial de development e revisão de promoção main com decisões, efeitos e evidências proporcionais",
+      "dependencies": "GOV-05",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "tools/ci/build-workflow-inventory.mjs",
+        "tools/ci/select-test-bundles.mjs",
+        "tests/ci/test-impact-selector.test.mjs"
+      ],
+      "limitations": "Revisões especiais de development e main ainda pendentes."
+    },
+    {
+      "id": "GAT-10",
+      "scope": "Inventário de proteção efetiva por ref",
+      "dependencies": "Separar regras clássicas, rulesets, cobertura por padrão, exceções e acesso negado. Registrar fonte e data; não confundir tags com branches",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "tools/ci/build-workflow-inventory.mjs",
+        "tools/ci/select-test-bundles.mjs",
+        "tests/ci/test-impact-selector.test.mjs"
+      ],
+      "limitations": "Proteções efetivas e rulesets precisam de consulta ao GitHub."
+    },
+    {
+      "id": "GAT-11",
+      "scope": "Matriz de checks exigidos e disponíveis",
+      "dependencies": "Comparar nomes e emissores dos checks configurados com jobs e resultados reais por SHA, inclusive caminhos filtrados e mudanças de nome",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "tools/ci/build-workflow-inventory.mjs",
+        "tools/ci/select-test-bundles.mjs",
+        "tests/ci/test-impact-selector.test.mjs"
+      ],
+      "limitations": "Checks exigidos e disponíveis dependem de configuração efetiva do GitHub."
+    },
+    {
+      "id": "GAT-12",
+      "scope": "Revisão de efeitos de integração",
+      "dependencies": "Antes de integrar, conferir árvore candidata, base atual, workflows de push e fechamento, condições de limpeza, deploys e possibilidades de rollback",
+      "owner": "product/design-system",
+      "state": "partial",
+      "evidence": [
+        "tools/ci/build-workflow-inventory.mjs",
+        "tools/ci/select-test-bundles.mjs",
+        "tests/ci/test-impact-selector.test.mjs"
+      ],
+      "limitations": "Revisar efeitos externos antes de cada promoção."
+    }
+  ],
+  "localVerification": {
+    "command": "node --test tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-service.test.mjs tests/commercial-resources.test.cjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-ui.test.mjs tests/scene-context.test.mjs tests/public-campaign-context.test.mjs app/viewer/scene-adapters.test.mjs tests/ci/test-impact-selector.test.mjs",
+    "passed": 157,
+    "additional": [
+      "npm run pages:sync",
+      "npm run build",
+      "node app/tools/test-access-policy.mjs",
+      "node app/tools/test-core.js"
+    ],
+    "hosted": "pending",
+    "integration": "local only"
+  },
+  "workflowBaseline": {
+    "product": {
+      "mainCount": 37,
+      "developmentCount": 76,
+      "shared": 34,
+      "parseWarnings": 0,
+      "sha256": "6816f1ae15dac6d6a7e7e3bfb1427bf8c284f20364e09aa2abe634d251a2aff0",
+      "method": "tools/ci/build-workflow-inventory.mjs",
+      "note": "Inventário estático, não mede custo nem prova redundância."
+    }
+  }
+}

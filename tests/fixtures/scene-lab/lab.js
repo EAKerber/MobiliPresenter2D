@@ -1,0 +1,59 @@
+(function () {
+  "use strict";
+  const status = document.getElementById("status");
+  if (!["localhost", "127.0.0.1", ""].includes(location.hostname)) {
+    status.textContent = "Estudo disponível somente localmente.";
+    return;
+  }
+  const api = window.CasaSceneContexts;
+  const kitchen = api.createContext({
+    scene: window.CASA_EM_MODULOS_SCENE, catalog: window.CASA_EM_MODULOS_CATALOG,
+    masks: window.CASA_EM_MODULOS_MASK_DATA, source: "Produto · cena existente",
+    capabilities: { render: true, selection: true, visibility: true, finishes: true, pricing: false, public: false, seller: false }
+  });
+  const laundry = api.createContext(window.CASA_LAUNDRY_STUDY);
+  const session = api.createSession([kitchen, laundry], kitchen.id);
+  const renderer = window.CasaModulesSceneComponent;
+  const visibility = window.CasaModulesVisibility;
+  const core = window.CasaModulesCore;
+  const base = document.getElementById("base");
+  const layers = document.getElementById("layers");
+  const hotspots = document.getElementById("hotspots");
+  const controls = document.getElementById("controls");
+  let selected = null;
+  function update() {
+    const { context, state } = session.get();
+    const resolved = visibility.resolveVisibility(context.scene, state);
+    for (const group of layers.children) group.hidden = !resolved[group.dataset.entityId]?.visible;
+    renderer.updateHotspots(hotspots, resolved, selected);
+    status.textContent = context.scene.label + " · " + context.revision + " · preços indisponíveis neste estudo";
+  }
+  function render() {
+    const { context, state } = session.get();
+    document.querySelector(".stage").style.aspectRatio = context.scene.canvas.width + "/" + context.scene.canvas.height;
+    selected = context.catalog.modules.find(m => state.visibilityByEntity[m.entityId])?.entityId || null;
+    renderer.renderLayers(context.scene, base, layers, context.masks, "../../../app/", { setLayerZIndex: true });
+    renderer.renderHotspots(context.scene, context.catalog.modules, hotspots);
+    controls.replaceChildren();
+    for (const product of context.catalog.modules) {
+      const label = document.createElement("label");
+      const checkbox = document.createElement("input"); checkbox.type = "checkbox";
+      checkbox.checked = Boolean(state.visibilityByEntity[product.entityId]);
+      checkbox.addEventListener("change", () => {
+        session.update(current => core.setEntityVisibility(current, product.entityId, checkbox.checked));
+        if (selected === product.entityId && !checkbox.checked) selected = null;
+        update();
+      });
+      label.append(checkbox, product.title); controls.append(label);
+    }
+    update();
+  }
+  document.getElementById("scene").addEventListener("change", event => {
+    session.select(event.target.value); render();
+  });
+  hotspots.addEventListener("click", event => {
+    const button = event.target.closest("[data-select-scene-entity]");
+    if (button) { selected = button.dataset.entityId; update(); }
+  });
+  render();
+})();

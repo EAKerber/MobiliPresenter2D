@@ -222,3 +222,31 @@ html[data-theme="light"] code { background:#eee9e2; color:#403a34; }
 
 /* Keep small initial-state labels readable over the tinted light cards. */
 html[data-theme="light"] .hierarchy-item .initial-state-option { color: var(--control-text); }
+
+/* Administration navigation keeps the existing tab and editor styles. */
+.admin-navigation { position:sticky; top:0; z-index:2; padding:8px 0; background:var(--bg); }
+.admin-navigation__groups,.admin-navigation__tools,.admin-navigation__favorites {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+}
+.admin-navigation__groups button,.admin-navigation__groups a {
+  min-height:40px; padding:8px 12px; border:1px solid var(--border); border-radius:9px;
+  background:var(--surface); color:var(--text); font:inherit; font-size:13px; cursor:pointer;
+}
+.admin-navigation__groups button[aria-pressed="true"] { border-color:var(--accent); background:var(--raised); font-weight:700; }
+.admin-navigation__tools { margin-top:6px; }
+.admin-navigation__tools .text-button,.admin-navigation__favorites .text-button { min-height:36px; text-decoration:underline; }
+.admin-navigation__favorites { margin-top:4px; color:var(--muted); font-size:13px; }
+.admin-draft-status { color:var(--warning); font-size:13px; margin:4px 0 10px; }
+@media(max-width:650px) {
+  .admin-navigation__groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .admin-navigation__groups a { display:flex; align-items:center; justify-content:center; }
+  .admin-navigation { border-bottom:1px solid var(--border); }
+}
+
+.campaign-fieldset { min-width:0; border:1px solid var(--border); border-radius:12px; padding:14px; margin:12px 0; }
+.campaign-fieldset legend { color:var(--text); font-weight:700; padding:0 5px; }
+.campaign-fieldset .admin-field,.campaign-entry .admin-field { margin:8px 0; }
+.campaign-entry { margin:10px 0; }
+.campaign-fieldset input[type="checkbox"] { width:20px; min-height:20px; accent-color:var(--accent); }
+[data-campaign-editor] > .admin-field { margin:12px 0; }
+[data-campaign-editor] > .button { margin:4px 0; }

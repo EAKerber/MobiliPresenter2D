@@ -1,0 +1,372 @@
+const text = (label, type = "text") => ({ label, type });
+const number = label => text(label, "number");
+const object = fields => ({ type: "object", fields });
+const list = item => ({ type: "list", item });
+const map = item => ({ type: "map", item });
+const optional = item => ({ type: "optional", item });
+const choice = (label, values) => ({ label, type: "choice", values });
+const period = object({ start: text("Início", "date"), end: text("Fim", "date") });
+const id = text("Identificador");
+const revision = number("Revisão");
+const amount = object({ type: { type: "constant", value: "amount" }, cents: number("Valor em centavos") });
+const priceRule = { type: "priceRule" };
+const pricing = object({
+  schemaVersion: { type: "constant", value: "CommercialPricingRules 1.0" },
+  roles: object({
+    itemBase: map(amount), handleChoiceTotal: map(amount), frontFinishAdjustment: map(priceRule),
+    localAdjustment: map(amount), globalAdjustment: map(amount)
+  }),
+  allocation: object({ handleFrontTotal: number("Total de frentes por puxador") })
+});
+const schemas = {
+  campaigns: object({
+    id, revision, name: text("Nome"), timeZone: text("Fuso horário IANA"),
+    addresses: list(object({ id, street: text("Logradouro"), number: text("Número"), city: text("Cidade"),
+      region: text("UF ou região"), postalCode: text("CEP") })),
+    originalPeriod: period,
+    changes: list(object({ kind: choice("Alteração", ["extended", "reduced"]), recordedAt: text("Registro UTC"),
+      reason: text("Motivo"), period }))
+  }),
+  developments: object({ id, campaignId: text("ID da campanha"), name: text("Nome") }),
+  towers: object({ id, developmentId: text("ID do empreendimento"), name: text("Nome") }),
+  floorPlans: object({ id, towerId: text("ID da torre"), name: text("Nome") }),
+  rooms: object({ id, floorPlanId: text("ID da planta"), name: text("Nome") }),
+  units: object({ id, floorPlanId: text("ID da planta"), name: text("Nome") }),
+  collections: object({ id, revision, sceneId: text("ID da cena"), sceneVersion: number("Versão da cena"),
+    modules: list(object({ id, revision, priceKey: text("Chave de preço") })) }),
+  priceBooks: object({ campaignId: text("ID da campanha"), collectionId: text("ID da coleção"),
+    collectionRevision: number("Revisão da coleção"), revision, pricing,
+    moduleRules: map(object({
+      moduleRevision: number("Revisão do módulo"),
+      postCampaign: optional(object({ enabled: text("Preço pós-campanha ativo", "boolean"),
+        cents: number("Preço pós-campanha em centavos"), startsOn: text("Início explícito (opcional)", "nullableDate") })),
+      availability: optional(object({ mode: choice("Disponibilidade", ["campaign", "override"]),
+        active: text("Ativo no override", "boolean"), period }))
+    }))
+  }),
+  bindings: object({ campaignId: text("ID da campanha"), roomId: text("ID do ambiente"),
+    unitId: text("ID da unidade (vazio para a planta)", "nullableText"), collectionId: text("ID da coleção"),
+    collectionRevision: number("Revisão da coleção"), priceBookRevision: number("Revisão da tabela de preços") }),
+  disclosures: object({ campaignId: text("ID da campanha"), collectionId: text("ID da coleção"),
+    collectionRevision: number("Revisão da coleção"), enabled: text("Divulgação ativa", "boolean"),
+    approved: text("Divulgação aprovada", "boolean"), showPrices: text("Exibir preços dos módulos", "boolean") })
+};
+const labels = {
+  campaigns:"Campanhas", developments:"Empreendimentos", towers:"Torres", floorPlans:"Plantas",
+  rooms:"Ambientes", units:"Unidades", collections:"Coleções", priceBooks:"Tabelas de preços",
+  bindings:"Vínculos", disclosures:"Divulgação de preços"
+};
+const fieldLabels = { addresses:"Endereços", originalPeriod:"Vigência original", changes:"Histórico de vigência",
+  period:"Período", modules:"Módulos", pricing:"Preços V5", roles:"Regras de preço", itemBase:"Preços base",
+  handleChoiceTotal:"Puxadores", frontFinishAdjustment:"Acabamentos", localAdjustment:"Adicionais locais",
+  globalAdjustment:"Adicionais globais", allocation:"Distribuição", moduleRules:"Regras por módulo" };
+const choiceLabels = { extended:"Estendida", reduced:"Reduzida", campaign:"Seguir campanha", override:"Período específico" };
+const errorLabels = {
+  catalog_schema:"Versão de catálogo inválida.", campaign_identity:"Confira o identificador, a revisão e o nome da campanha.",
+  campaign_time_zone:"Informe um fuso horário IANA válido.", campaign_addresses:"Adicione um endereço completo.",
+  campaign_address:"Confira os endereços e seus identificadores.", campaign_original_period:"Confira o período original.",
+  campaign_changes:"Confira o histórico de vigência.", campaign_change:"Confira data, motivo e período da alteração.",
+  campaign_change_kind:"A classificação deve corresponder à extensão ou redução do período."
+};
+function blank(schema) {
+  switch (schema.type) {
+    case "constant": return schema.value;
+    case "object": return Object.fromEntries(Object.entries(schema.fields).filter(([,v]) => v.type !== "optional").map(([k,v]) => [k, blank(v)]));
+    case "list": return [];
+    case "map": return {};
+    case "priceRule": return { type:"amount", cents:null };
+    case "choice": return schema.values[0];
+    case "number": case "nullableDate": case "nullableText": return null;
+    case "boolean": return false;
+    default: return "";
+  }
+}
+export function emptyCampaignCatalog(schemaVersion) {
+  return { schemaVersion, campaigns:[], developments:[], towers:[], floorPlans:[], rooms:[], units:[],
+    collections:[], priceBooks:[], bindings:[], disclosures:[] };
+}
+const equal = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+const clone = value => structuredClone(value);
+const keyOf = (kind, row) => kind === "priceBooks" ? JSON.stringify([row.campaignId,row.collectionId,row.collectionRevision,row.revision])
+  : kind === "collections" ? JSON.stringify([row.id,row.revision])
+  : kind === "bindings" ? JSON.stringify([row.campaignId,row.roomId,row.unitId])
+  : kind === "disclosures" ? JSON.stringify([row.campaignId,row.collectionId,row.collectionRevision]) : row.id;
+
+export function prepareCampaignDraft(draft, base) {
+  const result = clone(draft);
+  for (const row of result.campaigns) {
+    const old = base?.campaigns.find(item => item.id === row.id);
+    if (old && !equal(old, row)) row.revision = old.revision + 1;
+  }
+  return result;
+}
+
+let reset = () => {};
+export function resetCampaignEditor() { reset(); }
+
+function initialize() {
+  const root = document.querySelector("[data-campaign-editor]");
+  const tab = document.querySelector('[data-admin-tab="campaigns"]');
+  if (!root || !tab) return;
+  const contract = window.CasaModulesCampaignContract;
+  if (!contract) return;
+  let epoch = 0, revision = 0, base = null, draft = null, kind = "campaigns", selected = -1;
+  let busy = false, uncertain = false, confirmPublish = false, notice = "";
+  const element = (tag, textContent, attrs = {}) => {
+    const node = document.createElement(tag);
+    if (textContent != null) node.textContent = textContent;
+    for (const [key,value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  };
+  const button = (label, action, className = "button button--secondary") => {
+    const node = element("button", label, {type:"button", class:className});
+    node.addEventListener("click", action);
+    return node;
+  };
+  const dirty = () => draft && !equal(prepareCampaignDraft(draft, base), base || emptyCampaignCatalog(contract.SCHEMA));
+  const refreshStatus = () => {
+    const status = root.querySelector("[data-campaign-status]");
+    if (status) status.textContent = notice || (dirty() ? "Há alterações de campanha não publicadas." : "");
+    const publish = root.querySelector("[data-campaign-publish]");
+    if (publish) publish.disabled = busy || uncertain || !dirty();
+  };
+  function field(parent, label, input) {
+    const wrapper = element("label", null, {class:"admin-field"});
+    wrapper.append(element("span",label), input); parent.append(wrapper);
+  }
+  function renderValue(parent, schema, value, update, locked = false, label = "") {
+    if (schema.type === "constant") return;
+    if (schema.type === "object") {
+      if (label) {
+        const group = element("fieldset",null,{class:"campaign-fieldset"});
+        group.append(element("legend",fieldLabels[label] || label));
+        parent.append(group); parent = group;
+      }
+      for (const [name, child] of Object.entries(schema.fields)) {
+        // Published campaign originals and historical changes are immutable.
+        const immutable = locked || (name === "originalPeriod" && selectedPublishedCampaign());
+        renderValue(parent, child, value?.[name], next => { value[name] = next; changed(); }, immutable, name);
+      }
+      return;
+    }
+    if (schema.type === "optional") {
+      const box = element("input",null,{type:"checkbox"});
+      box.checked = value !== undefined; box.disabled = locked;
+      field(parent, "Configurar " + (fieldLabels[label] || label), box);
+      box.addEventListener("change", () => { update(box.checked ? blank(schema.item) : undefined); render(); });
+      if (box.checked) {
+        const inner = element("div",null,{class:"editor-card"}); parent.append(inner);
+        renderValue(inner,schema.item,value,update,locked,label);
+      }
+      return;
+    }
+    if (schema.type === "list" || schema.type === "map") {
+      const group = element("fieldset",null,{class:"campaign-fieldset"});
+      group.append(element("legend", fieldLabels[label] || label)); parent.append(group);
+      const entries = schema.type === "list" ? value.map((v,i) => [i,v]) : Object.entries(value || {});
+      entries.forEach(([key,item], index) => {
+        const card = element("div",null,{class:"editor-card campaign-entry"}); group.append(card);
+        const entryLocked = locked || (label === "changes" && selectedPublishedCampaign() && index < base.campaigns.find(x => x.id === draft.campaigns[selected]?.id)?.changes.length);
+        if (schema.type === "map") {
+          const input = element("input",null,{type:"text"}); input.value = key; input.disabled = entryLocked;
+          field(card,"Identificador",input);
+          input.addEventListener("change", () => {
+            const next = input.value.trim();
+            if (!next || ["__proto__","constructor","prototype"].includes(next) || (next !== key && Object.hasOwn(value,next))) {
+              input.value = key; notice = "Identificador vazio ou repetido."; refreshStatus(); return;
+            }
+            if (next !== key) { value[next] = value[key]; delete value[key]; changed(); render(); }
+          });
+        }
+        const childUpdate = next => {
+          if (schema.type === "list") value[key] = next;
+          else if (next === undefined) delete value[key]; else value[key] = next;
+          changed();
+        };
+        renderValue(card,schema.item,item,childUpdate,entryLocked,label);
+        if (!entryLocked) card.append(button("Remover", () => {
+          if (schema.type === "list") value.splice(key,1); else delete value[key];
+          changed(); render();
+        }));
+      });
+      if (!locked) group.append(button("Adicionar", () => {
+        if (schema.type === "list") {
+          const entry = blank(schema.item);
+          if (label === "changes") entry.recordedAt = new Date().toISOString();
+          value.push(entry);
+        }
+        else {
+          if (Object.hasOwn(value,"")) { notice = "Informe o identificador da entrada existente."; refreshStatus(); return; }
+          value[""] = blank(schema.item);
+        }
+        changed(); render();
+      }));
+      return;
+    }
+    if (schema.type === "priceRule") {
+      const type = element("select");
+      for (const option of ["amount","percentage"]) {
+        const opt = element("option", option === "amount" ? "Valor" : "Percentual"); opt.value = option; type.append(opt);
+      }
+      type.value = value.type; type.disabled = locked; field(parent,"Tipo",type);
+      type.addEventListener("change", () => {
+        update(type.value === "amount" ? {type:"amount",cents:null} : {type:"percentage",bps:null,basis:"eligible-module-base"}); render();
+      });
+      renderValue(parent, number(value.type === "amount" ? "Valor em centavos" : "Percentual em pontos-base"),
+        value.type === "amount" ? value.cents : value.bps,
+        next => { if (value.type === "amount") value.cents=next; else value.bps=next; changed(); },locked);
+      return;
+    }
+    let input;
+    if (schema.type === "choice") {
+      input = element("select");
+      for (const v of schema.values) { const opt = element("option", choiceLabels[v] || v); opt.value=v; input.append(opt); }
+      input.value = value ?? "";
+    } else {
+      const type = schema.type === "boolean" ? "checkbox" : schema.type === "number" ? "number"
+        : ["date","nullableDate"].includes(schema.type) ? "date" : "text";
+      input = element("input",null,{type});
+      if (type === "checkbox") input.checked = Boolean(value);
+      else input.value = value ?? "";
+      if (type === "number") { input.min = "0"; input.step = "1"; }
+    }
+    input.disabled = locked || (label === "revision" && kind === "campaigns");
+    field(parent, schema.label || label, input);
+    input.addEventListener("input", () => {
+      let next = input.type === "checkbox" ? input.checked : input.value;
+      if (schema.type === "number") next = next === "" ? null : Number(next);
+      if (["nullableDate","nullableText"].includes(schema.type) && next === "") next = null;
+      update(next); changed();
+    });
+  }
+  function selectedPublishedCampaign() {
+    return kind === "campaigns" && selected >= 0 && Boolean(base?.campaigns.some(x => x.id === draft?.campaigns[selected]?.id));
+  }
+  function changed() {
+    notice = ""; confirmPublish = false;
+    root.querySelector("[data-campaign-confirm]")?.remove();
+    refreshStatus();
+  }
+  function render() {
+    const controls = [...root.querySelectorAll("button,input,select")];
+    const focusIndex = controls.indexOf(document.activeElement);
+    const restoreFocus = () => {
+      if (focusIndex < 0 || busy) return;
+      const next = [...root.querySelectorAll("button,input,select")][focusIndex];
+      if (next && !next.disabled) next.focus();
+    };
+    root.replaceChildren();
+    root.setAttribute("aria-busy",String(busy));
+    root.append(element("h2","Catálogo de campanhas"));
+    root.append(element("p","Edite o rascunho e publique explicitamente após validar referências e preços.",{class:"admin-note"}));
+    const status = element("p",null,{"data-campaign-status":"",role:"status","aria-live":"polite",class:"message"}); root.append(status);
+    if (!draft) {
+      const loadButton = button(busy ? "Carregando…" : "Carregar catálogo",load);
+      loadButton.disabled = busy; root.append(loadButton);
+      refreshStatus(); restoreFocus(); return;
+    }
+    const selector = element("select");
+    for (const [k,label] of Object.entries(labels)) { const opt=element("option",label); opt.value=k; selector.append(opt); }
+    selector.value=kind; field(root,"Tipo de registro",selector);
+    selector.addEventListener("change", () => { kind=selector.value; selected=-1; render(); });
+    const rows = draft[kind] || (draft[kind]=[]);
+    const picker=element("select");
+    const placeholder=element("option","Selecione um registro"); placeholder.value="-1"; picker.append(placeholder);
+    rows.forEach((row,i) => { const opt=element("option",row.name || keyOf(kind,row) || "Registro sem identificador"); opt.value=String(i); picker.append(opt); });
+    picker.value=String(selected); field(root,"Registro",picker);
+    picker.addEventListener("change", () => { selected=Number(picker.value); render(); });
+    root.append(button("Adicionar registro", () => { const row=blank(schemas[kind]);
+      if (["campaigns","collections","priceBooks"].includes(kind)) row.revision=1;
+      rows.push(row); selected=rows.length-1; changed(); render(); }));
+    const row=rows[selected];
+    if (row) {
+      const published = Boolean(base?.[kind]?.some(old => keyOf(kind,old) === keyOf(kind,row)));
+      const immutableVersion = published && ["collections","priceBooks"].includes(kind);
+      const card=element("fieldset",null,{class:"campaign-fieldset"}); card.append(element("legend",labels[kind])); root.append(card);
+      // Keep published campaign IDs and original periods intact.
+      if (immutableVersion) {
+        card.append(element("p","Versão publicada. Crie uma nova versão para editar."));
+        card.append(button("Criar nova versão", () => {
+          const next=clone(row);
+          const revisions=rows.filter(x => kind === "collections" ? x.id === row.id :
+            x.campaignId === row.campaignId && x.collectionId === row.collectionId && x.collectionRevision === row.collectionRevision).map(x => x.revision);
+          next.revision=Math.max(...revisions)+1; rows.push(next); selected=rows.length-1; changed(); render();
+        }));
+      } else {
+        const schema=schemas[kind];
+        for (const [name,child] of Object.entries(schema.fields)) {
+          if (!(name in row) && child.type === "optional") {
+            renderValue(card,child,undefined,next => { if (next !== undefined) row[name]=next; else delete row[name]; changed(); },false,name);
+          } else renderValue(card,child,row[name],next => { row[name]=next; changed(); },published && kind === "campaigns" && name === "id",name);
+        }
+        if (!(published && kind === "campaigns")) card.append(button("Remover registro", () => {
+          rows.splice(selected,1); selected=-1; changed(); render();
+        }));
+      }
+    }
+    const actions=element("div",null,{class:"editor-actions__buttons"}); root.append(actions);
+    actions.append(button("Recarregar catálogo", () => {
+      if (!dirty() || window.confirm("Descartar o rascunho local e recarregar?")) load();
+    }));
+    actions.append(button("Validar rascunho", () => { const errors=validate(); notice=errors.length ? errors.join(" ") : "Rascunho válido."; refreshStatus(); }));
+    const publish=button("Publicar catálogo", () => {
+      const errors=validate(); if (errors.length) { notice=errors.join(" "); refreshStatus(); return; }
+      confirmPublish=true; render();
+    },"button button--primary");
+    publish.setAttribute("data-campaign-publish","");
+    publish.disabled=busy || uncertain || !dirty(); actions.append(publish);
+    if (confirmPublish) {
+      const confirm=element("div",null,{class:"editor-card","data-campaign-confirm":""}); root.append(confirm);
+      confirm.append(element("p","A publicação altera o catálogo ativo para esta revisão. Confirmar?"));
+      confirm.append(button("Confirmar publicação",publishDraft,"button button--primary"),button("Cancelar",() => {confirmPublish=false;render();}));
+    }
+    if (busy) root.querySelectorAll("input,select,button").forEach(control => { control.disabled=true; });
+    refreshStatus(); restoreFocus();
+  }
+  function validate() {
+    const result=prepareCampaignDraft(draft,base);
+    const errors=contract.validateCatalog(result);
+    if (!result.campaigns.length) errors.push("campaign_required");
+    if (JSON.stringify(result).includes('"":')) errors.push("empty_key");
+    return errors.map(code => errorLabels[code] || "Verifique o campo ou vínculo (" + code + ").");
+  }
+  async function load() {
+    const current=++epoch; busy=true; notice="Carregando catálogo…"; render();
+    try {
+      const response=await fetch("/api/campaign-catalog",{credentials:"same-origin",cache:"no-store"});
+      const payload=await response.json();
+      if (current !== epoch) return;
+      if (!response.ok) throw new Error(response.status === 403 ? "Sem permissão para gerenciar campanhas." : "Não foi possível carregar o catálogo.");
+      if (!Number.isSafeInteger(payload.revision) || payload.revision < 0 ||
+        (payload.catalog === null ? payload.revision !== 0 : contract.validateCatalog(payload.catalog).length > 0)) throw new Error("Resposta de catálogo inválida.");
+      revision=payload.revision; base=payload.catalog ? clone(payload.catalog) : null;
+      draft=base ? clone(base) : emptyCampaignCatalog(contract.SCHEMA);
+      selected=-1; uncertain=false; confirmPublish=false; notice=base ? "Catálogo carregado." : "Nenhum catálogo publicado.";
+    } catch (error) { if (current === epoch) { notice=error.message || "Falha ao carregar."; } }
+    finally { if (current === epoch) { busy=false; render(); } }
+  }
+  async function publishDraft() {
+    if (busy || uncertain || validate().length) return;
+    const current=++epoch, candidate=prepareCampaignDraft(draft,base);
+    busy=true; confirmPublish=false; notice="Publicando…"; render();
+    try {
+      const response=await fetch("/api/campaign-catalog",{method:"PUT",credentials:"same-origin",cache:"no-store",
+        headers:{"Content-Type":"application/json"},body:JSON.stringify({expectedRevision:revision,catalog:candidate})});
+      const payload=await response.json();
+      if (current !== epoch) return;
+      if (response.status === 409) { uncertain=true; notice="Conflito de revisão. Preserve o rascunho e recarregue antes de publicar."; return; }
+      if (!response.ok || payload.revision !== revision+1 || !equal(payload.catalog,candidate)) throw new Error("unconfirmed");
+      const read=await fetch("/api/campaign-catalog",{credentials:"same-origin",cache:"no-store"});
+      const confirmed=await read.json();
+      if (current !== epoch) return;
+      if (!read.ok || confirmed.revision !== payload.revision || !equal(confirmed.catalog,candidate)) throw new Error("unconfirmed");
+      revision=confirmed.revision; base=clone(confirmed.catalog); draft=clone(base);
+      notice="Publicação confirmada.";
+    } catch { if (current === epoch) { uncertain=true; notice="Resultado da publicação não confirmado. Recarregue para verificar antes de tentar novamente."; } }
+    finally { if (current === epoch) { busy=false; render(); } }
+  }
+  reset = () => { ++epoch; revision=0; base=draft=null; selected=-1; kind="campaigns"; busy=uncertain=confirmPublish=false; notice=""; root.replaceChildren(); };
+  tab.addEventListener("click", () => { if (!draft && !busy) load(); });
+  window.addEventListener("beforeunload", event => { if (dirty()) { event.preventDefault(); event.returnValue=""; } });
+}
+if (typeof document !== "undefined") initialize();

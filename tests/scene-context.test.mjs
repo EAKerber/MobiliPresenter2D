@@ -1,0 +1,77 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+const require = createRequire(import.meta.url);
+globalThis.window = globalThis;
+for (const file of ["core/validation", "core/state", "core/visibility", "core/scene-context",
+  "data/scene-data", "data/catalog-data", "data/mask-data", "data/laundry-study"]) require("../app/" + file + ".js");
+const api = globalThis.CasaSceneContexts;
+const kitchenInput = {
+  scene: globalThis.CASA_EM_MODULOS_SCENE, catalog: globalThis.CASA_EM_MODULOS_CATALOG,
+  masks: globalThis.CASA_EM_MODULOS_MASK_DATA, source: "existing kitchen",
+  capabilities: { render: true, selection: true, visibility: true, finishes: true, pricing: false, public: false, seller: false }
+};
+const laundryInput = globalThis.CASA_LAUNDRY_STUDY;
+const root = fileURLToPath(new URL("../app/", import.meta.url));
+
+test("both scene contexts validate with real source assets and declared mask ownership", () => {
+  for (const input of [kitchenInput, laundryInput]) {
+    const context = api.createContext(input);
+    assert.ok(existsSync(resolve(root, context.scene.baseAsset)));
+    for (const entity of context.scene.entities) {
+      assert.ok(existsSync(resolve(root, entity.asset)), entity.asset);
+      for (const mask of [entity.maskAsset, ...(entity.finishMaskVariants || []).map(v => v.maskAsset),
+        ...Object.values(entity.structureMasks || {})].filter(Boolean)) {
+        assert.equal(typeof context.masks[mask], "string", mask);
+        assert.ok(existsSync(resolve(root, mask)), mask);
+      }
+    }
+  }
+  assert.equal(laundryInput.capabilities.public, false);
+  assert.equal(laundryInput.capabilities.pricing, false);
+  assert.equal(laundryInput.priceBook, null);
+  for (const file of ["room", "upper", "base"]) {
+    const svg = readFileSync(resolve(root, "assets/laundry-study/" + file + ".svg"), "utf8");
+    assert.match(svg, /viewBox="0 0 800 600"/);
+  }
+});
+
+test("switching revisions discards selections and cached calculations, preserving kitchen defaults", () => {
+  const kitchen = api.createContext(kitchenInput), laundry = api.createContext(laundryInput);
+  const session = api.createSession([kitchen, laundry], kitchen.id);
+  const first = session.get().state;
+  globalThis.CasaModulesCore.setEntityVisibility(first, "module-01", false);
+  let calls = 0;
+  assert.equal(session.cached("price", () => ++calls), 1);
+  assert.equal(session.cached("price", () => ++calls), 1);
+  const second = session.select(laundry.id);
+  assert.notEqual(second.state, first);
+  assert.deepEqual(second.state.globalSelections.serviceIds, []);
+  assert.equal(second.state.visibilityByEntity["module-01"], undefined);
+  assert.equal(session.cached("price", () => ++calls), 2);
+  assert.equal(globalThis.CasaModulesVisibility.resolveVisibility(laundry.scene, second.state)["laundry-upper"].visible, true);
+  const back = session.select(kitchen.id);
+  assert.equal(back.state.visibilityByEntity["module-01"], true);
+  assert.equal(session.cached("price", () => ++calls), 3);
+  assert.equal(session.select(kitchen.id).changed, false);
+  assert.throws(() => session.select("missing"), RangeError);
+  assert.equal(session.get().context.id, kitchen.id);
+});
+
+test("invalid contexts fail closed before they can be selected", () => {
+  const input = structuredClone(laundryInput);
+  input.scene.entities[0].alphaBounds.x = 800;
+  assert.throws(() => api.createContext(input), /Invalid bounds/);
+  const missing = structuredClone(laundryInput);
+  missing.catalog.modules.pop();
+  assert.throws(() => api.createContext(missing), /Missing catalog module/);
+  const badMask = structuredClone(laundryInput);
+  badMask.scene.entities[0].maskAsset = "assets/missing.png";
+  assert.throws(() => api.createContext(badMask), /Missing scene mask/);
+  assert.throws(() => api.createContext({ ...laundryInput, capabilities: { pricing: true } }), /price book/);
+  const context = api.createContext(laundryInput);
+  assert.throws(() => api.createSession([context, context], context.id), /Duplicate scene/);
+});

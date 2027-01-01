@@ -1,0 +1,210 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const http = require("node:http");
+const path = require("node:path");
+const vm = require("node:vm");
+const { chromium } = require("playwright");
+const root = path.resolve(__dirname, "../app");
+const sandbox = { window: {} };
+vm.createContext(sandbox);
+for (const file of ["data/scene-data.js", "data/catalog-data.js", "data/mock-price-book.js"]) {
+  vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox);
+}
+const { CASA_EM_MODULOS_SCENE: scene, CASA_EM_MODULOS_CATALOG: catalog, CASA_EM_MODULOS_PRICE_BOOK: priceBook } = sandbox.window;
+const defaults = require(path.join(root, "data/configurator-settings.js"));
+const config = require(path.join(root, "core/configuration.js"));
+const published = config.createDefaultAdministration(defaults, catalog, priceBook, scene);
+const identity = 'const user={id:"test",email:"admin@example.test",roles:["admin"],app_metadata:{roles:["admin"]}}; export async function getUser(){return user} export async function handleAuthCallback(){return null} export function onAuthChange(){} export async function login(){return user} export async function requestPasswordRecovery(){} export async function recoverPassword(){return user} export async function acceptInvite(){return user} export async function updateUser(){return user}';
+const commercial = require(path.join(root, "core/commercial-resources.js"));
+let commercialState = {revision:0,resources:null};
+let commercialWrites=0;
+let assignmentState={revision:0,assignments:[]};
+let assignmentConflict=false;
+let campaignState = { revision:0, catalog:null };
+let campaignWrites = 0;
+let conflict = false;
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, "http://localhost");
+  const json = value => { res.writeHead(200, {"Content-Type":"application/json"}); res.end(JSON.stringify(value)); };
+  if(url.pathname==="/api/commercial-assignments"){
+    if(req.method==="GET")return json(assignmentState);
+    if(req.method==="PUT"){
+      let body="";req.on("data",chunk=>{body+=chunk;});req.on("end",()=>{
+        const input=JSON.parse(body);
+        if(assignmentConflict||input.expectedRevision!==assignmentState.revision){res.writeHead(409);return res.end("{}");}
+        assignmentState={revision:assignmentState.revision+1,assignments:input.assignments};json(assignmentState);
+      });return;
+    }
+  }
+  if (url.pathname === "/api/commercial-resources") {
+    const choices={campaigns:[{id:"camp-1",name:"Campanha teste"}],collections:[{id:"collection-1",revision:1}]};
+    if(req.method==="GET")return json({...commercialState,choices});
+    if(req.method==="PUT"){
+      let body=""; req.on("data",chunk=>{body+=chunk;}); req.on("end",()=>{
+        const input=JSON.parse(body), resources=structuredClone(input.resources);
+        if(input.expectedRevision!==commercialState.revision){res.writeHead(409);return res.end("{}");}
+        for(const kind of ["policies","templates"])for(const row of resources[kind])
+          if(row.status==="approved" && row.approval===null)row.approval={actorId:"admin-test",at:"2027-01-01T00:00:00.000Z"};
+        if(!commercial.validResources(resources)){res.writeHead(422);return res.end(JSON.stringify({error:"invalid_resources"}));}
+        commercialWrites++;commercialState={revision:commercialState.revision+1,resources};json({...commercialState,choices});
+      });return;
+    }
+  }
+  if (url.pathname === "/api/campaign-catalog") {
+    if (req.method === "GET") return json(campaignState);
+    if (req.method === "PUT") {
+      let body = "";
+      req.on("data", chunk => { body += chunk; });
+      req.on("end", () => {
+        campaignWrites++;
+        const input = JSON.parse(body);
+        if (conflict || input.expectedRevision !== campaignState.revision) {
+          res.writeHead(409, {"Content-Type":"application/json"}); return res.end(JSON.stringify({code:"revision_conflict"}));
+        }
+        campaignState = {revision:campaignState.revision+1,catalog:input.catalog}; json(campaignState);
+      });
+      return;
+    }
+  }
+  if (url.pathname === "/api/admin-bootstrap") return json({ priceBook });
+  if (url.pathname === "/api/configuration") return json(published);
+  if (url.pathname === "/__identity_stub__.js") { res.writeHead(200, {"Content-Type":"text/javascript"}); return res.end(identity); }
+  if (url.pathname === "/admin-test.html") {
+    let html = fs.readFileSync(path.join(root, "admin.html"), "utf8");
+    html = html.replace("</head>", '<script type="importmap">{"imports":{"@netlify/identity":"/__identity_stub__.js"}}</script></head>')
+      .replace(/<script type="module" src="admin\/admin\.bundle\.js[^"]*"><\/script>/, '<script type="module" src="admin/admin.js"></script>')
+      .replace(/<script type="module" src="\/core\/private-navigation\.bundle\.js[^"]*"><\/script>/, "");
+    res.writeHead(200, {"Content-Type":"text/html"}); return res.end(html);
+  }
+  const file = path.resolve(root, "." + decodeURIComponent(url.pathname));
+  if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); return res.end(); }
+  const ext = path.extname(file);
+  res.writeHead(200, {"Content-Type": ({".js":"text/javascript",".mjs":"text/javascript",".css":"text/css",".html":"text/html"})[ext] || "application/octet-stream"});
+  fs.createReadStream(file).pipe(res);
+});
+(async () => {
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  const browser = await chromium.launch({headless:true, executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
+  try {
+    for (const viewport of [{width:1280,height:800},{width:390,height:740}]) {
+      campaignState = {revision:0,catalog:null}; commercialState={revision:0,resources:null}; assignmentState={revision:0,assignments:[]}; assignmentConflict=false; conflict=false;
+      const context = await browser.newContext({viewport});
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", error => errors.push(error.message));
+      await page.goto("http://127.0.0.1:" + server.address().port + "/admin-test.html");
+      await page.locator("#editorPanel").waitFor({state:"visible"});
+      const group = id => page.locator('[data-admin-group="' + id + '"]');
+      const tab = id => page.locator('[data-admin-tab="' + id + '"]');
+      await group("technical").click();
+      assert.equal(await tab("objects").isVisible(), true);
+      assert.equal(await tab("pricing").isVisible(), false);
+      await tab("objects").focus(); await page.keyboard.press("ArrowRight");
+      assert.equal(await tab("finishes").getAttribute("aria-selected"), "true");
+      await page.locator("[data-admin-favorite-toggle]").focus(); await page.keyboard.press("Enter");
+      assert.equal(await page.locator("[data-admin-favorite-toggle]").getAttribute("aria-pressed"), "true");
+      await group("commercial").click();
+      assert.equal(await tab("pricing").getAttribute("aria-selected"), "true");
+      await page.locator("[data-admin-favorites] button").click();
+      assert.equal(await tab("finishes").getAttribute("aria-selected"), "true");
+      const collapse = page.locator("[data-admin-nav-collapse]");
+      await collapse.click(); assert.equal(await page.locator("#adminSectionNavigation").isVisible(), false);
+      await collapse.click(); assert.equal(await page.locator("#adminSectionNavigation").isVisible(), true);
+      await page.reload(); await page.locator("#editorPanel").waitFor({state:"visible"});
+      assert.equal(await page.locator("[data-admin-favorites] button").count(), 1);
+      await page.locator("[data-admin-favorites] button").click();
+      await page.locator("[data-admin-favorite-toggle]").click();
+      assert.equal(await page.locator("[data-admin-favorites]").isVisible(), false);
+      await group("management").click(); await tab("campaigns").click();
+      const editor = page.locator("[data-campaign-editor]");
+      await editor.getByText("Nenhum catálogo publicado.").waitFor();
+      const writesBefore = campaignWrites;
+      await editor.getByRole("button",{name:"Adicionar registro"}).click();
+      const campaign = editor.getByRole("group",{name:"Campanhas",exact:true});
+      await campaign.getByLabel("Identificador",{exact:true}).fill("camp-1");
+      await campaign.getByLabel("Nome",{exact:true}).fill("Campanha teste");
+      await campaign.getByLabel("Fuso horário IANA").fill("America/Sao_Paulo");
+      const period = campaign.getByRole("group",{name:"Vigência original"});
+      await period.getByLabel("Início").fill("2027-01-01"); await period.getByLabel("Fim").fill("2027-12-31");
+      await campaign.getByRole("group",{name:"Endereços"}).getByRole("button",{name:"Adicionar"}).click();
+      const address=campaign.getByRole("group",{name:"Endereços"});
+      await address.getByLabel("Identificador").fill("addr-1");
+      for (const [label,value] of Object.entries({Logradouro:"Rua Teste",Número:"1",Cidade:"São Paulo","UF ou região":"SP",CEP:"01000-000"})) await address.getByLabel(label,{exact:true}).fill(value);
+      await editor.getByRole("button",{name:"Validar rascunho"}).click();
+      await editor.getByText("Rascunho válido.").waitFor();
+      assert.equal(campaignWrites,writesBefore);
+      await editor.getByRole("button",{name:"Publicar catálogo"}).click();
+      assert.equal(campaignWrites,writesBefore);
+      await editor.getByRole("button",{name:"Confirmar publicação"}).click();
+      await editor.getByText("Publicação confirmada.").waitFor();
+      assert.equal(campaignWrites,writesBefore+1);
+      assert.equal(campaignState.catalog.campaigns[0].revision,1);
+      await editor.getByRole("combobox",{name:"Registro",exact:true}).selectOption("0");
+      await campaign.getByLabel("Nome",{exact:true}).fill("Nome alterado");
+      conflict=true;
+      await editor.getByRole("button",{name:"Publicar catálogo"}).click();
+      await editor.getByRole("button",{name:"Confirmar publicação"}).click();
+      await editor.getByText(/Conflito de revisão/).waitFor();
+      assert.equal(await editor.getByRole("button",{name:"Publicar catálogo"}).isDisabled(),true);
+      conflict=false;
+      page.once("dialog", dialog => dialog.accept());
+      await editor.getByRole("button",{name:"Recarregar catálogo"}).click();
+      await editor.getByText("Catálogo carregado.").waitFor();
+      await group("commercial").click(); await tab("commercial-resources").click();
+      const resources=page.locator("[data-commercial-resources]");
+      await resources.getByText("Nenhum recurso publicado.").waitFor();
+      await resources.getByRole("button",{name:"Adicionar registro"}).click();
+      const client=resources.getByRole("group",{name:"Clientes"});
+      await client.getByLabel("Identificador").fill("client-1"); await client.getByLabel("Nome").fill("Cliente teste");
+      await client.getByLabel("Ativo").check(); await client.getByLabel(/Campanha teste/).check();
+      const before=commercialWrites;
+      await resources.getByRole("button",{name:"Publicar recursos"}).click();
+      assert.equal(commercialWrites,before);
+      await resources.getByRole("button",{name:"Confirmar publicação"}).click();
+      await resources.getByText("Publicação confirmada.").waitFor();
+      assert.equal(commercialState.resources.clients[0].id,"client-1");
+      await resources.getByRole("combobox",{name:"Registro",exact:true}).selectOption("0");
+      await client.getByRole("button",{name:"Criar nova versão"}).click();
+      await client.getByLabel("Nome").fill("Cliente revisado");
+      await resources.getByRole("combobox",{name:"Tipo de recurso"}).selectOption("templates");
+      await resources.getByRole("button",{name:"Adicionar registro"}).click();
+      const template=resources.getByRole("group",{name:"Modelos de contrato"});
+      await template.getByLabel("Identificador",{exact:true}).fill("template-1");
+      await template.getByLabel("Campanha").selectOption("camp-1");
+      await template.getByRole("button",{name:"Adicionar seção"}).click();
+      await template.getByLabel("Identificador da seção").fill("section-1");
+      await template.getByLabel("Título").fill("Condições");
+      await template.getByRole("button",{name:"Adicionar cláusula"}).click();
+      await template.getByLabel("Identificador da cláusula").fill("clause-1");
+      await template.getByLabel("Texto",{exact:true}).fill("Olá {{clientName}}");
+      await template.getByLabel("Estado").selectOption("approved");
+      await resources.getByRole("button",{name:"Publicar recursos"}).click();
+      await resources.getByRole("button",{name:"Confirmar publicação"}).click();
+      await resources.getByText("Publicação confirmada.").waitFor();
+      assert.equal(commercialState.resources.clients.length,2);
+      assert.equal(commercialState.resources.templates[0].approval.actorId,"admin-test");
+      const assignments=page.locator("[data-commercial-assignments]");
+      await assignments.getByText("Atribuições carregadas.").waitFor();
+      await assignments.getByRole("button",{name:"Adicionar atribuição"}).click();
+      const assignment=assignments.getByRole("group",{name:"Atribuição 1"});
+      await assignment.getByLabel("ID da identidade").fill("identity-1");
+      await assignment.getByLabel("Campanha",{exact:true}).selectOption("camp-1");
+      await assignment.getByLabel("Ativa",{exact:true}).check();
+      await assignment.getByLabel("Consultar negociações").check();
+      await assignments.getByRole("button",{name:"Publicar atribuições"}).click();
+      await assignments.getByRole("button",{name:"Confirmar publicação"}).click();
+      await assignments.getByText("Publicação confirmada.").waitFor();
+      assert.equal(assignmentState.assignments[0].identityId,"identity-1");
+      assert.deepEqual(assignmentState.assignments[0].capabilities,["commercial.negotiation.read"]);
+      await assignment.getByLabel("Ativa",{exact:true}).uncheck(); assignmentConflict=true;
+      await assignments.getByRole("button",{name:"Publicar atribuições"}).click();
+      await assignments.getByRole("button",{name:"Confirmar publicação"}).click();
+      await assignments.getByText(/Conflito de revisão/).waitFor();
+      assert.equal(await assignments.getByRole("button",{name:"Publicar atribuições"}).isDisabled(),true);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    console.log("Admin navigation browser PASS");
+  } finally { await browser.close(); server.close(); }
+})().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

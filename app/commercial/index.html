@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Negociações — Casa em Módulos</title>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="/core/ui-copy.js"></script>
+  <script src="/core/ui-theme.js"></script>
+  <link rel="stylesheet" href="/ui-theme.css">
+  <link rel="stylesheet" href="./commercial.css">
+  <script type="module" src="/core/private-navigation.bundle.js"></script>
+  <script type="module" src="./commercial.bundle.js"></script>
+</head>
+<body>
+  <header class="private-header" data-private-header>
+    <a class="private-header__brand" href="/" aria-label="Casa em Módulos, início"><img data-brand-variant data-src-light="/branding/logo-light-splash-1548.png" data-src-dark="/branding/logo-dark-splash-1548.png" src="/branding/logo-light-splash-1548.png" alt="Casa em Módulos"><span class="private-header__page-name">Negociações</span></a>
+    <div class="private-header__actions">
+      <button class="private-menu-toggle" type="button" data-private-menu-toggle aria-expanded="false" aria-controls="privateMenu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav id="privateMenu" class="private-menu" data-private-menu aria-label="Menu do site" hidden>
+        <div data-private-links></div><div class="private-menu__account" data-private-account hidden><p data-private-email hidden></p></div>
+      </nav>
+    </div>
+  </header>
+  <main id="workspace">
+    <h1>Negociações</h1>
+    <p>Prepare uma negociação a partir do configurador ou abra uma negociação existente.</p>
+    <p id="auth" role="status"></p>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section aria-labelledby="openTitle">
+      <h2 id="openTitle">Abrir negociação</h2>
+      <form id="openForm"><label>ID da negociação <input id="openId" required autocomplete="off"></label><button>Abrir</button></form>
+      <button id="new" type="button">Nova negociação</button>
+      <form id="listForm">
+        <label>Campanha <input id="filterCampaign" autocomplete="off"></label>
+        <label>Cliente <input id="filterClient" autocomplete="off"></label>
+        <label>Estado <select id="filterState"><option value="">Todos</option><option value="draft">Rascunho</option><option value="issued">Emitida</option><option value="sold">Vendida</option></select></label>
+        <button>Listar negociações autorizadas</button>
+      </form>
+      <ul id="negotiationList" aria-label="Negociações encontradas"></ul>
+    </section>
+    <section aria-labelledby="editTitle">
+      <h2 id="editTitle">Dados da negociação</h2>
+      <p id="selectionStatus">Nenhuma configuração recebida. Prepare-a no configurador ou importe um arquivo de seleção.</p>
+      <label>Importar seleção JSON <input id="selectionFile" type="file" accept=".json,application/json"></label>
+      <button id="clearSelection" type="button">Descartar seleção</button>
+      <form id="editForm">
+        <label>ID do cliente <input id="clientId" required autocomplete="off"></label>
+        <label id="sellerLabel">ID do vendedor, somente na criação por administrador <input id="sellerId" autocomplete="off"></label>
+        <button id="save">Criar negociação</button>
+      </form>
+    </section>
+    <section id="detail" hidden aria-labelledby="detailTitle">
+      <h2 id="detailTitle">Negociação</h2>
+      <p id="summary"></p>
+      <div id="configurationSummary" aria-label="Resumo da configuração"></div>
+      <form id="issueForm">
+        <label>ID do modelo aprovado <input id="templateId" required autocomplete="off"></label>
+        <label>Desconto (%) <input id="discount" required value="0" inputmode="decimal"></label>
+        <button id="issue">Emitir contrato</button>
+      </form>
+      <button id="reopen" type="button">Reabrir para revisão</button>
+      <form id="confirmForm">
+        <p>A confirmação registra a venda do contrato atual.</p>
+        <button id="confirm">Confirmar venda</button>
+      </form>
+      <label>Contrato para impressão <select id="contractSelect"></select></label>
+      <button id="print" type="button">Imprimir contrato</button>
+      <div id="documentPreview"></div>
+    </section>
+  </main>
+  <article id="printDocument" aria-label="Contrato para impressão"></article>
+</body>
+</html>

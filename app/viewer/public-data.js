@@ -16,13 +16,16 @@
   const validId = (value) => typeof value === "string" && value.trim().length > 0;
   const validText = (value) => typeof value === "string" && value.trim().length > 0;
 
-  async function load() {
+  async function load({ includePrices = true } = {}) {
     const response = await global.fetch("/api/public-modules", {
       method: "GET", cache: "no-store", credentials: "same-origin",
-      headers: { "X-Public-Modules-Version": "0.2" }
+      headers: { "X-Public-Modules-Version": includePrices ? "0.2" : "0.1" }
     });
     if (!response.ok) throw new Error("public_modules_unavailable");
     const payload = await response.json();
+    if (!includePrices && payload?.schemaVersion !== "PublicModulePresentation2D 0.1") {
+      throw new TypeError("unexpected_priced_projection");
+    }
     if (!["PublicModulePresentation2D 0.1", "PublicModulePresentation2D 0.2"].includes(payload?.schemaVersion)
       || !Array.isArray(payload.modules) || !payload.modules.length
       || !ownKeysAre(payload, new Set(["schemaVersion", "modules", "publicState"]), ["schemaVersion", "modules", "publicState"])

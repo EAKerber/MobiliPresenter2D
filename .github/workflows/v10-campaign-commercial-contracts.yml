@@ -1,0 +1,59 @@
+name: Campaign and commercial contracts
+
+on:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - 'app/core/campaign-*.js'
+      - 'app/core/commercial-*.js'
+      - 'app/core/public-campaign-context.js'
+      - 'app/config/campaign-workspace.js'
+      - 'app/admin/campaign-admin.mjs'
+      - 'app/admin/commercial-*.mjs'
+      - 'app/viewer/scene-adapters.js'
+      - 'app/core/scene-context.js'
+      - 'app/data/laundry-study.js'
+      - 'tests/scene-context.test.mjs'
+      - 'app/viewer/scene-adapters.test.mjs'
+      - 'app/commercial/**'
+      - 'netlify/access/commercial-*.mjs'
+      - 'netlify/functions/*commercial*.mjs'
+      - 'netlify/functions/*campaign*.mjs'
+      - 'tests/*campaign*.test.*'
+      - 'tests/*commercial*.test.*'
+      - '.github/workflows/v10-campaign-commercial-contracts.yml'
+  push:
+    branches: [development, main]
+    paths:
+      - 'app/core/campaign-*.js'
+      - 'app/core/commercial-*.js'
+      - 'app/core/public-campaign-context.js'
+      - 'app/config/campaign-workspace.js'
+      - 'app/admin/campaign-admin.mjs'
+      - 'app/admin/commercial-*.mjs'
+      - 'app/viewer/scene-adapters.js'
+      - 'app/core/scene-context.js'
+      - 'app/data/laundry-study.js'
+      - 'tests/scene-context.test.mjs'
+      - 'app/viewer/scene-adapters.test.mjs'
+      - 'app/commercial/**'
+      - 'netlify/access/commercial-*.mjs'
+      - 'netlify/functions/*commercial*.mjs'
+      - 'netlify/functions/*campaign*.mjs'
+      - 'tests/*campaign*.test.*'
+      - 'tests/*commercial*.test.*'
+      - '.github/workflows/v10-campaign-commercial-contracts.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate local campaign and commercial contracts
+        run: node --test tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/public-campaign-context.test.mjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-resources.test.cjs tests/commercial-service.test.mjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-ui.test.mjs tests/scene-context.test.mjs app/viewer/scene-adapters.test.mjs

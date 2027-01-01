@@ -20,7 +20,9 @@
         stonePackageId: "stone-existing",
         // Optional, quoted components start selected so the first estimate
         // represents the complete package. They can always be opted out.
-        serviceIds: ["move-stone", "stone-skirting", "tempered-glass"]
+        serviceIds: ["move-stone", "stone-skirting", "tempered-glass"],
+        ...(scene.defaultConfiguration.globalSelections ? { ...scene.defaultConfiguration.globalSelections,
+          serviceIds: [...(scene.defaultConfiguration.globalSelections.serviceIds || [])] } : {})
       },
       localSelections: { finishByEntityId: {} },
       selectedEntityId: null,

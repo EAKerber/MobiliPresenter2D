@@ -1,3 +1,4 @@
+const { selectAdminSection } = require("./ci/admin-navigation.cjs");
 "use strict";
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -190,7 +191,7 @@ async function main() {
     assert.equal(await page.locator("#saveMessage").textContent(), loadStateCopy.version5Loaded,
       "native v5 settings announce the validated published state");
 
-    await page.locator('[data-admin-tab="stages"]').click();
+    await selectAdminSection(page, "stages");
     // Expand a real hierarchy disclosure to measure its rendered options.
     const contrastDetails = page.locator(".hierarchy-choice-options")
       .filter({ has: page.locator('.hierarchy-choice-option[data-available="true"]') }).first();
@@ -280,7 +281,7 @@ async function main() {
     }
 
     assert.equal(await page.locator("#persistHandlesButton").isHidden(), true, "v3-only repair action must stay hidden for v5");
-    await page.locator('[data-admin-tab="pricing"]').click();
+    await selectAdminSection(page, "pricing");
     const publicationCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.pricing.viewerBasePricePublication);
     const publicationToggle = page.locator('[data-viewer-base-price-publication]');
     const publicationNote = page.locator("#viewer-base-price-publication-note");
@@ -370,7 +371,7 @@ async function main() {
     // Reload from the persisted V5 fixture to prove the typed price returns to the editor.
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
-    await page.locator('[data-admin-tab="pricing"]').click();
+    await selectAdminSection(page, "pricing");
     const reloadedCocoaPrice = page.locator('input[data-price-role="frontFinishAdjustment"][data-price-id="cocoa"]');
     const reloadedCocoaType = page.locator('[data-price-rule-type][data-price-role="frontFinishAdjustment"][data-price-id="cocoa"]');
     const reloadedItemBase = page.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
@@ -384,7 +385,7 @@ async function main() {
     assert.equal(await reloadedItemBase.inputValue(), "1234.56",
       "fresh Admin readback restores the authored V5 base price");
     assert.equal(putCount, 1, "reloading the persisted price performs no additional write");
-    await page.locator('[data-admin-tab="stages"]').click();
+    await selectAdminSection(page, "stages");
     await page.locator('[data-move-hierarchy-group="finishes|stone|-1"]').click();
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
@@ -493,7 +494,7 @@ async function main() {
       (sections) => sections.map((section) => section.dataset.hierarchySection)
     ), ["fronts"]);
 
-    await page.locator('[data-admin-tab="finishes"]').click();
+    await selectAdminSection(page, "finishes");
     await page.waitForSelector('[data-finish-scope="cocoa"]');
     const cocoaFinishBefore = current.finishes.find((finish) => finish.id === "cocoa");
     assert.ok(cocoaFinishBefore?.enabled && cocoaFinishBefore.scope === "global",
@@ -528,7 +529,7 @@ async function main() {
     assert.equal(putCount, 6);
 
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="finishes"]').click();
+    await selectAdminSection(page, "finishes");
     await page.waitForSelector('[data-finish-scope="cocoa"]');
     assert.equal(await page.locator('[data-finish-scope="cocoa"]').inputValue(), "local",
       "reloading Admin reads back the persisted local finish scope");
@@ -553,7 +554,7 @@ async function main() {
       components: "components", requirements: "requirements"
     };
     const inputValue = (value) => Array.isArray(value) ? value.join("\n") : value;
-    await page.locator('[data-admin-tab="objects"]').click();
+    await selectAdminSection(page, "objects");
     await page.locator("#objectSelector").selectOption("0");
     await object.waitFor();
     const objectFieldLabels = await page.evaluate(() => window.CASA_UI_COPY.admin.objectContentFields);
@@ -621,7 +622,7 @@ async function main() {
       "normalized V5 write/readback changes only the selected object, three asset paths and revision");
 
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="objects"]').click();
+    await selectAdminSection(page, "objects");
     await page.locator("#objectSelector").selectOption("0");
     await page.locator('[data-object-tab="content"]').click();
     for (const [field, selector] of Object.entries(fields)) {
@@ -662,7 +663,7 @@ async function main() {
       beforeInitialEdit.stages.some((stage) => stage.groups.some((group) =>
         group.sections.some((section) => section.itemIds.includes(item.id)))))?.id;
     assert.ok(serviceId, "fixture contains a placed catalog service");
-    await page.locator('[data-admin-tab="stages"]').click();
+    await selectAdminSection(page, "stages");
     const configControl = (id) => page.locator(`[data-initial-configurator-entity="${id}"]`);
     const viewerControl = (id) => page.locator(`[data-initial-viewer-entity="${id}"]`);
     const serviceControl = page.locator(`[data-initial-service="${serviceId}"]`);
@@ -753,7 +754,7 @@ async function main() {
       "normalized save changes only selected initial state, nominal dimensions and revision");
 
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="stages"]').click();
+    await selectAdminSection(page, "stages");
     assert.equal(await configControl(moduleId).isChecked(), nextConfig);
     assert.equal(await viewerControl(moduleId).isChecked(), beforeInitialEdit.initialState.viewerEntities[moduleId]);
     assert.equal(await viewerControl(viewerModuleId).isChecked(), nextViewer);
@@ -788,7 +789,7 @@ async function main() {
       while (!(await materialCard.count()) && await next.isEnabled()) await next.click();
       assert.equal(await materialCard.count(), 1, "material exists in the paginated library");
     };
-    await page.locator('[data-admin-tab="finishes"]').click();
+    await selectAdminSection(page, "finishes");
     page.once("dialog", dialog => dialog.accept(materialLabel));
     await page.locator("#addMaterialButton").click();
     await materialCard.waitFor();
@@ -863,7 +864,7 @@ async function main() {
       "material save preserves entire V5 document, adds only intended material and dependent references");
 
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="finishes"]').click();
+    await selectAdminSection(page, "finishes");
     await findMaterial();
     assert.equal(await kind.inputValue(), "texture");
     assert.equal(await texture.inputValue(), texturePath);
@@ -873,12 +874,12 @@ async function main() {
     for (const target of ["fronts-all", "stone-all", "handle:" + handleId]) {
       assert.equal(await materialTarget(target).isChecked(), true, target + " persists after reload");
     }
-    await page.locator('[data-admin-tab="pricing"]').click();
+    await selectAdminSection(page, "pricing");
     for (const role of ["frontFinishAdjustment", "globalAdjustment"]) {
       assert.equal(await page.locator(`input[data-price-role="${role}"][data-price-id="${materialId}"]`).inputValue(), "0.00",
         role + " has an explicit zero price after reload");
     }
-    await page.locator('[data-admin-tab="finishes"]').click();
+    await selectAdminSection(page, "finishes");
     await materialCard.locator(`[data-remove-material="${materialId}"]`).click();
     assert.equal(await materialCard.count(), 0, "removed material is absent from draft library");
     assert.equal(putCount, 9, "removal does not write before explicit Save");
@@ -891,14 +892,14 @@ async function main() {
     assert.deepEqual(current, expectedRemoved,
       "removal cleans material, groups, handle association, finish and dynamic price rules, preserving all preexisting data");
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="finishes"]').click();
+    await selectAdminSection(page, "finishes");
     const nextMaterialPage = page.locator("#materialPager button").last();
     for (;;) {
       assert.equal(await materialCard.count(), 0, "removed material stays absent on every reloaded page");
       if (!(await nextMaterialPage.isEnabled())) break;
       await nextMaterialPage.click();
     }
-    await page.locator('[data-admin-tab="pricing"]').click();
+    await selectAdminSection(page, "pricing");
     assert.equal(await page.locator(`[data-price-id="${materialId}"]`).count(), 0, "removed material has no residual price controls");
     assert.equal(putCount, 10, "material reload is read-only");
     assert.deepEqual(current, expectedRemoved);
@@ -925,7 +926,7 @@ async function main() {
       while (!(await availabilityToggle.count()) && await next.isEnabled()) await next.click();
       assert.equal(await availabilityToggle.count(), 1);
     };
-    await page.locator('[data-admin-tab="finishes"]').click();
+    await selectAdminSection(page, "finishes");
     await findFinish();
     const initialSelector = page.locator("[data-initial-finish]");
     const finishCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.finishes);
@@ -951,7 +952,7 @@ async function main() {
     assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA);
     assert.deepEqual(current, expectedAvailability, "native V5 save changes only availability, reconciled default and revision");
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="finishes"]').click();
+    await selectAdminSection(page, "finishes");
     await findFinish();
     assert.equal(await availabilityToggle.isChecked(), false);
     assert.equal(await initialSelector.inputValue(), fallbackFinishId);
@@ -989,7 +990,7 @@ async function main() {
       while (!(await initialHandleSelector.count()) && await next.isEnabled()) await next.click();
       assert.equal(await initialHandleSelector.count(), 1, "initial handle selector is available on its material page");
     };
-    await page.locator('[data-admin-tab="finishes"]').click();
+    await selectAdminSection(page, "finishes");
     await findHandleAvailabilityToggle();
     assert.equal(await handleAvailabilityToggle.isChecked(), true);
     const handleAvailabilityWriteCount = putCount;
@@ -1021,7 +1022,7 @@ async function main() {
     assert.deepEqual(current, expectedHandleDisabled,
       "native V5 save changes only handle eligibility and revision");
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="finishes"]').click();
+    await selectAdminSection(page, "finishes");
     await findHandleAvailabilityToggle();
     assert.equal(await handleAvailabilityToggle.isChecked(), false, "fresh readback preserves disabled handle availability");
     await findInitialHandleSelector();
@@ -1054,7 +1055,7 @@ async function main() {
     assert.deepEqual(current, expectedHandleEnabled,
       "reenabling handle changes only public eligibility and revision");
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="finishes"]').click();
+    await selectAdminSection(page, "finishes");
     await findHandleAvailabilityToggle();
     assert.equal(await handleAvailabilityToggle.isChecked(), true, "fresh readback preserves reenabled handle availability");
     await findInitialHandleSelector();
@@ -1100,7 +1101,7 @@ async function main() {
       assert.equal(putCount, rulesPutCount, "invalid rule cannot issue a PUT");
       assert.deepEqual(current, beforeRules, "invalid rule cannot alter persistence");
     };
-    await page.locator('[data-admin-tab="rules"]').click();
+    await selectAdminSection(page, "rules");
     const dependencyId = await addRule("#addDependencyButton", dependencyIds);
     const dependency = dependencyCard(dependencyId);
     const [requiredA, requiredB, dependent] = catalog.modules.slice(0, 3).map(module => module.entityId);
@@ -1179,7 +1180,7 @@ async function main() {
     assert.deepEqual(current, expectedRules, "save changes only intended rule fields and revision");
 
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="rules"]').click();
+    await selectAdminSection(page, "rules");
     assert.equal(await select(dependency, "dependency-dependent").inputValue(), dependent);
     assert.deepEqual(await select(dependency, "dependency-requires").locator("option:checked").evaluateAll(options => options.map(option => option.value)), requirements);
     for (const [attribute, value] of [["event-action","set-dimension"],["event-trigger",requiredA],["event-when","enabled"],["event-target",dependent],["event-dimension","width"],["event-value","420"]]) {
@@ -1220,7 +1221,7 @@ async function main() {
     const restoredRules = administrationV5.normalize({ ...beforeRules, revision: beforeRules.revision + 2 });
     assert.deepEqual(current, restoredRules, "removal and legacy restoration preserve all preexisting fields");
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="rules"]').click();
+    await selectAdminSection(page, "rules");
     assert.deepEqual(await dependencyIds(), beforeRules.dependencies.map(rule => rule.id));
     assert.deepEqual(await eventIds(), beforeRules.events.map(rule => rule.id));
     assert.equal(await select(eventCard(legacy.id), "event-depth").inputValue(), String(legacy.valueMm));
@@ -1231,7 +1232,7 @@ async function main() {
       draftOnly:true, nativeV5:true, fullDocumentEqual:true, reload:true, restored:true
     }));
 
-    await page.locator('[data-admin-tab="stages"]').click();
+    await selectAdminSection(page, "stages");
     const beforeConcurrentSave = structuredClone(current);
     const concurrentStageLabel = "Acabamentos concorrentes";
     const conflictWriteCount = putCount;
@@ -1325,7 +1326,7 @@ async function main() {
     wrongReadback = false;
     const beforePricePublication = structuredClone(current);
     const pricePublicationToggle = page.locator("[data-viewer-base-price-publication]");
-    await page.locator('[data-admin-tab="pricing"]').click();
+    await selectAdminSection(page, "pricing");
     assert.equal(await pricePublicationToggle.isChecked(), beforePricePublication.viewerPricePublication?.enabled === true);
     const publicationWriteCount = putCount;
     await pricePublicationToggle.check();
@@ -1425,7 +1426,7 @@ async function main() {
       "the recovered save persists the complete document with price publication disabled");
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
-    await page.locator('[data-admin-tab="pricing"]').click();
+    await selectAdminSection(page, "pricing");
     assert.equal(await pricePublicationToggle.isChecked(), false, "fresh V5 readback restores the explicit price-publication revocation");
     assert.equal(putCount, publicationWriteCount + 4, "fresh permission readback performs no write");
     assert.deepEqual(current, expectedDisabledPublication);
@@ -1447,7 +1448,7 @@ async function main() {
     assert.deepEqual(current, expectedRestoredPublication, "the synthetic fixture returns to its initial enabled policy");
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
-    await page.locator('[data-admin-tab="pricing"]').click();
+    await selectAdminSection(page, "pricing");
     assert.equal(await pricePublicationToggle.isChecked(), true, "fresh readback restores the synthetic fixture's initial policy");
     assert.equal(putCount, publicationWriteCount + 5, "restored permission readback performs no write");
     assert.deepEqual(current, expectedRestoredPublication);
@@ -1461,7 +1462,7 @@ async function main() {
 
     // CMP-017: stage participation is a separate saved policy from initial
     // service selection. Exercise a populated, optional stage only.
-    await page.locator('[data-admin-tab="stages"]').click();
+    await selectAdminSection(page, "stages");
     const beforeStageAvailability = structuredClone(current);
     const editableStage = beforeStageAvailability.stages.find((stage) =>
       !["modules", "summary"].includes(stage.kind || stage.id)
@@ -1502,7 +1503,7 @@ async function main() {
       "stage availability does not change initial service or entity selections");
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForSelector(`[data-hierarchy-stage="${stageId}"]`);
-    await page.locator('[data-admin-tab="stages"]').click();
+    await selectAdminSection(page, "stages");
     assert.equal(await page.locator(`[data-stage-enabled="${stageId}"]`).isChecked(), nextStageEnabled,
       "fresh Admin readback restores saved stage availability");
     assert.deepEqual(await page.locator("[data-initial-service]").evaluateAll((inputs) =>
@@ -1536,7 +1537,7 @@ async function main() {
       "reactivating a stage does not change initial service or entity selections");
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForSelector(`[data-hierarchy-stage="${stageId}"]`);
-    await page.locator('[data-admin-tab="stages"]').click();
+    await selectAdminSection(page, "stages");
     assert.equal(await stageAvailabilityToggle.isChecked(), editableStage.enabled,
       "fresh Admin readback restores the reactivated stage");
     assert.deepEqual(await page.locator("[data-initial-service]").evaluateAll((inputs) =>
@@ -1552,7 +1553,7 @@ async function main() {
 
     // CMP-017: revoke the public price permission with keyboard, explicit
     // Save and fresh readback. This is separate from stage availability.
-    await page.locator('[data-admin-tab="pricing"]').click();
+    await selectAdminSection(page, "pricing");
     const beforePriceRevocation = structuredClone(current);
     assert.equal(await pricePublicationToggle.isChecked(), true, "revocation fixture starts with public prices enabled");
     const priceRevocationWriteCount = putCount;
@@ -1577,7 +1578,7 @@ async function main() {
     assert.deepEqual(current.initialState, beforePriceRevocation.initialState, "revoking publication does not alter initial choices");
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
-    await page.locator('[data-admin-tab="pricing"]').click();
+    await selectAdminSection(page, "pricing");
     assert.equal(await pricePublicationToggle.isChecked(), false, "fresh Admin readback restores public prices as disabled");
     assert.equal(putCount, priceRevocationWriteCount + 1, "price revocation readback performs no write");
     assert.deepEqual(current, expectedPriceRevocationReadback);
@@ -1603,7 +1604,7 @@ async function main() {
       Array.from(element.labels || []).map((label) => label.textContent.trim()).join(" ").trim()
     );
 
-    await page.locator('[data-admin-tab="finishes"]').click();
+    await selectAdminSection(page, "finishes");
     const initialFinish = await selectMaterialControl("[data-initial-finish]");
     const initialFinishLabel = await accessibleLabel(initialFinish);
     const finishOptions = await initialFinish.locator("option").evaluateAll((options) =>
@@ -1666,7 +1667,7 @@ async function main() {
       "defaults do not change handle-material associations");
 
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="finishes"]').click();
+    await selectAdminSection(page, "finishes");
     const finishReadback = await selectMaterialControl("[data-initial-finish]");
     assert.equal(await finishReadback.inputValue(), nextInitialFinish, "fresh readback restores the initial finish");
     assert.equal(await accessibleLabel(finishReadback), initialFinishLabel);
@@ -1693,7 +1694,7 @@ async function main() {
     }
 
     // DOM-009 / CMP-017 / TST-021: preserve an authored content draft across a transient save failure.
-    await page.locator('[data-admin-tab="objects"]').click();
+    await selectAdminSection(page, "objects");
     await page.locator("#objectSelector").selectOption("0");
     const authoredDescription = object.locator("[data-object-description]");
     const beforeAuthoredFailure = structuredClone(current);
@@ -1701,9 +1702,9 @@ async function main() {
     const authoredSaveCount = putCount;
     await authoredDescription.fill(authoredDescriptionValue);
     const tabSwitchWriteCount = putCount;
-    await page.locator('[data-admin-tab="stages"]').click();
+    await selectAdminSection(page, "stages");
     assert.equal(putCount, tabSwitchWriteCount, "switching Admin tabs does not persist authored content");
-    await page.locator('[data-admin-tab="objects"]').click();
+    await selectAdminSection(page, "objects");
     await page.locator("#objectSelector").selectOption("0");
     assert.equal(await authoredDescription.inputValue(), authoredDescriptionValue,
       "authored content draft survives switching away from and back to its tab");
@@ -1752,7 +1753,7 @@ async function main() {
       "successful retry persists the authored field and preserves the rest of the V5 document");
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
-    await page.locator('[data-admin-tab="objects"]').click();
+    await selectAdminSection(page, "objects");
     await page.locator("#objectSelector").selectOption("0");
     assert.equal(await object.locator("[data-object-description]").inputValue(), authoredDescriptionValue,
       "fresh Admin readback restores the saved authored content");
@@ -1760,7 +1761,7 @@ async function main() {
     console.log("M2D_ADMIN_AUTHORED_SAVE_FAILURE_RECOVERY PASS");
 
     // DOM-009 / TST-002: object re-render keeps authored drafts attached to each object.
-    await page.locator('[data-admin-tab="objects"]').click();
+    await selectAdminSection(page, "objects");
     const objectSelector = page.locator("#objectSelector");
     const secondObjectId = catalog.modules[1].entityId;
     assert.notEqual(secondObjectId, objectId, "fixture provides a second authored object");
@@ -1816,7 +1817,7 @@ async function main() {
     });
     assert.deepEqual(current, expectedObjectSelectionReadback, "V5 readback preserves both object records");
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="objects"]').click();
+    await selectAdminSection(page, "objects");
     await objectSelector.selectOption("0");
     assert.equal(await object.getByRole("textbox", { name: objectFieldNames.title, exact: true }).inputValue(),
       firstObjectTitleDraft, "reload restores the first object title");
@@ -1842,7 +1843,7 @@ async function main() {
     assert.ok(authoredSection && authoredStage.groups.length > 1);
     const nextComponent = authoredSection.component === "choice-cards" ? "choice-grid" : "choice-cards";
     const nextSpan = authoredGroup.columnSpan === 1 ? 2 : 1;
-    await page.locator('[data-admin-tab="stages"]').click();
+    await selectAdminSection(page, "stages");
     await page.locator('[data-stage-label="finishes"]').fill("");
     await page.locator('[data-stage-enabled="finishes"]').setChecked(!authoredStage.enabled);
     assert.equal(await page.locator('[data-stage-label="finishes"]').inputValue(), "", "stage availability preserves the incomplete label");
@@ -1874,7 +1875,7 @@ async function main() {
     assert.deepEqual(lastPut, hierarchyCandidate, "the V5 candidate preserves all unrelated fields");
     assert.deepEqual(current, administrationV5.normalize({ ...hierarchyCandidate, revision: beforeHierarchyAuthoring.revision + 1 }));
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="stages"]').click();
+    await selectAdminSection(page, "stages");
     assert.equal(await page.locator('[data-stage-label="finishes"]').inputValue(), "Acabamentos autorais");
     assert.equal(await page.locator('[data-group-label="finishes|stone"]').inputValue(), "Grupo de pedra");
     assert.equal(await page.locator('[data-section-label="finishes|stone|stone-packages"]').inputValue(), "Pacotes de pedra");
@@ -1918,14 +1919,14 @@ async function main() {
     assert.equal(putCount, structuralWriteCount + 1, "corrected draft is published once");
     assert.deepEqual(current.stages.find(stage => stage.id === "finishes").groups.map(group => group.id), expectedOrder);
     await page.reload({ waitUntil: "networkidle" });
-    await page.locator('[data-admin-tab="stages"]').click();
+    await selectAdminSection(page, "stages");
     assert.deepEqual(await page.locator('[data-hierarchy-stage="finishes"] [data-hierarchy-group]').evaluateAll(
       groups => groups.map(group => group.dataset.hierarchyGroup)
     ), expectedOrder, "structural draft is preserved after a fresh read");
     console.log("M2D_ADMIN_STRUCTURAL_DRAFT PASS");
 
     // TST-021 / CMP-017: an empty optional stage stays disabled and explains why.
-    await page.locator('[data-admin-tab="stages"]').click();
+    await selectAdminSection(page, "stages");
     const emptyAvailabilityPolicy = await page.evaluate(() =>
       window.CASA_UI_COPY.admin.stages.emptyAvailabilityPolicy
     );
@@ -1985,7 +1986,7 @@ async function main() {
     historyPage.setDefaultTimeout(10000);
     try {
       await historyPage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
-      await historyPage.locator('[data-admin-tab="pricing"]').click();
+      await selectAdminSection(historyPage, "pricing");
       const price = historyPage.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
       await price.fill("7654.32");
       await price.press("Tab");
@@ -2073,7 +2074,7 @@ async function main() {
           email: "admin@example.test", roles: ["admin"], app_metadata: { roles: ["admin"] }
         });
       });
-      await racePage.locator('[data-admin-tab="pricing"]').click();
+      await selectAdminSection(racePage, "pricing");
       const racePrice = racePage.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
       await racePrice.fill("777.77");
       await racePrice.press("Tab");
@@ -2113,7 +2114,7 @@ async function main() {
     });
     try {
       await saveRacePage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
-      await saveRacePage.locator('[data-admin-tab="pricing"]').click();
+      await selectAdminSection(saveRacePage, "pricing");
       const price = saveRacePage.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
       await price.fill("2345.67");
       await price.press("Tab");
@@ -2127,7 +2128,7 @@ async function main() {
           email: "admin@example.test", roles: ["admin"], app_metadata: { roles: ["admin"] }
         });
       });
-      await saveRacePage.locator('[data-admin-tab="pricing"]').click();
+      await selectAdminSection(saveRacePage, "pricing");
       await price.fill("9876.54");
       await price.press("Tab");
       releaseReadback();
@@ -2187,7 +2188,7 @@ async function main() {
       });
       try {
         await uncertainPage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
-        await uncertainPage.locator('[data-admin-tab="pricing"]').click();
+        await selectAdminSection(uncertainPage, "pricing");
         const price = uncertainPage.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
         const amount = { put: "3456.78", readback: "4567.89", "invalid-put": "5678.90", "invalid-readback": "6789.01" }[failure];
         await price.fill(amount);
@@ -2202,7 +2203,7 @@ async function main() {
         assert.equal(putCount, writesBefore + 1, "uncertain publication is never automatically retried");
         assert.equal(current.pricing.roles.itemBase["module-01"].cents, Math.round(Number(amount) * 100));
         await uncertainPage.reload({ waitUntil: "domcontentloaded" });
-        await uncertainPage.locator('[data-admin-tab="pricing"]').click();
+        await selectAdminSection(uncertainPage, "pricing");
         assert.equal(await price.inputValue(), amount, "reload confirms the persisted fixture");
         assert.equal(putCount, writesBefore + 1);
       } finally {
