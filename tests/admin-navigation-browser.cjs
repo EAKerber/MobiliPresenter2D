@@ -208,6 +208,36 @@ const server = http.createServer((req, res) => {
       await development.getByLabel("ID do endereço na campanha").selectOption("addr-1");
       await development.getByLabel("Nome",{exact:true}).fill("Empreendimento teste");
       await development.getByRole("button",{name:"Remover registro"}).click();
+      // Draft references expose only revisions belonging to the selected scope.
+      const type=editor.getByRole("combobox",{name:"Tipo de registro"});
+      await type.selectOption("collections");
+      await editor.getByRole("button",{name:"Adicionar registro"}).click();
+      const collection=editor.getByRole("group",{name:"Coleções",exact:true});
+      await collection.getByLabel("Identificador",{exact:true}).fill("k1");
+      await type.selectOption("priceBooks");
+      await editor.getByRole("button",{name:"Adicionar registro"}).click();
+      const book=editor.getByRole("group",{name:"Tabelas de preços",exact:true});
+      await book.getByLabel("ID da campanha").selectOption("camp-1");
+      await book.getByLabel("ID da coleção").selectOption("k1");
+      await book.getByLabel("Revisão da coleção").selectOption("1");
+      await book.getByLabel("Revisão",{exact:true}).fill("2");
+      await type.selectOption("bindings");
+      await editor.getByRole("button",{name:"Adicionar registro"}).click();
+      const binding=editor.getByRole("group",{name:"Vínculos",exact:true});
+      await binding.getByLabel("ID da campanha").selectOption("camp-1");
+      await binding.getByLabel("ID da coleção").selectOption("k1");
+      await binding.getByLabel("Revisão da coleção").selectOption("1");
+      assert.deepEqual(await binding.getByLabel("Revisão da tabela de preços").locator("option").evaluateAll(
+        options=>options.map(option=>option.value)),["","2"]);
+      await binding.getByLabel("Revisão da tabela de preços").selectOption("2");
+      // Discard the synthetic incomplete records without publishing.
+      await editor.getByRole("button",{name:"Remover registro"}).click();
+      await type.selectOption("priceBooks");
+      await editor.getByRole("combobox",{name:"Registro",exact:true}).selectOption("0");
+      await editor.getByRole("button",{name:"Remover registro"}).click();
+      await type.selectOption("collections");
+      await editor.getByRole("combobox",{name:"Registro",exact:true}).selectOption("0");
+      await editor.getByRole("button",{name:"Remover registro"}).click();
       await editor.getByRole("combobox",{name:"Tipo de registro"}).selectOption("campaigns");
       await editor.getByRole("combobox",{name:"Registro",exact:true}).selectOption("0");
       await campaign.getByLabel("Nome",{exact:true}).fill("Nome alterado");
