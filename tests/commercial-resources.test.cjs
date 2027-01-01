@@ -137,3 +137,21 @@ test("new policies require net commission; legacy gross policies cannot resolve 
   assert.equal(resources.resolvePolicy(data, { resource: { campaignId: "alpha" },
     negotiation: { configuration: config() } }), null);
 });
+test("draft policy revisions preserve approved scope until approval or retirement",()=>{
+  const data=fixture(), args={resource:{campaignId:"alpha"},negotiation:{configuration:config()}};
+  const draft=structuredClone(data.policies[0]);
+  draft.revision=2;draft.status="draft";draft.approval=null;draft.commission.bps=700;
+  data.policies.push(draft);
+  assert.equal(resources.validResources(data),true);
+  assert.equal(resources.resolvePolicy(data,args).commission.bps,500);
+  const approved=structuredClone(draft);approved.revision=3;approved.status="approved";approved.approval=approval;
+  data.policies.push(approved);
+  const policy=resources.resolvePolicy(data,args);
+  assert.equal(policy.revision,3);
+  const result=commercial.calculateCommercial(args.negotiation.configuration,policy,500);
+  assert.equal(result.commissionCents,Math.round(result.netCents*0.07));
+  const retired=structuredClone(approved);retired.revision=4;retired.status="retired";retired.approval=null;
+  data.policies.push(retired);
+  assert.equal(resources.resolvePolicy(data,args),null);
+  assert.equal(resources.resolvePolicy(data,{...args,resource:{campaignId:"beta"}}),null);
+});

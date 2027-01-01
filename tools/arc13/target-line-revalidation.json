@@ -3,7 +3,7 @@
   "sourcePins": {
     "app/app.js": "83f05aa7d9a7551bd7ebffdc64e0184076063524a3b2c0fd713c866ed3619368",
     "app/admin/admin.js": "293fd0c445d847f87e0dc0db2b73a50776b6c7dba2b8763ea6bdcd1d6d836895",
-    "app/core/private-navigation.js": "73e113d6cf1391963016be7417d9fd90034219cb88a83618c51c475f51ec4676",
+    "app/core/private-navigation.js": "875c5f3c2121852839c636f4b1c031ac58fb8586806359128ff389aa7f587da6",
     "app/viewer/viewer.js": "0ec17aa861cbd4fbf611c7cfba99f7523d19c9980e24968befaff9635485344e",
     "app/index.html": "7f518177debc1a38208f6822a23adebf87ef1ca5a6811db088573ee793224642",
     "app/access/manage.js": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
@@ -588,7 +588,7 @@
       131,
       "property:textContent",
       "copy(\"navigation.privateAccessState.lookupFailure\", \"Não foi possível verificar o acesso. Feche e abra o menu para tentar novamente.\")",
-      143
+      178
     ],
     [
       "app/index.html",

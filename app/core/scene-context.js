@@ -71,9 +71,9 @@
       return { context: current, state, changed: true };
     }
     function update(mutator) {
-      const result = mutator(state);
-      cache = new Map();
-      return result;
+      // A mutator may change state before throwing. Never retain its old cache.
+      try { return mutator(state); }
+      finally { cache = new Map(); }
     }
     function cached(key, calculate) {
       if (!cache.has(key)) cache.set(key, calculate(current, state));

@@ -80,7 +80,7 @@
     // Both publications must agree. An unknown or hidden module cannot be
     // resurrected by the campaign response.
     const previous = projection.publicState.viewerEntities || projection.publicState.entities;
-    if (modules.length !== allowed.size || modules.some(module => !previous?.[module.id])) throw new TypeError("campaign_projection_mismatch");
+    if (modules.length !== allowed.size || new Set(modules.map(module => module.id)).size !== allowed.size || modules.some(module => !previous?.[module.id])) throw new TypeError("campaign_projection_mismatch");
     const visibility = Object.fromEntries(modules.map(module => [module.id, true]));
     const { viewerEntities, entities, availableFinishes, ...rest } = projection.publicState;
     const finishes = availableFinishes.filter(finish => finish.id === rest.finishId);

@@ -88,7 +88,8 @@
       commercialAccess: Object.freeze({
         loading: "Verificando acesso comercial…",
         denied: "Nenhum acesso comercial ativo.",
-        failure: "Não foi possível verificar o acesso comercial."
+        failure: "Não foi possível verificar o acesso comercial.",
+        retry: "Tentar novamente"
       }),
       privateAccessState: Object.freeze({
         loading: "Verificando acesso…",

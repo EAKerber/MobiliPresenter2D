@@ -117,3 +117,13 @@ test("context requests never use cached data or fallback on failure", async () =
     assert.equal((await api.load(requested, scene)).campaignId, "alpha");
   } finally { globalThis.fetch = old; }
 });
+
+test("viewer rejects duplicate projected modules even when the count matches", () => {
+  const context = api.validate({ ...payload, modules: [
+    { id: "module-01", status: "available" }, { id: "module-02", status: "available" }
+  ] }, requested, scene);
+  const projection = { publicModules: [{ id: "module-01" }, { id: "module-01" }],
+    publicState: { viewerEntities: { "module-01": true, "module-02": true }, finishId: "f1",
+      availableFinishes: [{ id: "f1" }] } };
+  assert.throws(() => api.applyViewer(projection, context), /campaign_projection_mismatch/);
+});

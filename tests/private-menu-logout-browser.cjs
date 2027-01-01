@@ -252,11 +252,20 @@ async function verifyHeaderSessions(browser, origin) {
         shell.route + " removed private link returns focus to menu toggle");
       await expectState([],copy.privateAccessState.denied,denied.email);
       // A seller receives the commercial entry only after the server confirms a grant.
+      let commercialLookups = 0;
       await page.route("**/api/commercial-access", route => route.fulfill({
-        status: 200, contentType: "application/json", body: JSON.stringify({ allowed: true })
+        status: ++commercialLookups === 1 ? 503 : 200, contentType: "application/json",
+        body: JSON.stringify({ allowed: commercialLookups > 1 })
       }));
       await emit("login", { id: "seller-1", email: "seller@example.test", roles: ["seller"] });
+      const retryCommercial = privateGroup.getByRole("button", { name: "Tentar novamente" });
+      await retryCommercial.waitFor({ state: "visible" });
+      assert.equal(await privateGroup.locator('a[href="/commercial/"]').count(), 0);
+      await retryCommercial.focus();
+      await page.keyboard.press("Enter");
       await privateGroup.locator('a[href="/commercial/"]').waitFor({ state: "visible" });
+      assert.equal(commercialLookups, 2);
+      assert.equal(await privateGroup.locator('a[href="/commercial/"]').evaluate(el => document.activeElement === el), true);
       await expectState(["/commercial/"], null, "seller@example.test");
       await page.unroute("**/api/commercial-access");
 

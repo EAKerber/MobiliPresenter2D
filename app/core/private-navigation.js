@@ -123,13 +123,48 @@ if (header) {
         const note = document.createElement("p");
         note.className = "private-menu__note";
         note.textContent = copy("navigation.commercialAccess.loading", "Verificando acesso comercial…"); privateGroup.append(note);
-        fetch("/api/commercial-access", { credentials: "same-origin", cache: "no-store" })
-          .then(response => response.ok ? response.json() : null).then(result => {
+        let retry = null;
+        const loadCommercialAccess = async () => {
+          if (retry?.disabled) return;
+          const hadFocus = document.activeElement === retry;
+          if (retry) retry.disabled = true;
+          note.textContent = copy("navigation.commercialAccess.loading", "Verificando acesso comercial…");
+          try {
+            const response = await fetch("/api/commercial-access", { credentials: "same-origin", cache: "no-store" });
+            if (!response.ok) throw new Error("lookup_failed");
+            const result = await response.json();
+            if (typeof result?.allowed !== "boolean") throw new Error("invalid_response");
             if (!privateGroup.isConnected || activeUser !== user) return;
-            note.remove();
-            if (result?.allowed === true) privateGroup.append(makeLink("/commercial/", copy("navigation.privateMenu.commercial", "Negociações")));
-            else { note.textContent = copy("navigation.commercialAccess.denied", "Nenhum acesso comercial ativo."); privateGroup.append(note); }
-          }).catch(() => { if (privateGroup.isConnected) note.textContent = copy("navigation.commercialAccess.failure", "Não foi possível verificar o acesso comercial."); });
+            if (result.allowed) {
+              note.remove();
+              const link = makeLink("/commercial/", copy("navigation.privateMenu.commercial", "Negociações"));
+              privateGroup.append(link);
+              retry?.remove();
+              if (hadFocus && [document.body, retry].includes(document.activeElement)) link.focus();
+            } else {
+              note.textContent = copy("navigation.commercialAccess.denied", "Nenhum acesso comercial ativo.");
+              retry?.remove();
+              if (hadFocus && [document.body, retry].includes(document.activeElement)) toggle.focus();
+            }
+          } catch {
+            if (!privateGroup.isConnected || activeUser !== user) return;
+            note.textContent = copy("navigation.commercialAccess.failure", "Não foi possível verificar o acesso comercial.");
+            if (!retry) {
+              retry = document.createElement("button");
+              retry.type = "button";
+              retry.className = "button button--secondary";
+              retry.textContent = copy("navigation.commercialAccess.retry", "Tentar novamente");
+              retry.addEventListener("click", loadCommercialAccess);
+              privateGroup.append(retry);
+            }
+          } finally {
+            if (retry) {
+              retry.disabled = false;
+              if (hadFocus && retry.isConnected && document.activeElement === document.body) retry.focus();
+            }
+          }
+        };
+        void loadCommercialAccess();
       } else if (user?.temporarySession) {
         privateGroup.append(makeLink("/config/", copy("navigation.privateMenu.configurator", "Configurador")));
       } else if (loading) {

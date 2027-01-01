@@ -91,7 +91,7 @@ function validResources(resources) {
     }
   }
   const scopes = new Set();
-  for (const row of latest(resources.policies)) {
+  for (const row of effectivePolicies(resources.policies)) {
     if (row.status !== "approved") continue;
     const scope = JSON.stringify([row.campaignId, row.collectionId, row.collectionRevision]);
     if (scopes.has(scope)) return false;
@@ -104,6 +104,11 @@ function latest(rows) {
   const byId = new Map();
   for (const row of rows) if (!byId.has(row.id) || byId.get(row.id).revision < row.revision) byId.set(row.id, row);
   return [...byId.values()];
+}
+
+// Draft revisions do not withdraw an approved policy. A retired revision does.
+function effectivePolicies(rows) {
+  return latest(rows.filter(row => row.status !== "draft"));
 }
 
 function references(resources) {
@@ -201,7 +206,7 @@ function resolvePolicy(resources, { resource, negotiation }) {
   if (!validResources(resources) || !commercial.validConfigurationSnapshot(negotiation?.configuration)) return null;
   const config = negotiation.configuration, c = config.context;
   if (c.campaignId !== resource?.campaignId) return null;
-  const rows = latest(resources.policies).filter(item => item.status === "approved" && item.campaignId === c.campaignId
+  const rows = effectivePolicies(resources.policies).filter(item => item.status === "approved" && item.campaignId === c.campaignId
     && item.collectionId === c.collectionId && item.collectionRevision === c.collectionRevision);
   if (rows.length !== 1) return null;
   const row = rows[0], costs = [];

@@ -164,7 +164,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
+          "blobSha": "b4e733c40a4a0f348648374dde31a2fef59ba561"
         },
         "commandToken": "access-manager-session.test.mjs"
       },
@@ -187,7 +187,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
+          "blobSha": "b4e733c40a4a0f348648374dde31a2fef59ba561"
         },
         "commandToken": "access-manager-session.test.mjs"
       },
@@ -1602,7 +1602,7 @@
         },
         {
           "path": "app/core/private-navigation.js",
-          "blobSha": "7064afa2336a4cc9bc1c1c2aa696ebf9680fe82c"
+          "blobSha": "e0c1c0d58a294018cd535edbe452b2e7f7fae1c3"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -1650,7 +1650,7 @@
         },
         {
           "path": "tests/ci/access-surface-boundaries.test.mjs",
-          "blobSha": "899ee481e192d327515e80dd239ee5d5570cc99f"
+          "blobSha": "9dae40128e782ec28f4c5a0fc12fe9a762c3f739"
         },
         {
           "path": "tests/ui-theme-browser.cjs",
@@ -1676,7 +1676,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
+          "blobSha": "b4e733c40a4a0f348648374dde31a2fef59ba561"
         },
         {
           "path": ".github/workflows/development-viewer-nav005-semantic.yml",
@@ -1753,18 +1753,18 @@
           },
           "source": {
             "path": "app/core/private-navigation.js",
-            "blobSha": "7064afa2336a4cc9bc1c1c2aa696ebf9680fe82c"
+            "blobSha": "e0c1c0d58a294018cd535edbe452b2e7f7fae1c3"
           },
           "assertions": [
             {
               "path": "tests/ci/access-surface-boundaries.test.mjs",
-              "blobSha": "899ee481e192d327515e80dd239ee5d5570cc99f",
+              "blobSha": "9dae40128e782ec28f4c5a0fc12fe9a762c3f739",
               "anchor": "auth callbacks cannot reopen a suspended menu"
             }
           ],
           "workflow": {
             "path": ".github/workflows/development-access-dto-boundary.yml",
-            "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
+            "blobSha": "b4e733c40a4a0f348648374dde31a2fef59ba561"
           },
           "canonicalDenominator": false
         },
@@ -1967,11 +1967,11 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "afaef4b0c673d78976a27c2d46a8adb24a40a1b7"
+          "blobSha": "2ad2a290ce6d0c574960bc4d0167a8a5d30ec04e"
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "2a88a98b47e975706bb9b850749a8458aa74712c"
+          "blobSha": "dcd5ab8b457e4dd9a58a02515dfd39d194085467"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -2049,7 +2049,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "afaef4b0c673d78976a27c2d46a8adb24a40a1b7"
+          "blobSha": "2ad2a290ce6d0c574960bc4d0167a8a5d30ec04e"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -2474,7 +2474,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
+          "blobSha": "b4e733c40a4a0f348648374dde31a2fef59ba561"
         },
         {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
@@ -2551,7 +2551,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "2a88a98b47e975706bb9b850749a8458aa74712c"
+          "blobSha": "dcd5ab8b457e4dd9a58a02515dfd39d194085467"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -2903,7 +2903,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
+          "blobSha": "b4e733c40a4a0f348648374dde31a2fef59ba561"
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
@@ -2933,7 +2933,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "2a88a98b47e975706bb9b850749a8458aa74712c"
+          "blobSha": "dcd5ab8b457e4dd9a58a02515dfd39d194085467"
         },
         {
           "path": "app/core/scene-component.js",
@@ -2973,7 +2973,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95"
+          "blobSha": "b4e733c40a4a0f348648374dde31a2fef59ba561"
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
@@ -5949,6 +5949,32 @@
         "tests/admin-publication-feedback.test.cjs": "6dd8ca372216b0df0752157520b7a1871e32b2c4"
       },
       "validation": "Existing core, static-copy and test-impact checks; historical receipts retained."
+    },
+    {
+      "scope": "Revalidate access retry, commercial policy, public projection and scene cache changes against exact local source blobs.",
+      "previousPins": {
+        "app/core/private-navigation.js": "7064afa2336a4cc9bc1c1c2aa696ebf9680fe82c",
+        "tests/ci/access-surface-boundaries.test.mjs": "899ee481e192d327515e80dd239ee5d5570cc99f",
+        ".github/workflows/development-access-dto-boundary.yml": "ba4dc0fa85ffa6c65783128e23c96ef6ec8bde95",
+        "app/core/ui-copy.js": "2a88a98b47e975706bb9b850749a8458aa74712c"
+      },
+      "currentPins": {
+        "app/core/private-navigation.js": "e0c1c0d58a294018cd535edbe452b2e7f7fae1c3",
+        "tests/ci/access-surface-boundaries.test.mjs": "9dae40128e782ec28f4c5a0fc12fe9a762c3f739",
+        ".github/workflows/development-access-dto-boundary.yml": "b4e733c40a4a0f348648374dde31a2fef59ba561",
+        "app/core/ui-copy.js": "dcd5ab8b457e4dd9a58a02515dfd39d194085467"
+      },
+      "validation": "Local source identities; no hosted acceptance implied."
+    },
+    {
+      "scope": "Revalidate primary page manifest after fixed navigation copy changed.",
+      "previousPins": {
+        "architecture/generated/primary-pages.manifest.json": "afaef4b0c673d78976a27c2d46a8adb24a40a1b7"
+      },
+      "currentPins": {
+        "architecture/generated/primary-pages.manifest.json": "2ad2a290ce6d0c574960bc4d0167a8a5d30ec04e"
+      },
+      "validation": "Primary page sync and check pass; historical receipts retained."
     }
   ],
   "v10Revision": {

@@ -893,3 +893,21 @@ test("protected endpoint dependencies remain reachable on both integration branc
   assert.ok(seen.has("app/core/published-buyer-projection.js"), "Buyer projection is in the protected closure");
   assert.ok(workflow.includes("node --test tests/ci/access-surface-boundaries.test.mjs"));
 });
+
+test("commercial menu distinguishes unavailable assignments from an absent grant", async () => {
+  let kind = "missing";
+  const endpoint = await loadHandler("netlify/functions/commercial-access.mjs",
+    ["getUser", "privateStore", "identityRoles", "hasCapability", "jsonResponse", "assignments"], {
+      getUser: async () => ({id:"seller-1",roles:["seller"]}),
+      privateStore: () => ({}), identityRoles: policy.identityRoles, hasCapability: policy.hasCapability,
+      jsonResponse, assignments: { readAssignments: async () => ({kind, assignments:[]}) }
+    });
+  const invoke = () => endpoint.default(request("/api/commercial-access"), {});
+  assert.equal((await invoke()).status, 200);
+  kind = "invalid";
+  const failure = await invoke();
+  assert.equal(failure.status, 503);
+  assert.deepEqual(await failure.json(), {allowed:false});
+  kind = "valid";
+  assert.equal((await invoke()).status, 200);
+});

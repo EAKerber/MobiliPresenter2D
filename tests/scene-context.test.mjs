@@ -90,3 +90,15 @@ test("a scene without commercial defaults never inherits kitchen selections", ()
   assert.deepEqual(switched.globalSelections, { finishId: "base-light", handleId: "none", serviceIds: [] });
   assert.equal(session.select(kitchen.id).state.globalSelections.stonePackageId, "stone-existing");
 });
+
+test("a failed scene update invalidates cached results after a partial mutation", () => {
+  const kitchen = api.createContext(kitchenInput);
+  const session = api.createSession([kitchen], kitchen.id);
+  const visible = () => session.cached("visible", (_, state) => state.visibilityByEntity["module-01"]);
+  assert.equal(visible(), true);
+  assert.throws(() => session.update(state => {
+    globalThis.CasaModulesCore.setEntityVisibility(state, "module-01", false);
+    throw new Error("interrupted");
+  }), /interrupted/);
+  assert.equal(visible(), false);
+});

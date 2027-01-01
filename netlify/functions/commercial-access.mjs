@@ -13,7 +13,8 @@ export default async (request, context) => {
     if (roles.has("admin")) return jsonResponse({ allowed: true });
     if (!roles.has("seller")) return jsonResponse({ allowed: false });
     const grants = await assignments.readAssignments(privateStore(context, "commercial-assignments-v1"));
-    if (grants.kind !== "valid") return jsonResponse({ allowed: false });
+    if (grants.kind === "missing") return jsonResponse({ allowed: false });
+    if (grants.kind !== "valid") return jsonResponse({ allowed: false }, 503);
     const allowed = grants.assignments.some(row => ["commercial.negotiation.read", "commercial.negotiation.write"]
       .some(capability => hasCapability({ user, capability, sellerAssignments: grants.assignments,
         resource: { campaignId: row.campaignId, ownerSellerId: user.id } })));
