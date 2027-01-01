@@ -4362,8 +4362,9 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "partial",
+      "approvalPublication": "done",
       "evidence": [
+        {"source": "https://app.netlify.com/projects/mobilipresenter2d/deploys/6b370b08e9ff579e73af70b6; https://github.com/EAKerber/MobiliPresenter2D/pull/1696", "sha": "f7141b4208f789d5d50ff5a59564c5d9c8516bef", "detail": "O deploy de produção publicou o SHA f7141b4. CSS e scripts públicos corresponderam ao candidato, e os bundles de Admin e navegação privada coincidiram com a compilação local. A revisão humana do Narrador permanece limitada aos fluxos previamente relatados."},
         {"source": "https://deploy-preview-1688--mobilipresenter2d.netlify.app/viewer/; https://deploy-preview-1688--mobilipresenter2d.netlify.app/; user Narrator confirmation", "sha": "5b7ea09e3a99e92eb7a79af854f71b5278cd4c19", "detail": "O usuário confirmou explicitamente que a navegação e seleção de módulos no Viewer e a identificação do botão de tela cheia na Home funcionaram com o Narrador. A confirmação complementa os testes anteriores de foco, erro e recuperação e a revisão contextual do Admin e Configurador. Não há transcrição dos anúncios nem prova de publicação em produção."},
         {
           "source": "https://deploy-preview-1688--mobilipresenter2d.netlify.app/viewer/; https://deploy-preview-1688--mobilipresenter2d.netlify.app/; user response",
@@ -4514,7 +4515,7 @@
           "detail": "Revisão contextual com Narrador na prévia exata da #1681. Para vídeo da Home por teclado e navegação horizontal/foco de erro e nova tentativa no Viewer, o usuário relatou “ambos funcionando”. A observação cobre apenas esses dois fluxos; demais controles e publicação continuam pendentes."
         }
         ],
-      "nextAction": "Verificar a publicação do conjunto integrado quando os builds do Netlify estiverem disponíveis. Preservar a evidência assistiva contextual e os testes existentes."
+      "nextAction": "Obrigação concluída no escopo registrado. Preservar evidências e revalidar somente quando houver mudança material nos contratos ou consumidores."
     },
     {
       "order": 50,
@@ -5441,8 +5442,9 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "partial",
+      "approvalPublication": "done",
       "evidence": [
+        {"source": "https://app.netlify.com/projects/mobilipresenter2d/deploys/6b370b08e9ff579e73af70b6; https://github.com/EAKerber/MobiliPresenter2D/pull/1696", "sha": "f7141b4208f789d5d50ff5a59564c5d9c8516bef", "detail": "Os contratos de feedback integrados em #1599/#1604 estão no SHA f7141b4 publicado. App.js e os bundles de Admin e gestão de acesso coincidiram com a compilação local. Os testes locais de feedback e os gates pertinentes passaram. Não houve escrita em produção."},
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1655; tests/buyer-v5-browser.cjs",
           "detail": "A promocao seletiva #1655 integrou o feedback acessivel de carregamento e controles em main. Gates exatos e navegadores locais passaram. O deploy produtivo ainda nao foi comprovado."
@@ -5708,7 +5710,7 @@
           "detail": "Scoped semantic reconciliation: Admin uses polite progress/success and assertive blocking validation; Configurator blocks the workspace until published data validates, retrying only transient failures; Viewer reports loading and offers explicit retry without static fallback; access management separates list failures from action receipts, and private navigation resets stale logout priority on account change. Home video feedback retains its own retry. Existing browser receipts cover keyboard/focus, themes, failures and recovery; 40 local publication/access/fullscreen contracts passed on development, with relevant runtime sources matching main. #1599 and #1604 are integrated, but the currently published Netlify tree is #1595. Netlify reports the team build-minute limit exceeded; no paid upgrade or bypass attempted. Human assistive review remains separate in TST-021."
         }
       ],
-      "nextAction": "Contratos de feedback integrados nas duas linhas. Aguardar publicação autorizada do conjunto #1599/#1604 quando os builds Netlify estiverem disponíveis; preservar a revisão assistiva humana em TST-021."
+      "nextAction": "Obrigação concluída no escopo registrado. Preservar evidências e revalidar somente quando houver mudança material nos contratos ou consumidores."
     },
     {
       "order": 64,
@@ -6095,8 +6097,9 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "partial",
+      "approvalPublication": "done",
       "evidence": [
+        {"source": "https://app.netlify.com/projects/mobilipresenter2d/deploys/6b370b08e9ff579e73af70b6; https://github.com/EAKerber/MobiliPresenter2D/pull/1696", "sha": "f7141b4208f789d5d50ff5a59564c5d9c8516bef", "detail": "O deploy READY publicou o SHA f7141b4. Home, Viewer, páginas públicas, CSS e bundles compilados de Admin e navegação privada corresponderam ao candidato. A revisão humana do Narrador nas prévias #1685 e #1688 permanece contextual; não houve teste autenticado novo em produção."},
         {"source": "https://deploy-preview-1688--mobilipresenter2d.netlify.app/viewer/; https://deploy-preview-1688--mobilipresenter2d.netlify.app/; user Narrator confirmation", "sha": "5b7ea09e3a99e92eb7a79af854f71b5278cd4c19", "detail": "O usuário confirmou explicitamente que a navegação e seleção de módulos no Viewer e a identificação do botão de tela cheia na Home funcionaram com o Narrador. A confirmação complementa os testes anteriores de foco, erro e recuperação e a revisão contextual do Admin e Configurador. Não há transcrição dos anúncios nem prova de publicação em produção."},
         {
           "source": "https://deploy-preview-1688--mobilipresenter2d.netlify.app/viewer/; https://deploy-preview-1688--mobilipresenter2d.netlify.app/; user response",
@@ -6507,7 +6510,7 @@
           "detail": "Revisão contextual com Narrador na prévia exata da #1681. Para vídeo da Home por teclado e navegação horizontal/foco de erro e nova tentativa no Viewer, o usuário relatou “ambos funcionando”. A observação cobre apenas esses dois fluxos; demais controles e publicação continuam pendentes."
         }
         ],
-      "nextAction": "Verificar a publicação do conjunto integrado quando os builds do Netlify estiverem disponíveis. Preservar a evidência assistiva contextual e os testes existentes."
+      "nextAction": "Obrigação concluída no escopo registrado. Preservar evidências e revalidar somente quando houver mudança material nos contratos ou consumidores."
     },
     {
       "order": 72,
@@ -11076,10 +11079,11 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "partial",
+      "approvalPublication": "done",
       "evidence": [
+        {"source": "https://app.netlify.com/projects/mobilipresenter2d/deploys/6b370b08e9ff579e73af70b6; https://github.com/EAKerber/MobiliPresenter2D/pull/1696", "sha": "f7141b4208f789d5d50ff5a59564c5d9c8516bef", "detail": "A #1696 integrou o handover curto em main em 3f79d4f, apenas documentação. O deploy 6b370b08e9ff579e73af70b6 publicou f7141b4 e o readback público e dos bundles coincidiu. A diferença posterior em main é somente CURRENT_STATE.md. O handover registra refs observadas, riscos, rollback e pendência MD-003; nenhum dado foi alterado."},
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/53046634833; tools/branch_hygiene_observe.py; tools/branch_hygiene_plan.py", "sha": "2072625588dfd6e2ac034a8687984b48d1282d51", "detail": "A higiene pós-merge da #1693 passou. A observação ao vivo encontrou 18 refs, com 2 preservadas e 16 para revisão, sem candidatas autorizadas à remoção automática. Nenhuma ref foi removida pela descoberta; branches históricas exigem comprovação pelos mecanismos existentes. Netlify informa limite de builds excedido."},
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1655; https://github.com/EAKerber/MobiliPresenter2D/pull/1637",
@@ -11138,7 +11142,7 @@
           "sha": "e975c9179d11e06e1b7de1e921e98fe31c0982be",
           "detail": "O run 52229453502 falhou por desconex\u00e3o durante leitura de PRs fechadas e passou na repeti\u00e7\u00e3o. O candidato limita novas tentativas de leitura e registra categorias sanitizadas de falha do marcador. A causa da falha hist\u00f3rica do push permanece desconhecida."
         }],
-      "nextAction": "Retomar pelo handover v0.9 e pelo registro canônico, atualizando refs e verificações antes de cada integração. Publicação permanece uma decisão e prova separadas."
+      "nextAction": "Obrigação concluída no escopo registrado. Preservar evidências e revalidar somente quando houver mudança material nos contratos ou consumidores."
     },
     {
       "order": 123,

@@ -1,3 +1,7 @@
+## Reconciliação pós-publicação — 2027-01-01
+
+O [handover publicado na main pela #1696](https://github.com/EAKerber/MobiliPresenter2D/pull/1696) registra o deploy READY `6b370b08e9ff579e73af70b6` de `f7141b4` e o readback. A alteração posterior em main é apenas documental. O registro abaixo incorpora essa prova em FND-02, TST-021, CMP-010 e GIT-025. MD-003 permanece em revisão por falta de vínculo comprovado de todos os consumidores. Revalidar refs e deploy antes de retomar.
+
 # CURRENT_STATE — MobiliPresenter2D
 
 ## Current authority map
