@@ -101,8 +101,10 @@ async function verifyExplicitCampaignSelection(browser) {
       return route.fulfill({ status: 200, contentType: "text/plain", body: "" });
     });
     await page.goto(origin + "/commercial/");
-    await page.getByRole("searchbox", { name: "Buscar cliente por nome ou ID" }).fill("Cliente");
-    await page.getByRole("button", { name: "Buscar clientes" }).click();
+    const directories=page.locator(".client-directory");
+    assert.equal(await directories.count(),2);
+    await page.locator("#editForm .client-directory").getByRole("searchbox", { name: "Buscar cliente por nome ou ID" }).fill("Cliente");
+    await page.locator("#editForm .client-directory").getByRole("button", { name: "Buscar clientes" }).click();
     await page.getByRole("button", { name: "Cliente sintético · client-1" }).click();
     assert.equal(await page.locator("#clientId").inputValue(), "client-1");
     await page.locator("#openId").fill("neg-1");
@@ -121,6 +123,13 @@ async function verifyExplicitCampaignSelection(browser) {
     await page.locator("#issue").click();
     await page.locator("#summary").getByText(/Emitida/).waitFor();
     assert.deepEqual(writes.map(row => row.action), ["issue", "revise", "issue"]);
+    await page.locator("#listForm .client-directory").getByRole("searchbox", {name:"Buscar cliente por nome ou ID"}).fill("Cliente");
+    await page.locator("#listForm .client-directory").getByRole("button", {name:"Buscar clientes"}).click();
+    await page.locator("#listForm .client-directory").getByRole("button", {name:"Cliente sintético · client-1"}).click();
+    assert.equal(await page.locator("#filterClient").inputValue(),"client-1");
+    await page.locator("#filterCampaign").fill("campaign-2");
+    assert.equal(await page.locator("#listForm .client-directory").locator("li").count(),0);
+    assert.equal(await page.locator("#filterClient").inputValue(),"");
     console.log("V10_COMMERCIAL_BROWSER_LOCAL_PASS");
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

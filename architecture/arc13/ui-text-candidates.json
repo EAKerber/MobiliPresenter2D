@@ -101,7 +101,7 @@
     "excludedHtmlOccurrences": 14,
     "javascriptFilesScanned": 85,
     "inlineJavaScriptBlocksScanned": 5,
-    "javascriptSinkSites": 594,
+    "javascriptSinkSites": 596,
     "javascriptTextSourceRecords": 421,
     "javascriptTextSourceRecordsActive": 303,
     "javascriptTextSourceRecordsPassedButUnused": 0,
@@ -147,7 +147,7 @@
       "video-title": 1
     },
     "excludedJavaScriptSinks": 30,
-    "javascriptStaticValues": 34,
+    "javascriptStaticValues": 36,
     "javascriptDynamicOrMixedValues": 560,
     "javascriptParseErrors": 0,
     "javascriptNotScannedSources": 0,
@@ -157,14 +157,14 @@
     "unassignedRouteSites": 0,
     "primaryPageAuthoringMappedOccurrences": 447,
     "primaryPageAuthoringUnresolvedOccurrences": 0,
-    "unreviewedOccurrences": 1242,
+    "unreviewedOccurrences": 1244,
     "htmlReferenceOccurrences": 54,
     "altTextOccurrences": 40,
-    "distinctExactExpressions": 976,
+    "distinctExactExpressions": 978,
     "exactExpressionDuplicateGroups": 103,
     "exactExpressionDuplicateOccurrences": 368,
     "exactExpressionOccurrencesBeyondFirst": 265,
-    "distinctExactStaticValues": 511,
+    "distinctExactStaticValues": 513,
     "exactStaticValueDuplicateGroups": 58,
     "exactStaticValueDuplicateOccurrences": 229,
     "exactStaticValueOccurrencesBeyondFirst": 171
@@ -504,7 +504,7 @@
     },
     {
       "source": "app/commercial/client-directory.mjs",
-      "line": 38,
+      "line": 48,
       "column": 51,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -513,7 +513,7 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "4514918af6c69e9e1cce78afed88df1bfb33c6d74b480cf9a98ea22cedd21f0e"
+      "sourceSha256": "83fee96a01dfe4fc2d58e2f910a4aa1b76127be0c85540b03bab458c4904f553"
     },
     {
       "source": "app/config/index.html",
@@ -16084,7 +16084,7 @@
     },
     {
       "source": "app/commercial/client-directory.mjs",
-      "line": 3,
+      "line": 7,
       "column": 76,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16101,12 +16101,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "4514918af6c69e9e1cce78afed88df1bfb33c6d74b480cf9a98ea22cedd21f0e",
-      "id": "bb01814da3a206ca"
+      "sourceSha256": "83fee96a01dfe4fc2d58e2f910a4aa1b76127be0c85540b03bab458c4904f553",
+      "id": "8c44277177dd7a68"
     },
     {
       "source": "app/commercial/client-directory.mjs",
-      "line": 9,
+      "line": 13,
       "column": 23,
       "kind": "javascript-sink",
       "sink": "call:setAttribute",
@@ -16125,13 +16125,13 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "4514918af6c69e9e1cce78afed88df1bfb33c6d74b480cf9a98ea22cedd21f0e",
-      "id": "7a021ad1409cade5"
+      "sourceSha256": "83fee96a01dfe4fc2d58e2f910a4aa1b76127be0c85540b03bab458c4904f553",
+      "id": "92aa46da5f6fdbaf"
     },
     {
       "source": "app/commercial/client-directory.mjs",
-      "line": 13,
-      "column": 51,
+      "line": 17,
+      "column": 86,
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
@@ -16149,12 +16149,60 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "4514918af6c69e9e1cce78afed88df1bfb33c6d74b480cf9a98ea22cedd21f0e",
-      "id": "baf2ceae9809480f"
+      "sourceSha256": "83fee96a01dfe4fc2d58e2f910a4aa1b76127be0c85540b03bab458c4904f553",
+      "id": "38c1e8c4ad81255d"
     },
     {
       "source": "app/commercial/client-directory.mjs",
-      "line": 27,
+      "line": 26,
+      "column": 9,
+      "kind": "javascript-sink",
+      "sink": "property:textContent",
+      "attribute": "text-content",
+      "expression": "\"A campanha mudou. Faça uma nova busca.\"",
+      "value": "A campanha mudou. Faça uma nova busca.",
+      "literalSegments": [
+        "A campanha mudou. Faça uma nova busca."
+      ],
+      "constantCandidates": [],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "visible-or-accessible-ui"
+      ],
+      "owner": "commercial",
+      "routeConsumers": [
+        "/commercial/"
+      ],
+      "sourceSha256": "83fee96a01dfe4fc2d58e2f910a4aa1b76127be0c85540b03bab458c4904f553",
+      "id": "63b190eddfc05de5"
+    },
+    {
+      "source": "app/commercial/client-directory.mjs",
+      "line": 34,
+      "column": 36,
+      "kind": "javascript-sink",
+      "sink": "property:textContent",
+      "attribute": "text-content",
+      "expression": "\"O contexto mudou. Faça uma nova busca.\"",
+      "value": "O contexto mudou. Faça uma nova busca.",
+      "literalSegments": [
+        "O contexto mudou. Faça uma nova busca."
+      ],
+      "constantCandidates": [],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "visible-or-accessible-ui"
+      ],
+      "owner": "commercial",
+      "routeConsumers": [
+        "/commercial/"
+      ],
+      "sourceSha256": "83fee96a01dfe4fc2d58e2f910a4aa1b76127be0c85540b03bab458c4904f553",
+      "id": "4267a5200f1d00f7"
+    },
+    {
+      "source": "app/commercial/client-directory.mjs",
+      "line": 37,
       "column": 11,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16173,12 +16221,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "4514918af6c69e9e1cce78afed88df1bfb33c6d74b480cf9a98ea22cedd21f0e",
-      "id": "9533781ed9eeb31f"
+      "sourceSha256": "83fee96a01dfe4fc2d58e2f910a4aa1b76127be0c85540b03bab458c4904f553",
+      "id": "2c2388fbfc29d57e"
     },
     {
       "source": "app/commercial/client-directory.mjs",
-      "line": 31,
+      "line": 41,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16199,12 +16247,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "4514918af6c69e9e1cce78afed88df1bfb33c6d74b480cf9a98ea22cedd21f0e",
-      "id": "0f258c4e8eae6f67"
+      "sourceSha256": "83fee96a01dfe4fc2d58e2f910a4aa1b76127be0c85540b03bab458c4904f553",
+      "id": "4fabc8cadd0fafcc"
     },
     {
       "source": "app/commercial/client-directory.mjs",
-      "line": 33,
+      "line": 43,
       "column": 32,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16223,12 +16271,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "4514918af6c69e9e1cce78afed88df1bfb33c6d74b480cf9a98ea22cedd21f0e",
-      "id": "49f6c2dd0b711f7a"
+      "sourceSha256": "83fee96a01dfe4fc2d58e2f910a4aa1b76127be0c85540b03bab458c4904f553",
+      "id": "113be2b1627c8e87"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 17,
+      "line": 24,
       "column": 27,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16245,12 +16293,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "9518145f58a93a607585c05b3bc0ecd7e8a7fc05a05e5abb1d3b9d558e9d3821",
-      "id": "adfa2fc648f20d93"
+      "sourceSha256": "9b192b1a8b1138708f589b6bb4280c790e62097ec58842fc63c0028a13dac2ae",
+      "id": "fefcc6edff4dea9f"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 36,
+      "line": 43,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16272,12 +16320,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "9518145f58a93a607585c05b3bc0ecd7e8a7fc05a05e5abb1d3b9d558e9d3821",
-      "id": "92a1e69750dfc0a2"
+      "sourceSha256": "9b192b1a8b1138708f589b6bb4280c790e62097ec58842fc63c0028a13dac2ae",
+      "id": "bb3beb9fceb00e34"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 40,
+      "line": 47,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16297,12 +16345,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "9518145f58a93a607585c05b3bc0ecd7e8a7fc05a05e5abb1d3b9d558e9d3821",
-      "id": "b3c013a8ea69ad3d"
+      "sourceSha256": "9b192b1a8b1138708f589b6bb4280c790e62097ec58842fc63c0028a13dac2ae",
+      "id": "230948647d41f1f3"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 45,
+      "line": 52,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16326,12 +16374,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "9518145f58a93a607585c05b3bc0ecd7e8a7fc05a05e5abb1d3b9d558e9d3821",
-      "id": "3d0ff0158b017248"
+      "sourceSha256": "9b192b1a8b1138708f589b6bb4280c790e62097ec58842fc63c0028a13dac2ae",
+      "id": "f5a880cbb0ed4632"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 82,
+      "line": 89,
       "column": 26,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16348,12 +16396,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "9518145f58a93a607585c05b3bc0ecd7e8a7fc05a05e5abb1d3b9d558e9d3821",
-      "id": "1cbf8820a256600b"
+      "sourceSha256": "9b192b1a8b1138708f589b6bb4280c790e62097ec58842fc63c0028a13dac2ae",
+      "id": "ecdda48bcd78ade1"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 147,
+      "line": 154,
       "column": 21,
       "kind": "javascript-sink",
       "sink": "native-dialog:confirm",
@@ -16372,12 +16420,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "9518145f58a93a607585c05b3bc0ecd7e8a7fc05a05e5abb1d3b9d558e9d3821",
-      "id": "bc56fb7e2f08b16f"
+      "sourceSha256": "9b192b1a8b1138708f589b6bb4280c790e62097ec58842fc63c0028a13dac2ae",
+      "id": "87015472d28c6265"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 179,
+      "line": 186,
       "column": 39,
       "kind": "javascript-sink",
       "sink": "native-dialog:confirm",
@@ -16396,12 +16444,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "9518145f58a93a607585c05b3bc0ecd7e8a7fc05a05e5abb1d3b9d558e9d3821",
-      "id": "0a9ca81fbe7960ce"
+      "sourceSha256": "9b192b1a8b1138708f589b6bb4280c790e62097ec58842fc63c0028a13dac2ae",
+      "id": "1c823d9dc313dc85"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 212,
+      "line": 219,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16421,12 +16469,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "9518145f58a93a607585c05b3bc0ecd7e8a7fc05a05e5abb1d3b9d558e9d3821",
-      "id": "d7e650ccd87ad8ae"
+      "sourceSha256": "9b192b1a8b1138708f589b6bb4280c790e62097ec58842fc63c0028a13dac2ae",
+      "id": "d6abc274b97544a4"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 213,
+      "line": 220,
       "column": 13,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -16445,8 +16493,8 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "9518145f58a93a607585c05b3bc0ecd7e8a7fc05a05e5abb1d3b9d558e9d3821",
-      "id": "bac113f15211a1c5"
+      "sourceSha256": "9b192b1a8b1138708f589b6bb4280c790e62097ec58842fc63c0028a13dac2ae",
+      "id": "2334db829b7e0835"
     },
     {
       "source": "app/commercial/index.html",
@@ -58716,7 +58764,7 @@
     },
     {
       "path": "app/commercial/client-directory.mjs",
-      "sha256": "4514918af6c69e9e1cce78afed88df1bfb33c6d74b480cf9a98ea22cedd21f0e"
+      "sha256": "83fee96a01dfe4fc2d58e2f910a4aa1b76127be0c85540b03bab458c4904f553"
     },
     {
       "path": "app/commercial/commercial-client.mjs",
@@ -58724,7 +58772,7 @@
     },
     {
       "path": "app/commercial/commercial.mjs",
-      "sha256": "9518145f58a93a607585c05b3bc0ecd7e8a7fc05a05e5abb1d3b9d558e9d3821"
+      "sha256": "9b192b1a8b1138708f589b6bb4280c790e62097ec58842fc63c0028a13dac2ae"
     },
     {
       "path": "app/commercial/index.html",

@@ -9,6 +9,13 @@ let current = null, staged = readCommercialSelection(), busy = false, signedIn =
 const staleDrafts = new Set();
 const resetClientDirectory=mountClientDirectory({target:document.getElementById("clientId"),
   getCampaignId:()=>staged?.campaignId || current?.configuration?.context?.campaignId || ""});
+// Reuse the authorized directory for the negotiation-list client filter.
+const resetFilterDirectory=mountClientDirectory({target:document.getElementById("filterClient"),
+  getCampaignId:()=>document.getElementById("filterCampaign").value.trim()});
+document.getElementById("filterCampaign").addEventListener("input",()=>{
+  resetFilterDirectory();document.getElementById("filterClient").value="";
+});
+
 
 const field = id => $(id).value.trim();
 const selected = () => current?.contracts?.find(item => item.id === $("contractSelect").value);
