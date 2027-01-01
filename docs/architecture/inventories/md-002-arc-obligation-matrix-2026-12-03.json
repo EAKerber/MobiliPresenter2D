@@ -1624,7 +1624,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "1b25b6c9280180a7c61959a5a93ce34bedfb7d0f"
+          "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
         }
       ],
       "tests": [
@@ -1749,7 +1749,7 @@
           "owner": "Private header owns auth revision and page epoch; a suspended document clears private data and rechecks on restore.",
           "consumer": {
             "path": "app/admin.html",
-            "blobSha": "1b25b6c9280180a7c61959a5a93ce34bedfb7d0f"
+            "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
           },
           "source": {
             "path": "app/core/private-navigation.js",
@@ -1924,7 +1924,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "1b25b6c9280180a7c61959a5a93ce34bedfb7d0f"
+          "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
         }
       ],
       "tests": [
@@ -2240,7 +2240,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "6d77abad05f6f0ecf248026b45e6dc581ef6d3c5"
+          "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2262,7 +2262,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "1b25b6c9280180a7c61959a5a93ce34bedfb7d0f"
+          "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
         }
       ],
       "tests": [
@@ -2331,7 +2331,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "6d77abad05f6f0ecf248026b45e6dc581ef6d3c5"
+              "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
             },
             {
               "path": "app/core/public-module-projection.js",
@@ -2421,11 +2421,11 @@
       "consumers": [
         {
           "path": "app/admin.html",
-          "blobSha": "1b25b6c9280180a7c61959a5a93ce34bedfb7d0f"
+          "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "6d77abad05f6f0ecf248026b45e6dc581ef6d3c5"
+          "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
         },
         {
           "path": "app/access/index.html",
@@ -2512,7 +2512,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "6d77abad05f6f0ecf248026b45e6dc581ef6d3c5"
+              "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -2609,11 +2609,11 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "1b25b6c9280180a7c61959a5a93ce34bedfb7d0f"
+          "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "6d77abad05f6f0ecf248026b45e6dc581ef6d3c5"
+          "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
         }
       ],
       "tests": [
@@ -2750,7 +2750,7 @@
           "route": "/admin",
           "consumer": {
             "path": "app/admin.html",
-            "blobSha": "1b25b6c9280180a7c61959a5a93ce34bedfb7d0f"
+            "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
           },
           "criterion": "Static bindings resolve through Admin catalog handlers",
           "assertions": [
@@ -2768,7 +2768,7 @@
           "route": "/admin runtime",
           "consumer": {
             "path": "app/admin/admin.js",
-            "blobSha": "6d77abad05f6f0ecf248026b45e6dc581ef6d3c5"
+            "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
           },
           "criterion": "Pricing basis and authored labels preserve their separate authority",
           "assertions": [
@@ -2921,7 +2921,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "6d77abad05f6f0ecf248026b45e6dc581ef6d3c5"
+          "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -5915,6 +5915,18 @@
       },
       "sourceCommit": "50ef2261517e594449af5de2a4e7eccdad13f78b",
       "validation": "Git tree object identities; historical receipts preserved."
+    },
+    {
+      "scope": "Revalidate current Admin reload and commercial contract sources against staged Git blobs.",
+      "previousPins": {
+        "app/admin.html": "1b25b6c9280180a7c61959a5a93ce34bedfb7d0f",
+        "app/admin/admin.js": "6d77abad05f6f0ecf248026b45e6dc581ef6d3c5"
+      },
+      "currentPins": {
+        "app/admin.html": "a98b5c35a1717722faeee50a47538d014cde993d",
+        "app/admin/admin.js": "8b2e4b796a15a90515c1dc35afa6688381da4578"
+      },
+      "validation": "Exact staged index object identities; historical receipts retained."
     }
   ],
   "v10Revision": {

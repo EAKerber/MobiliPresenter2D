@@ -88,8 +88,21 @@ def verify(context, overlay):
         matches = entries[target]
         require(len(matches) == 1, item["id"] + ": current occurrence missing or ambiguous")
         actual = matches[0]
-        require(identity(actual) == identity(expected) and actual["column"] == expected["column"]
-                and actual["line"] == line_map(source).get(expected["line"])
+        position = manifest.get("positionMoves", {}).get(item["id"])
+        if position is None:
+            line, column = line_map(source).get(expected["line"]), expected["column"]
+        else:
+            old_line, old_column, line, column = position
+            require((old_line, old_column) == (expected["line"], expected["column"]),
+                    item["id"] + ": historical position changed")
+            before = normalize(historical(source)).decode("utf-8").splitlines()
+            after = normalize((ROOT / source).read_bytes()).decode("utf-8").splitlines()
+            expression = expected["expression"]
+            require(before[old_line - 1][old_column - 1:].startswith(expression)
+                    and after[line - 1][column - 1:].startswith(expression),
+                    item["id"] + ": moved text changed")
+        require(identity(actual) == identity(expected) and actual["column"] == column
+                and actual["line"] == line
                 and actual["sourceSha256"] == manifest["sourcePins"][source]
                 and actual["classification"] == "unreviewed", item["id"] + ": current occurrence changed")
         carried += 1

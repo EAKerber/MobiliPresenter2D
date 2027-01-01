@@ -89,3 +89,28 @@ export function confirmedSaleSummary(negotiation){
   if(!contract || !Number.isSafeInteger(contract.financial?.netCents))return null;
   return {id:sale.id,contractId:sale.contractId,confirmedAt:sale.confirmedAt,netCents:contract.financial.netCents};
 }
+
+export function compareContractSnapshots(previous,current){
+  if(!previous?.id||!current?.id||previous.id===current.id)return null;
+  function items(contract){
+    const config=contract.configuration;
+    if(!Array.isArray(config?.modules)||!Array.isArray(config?.globalItems))return null;
+    const map=new Map();
+    for(const [kind,rows,amount] of [["module",config.modules,"totalCents"],["global",config.globalItems,"cents"]]){
+      for(const row of rows){
+        const key=kind+":"+(kind==="global"?row?.scope+":":"")+row?.id;
+        if(typeof row?.id!=="string"||(kind==="global" && typeof row.scope!=="string")||!Number.isSafeInteger(row[amount])||map.has(key))return null;
+        map.set(key,row[amount]);
+      }
+    }
+    return map;
+  }
+  const before=items(previous),after=items(current);
+  if(!before||!after||!Number.isSafeInteger(previous.financial?.netCents)||!Number.isSafeInteger(current.financial?.netCents))return null;
+  const changes=[];
+  for(const key of new Set([...before.keys(),...after.keys()])){
+    const from=before.get(key)??null,to=after.get(key)??null;
+    if(from!==to)changes.push({key,from,to});
+  }
+  return {changes,netDifference:current.financial.netCents-previous.financial.netCents};
+}

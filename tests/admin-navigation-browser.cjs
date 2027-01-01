@@ -112,6 +112,27 @@ const server = http.createServer((req, res) => {
         assert.equal(await nav.evaluate(n=>getComputedStyle(n).backgroundColor!=="rgba(0, 0, 0, 0)"),true);
       }
 
+      if (viewport.width === 1280) {
+        await page.locator('[data-admin-group="technical"]').click();
+        await page.locator('[data-admin-tab="objects"]').click();
+        const title = page.locator("#objectsList [data-object-title]").first();
+        const original = await title.inputValue();
+        await title.fill("Rascunho de teste");
+        page.once("dialog", dialog => dialog.dismiss());
+        await page.locator("#reloadPublishedButton").click();
+        assert.equal(await title.inputValue(), "Rascunho de teste", "cancel preserves draft");
+        await page.route("**/api/configuration", route => route.fulfill({status:503, body:"unavailable"}));
+        page.once("dialog", dialog => dialog.accept());
+        await page.locator("#reloadPublishedButton").click();
+        await page.getByText("Não foi possível recarregar a publicação. O rascunho foi preservado.").waitFor();
+        assert.equal(await title.inputValue(), "Rascunho de teste", "failed read preserves draft");
+        await page.unroute("**/api/configuration");
+        page.once("dialog", dialog => dialog.accept());
+        await page.locator("#reloadPublishedButton").click();
+        await page.getByText("Publicação recarregada. Nenhuma alteração foi publicada.").waitFor();
+        assert.equal(await title.inputValue(), original, "successful read restores published values");
+        await page.locator('[data-admin-group="management"]').click();
+      }
       const group = id => page.locator('[data-admin-group="' + id + '"]');
       const tab = id => page.locator('[data-admin-tab="' + id + '"]');
       await group("technical").click();

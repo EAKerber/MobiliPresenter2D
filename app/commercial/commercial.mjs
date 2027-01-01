@@ -1,6 +1,6 @@
 import { mountClientDirectory } from "./client-directory.mjs";
 import { getUser } from "@netlify/identity";
-import { createCommercialClient, discountToBps, moneyBRL, contractPrintReferences, negotiationEventLabels, contractScopeLines, confirmedSaleSummary, hasUnsavedCommercialDraft, canRecoverClientEdit } from "./commercial-client.mjs";
+import { createCommercialClient, discountToBps, moneyBRL, contractPrintReferences, negotiationEventLabels, contractScopeLines, compareContractSnapshots, confirmedSaleSummary, hasUnsavedCommercialDraft, canRecoverClientEdit } from "./commercial-client.mjs";
 import { normalizeSelection, selectionFromNegotiation, readCommercialSelection, clearCommercialSelection } from "./selection-handoff.mjs";
 
 const $ = id => document.getElementById(id);
@@ -110,6 +110,24 @@ function render() {
     ? previous : (current.currentContractId || current.contracts?.at(-1)?.id || "");
   $("print").disabled = !selected();
   fillDocument($("documentPreview"), selected());
+  const comparison = $("contractComparison");
+  comparison.replaceChildren();
+  const latest = current.contracts?.find(c => c.id === current.currentContractId)
+    || current.contracts?.at(-1);
+  const diff = compareContractSnapshots(selected(), latest);
+  comparison.hidden = !diff;
+  if (diff) {
+    comparison.append(node("h3", "Comparação com " + latest.id),
+      node("p", "Diferença no valor final: " + moneyBRL(diff.netDifference)));
+    const changes = node("ul");
+    for (const row of diff.changes) {
+      const separator = row.key.indexOf(":"); const kind = row.key.slice(0, separator), id = row.key.slice(separator + 1);
+      changes.append(node("li", (kind === "module" ? "Módulo " : "Item adicional ") + id + " · "
+        + (row.from === null ? "Incluído" : row.to === null ? "Removido" : "Valor alterado")
+        + " · " + (row.from === null ? "—" : moneyBRL(row.from)) + " → " + (row.to === null ? "—" : moneyBRL(row.to))));
+    }
+    comparison.append(changes);
+  }
   const history = $("eventHistory"); history.replaceChildren();
   for (const label of negotiationEventLabels(current.events)) history.append(node("li", label));
 }

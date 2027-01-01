@@ -9,7 +9,7 @@ import {
   updateUser
 } from "@netlify/identity";
 import { AdminBootstrapRequestError, fetchAdminBootstrap, createAdminBootstrapSession } from "../core/admin-bootstrap-retry.mjs";
-import { markAdminDraftBaseline } from "./admin-navigation.mjs";
+import { hasAdminDraft, markAdminDraftBaseline } from "./admin-navigation.mjs";
 import { resetCampaignEditor } from "./campaign-admin.mjs";
 import { resetCommercialResources } from "./commercial-resources-admin.mjs";
 const catalog = window.CASA_EM_MODULOS_CATALOG;
@@ -2234,6 +2234,38 @@ persistHandlesButton.addEventListener("click", async () => {
   } finally {
     unlockEditorAfterPublication(publicationLock);
 
+  }
+});
+
+// A failed or superseded read must never replace the current draft.
+byId("reloadPublishedButton").addEventListener("click", async () => {
+  if (editorPublicationState || !publishedSource || !model) return;
+  if (hasAdminDraft() && !window.confirm("Descartar o rascunho da configuração e carregar a publicação atual? As alterações de campanhas e recursos comerciais não serão descartadas.")) return;
+  if (!lockEditorForPublication()) return;
+  const lock = editorPublicationState;
+  setMessage(saveMessage, "Carregando a publicação atual…", "progress");
+  try {
+    const response = await fetch("/api/configuration", { credentials: "same-origin", cache: "no-store" });
+    if (!isCurrentPublication(lock)) return;
+    if (!response.ok) throw new Error("read_failed");
+    const source = await response.json();
+    if (!isCurrentPublication(lock)) return;
+    if (![hierarchyCore.SCHEMA, configurationCore.SCHEMA].includes(source?.schemaVersion)) throw new Error("invalid_schema");
+    const candidate = baselineHierarchyFor(source);
+    if (hierarchyErrors(candidate).length) throw new Error("invalid_configuration");
+    publishedSource = structuredClone(source);
+    model = candidate;
+    // Drop invalid input text as well as model edits only after a successful read.
+    pricingList.replaceChildren();
+    renderAdminTabs();
+    markAdminDraftBaseline(model, () => model);
+    setAdminRevisionLabel(model.revision);
+    refreshHandlesRepairState();
+    setMessage(saveMessage, "Publicação recarregada. Nenhuma alteração foi publicada.", "success");
+  } catch {
+    if (isCurrentPublication(lock)) setMessage(saveMessage, "Não foi possível recarregar a publicação. O rascunho foi preservado.", "error", true);
+  } finally {
+    unlockEditorAfterPublication(lock);
   }
 });
 

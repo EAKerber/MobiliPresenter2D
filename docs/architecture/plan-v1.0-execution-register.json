@@ -546,9 +546,10 @@
         "tests/admin-navigation-browser.cjs",
         "tests/commercial-assignment-recovery.test.mjs",
         "netlify/access/grant-pagination.mjs",
-        "tests/access-grant-pagination.test.mjs"
+        "tests/access-grant-pagination.test.mjs",
+        "tests/admin-navigation-browser.cjs"
       ],
-      "limitations": "Recuperação local de rascunho de atribuições cobre conflitos independentes e preserva revisão manual nos demais. Homologação hospedada permanece pendente. A lista de acessos pagina registros antigos com cursor estável; a consulta SQL ainda exige validação em PostgreSQL real."
+      "limitations": "Recuperação local de rascunho de atribuições cobre conflitos independentes e preserva revisão manual nos demais. Homologação hospedada permanece pendente. A lista de acessos pagina registros antigos com cursor estável; a consulta SQL ainda exige validação em PostgreSQL real. Recarregar a publicação preserva o rascunho em caso de falha. Validação hospedada pendente."
     },
     {
       "id": "ACE-01",
@@ -827,9 +828,11 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs",
         "tests/commercial-contract.test.cjs",
-        "tests/commercial-two-campaign-lifecycle.test.mjs"
+        "tests/commercial-two-campaign-lifecycle.test.mjs",
+        "tests/commercial-contract-compare.test.mjs",
+        "tests/commercial-contract-compare.browser.test.mjs"
       ],
-      "limitations": "Snapshot de contrato e preservação após revisão verificados no domínio em development. A promoção para main e a homologação hospedada são registradas separadamente."
+      "limitations": "Snapshot de contrato e preservação após revisão verificados no domínio em development. A promoção para main e a homologação hospedada são registradas separadamente. Comparação de valores por item entre snapshots autorizados validada localmente. O texto jurídico fica fora da comparação."
     },
     {
       "id": "COM-08",
@@ -904,9 +907,11 @@
         "tests/commercial-resources.test.cjs",
         "app/commercial/commercial-client.mjs",
         "tests/commercial-ui.test.mjs",
-        "tests/commercial-two-campaign-lifecycle.test.mjs"
+        "tests/commercial-two-campaign-lifecycle.test.mjs",
+        "tests/commercial-contract-compare.test.mjs",
+        "tests/commercial-contract-compare.browser.test.mjs"
       ],
-      "limitations": "Impressão local inclui escopo e valores públicos do snapshot. Homologação hospedada e aprovação do texto contratual permanecem necessárias."
+      "limitations": "Impressão local inclui escopo e valores públicos do snapshot. Homologação hospedada e aprovação do texto contratual permanecem necessárias. Comparação de valores por item entre snapshots autorizados validada localmente. O texto jurídico fica fora da comparação."
     },
     {
       "id": "COM-12",

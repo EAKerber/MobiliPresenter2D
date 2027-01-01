@@ -101,7 +101,7 @@ jobs:
         with:
           node-version: '22'
       - name: Validate local campaign and commercial contracts
-        run: node --test tests/campaign-disclosure-review.test.mjs tests/commercial-sale-summary.test.mjs tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/campaign-admin-reconcile.test.mjs tests/campaign-admin-references.test.mjs tests/campaign-configurator-policy.test.mjs tests/public-campaign-context.test.mjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-resources.test.cjs tests/commercial-resources-reconcile.test.mjs tests/commercial-two-campaign-lifecycle.test.mjs tests/commercial-campaign-eligibility.test.cjs tests/commercial-client-directory.test.mjs tests/commercial-client-directory-ux.test.mjs tests/commercial-service.test.mjs tests/commercial-template-order.test.mjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-assignment-recovery.test.mjs tests/commercial-ui.test.mjs tests/scene-context.test.mjs tests/scene-capability-matrix.test.mjs tests/public-viewer-context-startup.test.cjs app/viewer/scene-adapters.test.mjs
+        run: node --test tests/campaign-disclosure-review.test.mjs tests/commercial-sale-summary.test.mjs tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/campaign-admin-reconcile.test.mjs tests/campaign-admin-references.test.mjs tests/campaign-configurator-policy.test.mjs tests/public-campaign-context.test.mjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-resources.test.cjs tests/commercial-resources-reconcile.test.mjs tests/commercial-two-campaign-lifecycle.test.mjs tests/commercial-campaign-eligibility.test.cjs tests/commercial-client-directory.test.mjs tests/commercial-client-directory-ux.test.mjs tests/commercial-service.test.mjs tests/commercial-template-order.test.mjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-assignment-recovery.test.mjs tests/commercial-ui.test.mjs tests/commercial-contract-compare.test.mjs tests/scene-context.test.mjs tests/scene-capability-matrix.test.mjs tests/public-viewer-context-startup.test.cjs app/viewer/scene-adapters.test.mjs
 
       - name: Detect changes affecting browser behavior
         id: browser_scope
@@ -113,7 +113,7 @@ jobs:
             echo "commercial=true" >> "$GITHUB_OUTPUT"
             echo "scene=true" >> "$GITHUB_OUTPUT"
           else
-            if git diff --quiet "$BASE" "$HEAD" -- app/commercial app/admin/campaign-admin.mjs tests/campaign-admin-references.test.mjs app/admin/admin.css app/admin/commercial-*.mjs tests/ci/pub05-context-browser.cjs app/core/commercial-*.js app/landing/campaign-browser.js tests/ci/v10-commercial-browser.cjs tests/ci/commercial-assignment-recovery-browser.cjs tests/admin-navigation-browser.cjs tests/commercial-create-recovery.browser.test.mjs .github/actions/setup-headless-chromium .github/workflows/v10-campaign-commercial-contracts.yml; then
+            if git diff --quiet "$BASE" "$HEAD" -- app/commercial app/admin/campaign-admin.mjs tests/campaign-admin-references.test.mjs app/admin/admin.css app/admin/commercial-*.mjs tests/ci/pub05-context-browser.cjs app/core/commercial-*.js app/landing/campaign-browser.js tests/ci/v10-commercial-browser.cjs tests/commercial-contract-compare.browser.test.mjs tests/ci/commercial-assignment-recovery-browser.cjs tests/admin-navigation-browser.cjs tests/commercial-create-recovery.browser.test.mjs .github/actions/setup-headless-chromium .github/workflows/v10-campaign-commercial-contracts.yml; then
               echo "commercial=false" >> "$GITHUB_OUTPUT"
             else
               echo "commercial=true" >> "$GITHUB_OUTPUT"
@@ -133,6 +133,7 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
         run: |
           node tests/ci/v10-commercial-browser.cjs
+          node --test tests/commercial-contract-compare.browser.test.mjs
           node tests/ci/commercial-assignment-recovery-browser.cjs
           node tests/admin-navigation-browser.cjs
           node tests/ci/pub05-context-browser.cjs
