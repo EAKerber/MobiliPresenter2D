@@ -334,6 +334,20 @@ test("temporary-session handlers enforce origin, expiry, logout revocation and i
   assert.equal((await result(await status.default(wrongOrigin))).status, 403);
   assert.equal(activeLookupCalls, lookupsBeforeWrongOrigin);
 
+  for (const rejected of [
+    new Request("https://site.test/api/access/session/logout", {
+      method: "POST", headers: { origin: "https://attacker.test", cookie: ACCESS_COOKIE_NAME + "=valid-session" },
+    }),
+    new Request("https://site.test/api/access/session/logout", {
+      method: "GET", headers: { origin: "https://site.test", cookie: ACCESS_COOKIE_NAME + "=valid-session" },
+    }),
+  ]) {
+    const response = await logout.default(rejected);
+    assert.ok([403, 405].includes(response.status));
+    assert.equal(response.headers.get("set-cookie"), null, "rejected logout must not clear the session");
+  }
+  assert.deepEqual(revoked, [], "rejected logout must not revoke a session");
+
   const logoutResponse = await result(await logout.default(request("/api/access/session/logout", "POST", {
     body: {}, headers: { cookie: `${ACCESS_COOKIE_NAME}=valid-session` },
   })));
