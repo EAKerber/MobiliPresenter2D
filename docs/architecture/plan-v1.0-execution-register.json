@@ -180,7 +180,7 @@
         "tests/scene-context.test.mjs",
         "app/viewer/scene-adapters.test.mjs"
       ],
-      "limitations": "Validação de geometria, referências, máscaras e falhas de contexto testada localmente em development. A promoção para main e a homologação hospedada são registradas separadamente."
+      "limitations": "Validação local de máscaras rejeita caminhos inseguros e dados raster malformados. Assinatura sintática não comprova decodificação visual."
     },
     {
       "id": "SCN-03",
@@ -233,7 +233,7 @@
         "app/viewer/scene-adapters.test.mjs",
         "tests/ci/scene-lab-browser.cjs"
       ],
-      "limitations": "Testes de contexto e navegador local cobrem troca, camadas e retorno à cozinha em desktop e móvel."
+      "limitations": "Regressão local da cozinha e da segunda cena cobre máscaras válidas e inválidas. Publicação é controlada separadamente."
     },
     {
       "id": "SCN-07",
@@ -624,9 +624,11 @@
         "netlify/access/identity-policy.mjs",
         "app/core/commercial-assignments.js",
         "app/tools/test-access-policy.mjs",
-        "tests/commercial-service.test.mjs"
+        "tests/commercial-service.test.mjs",
+        "tests/ci/access-dto-boundary.test.mjs",
+        "tests/ci/access-surface-boundaries.test.mjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Política e consumidores recusam sessão temporária inválida, expirada ou fora de escopo em testes locais. Revogação depende da consulta ao banco; prova autenticada hospedada permanece pendente."
     },
     {
       "id": "ACE-05",
@@ -838,9 +840,12 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs",
         "tests/commercial-template-order.test.mjs",
-        "tests/admin-navigation-browser.cjs"
+        "tests/admin-navigation-browser.cjs",
+        "app/commercial/commercial-client.mjs",
+        "tests/commercial-contract-compare.test.mjs",
+        "tests/commercial-contract-compare.browser.test.mjs"
       ],
-      "limitations": "Rascunhos preservam o último modelo aprovado até substituição ou aposentadoria, com teste do consumidor de emissão e isolamento por campanha. Homologação hospedada pendente."
+      "limitations": "Comparação local exibe alterações textuais, posições e cláusulas de snapshots históricos, com teste em Chromium. Homologação hospedada permanece separada."
     },
     {
       "id": "COM-07",
@@ -860,7 +865,7 @@
         "tests/commercial-contract-compare.test.mjs",
         "tests/commercial-contract-compare.browser.test.mjs"
       ],
-      "limitations": "Snapshot de contrato e preservação após revisão verificados no domínio em development. A promoção para main e a homologação hospedada são registradas separadamente. Comparação de valores por item entre snapshots autorizados validada localmente. O texto jurídico fica fora da comparação."
+      "limitations": "Snapshots imutáveis incluem validação estrutural na leitura, com rejeição de documentos inválidos mesmo com digest recalculado. Testes locais cobrem preservação histórica."
     },
     {
       "id": "COM-08",
@@ -1137,9 +1142,11 @@
         "tools/ci/build-workflow-inventory.mjs",
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
-        "tests/ci/workflow-inventory.test.mjs"
+        "tests/ci/workflow-inventory.test.mjs",
+        "scripts/check-source-crosswalk.mjs",
+        "tests/check-source-crosswalk.test.mjs"
       ],
-      "limitations": "Há comparação consultiva de evidências e testes de seleção; falta revisão de equivalência e reexecução para cada gate."
+      "limitations": "Pré-checagem local reutiliza pins e o teste de crosswalk existente; não atualiza fontes nem dispensa checks. Requer objetos históricos Git para a checagem completa."
     },
     {
       "id": "GAT-06",
@@ -1348,6 +1355,13 @@
       "development": "7ffb6d67701e7c4ab9d3cd9bc76cfb994dcc974d",
       "workflowsPassed": 18,
       "hosted": "Preview sintético 6b381c77c3877ca466bfedc5 atestado pelo run 53203357940. Duas campanhas, preços distintos, encerramento e rejeição de consulta inválida. Sem autenticação ou escrita em produção."
+    },
+    {
+      "pr": 1723,
+      "source": "541280997c9cfa682bc0e92172066d9eef491db8",
+      "development": "9562b1249814dc52ae551b5bff70cb8b138f2847",
+      "workflowsPassed": 17,
+      "hosted": "Build hospedado dispensado. Um workflow de prova específica foi skipped; gates de inventário e impacto passaram após revalidação das fontes."
     }
   ],
   "progress": {

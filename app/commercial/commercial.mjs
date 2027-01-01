@@ -126,7 +126,18 @@ function render() {
         + (row.from === null ? "Incluído" : row.to === null ? "Removido" : "Valor alterado")
         + " · " + (row.from === null ? "—" : moneyBRL(row.from)) + " → " + (row.to === null ? "—" : moneyBRL(row.to))));
     }
-    comparison.append(changes);
+    if (diff.changes.length) comparison.append(changes);
+    if (diff.documentChanges.length) {
+      comparison.append(node("h4", "Alterações no texto do contrato"));
+      const documents = node("ul");
+      for (const row of diff.documentChanges) {
+        const item = node("li", row.key + " · " + (row.from === null ? "Incluído" : row.to === null ? "Removido" : "Alterado"));
+        if (row.from !== null) item.append(node("p", "Anterior: " + row.from));
+        if (row.to !== null) item.append(node("p", "Atual: " + row.to));
+        documents.append(item);
+      }
+      comparison.append(documents);
+    }
   }
   const history = $("eventHistory"); history.replaceChildren();
   for (const label of negotiationEventLabels(current.events)) history.append(node("li", label));

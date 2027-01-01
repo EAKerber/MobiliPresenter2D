@@ -32,7 +32,7 @@ test("historical contract comparison displays snapshot changes",async()=>{
     const calls=[];
     await page.route("**/api/commercial-negotiations*",async route=>{
       const contract=(id,modules,globalItems,netCents)=>({id,client:{name:"Cliente"},issuedAt:"2027-01-01T12:00:00Z",
-        document:{id:"template",revision:1,sections:[]},configuration:{modules,globalItems},
+        document:{id:"template",revision:id==="c1"?1:2,sections:[{id:"terms",title:"Termos",clauses:[{id:"payment",text:id==="c1"?"Pagamento anterior":"Pagamento atualizado"}]}]},configuration:{modules,globalItems},
         financial:{grossCents:netCents,discountCents:0,netCents}});
       return route.fulfill({json:{id:"n",revision:4,state:"issued",currentContractId:"c2",client:{id:"c",name:"Cliente"},
         contracts:[contract("c1",[{id:"m",totalCents:100}],[],100),
@@ -44,7 +44,7 @@ test("historical contract comparison displays snapshot changes",async()=>{
     await page.locator("#contractSelect").selectOption("c1");
     await page.locator("#contractComparison").waitFor({state:"visible"});
     const text=await page.locator("#contractComparison").textContent();
-    assert.match(text,/c2/);assert.match(text,/Valor alterado/);assert.match(text,/Incluído/);
+    assert.match(text,/c2/);assert.match(text,/Valor alterado/);assert.match(text,/Incluído/);assert.match(text,/Pagamento anterior/);assert.match(text,/Pagamento atualizado/);
     await page.locator("#contractSelect").selectOption("c2");
     await page.locator("#contractComparison").waitFor({state:"hidden"});
   }finally{await browser?.close();await new Promise(r=>server.close(r));}

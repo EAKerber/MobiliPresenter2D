@@ -1,6 +1,7 @@
 import { env, cookieValue, internalSecretMatches, jsonResponse } from "../access/http.mjs";
 import { findActiveSession } from "../access/postgres-store.mjs";
 import { ACCESS_COOKIE_NAME } from "../access/tokens.mjs";
+import { isActiveConfiguratorSession } from "../access/identity-policy.mjs";
 
 export default async (request) => {
   if (request.method !== "POST") return jsonResponse({ error: "method_not_allowed" }, 405, { Allow: "POST" });
@@ -13,7 +14,7 @@ export default async (request) => {
   if (!token) return jsonResponse({ authorized: false }, 200);
   try {
     const session = await findActiveSession(token);
-    return jsonResponse({ authorized: Boolean(session) }, 200);
+    return jsonResponse({ authorized: isActiveConfiguratorSession(session) }, 200);
   } catch {
     return jsonResponse({ error: "access_service_unavailable" }, 503);
   }

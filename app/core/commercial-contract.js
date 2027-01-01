@@ -195,6 +195,23 @@ function createNegotiation({ id: negotiationId, sellerId, client, configuration,
     events: [{ type: "created", actorId, at, revision: 1 }] });
 }
 
+// Digest integrity alone does not establish a printable document shape.
+function validDocumentSnapshot(document) {
+  if (!id(document?.id) || !revision(document.revision)
+    || !Array.isArray(document.sections) || !document.sections.length) return false;
+  const sections = new Set(), clauses = new Set();
+  for (const section of document.sections) {
+    if (!id(section?.id) || sections.has(section.id) || !text(section.title)
+      || !Array.isArray(section.clauses)) return false;
+    sections.add(section.id);
+    for (const clause of section.clauses) {
+      if (!id(clause?.id) || clauses.has(clause.id) || !text(clause.text)) return false;
+      clauses.add(clause.id);
+    }
+  }
+  return true;
+}
+
 function validateNegotiation(value) {
   requireValue(value?.schemaVersion === SCHEMA && id(value.id) && revision(value.revision)
     && id(value.ownerSellerId) && id(value.client?.id) && text(value.client.name)
@@ -204,11 +221,12 @@ function validateNegotiation(value) {
     && Array.isArray(value.events) && value.events.length === value.revision, "invalid_negotiation");
   const ids = new Set();
   for (const contract of value.contracts) {
-    requireValue(contract.schemaVersion === "CommercialContractSnapshot 1.0"
+    requireValue(contract?.schemaVersion === "CommercialContractSnapshot 1.0"
       && id(contract.id) && !ids.has(contract.id) && verifyDigest(contract)
       && contract.negotiationId === value.id && contract.campaignId === value.campaignId
       && contract.ownerSellerId === value.ownerSellerId && id(contract.client?.id) && text(contract.client.name)
-      && validConfigurationSnapshot(contract.configuration) && contract.configuration.context.campaignId === value.campaignId,
+      && validConfigurationSnapshot(contract.configuration) && contract.configuration.context.campaignId === value.campaignId
+      && validDocumentSnapshot(contract.document),
       "invalid_contract_snapshot");
     const financial = calculateCommercial(contract.configuration, contract.financial?.policy, contract.financial?.discountBps);
     requireValue(same(financial, contract.financial), "invalid_contract_snapshot");

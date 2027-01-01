@@ -54,8 +54,18 @@ export function canUseInternalPages(user) {
   return hasCapability({ user, capability: "internal.pages" });
 }
 
+// Store lookup is authoritative for revocation. Recheck scope and expiry at
+// the point of use so malformed or just-expired results cannot authorize.
+export function isActiveConfiguratorSession(session, now = Date.now()) {
+  if (!session || typeof session.id !== "string" || !session.id.trim() ||
+      typeof session.grant_id !== "string" || !session.grant_id.trim() ||
+      session.scope !== ACCESS_SCOPE || !Number.isFinite(now)) return false;
+  const expires = session.expires_at instanceof Date ? session.expires_at.getTime() :
+    typeof session.expires_at === "string" ? Date.parse(session.expires_at) : NaN;
+  return Number.isFinite(expires) && expires > now;
+}
+
 export function canUseConfigurator({ user, temporarySession } = {}) {
-  // The session is resolved and checked for expiry/revocation by findActiveSession.
   return hasCapability({ user, capability: "configurator.use" })
-    || Boolean(temporarySession?.id && temporarySession?.grant_id && temporarySession?.expires_at && temporarySession.scope === ACCESS_SCOPE);
+    || isActiveConfiguratorSession(temporarySession);
 }

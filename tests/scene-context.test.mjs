@@ -124,3 +124,23 @@ test("validated context owns immutable domain snapshots without freezing caller 
   assert.equal(Object.isFrozen(input.scene), false);
   assert.throws(() => api.createContext({ ...input, masks: { binary: new Uint8Array(4) } }), /plain domain data/);
 });
+
+test("scene contexts reject unsafe mask paths and malformed inline mask data", () => {
+  const path = Object.keys(kitchenInput.masks)[0];
+  for (const value of [true, {}, "broken", "data:image/png;base64,AAAA", "data:image/png;base64,iVBORw0KGgo!"]) {
+    const input = structuredClone(laundryInput);
+    input.scene.entities[0].maskAsset = path;
+    input.masks[path] = value;
+    assert.throws(() => api.createContext(input), /Invalid scene mask data/);
+  }
+  const masked = structuredClone(laundryInput);
+  masked.scene.entities[0].maskAsset = path;
+  masked.masks[path] = kitchenInput.masks[path];
+  assert.equal(api.createContext(masked).masks[path], kitchenInput.masks[path]);
+  const input = structuredClone(laundryInput);
+  input.scene.entities[0].maskAsset = "assets/../secret.png";
+  input.masks["assets/../secret.png"] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==";
+  assert.throws(() => api.createContext(input), /Invalid scene mask path/);
+  input.scene.entities[0].maskAsset = "assets/missing.png";
+  assert.throws(() => api.createContext(input), /Missing scene mask/);
+});

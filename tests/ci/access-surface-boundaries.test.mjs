@@ -245,11 +245,12 @@ test("temporary-session handlers enforce origin, expiry, logout revocation and i
     async redeemGrant(input) { redeemInput = input; return { ok: true, sessionToken, expiresAt: new Date(Date.now() + redemptionExpiryOffsetMs).toISOString() }; },
   });
   const status = await loadHandler("netlify/functions/access-session-status.mjs", [
-    "cookieValue", "hasSameOrigin", "jsonResponse", "findActiveSession", "ACCESS_COOKIE_NAME",
+    "cookieValue", "hasSameOrigin", "jsonResponse", "findActiveSession", "ACCESS_COOKIE_NAME", "isActiveConfiguratorSession",
   ], {
     cookieValue,
     hasSameOrigin,
     jsonResponse,
+    isActiveConfiguratorSession: policy.isActiveConfiguratorSession,
     async findActiveSession(token) { activeLookupCalls += 1; if (sessionError) throw new Error("store offline"); return token === "valid-session" ? session : null; },
     ACCESS_COOKIE_NAME,
   });
@@ -264,12 +265,13 @@ test("temporary-session handlers enforce origin, expiry, logout revocation and i
     clearSessionCookie,
   });
   const check = await loadHandler("netlify/functions/access-check.mjs", [
-    "env", "cookieValue", "internalSecretMatches", "jsonResponse", "findActiveSession", "ACCESS_COOKIE_NAME",
+    "env", "cookieValue", "internalSecretMatches", "jsonResponse", "findActiveSession", "ACCESS_COOKIE_NAME", "isActiveConfiguratorSession",
   ], {
     env(name) { return name === "ACCESS_GATE_SECRET" ? expectedSecret : undefined; },
     cookieValue,
     internalSecretMatches,
     jsonResponse,
+    isActiveConfiguratorSession: policy.isActiveConfiguratorSession,
     async findActiveSession(token) { activeLookupCalls += 1; if (sessionError) throw new Error("store offline"); return token === "valid-session" ? session : null; },
     ACCESS_COOKIE_NAME,
   });
@@ -318,7 +320,7 @@ test("temporary-session handlers enforce origin, expiry, logout revocation and i
     body: {}, headers: { cookie: `${ACCESS_COOKIE_NAME}=expired-session` },
   })));
   assert.deepEqual(expired.body, { authenticated: false });
-  session = { recipient_email: "temporary@example.test" };
+  session = { id: "session", grant_id: "grant", scope: "config", expires_at: new Date(Date.now() + 60_000), recipient_email: "temporary@example.test" };
   const valid = await result(await status.default(request("/api/access/session", "POST", {
     body: {}, headers: { cookie: `${ACCESS_COOKIE_NAME}=valid-session` },
   })));
@@ -372,6 +374,26 @@ test("temporary-session handlers enforce origin, expiry, logout revocation and i
     method: "POST", headers: { "x-access-gate-secret": expectedSecret, cookie: `${ACCESS_COOKIE_NAME}=valid-session` },
   })));
   assert.deepEqual(validCheck.body, { authorized: true });
+  const validSession = session;
+  for (const invalid of [
+    { ...validSession, scope: "other" },
+    { ...validSession, expires_at: new Date(Date.now() - 1) },
+    { ...validSession, expires_at: "invalid" },
+    { ...validSession, grant_id: "" },
+    { ...validSession, id: null },
+  ]) {
+    session = invalid;
+    const checked = await result(await check.default(new Request("https://site.test/.netlify/functions/access-check", {
+      method: "POST", headers: { "x-access-gate-secret": expectedSecret, cookie: `${ACCESS_COOKIE_NAME}=valid-session` },
+    })));
+    assert.deepEqual(checked.body, { authorized: false });
+    const displayed = await result(await status.default(request("/api/access/session", "POST", {
+      body: {}, headers: { cookie: `${ACCESS_COOKIE_NAME}=valid-session` },
+    })));
+    assert.deepEqual(displayed.body, { authenticated: false });
+    assert.equal(policy.canUseConfigurator({ temporarySession: invalid }), false);
+  }
+  session = validSession;
   sessionError = true;
   assert.equal((await result(await check.default(new Request("https://site.test/.netlify/functions/access-check", {
     method: "POST", headers: { "x-access-gate-secret": expectedSecret, cookie: `${ACCESS_COOKIE_NAME}=valid-session` },
