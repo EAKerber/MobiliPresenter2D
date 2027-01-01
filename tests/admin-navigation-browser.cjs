@@ -59,7 +59,7 @@ const server = http.createServer((req, res) => {
         campaignWrites++;
         const input = JSON.parse(body);
         if (conflict || input.expectedRevision !== campaignState.revision) {
-          res.writeHead(409, {"Content-Type":"application/json"}); return res.end(JSON.stringify({code:"revision_conflict"}));
+          res.writeHead(409, {"Content-Type":"application/json"}); return res.end(JSON.stringify({error:"revision_conflict"}));
         }
         campaignState = {revision:campaignState.revision+1,catalog:input.catalog}; json(campaignState);
       });
@@ -94,6 +94,16 @@ const server = http.createServer((req, res) => {
       page.on("pageerror", error => errors.push(error.message));
       await page.goto("http://127.0.0.1:" + server.address().port + "/admin-test.html");
       await page.locator("#editorPanel").waitFor({state:"visible"});
+      const nav=page.locator("[data-admin-navigation]");
+      assert.equal(await nav.evaluate(n=>getComputedStyle(n).position),"sticky");
+      for(const theme of ["light","dark"]){
+        await page.evaluate(t=>{document.documentElement.dataset.theme=t;},theme);
+        await page.locator("[data-admin-nav-collapse]").focus();
+        await page.keyboard.press("Tab"); await page.keyboard.press("Shift+Tab");
+        assert.equal(await page.locator("[data-admin-nav-collapse]").evaluate(n=>getComputedStyle(n).outlineStyle!=="none"),true);
+        assert.equal(await nav.evaluate(n=>getComputedStyle(n).backgroundColor!=="rgba(0, 0, 0, 0)"),true);
+      }
+
       const group = id => page.locator('[data-admin-group="' + id + '"]');
       const tab = id => page.locator('[data-admin-tab="' + id + '"]');
       await group("technical").click();
@@ -178,6 +188,7 @@ const server = http.createServer((req, res) => {
       await template.getByLabel("Identificador da cláusula").fill("clause-1");
       await template.getByLabel("Texto",{exact:true}).fill("Olá {{clientName}}");
       await template.getByLabel("Estado").selectOption("approved");
+      await template.getByLabel("Revisei e aprovo manualmente o texto deste modelo").check();
       await resources.getByRole("button",{name:"Publicar recursos"}).click();
       await resources.getByRole("button",{name:"Confirmar publicação"}).click();
       await resources.getByText("Publicação confirmada.").waitFor();

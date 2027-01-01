@@ -41,3 +41,9 @@ O recorte local seguinte acrescenta reconciliação explícita de revisões come
 A PR #1701 foi integrada em development no squash `951e2b2882491364ce3ad2122d67dabadc766a19`, com árvore idêntica ao head `fb623507065370e375b4839604110754a4be912d`. Os 24 workflows passaram e o status do preview #1701 foi success. A branch integrada foi retirada após verificação de equivalência e ausência de PR aberta.
 
 O teste local seguinte exercita duas campanhas, custos e comissões distintos, revisão de recursos, reemissão e venda com contrato anterior preservado. Não comprova persistência hospedada. A consulta de regras efetivas em 01/01 está registrada em `inventories/v10-effective-rules-2027-01-01.json`.
+
+## Reconciliação por critérios verificáveis
+
+A #1702 foi integrada em development no squash `a352a3f495166bbb5625dded8845629b5ab84a5d`, com árvore idêntica ao head `587025ecfb33d224cea693e3266232a25bed5f60`. Nove workflows passaram; não foi solicitada nova prévia Netlify.
+
+A revisão seguinte distingue contratos determinísticos verificados em development de homologação hospedada e promoção para main. Os IDs de modelagem têm provas específicas de código e testes no registro. Acesso real, persistência hospedada e publicação continuam em seus IDs próprios.
