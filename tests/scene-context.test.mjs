@@ -144,3 +144,81 @@ test("scene contexts reject unsafe mask paths and malformed inline mask data", (
   input.scene.entities[0].maskAsset = "assets/missing.png";
   assert.throws(() => api.createContext(input), /Missing scene mask/);
 });
+
+
+test("replacing an active scene revision resets incompatible state and cached calculations", () => {
+  const first = api.createContext(laundryInput);
+  const input = structuredClone(laundryInput);
+  input.scene.manifestVersion = "lavanderia-estudo@r2-test";
+  input.scene.defaultConfiguration.visible = ["laundry-upper"];
+  const next = api.createContext(input);
+  const session = api.createSession([first], first.id);
+  const oldState = session.get().state;
+  globalThis.CasaModulesCore.setEntityVisibility(oldState, "laundry-upper", false);
+  let calls = 0;
+  const calculate = () => session.cached("visibility", (_, state) => {
+    calls++; return state.visibilityByEntity["laundry-upper"];
+  });
+  assert.equal(calculate(), false);
+  assert.equal(calculate(), false);
+  const result = session.replaceContext(next, first.revision);
+  assert.equal(result.changed, true);
+  assert.equal(result.context, next);
+  assert.notEqual(result.state, oldState);
+  assert.equal(result.state.visibilityByEntity["laundry-base"], false);
+  assert.equal(calculate(), true);
+  assert.equal(calls, 2);
+  assert.equal(session.replaceContext(next, next.revision).changed, false);
+});
+
+test("revision replacement rejects stale, forged and same-revision contexts atomically", () => {
+  const first = api.createContext(laundryInput);
+  const sameRevision = api.createContext(laundryInput);
+  const input = structuredClone(laundryInput);
+  input.scene.manifestVersion = "lavanderia-estudo@r2-test";
+  const next = api.createContext(input);
+  const session = api.createSession([first], first.id);
+  const state = session.get().state;
+  let calls = 0;
+  const cached = () => session.cached("value", () => ++calls);
+  assert.equal(cached(), 1);
+  assert.throws(() => session.replaceContext(next, "stale"), /revision changed/);
+  assert.throws(() => session.replaceContext(sameRevision, first.revision), /revision must change/);
+  assert.throws(() => session.replaceContext({ ...next }, first.revision), /Validated scene/);
+  assert.throws(() => api.createSession([{ ...first }], first.id), /Validated scene/);
+  assert.equal(session.get().context, first);
+  assert.equal(session.get().state, state);
+  assert.equal(cached(), 1);
+});
+
+test("inactive revision replacement leaves the active scene intact and failed initialization rolls back", () => {
+  const kitchen = api.createContext(kitchenInput);
+  const laundry = api.createContext(laundryInput);
+  const input = structuredClone(laundryInput);
+  input.scene.manifestVersion = "lavanderia-estudo@r2-test";
+  const next = api.createContext(input);
+  const core = globalThis.CasaModulesCore;
+  const session = api.createSession([kitchen, laundry], kitchen.id, {
+    ...core, createInitialState(scene) {
+      if (scene.manifestVersion === next.revision) throw new Error("initialization failed");
+      return core.createInitialState(scene);
+    }
+  });
+  const state = session.get().state;
+  assert.equal(session.replaceContext(next, laundry.revision).context, kitchen);
+  assert.equal(session.get().state, state);
+  assert.throws(() => session.select(laundry.id), /initialization failed/);
+  assert.equal(session.get().context, kitchen);
+  const active = api.createSession([laundry], laundry.id, {
+    ...core, createInitialState(scene) {
+      if (scene.manifestVersion === next.revision) throw new Error("initialization failed");
+      return core.createInitialState(scene);
+    }
+  });
+  const original = active.get().state;
+  assert.equal(active.cached("value", () => 42), 42);
+  assert.throws(() => active.replaceContext(next, laundry.revision), /initialization failed/);
+  assert.equal(active.get().context, laundry);
+  assert.equal(active.get().state, original);
+  assert.equal(active.cached("value", () => 0), 42);
+});

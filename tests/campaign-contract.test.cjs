@@ -284,6 +284,29 @@ test("publication does not retry uncertain writes or accept invalid readback", a
   assert.equal(publication.validEnvelope({ schemaVersion: publication.SCHEMA, revision: 2, history: [], catalog: fixture() }), false);
 });
 
+test("publication rejects missing bound module prices or rules without changing historical reads", async () => {
+  const publication = require("../app/core/campaign-publication.js");
+  for (const remove of [
+    catalog => { delete catalog.priceBooks[0].moduleRules.cabinet; },
+    catalog => { delete catalog.priceBooks[0].pricing.roles.itemBase["cabinet-v1"]; }
+  ]) {
+    const catalog = fixture(); remove(catalog);
+    assert.deepEqual(campaign.validateCatalog(catalog), [], "legacy catalog remains readable");
+    assert.equal(publication.validEnvelope({ schemaVersion: publication.SCHEMA, revision: 1, history: [], catalog }), true);
+    let reads = 0, writes = 0;
+    const store = { async getWithMetadata() { reads++; return null; }, async setJSON() { writes++; } };
+    const result = await publication.publishCampaignCatalog({ store, expectedRevision: 0, catalog });
+    assert.equal(result.code, "campaign_price_coverage_missing");
+    assert.equal(result.status, 422);
+    assert.equal(reads + writes, 0, "incomplete publication does not touch storage");
+  }
+  const catalog = fixture();
+  catalog.priceBooks[0].pricing.roles.itemBase["cabinet-v1"].cents = 0;
+  const store = { async getWithMetadata() { return null; }, async setJSON() { throw Error("write reached"); } };
+  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 0, catalog })).code,
+    "publication_outcome_unknown", "an explicit zero amount has coverage");
+});
+
 test("public campaign projection requires explicit disclosure and never exposes financial data", () => {
   const projection = require("../app/core/campaign-public.js");
   const catalog = fixture();

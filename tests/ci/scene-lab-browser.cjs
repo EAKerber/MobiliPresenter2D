@@ -105,7 +105,23 @@ async function scenario(browser, url, viewport) {
     assert.equal(await base.isEnabled(), true);
     assert.equal(await page.locator('.layer-group[data-entity-id="laundry-base"]').isVisible(), true);
 
+    const reload = page.locator("#reload-study");
+    assert.equal(await reload.isVisible(), true);
+    await page.locator("#controls label").first().locator("input").uncheck();
+    assert.equal(await page.locator('.layer-group[data-entity-id="laundry-upper"]').isHidden(), true);
+    await reload.click();
+    assert.match(await page.locator("#status").textContent(), /lavanderia-estudo@r2-lab/);
+    assert.equal(await page.locator('.layer-group[data-entity-id="laundry-upper"]').isVisible(), true,
+      "replacement resets prior visibility to the new revision defaults");
+    assert.equal(await page.locator('.layer-group[data-entity-id="laundry-base"]').isHidden(), true);
+    assert.equal(await base.isDisabled(), true);
+    await reload.click();
+    assert.match(await page.locator("#status").textContent(), /lavanderia-estudo@r1/);
+    assert.equal(await base.isEnabled(), true);
+    assert.equal(await page.locator('.layer-group[data-entity-id="laundry-base"]').isVisible(), true);
+
     await scene.selectOption("cozinha-01");
+    assert.equal(await reload.isHidden(), true);
     await assertLoaded(page);
     assert.equal(await page.locator(".finish-layer[data-mask-asset]").count(), kitchenMasks);
     assert.equal(await page.locator("#controls input:checked").count(), await page.locator("#controls input").count());

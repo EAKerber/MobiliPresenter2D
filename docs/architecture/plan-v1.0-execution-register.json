@@ -11,7 +11,7 @@
     "designSystemMain": "5c8e494bbde4a313e32b4165d58082ced8138f8a"
   },
   "buildBudget": {
-    "observedAt": "2027-01-01T23:15:16.518Z",
+    "observedAt": "2027-01-01T23:34:18Z",
     "source": "https://app.netlify.com/teams/eakerber/builds/insights",
     "displayedUsed": 8,
     "displayedAllowance": 300,
@@ -19,6 +19,7 @@
     "billingPeriodVerified": true,
     "measurementLatency": "Painel atualizado por hora; consumo pode estar defasado.",
     "recentBuildsSeconds": [
+      21,
       15,
       20,
       19,
@@ -26,23 +27,22 @@
       15,
       21,
       16,
-      20,
-      18
+      20
     ],
     "action": "Estimar antes de cada lote; reservar 15 min para imprevistos. Sem builds opcionais. Reconsultar após o lote.",
     "concurrent": 0,
     "latestPreviewObservation": {
-      "deployId": "6b381c77c3877ca466bfedc5",
-      "durationSeconds": 15,
-      "beforeDisplayedUsed": 1,
-      "beforeObservedAt": "2027-01-01T21:35:00Z",
+      "deployId": "6b3835aea6336ba2cfcd0bb7",
+      "durationSeconds": 21,
+      "beforeDisplayedUsed": 8,
+      "beforeObservedAt": "2027-01-01T23:15:16.518Z",
       "beforeConcurrent": 0,
-      "afterDisplayedUsed": 5,
-      "afterObservedAt": "2027-01-01T21:40:00Z",
+      "afterDisplayedUsed": 8,
+      "afterObservedAt": "2027-01-01T23:34:18Z",
       "afterConcurrent": 0,
       "displayedAllowance": 300,
       "billedIncrement": null,
-      "note": "Horarios aproximados. Painel horario; a diferenca nao e atribuivel exclusivamente ao lote. A transicao para pronta tambem gerou preview preparatorio."
+      "note": "Dashboard updates hourly; displayed total does not establish the billed increment for this deploy."
     },
     "observedConcurrent": 0
   },
@@ -202,7 +202,7 @@
         "tests/fixtures/scene-lab/lab.js",
         "tests/ci/scene-lab-browser.cjs"
       ],
-      "limitations": "Coleções publicadas distintas e novas revisões podem usar uma cena física revisada. Cenas desconhecidas continuam indisponíveis. A segunda cena ainda depende dos gates comerciais e hospedados. Estudo local reutiliza o renderer com seleção e visibilidade sem acabamento ou preço. Testes Chromium locais cobrem troca e retorno; sem exposição pública."
+      "limitations": "Candidato local substitui revisão validada atomicamente e invalida estado/cache ativo. Laboratório e Chromium cobrem retorno e falha; segunda cena continua sem exposição comercial ou prova hospedada."
     },
     {
       "id": "SCN-04",
@@ -423,7 +423,7 @@
         "scripts/ci/v10-commercial-lifecycle-proof.mjs",
         "scripts/ci/v10-commercial-lifecycle-attest.mjs"
       ],
-      "limitations": "CAS de publicação e conflito verificados no store sintético do deploy 6b383035e0c0c827b60f09a2, SHA 6a4249ebcaaee76e7ad09705e61a54aa6d2500f8. Publicação autenticada continua pendente."
+      "limitations": "CAS e conflito verificados no store sintético do deploy 6b383035e0c0c827b60f09a2. Novo candidato impede publicação sem cobertura explícita de regras e valores dos módulos vinculados. Publicação autenticada continua pendente."
     },
     {
       "id": "CAM-09",
@@ -1435,6 +1435,13 @@
       "development": "2dabed75b9cf02361e83e79da6703e29deb9b2ca",
       "workflowsPassed": 14,
       "hosted": "Prévia 6b383398b2954b4136ce1262 criada; 1 workflow ignorado. Sem prova autenticada hospedada. Foco e temas do Admin e projeção de regras por escopo validados localmente."
+    },
+    {
+      "pr": 1729,
+      "source": "4a23467a3ba6e0b6340d24c41eeb63e8dc8df8f0",
+      "development": "8322328a63b890e2bca02b956c2ab201de20e660",
+      "workflowsPassed": 14,
+      "hosted": "Preview 6b3835aea6336ba2cfcd0bb7 (21s), SHA exato; 2 workflows ignorados. Foco Admin e projeção por escopo validados localmente. Sem prova autenticada hospedada."
     }
   ],
   "progress": {

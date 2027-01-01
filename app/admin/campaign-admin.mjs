@@ -5,6 +5,12 @@ export { disclosuresRequiringReview };
 export function hasCurrentDisclosureApproval(base, candidate, reviewed) {
   return disclosuresRequiringReview(base, candidate).length > 0 && reviewed === JSON.stringify(candidate);
 }
+// A 422 is a definitive rejection, so the draft can be corrected and resubmitted.
+export function campaignPublicationRejection(status, code) {
+  return status === 422 && code === "campaign_price_coverage_missing"
+    ? "Confira as tabelas de preços dos vínculos. Cada módulo precisa de uma regra na revisão correta e de um preço-base explícito, inclusive quando for zero."
+    : null;
+}
 const text = (label, type = "text") => ({ label, type });
 const number = label => text(label, "number");
 const object = fields => ({ type: "object", fields });
@@ -623,6 +629,8 @@ function initialize() {
       if (response.status === 409 && ["revision_conflict", "source_etag_conflict", "readback_etag_conflict"].includes(payload.error)) { conflict=true; reconciliation=null; notice="Conflito de revisão. Compare o catálogo publicado para recuperar o rascunho."; return; }
       if (response.status === 409 && payload.error === "disclosure_review_required") { notice="Confirme novamente a divulgação pública antes de publicar."; return; }
       if (response.status === 409 && payload.error === "history_conflict") { notice="A alteração modificaria o histórico publicado. Revise o rascunho antes de publicar."; return; }
+      const rejection=campaignPublicationRejection(response.status,payload.error);
+      if (rejection) { pendingPublication=null; notice=rejection; return; }
       if (!response.ok || payload.revision !== revision+1 || !equal(payload.catalog,candidate)) throw new Error("unconfirmed");
       const read=await fetch("/api/campaign-catalog",{credentials:"same-origin",cache:"no-store"});
       const confirmed=await read.json();
