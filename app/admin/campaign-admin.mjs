@@ -68,6 +68,16 @@ const errorLabels = {
   campaign_changes:"Confira o histórico de vigência.", campaign_change:"Confira data, motivo e período da alteração.",
   campaign_change_kind:"A classificação deve corresponder à extensão ou redução do período."
 };
+// A changed public disclosure needs a fresh review, including price visibility.
+export function disclosuresRequiringReview(base, candidate) {
+  const key = row => JSON.stringify([row.campaignId, row.collectionId, row.collectionRevision]);
+  const previous = new Map((base?.disclosures || []).map(row => [key(row), row]));
+  const addresses = (catalog, id) => catalog?.campaigns?.find(c => c.id === id)?.addresses;
+  return (candidate?.disclosures || []).filter(row => row.enabled === true && row.approved === true
+    && (JSON.stringify(previous.get(key(row))) !== JSON.stringify(row)
+      || JSON.stringify(addresses(base, row.campaignId)) !== JSON.stringify(addresses(candidate, row.campaignId))));
+}
+
 function blank(schema) {
   switch (schema.type) {
     case "constant": return schema.value;
@@ -147,7 +157,7 @@ function initialize() {
   if (!contract) return;
   let epoch = 0, revision = 0, base = null, draft = null, kind = "campaigns", selected = -1;
   let busy = false, uncertain = false, conflict = false, reconciliation = null, confirmPublish = false, notice = "";
-  let historyView = null;
+  let historyView = null, reviewedDisclosure = null;
   const element = (tag, textContent, attrs = {}) => {
     const node = document.createElement(tag);
     if (textContent != null) node.textContent = textContent;
@@ -279,7 +289,7 @@ function initialize() {
     return kind === "campaigns" && selected >= 0 && Boolean(base?.campaigns.some(x => x.id === draft?.campaigns[selected]?.id));
   }
   function changed() {
-    notice = ""; confirmPublish = false; reconciliation = null;
+    notice = ""; confirmPublish = false; reconciliation = null; reviewedDisclosure = null;
     root.querySelector("[data-campaign-confirm]")?.remove();
     root.querySelector("[data-campaign-reconciliation]")?.remove();
     refreshStatus();
@@ -405,7 +415,29 @@ function initialize() {
     if (confirmPublish) {
       const confirm=element("div",null,{class:"editor-card","data-campaign-confirm":""}); root.append(confirm);
       confirm.append(element("p","A publicação altera o catálogo ativo para esta revisão. Confirmar?"));
-      confirm.append(button("Confirmar publicação",publishDraft,"button button--primary"),button("Cancelar",() => {confirmPublish=false;render();}));
+      const disclosures = disclosuresRequiringReview(base, prepareCampaignDraft(draft, base));
+    const confirmButton = button("Confirmar publicação",publishDraft,"button button--primary");
+    if (disclosures.length) {
+      confirmButton.disabled = true;
+      const list = element("ul");
+      for (const row of disclosures) {
+        const campaign = draft.campaigns.find(c => c.id === row.campaignId);
+        const addresses = (campaign?.addresses || []).map(a =>
+          [a.street, a.number, a.city, a.region, a.postalCode].filter(Boolean).join(", ")).join(" · ");
+        list.append(element("li", row.campaignId + " / " + row.collectionId + " revisão " + row.collectionRevision
+          + " — " + addresses + (row.showPrices ? " — preços públicos" : " — sem preços públicos")));
+      }
+      confirm.append(element("p","Revise os endereços completos e preços que ficarão públicos."), list);
+      const label = element("label",null,{class:"admin-field"});
+      const check = element("input",null,{type:"checkbox"});
+      label.append(check, element("span","Confirmo a divulgação pública destes endereços e preços."));
+      check.addEventListener("change", () => {
+        reviewedDisclosure = check.checked ? JSON.stringify(prepareCampaignDraft(draft, base)) : null;
+        confirmButton.disabled = !check.checked;
+      });
+      confirm.append(label);
+    }
+    confirm.append(confirmButton,button("Cancelar",() => {confirmPublish=false;reviewedDisclosure=null;render();}));
     }
     if (busy) root.querySelectorAll("input,select,button").forEach(control => { control.disabled=true; });
     refreshStatus(); restoreFocus();
@@ -467,6 +499,9 @@ function initialize() {
   async function publishDraft() {
     if (busy || uncertain || conflict || validate().length) return;
     const current=++epoch, candidate=prepareCampaignDraft(draft,base);
+    const disclosures = disclosuresRequiringReview(base, candidate);
+    if (disclosures.length && reviewedDisclosure !== JSON.stringify(candidate)) return;
+    reviewedDisclosure = null;
     busy=true; confirmPublish=false; notice="Publicando…"; render();
     try {
       const response=await fetch("/api/campaign-catalog",{method:"PUT",credentials:"same-origin",cache:"no-store",

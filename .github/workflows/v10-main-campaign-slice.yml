@@ -24,6 +24,7 @@ on:
       - 'tests/campaign-*.test.cjs'
       - 'tests/public-campaign-context.test.mjs'
       - 'tests/public-campaign-query.test.mjs'
+      - 'tests/campaign-disclosure-review.test.mjs'
       - 'tests/campaign-main-browser.cjs'
       - '.github/actions/setup-headless-chromium/**'
       - '.github/workflows/v10-main-campaign-slice.yml'
@@ -50,6 +51,7 @@ on:
       - 'tests/campaign-*.test.cjs'
       - 'tests/public-campaign-context.test.mjs'
       - 'tests/public-campaign-query.test.mjs'
+      - 'tests/campaign-disclosure-review.test.mjs'
       - 'tests/campaign-main-browser.cjs'
       - '.github/actions/setup-headless-chromium/**'
       - '.github/workflows/v10-main-campaign-slice.yml'
@@ -65,7 +67,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/public-campaign-query.test.mjs tests/campaign-contract.test.cjs tests/public-campaign-context.test.mjs
+      - run: node --test tests/campaign-disclosure-review.test.mjs tests/public-campaign-query.test.mjs tests/campaign-contract.test.cjs tests/public-campaign-context.test.mjs
       - run: npm run pages:check
       - uses: ./.github/actions/setup-headless-chromium
       - name: Verify contextual navigation against local fixture
