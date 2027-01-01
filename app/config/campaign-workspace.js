@@ -23,8 +23,7 @@
       if (!selected) throw new Error("missing_context");
       const response = await fetch("/api/campaign-configurator?" + api.query(selected), { credentials: "same-origin", cache: "no-store" });
       if (!response.ok) throw new Error("buyer_unavailable");
-      const buyer = await response.json();
-      if (!buyer.objects || !Array.isArray(buyer.dependencies) || !Array.isArray(buyer.events) || !Array.isArray(buyer.services)) throw new Error("invalid_workspace");
+      const buyer = api.validateWorkspace(await response.json());
       const scene = window.CASA_EM_MODULOS_SCENE;
       const context = await api.load(selected, scene);
       const allowed = new Set(context.modules.filter(item => item.status === "available").map(item => item.id));

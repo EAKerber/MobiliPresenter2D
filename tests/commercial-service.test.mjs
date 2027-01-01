@@ -237,3 +237,26 @@ test("write-only assignments receive a receipt without negotiation or financial 
   assert.deepEqual(Object.keys(created.data).sort(), ["currentContractId", "id", "revision", "saleId", "state"]);
   assert.equal((await f.execute("read", seller, { negotiationId: created.data.id })).status, 404);
 });
+
+test("creation key deduplicates concurrent requests and rejects changed payloads", async () => {
+  const f = fixture(); await f.setup();
+  const input = { creationKey: "request-1" };
+  const results = await Promise.all([f.create(seller, input), f.create(seller, input)]);
+  assert.ok(results.every(r => r.ok));
+  assert.equal(results[0].data.id, results[1].data.id);
+  const listing = await f.execute("list", seller, {});
+  assert.equal(listing.data.negotiations.length, 1);
+  assert.equal((await f.create(seller, { creationKey: "bad key" })).status, 422);
+  const changed = await f.create(admin, { creationKey: "request-1", ownerSellerId: seller.id });
+  assert.notEqual(changed.data.id, results[0].data.id); // Keys are actor-scoped.
+});
+
+test("a creation key cannot be reused for a different owner", async () => {
+  const f = fixture(); await f.setup();
+  const first = await f.create(admin, { creationKey: "admin-request", ownerSellerId: seller.id });
+  assert.equal(first.ok, true);
+  const changed = await f.create(admin, { creationKey: "admin-request", ownerSellerId: other.id });
+  assert.equal(changed.ok, false);
+  assert.equal(changed.code, "revision_conflict");
+  assert.equal((await f.execute("list", admin, {})).data.negotiations.length, 1);
+});

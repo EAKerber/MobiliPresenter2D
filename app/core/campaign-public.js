@@ -1,6 +1,7 @@
 "use strict";
 
 const contract = require("./campaign-contract.js");
+const sceneBindings = require("./campaign-scene-bindings.js");
 
 // Disclosure is opt-in per campaign/collection revision. Prices remain private
 // unless a separately approved display policy is recorded.
@@ -23,6 +24,11 @@ function projectPublicCampaigns(catalog, query = "") {
       if (binding.campaignId !== campaign.id || !catalog.disclosures?.some(policy =>
         policy.campaignId === campaign.id && policy.collectionId === binding.collectionId
         && policy.collectionRevision === binding.collectionRevision && policy.enabled === true && policy.approved === true)) continue;
+      const collection = catalog.collections.find(row =>
+        row.id === binding.collectionId && row.revision === binding.collectionRevision);
+      // Disclosure approval alone cannot make an unverified physical scene public.
+      if (!collection || !sceneBindings.resolve(collection.id, collection.revision,
+        collection.sceneId, collection.sceneVersion)) continue;
       const room = rooms.get(binding.roomId), floor = floors.get(room?.floorPlanId);
       const tower = towers.get(floor?.towerId), development = developments.get(tower?.developmentId);
       const address = addressById.get(development?.addressId);

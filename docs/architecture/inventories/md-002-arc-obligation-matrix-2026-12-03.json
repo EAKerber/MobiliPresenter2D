@@ -509,7 +509,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "97ee8a3a7eb2554c990331fc98b28d359868f04e"
+          "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
         },
         "commandToken": "public-navigation-semantic-browser.mjs"
       },
@@ -555,7 +555,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "97ee8a3a7eb2554c990331fc98b28d359868f04e"
+          "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
         },
         "commandToken": "ui-theme-focus-token-contract.cjs"
       },
@@ -999,7 +999,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+          "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
         },
         {
           "path": "app/viewer/index.html",
@@ -1045,7 +1045,7 @@
           "id": "ARC-01-configurator",
           "consumer": {
             "path": "app/config/index.html",
-            "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+            "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
           },
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
@@ -1166,7 +1166,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "97ee8a3a7eb2554c990331fc98b28d359868f04e"
+          "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
         }
       ],
       "state": "partial",
@@ -1259,7 +1259,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "97ee8a3a7eb2554c990331fc98b28d359868f04e"
+          "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
         },
         {
           "path": ".github/workflows/arc03c-static-page-build-gate.yml",
@@ -1402,7 +1402,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "97ee8a3a7eb2554c990331fc98b28d359868f04e"
+          "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
         }
       ],
       "state": "partial",
@@ -1435,7 +1435,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+          "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
         },
         {
           "path": "app/viewer/index.html",
@@ -1485,7 +1485,7 @@
           "consumers": [
             {
               "path": "app/config/index.html",
-              "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+              "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
             },
             {
               "path": "app/viewer/index.html",
@@ -1524,7 +1524,7 @@
           "consumers": [
             {
               "path": "app/config/index.html",
-              "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+              "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
             },
             {
               "path": "app/viewer/index.html",
@@ -1556,7 +1556,7 @@
           "consumers": [
             {
               "path": "app/config/index.html",
-              "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+              "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
             },
             {
               "path": "app/viewer/index.html",
@@ -1672,7 +1672,7 @@
         },
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "97ee8a3a7eb2554c990331fc98b28d359868f04e"
+          "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
@@ -1739,7 +1739,7 @@
           ],
           "workflow": {
             "path": ".github/workflows/development-public-navigation-semantic.yml",
-            "blobSha": "97ee8a3a7eb2554c990331fc98b28d359868f04e"
+            "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
           },
           "canonicalDenominator": false
         },
@@ -1821,7 +1821,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+          "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
         },
         {
           "path": "app/app.js",
@@ -1851,7 +1851,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+          "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
         }
       ],
       "tests": [
@@ -1920,7 +1920,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+          "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
         },
         {
           "path": "app/admin.html",
@@ -1948,7 +1948,7 @@
         },
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "97ee8a3a7eb2554c990331fc98b28d359868f04e"
+          "blobSha": "8b49983487152b1da622820a0f6bc5ac55359054"
         }
       ],
       "state": "partial",
@@ -2005,7 +2005,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+          "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
         }
       ],
       "tests": [
@@ -2065,7 +2065,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+          "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
         }
       ],
       "consumers": [
@@ -2087,7 +2087,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+          "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
         }
       ],
       "tests": [
@@ -2254,7 +2254,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+          "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
         },
         {
           "path": "app/viewer/index.html",
@@ -2437,7 +2437,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+          "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
         }
       ],
       "tests": [
@@ -2605,7 +2605,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+          "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
         },
         {
           "path": "app/admin.html",
@@ -2791,7 +2791,7 @@
           "route": "/config/",
           "consumer": {
             "path": "app/config/index.html",
-            "blobSha": "fe5b9a8fe8eba8c473811616cac1d9872112f490"
+            "blobSha": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8"
           },
           "criterion": "Static copy and accessible names resolve through semantic keys",
           "assertions": [

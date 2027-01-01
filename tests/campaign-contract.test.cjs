@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const campaign = require("../app/core/campaign-contract.js");
 const pricing = require("../app/core/pricing-contract.js");
+const publicCampaign = require("../app/core/campaign-public.js");
 
 function priceBook(campaignId, base, post) {
   return {
@@ -46,6 +47,20 @@ const at = "2027-01-15T12:00:00.000Z";
 const select = (catalog, campaignId = "alpha", roomId = "r1", unitId = null, time = at) =>
   campaign.resolveCampaignContext(catalog, { campaignId, roomId, unitId }, time);
 const amount = result => result.pricing.roles.itemBase["cabinet-v1"]?.cents;
+
+test("a disclosed collection cannot publish an unbound scene or its prices", () => {
+  for (const change of [{ sceneId: "laundry-scene" }, { sceneVersion: 2 }]) {
+    const catalog = fixture();
+    catalog.disclosures = [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 1,
+      enabled: true, approved: true, showPrices: true }];
+    assert.equal(publicCampaign.projectPublicCampaigns(catalog).campaigns.length, 1);
+    Object.assign(catalog.collections[0], change);
+    assert.equal(select(catalog).ok, true, "domain data remains readable for administration");
+    assert.deepEqual(publicCampaign.projectPublicCampaigns(catalog).campaigns, []);
+    assert.equal(publicCampaign.publicCampaignContext(catalog, { campaignId: "alpha", roomId: "r1" }, at).code,
+      "context_not_disclosed");
+  }
+});
 
 test("same module resolves distinct campaign prices using typed V5 rules without mutation", () => {
   const catalog = fixture(), original = structuredClone(catalog);

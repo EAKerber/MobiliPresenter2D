@@ -11,6 +11,7 @@ on:
       - 'app/admin/campaign-admin.mjs'
       - 'app/admin/admin.css'
       - 'tests/admin-navigation-browser.cjs'
+      - 'tests/commercial-create-recovery.browser.test.mjs'
       - 'app/admin/commercial-*.mjs'
       - 'app/viewer/**'
       - 'app/data/**'
@@ -49,6 +50,7 @@ on:
       - 'app/admin/campaign-admin.mjs'
       - 'app/admin/admin.css'
       - 'tests/admin-navigation-browser.cjs'
+      - 'tests/commercial-create-recovery.browser.test.mjs'
       - 'app/admin/commercial-*.mjs'
       - 'app/viewer/**'
       - 'app/data/**'
@@ -105,7 +107,7 @@ jobs:
             echo "commercial=true" >> "$GITHUB_OUTPUT"
             echo "scene=true" >> "$GITHUB_OUTPUT"
           else
-            if git diff --quiet "$BASE" "$HEAD" -- app/commercial app/admin/admin.css app/admin/commercial-assignments-admin.mjs app/core/commercial-*.js app/landing/campaign-browser.js tests/ci/v10-commercial-browser.cjs tests/ci/commercial-assignment-recovery-browser.cjs tests/admin-navigation-browser.cjs .github/actions/setup-headless-chromium .github/workflows/v10-campaign-commercial-contracts.yml; then
+            if git diff --quiet "$BASE" "$HEAD" -- app/commercial app/admin/admin.css app/admin/commercial-assignments-admin.mjs app/core/commercial-*.js app/landing/campaign-browser.js tests/ci/v10-commercial-browser.cjs tests/ci/commercial-assignment-recovery-browser.cjs tests/admin-navigation-browser.cjs tests/commercial-create-recovery.browser.test.mjs .github/actions/setup-headless-chromium .github/workflows/v10-campaign-commercial-contracts.yml; then
               echo "commercial=false" >> "$GITHUB_OUTPUT"
             else
               echo "commercial=true" >> "$GITHUB_OUTPUT"
@@ -127,6 +129,8 @@ jobs:
           node tests/ci/v10-commercial-browser.cjs
           node tests/ci/commercial-assignment-recovery-browser.cjs
           node tests/admin-navigation-browser.cjs
+          npm install --prefix "$RUNNER_TEMP/m2d-browser-tools" --no-save --no-audit --no-fund playwright@1.62.1 esbuild@0.28.2
+          node --test tests/commercial-create-recovery.browser.test.mjs
       - name: Verify scene switching and mask isolation in local browser
         if: steps.browser_scope.outputs.scene == 'true'
         env:

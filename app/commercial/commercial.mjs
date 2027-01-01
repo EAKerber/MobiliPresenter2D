@@ -7,6 +7,12 @@ const $ = id => document.getElementById(id);
 const api = createCommercialClient();
 let current = null, staged = readCommercialSelection(), busy = false, signedIn = false, uncertain = false;
 const staleDrafts = new Set();
+let pendingCreate = null;
+function createRequestKey() {
+  if (globalThis.crypto?.randomUUID) return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+}
 const resetClientDirectory=mountClientDirectory({target:document.getElementById("clientId"),
   getCampaignId:()=>staged?.campaignId || current?.configuration?.context?.campaignId || ""});
 // Reuse the authorized directory for the negotiation-list client filter.
@@ -118,6 +124,7 @@ async function run(action, input, { refresh = false } = {}) {
     const result = await api.request(action, input);
     current = result;
     uncertain = false;
+    if (action === "create") { pendingCreate = null; $("retryCreate").hidden = true; }
     if (action === "revise") staleDrafts.delete(result.id);
     if (action === "create" || (action === "revise" && !refresh)) {
       clearCommercialSelection(); staged = null;
@@ -128,6 +135,10 @@ async function run(action, input, { refresh = false } = {}) {
   } catch (error) {
     const ambiguous = action !== "read" && (!error.status || error.status >= 500 || error.code === "invalid_response");
     if (ambiguous) uncertain = true;
+    if (action === "create") {
+      if (ambiguous) $("retryCreate").hidden = false;
+      else { pendingCreate = null; $("retryCreate").hidden = true; }
+    }
     if (action === "issue" && error.code === "configuration_stale" && current) staleDrafts.add(current.id);
     message(ambiguous
       ? "Não foi possível confirmar o resultado. Consulte a negociação antes de repetir a operação."
@@ -160,10 +171,14 @@ $("listForm").addEventListener("submit", async event => {
   } catch { message("Não foi possível listar as negociações autorizadas."); }
   finally { busy = false; render(); }
 });
+$("retryCreate").addEventListener("click", () => {
+  if (pendingCreate && !busy) run("create", structuredClone(pendingCreate));
+});
 $("new").addEventListener("click", () => {
   if (busy) return;
   if (uncertain && !window.confirm("O resultado anterior ainda é incerto. Abrir uma nova negociação pode duplicar o registro. Continuar?")) return;
   resetClientDirectory();
+  pendingCreate = null; $("retryCreate").hidden = true;
   uncertain = false; current = null; $("clientId").value = ""; $("sellerId").value = ""; $("openId").value = "";
   render(); message("Nova negociação.");
 });
@@ -176,6 +191,11 @@ $("editForm").addEventListener("submit", event => {
   const input = { selection, clientId: field("clientId") };
   if (current) Object.assign(input, { negotiationId: current.id, expectedRevision: current.revision });
   else if (field("sellerId")) input.ownerSellerId = field("sellerId");
+  if (!current) {
+    try { input.creationKey = createRequestKey(); }
+    catch { message("Não foi possível iniciar uma criação segura neste navegador."); return; }
+    pendingCreate = structuredClone(input);
+  }
   run(current ? "revise" : "create", input);
 });
 $("refreshDraft").addEventListener("click", () => {

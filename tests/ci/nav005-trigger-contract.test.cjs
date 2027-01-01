@@ -48,13 +48,12 @@ if (fs.existsSync(developmentWorkflow)) {
 }
 
 if (fs.existsSync(developmentWorkflow)) {
-  test("hosted navigation is mandatory on ready PRs with a deliberate preview", () => {
+  test("hosted navigation is mandatory on ready PRs and does not wait on drafts", () => {
     const source = fs.readFileSync(developmentWorkflow, "utf8");
     const pr = source.split("  pull_request:")[1].split("  push:")[0];
     assert.match(pr, /types: \[opened, synchronize, reopened, ready_for_review\]/);
     const hosted = source.split("  hosted-public-webkit:")[1];
     assert.match(hosted, /if: github\.event_name == 'pull_request' && github\.event\.pull_request\.draft == false/);
-    assert.ok(hosted.includes("!contains(github.event.pull_request.title, '[skip netlify]')"));
     assert.ok(hosted.includes("node tests/ci/resolve-exact-netlify-preview.mjs"));
     assert.ok(hosted.includes("node tests/ci/public-navigation-semantic-browser.mjs"));
   });

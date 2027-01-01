@@ -232,9 +232,11 @@
         "app/core/scene-context.js",
         "app/data/laundry-study.js",
         "tests/scene-context.test.mjs",
-        "app/viewer/scene-adapters.test.mjs"
+        "app/viewer/scene-adapters.test.mjs",
+        "app/core/campaign-public.js",
+        "tests/campaign-contract.test.cjs"
       ],
-      "limitations": "Estudo local não está homologado para exposição pública ou comercial."
+      "limitations": "A projeção pública rejeita vínculos de cena não reconhecidos em teste local. A segunda cena ainda não está homologada para exposição pública ou comercial."
     },
     {
       "id": "SCN-08",
@@ -724,7 +726,7 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Criação idempotente por chave escopada ao ator e recuperação de resposta incerta testadas localmente. A chave pendente existe apenas na aba; após recarregar, consultar a lista. Prova hospedada permanece pendente."
     },
     {
       "id": "COM-03",
