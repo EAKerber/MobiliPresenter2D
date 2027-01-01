@@ -21,11 +21,18 @@
   const hotspots = document.getElementById("hotspots");
   const controls = document.getElementById("controls");
   let selected = null;
+  let unbindKeyboard = () => {};
   function update() {
     const { context, state } = session.get();
     const resolved = visibility.resolveVisibility(context.scene, state);
     for (const group of layers.children) group.hidden = !resolved[group.dataset.entityId]?.visible;
     renderer.updateHotspots(hotspots, resolved, selected);
+    unbindKeyboard();
+    const selectable = context.catalog.modules.filter(product => resolved[product.entityId]?.visible);
+    unbindKeyboard = renderer.bindKeyboard(hotspots, selectable, () => selected, id => {
+      selected = id;
+      update();
+    });
     status.textContent = context.scene.label + " · " + context.revision + " · preços indisponíveis neste estudo";
   }
   function render() {

@@ -85,3 +85,13 @@ test("history labels expose only projected event information", async () => {
   assert.equal(labels[0].includes("private"), false);
   assert.deepEqual(negotiationEventLabels(null), []);
 });
+
+test("printed scope uses the selected contract snapshot without private costs", async () => {
+  const { contractScopeLines } = await import("../app/commercial/commercial-client.mjs");
+  const lines = contractScopeLines({configuration:{modules:[{id:"cabinet",totalCents:10000, costCents:3000}],
+    globalItems:[{scope:"service",id:"installation",cents:2000}]},financial:{commissionCents:540}});
+  assert.equal(lines.length,2);
+  assert.match(lines[0],/cabinet.*100,00/);assert.match(lines[1],/installation.*20,00/);
+  assert.equal(lines.join(" ").includes("3000"),false);
+  assert.deepEqual(contractScopeLines(null),[]);
+});

@@ -1,6 +1,6 @@
 import { mountClientDirectory } from "./client-directory.mjs";
 import { getUser } from "@netlify/identity";
-import { createCommercialClient, discountToBps, moneyBRL, contractPrintReferences, negotiationEventLabels } from "./commercial-client.mjs";
+import { createCommercialClient, discountToBps, moneyBRL, contractPrintReferences, negotiationEventLabels, contractScopeLines } from "./commercial-client.mjs";
 import { normalizeSelection, selectionFromNegotiation, readCommercialSelection, clearCommercialSelection } from "./selection-handoff.mjs";
 
 const $ = id => document.getElementById(id);
@@ -36,6 +36,13 @@ function fillDocument(target, contract) {
     group.append(node("h3", section.title));
     for (const clause of section.clauses) group.append(node("p", clause.text));
     target.append(group);
+  }
+  const scope = contractScopeLines(contract);
+  if (scope.length) {
+    const section = node("section"), list = node("ul");
+    section.append(node("h3", "Escopo contratado"));
+    for (const line of scope) list.append(node("li", line));
+    section.append(list); target.append(section);
   }
   target.append(node("p", "Valor bruto: " + moneyBRL(contract.financial.grossCents)),
     node("p", "Desconto: " + moneyBRL(contract.financial.discountCents)),

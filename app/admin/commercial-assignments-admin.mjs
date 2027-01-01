@@ -22,8 +22,31 @@ export function validCommercialAssignments(rows,campaignIds){
   }
   return true;
 }
+// Merge only independent identity/campaign records. Concurrent changes to the
+// same grant require manual review, including revocation versus modification.
+export function reconcileCommercialAssignments(base, local, remote, campaignIds) {
+  if (![base, local, remote].every(rows => validCommercialAssignments(rows, campaignIds))) {
+    return { assignments: null, conflicts: ["invalid_assignments"] };
+  }
+  const key = row => JSON.stringify([row.identityId, row.campaignId]);
+  const canonical = row => row === undefined ? undefined : JSON.stringify({
+    identityId: row.identityId, campaignId: row.campaignId, active: row.active,
+    expiresAt: row.expiresAt, capabilities: [...row.capabilities].sort()
+  });
+  const index = rows => new Map(rows.map(row => [key(row), row]));
+  const before = index(base), ours = index(local), theirs = index(remote);
+  const merged = new Map(theirs), conflicts = [];
+  for (const id of new Set([...before.keys(), ...ours.keys()])) {
+    const old = before.get(id), mine = ours.get(id), current = theirs.get(id);
+    if (canonical(mine) === canonical(old) || canonical(mine) === canonical(current)) continue;
+    if (canonical(current) !== canonical(old)) { conflicts.push(id); continue; }
+    if (mine === undefined) merged.delete(id);
+    else merged.set(id, clone(mine));
+  }
+  return { assignments: conflicts.length ? null : [...merged.values()], conflicts };
+}
 export function mountCommercialAssignments(root,tab){
-  let epoch=0,revision=0,base=null,draft=null,campaigns=[],busy=false,uncertain=false,confirm=false,notice="";
+  let epoch=0,revision=0,base=null,draft=null,campaigns=[],busy=false,uncertain=false,conflict=false,recovery=null,confirm=false,notice="";
   const el=(tag,text,attrs={})=>{
     const node=document.createElement(tag);if(text!==null&&text!==undefined)node.textContent=text;
     for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node;
@@ -34,9 +57,9 @@ export function mountCommercialAssignments(root,tab){
   };
   const dirty=()=>draft!==null && !same(normalize(draft),normalize(base||[]));
   function changed(){
-    confirm=false;notice="";
+    confirm=false;notice="";recovery=null;
     root.querySelector("[data-assignment-confirm]")?.remove();
-    const publish=root.querySelector("[data-assignment-publish]");if(publish)publish.disabled=busy||uncertain||!dirty();
+    const publish=root.querySelector("[data-assignment-publish]");if(publish)publish.disabled=busy||uncertain||conflict||!dirty();
     const status=root.querySelector("[data-assignment-status]");if(status)status.textContent=dirty()?"Alterações não publicadas.":"";
   }
   function field(parent,label,control){
@@ -83,7 +106,19 @@ export function mountCommercialAssignments(root,tab){
       }
       confirm=true;render();
     },true);
-    publish.setAttribute("data-assignment-publish","");publish.disabled=busy||uncertain||!dirty();actions.append(publish);
+    publish.setAttribute("data-assignment-publish","");publish.disabled=busy||uncertain||conflict||!dirty();actions.append(publish);
+    if(conflict||uncertain){
+      actions.append(btn("Comparar com atribuições publicadas",compareLatest));
+      if(recovery){
+        const box=el("div",null,{class:"editor-card","data-assignment-recovery":""});root.append(box);
+        box.append(el("p","Combinação disponível. Revise as permissões antes de publicar."));
+        box.append(btn("Usar rascunho combinado",()=>{
+          if(!recovery)return;
+          revision=recovery.revision;base=clone(recovery.base);draft=clone(recovery.draft);campaigns=recovery.campaigns;
+          recovery=null;conflict=uncertain=confirm=false;notice="Rascunho recuperado. Revise antes de publicar.";render();
+        }));
+      }
+    }
     if(confirm){
       const box=el("div",null,{class:"editor-card","data-assignment-confirm":""});root.append(box);
       box.append(el("p","Confirmar a alteração das permissões comerciais?"));
@@ -105,19 +140,39 @@ export function mountCommercialAssignments(root,tab){
         ||!Array.isArray(data.assignments)||!Array.isArray(publication.catalog?.campaigns??[]))throw Error();
       campaigns=(publication.catalog?.campaigns||[]).map(({id,name})=>({id,name}));
       revision=data.revision;base=normalize(data.assignments);draft=clone(base);
-      uncertain=confirm=false;notice="Atribuições carregadas.";
+      uncertain=conflict=confirm=false;recovery=null;notice="Atribuições carregadas.";
     }catch{if(run===epoch)notice="Não foi possível carregar atribuições e campanhas.";}
     finally{if(run===epoch){busy=false;render();}}
   }
+  async function compareLatest(){
+    if(busy||(!conflict&&!uncertain)||!draft)return;
+    const run=++epoch;busy=true;recovery=null;notice="Comparando atribuições…";render();
+    try{
+      const [response,catalog]=await Promise.all([
+        fetch("/api/commercial-assignments",{credentials:"same-origin",cache:"no-store"}),
+        fetch("/api/campaign-catalog",{credentials:"same-origin",cache:"no-store"})
+      ]);
+      const [data,publication]=await Promise.all([response.json(),catalog.json()]);
+      if(run!==epoch)return;
+      if(!response.ok||!catalog.ok||!Number.isSafeInteger(data.revision)||data.revision<revision
+        ||!Array.isArray(data.assignments)||!Array.isArray(publication.catalog?.campaigns??[]))throw Error();
+      const latest=(publication.catalog?.campaigns||[]).map(({id,name})=>({id,name}));
+      const merged=reconcileCommercialAssignments(base||[],draft,data.assignments,new Set(latest.map(c=>c.id)));
+      if(!merged.assignments){notice="Há alterações concorrentes nas mesmas atribuições ou vínculos inválidos. O rascunho foi preservado.";return;}
+      recovery={revision:data.revision,base:normalize(data.assignments),draft:normalize(merged.assignments),campaigns:latest};
+      notice="Comparação concluída. Nenhuma permissão foi publicada.";
+    }catch{if(run===epoch)notice="Falha na comparação. O rascunho foi preservado.";}
+    finally{if(run===epoch){busy=false;render();}}
+  }
   async function save(){
-    if(busy||uncertain||!dirty())return;
+    if(busy||uncertain||conflict||!dirty())return;
     const run=++epoch, assignments=normalize(draft);
     busy=true;confirm=false;notice="Publicando…";render();
     try{
       const response=await fetch("/api/commercial-assignments",{method:"PUT",credentials:"same-origin",cache:"no-store",
         headers:{"Content-Type":"application/json"},body:JSON.stringify({expectedRevision:revision,assignments})});
       const data=await response.json();if(run!==epoch)return;
-      if(response.status===409){uncertain=true;notice="Conflito de revisão. Preserve as alterações e recarregue antes de publicar.";return;}
+      if(response.status===409){conflict=true;notice="Conflito de revisão. Compare para recuperar o rascunho.";return;}
       if(response.status===422){notice="A publicação foi rejeitada. Confira as atribuições.";return;}
       if(!response.ok||data.revision!==revision+1||!same(normalize(data.assignments),assignments))throw Error();
       const read=await fetch("/api/commercial-assignments",{credentials:"same-origin",cache:"no-store"});
@@ -127,7 +182,7 @@ export function mountCommercialAssignments(root,tab){
     }catch{if(run===epoch){uncertain=true;notice="Resultado não confirmado. Recarregue antes de tentar novamente.";}}
     finally{if(run===epoch){busy=false;render();}}
   }
-  function reset(){++epoch;revision=0;base=draft=null;campaigns=[];busy=uncertain=confirm=false;notice="";root.replaceChildren();}
+  function reset(){++epoch;revision=0;base=draft=null;campaigns=[];busy=uncertain=conflict=confirm=false;recovery=null;notice="";root.replaceChildren();}
   tab.addEventListener("click",()=>{if(!draft&&!busy)load();});
   window.addEventListener("beforeunload",event=>{if(dirty()){event.preventDefault();event.returnValue="";}});
   return reset;
