@@ -4,9 +4,12 @@ const contract = require("./campaign-contract.js");
 
 // Disclosure is opt-in per campaign/collection revision. Prices remain private
 // unless a separately approved display policy is recorded.
+const searchText = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .toLocaleLowerCase("pt-BR").trim().replace(/\s+/g, " ");
+
 function projectPublicCampaigns(catalog, query = "") {
   if (contract.validateCatalog(catalog).length) return { ok: false, code: "invalid_catalog" };
-  const needle = String(query).trim().slice(0, 160).toLocaleLowerCase("pt-BR");
+  const needle = searchText(String(query).slice(0, 160));
   const digits = needle.replace(/\D/g, "");
   const campaigns = [];
   const rooms = new Map(catalog.rooms.map(row => [row.id, row]));
@@ -24,9 +27,9 @@ function projectPublicCampaigns(catalog, query = "") {
       const tower = towers.get(floor?.towerId), development = developments.get(tower?.developmentId);
       const address = addressById.get(development?.addressId);
       if (!development || !address) continue;
-      const matches = !needle || campaign.name.toLocaleLowerCase("pt-BR").includes(needle)
-        || [address.street, address.number, address.city, address.region, address.postalCode]
-          .join(" ").toLocaleLowerCase("pt-BR").includes(needle)
+      const matches = !needle || searchText(campaign.name).includes(needle)
+        || searchText(development.name || "").includes(needle)
+        || searchText([address.street, address.number, address.city, address.region, address.postalCode].join(" ")).includes(needle)
         || (digits.length >= 3 && /^\d[\d .-]*$/.test(needle) && address.postalCode.replace(/\D/g, "").includes(digits));
       if (!matches) continue;
       const { roomId, unitId, collectionId, collectionRevision } = binding;
