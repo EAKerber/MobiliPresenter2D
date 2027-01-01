@@ -1,6 +1,6 @@
 import { mountClientDirectory } from "./client-directory.mjs";
 import { getUser } from "@netlify/identity";
-import { createCommercialClient, discountToBps, moneyBRL, contractPrintReferences, negotiationEventLabels, contractScopeLines, hasUnsavedCommercialDraft } from "./commercial-client.mjs";
+import { createCommercialClient, discountToBps, moneyBRL, contractPrintReferences, negotiationEventLabels, contractScopeLines, hasUnsavedCommercialDraft, canRecoverClientEdit } from "./commercial-client.mjs";
 import { normalizeSelection, selectionFromNegotiation, readCommercialSelection, clearCommercialSelection } from "./selection-handoff.mjs";
 
 const $ = id => document.getElementById(id);
@@ -8,6 +8,7 @@ const api = createCommercialClient();
 let current = null, staged = readCommercialSelection(), busy = false, signedIn = false, uncertain = false;
 const staleDrafts = new Set();
 let pendingCreate = null;
+let clientConflict = null;
 function createRequestKey() {
   if (globalThis.crypto?.randomUUID) return crypto.randomUUID();
   const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -85,6 +86,8 @@ function render() {
   $("staleNotice").hidden = !stale;
   $("refreshDraft").hidden = !stale;
   $("refreshDraft").disabled = busy || uncertain || !selectionFromNegotiation(current) || !current.client?.id;
+  $("recoverClientEdit").hidden = !clientConflict || clientConflict.base.id !== current.id;
+  $("recoverClientEdit").disabled = busy || uncertain;
   const unsaved = hasUnsavedCommercialDraft(current, field("clientId"), staged);
   $("unsavedDraftNotice").hidden = !unsaved;
   $("issue").disabled = busy || uncertain || stale || unsaved || current.state !== "draft";
@@ -124,6 +127,7 @@ async function run(action, input, { refresh = false } = {}) {
   message("Aguarde…");
   try {
     const result = await api.request(action, input);
+    clientConflict = null;
     current = result;
     uncertain = false;
     if (action === "create") { pendingCreate = null; $("retryCreate").hidden = true; }
@@ -137,6 +141,7 @@ async function run(action, input, { refresh = false } = {}) {
   } catch (error) {
     const ambiguous = action !== "read" && (!error.status || error.status >= 500 || error.code === "invalid_response");
     if (ambiguous) uncertain = true;
+    if (action === "revise" && error.code === "revision_conflict" && current && !staged) clientConflict = {base:structuredClone(current), clientId:field("clientId")};
     if (action === "create") {
       if (ambiguous) $("retryCreate").hidden = false;
       else { pendingCreate = null; $("retryCreate").hidden = true; }
@@ -206,6 +211,22 @@ $("refreshDraft").addEventListener("click", () => {
   if (!selection) { message("Não foi possível recuperar a configuração do rascunho."); return; }
   run("revise", { negotiationId: current.id, expectedRevision: current.revision,
     clientId: current.client.id, selection }, { refresh: true });
+});
+$("recoverClientEdit").addEventListener("click", async () => {
+  if (!clientConflict || busy) return;
+  const conflict = { ...clientConflict, clientId: field("clientId") };
+  busy = true; render();
+  try {
+    const latest = await api.request("read", { negotiationId: conflict.base.id });
+    if (!canRecoverClientEdit(conflict.base, latest, staged)) {
+      message("A negociação mudou em outros campos. Reabra e revise os dados antes de salvar."); return;
+    }
+    if (!window.confirm("Recuperar a edição do cliente sobre a revisão atual? Salve a revisão para confirmar.")) return;
+    current = latest; clientConflict = null;
+    $("clientId").value = conflict.clientId;
+    message("Edição recuperada. Confira e salve a revisão.");
+  } catch { message("Não foi possível consultar a revisão atual."); }
+  finally { busy = false; render(); }
 });
 $("clientId").addEventListener("input", render);
 $("issueForm").addEventListener("submit", event => {

@@ -1,0 +1,116 @@
+{
+  "schema": "M2DLiveGateSnapshot/1",
+  "observedAt": "2027-01-01T19:08:17.418894+00:00",
+  "refs": [
+    {
+      "repository": "EAKerber/MobiliPresenter2D",
+      "branch": "main",
+      "branchRead": "ok",
+      "sha": "3f79d4ffa7a85231f865fdaf3c0dc3678d82af7f",
+      "protected": false,
+      "rulesRead": "ok",
+      "rules": [],
+      "classicProtectionRead": "not_protected",
+      "classicRequiredChecks": null,
+      "checksRead": "ok",
+      "checkRuns": [
+        {
+          "name": "plan",
+          "app": "github-actions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Supabase Preview",
+          "app": "supabase",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "checkRunsTotal": 2,
+      "commitStatusRead": "ok",
+      "commitStatuses": []
+    },
+    {
+      "repository": "EAKerber/MobiliPresenter2D",
+      "branch": "development",
+      "branchRead": "ok",
+      "sha": "6a2df7cbfeaf83a6952e2cf23930ad685b71eeeb",
+      "protected": false,
+      "rulesRead": "ok",
+      "rules": [],
+      "classicProtectionRead": "not_protected",
+      "classicRequiredChecks": null,
+      "checksRead": "ok",
+      "checkRuns": [
+        {
+          "name": "plan",
+          "app": "github-actions",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "inventory",
+          "app": "github-actions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "current-build",
+          "app": "github-actions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "contracts",
+          "app": "github-actions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "inventory",
+          "app": "github-actions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Supabase Preview",
+          "app": "supabase",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "checkRunsTotal": 6,
+      "commitStatusRead": "ok",
+      "commitStatuses": []
+    },
+    {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "branch": "main",
+      "branchRead": "ok",
+      "sha": "f9adf0dc398522d82a7977006ed85de88a88233f",
+      "protected": false,
+      "rulesRead": "ok",
+      "rules": [],
+      "classicProtectionRead": "not_protected",
+      "classicRequiredChecks": null,
+      "checksRead": "ok",
+      "checkRuns": [
+        {
+          "name": "plan",
+          "app": "github-actions",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "checkRunsTotal": 1,
+      "commitStatusRead": "ok",
+      "commitStatuses": []
+    },
+    {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "branch": "development",
+      "branchRead": "not_found"
+    }
+  ]
+}

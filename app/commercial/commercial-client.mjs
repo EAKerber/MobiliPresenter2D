@@ -72,3 +72,12 @@ export function contractScopeLines(contract) {
 export function hasUnsavedCommercialDraft(current,clientId,staged){
   return Boolean(current?.state==="draft" && (staged || clientId.trim()!==(current.client?.id || "")));
 }
+
+// Rebase only a client edit when the server has not changed its underlying draft.
+export function canRecoverClientEdit(base,latest,staged){
+  return Boolean(!staged && base?.state==="draft" && latest?.state==="draft"
+    && base.id===latest.id && latest.revision>base.revision
+    && base.client?.id===latest.client?.id
+    && base.ownerSellerId===latest.ownerSellerId
+    && JSON.stringify(base.configuration)===JSON.stringify(latest.configuration));
+}
