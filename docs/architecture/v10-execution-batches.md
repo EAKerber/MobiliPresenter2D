@@ -47,3 +47,9 @@ O teste local seguinte exercita duas campanhas, custos e comissões distintos, r
 A #1702 foi integrada em development no squash `a352a3f495166bbb5625dded8845629b5ab84a5d`, com árvore idêntica ao head `587025ecfb33d224cea693e3266232a25bed5f60`. Nove workflows passaram; não foi solicitada nova prévia Netlify.
 
 A revisão seguinte distingue contratos determinísticos verificados em development de homologação hospedada e promoção para main. Os IDs de modelagem têm provas específicas de código e testes no registro. Acesso real, persistência hospedada e publicação continuam em seus IDs próprios.
+
+## Histórico comercial e documento imprimível
+
+A #1704 foi integrada em development no squash `5bb0019880160f5f491ccb21bc245cc17be90171`, com árvore idêntica ao head `c4c51c9ffb5478646ba1c7eb805b12d1ad15ae3a`. Os 13 workflows passaram. O painel Netlify consultado em 01/01 mostrou 1/300 minuto e zero builds concorrentes, com atualização horária.
+
+O lote seguinte exibe os eventos autorizados da negociação e identifica no documento impresso a revisão da negociação, do modelo e o contexto da campanha. Não inclui assinatura eletrônica nem identifica o autor na projeção do vendedor. Comissão líquida e aprovação manual do texto já são exigidas pelos contratos existentes.
