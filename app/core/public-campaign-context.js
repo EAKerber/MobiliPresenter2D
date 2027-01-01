@@ -1,0 +1,76 @@
+(function registerPublicCampaignContext(global) {
+  "use strict";
+  // A collection is usable only after its physical scene and revision have
+  // been explicitly reconciled. Prices are deliberately absent from this DTO.
+  const validId = value => typeof value === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(value);
+  const validRevision = value => Number.isSafeInteger(value) && value > 0;
+  function selection(search) {
+    const params = new URLSearchParams(search);
+    const keys = ["campaignId", "roomId", "unitId"];
+    if (!keys.some(key => params.has(key))) return null;
+    if (keys.some(key => params.getAll(key).length > 1)) throw new TypeError("invalid_context");
+    const result = { campaignId: params.get("campaignId"), roomId: params.get("roomId"), unitId: params.get("unitId") };
+    if (!validId(result.campaignId) || !validId(result.roomId) ||
+        (params.has("unitId") && !validId(result.unitId))) throw new TypeError("invalid_context");
+    return result;
+  }
+  function query(selection) {
+    const params = new URLSearchParams();
+    for (const key of ["campaignId", "roomId", "unitId"]) if (selection[key] != null) params.set(key, selection[key]);
+    const result = params.toString();
+    if (!selectionFromQuery(result)) throw new TypeError("invalid_context");
+    return result;
+  }
+  function selectionFromQuery(value) { return selection(value); }
+  function validate(payload, requested, scene) {
+    const binding = global.CasaCampaignSceneBindings.resolve(payload?.collectionId, payload?.collectionRevision, payload?.sceneId, payload?.sceneVersion);
+    if (!payload || payload.ok !== true || !binding || !validRevision(payload.collectionRevision) ||
+        !validRevision(payload.campaignRevision) || !["active", "ended", "upcoming"].includes(payload.campaignStatus) ||
+        payload.campaignId !== requested.campaignId || payload.roomId !== requested.roomId ||
+        (payload.unitId ?? null) !== (requested.unitId ?? null) || !scene || scene.id !== binding.sceneId ||
+        scene.manifestVersion !== binding.manifestVersion || !Array.isArray(payload.modules) || !payload.modules.length) {
+      throw new TypeError("unsupported_campaign_context");
+    }
+    const known = new Set(scene.entities.filter(entity => entity.kind === "module" && entity.controllable).map(entity => entity.id));
+    const seen = new Set();
+    for (const module of payload.modules) {
+      if (!module || !known.has(module.id) || seen.has(module.id) || !["available", "unavailable"].includes(module.status)) {
+        throw new TypeError("invalid_campaign_modules");
+      }
+      if ((Object.hasOwn(module, "priceCents") || Object.hasOwn(module, "priceKind")) &&
+        (module.status !== "available" || !Number.isSafeInteger(module.priceCents) || module.priceCents < 0
+          || module.priceCents > 100000000 || !["base", "post_campaign"].includes(module.priceKind))) {
+        throw new TypeError("invalid_campaign_price");
+      }
+      seen.add(module.id);
+    }
+    return Object.freeze({ ...payload, modules: Object.freeze(payload.modules.map(module => Object.freeze({
+      id: module.id, status: module.status, ...(Object.hasOwn(module, "priceCents") ? { priceCents: module.priceCents, priceKind: module.priceKind } : {})
+    }))) });
+  }
+  async function load(requested, scene, signal) {
+    const response = await global.fetch("/api/public-campaigns?" + query(requested), { cache: "no-store", credentials: "same-origin", signal });
+    if (!response.ok) throw new Error("campaign_context_unavailable");
+    return validate(await response.json(), requested, scene);
+  }
+  function applyViewer(projection, context) {
+    const allowed = new Set(context.modules.filter(module => module.status === "available").map(module => module.id));
+    const modules = projection.publicModules.filter(module => allowed.has(module.id)).map(module => {
+      const { basePriceCents, ...copy } = module;
+      const scoped = context.modules.find(item => item.id === module.id);
+      return { ...copy, ...(Number.isSafeInteger(scoped?.priceCents)
+        ? { basePriceCents: scoped.priceCents, campaignPriceKind: scoped.priceKind } : {}) };
+    });
+    // Both publications must agree. An unknown or hidden module cannot be
+    // resurrected by the campaign response.
+    const previous = projection.publicState.viewerEntities || projection.publicState.entities;
+    if (modules.length !== allowed.size || modules.some(module => !previous?.[module.id])) throw new TypeError("campaign_projection_mismatch");
+    const visibility = Object.fromEntries(modules.map(module => [module.id, true]));
+    const { viewerEntities, entities, availableFinishes, ...rest } = projection.publicState;
+    const finishes = availableFinishes.filter(finish => finish.id === rest.finishId);
+    if (finishes.length !== 1) throw new TypeError("campaign_finish_mismatch");
+    return { publicModules: modules, publicState: { ...rest, availableFinishes: finishes, viewerEntities: visibility } };
+  }
+  global.CasaPublicCampaignContext = Object.freeze({ selection, query, validate, load, applyViewer });
+  if (typeof module !== "undefined" && module.exports) module.exports = global.CasaPublicCampaignContext;
+})(typeof window === "undefined" ? globalThis : window);
