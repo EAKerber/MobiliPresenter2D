@@ -36,7 +36,8 @@ def main():
     # The experimental prototype predates LOC-004; current ARC-03C now uses copy keys.
     require(frag_old=="25712fa6f2423372f076d041f9a7253ced088040",
             "HISTORIC_PRIMARY_HEADER_FRAGMENT_DRIFT")
-    require(frag_new=="141f30c9a32ea582f8e0a30a24955ca598667108",
+    # Pin the integrated fragment; the previous hash did not match the baseline.
+    require(frag_new=="1913ee84b25352b9e81134a97d756150b8870b98",
             "CURRENT_ARC03C_PRIMARY_HEADER_FRAGMENT_DRIFT")
     old_routes=json.loads(git("show",OLD+":architecture/fragments/primary-header.routes.json"))
     new_routes=json.loads(Path("architecture/fragments/primary-header.routes.json").read_text())

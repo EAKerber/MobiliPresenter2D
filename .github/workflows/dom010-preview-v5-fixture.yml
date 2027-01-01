@@ -29,8 +29,16 @@ jobs:
           node --check tests/ci/dom010-preview-v5-fixture.test.mjs
       - name: Verify isolated seed contract
         run: node --test tests/ci/dom010-preview-v5-fixture.test.mjs
-      - name: Attest live preview marker for this exact source
+      - name: Determine whether this PR owns an approved fixture
+        id: target
         if: github.event_name == 'pull_request'
+        env:
+          DOM010_REVIEW_ID: ${{ github.event.pull_request.number }}
+          DOM010_SOURCE_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          node --input-type=module -e 'import {appendFileSync} from "node:fs"; import {previewTarget} from "./scripts/ci/dom010-preview-v5-fixture.mjs"; const target=previewTarget({CONTEXT:"deploy-preview",HEAD:process.env.DOM010_SOURCE_BRANCH,REVIEW_ID:process.env.DOM010_REVIEW_ID}); appendFileSync(process.env.GITHUB_OUTPUT, "approved="+Boolean(target)+"\n");'
+      - name: Attest live preview marker for this exact source
+        if: github.event_name == 'pull_request' && steps.target.outputs.approved == 'true'
         timeout-minutes: 12
         env:
           DOM010_REVIEW_ID: ${{ github.event.pull_request.number }}

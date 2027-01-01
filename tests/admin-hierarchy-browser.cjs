@@ -438,7 +438,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     eyebrow: "Configurador público",
     heading: "Administração do catálogo",
     intro: "Configure etapas, conteúdo dos objetos, acabamentos e valores publicados.",
-    navigation: {
+    adminNavigation: {
       groupsLabel: "Grupos de administração",
       management: "Gestão", commercial: "Comercial", technical: "Catálogo técnico", access: "Acessos",
       favorite: "Adicionar seção aos favoritos", unfavorite: "Remover seção dos favoritos",
