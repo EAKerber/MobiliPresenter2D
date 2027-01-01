@@ -132,13 +132,13 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
         run: |
+          npm install --prefix "$RUNNER_TEMP/m2d-browser-tools" --no-save --no-audit --no-fund playwright@1.62.1 esbuild@0.28.2
           node tests/ci/v10-commercial-browser.cjs
           node --test tests/commercial-contract-compare.browser.test.mjs
           node tests/ci/commercial-assignment-recovery-browser.cjs
           node tests/admin-navigation-browser.cjs
           node tests/ci/pub05-context-browser.cjs
           node --test tests/campaign-revision-options.test.mjs tests/public-campaign-query.test.mjs
-          npm install --prefix "$RUNNER_TEMP/m2d-browser-tools" --no-save --no-audit --no-fund playwright@1.62.1 esbuild@0.28.2
           node --test tests/commercial-sale-receipt.browser.test.mjs tests/commercial-create-recovery.browser.test.mjs tests/commercial-unsaved.browser.test.mjs tests/commercial-client-recovery.browser.test.mjs tests/ci/live-gate-snapshot.test.mjs tests/commercial-client-recovery.browser.test.mjs
       - name: Verify scene switching and mask isolation in local browser
         if: steps.browser_scope.outputs.scene == 'true'

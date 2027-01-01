@@ -267,7 +267,7 @@
       "id": "V5-ERROR",
       "source": {
         "path": "tests/admin-publication-feedback.test.cjs",
-        "blobSha": "5027a10d54dcd8a902e9971f28faacde74395492"
+        "blobSha": "6dd8ca372216b0df0752157520b7a1871e32b2c4"
       },
       "assertion": "invalid publication candidates use public copy and never write",
       "contract": "Invalid drafts never write",
@@ -1624,7 +1624,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
+          "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
         }
       ],
       "tests": [
@@ -1749,7 +1749,7 @@
           "owner": "Private header owns auth revision and page epoch; a suspended document clears private data and rechecks on restore.",
           "consumer": {
             "path": "app/admin.html",
-            "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
+            "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
           },
           "source": {
             "path": "app/core/private-navigation.js",
@@ -1924,7 +1924,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
+          "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
         }
       ],
       "tests": [
@@ -2262,7 +2262,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
+          "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
         }
       ],
       "tests": [
@@ -2421,7 +2421,7 @@
       "consumers": [
         {
           "path": "app/admin.html",
-          "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
+          "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
         },
         {
           "path": "app/admin/admin.js",
@@ -2609,7 +2609,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
+          "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
         },
         {
           "path": "app/admin/admin.js",
@@ -2631,7 +2631,7 @@
         },
         {
           "path": "tests/ci/admin-static-copy.test.cjs",
-          "blobSha": "3f24a96215bca3e8a58b9857a33a6a79b5d3abbc"
+          "blobSha": "b625c000e38a4b2658d41a7b534aa00a7bf795f8"
         },
         {
           "path": "tests/configurator-static-copy.test.cjs",
@@ -2750,13 +2750,13 @@
           "route": "/admin",
           "consumer": {
             "path": "app/admin.html",
-            "blobSha": "a98b5c35a1717722faeee50a47538d014cde993d"
+            "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
           },
           "criterion": "Static bindings resolve through Admin catalog handlers",
           "assertions": [
             {
               "path": "tests/ci/admin-static-copy.test.cjs",
-              "blobSha": "3f24a96215bca3e8a58b9857a33a6a79b5d3abbc",
+              "blobSha": "b625c000e38a4b2658d41a7b534aa00a7bf795f8",
               "anchor": "Admin static copy resolves every declared binding through the real handlers"
             }
           ],
@@ -2774,7 +2774,7 @@
           "assertions": [
             {
               "path": "tests/ci/admin-static-copy.test.cjs",
-              "blobSha": "3f24a96215bca3e8a58b9857a33a6a79b5d3abbc",
+              "blobSha": "b625c000e38a4b2658d41a7b534aa00a7bf795f8",
               "anchor": "Admin pricing basis keeps known labels and formats unknown values through the catalog"
             },
             {
@@ -5927,6 +5927,28 @@
         "app/admin/admin.js": "8b2e4b796a15a90515c1dc35afa6688381da4578"
       },
       "validation": "Exact staged index object identities; historical receipts retained."
+    },
+    {
+      "scope": "Preserve Admin bundle cache contract prefix while versioning the published reload control.",
+      "previousPins": {
+        "app/admin.html": "a98b5c35a1717722faeee50a47538d014cde993d"
+      },
+      "currentPins": {
+        "app/admin.html": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
+      },
+      "validation": "Exact index blob, static copy and core cache assertions."
+    },
+    {
+      "scope": "Validate Admin static cache contract and publication feedback fixture against exact index blobs.",
+      "previousPins": {
+        "tests/ci/admin-static-copy.test.cjs": "3f24a96215bca3e8a58b9857a33a6a79b5d3abbc",
+        "tests/admin-publication-feedback.test.cjs": "5027a10d54dcd8a902e9971f28faacde74395492"
+      },
+      "currentPins": {
+        "tests/ci/admin-static-copy.test.cjs": "b625c000e38a4b2658d41a7b534aa00a7bf795f8",
+        "tests/admin-publication-feedback.test.cjs": "6dd8ca372216b0df0752157520b7a1871e32b2c4"
+      },
+      "validation": "Existing core, static-copy and test-impact checks; historical receipts retained."
     }
   ],
   "v10Revision": {
