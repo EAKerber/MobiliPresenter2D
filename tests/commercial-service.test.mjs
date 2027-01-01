@@ -273,3 +273,13 @@ test("contract and sale reference filters respect authorization",async()=>{
   assert.equal((await f.execute("list",other,{saleId})).status,403);
   assert.equal((await f.execute("list",seller,{contractId:"../invalid"})).status,422);
 });
+
+test("event actors are available to admins but never seller projections",async()=>{
+  const f=fixture();await f.setup();const created=await f.create();
+  const sellerView=await f.execute("read",seller,{negotiationId:created.data.id});
+  const adminView=await f.execute("read",admin,{negotiationId:created.data.id});
+  assert.equal(Object.hasOwn(sellerView.data.events[0],"actorId"),false);
+  assert.equal(adminView.data.events[0].actorId,seller.id);
+  assert.equal(adminView.data.events[0].revision,1);
+  assert.equal(adminView.data.events[0].type,"created");
+});

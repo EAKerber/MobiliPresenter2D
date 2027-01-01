@@ -165,6 +165,13 @@ function renderTemplate(template, configuration, client, financial) {
     for (const clause of section.clauses) {
       requireValue(id(clause?.id) && !clauseIds.has(clause.id) && text(clause.text), "invalid_template");
       clauseIds.add(clause.id);
+      // Validate every clause, including branches not selected for this contract.
+      const stripped = clause.text.replace(/\{\{[a-zA-Z][a-zA-Z0-9]*\}\}/g, "");
+      requireValue(!stripped.includes("{{") && !stripped.includes("}}"), "unknown_template_variable");
+      const rendered = clause.text.replace(/\{\{([a-zA-Z][a-zA-Z0-9]*)\}\}/g, (_, name) => {
+        requireValue(Object.hasOwn(values, name), "unknown_template_variable");
+        return values[name];
+      });
       const condition = clause.when;
       if (condition !== null && condition !== undefined) {
         requireValue(["module", "service"].includes(condition.kind) && id(condition.id)
@@ -172,10 +179,6 @@ function renderTemplate(template, configuration, client, financial) {
         const present = (condition.kind === "module" ? modules : services).has(condition.id);
         if (present !== condition.present) continue;
       }
-      const rendered = clause.text.replace(/\{\{([a-zA-Z][a-zA-Z0-9]*)\}\}/g, (_, name) => {
-        requireValue(Object.hasOwn(values, name), "unknown_template_variable");
-        return values[name];
-      });
       clauses.push({ id: clause.id, text: rendered });
     }
     return { id: section.id, title: section.title, clauses };

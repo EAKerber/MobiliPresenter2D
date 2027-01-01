@@ -49,6 +49,7 @@ on:
       - 'tests/test_visual_evidence_retention.py'
       - 'tests/admin-handles-persistence-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
+      - 'tests/configuration-draft-recovery.test.mjs'
       - 'tests/admin-publication-feedback.test.cjs'
       - 'tests/admin-material-counts.test.cjs'
       - 'tests/ci/admin-hierarchy-prompt-defaults.test.cjs'
@@ -101,6 +102,7 @@ on:
       - 'tests/test_visual_evidence_retention.py'
       - 'tests/admin-handles-persistence-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
+      - 'tests/configuration-draft-recovery.test.mjs'
       - 'tests/admin-publication-feedback.test.cjs'
       - 'tests/admin-material-counts.test.cjs'
       - 'tests/ci/admin-hierarchy-prompt-defaults.test.cjs'
@@ -136,7 +138,7 @@ jobs:
           NODE_PATH: /tmp/admin-hierarchy-tools/node_modules
         run: node tests/admin-handles-persistence-browser.cjs
       - name: Verify bounded Admin publication feedback
-        run: node --test tests/admin-publication-feedback.test.cjs tests/admin-material-counts.test.cjs tests/ci/admin-hierarchy-prompt-defaults.test.cjs
+        run: node --test tests/admin-publication-feedback.test.cjs tests/admin-material-counts.test.cjs tests/ci/admin-hierarchy-prompt-defaults.test.cjs tests/configuration-draft-recovery.test.mjs
       - name: Verify native v5 admin Save and exact readback
         env:
           NODE_PATH: /tmp/admin-hierarchy-tools/node_modules

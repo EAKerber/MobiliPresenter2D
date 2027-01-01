@@ -79,7 +79,7 @@ export function createCommercialService({
         }
       })),
       sale: value.sale ? { id: value.sale.id, contractId: value.sale.contractId, confirmedAt: value.sale.confirmedAt } : null,
-      events: value.events.map(event => ({ type: event.type, revision: event.revision, at: event.at }))
+      events: value.events.map(event => ({ type: event.type, revision: event.revision, at: event.at, ...(identityRoles(user).has("admin") ? { actorId: event.actorId } : {}) }))
     };
   }
 

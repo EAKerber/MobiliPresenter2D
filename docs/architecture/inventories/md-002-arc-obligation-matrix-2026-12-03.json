@@ -279,7 +279,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "70ba235f83f3f2a887c3875012579c07007985db"
+          "blobSha": "92b1ef165cad6d4cae9227e8c0e6898dfe0b2c88"
         },
         "commandToken": "admin-publication-feedback.test.cjs"
       },
@@ -704,7 +704,7 @@
       "id": "ADMIN-RETRY-FOCUS",
       "source": {
         "path": "tests/admin-v5-save-browser.cjs",
-        "blobSha": "ba9333ca15b189d68819afa8f322c71d072de68d"
+        "blobSha": "8aa80e57a105ee8fbe39e1425abf9ad97f3744d5"
       },
       "assertion": "a repeated failed retry returns keyboard focus to the replacement retry",
       "contract": "Admin retry preserves keyboard focus",
@@ -716,7 +716,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "70ba235f83f3f2a887c3875012579c07007985db"
+          "blobSha": "92b1ef165cad6d4cae9227e8c0e6898dfe0b2c88"
         },
         "commandToken": "tests/admin-v5-save-browser.cjs"
       },
@@ -727,7 +727,7 @@
       "id": "ADMIN-RETRY-IDENTITY",
       "source": {
         "path": "tests/admin-v5-save-browser.cjs",
-        "blobSha": "ba9333ca15b189d68819afa8f322c71d072de68d"
+        "blobSha": "8aa80e57a105ee8fbe39e1425abf9ad97f3744d5"
       },
       "assertion": "a stale retry cannot reopen the editor",
       "contract": "Retry respects the current identity",
@@ -739,7 +739,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "70ba235f83f3f2a887c3875012579c07007985db"
+          "blobSha": "92b1ef165cad6d4cae9227e8c0e6898dfe0b2c88"
         },
         "commandToken": "tests/admin-v5-save-browser.cjs"
       },
@@ -2240,7 +2240,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
+          "blobSha": "a597354c9a6d8265630e3da87019f2b43a9f2f0d"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2284,7 +2284,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "ba9333ca15b189d68819afa8f322c71d072de68d"
+          "blobSha": "8aa80e57a105ee8fbe39e1425abf9ad97f3744d5"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -2331,7 +2331,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
+              "blobSha": "a597354c9a6d8265630e3da87019f2b43a9f2f0d"
             },
             {
               "path": "app/core/public-module-projection.js",
@@ -2357,7 +2357,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "ba9333ca15b189d68819afa8f322c71d072de68d",
+              "blobSha": "8aa80e57a105ee8fbe39e1425abf9ad97f3744d5",
               "scope": "Local Admin browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -2425,7 +2425,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
+          "blobSha": "a597354c9a6d8265630e3da87019f2b43a9f2f0d"
         },
         {
           "path": "app/access/index.html",
@@ -2459,7 +2459,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "ba9333ca15b189d68819afa8f322c71d072de68d",
+          "blobSha": "8aa80e57a105ee8fbe39e1425abf9ad97f3744d5",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         },
         {
@@ -2478,7 +2478,7 @@
         },
         {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "70ba235f83f3f2a887c3875012579c07007985db"
+          "blobSha": "92b1ef165cad6d4cae9227e8c0e6898dfe0b2c88"
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
@@ -2512,7 +2512,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
+              "blobSha": "a597354c9a6d8265630e3da87019f2b43a9f2f0d"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -2533,7 +2533,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "ba9333ca15b189d68819afa8f322c71d072de68d",
+              "blobSha": "8aa80e57a105ee8fbe39e1425abf9ad97f3744d5",
               "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
             },
             {
@@ -2613,7 +2613,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
+          "blobSha": "a597354c9a6d8265630e3da87019f2b43a9f2f0d"
         }
       ],
       "tests": [
@@ -2768,7 +2768,7 @@
           "route": "/admin runtime",
           "consumer": {
             "path": "app/admin/admin.js",
-            "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
+            "blobSha": "a597354c9a6d8265630e3da87019f2b43a9f2f0d"
           },
           "criterion": "Pricing basis and authored labels preserve their separate authority",
           "assertions": [
@@ -2921,7 +2921,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8b2e4b796a15a90515c1dc35afa6688381da4578"
+          "blobSha": "a597354c9a6d8265630e3da87019f2b43a9f2f0d"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -5975,6 +5975,20 @@
         "architecture/generated/primary-pages.manifest.json": "2ad2a290ce6d0c574960bc4d0167a8a5d30ec04e"
       },
       "validation": "Primary page sync and check pass; historical receipts retained."
+    },
+    {
+      "scope": "Revalidate Admin draft recovery, commercial conditional validation and authorized event projection.",
+      "previousPins": {
+        "app/admin/admin.js": "8b2e4b796a15a90515c1dc35afa6688381da4578",
+        "tests/admin-v5-save-browser.cjs": "ba9333ca15b189d68819afa8f322c71d072de68d",
+        ".github/workflows/admin-hierarchy-browser.yml": "70ba235f83f3f2a887c3875012579c07007985db"
+      },
+      "currentPins": {
+        "app/admin/admin.js": "a597354c9a6d8265630e3da87019f2b43a9f2f0d",
+        "tests/admin-v5-save-browser.cjs": "8aa80e57a105ee8fbe39e1425abf9ad97f3744d5",
+        ".github/workflows/admin-hierarchy-browser.yml": "92b1ef165cad6d4cae9227e8c0e6898dfe0b2c88"
+      },
+      "validation": "Exact source blobs and existing local tests; hosted acceptance remains separate."
     }
   ],
   "v10Revision": {
