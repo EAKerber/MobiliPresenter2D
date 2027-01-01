@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
+const { currentId } = require('./arc13-v10-test-helpers.cjs');
 const catalog = require('../app/core/ui-copy.js');
 const inventory = require('../architecture/arc13/ui-text-candidates.json');
 const overlay = require('../docs/architecture/arc13/loc002-public-catalog-authority-reviewed-overlay-2026-12-22.json');
@@ -27,14 +28,21 @@ test('public catalog review pins each source value and its receipt', () => {
 test('each compiled public catalog occurrence has its own reviewed disposition', () => {
   const sources = new Set(Object.keys(overlay.pinnedSources));
   const entries = inventory.entries.filter(e => sources.has(e.source) && e.authoring?.origin?.kind === 'catalog-key' && e.authoring.origin.path === 'app/core/ui-copy.js');
-  const byId = new Map(overlay.items.map(item => [item.id, item]));
-  assert.equal(byId.size, entries.length);
-  assert.equal(overlay.items.length, entries.length);
+  const overlayPath = 'docs/architecture/arc13/loc002-public-catalog-authority-reviewed-overlay-2026-12-22.json';
+  const byId = new Map(overlay.items.map(item => [currentId(overlayPath, item.id), item]).filter(([id]) => id));
+  assert.equal(byId.size, overlay.items.filter(item => currentId(overlayPath, item.id)).length);
+  const currentIds = new Set(entries.map(entry => entry.id));
+  for (const id of byId.keys()) assert.ok(currentIds.has(id), 'Missing carried catalog occurrence ' + id);
+  const newOccurrences = [];
   for (const entry of entries) {
     const pointer = entry.authoring.origin.pointer;
     const item = byId.get(entry.id);
-    assert.ok(item, entry.id);
     assert.equal(resolve(pointer).trim(), entry.value.trim(), pointer);
+    if (!item) {
+      assert.equal(entry.classification, 'unreviewed', entry.id);
+      newOccurrences.push([entry.source, entry.sink, pointer].join('|'));
+      continue;
+    }
     const decision = review.decisions[pointer];
     assert.ok(decision, pointer);
     const category = review.accessibilitySinks.includes(entry.sink) ? 'aria-accessibility'
@@ -43,4 +51,5 @@ test('each compiled public catalog occurrence has its own reviewed disposition',
     assert.equal(item.disposition.state, 'reviewed');
     assert.ok(item.disposition.rationale.includes(pointer), pointer);
   }
+  assert.deepEqual(newOccurrences.sort(), [], 'New public copy must receive an explicit disposition');
 });

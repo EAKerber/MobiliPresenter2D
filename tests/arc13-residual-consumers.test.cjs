@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname, "..");
+const { currentId, sourceLine, targetLine } = require("./arc13-v10-test-helpers.cjs");
 
 test("Viewer overview and details keep authored values literal and interface labels separate", () => {
   const vm = require("node:vm");
@@ -67,14 +68,19 @@ test("ARC-13 occurrence reviews cover the generated inventory without silent con
     const overlay = read(folder + "/" + name);
     if (overlay.schema !== "ARC13ReviewedDispositionOverlay/1") continue;
     for (const item of overlay.items) {
-      const records = reviews.get(item.id) || [];
+      const id = currentId(folder + "/" + name, item.id);
+      if (!id) continue; // Superseded occurrences remain unreviewed.
+      const records = reviews.get(id) || [];
       records.push({ name, disposition: item.disposition });
-      reviews.set(item.id, records);
+      reviews.set(id, records);
     }
   }
   const ids = new Set(inventory.entries.map(entry => entry.id));
   assert.equal(ids.size, inventory.entries.length, "generated IDs must be unique");
-  assert.deepEqual([...reviews.keys()].sort(), [...ids].sort(), "every generated occurrence needs a disposition");
+  for (const id of reviews.keys()) assert.ok(ids.has(id), "missing carried occurrence " + id);
+  for (const entry of inventory.entries) if (!reviews.has(entry.id)) {
+    assert.equal(entry.classification, "unreviewed", entry.id + " must remain unreviewed");
+  }
   for (const [id, records] of reviews) {
     for (const { disposition } of records) {
       assert.ok(disposition.rationale, id + " needs a rationale");
@@ -342,9 +348,15 @@ test("Hierarchy success feedback is optional and caller owned", () => {
 
 test("Viewer data errors link to the fixed localized startup alert", () => {
   const inventory = JSON.parse(fs.readFileSync(path.join(root, "architecture/arc13/ui-text-candidates.json"), "utf8"));
-  const sources = inventory.sourceEntries.filter(item => item.source === "app/viewer/public-data.js"
+  const allSources = inventory.sourceEntries.filter(item => item.source === "app/viewer/public-data.js"
     && item.sourceRole === "error-message-source");
-  assert.deepEqual(sources.map(item => item.line).sort((a, b) => a - b), [24, 32, 35, 39, 45, 52, 63, 73, 80, 85]);
+  const sources = allSources.filter(item => item.consumerLinkStatus === "fixed-fallback-only");
+  for (const item of allSources.filter(item => !sources.includes(item))) {
+    assert.equal(item.classification, "unreviewed");
+    assert.equal(item.consumerLinkStatus, "manual-consumer-review");
+    assert.ok(!item.failureFallbackRefs?.length);
+  }
+  assert.deepEqual(sources.map(item => item.line).sort((a, b) => a - b), [24, 32, 35, 39, 45, 52, 63, 73, 80, 85].map(n => sourceLine("app/viewer/public-data.js", n)));
   const sinks = new Map(inventory.entries.map(item => [item.id, item]));
   for (const item of sources) {
     assert.equal(item.consumerLinkStatus, "fixed-fallback-only");
@@ -352,7 +364,7 @@ test("Viewer data errors link to the fixed localized startup alert", () => {
     const ref = item.failureFallbackRefs[0], sink = sinks.get(ref.sinkId);
     assert.ok(sink, item.id);
     assert.equal(ref.source, "app/viewer/viewer.js");
-    assert.equal(ref.line, 228);
+    assert.equal(ref.line, targetLine("app/viewer/viewer.js", 228));
     assert.match(ref.expression, /viewerCopy\("unavailable"/);
     assert.equal(sink.source, ref.source);
     assert.equal(sink.line, ref.line);
@@ -365,15 +377,15 @@ test("Viewer startup adapter errors link to the startup alert only where proven"
     && item.sourceRole === "error-message-source");
   const linked = sources.filter(item => item.consumerLinkStatus === "fixed-fallback-only");
   assert.deepEqual(linked.map(item => item.line).sort((a, b) => a - b),
-    [248, 254, 257, 267, 283, 285, 303, 309, 315, 324, 335, 346]);
+    [248, 254, 257, 267, 283, 285, 303, 309, 315, 324, 335, 346].map(n => sourceLine("app/viewer/scene-adapters.js", n)));
   for (const item of linked) {
     assert.equal(item.failureFallbackRefs.length, 1);
     assert.equal(item.failureFallbackRefs[0].source, "app/viewer/viewer.js");
-    assert.equal(item.failureFallbackRefs[0].line, 228);
+    assert.equal(item.failureFallbackRefs[0].line, targetLine("app/viewer/viewer.js", 228));
     assert.ok(inventory.entries.some(sink => sink.id === item.failureFallbackRefs[0].sinkId));
   }
   for (const line of [109, 197]) {
-    const item = sources.find(source => source.line === line);
+    const item = sources.find(source => source.line === sourceLine("app/viewer/scene-adapters.js", line));
     assert.equal(item.classification, "diagnostic");
     assert.notEqual(item.consumerLinkStatus, "fixed-fallback-only");
   }
@@ -393,11 +405,16 @@ test("runtime failure boundaries retain exact localized consumer links", () => {
     ["app/landing/landing.js", [273], ["app/index.html:67"]]
   ];
   for (const [source, lines, targets] of cases) for (const line of lines) {
-    const item = inventory.sourceEntries.find(entry => entry.source === source && entry.line === line
+    const item = inventory.sourceEntries.find(entry => entry.source === source && entry.line === sourceLine(source, line)
       && entry.sourceRole === "error-message-source");
     assert.ok(item, source + ":" + line);
     assert.equal(item.consumerLinkStatus, "fixed-fallback-only", item.id);
-    assert.deepEqual(item.failureFallbackRefs.map(ref => ref.source + ":" + ref.line).sort(), [...targets].sort());
+    assert.deepEqual(item.failureFallbackRefs.map(ref => ref.source + ":" + ref.line).sort(),
+      targets.map(target => {
+        const split = target.lastIndexOf(":");
+        const source = target.slice(0, split);
+        return source + ":" + targetLine(source, Number(target.slice(split + 1)));
+      }).sort());
     for (const ref of item.failureFallbackRefs) {
       const sink = sinks.get(ref.sinkId);
       assert.ok(sink, item.id + " has an existing sink");

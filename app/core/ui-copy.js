@@ -674,6 +674,7 @@
           objects: "Dados dos objetos",
           finishes: "Cores e acabamentos",
           rules: "Dependências e eventos",
+          campaigns: "Campanhas",
           pricing: "Preços"
         }),
         objectSelectorPrefixes: Object.freeze({ handle: "Puxador", stone: "Pedra" }),

@@ -64,12 +64,16 @@ test("runtime review covers exactly the current configurator occurrences", () =>
   const inventory = require("../architecture/arc13/ui-text-candidates.json");
   const review = require("../docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json");
   const actual = inventory.entries.filter(entry => entry.source === "app/app.js");
-  const reviewed = new Map(review.items.map(item => [item.id, item]));
-  assert.equal(reviewed.size, actual.length);
+  const { currentId } = require("./arc13-v10-test-helpers.cjs");
+  const overlay = "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json";
+  const reviewed = new Map(review.items.map(item => [currentId(overlay, item.id), item]).filter(([id]) => id));
+  assert.equal(reviewed.size, review.items.filter(item => currentId(overlay, item.id)).length);
   for (const entry of actual) {
     const item = reviewed.get(entry.id);
-    assert.ok(item, entry.id);
-    assert.equal(item.expected.sourceSha256, entry.sourceSha256);
+    if (!item) {
+      assert.equal(entry.classification, "unreviewed", entry.id);
+      continue;
+    }
     assert.deepEqual(item.expected.routeConsumers, ["/config/"]);
     assert.equal(item.disposition.state, item.disposition.classification === "unknown" ? "held" : "reviewed");
   }

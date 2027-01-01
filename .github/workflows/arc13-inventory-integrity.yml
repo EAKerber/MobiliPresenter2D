@@ -18,6 +18,11 @@ on:
       - 'tools/arc13/package.json'
       - 'tools/arc13/package-lock.json'
       - 'tools/arc13/run-inventory.mjs'
+      - 'tools/arc13/v10_revalidation.py'
+      - 'tools/arc13/error-line-revalidation.json'
+      - 'tools/arc13/target-line-revalidation.json'
+      - 'tests/arc13-v10-test-helpers.cjs'
+      - 'docs/architecture/arc13/v10-source-revalidation.json'
       - 'tools/arc13/scan-js-sinks.mjs'
       - 'tools/arc13/ui-copy-contract.test.mjs'
       - 'tools/arc13/scan-ui-inventory.py'
@@ -34,6 +39,7 @@ on:
       - 'tests/technical-drawings-copy.test.cjs'
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/arc13_line_ending_normalization_test.py'
+      - 'tests/arc13_v10_revalidation_test.py'
       - 'tests/arc13-public-copy-authority.test.mjs'
       - 'tests/arc03c-source-authority.test.mjs'
       - 'tests/arc13-source-authority.test.cjs'
@@ -54,6 +60,11 @@ on:
       - 'tools/arc13/package.json'
       - 'tools/arc13/package-lock.json'
       - 'tools/arc13/run-inventory.mjs'
+      - 'tools/arc13/v10_revalidation.py'
+      - 'tools/arc13/error-line-revalidation.json'
+      - 'tools/arc13/target-line-revalidation.json'
+      - 'tests/arc13-v10-test-helpers.cjs'
+      - 'docs/architecture/arc13/v10-source-revalidation.json'
       - 'tools/arc13/scan-js-sinks.mjs'
       - 'tools/arc13/ui-copy-contract.test.mjs'
       - 'tools/arc13/scan-ui-inventory.py'
@@ -70,6 +81,7 @@ on:
       - 'tests/technical-drawings-copy.test.cjs'
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/arc13_line_ending_normalization_test.py'
+      - 'tests/arc13_v10_revalidation_test.py'
       - 'tests/arc13-public-copy-authority.test.mjs'
       - 'tests/arc03c-source-authority.test.mjs'
       - 'tests/arc13-source-authority.test.cjs'
@@ -88,6 +100,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch pinned historical source for ARC-13 revalidation
+        run: git fetch --no-tags --depth=1 origin 3f79d4ffa7a85231f865fdaf3c0dc3678d82af7f
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -96,6 +110,8 @@ jobs:
           node-version: '22'
       - name: Install the pinned parser
         run: npm ci --prefix tools/arc13
+      - name: Verify historical revalidation negative contracts
+        run: python tests/arc13_v10_revalidation_test.py
       - name: Verify source-map normalization and shared drawing fallback
         run: |
           python tests/arc13_line_ending_normalization_test.py
