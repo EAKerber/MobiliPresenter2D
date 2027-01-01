@@ -142,28 +142,28 @@
       "scope": "Identificar cena e versão, origem dos dados, assets e capacidades. A seleção usa IDs estáveis",
       "dependencies": "Nenhuma",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/scene-context.js",
         "app/data/laundry-study.js",
         "tests/scene-context.test.mjs",
         "app/viewer/scene-adapters.test.mjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Identidade, revisão, origem, assets e capacidades verificados nas duas cenas locais em development. A promoção para main e a homologação hospedada são registradas separadamente."
     },
     {
       "id": "SCN-02",
       "scope": "Validar schema, referências, geometria, vínculos e máscaras necessárias. Erros apontam a origem e impedem uso inseguro",
       "dependencies": "SCN-01",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/scene-context.js",
         "app/data/laundry-study.js",
         "tests/scene-context.test.mjs",
         "app/viewer/scene-adapters.test.mjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Validação de geometria, referências, máscaras e falhas de contexto testada localmente em development. A promoção para main e a homologação hospedada são registradas separadamente."
     },
     {
       "id": "SCN-03",
@@ -263,37 +263,39 @@
       "scope": "Modelar campanha com ID, nome, endereços de origem explícita e datas originais e efetivas",
       "dependencies": "GOV-02",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/campaign-contract.js",
         "app/core/campaign-publication.js",
         "app/core/campaign-configuration-resolver.js",
         "tests/campaign-contract.test.cjs",
-        "tests/campaign-configuration-resolver.test.cjs"
+        "tests/campaign-configuration-resolver.test.cjs",
+        "tests/commercial-campaign-eligibility.test.cjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Modelo de campanha, endereços explícitos e períodos verificado em testes de domínio em development. A promoção para main e a homologação hospedada são registradas separadamente."
     },
     {
       "id": "CAM-02",
       "scope": "Registrar mudança de vigência com motivo, data e classificação, preservando o histórico",
       "dependencies": "CAM-01",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/campaign-contract.js",
         "app/core/campaign-publication.js",
         "app/core/campaign-configuration-resolver.js",
         "tests/campaign-contract.test.cjs",
-        "tests/campaign-configuration-resolver.test.cjs"
+        "tests/campaign-configuration-resolver.test.cjs",
+        "tests/commercial-campaign-eligibility.test.cjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Histórico original, extensão e redução com data e motivo verificados em development. A promoção para main e a homologação hospedada são registradas separadamente."
     },
     {
       "id": "CAM-03",
       "scope": "Modelar empreendimento, torre, planta, unidade e ambiente com referências válidas",
       "dependencies": "CAM-01",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/campaign-contract.js",
         "app/core/campaign-publication.js",
@@ -301,59 +303,62 @@
         "tests/campaign-contract.test.cjs",
         "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Referências de empreendimento, torre, planta, unidade e ambiente verificadas em development. A promoção para main e a homologação hospedada são registradas separadamente."
     },
     {
       "id": "CAM-04",
       "scope": "Vincular versão de coleção por ambiente de planta, representando exceção por unidade sem exigir editor inicial de apartamento",
       "dependencies": "CAM-03",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/campaign-contract.js",
         "app/core/campaign-publication.js",
         "app/core/campaign-configuration-resolver.js",
         "tests/campaign-contract.test.cjs",
-        "tests/campaign-configuration-resolver.test.cjs"
+        "tests/campaign-configuration-resolver.test.cjs",
+        "tests/commercial-campaign-eligibility.test.cjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Vínculos versionados e exceção explícita por unidade verificados em development. A promoção para main e a homologação hospedada são registradas separadamente."
     },
     {
       "id": "CAM-05",
       "scope": "Definir preço base e pós por campanha, versão de coleção e revisão de módulo, rejeitando vínculo ausente e ambíguo",
       "dependencies": "CAM-04",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/campaign-contract.js",
         "app/core/campaign-publication.js",
         "app/core/campaign-configuration-resolver.js",
         "tests/campaign-contract.test.cjs",
-        "tests/campaign-configuration-resolver.test.cjs"
+        "tests/campaign-configuration-resolver.test.cjs",
+        "tests/commercial-campaign-eligibility.test.cjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Preço base e pós-campanha por revisão, com vínculo ausente ou ambíguo recusado nos testes de development. A promoção para main e a homologação hospedada são registradas separadamente."
     },
     {
       "id": "CAM-06",
       "scope": "Homologar vigência, fuso, mudança de período, override e ativo/inativo. Cobrir datas-limite e duas campanhas",
       "dependencies": "CAM-02, CAM-05",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/campaign-contract.js",
         "app/core/campaign-publication.js",
         "app/core/campaign-configuration-resolver.js",
         "tests/campaign-contract.test.cjs",
-        "tests/campaign-configuration-resolver.test.cjs"
+        "tests/campaign-configuration-resolver.test.cjs",
+        "tests/commercial-campaign-eligibility.test.cjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Datas-limite locais, mudança de vigência, override, ativo/inativo e duas campanhas verificados em development. A promoção para main e a homologação hospedada são registradas separadamente."
     },
     {
       "id": "CAM-07",
       "scope": "Reutilizar leitor, validador e cálculo V5 reais por adaptador versionado, demonstrando equivalência aplicável",
       "dependencies": "CAM-05",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/campaign-contract.js",
         "app/core/campaign-publication.js",
@@ -361,7 +366,7 @@
         "tests/campaign-contract.test.cjs",
         "tests/campaign-configuration-resolver.test.cjs"
       ],
-      "limitations": "Equivalência com V5 real precisa de revisão integrada no ambiente de destino."
+      "limitations": "Leitor e cálculo V5 reais executados com fixtures locais e validação de vínculos em development. A promoção para main e a homologação hospedada são registradas separadamente."
     },
     {
       "id": "CAM-08",
@@ -779,16 +784,18 @@
       "scope": "Emitir snapshot imutável de configuração, cliente, cálculo, template e texto. Testar alteração posterior sem reescrita",
       "dependencies": "COM-03, COM-06",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/commercial-contract.js",
         "netlify/access/commercial-service.mjs",
         "app/core/commercial-resources.js",
         "app/commercial/commercial.mjs",
         "tests/commercial-service.test.mjs",
-        "tests/commercial-resources.test.cjs"
+        "tests/commercial-resources.test.cjs",
+        "tests/commercial-contract.test.cjs",
+        "tests/commercial-two-campaign-lifecycle.test.mjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Snapshot de contrato e preservação após revisão verificados no domínio em development. A promoção para main e a homologação hospedada são registradas separadamente."
     },
     {
       "id": "COM-08",
@@ -1186,11 +1193,18 @@
       "development": "951e2b2882491364ce3ad2122d67dabadc766a19",
       "workflowsPassed": 24,
       "hosted": "Deploy Preview #1701 com status success; sem prova autenticada do diretório ou concorrência."
+    },
+    {
+      "pr": 1702,
+      "source": "587025ecfb33d224cea693e3266232a25bed5f60",
+      "development": "a352a3f495166bbb5625dded8845629b5ab84a5d",
+      "workflowsPassed": 9,
+      "hosted": "Build Netlify solicitado como skip; sem nova prova hospedada."
     }
   ],
   "progress": {
-    "completed": 12,
-    "partial": 67,
+    "completed": 22,
+    "partial": 57,
     "not_started": 0,
     "blocked": 0,
     "not_applicable": 0

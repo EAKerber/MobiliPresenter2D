@@ -255,6 +255,11 @@ function initialize(){
       const response=await fetch("/api/commercial-resources",{credentials:"same-origin",cache:"no-store"});
       const data=await response.json();
       if(run!==epoch)return;
+      if(response.status===401 || response.status===403){
+        base=draft=null;revision=0;selected=-1;uncertain=confirmation=false;
+        notice=response.status===401?"Entre novamente para consultar os recursos.":"Sua conta não tem permissão para consultar os recursos.";
+        return;
+      }
       if(!response.ok || !Number.isSafeInteger(data.revision) || data.revision<0 || !data.choices
         || (data.resources!==null && !Object.keys(labels).every(k=>Array.isArray(data.resources?.[k]))))throw Error();
       revision=data.revision;base=data.resources?clone(data.resources):null;draft=base?clone(base):empty();
