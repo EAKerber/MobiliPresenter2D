@@ -97,7 +97,7 @@ jobs:
         with:
           node-version: '22'
       - name: Validate local campaign and commercial contracts
-        run: node --test tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/campaign-admin-reconcile.test.mjs tests/campaign-admin-references.test.mjs tests/campaign-configurator-policy.test.mjs tests/public-campaign-context.test.mjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-resources.test.cjs tests/commercial-resources-reconcile.test.mjs tests/commercial-two-campaign-lifecycle.test.mjs tests/commercial-campaign-eligibility.test.cjs tests/commercial-client-directory.test.mjs tests/commercial-client-directory-ux.test.mjs tests/commercial-service.test.mjs tests/commercial-template-order.test.mjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-assignment-recovery.test.mjs tests/commercial-ui.test.mjs tests/scene-context.test.mjs tests/public-viewer-context-startup.test.cjs app/viewer/scene-adapters.test.mjs
+        run: node --test tests/campaign-disclosure-review.test.mjs tests/commercial-sale-summary.test.mjs tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/campaign-admin-reconcile.test.mjs tests/campaign-admin-references.test.mjs tests/campaign-configurator-policy.test.mjs tests/public-campaign-context.test.mjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-resources.test.cjs tests/commercial-resources-reconcile.test.mjs tests/commercial-two-campaign-lifecycle.test.mjs tests/commercial-campaign-eligibility.test.cjs tests/commercial-client-directory.test.mjs tests/commercial-client-directory-ux.test.mjs tests/commercial-service.test.mjs tests/commercial-template-order.test.mjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-assignment-recovery.test.mjs tests/commercial-ui.test.mjs tests/scene-context.test.mjs tests/public-viewer-context-startup.test.cjs app/viewer/scene-adapters.test.mjs
 
       - name: Detect changes affecting browser behavior
         id: browser_scope
@@ -134,7 +134,7 @@ jobs:
           node tests/ci/pub05-context-browser.cjs
           node --test tests/campaign-revision-options.test.mjs tests/public-campaign-query.test.mjs
           npm install --prefix "$RUNNER_TEMP/m2d-browser-tools" --no-save --no-audit --no-fund playwright@1.62.1 esbuild@0.28.2
-          node --test tests/commercial-create-recovery.browser.test.mjs tests/commercial-unsaved.browser.test.mjs tests/commercial-client-recovery.browser.test.mjs tests/ci/live-gate-snapshot.test.mjs tests/commercial-client-recovery.browser.test.mjs
+          node --test tests/commercial-sale-receipt.browser.test.mjs tests/commercial-create-recovery.browser.test.mjs tests/commercial-unsaved.browser.test.mjs tests/commercial-client-recovery.browser.test.mjs tests/ci/live-gate-snapshot.test.mjs tests/commercial-client-recovery.browser.test.mjs
       - name: Verify scene switching and mask isolation in local browser
         if: steps.browser_scope.outputs.scene == 'true'
         env:

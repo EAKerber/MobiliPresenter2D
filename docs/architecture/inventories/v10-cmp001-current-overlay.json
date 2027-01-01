@@ -260,8 +260,8 @@
     "app/admin/admin.js": "6d77abad05f6f0ecf248026b45e6dc581ef6d3c5",
     "app/app.js": "50362541dd99a7ab828488c4c91afd265af8a57e",
     "app/commercial/commercial.css": "50f393054c9cb0559ba9c6f30dd1cf77335a23a1",
-    "app/commercial/commercial.mjs": "d4d4df37e7c04125fee5af9f90eb72030d084070",
-    "app/commercial/index.html": "4533a32cc7d0e9575e10aea922222d11ea20cd44",
+    "app/commercial/commercial.mjs": "72ef766026efe85ab545246720b8483c62ae0e44",
+    "app/commercial/index.html": "f7e503d976a4b8386221ca70e0cf17a992583bff",
     "app/config/campaign-workspace.js": "51df46c6952f17d4bccb820e5febe200e4a4633c",
     "app/config/index.html": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8",
     "app/config/static-copy.js": "4828bf8c9b0ae068ad9c5e98093872ab937f3bb2",
@@ -358,6 +358,10 @@
     "tests/viewer-base-price-publication.test.cjs": "eca4b750a22f708a6dc705464b67e63702b7af70",
     "tests/viewer-overview-editorial-browser-gate.mjs": "438f7c503a840634cca65491a71c0f6f371260c4",
     "tests/viewer-secondary-header-browser-gate.mjs": "4406ad7aa15569fc4f81f17edb56a82ceb06792e",
-    "app/commercial/commercial-client.mjs": "466b9a2582721dcbc6854d82dc326d99d92aea5f"
+    "app/commercial/selection-handoff.mjs": "dbd0bf208bc3bd82c76ac364785a427246f51ecc",
+    "app/commercial/client-directory.mjs": "ba570d11d958adeef587b2b56fa14cf0fe29deac",
+    "app/admin/campaign-admin.mjs": "32528efae6c8e64b32a692a37908b56c0b4a92fa",
+    "app/core/campaign-public.js": "dbfb5077a064c89ed3ee334f19816a403ff4b7a4",
+    "app/commercial/commercial-client.mjs": "afd5f2abedae4213011a99ad070833a24ce857c1"
   }
 }
