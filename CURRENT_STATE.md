@@ -1,3 +1,30 @@
+## Handover de release v0.9 — 2027-01-01
+
+- Produto publicado em `main` no commit `f7141b4208f789d5d50ff5a59564c5d9c8516bef`, deploy Netlify [6b370b08e9ff579e73af70b6](https://app.netlify.com/projects/mobilipresenter2d/deploys/6b370b08e9ff579e73af70b6) READY e publicado. O deploy anterior era `6b358f571ef3feaa4dbd177c`, commit `b01050d71594f9b5eb10b0470c9966f113d8c3b4`.
+- Readback em `https://casaemmodulos.casa` retornou 200 e bytes equivalentes ao candidato para Home, Quem somos, Como funciona, Viewer, CSS e scripts públicos. Os bundles de Admin, gestão de acesso e navegação privada coincidiram com a compilação local do SHA publicado. A leitura pública não comprova sessões autenticadas em produção.
+- A revisão humana com Narrador foi realizada nas prévias #1685 e #1688 nos escopos registrados. A aprovação é contextual. Os testes locais no SHA publicado passaram para Viewer, Admin e navegação pública, incluindo 124 cenários em Chromium/WebKit e 18 verificações de zoom.
+- `development` estava em `53aa1840d4867334103285e83ed5eed3fd469180`. O [registro dos 125 IDs](https://github.com/EAKerber/MobiliPresenter2D/blob/development/docs/architecture/plan-v0.9-execution-register.json) é a fonte das pendências por trilha. A reconciliação pós-publicação ainda deve ser incorporada nesse registro. MD-003 conserva os limites da calibração ponderada.
+- Design System `main` em `7a2e1f36a571248e0b68778acce10e38fe4d760b`. Nenhuma PR aberta nos dois repositórios no levantamento anterior a este handover. As branches temporárias do Produto permanecem em revisão individual pelos mecanismos de higiene, disponíveis na [lista de refs](https://github.com/EAKerber/MobiliPresenter2D/branches). Não remover refs sem prova e readback.
+- Referências temporárias observadas neste checkpoint, preservadas para revisão
+  - `codex/access-outcome-readback-batch-20261226` @ `0f8b146ebd8a85a4763502c59572ffea8724495f`
+  - `codex/buyer-contract-main-candidate-20261221` @ `ef987e14805c3f1305cd28b41000a54ffbc6570f`
+  - `codex/config-preview-v5-fixture-20261231` @ `ed48d3b1327e387cf6139d1bac042ca01eebe2ea`
+  - `codex/loc007-viewer-failure-consumers-20261227` @ `117569e2968ed7e4fd4b7af1ab2a9a5a9cac2718`
+  - `codex/main-configurator-focus-20261227` @ `22d7c71d5a139ff6fb902e854e0772cd682099d2`
+  - `codex/main-public-motion-20261227` @ `4a67eedcea4ea15a50d64673bc2919f48221ae09`
+  - `codex/tst008-isolated-drift-20261208` @ `bcff62c733a1ae3a69455911d0704ebfbe699483`
+  - `codex/v09-access-outcome-main-20261226` @ `c10508f437c738879f60cd084ef2ae22dcf6e410`
+  - `codex/v09-main-current-selective-20261223` @ `f6715e180e2fe6e782f37b8b20178aaea6a7dded`
+  - `codex/v09-main-hygiene-replay-20261223` @ `82a75e6b366261d84f01e714f77da8390bddf967`
+  - `codex/v09-public-disclosure-feedback-20261227` @ `b5a3957a341126ccbfb22f50150fc48c867272a9`
+  - `codex/v09-public-menu-lifecycle-20261221` @ `202a6a56a0223ef4c7bf506e2e375a68ce9fa138`
+  - `codex/v09-public-motion-20261227` @ `909db0ca18a7972302aac4e82e6863f3f33273fc`
+  - `codex/v09-scene-readback-20261217` @ `030a56d1334eea6504d8beab79983da854f2c989`
+  - `codex/zip-index-survey-20261218` @ `80e8fc37264467b03625f44bd5eafde3e50ac17d`
+  - `fix/v09-config-loading-main-20261230` @ `615b11eda2f4247909e78081d00a63c6f45f197b`
+- Para regressão de código, reverter o pacote afetado por PR e executar os gates pertinentes. O deploy anterior é uma opção de recuperação de publicação após conferir seu estado; reverter código ou deploy não restaura dados. Nenhuma alteração de dados foi feita neste readback.
+- Próxima ação é reconciliar FND-02, TST-021, CMP-010 e GIT-025 no registro após este readback, mantendo MD-003 parcial enquanto faltar vínculo comprovado de consumidores. Revalidar refs antes de qualquer ação.
+
 # CURRENT_STATE — MobiliPresenter2D
 
 ## Current authority map — 2026-11-26
