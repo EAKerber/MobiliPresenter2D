@@ -460,9 +460,10 @@
         "app/admin/commercial-assignments-admin.mjs",
         "app/admin/commercial-resources-admin.mjs",
         "tests/admin-navigation-browser.cjs",
-        "tests/campaign-admin-references.test.mjs"
+        "tests/campaign-admin-references.test.mjs",
+        "tests/campaign-revision-options.test.mjs"
       ],
-      "limitations": "Seleção local de referências respeita campanha e planta, preservando valores legados indisponíveis para reparo. Publicação e homologação autenticada permanecem pendentes."
+      "limitations": "Selecao local de referencias e revisoes respeita campanha, colecao e planta. Publicacao e homologacao autenticada permanecem pendentes."
     },
     {
       "id": "ADM-04",
@@ -696,9 +697,10 @@
         "app/core/public-campaign-context.js",
         "app/landing/campaign-browser.js",
         "app/viewer/public-data.js",
-        "tests/public-campaign-context.test.mjs"
+        "tests/public-campaign-context.test.mjs",
+        "tests/public-campaign-query.test.mjs"
       ],
-      "limitations": "Testes locais cobrem projeção e falha; acesso hospedado ainda pendente."
+      "limitations": "API rejeita consultas ambiguas antes do armazenamento em teste local. Acesso hospedado permanece pendente."
     },
     {
       "id": "COM-01",

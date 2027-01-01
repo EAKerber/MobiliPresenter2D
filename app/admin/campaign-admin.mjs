@@ -92,6 +92,15 @@ export function campaignReferenceOptions(catalog, field, owner = {}) {
   return [...unique].map(([id, label]) => ({ id, label }));
 }
 
+export function campaignRevisionOptions(catalog, field, owner = {}) {
+  if (field !== "collectionRevision" && field !== "priceBookRevision") return null;
+  const rows = field === "collectionRevision"
+    ? (catalog?.collections || []).filter(row => row.id === owner.collectionId)
+    : (catalog?.priceBooks || []).filter(row => row.campaignId === owner.campaignId
+      && row.collectionId === owner.collectionId && row.collectionRevision === owner.collectionRevision);
+  return [...new Set(rows.map(row => row.revision).filter(n => Number.isSafeInteger(n) && n > 0))].sort((a,b) => a-b);
+}
+
 function blank(schema) {
   switch (schema.type) {
     case "constant": return schema.value;
@@ -280,7 +289,18 @@ function initialize() {
     let input;
     const references = ["text","nullableText"].includes(schema.type)
       ? campaignReferenceOptions(draft, label, draft?.[kind]?.[selected]) : null;
-    if (references !== null) {
+    const revisions = schema.type === "number" ? campaignRevisionOptions(draft, label, draft?.[kind]?.[selected]) : null;
+    if (revisions !== null) {
+      input = element("select");
+      const placeholder = element("option", "Selecione uma revisão"); placeholder.value = ""; input.append(placeholder);
+      for (const revision of revisions) {
+        const option = element("option", "Revisão " + revision); option.value = String(revision); input.append(option);
+      }
+      if (value && !revisions.includes(value)) {
+        const missing = element("option", "Revisão " + value + " (indisponível)"); missing.value = String(value); input.append(missing);
+      }
+      input.value = value == null ? "" : String(value);
+    } else if (references !== null) {
       input = element("select");
       const placeholder = element("option", schema.type === "nullableText" ? "Sem unidade específica" : "Selecione uma referência");
       placeholder.value = ""; input.append(placeholder);
@@ -312,7 +332,7 @@ function initialize() {
       if (["nullableDate","nullableText"].includes(schema.type) && next === "") next = null;
       update(next); changed();
     });
-    if (references !== null) input.addEventListener("change", () => render());
+    if (references !== null || revisions !== null) input.addEventListener("change", () => render());
   }
   function selectedPublishedCampaign() {
     return kind === "campaigns" && selected >= 0 && Boolean(base?.campaigns.some(x => x.id === draft?.campaigns[selected]?.id));

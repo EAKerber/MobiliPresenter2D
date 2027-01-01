@@ -132,6 +132,7 @@ jobs:
           node tests/ci/commercial-assignment-recovery-browser.cjs
           node tests/admin-navigation-browser.cjs
           node tests/ci/pub05-context-browser.cjs
+          node --test tests/campaign-revision-options.test.mjs tests/public-campaign-query.test.mjs
           npm install --prefix "$RUNNER_TEMP/m2d-browser-tools" --no-save --no-audit --no-fund playwright@1.62.1 esbuild@0.28.2
           node --test tests/commercial-create-recovery.browser.test.mjs tests/commercial-unsaved.browser.test.mjs
       - name: Verify scene switching and mask isolation in local browser
