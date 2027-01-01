@@ -199,7 +199,9 @@ function resolveClient(resources, { clientId, resource }) {
 }
 function resolveTemplate(resources, { templateId, resource }) {
   if (!validResources(resources)) return null;
-  const row = latest(resources.templates).find(item => item.id === templateId && item.campaignId === resource?.campaignId && item.status === "approved");
+  // A draft must not withdraw the last approved text. Retirement does.
+  const row = latest(resources.templates.filter(item => item.status !== "draft"))
+    .find(item => item.id === templateId && item.campaignId === resource?.campaignId && item.status === "approved");
   return row ? structuredClone({ id: row.id, revision: row.revision, status: row.status, sections: row.sections }) : null;
 }
 function resolvePolicy(resources, { resource, negotiation }) {

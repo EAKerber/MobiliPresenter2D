@@ -1126,6 +1126,9 @@ async function main() {
     // The freshly added rule initially targets the same axis as the legacy
     // depth event. Its collision must be rejected before the provider boundary.
     assert.ok(beforeRules.events.some(rule => rule.action === "set-depth" && rule.targetId === "module-07"));
+    assert.notEqual(await select(dimensionEvent, "event-dimension").inputValue(), "depth");
+    await select(dimensionEvent, "event-target").selectOption("module-07");
+    await select(dimensionEvent, "event-dimension").selectOption("depth");
     await rejectedDraft("conflicting event target: " + dimensionId);
     await select(dimensionEvent, "event-target").selectOption(dependent);
     await select(dimensionEvent, "event-dimension").selectOption("width");
@@ -1145,6 +1148,9 @@ async function main() {
     assert.equal(await select(stateEvent, "event-dimension").count(), 0);
     assert.equal(await select(stateEvent, "event-value").count(), 0);
     assert.equal(await select(stateEvent, "event-depth").count(), 0);
+    await select(stateEvent, "event-action").selectOption("set-dimension");
+    assert.ok(Number(await select(stateEvent, "event-value").inputValue()) >= 1, "dimension starts with a valid value");
+    await select(stateEvent, "event-action").selectOption("set-enabled");
     await select(stateEvent, "event-trigger").selectOption(requiredA);
     await select(stateEvent, "event-target").selectOption(requiredA);
     await rejectedDraft("invalid event: " + stateId);

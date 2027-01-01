@@ -11,6 +11,7 @@ import {
 import { AdminBootstrapRequestError, fetchAdminBootstrap, createAdminBootstrapSession } from "../core/admin-bootstrap-retry.mjs";
 import { hasAdminDraft, markAdminDraftBaseline } from "./admin-navigation.mjs";
 import { recoverConfigurationDraft } from "./configuration-draft-recovery.mjs";
+import { draftEventAction } from "./event-draft.mjs";
 import { resetCampaignEditor } from "./campaign-admin.mjs";
 import { resetCommercialResources } from "./commercial-resources-admin.mjs";
 const catalog = window.CASA_EM_MODULOS_CATALOG;
@@ -1761,10 +1762,13 @@ eventsList.addEventListener("change", (event) => {
   const card = event.target.closest("[data-event-id]"); if (!card) return;
   const rule = model.events.find((item) => item.id === card.dataset.eventId); if (!rule) return;
   if (event.target.matches("[data-event-action]")) { const restoreControl = rememberAdminControl(eventsList, event.target, "data-event-id");
-    rule.action = event.target.value;
-    if (rule.action === "set-dimension") { rule.targetId = "module-07"; rule.dimension = "depth"; }
-    else if (rule.action === "set-enabled") { rule.targetId = "module-07"; rule.enabled = false; delete rule.dimension; delete rule.valueMm; }
-    else { rule.targetId = "module-07"; delete rule.dimension; delete rule.enabled; }
+    const next = draftEventAction(rule, event.target.value, model.events, catalog.modules, eventTriggerOptions().map(([id]) => id));
+    if (!next) {
+      setMessage(saveMessage, "Não há alvo disponível para esta ação. Revise os eventos existentes.", "error", true);
+      renderEvents(); restoreControl(); return;
+    }
+    for (const key of Object.keys(rule)) delete rule[key];
+    Object.assign(rule, next);
     renderEvents(); restoreControl(); return;
   }
   if (event.target.matches("[data-event-trigger]")) rule.triggerId = event.target.value;
@@ -1823,7 +1827,10 @@ byId("addDependencyButton").addEventListener("click", () => {
   model.dependencies.push({ id: newRuleId("dependency", model.dependencies), dependentId: "lighting-08", requires: ["module-04"] }); renderDependencies();
 });
 byId("addEventButton").addEventListener("click", () => {
-  model.events.push({ id: newRuleId("event", model.events), triggerId: "module-04", when: "disabled", action: "set-dimension", targetId: "module-07", dimension: "depth", valueMm: 400 }); renderEvents();
+  const rule = draftEventAction({ id: newRuleId("event", model.events), triggerId: "module-04", when: "disabled" },
+    "set-dimension", model.events, catalog.modules, eventTriggerOptions().map(([id]) => id));
+  if (!rule) return setMessage(saveMessage, "Não há dimensão disponível para um novo evento.", "error", true);
+  model.events.push(rule); renderEvents();
 });
 document.querySelector("[data-admin-panel=rules]").addEventListener("click", (event) => {
   const dependency = event.target.closest("[data-remove-dependency]");
