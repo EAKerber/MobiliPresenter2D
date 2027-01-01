@@ -19,6 +19,8 @@ let pendingSend = null;
 const pendingRevocations = new Map();
 let grantsLoaded = false, activePrincipal = null;
 let grantsStale = false;
+let loadedGrants = [], nextGrantCursor = null;
+const validCursor = value => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 let revokeButtons = [];
 
 function clearPendingActions() {
@@ -39,6 +41,7 @@ async function renderUser(user) {
   clearPendingActions();
   byId("grantForm").reset(); grantList.replaceChildren();
   grantsLoaded = grantsStale = false;
+  loadedGrants = []; nextGrantCursor = null; byId("moreGrantsButton").hidden = true;
   revokeButtons = [];
   byId("grantsRefreshStatus").textContent = "";
   byId("grantsLoadStatus").textContent = "";
@@ -78,19 +81,28 @@ async function api(path, options = {}, expectedGrantId = null) {
   return result;
 }
 
-async function refreshGrants() {
-  if (managerPanel.hidden) return;
+async function refreshGrants(more = false) {
+  if (managerPanel.hidden || (more && (!nextGrantCursor || grantsStale))) return;
+  const cursor = more ? nextGrantCursor : null;
+  const hadMoreFocus = more && document.activeElement === byId("moreGrantsButton");
+  const previousCount = loadedGrants.length;
   const session = authRevision;
   const request = ++grantsRevision;
   const isCurrent = () => session === authRevision && request === grantsRevision && !managerPanel.hidden;
   grantsStale = true;
+  byId("moreGrantsButton").disabled = true;
   revokeButtons.forEach((button) => { button.disabled = true; });
   grantList.setAttribute("aria-busy", "true");
   byId("grantsRefreshStatus").textContent = accessCopy("loading", "Carregando acessos…");
   byId("grantsLoadStatus").replaceChildren();
   try {
-    const { grants } = await api("/api/access/grants");
+    const page = await api("/api/access/grants" + (cursor ? "?before=" + encodeURIComponent(cursor) : ""));
     if (!isCurrent()) return;
+    if (page.nextCursor != null && (!validCursor(page.nextCursor) || page.nextCursor === cursor)) throw new Error("invalid_cursor");
+    const grants = more ? [...loadedGrants, ...page.grants] : page.grants;
+    if (!validGrantList(grants)) throw new Error("duplicate_grants");
+    loadedGrants = grants; nextGrantCursor = page.nextCursor ?? null;
+    byId("moreGrantsButton").hidden = !nextGrantCursor;
     grantsLoaded = true;
     grantsStale = false;
     revokeButtons = [];
@@ -167,6 +179,10 @@ async function refreshGrants() {
       }
       grantList.append(item);
     });
+    if (hadMoreFocus && byId("moreGrantsButton").hidden &&
+        [document.body, byId("moreGrantsButton")].includes(document.activeElement)) {
+      (grantList.children[previousCount]?.querySelector("button") || byId("refreshButton")).focus();
+    }
   } catch {
     if (!isCurrent()) return;
     byId("grantsLoadStatus").textContent = grantsLoaded
@@ -174,6 +190,7 @@ async function refreshGrants() {
       : accessCopy("loadFailed", "Não foi possível carregar os acessos. Verifique a configuração do serviço.");
   } finally {
     if (isCurrent()) {
+      byId("moreGrantsButton").disabled = grantsStale;
       grantList.setAttribute("aria-busy", "false");
       byId("grantsRefreshStatus").textContent = "";
     }
@@ -237,7 +254,8 @@ byId("grantForm").addEventListener("submit", async (event) => {
   }
 });
 
-byId("refreshButton").addEventListener("click", refreshGrants);
+byId("refreshButton").addEventListener("click", () => refreshGrants());
+byId("moreGrantsButton").addEventListener("click", () => refreshGrants(true));
 onAuthChange((_event, user) => {
   if (pageSuspended) { ++authRevision; ++grantsRevision; return; }
   void renderUser(user);

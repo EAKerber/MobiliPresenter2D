@@ -25,6 +25,8 @@ on:
       - 'app/core/scene-context.js'
       - 'app/data/laundry-study.js'
       - 'tests/scene-context.test.mjs'
+      - 'tests/scene-capability-matrix.test.mjs'
+      - 'docs/architecture/scene-v10-capability-matrix.json'
       - 'tests/public-viewer-context-startup.test.cjs'
       - 'app/landing/campaign-browser.js'
       - 'app/commercial/**'
@@ -65,6 +67,8 @@ on:
       - 'app/core/scene-context.js'
       - 'app/data/laundry-study.js'
       - 'tests/scene-context.test.mjs'
+      - 'tests/scene-capability-matrix.test.mjs'
+      - 'docs/architecture/scene-v10-capability-matrix.json'
       - 'tests/public-viewer-context-startup.test.cjs'
       - 'app/landing/campaign-browser.js'
       - 'app/commercial/**'
@@ -97,7 +101,7 @@ jobs:
         with:
           node-version: '22'
       - name: Validate local campaign and commercial contracts
-        run: node --test tests/campaign-disclosure-review.test.mjs tests/commercial-sale-summary.test.mjs tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/campaign-admin-reconcile.test.mjs tests/campaign-admin-references.test.mjs tests/campaign-configurator-policy.test.mjs tests/public-campaign-context.test.mjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-resources.test.cjs tests/commercial-resources-reconcile.test.mjs tests/commercial-two-campaign-lifecycle.test.mjs tests/commercial-campaign-eligibility.test.cjs tests/commercial-client-directory.test.mjs tests/commercial-client-directory-ux.test.mjs tests/commercial-service.test.mjs tests/commercial-template-order.test.mjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-assignment-recovery.test.mjs tests/commercial-ui.test.mjs tests/scene-context.test.mjs tests/public-viewer-context-startup.test.cjs app/viewer/scene-adapters.test.mjs
+        run: node --test tests/campaign-disclosure-review.test.mjs tests/commercial-sale-summary.test.mjs tests/campaign-contract.test.cjs tests/campaign-configuration-resolver.test.cjs tests/campaign-admin-reconcile.test.mjs tests/campaign-admin-references.test.mjs tests/campaign-configurator-policy.test.mjs tests/public-campaign-context.test.mjs tests/commercial-assignments.test.cjs tests/commercial-contract.test.cjs tests/commercial-resources.test.cjs tests/commercial-resources-reconcile.test.mjs tests/commercial-two-campaign-lifecycle.test.mjs tests/commercial-campaign-eligibility.test.cjs tests/commercial-client-directory.test.mjs tests/commercial-client-directory-ux.test.mjs tests/commercial-service.test.mjs tests/commercial-template-order.test.mjs tests/commercial-resources-admin.test.mjs tests/commercial-assignments-admin.test.mjs tests/commercial-assignment-recovery.test.mjs tests/commercial-ui.test.mjs tests/scene-context.test.mjs tests/scene-capability-matrix.test.mjs tests/public-viewer-context-startup.test.cjs app/viewer/scene-adapters.test.mjs
 
       - name: Detect changes affecting browser behavior
         id: browser_scope
@@ -114,7 +118,7 @@ jobs:
             else
               echo "commercial=true" >> "$GITHUB_OUTPUT"
             fi
-            if git diff --quiet "$BASE" "$HEAD" -- app/viewer app/data app/assets 'app/core/scene-component.*' app/core/scene-geometry.js app/core/state.js app/core/visibility.js app/core/validation.js app/core/scene-context.js tests/scene-context.test.mjs tests/ci/scene-lab-browser.cjs tests/fixtures/scene-lab .github/actions/setup-headless-chromium .github/workflows/v10-campaign-commercial-contracts.yml; then
+            if git diff --quiet "$BASE" "$HEAD" -- app/viewer app/data app/assets 'app/core/scene-component.*' app/core/scene-geometry.js app/core/state.js app/core/visibility.js app/core/validation.js app/core/scene-context.js tests/scene-context.test.mjs tests/scene-capability-matrix.test.mjs docs/architecture/scene-v10-capability-matrix.json tests/ci/scene-lab-browser.cjs tests/fixtures/scene-lab .github/actions/setup-headless-chromium .github/workflows/v10-campaign-commercial-contracts.yml; then
               echo "scene=false" >> "$GITHUB_OUTPUT"
             else
               echo "scene=true" >> "$GITHUB_OUTPUT"

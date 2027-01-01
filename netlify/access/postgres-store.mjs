@@ -1,3 +1,4 @@
+import { queryGrantPage } from "./grant-pagination.mjs";
 import pg from "pg";
 import { SUPABASE_DATABASE_CA } from "./supabase-database-ca.mjs";
 import {
@@ -176,3 +177,5 @@ export async function listRecentGrants({ limit = 100 } = {}) {
   );
   return result.rows;
 }
+
+export async function listGrantPage(beforeId = null) { return queryGrantPage((sql, values) => getPool().query(sql, values), beforeId); }

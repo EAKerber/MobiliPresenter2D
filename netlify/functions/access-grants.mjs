@@ -1,10 +1,11 @@
+import { validGrantCursor } from "../access/grant-pagination.mjs";
 import { getUser } from "@netlify/identity";
 import { canIssueOrRevokeGrants } from "../access/identity-policy.mjs";
 import { env, hasSameOrigin, jsonResponse, readJson } from "../access/http.mjs";
 import { accessMailIsConfigured, sendAccessLink } from "../access/gmail.mjs";
 import {
   issueGrant,
-  listRecentGrants,
+  listGrantPage,
   revokeGrant,
 } from "../access/postgres-store.mjs";
 import {
@@ -92,13 +93,17 @@ export default async (request) => {
 
   if (request.method === "GET") {
     try {
-      const grants = await listRecentGrants({ limit: 100 });
+      const params = new URL(request.url).searchParams;
+      if ([...params.keys()].some(key => key !== "before") || params.getAll("before").length > 1) return jsonResponse({ error: "invalid_cursor" }, 400);
+      const before = params.get("before");
+      if (before !== null && !validGrantCursor(before)) return jsonResponse({ error: "invalid_cursor" }, 400);
+      const { grants, nextCursor } = await listGrantPage(before);
       console.info("[access-diagnostic]", JSON.stringify({
         component: "access-grants",
         stage: "grant_list_succeeded",
         count: grants.length,
       }));
-      return jsonResponse({ grants });
+      return jsonResponse({ grants, nextCursor });
     } catch (error) {
       logAccessDiagnostic("grant_list_failed", error);
       return jsonResponse({ error: "access_store_unavailable" }, 503);

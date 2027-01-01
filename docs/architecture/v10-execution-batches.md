@@ -59,3 +59,9 @@ O lote seguinte exibe os eventos autorizados da negociação e identifica no doc
 A #1705 foi integrada em development no squash `f841cf9fbb5373dfd7494b2d51d6da3d71bdb66d`, com a árvore do head `b50dd511b80960471e2923abf7a39a35fb4dc926`. Os nove workflows passaram, sem nova prévia.
 
 A busca pública encontra empreendimentos e endereços sem depender de acentos ou espaços repetidos, preservando o filtro de divulgação. A revisão consultiva de promoção compara base, candidato, evidências, efeitos e orçamento fornecidos. A concordância de checks distingue proteção desconhecida de ausência confirmada. As verificações ao vivo e a autorização continuam necessárias.
+
+## Capacidades por cena, acessos antigos e referências comerciais
+
+SCN-08 mantém a matriz local por cena e capacidade, com responsável, teste e próximo passo para cada lacuna. A matriz não habilita publicação da lavanderia. ADM-08 permite carregar concessões antigas por cursor estável sem expor novos dados ou alterar permissões. A validação PostgreSQL real permanece pendente. COM-10 permite localizar negociações autorizadas por contrato ou venda, inclusive contratos anteriores.
+
+Verificação local com testes de matriz, paginação, autorização e comercial, além dos testes de navegador de acesso e comercial. As provas hospedadas de persistência e concorrência continuam separadas. Nenhum deploy foi solicitado para este recorte.

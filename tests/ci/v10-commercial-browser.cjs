@@ -64,7 +64,14 @@ async function verifyExplicitCampaignSelection(browser) {
         return route.fulfill({ json: { clients: [{ id: "client-1", name: "Cliente sintético", campaignIds: ["campaign-1"] }], truncated: false } });
       }
       if (url.pathname === "/api/commercial-negotiations") {
-        if (route.request().method() === "GET") return route.fulfill({ json: draft });
+        if (route.request().method() === "GET") {
+          if (url.searchParams.has("contractId") || url.searchParams.has("saleId")) {
+            assert.equal(url.searchParams.get("contractId"), "contract-1");
+            assert.equal(url.searchParams.get("saleId"), "sale-1");
+            return route.fulfill({ json: { negotiations: [{ id: "neg-1", client: draft.client, state: "issued", contracts: [{ id: "contract-1" }], saleId: "sale-1" }] } });
+          }
+          return route.fulfill({ json: draft });
+        }
         const body = route.request().postDataJSON();
         writes.push(body);
         if (body.action === "issue" && draft.revision === 1) {
@@ -130,6 +137,10 @@ async function verifyExplicitCampaignSelection(browser) {
     await page.locator("#filterCampaign").fill("campaign-2");
     assert.equal(await page.locator("#listForm .client-directory").locator("li").count(),0);
     assert.equal(await page.locator("#filterClient").inputValue(),"");
+    await page.locator("#filterContract").fill("contract-1");
+    await page.locator("#filterSale").fill("sale-1");
+    await page.locator("#listForm button:not([type])").click();
+    await page.locator("#negotiationList").getByRole("button", { name: /neg-1.*sale-1/ }).waitFor();
     console.log("V10_COMMERCIAL_BROWSER_LOCAL_PASS");
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -2,6 +2,8 @@
 
 A cozinha permanece a cena existente. A lavanderia é um estudo esquemático original com duas camadas selecionáveis, geometria de 800 × 600 e sem preço, acabamento ou publicação. O laboratório usa o renderizador compartilhado; não altera a navegação pública ou o Configurador em produção.
 
+A matriz por cena e capacidade está em [scene-v10-capability-matrix.json](scene-v10-capability-matrix.json). Ela identifica responsável, teste e próximo passo de cada lacuna no laboratório. O teste `tests/scene-capability-matrix.test.mjs` compara as declarações com as cenas locais.
+
 ## Verificação e limites
 
 | ID | Evidência do recorte | Lacuna / próximo responsável |

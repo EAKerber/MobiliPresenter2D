@@ -1,3 +1,4 @@
+import { validGrantCursor } from "../netlify/access/grant-pagination.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -302,7 +303,7 @@ test("grant delivery failure distinguishes confirmed and unconfirmed rollback", 
   let outcome;
   const calls = [];
   const handler = await loadHandler("netlify/functions/access-grants.mjs", {
-    getUser: async () => ({ id: "synthetic-admin" }),
+    validGrantCursor, getUser: async () => ({ id: "synthetic-admin" }),
     canIssueOrRevokeGrants: () => true,
     env: () => "configured", hasSameOrigin: accessHttp.hasSameOrigin,
     jsonResponse: accessHttp.jsonResponse, readJson: accessHttp.readJson,
@@ -310,7 +311,7 @@ test("grant delivery failure distinguishes confirmed and unconfirmed rollback", 
     sendAccessLink: async () => { throw new Error("transport timeout"); },
     ACCESS_SCOPE: "config",
     issueGrant: async ({ id, recipientEmail, expiresAt }) => ({ id, recipient_email: recipientEmail, scope: "config", expires_at: expiresAt }),
-    listRecentGrants: async () => [],
+    listGrantPage: async () => ({grants:[],nextCursor:null}),
     revokeGrant: async (args) => {
       calls.push(args);
       if (outcome instanceof Error) throw outcome;
@@ -346,7 +347,7 @@ test("grant mail is never sent without matching persisted grant confirmation", a
     jsonResponse: accessHttp.jsonResponse, readJson: accessHttp.readJson,
     accessMailIsConfigured: () => true, sendAccessLink: async () => { sent++; },
     issueGrant: async (input) => typeof stored === "function" ? stored(input) : stored,
-    listRecentGrants: async () => [], revokeGrant: async (args) => {
+    listGrantPage: async () => ({grants:[],nextCursor:null}), revokeGrant: async (args) => {
       rollbacks.push(args);
       if (rollbackResult instanceof Error) throw rollbackResult;
       return rollbackResult;
@@ -468,13 +469,13 @@ test("grant management enforces the real role policy for list, issue and revoke"
   let actor = null;
   const calls = [];
   const handler = await loadHandler("netlify/functions/access-grants.mjs", {
-    getUser: async () => actor,
+    validGrantCursor, getUser: async () => actor,
     canIssueOrRevokeGrants: identityPolicy.canIssueOrRevokeGrants,
     hasSameOrigin: accessHttp.hasSameOrigin, jsonResponse: accessHttp.jsonResponse,
     readJson: accessHttp.readJson, env: () => "synthetic-configured",
     accessMailIsConfigured: () => true,
     sendAccessLink: async ({ recipientEmail }) => { calls.push("mail"); assert.equal(recipientEmail, "buyer@example.test"); },
-    listRecentGrants: async ({ limit }) => { calls.push("list"); assert.equal(limit, 100); return []; },
+    listGrantPage: async before => { calls.push("list"); assert.equal(before, null); return {grants:[],nextCursor:null}; },
     issueGrant: async ({ id, recipientEmail, expiresAt, issuedBy }) => {
       calls.push("issue");
       assert.equal(issuedBy, actor.id);

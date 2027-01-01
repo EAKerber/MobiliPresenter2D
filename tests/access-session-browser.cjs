@@ -14,7 +14,7 @@ const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, "http://127.0.0.1");
   if (url.pathname === "/manager-fixture/") {
     response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    response.end('<!doctype html><html><body><section id="loginPanel"><form id="loginForm"></form><input id="email"><input id="password"></section><section id="deniedPanel"></section><section id="managerPanel"><form id="grantForm"><input id="recipient"><button id="sendButton">Enviar</button></form><p id="managerStatus" role="status"></p><button id="refreshButton">Atualizar</button><p id="grantsRefreshStatus" role="status"></p><p id="grantsLoadStatus" role="alert"></p><ul id="grantList" aria-busy="false"></ul></section><p id="loginStatus"></p><script>window.getUser=async()=>({roles:["admin"]});window.onAuthChange=()=>{};window.login=async()=>{};</script><script src="/manager-fixture.js"></script></body></html>');
+    response.end('<!doctype html><html><body><section id="loginPanel"><form id="loginForm"></form><input id="email"><input id="password"></section><section id="deniedPanel"></section><section id="managerPanel"><form id="grantForm"><input id="recipient"><button id="sendButton">Enviar</button></form><p id="managerStatus" role="status"></p><button id="refreshButton">Atualizar</button><p id="grantsRefreshStatus" role="status"></p><p id="grantsLoadStatus" role="alert"></p><ul id="grantList" aria-busy="false"></ul><button id="moreGrantsButton" hidden>Carregar acessos anteriores</button></section><p id="loginStatus"></p><script>window.getUser=async()=>({roles:["admin"]});window.onAuthChange=()=>{};window.login=async()=>{};</script><script src="/manager-fixture.js"></script></body></html>');
     return;
   }
   if (url.pathname === "/manager-fixture.js") {
@@ -63,7 +63,7 @@ const server = http.createServer(async (request, response) => {
 async function main() {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const address = server.address();
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, ...(process.env.M2D_CHROMIUM_EXECUTABLE ? { executablePath: process.env.M2D_CHROMIUM_EXECUTABLE } : {}) });
   try {
     const page = await browser.newPage();
     await page.goto(`http://127.0.0.1:${address.port}/access/#token=${encodeURIComponent(token)}`);
@@ -197,6 +197,21 @@ async function main() {
     assert.equal(await page.locator("#refreshButton").evaluate(el => document.activeElement === el), true, "send does not steal focus moved during the request");
     await page.unroute("**/api/access/grants");
 
+    const cursor = "00000000-0000-0000-0000-000000000001";
+    const first = { id: cursor, recipient_email: "first@example.test", expires_at: "2099-01-01T00:00:00Z" };
+    const older = { id: "00000000-0000-0000-0000-000000000002", recipient_email: "older@example.test", expires_at: "2099-01-01T00:00:00Z" };
+    await page.route("**/api/access/grants*", async route => {
+      const url = new URL(route.request().url());
+      await route.fulfill({json: url.searchParams.has("before")
+        ? {grants:[older], nextCursor:null} : {grants:[first], nextCursor:cursor}});
+    });
+    await page.goto("http://127.0.0.1:" + address.port + "/manager-fixture/");
+    await page.locator("#moreGrantsButton").waitFor({state:"visible"});
+    await page.locator("#moreGrantsButton").click();
+    await page.waitForFunction(() => document.querySelector("#grantList").textContent.includes("older@example.test"));
+    assert.match(await page.locator("#grantList").textContent(), /first@example.test/);
+    assert.equal(await page.locator("#moreGrantsButton").isHidden(), true);
+    await page.unroute("**/api/access/grants*");
     console.log("access invitation and manager keyboard browser state: PASS");
   } finally {
     await browser.close();

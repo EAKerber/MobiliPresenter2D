@@ -18,7 +18,7 @@ export default async (request, context) => {
   let action, input;
   if (request.method === "GET") {
     const params = new URL(request.url).searchParams;
-    const allowed = ["id", "campaignId", "clientId", "state"];
+    const allowed = ["id", "campaignId", "clientId", "state", "contractId", "saleId"];
     if ([...params.keys()].some(key => !allowed.includes(key)) || allowed.some(key => params.getAll(key).length > 1)
       || (params.has("id") && [...params.keys()].some(key => key !== "id"))) return jsonResponse({ error: "unsupported_query" }, 400);
     if (params.has("id")) { action = "read"; input = { negotiationId: params.get("id") }; }
