@@ -58,9 +58,10 @@ function fixture(options = {}) {
     async resolveTemplate({ templateId }) { calls.push("template"); return templateId === template.id ? template : null; },
     async resolveConfiguration({ selection }) {
       calls.push("configuration");
+      options.onSelection?.(selection);
       await options.onResolve?.({ assignmentStore, assignment });
       if (selection?.campaignId !== "campaign") return null;
-      return {
+      const resolved = {
         context: { ok: true, campaignId: "campaign", campaignRevision: 1, collectionId: "kitchen", collectionRevision: 1,
           sceneId: "scene", sceneVersion: 1, priceBookRevision: 1, roomId: "room", unitId: null,
           date: "2027-01-01", campaignStatus: "active", modules: [{ id: "module", revision: 1, status: "available", priceKind: "base" }] },
@@ -72,6 +73,7 @@ function fixture(options = {}) {
             finishCents: 0, handleCents: 0, localCents: 0, totalCents: 100000 } }],
           global: { totalCents: 0, items: [] } }
       };
+      return options.transformResolution ? options.transformResolution(resolved) : resolved;
     }
   });
   const setup = () => assignments.saveAssignments({ store: assignmentStore, expectedRevision: 0,
@@ -152,6 +154,48 @@ test("create, revise, issue, reopen and confirm use versioned CAS and idempotent
   assert.equal(results[0].data.sale.id, results[1].data.sale.id);
   assert.equal(results[0].data.contracts.length, 2);
   assert.equal((await f.execute("confirm", seller, { ...request, idempotencyKey: "different" })).status, 409);
+});
+
+test("issue re-resolves persisted selectors and rejects changed prices without writing", async () => {
+  const options = {};
+  const f = fixture(options); await f.setup();
+  const created = await f.create();
+  const negotiationId = created.data.id;
+  let observed;
+  options.onSelection = selection => { observed = selection; };
+  options.transformResolution = resolved => {
+    resolved.context.priceBookRevision = 2;
+    resolved.estimate.totalCents = 120000;
+    Object.assign(resolved.estimate.moduleEstimates[0].estimate, { baseCents: 120000, totalCents: 120000 });
+    return resolved;
+  };
+  const result = await f.execute("issue", seller, { negotiationId, expectedRevision: 1,
+    templateId: "template", discountBps: 0, selection: { campaignId: "attacker", roomId: "other" } });
+  assert.equal(result.status, 409);
+  assert.equal(result.code, "configuration_stale");
+  assert.deepEqual(observed, { campaignId: "campaign", roomId: "room", unitId: null, state: created.data.configuration.state });
+  const read = await f.execute("read", seller, { negotiationId });
+  assert.equal(read.data.revision, 1);
+  assert.equal(read.data.contracts.length, 0);
+});
+
+test("issue rejects unavailable or invalid current configuration; unchanged next-day quote remains issuable", async () => {
+  const options = {};
+  const f = fixture(options); await f.setup();
+  const created = await f.create();
+  const request = { negotiationId: created.data.id, expectedRevision: 1, templateId: "template", discountBps: 0 };
+  options.transformResolution = () => null;
+  assert.equal((await f.execute("issue", seller, request)).code, "configuration_stale");
+  options.transformResolution = resolved => ({ ...resolved, estimate: { status: "unavailable" } });
+  assert.equal((await f.execute("issue", seller, request)).code, "configuration_stale");
+  options.transformResolution = resolved => { resolved.context.date = "2027-01-02"; return resolved; };
+  const issued = await f.execute("issue", seller, request);
+  assert.equal(issued.status, 200);
+  options.transformResolution = () => null;
+  const confirmed = await f.execute("confirm", seller, { negotiationId: created.data.id, expectedRevision: 2,
+    contractId: issued.data.currentContractId, idempotencyKey: "confirm-1" });
+  assert.equal(confirmed.status, 200);
+  assert.equal(confirmed.data.contracts[0].id, issued.data.currentContractId);
 });
 
 test("admin explicitly specifies seller; seller cannot switch campaigns or supply trusted data", async () => {

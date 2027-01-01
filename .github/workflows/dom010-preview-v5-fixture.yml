@@ -9,6 +9,9 @@ on:
       - "scripts/ci/dom010-preview-v5-fixture.mjs"
       - "scripts/ci/dom010-preview-v5-fixture-attest.mjs"
       - "tests/ci/dom010-preview-v5-fixture.test.mjs"
+      - "netlify/plugins/v10-preview-fixture/**"
+      - "scripts/ci/v10-preview-fixture*.mjs"
+      - "tests/ci/v10-preview-fixture.test.mjs"
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,7 +31,7 @@ jobs:
           node --check netlify/plugins/dom010-preview-v5-fixture/index.js
           node --check tests/ci/dom010-preview-v5-fixture.test.mjs
       - name: Verify isolated seed contract
-        run: node --test tests/ci/dom010-preview-v5-fixture.test.mjs
+        run: node --test tests/ci/dom010-preview-v5-fixture.test.mjs tests/ci/v10-preview-fixture.test.mjs
       - name: Determine whether this PR owns an approved fixture
         id: target
         if: github.event_name == 'pull_request'
@@ -45,3 +48,11 @@ jobs:
           DOM010_SOURCE_BRANCH: ${{ github.event.pull_request.head.ref }}
           DOM010_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/ci/dom010-preview-v5-fixture-attest.mjs
+      - name: Attest v1 synthetic campaigns on the exact hosted preview
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 1700 && github.event.pull_request.head.ref == 'codex/v10-access-capabilities'
+        timeout-minutes: 12
+        env:
+          V10_REVIEW_ID: ${{ github.event.pull_request.number }}
+          V10_SOURCE_BRANCH: ${{ github.event.pull_request.head.ref }}
+          V10_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/v10-preview-fixture-attest.mjs

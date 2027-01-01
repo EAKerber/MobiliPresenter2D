@@ -62,9 +62,11 @@
       "scope": "Registrar escopo aprovado e procedimento de emenda com ID, motivo, impacto, testes e decisão",
       "dependencies": "GOV-02",
       "owner": "product/design-system",
-      "state": "not_started",
-      "evidence": [],
-      "limitations": "Procedimento de emenda e decisão de produto ainda precisam ser vinculados ao histórico."
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/v10-migration-assessment.md"
+      ],
+      "limitations": "Escopo técnico e procedimento de emenda registrados; decisões de produto e fontes pendentes continuam separadas."
     },
     {
       "id": "GOV-04",
@@ -110,9 +112,11 @@
       "scope": "Melhorar o método durante cada lote, registrando custo, resultado e regressões. Adotar somente ajustes que preservem gates e reduzam trabalho redundante",
       "dependencies": "Contínuo",
       "owner": "product/design-system",
-      "state": "not_started",
-      "evidence": [],
-      "limitations": "Registrar custo real após execução hospedada."
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/v10-execution-batches.md"
+      ],
+      "limitations": "Lotes e causas de falha registrados; medir o efeito após integração e consultar consumo atualizado."
     },
     {
       "id": "GOV-08",
@@ -130,9 +134,13 @@
       "scope": "Investigar necessidade de migração, diagnosticar formatos e compatibilidade, especificar adaptação necessária e registrar evidência. Uma interface de migração só entra quando houver necessidade demonstrada",
       "dependencies": "GOV-02",
       "owner": "product/design-system",
-      "state": "not_started",
-      "evidence": [],
-      "limitations": "Diagnóstico de compatibilidade de dados existentes ainda precisa de mapa e testes."
+      "state": "partial",
+      "evidence": [
+        "docs/architecture/v10-migration-assessment.md",
+        "tests/campaign-configuration-resolver.test.cjs",
+        "tests/scene-context.test.mjs"
+      ],
+      "limitations": "Adaptação V5 sem migração automática demonstrada localmente; dados hospedados ainda precisam de validação."
     },
     {
       "id": "SCN-01",
@@ -889,9 +897,11 @@
       "owner": "product/design-system",
       "state": "partial",
       "evidence": [
-        "docs/architecture/v10-local-delivery.md"
+        "docs/architecture/v10-local-delivery.md",
+        "tools/m2d_ops/build_budget.py",
+        "tools/m2d_ops/tests/test_build_budget.py"
       ],
-      "limitations": "Saldo observado no painel; reconsultar antes de cada lote."
+      "limitations": "Projeção local consultiva testada com observação fornecida pelo operador; saldo e concorrência reais exigem leitura do painel da equipe."
     },
     {
       "id": "OPS-02",
@@ -900,9 +910,11 @@
       "owner": "product/design-system",
       "state": "partial",
       "evidence": [
-        "docs/architecture/v10-local-delivery.md"
+        "docs/architecture/v10-local-delivery.md",
+        "tools/m2d_ops/build_budget.py",
+        "tools/m2d_ops/tests/test_build_budget.py"
       ],
-      "limitations": "Estimativa registrada no registro; coletar duração e saldo após lote."
+      "limitations": "Projeção local consultiva testada com observação fornecida pelo operador; saldo e concorrência reais exigem leitura do painel da equipe."
     },
     {
       "id": "OPS-03",
@@ -933,9 +945,11 @@
       "owner": "product/design-system",
       "state": "partial",
       "evidence": [
-        "docs/architecture/v10-local-delivery.md"
+        "docs/architecture/v10-local-delivery.md",
+        "tools/m2d_ops/build_budget.py",
+        "tools/m2d_ops/tests/test_build_budget.py"
       ],
-      "limitations": "Regra operacional documentada; medição indisponível impede novos builds opcionais."
+      "limitations": "Projeção local consultiva testada com observação fornecida pelo operador; saldo e concorrência reais exigem leitura do painel da equipe."
     },
     {
       "id": "OPS-06",
@@ -944,9 +958,11 @@
       "owner": "product/design-system",
       "state": "partial",
       "evidence": [
-        "docs/architecture/v10-local-delivery.md"
+        "docs/architecture/v10-local-delivery.md",
+        "tools/m2d_ops/build_budget.py",
+        "tools/m2d_ops/tests/test_build_budget.py"
       ],
-      "limitations": "Painel agrega a equipe e atualiza por hora; reconsultar após lote."
+      "limitations": "Projeção local consultiva testada com observação fornecida pelo operador; saldo e concorrência reais exigem leitura do painel da equipe."
     },
     {
       "id": "OPS-07",
@@ -966,9 +982,11 @@
       "owner": "product/design-system",
       "state": "partial",
       "evidence": [
-        "docs/architecture/v10-local-delivery.md"
+        "docs/architecture/v10-local-delivery.md",
+        "tools/m2d_ops/build_budget.py",
+        "tools/m2d_ops/tests/test_build_budget.py"
       ],
-      "limitations": "Registrar builds concorrentes e reserva antes de cada lote."
+      "limitations": "Projeção local consultiva testada com observação fornecida pelo operador; saldo e concorrência reais exigem leitura do painel da equipe."
     },
     {
       "id": "GAT-01",

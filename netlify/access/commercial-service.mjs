@@ -2,6 +2,7 @@ import { hasCapability, identityRoles } from "./identity-policy.mjs";
 import assignments from "../../app/core/commercial-assignments.js";
 import domain from "../../app/core/commercial-contract.js";
 import persistence from "../../app/core/commercial-store.js";
+import preflight from "../../app/tools/v5-publication-preflight.js";
 import { randomUUID } from "node:crypto";
 
 const id = value => typeof value === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(value);
@@ -32,6 +33,13 @@ function projectDocument(document) {
   return { id: document.id, revision: document.revision, sections: document.sections.map(section => ({
     id: section.id, title: section.title, clauses: section.clauses.map(clause => ({ id: clause.id, text: clause.text }))
   })) };
+}
+
+// A new calendar day alone does not invalidate an otherwise identical quote.
+// Revisions, effective status, selections and all amounts must still match.
+function configurationSourceDigest(snapshot) {
+  const { digest, context, ...body } = snapshot;
+  return preflight.digestJson({ ...body, context: { ...context, date: null } });
 }
 
 // All inputs except user and dependencies are untrusted selectors. The caller
@@ -144,6 +152,26 @@ export function createCommercialService({
           if (!client || client.id !== input.clientId) return failure("client_unavailable", 422);
           value = domain.reviseNegotiation(value, { ...common, client, configuration });
         } else if (action === "issue") {
+          if (value.state !== "draft") return failure("contract_not_issuable", 409);
+          if (expectedRevision !== value.revision) return failure("revision_conflict", 409);
+          const { campaignId, roomId, unitId } = value.configuration.context;
+          // Resolve only the persisted selectors and state. A client-supplied
+          // selection or total must never influence an existing draft's issue.
+          const resolved = await resolveConfiguration({ selection: {
+            campaignId, roomId, unitId, state: value.configuration.state
+          }, user, at });
+          if (!resolved?.context?.ok || resolved.context.campaignId !== campaignId) {
+            return failure("configuration_stale", 409);
+          }
+          let currentConfiguration;
+          try { currentConfiguration = domain.captureConfiguration(resolved.context, resolved.state, resolved.estimate); }
+          catch (error) {
+            if (error instanceof domain.CommercialError) return failure("configuration_stale", 409);
+            throw error;
+          }
+          if (configurationSourceDigest(currentConfiguration) !== configurationSourceDigest(value.configuration)) {
+            return failure("configuration_stale", 409);
+          }
           const policy = await resolvePolicy({ resource, negotiation: value, user, at });
           const template = await resolveTemplate({ templateId: input.templateId, resource, user, at });
           if (!template || template.id !== input.templateId) return failure("template_unavailable", 422);

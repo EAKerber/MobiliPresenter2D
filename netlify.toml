@@ -83,6 +83,10 @@
 [[context.deploy-preview.plugins]]
   package = "./netlify/plugins/dom010-preview-v5-fixture"
 
+# Synthetic campaign and V5 records for one exact review, in deploy stores only.
+[[context.deploy-preview.plugins]]
+  package = "./netlify/plugins/v10-preview-fixture"
+
 [[redirects]]
   from = "/api/campaign-catalog"
   to = "/.netlify/functions/campaign-catalog"

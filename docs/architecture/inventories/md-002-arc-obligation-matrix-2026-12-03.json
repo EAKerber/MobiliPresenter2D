@@ -210,7 +210,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
+          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
         },
         "commandToken": "access-confirmation-copy.test.mjs"
       },
@@ -532,7 +532,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
+          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
         },
         "commandToken": "arc03c-source-authority.test.mjs"
       },
@@ -647,7 +647,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
+          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
         },
         "commandToken": "ui-copy-contract.test.mjs"
       },
@@ -670,7 +670,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
+          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
         },
         "commandToken": "technical-drawings-copy.test.cjs"
       },
@@ -693,7 +693,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
+          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
         },
         "commandToken": "tests/ui-copy-consumer-contract.test.cjs"
       },
@@ -2021,7 +2021,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
+          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
         }
       ],
       "editorialBoundary": {
@@ -2563,11 +2563,11 @@
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
-          "blobSha": "0a8984fd03de38c644c0087044417b8b61c2c625"
+          "blobSha": "c476032defe7ff4fdf461bbef75b7250ae6d0a3b"
         },
         {
           "path": "tools/arc13/validate-reviewed-dispositions.py",
-          "blobSha": "ee548c4b36216508d66fa121530d88cb1e544182"
+          "blobSha": "37b25c673bea2a97f7433f94a2e7e50d08311015"
         },
         {
           "path": "tools/arc13/ui-copy-contract.test.mjs",
@@ -2645,7 +2645,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
+          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
         }
       ],
       "state": "partial",
@@ -2911,7 +2911,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
+          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
         },
         {
           "path": ".github/actions/setup-headless-chromium/action.yml",
@@ -2981,7 +2981,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
+          "blobSha": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc"
         },
         {
           "path": ".github/workflows/stone-browser.yml",
@@ -5896,7 +5896,7 @@
       },
       ".github/workflows/arc13-inventory-integrity.yml": {
         "previous": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044",
-        "current": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044",
+        "current": "f2f5f20e7e463c7a2a82e94c7eae162243f82dbc",
         "baseline": "937c1f1f1c9687d27fd126fac0ad25a6a37eb044"
       },
       "tests/admin-publication-feedback.test.cjs": {
@@ -6153,6 +6153,16 @@
         "previous": "0f6129c3c357f72c206823e7498e0e9f756175e3",
         "current": "9fee733260962305f234bdbd3073e1c9320702b8",
         "baseline": "0f6129c3c357f72c206823e7498e0e9f756175e3"
+      },
+      "tools/arc13/scan-ui-inventory.py": {
+        "previous": "0a8984fd03de38c644c0087044417b8b61c2c625",
+        "current": "c476032defe7ff4fdf461bbef75b7250ae6d0a3b",
+        "baseline": "0a8984fd03de38c644c0087044417b8b61c2c625"
+      },
+      "tools/arc13/validate-reviewed-dispositions.py": {
+        "previous": "ee548c4b36216508d66fa121530d88cb1e544182",
+        "current": "37b25c673bea2a97f7433f94a2e7e50d08311015",
+        "baseline": "ee548c4b36216508d66fa121530d88cb1e544182"
       }
     }
   }

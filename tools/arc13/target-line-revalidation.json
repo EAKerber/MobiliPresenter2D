@@ -1,0 +1,650 @@
+{
+  "schema": "M2DARC13TargetLineRevalidation/1",
+  "sourcePins": {
+    "app/app.js": "83f05aa7d9a7551bd7ebffdc64e0184076063524a3b2c0fd713c866ed3619368",
+    "app/admin/admin.js": "d46cc9bdea3264a338af61891a9ce88fe97161b59d53aed6b7a0ffd7c6eef3bf",
+    "app/core/private-navigation.js": "73e113d6cf1391963016be7417d9fd90034219cb88a83618c51c475f51ec4676",
+    "app/viewer/viewer.js": "0ec17aa861cbd4fbf611c7cfba99f7523d19c9980e24968befaff9635485344e",
+    "app/index.html": "7f518177debc1a38208f6822a23adebf87ef1ca5a6811db088573ee793224642"
+  },
+  "moves": [
+    [
+      "app/admin/admin.js",
+      1825,
+      "helper:setMessage",
+      "adminLoadErrorMessage(error)",
+      1829
+    ],
+    [
+      "app/admin/admin.js",
+      2603,
+      "helper:setMessage",
+      "adminLoadErrorMessage(error)",
+      2609
+    ],
+    [
+      "app/app.js",
+      718,
+      "call:setAttribute",
+      "formatDetailCopy(uiCopy(\"configurator.controls.include\", \"Incluir {title}\"), { title: product.title })",
+      720
+    ],
+    [
+      "app/app.js",
+      742,
+      "call:setAttribute",
+      "formatDetailCopy(uiCopy(\"configurator.controls.inspect\", \"Ver detalhes de {title}\"), { title: product.title })",
+      744
+    ],
+    [
+      "app/app.js",
+      798,
+      "property:textContent",
+      "handleFrontTotal() ? formatDetailCopy(uiCopy(\"configurator.controls.handleHelp\", \"Rateio global entre frentes elegíveis: {count}.\"), { count: handleFrontTotal() }) : \"\"",
+      800
+    ],
+    [
+      "app/app.js",
+      808,
+      "call:setAttribute",
+      "formatDetailCopy(uiCopy(\"configurator.controls.selectHandle\", \"Selecionar puxador {label}\"), { label: handle.label })",
+      810
+    ],
+    [
+      "app/app.js",
+      828,
+      "property:textContent",
+      "value\n        ? formatDetailCopy(uiCopy(\"configurator.controls.handlePrice\", \"{description} · {perFront} por frente; {total} no conjunto completo.\"), { description: handle.description, perFront, total: formatCurrency(value) })\n        : handle.description",
+      830
+    ],
+    [
+      "app/app.js",
+      848,
+      "call:setAttribute",
+      "formatDetailCopy(uiCopy(\"configurator.controls.selectStone\", \"Selecionar pedra {label}\"), { label: stone.label })",
+      850
+    ],
+    [
+      "app/app.js",
+      859,
+      "property:textContent",
+      "stone.description + (value ? \" · +\" + formatCurrency(value) : uiCopy(\"configurator.controls.stoneNoExtra\", \" · sem adicional.\"))",
+      861
+    ],
+    [
+      "app/app.js",
+      976,
+      "property:textContent",
+      "label",
+      978
+    ],
+    [
+      "app/app.js",
+      1002,
+      "helper:appendPriceBreakdownRow",
+      "uiCopy(\"configurator.moduleDetail.priceBase\", \"Valor-base do módulo.\")",
+      1004
+    ],
+    [
+      "app/app.js",
+      1002,
+      "helper:appendPriceBreakdownRow",
+      "uiCopy(\"configurator.moduleDetail.priceModule\", \"Módulo\")",
+      1004
+    ],
+    [
+      "app/app.js",
+      1005,
+      "helper:appendPriceBreakdownRow",
+      "formatDetailCopy(uiCopy(\"configurator.moduleDetail.priceFinishDetail\", \"{label} · adicional percentual do módulo.\"), { label: selectedFrontFinishLabel(product) })",
+      1007
+    ],
+    [
+      "app/app.js",
+      1005,
+      "helper:appendPriceBreakdownRow",
+      "uiCopy(\"configurator.moduleDetail.priceFinish\", \"Acabamento\")",
+      1007
+    ],
+    [
+      "app/app.js",
+      1015,
+      "helper:appendPriceBreakdownRow",
+      "handle.label + \" · \" + allocationNote",
+      1017
+    ],
+    [
+      "app/app.js",
+      1015,
+      "helper:appendPriceBreakdownRow",
+      "uiCopy(\"configurator.moduleDetail.priceHandle\", \"Puxador\")",
+      1017
+    ],
+    [
+      "app/app.js",
+      1019,
+      "helper:appendPriceBreakdownRow",
+      "uiCopy(\"configurator.moduleDetail.priceStone\", \"Pedra cooktop\")",
+      1021
+    ],
+    [
+      "app/app.js",
+      1019,
+      "helper:appendPriceBreakdownRow",
+      "uiCopy(\"configurator.moduleDetail.priceStoneDetail\", \"Obrigatória neste módulo.\")",
+      1021
+    ],
+    [
+      "app/app.js",
+      1028,
+      "property:textContent",
+      "uiCopy(\"configurator.moduleViews.internal\", \"Vista interna\")",
+      1030
+    ],
+    [
+      "app/app.js",
+      1039,
+      "property:textContent",
+      "label",
+      1041
+    ],
+    [
+      "app/app.js",
+      1047,
+      "property:textContent",
+      "note",
+      1049
+    ],
+    [
+      "app/app.js",
+      1062,
+      "property:alt",
+      "formatDetailCopy(uiCopy(\"configurator.moduleDetail.focusAria\", \"Recorte isolado de {title}\"), { title: product.title })",
+      1064
+    ],
+    [
+      "app/app.js",
+      1138,
+      "property:textContent",
+      "isSide ? uiCopy(\"configurator.moduleViews.side\", \"Vista lateral\") : uiCopy(\"configurator.moduleViews.front\", \"Vista frontal\")",
+      1140
+    ],
+    [
+      "app/app.js",
+      1149,
+      "property:textContent",
+      "uiCopy(\"configurator.moduleViews.isometric\", \"Projeção isométrica\")",
+      1151
+    ],
+    [
+      "app/app.js",
+      1194,
+      "call:setAttribute",
+      "uiCopy(\"configurator.moduleViews.region\", \"Visualizações do módulo\")",
+      1196
+    ],
+    [
+      "app/app.js",
+      1198,
+      "property:textContent",
+      "uiCopy(\"configurator.moduleViews.heading\", \"Visualizações\")",
+      1200
+    ],
+    [
+      "app/app.js",
+      1206,
+      "property:textContent",
+      "uiCopy(\"configurator.moduleViews.intro\", \"Navegue pelo foco do módulo e pelas vistas orientativas.\")",
+      1208
+    ],
+    [
+      "app/app.js",
+      1212,
+      "call:setAttribute",
+      "uiCopy(\"configurator.moduleViews.pages\", \"Páginas de visualização\")",
+      1214
+    ],
+    [
+      "app/app.js",
+      1243,
+      "call:setAttribute",
+      "formatDetailCopy(uiCopy(\"configurator.moduleViews.showLabel\", \"Mostrar {label}\"), { label: previousPage.label })",
+      1245
+    ],
+    [
+      "app/app.js",
+      1244,
+      "property:title",
+      "formatDetailCopy(uiCopy(\"configurator.moduleViews.previous\", \"Anterior: {label}\"), { label: previousPage.shortLabel })",
+      1246
+    ],
+    [
+      "app/app.js",
+      1246,
+      "property:title",
+      "formatDetailCopy(uiCopy(\"configurator.moduleViews.next\", \"Próxima: {label}\"), { label: nextPage.shortLabel })",
+      1248
+    ],
+    [
+      "app/app.js",
+      1283,
+      "call:setAttribute",
+      "formatDetailCopy(uiCopy(\"configurator.moduleViews.showPage\", \"Mostrar {label}, página {index} de {count}\"), { label: page.label, index: index + 1, count: pages.length })",
+      1285
+    ],
+    [
+      "app/app.js",
+      1284,
+      "property:title",
+      "page.shortLabel",
+      1286
+    ],
+    [
+      "app/app.js",
+      1343,
+      "call:setAttribute",
+      "isCollapsed ? uiCopy(\"configurator.moduleViews.expand\", \"Expandir visualizações\") : uiCopy(\"configurator.moduleViews.collapse\", \"Recolher visualizações\")",
+      1345
+    ],
+    [
+      "app/app.js",
+      1344,
+      "property:textContent",
+      "isCollapsed ? uiCopy(\"configurator.moduleViews.show\", \"Mostrar\") : uiCopy(\"configurator.moduleViews.hide\", \"Recolher\")",
+      1346
+    ],
+    [
+      "app/app.js",
+      1391,
+      "call:setAttribute",
+      "formatDetailCopy(label, { title: targetProduct.title })",
+      1393
+    ],
+    [
+      "app/app.js",
+      1392,
+      "property:title",
+      "formatDetailCopy(title, { reference: targetProduct.referenceLabel })",
+      1394
+    ],
+    [
+      "app/app.js",
+      1413,
+      "call:setAttribute",
+      "formatDetailCopy(isVisible\n      ? uiCopy(\"configurator.moduleDetail.deselectAria\", \"Desselecionar {label}\")\n      : uiCopy(\"configurator.moduleDetail.selectAria\", \"Selecionar {label}\"), { label: entity.label })",
+      1415
+    ],
+    [
+      "app/app.js",
+      1417,
+      "property:textContent",
+      "isVisible ? uiCopy(\"configurator.moduleDetail.selectedLabel\", \"Selecionado\") : uiCopy(\"configurator.moduleDetail.select\", \"Selecionar\")",
+      1419
+    ],
+    [
+      "app/app.js",
+      1467,
+      "property:textContent",
+      "uiCopy(\"configurator.moduleDetail.emptyScene\", \"Selecione um módulo na cena para abrir sua ficha.\")",
+      1469
+    ],
+    [
+      "app/app.js",
+      1474,
+      "property:textContent",
+      "formatDetailCopy(uiCopy(\"configurator.moduleDetail.selected\", \"Ficha selecionada: {title}\"), { title: product.title })",
+      1476
+    ],
+    [
+      "app/app.js",
+      1501,
+      "call:setAttribute",
+      "uiCopy(\"configurator.moduleDetail.close\", \"Fechar detalhes do módulo\")",
+      1503
+    ],
+    [
+      "app/app.js",
+      1512,
+      "property:textContent",
+      "uiCopy(\"configurator.moduleDetail.priceLabel\", \"Valor atual na simulação\")",
+      1514
+    ],
+    [
+      "app/app.js",
+      1517,
+      "property:textContent",
+      "product.category === \"Estrutural\"\n        ? uiCopy(\"configurator.moduleDetail.panelPrice\", \"Valor local do painel. Pedra e serviços aparecem uma única vez no resumo.\")\n        : uiCopy(\"configurator.moduleDetail.modulePrice\", \"Valor local do módulo. Pedra e serviços aparecem uma única vez no resumo.\")",
+      1519
+    ],
+    [
+      "app/app.js",
+      1522,
+      "property:textContent",
+      "uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\")",
+      1524
+    ],
+    [
+      "app/app.js",
+      1523,
+      "property:textContent",
+      "uiCopy(\"configurator.moduleDetail.pendingDescription\", \"O valor aparece quando a tabela de trabalho estiver completa.\")",
+      1525
+    ],
+    [
+      "app/app.js",
+      1537,
+      "property:textContent",
+      "dimensionSummary(product)",
+      1539
+    ],
+    [
+      "app/app.js",
+      1538,
+      "property:textContent",
+      "` · ${product.configurationNote}`",
+      1540
+    ],
+    [
+      "app/app.js",
+      1543,
+      "property:textContent",
+      "uiCopy(\"configurator.moduleDetail.nominalDimensions\", \"Medidas nominais\")",
+      1545
+    ],
+    [
+      "app/app.js",
+      1549,
+      "property:textContent",
+      "label",
+      1551
+    ],
+    [
+      "app/app.js",
+      1562,
+      "property:textContent",
+      "uiCopy(\"configurator.moduleDetail.highlights\", \"Destaques\")",
+      1564
+    ],
+    [
+      "app/app.js",
+      1568,
+      "property:textContent",
+      "uiCopy(\"configurator.moduleDetail.includedComponents\", \"Componentes inclusos\")",
+      1570
+    ],
+    [
+      "app/app.js",
+      1575,
+      "property:textContent",
+      "uiCopy(\"configurator.moduleDetail.requirementUnavailable\", \"Indisponível enquanto o módulo estrutural necessário estiver fora da composição.\")",
+      1577
+    ],
+    [
+      "app/app.js",
+      1611,
+      "property:title",
+      "override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : \"\"",
+      1613
+    ],
+    [
+      "app/app.js",
+      1624,
+      "property:textContent",
+      "blocked ? uiCopy(\"configurator.selectionState.blocked\", \"Requer suporte incluído\") : isVisible ? uiCopy(\"configurator.selectionState.included\", \"Incluído\") : uiCopy(\"configurator.selectionState.excluded\", \"Não incluído\")",
+      1626
+    ],
+    [
+      "app/app.js",
+      1640,
+      "property:title",
+      "override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : blocked ? lightingRequirementMessage() : \"\"",
+      1642
+    ],
+    [
+      "app/app.js",
+      1690,
+      "property:textContent",
+      "uiCopy(\"configurator.valueState.estimate\", \"Estimativa\")",
+      1692
+    ],
+    [
+      "app/app.js",
+      1695,
+      "property:textContent",
+      "uiCopy(\"configurator.valueState.title\", \"Valor do conjunto\")",
+      1697
+    ],
+    [
+      "app/app.js",
+      1718,
+      "property:textContent",
+      "additions.length ? formatDetailCopy(uiCopy(\"configurator.summary.moduleRowWithAdditions\", \"{reference} · {title} — {total} ({additions})\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents), additions: additions.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.summary.moduleRow\", \"{reference} · {title} — {total}\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents) })",
+      1720
+    ],
+    [
+      "app/app.js",
+      1723,
+      "property:textContent",
+      "uiCopy(\"configurator.summary.empty\", \"Nenhum módulo incluído.\")",
+      1725
+    ],
+    [
+      "app/app.js",
+      1729,
+      "property:textContent",
+      "uiCopy(\"configurator.summary.note\", \"As cores podem ser globais ou escolhidas por módulo, conforme as opções publicadas. Pedra e serviços entram uma única vez no conjunto; cada ficha mostra somente o valor local do módulo.\")",
+      1731
+    ],
+    [
+      "app/app.js",
+      1740,
+      "helper:appendPriceBreakdownRow",
+      "formatDetailCopy(uiCopy(\"configurator.summary.includedCount\", \"Módulos incluídos: {count}.\"), { count: estimate.moduleEstimates.length })",
+      1742
+    ],
+    [
+      "app/app.js",
+      1740,
+      "helper:appendPriceBreakdownRow",
+      "uiCopy(\"configurator.summary.modules\", \"Módulos\")",
+      1742
+    ],
+    [
+      "app/app.js",
+      1741,
+      "helper:appendPriceBreakdownRow",
+      "formatDetailCopy(uiCopy(\"configurator.summary.globalColorDescription\", \"{label} aplicada aos módulos elegíveis.\"), { label: selectedFrontFinishLabel() })",
+      1743
+    ],
+    [
+      "app/app.js",
+      1741,
+      "helper:appendPriceBreakdownRow",
+      "uiCopy(\"configurator.summary.globalColor\", \"Cor global\")",
+      1743
+    ],
+    [
+      "app/app.js",
+      1742,
+      "helper:appendPriceBreakdownRow",
+      "formatDetailCopy(uiCopy(\"configurator.summary.globalHandleDescription\", \"{label} rateado nas frentes dos módulos incluídos.\"), { label: selectedHandle().label })",
+      1744
+    ],
+    [
+      "app/app.js",
+      1742,
+      "helper:appendPriceBreakdownRow",
+      "uiCopy(\"configurator.summary.globalHandle\", \"Puxador global\")",
+      1744
+    ],
+    [
+      "app/app.js",
+      1745,
+      "helper:appendPriceBreakdownRow",
+      "uiCopy(\"configurator.summary.globalImpact\", \"Impacto global aplicado uma única vez à composição.\")",
+      1747
+    ],
+    [
+      "app/app.js",
+      1772,
+      "property:textContent",
+      "uiCopy(\"configurator.customStage.description\", \"Escolha os itens desta etapa.\")",
+      1774
+    ],
+    [
+      "app/app.js",
+      1789,
+      "property:textContent",
+      "catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")",
+      1791
+    ],
+    [
+      "app/app.js",
+      1792,
+      "property:textContent",
+      "uiCopy(\"configurator.customStage.empty\", \"Inclua itens na administração para preencher esta etapa.\")",
+      1794
+    ],
+    [
+      "app/app.js",
+      1954,
+      "property:textContent",
+      "activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })",
+      1956
+    ],
+    [
+      "app/app.js",
+      2406,
+      "helper:announce",
+      "isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"Inclusão de suporte necessário: {names}.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"Remoção por dependência deste módulo: {names}.\"), { names: names.join(\", \") })",
+      2408
+    ],
+    [
+      "app/app.js",
+      2452,
+      "helper:announce",
+      "formatDetailCopy(uiCopy(\"configurator.feedback.detailOpened\", \"Ficha de {reference}, {title}, aberta.\"), { reference: product.referenceLabel, title: product.title })",
+      2454
+    ],
+    [
+      "app/app.js",
+      2507,
+      "helper:announce",
+      "uiCopy(\"configurator.feedback.detailClosed\", \"Detalhes do módulo fechados.\")",
+      2509
+    ],
+    [
+      "app/app.js",
+      2645,
+      "helper:announce",
+      "handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })",
+      2647
+    ],
+    [
+      "app/app.js",
+      2679,
+      "native-dialog:confirm",
+      "uiCopy(\"configurator.feedback.reset\", \"Recomeçar a configuração? Suas escolhas atuais serão removidas.\")",
+      2681
+    ],
+    [
+      "app/app.js",
+      2697,
+      "property:textContent",
+      "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+      2699
+    ],
+    [
+      "app/app.js",
+      2703,
+      "property:textContent",
+      "uiCopy(\"configurator.feedback.retryConfiguration\", \"Tentar novamente\")",
+      2705
+    ],
+    [
+      "app/app.js",
+      2947,
+      "helper:appendPriceBreakdownRow",
+      "formatDetailCopy(uiCopy(\"configurator.summary.localAdjustmentDetail\", \"Incluídos em: {names}.\"), { names: names.join(\", \") })",
+      2949
+    ],
+    [
+      "app/app.js",
+      2947,
+      "helper:appendPriceBreakdownRow",
+      "uiCopy(\"configurator.summary.localAdjustments\", \"Adicionais locais\")",
+      2949
+    ],
+    [
+      "app/app.js",
+      2980,
+      "property:textContent",
+      "uiCopy(\"configurator.feedback.loadingConfiguration\", \"Verificando a configuração publicada…\")",
+      2982
+    ],
+    [
+      "app/core/private-navigation.js",
+      131,
+      "property:textContent",
+      "copy(\"navigation.privateAccessState.lookupFailure\", \"Não foi possível verificar o acesso. Feche e abra o menu para tentar novamente.\")",
+      143
+    ],
+    [
+      "app/index.html",
+      67,
+      "text:p",
+      "Imagem temporariamente indisponível.",
+      79
+    ],
+    [
+      "app/viewer/viewer.js",
+      144,
+      "helper:element",
+      "detailHeadingsCopy[descriptor.id]",
+      145
+    ],
+    [
+      "app/viewer/viewer.js",
+      175,
+      "helper:section",
+      "viewerText(\"sections.viewsDescription\", \"Desenhos orientativos a partir das dimensões disponíveis.\")",
+      176
+    ],
+    [
+      "app/viewer/viewer.js",
+      175,
+      "helper:section",
+      "viewerText(\"sections.viewsTitle\", \"Vistas técnicas\")",
+      176
+    ],
+    [
+      "app/viewer/viewer.js",
+      183,
+      "helper:section",
+      "viewerText(\"sections.detailsDescription\", \"Informações organizadas para consulta rápida.\")",
+      184
+    ],
+    [
+      "app/viewer/viewer.js",
+      183,
+      "helper:section",
+      "viewerText(\"sections.detailsTitle\", \"Detalhes do módulo\")",
+      184
+    ],
+    [
+      "app/viewer/viewer.js",
+      228,
+      "property:textContent",
+      "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+      243
+    ],
+    [
+      "app/viewer/viewer.js",
+      72,
+      "helper:element",
+      "viewerText(\"overview.basePrice\", \"Valor base do módulo\")",
+      72,
+      "module.campaignPriceKind === \"post_campaign\"\n          ? \"Valor pós-campanha do módulo\" : viewerText(\"overview.basePrice\", \"Valor base do módulo\")"
+    ]
+  ]
+}
