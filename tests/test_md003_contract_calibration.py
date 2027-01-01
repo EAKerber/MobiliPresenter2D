@@ -296,5 +296,30 @@ class ContractCalibration(unittest.TestCase):
         for scope in data["contractScopes"]:
             pinned_bytes(self, source["commit"], scope["path"], scope["blob"])
 
+    def test_bounded_weighted_tracks_from_pinned_sources(self):
+        data = json.loads((ROOT / "docs/architecture/metrics/md-003-bounded-weighted-readback-2027-01-01.json").read_text(encoding="utf8"))
+        source = data["source"]
+        register = json.loads(pinned_bytes(self, source["commit"], source["register"], source["registerBlob"]))
+        calibration = json.loads(pinned_bytes(self, source["commit"], source["calibration"], source["calibrationBlob"]))
+        statuses = {row["id"]: row for row in register["entries"]}
+        pairs = [(row["contract"], row["consumer"], row) for group in data["scope"]["groups"] for row in calibration[group]["rows"]]
+        self.assertEqual(len(pairs), data["scope"]["pairs"])
+        self.assertEqual(len({(contract, consumer) for contract, consumer, _ in pairs}), len(pairs))
+        for field, weights in data["tracks"].items():
+            for weight, actual in weights.items():
+                applicable = confirmed = possible = 0
+                for contract, _, row in pairs:
+                    status = statuses.get(contract, {}).get(field, "unknown")
+                    if status == "not_applicable":
+                        continue
+                    applicable += row[weight]
+                    if status == "done":
+                        confirmed += row[weight]
+                    if status in ("done", "partial", "unknown", "unreviewed", "blocked"):
+                        possible += row[weight]
+                pct = lambda value: ((10000 * value + applicable // 2) // applicable) / 100 if applicable else None
+                self.assertEqual(actual, {"applicableWeight": applicable, "confirmedWeight": confirmed,
+                    "possibleWeight": possible, "confirmedPct": pct(confirmed), "possibleUpperPct": pct(possible)})
+
 if __name__ == "__main__":
     unittest.main()
