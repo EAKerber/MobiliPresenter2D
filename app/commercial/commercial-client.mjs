@@ -55,3 +55,15 @@ export function negotiationEventLabels(events) {
     .map(event => "Revisão " + event.revision + " · " + names[event.type] + " · "
       + new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(new Date(event.at)));
 }
+
+export function contractScopeLines(contract) {
+  const configuration = contract?.configuration;
+  if (!configuration || !Array.isArray(configuration.modules) || !Array.isArray(configuration.globalItems)) return [];
+  return [
+    ...configuration.modules.filter(row => typeof row?.id === "string" && Number.isSafeInteger(row.totalCents) && row.totalCents >= 0)
+      .map(row => "Módulo " + row.id + " · " + moneyBRL(row.totalCents)),
+    ...configuration.globalItems.filter(row => typeof row?.id === "string" && typeof row.scope === "string"
+      && Number.isSafeInteger(row.cents) && row.cents >= 0)
+      .map(row => (row.scope === "service" ? "Serviço" : "Item adicional") + " · " + row.id + " · " + moneyBRL(row.cents))
+  ];
+}

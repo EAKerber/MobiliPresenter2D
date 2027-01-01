@@ -56,3 +56,30 @@ test("two campaign sales retain issued snapshots after resource revisions",()=>{
   assert.equal(sold.state,"sold");assert.deepEqual(sold.contracts[0],original);
   assert.equal(resources.resolveTemplate(data,{templateId:"template-alpha",resource:{campaignId:"beta"}}),null);
 });
+
+test("commission includes resolved services in net sale after discount",()=>{
+  const configuration=domain.captureConfiguration({ok:true,campaignId:"alpha",campaignRevision:1,
+    collectionId:"kitchen",collectionRevision:1,sceneId:"scene",sceneVersion:1,priceBookRevision:1,
+    roomId:"room",unitId:null,date:"2027-01-01",campaignStatus:"active",
+    modules:[{id:"cabinet",revision:1,status:"available",priceKind:"base"}]},
+    {schemaVersion:"ViewerState2D 2.2",visibilityByEntity:{cabinet:true},
+      globalSelections:{finishId:"base",handleId:"none",stonePackageId:"stone",serviceIds:["installation"]},
+      localSelections:{finishByEntityId:{}}},
+    {status:"estimate",totalCents:12000,moduleEstimates:[{item:{entityId:"cabinet"},estimate:{status:"ready",
+      baseCents:10000,finishCents:0,handleCents:0,localCents:0,totalCents:10000}}],
+      global:{totalCents:2000,items:[{id:"installation",scope:"service",cents:2000}]}});
+  const p=policy("alpha",4000);
+  p.cost.globalCents={service:{installation:800}};
+  const data={clients:[{id:"client",revision:1,name:"Ana",active:true,campaignIds:["alpha"]}],
+    sellers:[],policies:[p],templates:[template("alpha")]};
+  const client=resources.resolveClient(data,{clientId:"client",resource:{campaignId:"alpha"}});
+  const draft=domain.createNegotiation({id:"neg",sellerId:"seller",client,configuration,actorId:"seller",at});
+  const resolved=resources.resolvePolicy(data,{resource:{campaignId:"alpha"},negotiation:draft});
+  const issued=domain.issueContract(draft,{expectedRevision:1,actorId:"seller",at,contractId:"contract",
+    policy:resolved,template:resources.resolveTemplate(data,{templateId:"template-alpha",resource:{campaignId:"alpha"}}),
+    discountBps:1000});
+  const financial=issued.contracts[0].financial;
+  assert.equal(financial.grossCents,12000);assert.equal(financial.discountCents,1200);
+  assert.equal(financial.netCents,10800);assert.equal(financial.commissionCents,540);
+  assert.equal(financial.costCents,4800);
+});

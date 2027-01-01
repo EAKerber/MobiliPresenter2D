@@ -527,9 +527,10 @@
         "app/admin/campaign-admin.mjs",
         "app/admin/commercial-assignments-admin.mjs",
         "app/admin/commercial-resources-admin.mjs",
-        "tests/admin-navigation-browser.cjs"
+        "tests/admin-navigation-browser.cjs",
+        "tests/commercial-assignment-recovery.test.mjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Recuperação local de rascunho de atribuições cobre conflitos independentes e preserva revisão manual nos demais. Homologação hospedada permanece pendente."
     },
     {
       "id": "ACE-01",
@@ -845,9 +846,14 @@
         "app/core/commercial-resources.js",
         "app/commercial/commercial.mjs",
         "tests/commercial-service.test.mjs",
-        "tests/commercial-resources.test.cjs"
+        "tests/commercial-resources.test.cjs",
+        "app/commercial/client-directory.mjs",
+        "netlify/functions/commercial-clients.mjs",
+        "netlify/access/commercial-client-directory.mjs",
+        "tests/commercial-client-directory.test.mjs",
+        "tests/commercial-client-directory-ux.test.mjs"
       ],
-      "limitations": "Listagem de negociações inclui vendas e contratos; falta consulta independente de clientes."
+      "limitations": "Diretório independente de clientes autorizado e filtro de negociações já existem. Permanecem pendentes a homologação hospedada e a verificação dos fluxos completos entre campanhas."
     },
     {
       "id": "COM-11",
@@ -861,9 +867,12 @@
         "app/core/commercial-resources.js",
         "app/commercial/commercial.mjs",
         "tests/commercial-service.test.mjs",
-        "tests/commercial-resources.test.cjs"
+        "tests/commercial-resources.test.cjs",
+        "app/commercial/commercial-client.mjs",
+        "tests/commercial-ui.test.mjs",
+        "tests/commercial-two-campaign-lifecycle.test.mjs"
       ],
-      "limitations": "Impressão local; assinatura e cláusulas jurídicas exigem contrato próprio."
+      "limitations": "Impressão local inclui escopo e valores públicos do snapshot. Homologação hospedada e aprovação do texto contratual permanecem necessárias."
     },
     {
       "id": "COM-12",

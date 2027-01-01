@@ -58,6 +58,12 @@ async function scenario(browser, url, viewport) {
     await kitchenFirst.focus();
     await page.keyboard.press("Enter");
     assert.equal(await kitchenFirst.getAttribute("aria-pressed"), "true");
+    await page.keyboard.press("ArrowRight");
+    const kitchenSecond = page.locator('[data-select-scene-entity="module-02"]');
+    assert.equal(await kitchenSecond.getAttribute("aria-pressed"), "true");
+    assert.equal(await kitchenSecond.evaluate(node => node === document.activeElement), true);
+    await page.keyboard.press("ArrowLeft");
+    assert.equal(await kitchenFirst.getAttribute("aria-pressed"), "true");
     const kitchenToggle = page.locator("#controls label").first().locator("input");
     await kitchenToggle.uncheck();
     assert.equal(await page.locator('.layer-group[data-entity-id="module-01"]').isHidden(), true);
@@ -72,6 +78,12 @@ async function scenario(browser, url, viewport) {
     const upper = page.locator('[data-select-scene-entity="laundry-upper"]');
     const base = page.locator('[data-select-scene-entity="laundry-base"]');
     assert.equal(await upper.getAttribute("aria-pressed"), "true");
+    await upper.focus();
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await base.getAttribute("aria-pressed"), "true");
+    assert.equal(await base.evaluate(node => node === document.activeElement), true);
+    await page.keyboard.press("ArrowLeft");
+    assert.equal(await upper.getAttribute("aria-pressed"), "true");
     await base.focus();
     await page.keyboard.press("Enter");
     assert.equal(await base.getAttribute("aria-pressed"), "true");
@@ -81,6 +93,14 @@ async function scenario(browser, url, viewport) {
     assert.equal(await page.locator('.layer-group[data-entity-id="laundry-base"]').isHidden(), true);
     assert.equal(await base.isDisabled(), true);
     assert.equal(await base.getAttribute("aria-pressed"), "false");
+    assert.equal(await upper.getAttribute("aria-pressed"), "false", "selection is cleared when hidden");
+    await upper.focus();
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await upper.getAttribute("aria-pressed"), "true", "arrow selects the remaining visible module");
+    await page.keyboard.press("2");
+    assert.equal(await base.getAttribute("aria-pressed"), "false", "hidden modules cannot be selected");
+    await page.keyboard.press("1");
+    assert.equal(await upper.getAttribute("aria-pressed"), "true", "visible module remains selectable");
     await baseToggle.check();
     assert.equal(await base.isEnabled(), true);
     assert.equal(await page.locator('.layer-group[data-entity-id="laundry-base"]').isVisible(), true);
@@ -100,7 +120,7 @@ async function scenario(browser, url, viewport) {
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   let browser;
   try {
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({ headless: true, ...(process.env.M2D_CHROMIUM_EXECUTABLE ? { executablePath: process.env.M2D_CHROMIUM_EXECUTABLE } : {}) });
     const url = "http://127.0.0.1:" + server.address().port + "/tests/fixtures/scene-lab/index.html";
     for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
       await scenario(browser, url, viewport);
