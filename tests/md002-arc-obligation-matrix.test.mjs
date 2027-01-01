@@ -749,3 +749,25 @@ test("MD-003 current status readback independently matches the pinned register",
   }
   for (const scope of data.contractScopes) pinnedText(source.commit, scope.path, scope.blob);
 });
+
+test("MD-003 bounded weighted tracks independently reproduce the pinned sources", () => {
+  const data = JSON.parse(readFileSync(new URL("../docs/architecture/metrics/md-003-bounded-weighted-readback-2027-01-01.json", import.meta.url), "utf8"));
+  const source = data.source;
+  const register = JSON.parse(pinnedText(source.commit, source.register, source.registerBlob));
+  const calibration = JSON.parse(pinnedText(source.commit, source.calibration, source.calibrationBlob));
+  const statuses = new Map(register.entries.map(row => [row.id, row]));
+  const pairs = data.scope.groups.flatMap(group => calibration[group].rows);
+  assert.equal(pairs.length, data.scope.pairs);
+  assert.equal(new Set(pairs.map(row => row.contract + "|" + row.consumer)).size, pairs.length);
+  for (const [field, weights] of Object.entries(data.tracks)) {
+    for (const [weight, actual] of Object.entries(weights)) {
+      const applicable = pairs.filter(row => (statuses.get(row.contract)?.[field] ?? "unknown") !== "not_applicable");
+      const total = predicate => applicable.filter(row => predicate(statuses.get(row.contract)?.[field] ?? "unknown")).reduce((sum, row) => sum + row[weight], 0);
+      const denominator = total(() => true);
+      const confirmed = total(status => status === "done");
+      const possible = total(status => ["done", "partial", "unknown", "unreviewed", "blocked"].includes(status));
+      const pct = n => denominator ? Math.floor((10000 * n + Math.floor(denominator / 2)) / denominator) / 100 : null;
+      assert.deepEqual(actual, {applicableWeight: denominator, confirmedWeight: confirmed, possibleWeight: possible, confirmedPct: pct(confirmed), possibleUpperPct: pct(possible)});
+    }
+  }
+});

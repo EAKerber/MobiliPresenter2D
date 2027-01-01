@@ -1,0 +1,121 @@
+{
+  "schema": "PlanV09BoundedWeightedReadback/1",
+  "source": {
+    "commit": "c6f5b3bb76cc618a561d989618d79a1f29a9260d",
+    "register": "docs/architecture/plan-v0.9-execution-register.json",
+    "registerBlob": "16120fec49befe8f27c6ac46dce018731a47f302",
+    "calibration": "docs/architecture/metrics/md-003-status-baseline-2026-12-30.json",
+    "calibrationBlob": "2368d1fe9645402246de2d59a742238ef9b9ca9c"
+  },
+  "scope": {
+    "groups": [
+      "boundedNonArcCalibration",
+      "publicAccessibilityCalibration",
+      "publicNavigationCalibration",
+      "publicInteractionCalibration"
+    ],
+    "pairs": 21,
+    "unit": "Distinct contract and consumer within the bounded non-ARC and public scopes. Shared implementations are non-additive. NAV contracts absent from the plan register remain unknown.",
+    "status": "A completed registered contract credits its scoped consumer; partial and unknown receive no confirmed credit. This is a projection, not independent consumer acceptance.",
+    "weights": "Relative effort and criticality from the pinned calibration, reported separately. No elapsed-time or whole-plan estimate.",
+    "upper": "Partial, unknown, unreviewed and blocked are possible only. Exclude not_applicable; not_present has zero credit."
+  },
+  "tracks": {
+    "reconciliation": {
+      "effort": {
+        "applicableWeight": 62,
+        "confirmedWeight": 56,
+        "possibleWeight": 62,
+        "confirmedPct": 90.32,
+        "possibleUpperPct": 100.0
+      },
+      "criticality": {
+        "applicableWeight": 54,
+        "confirmedWeight": 48,
+        "possibleWeight": 54,
+        "confirmedPct": 88.89,
+        "possibleUpperPct": 100.0
+      }
+    },
+    "local": {
+      "effort": {
+        "applicableWeight": 62,
+        "confirmedWeight": 56,
+        "possibleWeight": 62,
+        "confirmedPct": 90.32,
+        "possibleUpperPct": 100.0
+      },
+      "criticality": {
+        "applicableWeight": 54,
+        "confirmedWeight": 48,
+        "possibleWeight": 54,
+        "confirmedPct": 88.89,
+        "possibleUpperPct": 100.0
+      }
+    },
+    "development": {
+      "effort": {
+        "applicableWeight": 62,
+        "confirmedWeight": 56,
+        "possibleWeight": 62,
+        "confirmedPct": 90.32,
+        "possibleUpperPct": 100.0
+      },
+      "criticality": {
+        "applicableWeight": 54,
+        "confirmedWeight": 48,
+        "possibleWeight": 54,
+        "confirmedPct": 88.89,
+        "possibleUpperPct": 100.0
+      }
+    },
+    "main": {
+      "effort": {
+        "applicableWeight": 62,
+        "confirmedWeight": 56,
+        "possibleWeight": 62,
+        "confirmedPct": 90.32,
+        "possibleUpperPct": 100.0
+      },
+      "criticality": {
+        "applicableWeight": 54,
+        "confirmedWeight": 48,
+        "possibleWeight": 54,
+        "confirmedPct": 88.89,
+        "possibleUpperPct": 100.0
+      }
+    },
+    "technicalValidation": {
+      "effort": {
+        "applicableWeight": 62,
+        "confirmedWeight": 56,
+        "possibleWeight": 62,
+        "confirmedPct": 90.32,
+        "possibleUpperPct": 100.0
+      },
+      "criticality": {
+        "applicableWeight": 54,
+        "confirmedWeight": 48,
+        "possibleWeight": 54,
+        "confirmedPct": 88.89,
+        "possibleUpperPct": 100.0
+      }
+    },
+    "approvalPublication": {
+      "effort": {
+        "applicableWeight": 24,
+        "confirmedWeight": 14,
+        "possibleWeight": 24,
+        "confirmedPct": 58.33,
+        "possibleUpperPct": 100.0
+      },
+      "criticality": {
+        "applicableWeight": 22,
+        "confirmedWeight": 12,
+        "possibleWeight": 22,
+        "confirmedPct": 54.55,
+        "possibleUpperPct": 100.0
+      }
+    }
+  }
+}
