@@ -164,3 +164,11 @@ test("new contracts require commission on net sale after discount", () => {
   assert.equal(commercial.calculateCommercial(capture(), { ...policy(),
     commission: { basis: "gross-sale", bps: 500 } }, 500).commissionCents, 600);
 });
+
+test("conditional clauses validate placeholders even when not selected",()=>{
+  const bad=template();
+  bad.sections[0].clauses.push({id:"hidden",text:"{{cost}}",when:{kind:"service",id:"not-selected",present:true}});
+  assert.throws(()=>commercial.renderTemplate(bad,capture(),{id:"client",name:"Ana"},{netCents:12000}),error("unknown_template_variable"));
+  bad.sections[0].clauses.at(-1).text="{{invalid-name}}";
+  assert.throws(()=>commercial.renderTemplate(bad,capture(),{id:"client",name:"Ana"},{netCents:12000}),error("unknown_template_variable"));
+});

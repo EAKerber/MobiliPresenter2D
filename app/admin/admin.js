@@ -10,6 +10,7 @@ import {
 } from "@netlify/identity";
 import { AdminBootstrapRequestError, fetchAdminBootstrap, createAdminBootstrapSession } from "../core/admin-bootstrap-retry.mjs";
 import { hasAdminDraft, markAdminDraftBaseline } from "./admin-navigation.mjs";
+import { recoverConfigurationDraft } from "./configuration-draft-recovery.mjs";
 import { resetCampaignEditor } from "./campaign-admin.mjs";
 import { resetCommercialResources } from "./commercial-resources-admin.mjs";
 const catalog = window.CASA_EM_MODULOS_CATALOG;
@@ -75,6 +76,94 @@ const eventsList = byId("eventsList");
 const saveButton = byId("saveButton");
 const persistHandlesButton = byId("persistHandlesButton");
 const saveMessage = byId("saveMessage");
+
+let configurationRecoveryPanel = null;
+function clearConfigurationRecovery() {
+  configurationRecoveryPanel?.remove();
+  configurationRecoveryPanel = null;
+}
+
+// A comparison only prepares a local draft. Publishing still requires the
+// ordinary validation, revision check and explicit Publish action.
+function offerConfigurationRecovery() {
+  clearConfigurationRecovery();
+  if (publishedSource?.schemaVersion !== hierarchyCore.SCHEMA) return;
+  const panel = document.createElement("div");
+  panel.className = "editor-card";
+  configurationRecoveryPanel = panel;
+  saveMessage.after(panel);
+  const status = document.createElement("p");
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  const button = (label, action) => {
+    const element = document.createElement("button");
+    element.type = "button";
+    element.className = "button button--secondary";
+    element.textContent = label;
+    element.addEventListener("click", action);
+    return element;
+  };
+  const compare = button("Comparar com a publicação atual", async () => {
+    if (!configurationRecoveryPanel || editorPublicationState || !model || !publishedSource) return;
+    if (!validatePricingInputs()) return;
+    if (!lockEditorForPublication()) return;
+    const lock = editorPublicationState;
+    const localSnapshot = JSON.stringify(model);
+    status.textContent = "Comparando a publicação…";
+    apply.hidden = true;
+    let proposal = null;
+    try {
+      const response = await fetch("/api/configuration", { credentials: "same-origin", cache: "no-store" });
+      if (!isCurrentPublication(lock)) return;
+      if (!response.ok) throw new Error("read_failed");
+      const source = await response.json();
+      if (!isCurrentPublication(lock)) return;
+      if (source?.schemaVersion !== hierarchyCore.SCHEMA || hierarchyErrors(source).length) throw new Error("invalid_schema");
+      const base = baselineHierarchyFor(publishedSource);
+      const remote = baselineHierarchyFor(source);
+      const result = recoverConfigurationDraft(base, model, remote);
+      if (!result.ok) {
+        status.textContent = "Há alterações sobrepostas ou uma revisão incompatível. O rascunho foi preservado. Revise manualmente antes de recarregar.";
+        return;
+      }
+      if (hierarchyErrors(result.candidate).length) {
+        status.textContent = "A combinação não passou na validação. O rascunho foi preservado.";
+        return;
+      }
+      proposal = { source, remote, candidate: result.candidate };
+      status.textContent = "A combinação é válida. Aplicá-la ao rascunho não publica alterações. Revise a configuração antes de publicar.";
+      apply.hidden = false;
+      apply.onclick = () => {
+        if (editorPublicationState || !proposal || !configurationRecoveryPanel) return;
+        if (!validatePricingInputs() || JSON.stringify(model) !== localSnapshot) {
+          status.textContent = "O rascunho mudou. Compare novamente antes de aplicar.";
+          apply.hidden = true;
+          compare.focus();
+          return;
+        }
+        publishedSource = structuredClone(proposal.source);
+        model = structuredClone(proposal.candidate);
+        pricingList.replaceChildren();
+        renderAdminTabs();
+        markAdminDraftBaseline(proposal.remote, () => model);
+        setAdminRevisionLabel(model.revision);
+        refreshHandlesRepairState();
+        clearConfigurationRecovery();
+        setMessage(saveMessage, "Rascunho recuperado. Revise antes de publicar.", "success");
+        saveButton.focus();
+      };
+    } catch {
+      if (isCurrentPublication(lock)) status.textContent = "Não foi possível comparar. O rascunho foi preservado.";
+    } finally {
+      unlockEditorAfterPublication(lock);
+    }
+  });
+  const apply = button("Aplicar ao rascunho", () => {});
+  apply.hidden = true;
+  panel.append(status, compare, apply);
+  status.textContent = "A publicação mudou. Você pode comparar sem descartar o rascunho.";
+  compare.focus();
+}
 let model = null;
 let publishedSource = null;
 let inviteToken = null;
@@ -2253,6 +2342,7 @@ byId("reloadPublishedButton").addEventListener("click", async () => {
     if (![hierarchyCore.SCHEMA, configurationCore.SCHEMA].includes(source?.schemaVersion)) throw new Error("invalid_schema");
     const candidate = baselineHierarchyFor(source);
     if (hierarchyErrors(candidate).length) throw new Error("invalid_configuration");
+    clearConfigurationRecovery();
     publishedSource = structuredClone(source);
     model = candidate;
     // Drop invalid input text as well as model edits only after a successful read.
@@ -2303,6 +2393,7 @@ saveButton.addEventListener("click", async () => {
         throw new AdminPublicationError(publicationCopy.publishForbidden);
       }
       if (response.status === 409 && payload?.error !== "readback_etag_mismatch") {
+        offerConfigurationRecovery();
         throw new AdminPublicationError(publicationCopy.publishConflict);
       }
       if (!response.ok) throw new AdminPublicationError(publicationResponseFailure(response, payload, publicationCopy.hierarchyPublishFallback));
@@ -2505,7 +2596,8 @@ function beginAdminView(user) {
   const runId = ++adminViewRun;
   const owner = activeAdminOwner = user && isAdmin(user) ? (user.id ? "id:" + user.id : user.email ? "email:" + user.email.toLowerCase() : user) : null;
   if (adminBootstrapSession.select(owner) || !owner) {
-    resetCampaignEditor();
+    clearConfigurationRecovery();
+  resetCampaignEditor();
     resetCommercialResources();
     priceBook = null;
     catalogPricing = null;

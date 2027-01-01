@@ -30,7 +30,20 @@
       18
     ],
     "action": "Estimar antes de cada lote; reservar 15 min para imprevistos. Sem builds opcionais. Reconsultar após o lote.",
-    "concurrent": 0
+    "concurrent": 0,
+    "latestPreviewObservation": {
+      "deployId": "6b3816807591832c39715c5e",
+      "durationSeconds": 21,
+      "beforeDisplayedUsed": 5,
+      "beforeObservedAt": "2027-01-01T21:10:00Z",
+      "beforeConcurrent": 0,
+      "afterDisplayedUsed": 5,
+      "afterObservedAt": "2027-01-01T21:16:00Z",
+      "afterConcurrent": 0,
+      "displayedAllowance": 300,
+      "billedIncrement": null,
+      "note": "Horarios aproximados do painel antes e depois. Atualizacao possivelmente defasada. Duracao nao estabelece cobranca."
+    }
   },
   "scopeHistory": "v0.9 and amendments remain in Design System; prior reconciliation does not establish v1 implementation.",
   "items": [
@@ -132,14 +145,14 @@
       "scope": "Investigar necessidade de migração, diagnosticar formatos e compatibilidade, especificar adaptação necessária e registrar evidência. Uma interface de migração só entra quando houver necessidade demonstrada",
       "dependencies": "GOV-02",
       "owner": "product/design-system",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "docs/architecture/v10-migration-assessment.md",
         "tests/campaign-configuration-resolver.test.cjs",
         "tests/scene-context.test.mjs",
         "tests/commercial-two-campaign-lifecycle.test.mjs"
       ],
-      "limitations": "Compatibilidade V5 e ciclos comerciais têm testes locais; migração de dados reais e recuperação hospedada exigem validação própria."
+      "limitations": "Diagnóstico de formatos e compatibilidade concluído. V5 é preservado, sem migração automática. Adaptação e recuperação hospedada exigem validação própria se houver necessidade demonstrada."
     },
     {
       "id": "SCN-01",
@@ -547,9 +560,12 @@
         "tests/commercial-assignment-recovery.test.mjs",
         "netlify/access/grant-pagination.mjs",
         "tests/access-grant-pagination.test.mjs",
-        "tests/admin-navigation-browser.cjs"
+        "tests/admin-navigation-browser.cjs",
+        "app/admin/configuration-draft-recovery.mjs",
+        "tests/configuration-draft-recovery.test.mjs",
+        "tests/admin-v5-save-browser.cjs"
       ],
-      "limitations": "Recuperação local de rascunho de atribuições cobre conflitos independentes e preserva revisão manual nos demais. Homologação hospedada permanece pendente. A lista de acessos pagina registros antigos com cursor estável; a consulta SQL ainda exige validação em PostgreSQL real. Recarregar a publicação preserva o rascunho em caso de falha. Validação hospedada pendente."
+      "limitations": "Recuperação local combina alterações independentes após conflito de revisão e mantém revisão manual nos demais casos. O candidato exige confirmação antes de substituir o rascunho. Browser local coberto; homologação hospedada pendente."
     },
     {
       "id": "ACE-01",
@@ -816,7 +832,7 @@
         "tests/commercial-template-order.test.mjs",
         "tests/admin-navigation-browser.cjs"
       ],
-      "limitations": "Rascunhos permitem reordenar seções e cláusulas com foco preservado; versões publicadas permanecem bloqueadas. Aprovação de texto e homologação hospedada seguem separadas."
+      "limitations": "A validação de cláusulas condicionais preserva a revisão e recusa combinações inválidas nos testes locais. Publicação e homologação de produto permanecem condicionadas aos gates próprios."
     },
     {
       "id": "COM-07",
@@ -871,7 +887,7 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs"
       ],
-      "limitations": "Eventos locais precisam de revisão de projeção e retenção hospedadas."
+      "limitations": "Projeção local de eventos limita dados de autoria conforme o perfil e preserva revisão e horário. Retenção e projeção hospedadas permanecem pendentes."
     },
     {
       "id": "COM-10",
@@ -1292,8 +1308,8 @@
     }
   ],
   "progress": {
-    "completed": 27,
-    "partial": 52,
+    "completed": 28,
+    "partial": 51,
     "not_started": 0,
     "blocked": 0,
     "not_applicable": 0

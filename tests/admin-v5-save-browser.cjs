@@ -1257,6 +1257,11 @@ async function main() {
     assert.deepEqual(administrationV5.validate(current, configuration, catalog, priceBook, scene), [],
       "the competing document remains a valid V5 configuration");
 
+    await page.getByRole("button", { name: "Comparar com a publicação atual" }).click();
+    await page.getByText("Há alterações sobrepostas ou uma revisão incompatível.", { exact: false }).waitFor();
+    assert.equal(await page.getByRole("button", { name: "Aplicar ao rascunho" }).isVisible(), false);
+    assert.equal(await page.locator('[data-stage-label="finishes"]').inputValue(), "Acabamentos rejeitados");
+    assert.equal(putCount, conflictWriteCount + 1, "overlapping changes never write");
     const conflictReloadWriteCount = putCount;
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForSelector('[data-stage-label="finishes"]');
@@ -2211,6 +2216,36 @@ async function main() {
       }
     }
 
+    // Compare and apply a non-overlapping conflict without writing until
+    // the operator explicitly publishes the reviewed draft.
+    const recoveryPage = await browser.newPage();
+    try {
+      await recoveryPage.goto(base + "/admin-test.html", { waitUntil: "networkidle" });
+      await selectAdminSection(recoveryPage, "stages");
+      const localLabel = "Serviços locais para recuperar";
+      await recoveryPage.locator('[data-stage-label="services"]').fill(localLabel);
+      const before = putCount;
+      forceConflict = true;
+      await recoveryPage.locator("#saveButton").click();
+      const compare = recoveryPage.getByRole("button", { name: "Comparar com a publicação atual" });
+      await compare.waitFor();
+      await compare.focus();
+      await recoveryPage.keyboard.press("Enter");
+      const apply = recoveryPage.getByRole("button", { name: "Aplicar ao rascunho" });
+      await apply.waitFor();
+      assert.equal(putCount, before + 1);
+      await apply.focus();
+      await recoveryPage.keyboard.press("Enter");
+      assert.equal(await recoveryPage.locator('[data-stage-label="services"]').inputValue(), localLabel);
+      assert.equal(await recoveryPage.locator("#saveButton").evaluate(el => document.activeElement === el), true);
+      assert.equal(putCount, before + 1, "recovery never publishes automatically");
+      await recoveryPage.locator("#saveButton").click();
+      await recoveryPage.waitForFunction(copy => document.querySelector("#saveMessage")?.textContent === copy,
+        publicationSaveCopy.hierarchyPublished);
+      assert.equal(putCount, before + 2);
+      assert.equal(current.stages.find(stage => stage.id === "services").label, localLabel);
+      assert.equal(current.stages.find(stage => stage.id === "finishes").label, "Acabamentos concorrentes");
+    } finally { await recoveryPage.close(); }
     assert.deepEqual(errors, [], "v5 admin Save fixture has no uncaught browser errors");
     await page.close();
     console.log("admin native v5 browser save: PASS");
