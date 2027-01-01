@@ -83,7 +83,7 @@
       "id": "AUTH-REDEEM",
       "source": {
         "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-        "blobSha": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7"
+        "blobSha": "1af0e140529c857041bd5d33c19f300826aed19e"
       },
       "assertion": "redemption refuses malformed store success without issuing a session cookie",
       "contract": "Grant redemption requires affirmative storage",
@@ -106,7 +106,7 @@
       "id": "AUTH-ISSUE",
       "source": {
         "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-        "blobSha": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7"
+        "blobSha": "1af0e140529c857041bd5d33c19f300826aed19e"
       },
       "assertion": "grant mail is never sent without matching persisted grant confirmation",
       "contract": "Issue before delivery",
@@ -129,7 +129,7 @@
       "id": "AUTH-REVOKE",
       "source": {
         "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-        "blobSha": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7"
+        "blobSha": "1af0e140529c857041bd5d33c19f300826aed19e"
       },
       "assertion": "revocation requires an affirmative store result for the requested grant",
       "contract": "Revocation matches the grant",
@@ -1650,7 +1650,7 @@
         },
         {
           "path": "tests/ci/access-surface-boundaries.test.mjs",
-          "blobSha": "9dae40128e782ec28f4c5a0fc12fe9a762c3f739"
+          "blobSha": "0aae85978a47056cb79f929fd24b4b10d7e04ac7"
         },
         {
           "path": "tests/ui-theme-browser.cjs",
@@ -1758,7 +1758,7 @@
           "assertions": [
             {
               "path": "tests/ci/access-surface-boundaries.test.mjs",
-              "blobSha": "9dae40128e782ec28f4c5a0fc12fe9a762c3f739",
+              "blobSha": "0aae85978a47056cb79f929fd24b4b10d7e04ac7",
               "anchor": "auth callbacks cannot reopen a suspended menu"
             }
           ],
@@ -2407,7 +2407,7 @@
         },
         {
           "path": "netlify/functions/access-session-status.mjs",
-          "blobSha": "d272bcf01648362e39e5564240e991220d9e9ac9"
+          "blobSha": "b41193313a5ccf0c330fadbc6815577f82766357"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2415,7 +2415,7 @@
         },
         {
           "path": "netlify/access/identity-policy.mjs",
-          "blobSha": "878083eafed931d1b181ffaa0df8e37619462ad0"
+          "blobSha": "3c76147d38fb1ce3acec0d99cd0ba06f4c177fb3"
         }
       ],
       "consumers": [
@@ -2451,7 +2451,7 @@
         },
         {
           "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-          "blobSha": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7"
+          "blobSha": "1af0e140529c857041bd5d33c19f300826aed19e"
         },
         {
           "path": "tests/buyer-configuration-endpoint.test.mjs",
@@ -2947,7 +2947,7 @@
         },
         {
           "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-          "blobSha": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7"
+          "blobSha": "1af0e140529c857041bd5d33c19f300826aed19e"
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
@@ -5894,7 +5894,7 @@
         ".github/workflows/development-access-dto-boundary.yml": "b184878c2506da4dc017651f4d2ec78bd760b9ad",
         "netlify/functions/access-grants.mjs": "f6de94c5820fe1f4ad40ff8d9ebf682e46d2c6ac",
         "app/access/manage.html": "27c315a7781f899ab9a6423cb9f93ceeed8d95de",
-        "tests/access-buyer-grant-lifecycle.test.mjs": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7",
+        "tests/access-buyer-grant-lifecycle.test.mjs": "1af0e140529c857041bd5d33c19f300826aed19e",
         "tools/arc13/scan-js-sinks.mjs": "8001378600ddb55938e225517987c7a18e4af3bb"
       },
       "validation": "Existing CMP-001 and MD-002 exact-source checks and test-impact job; historical receipts retained."
@@ -6167,7 +6167,7 @@
       },
       "tests/ci/access-surface-boundaries.test.mjs": {
         "previous": "aebedaa232dc09cb8e5decc0124126926572d683",
-        "current": "aebedaa232dc09cb8e5decc0124126926572d683",
+        "current": "0aae85978a47056cb79f929fd24b4b10d7e04ac7",
         "baseline": "aebedaa232dc09cb8e5decc0124126926572d683"
       },
       "architecture/generated/primary-pages.manifest.json": {
@@ -6222,7 +6222,7 @@
       },
       "netlify/access/identity-policy.mjs": {
         "previous": "1582f643418428b7885b51798d7b604698d69d8f",
-        "current": "878083eafed931d1b181ffaa0df8e37619462ad0",
+        "current": "3c76147d38fb1ce3acec0d99cd0ba06f4c177fb3",
         "baseline": "1582f643418428b7885b51798d7b604698d69d8f"
       },
       "tools/arc13/scan-js-sinks.mjs": {
@@ -6274,6 +6274,11 @@
         "previous": "ee548c4b36216508d66fa121530d88cb1e544182",
         "current": "37b25c673bea2a97f7433f94a2e7e50d08311015",
         "baseline": "ee548c4b36216508d66fa121530d88cb1e544182"
+      },
+      "netlify/functions/access-session-status.mjs": {
+        "previous": "d272bcf01648362e39e5564240e991220d9e9ac9",
+        "current": "b41193313a5ccf0c330fadbc6815577f82766357",
+        "baseline": null
       }
     }
   }

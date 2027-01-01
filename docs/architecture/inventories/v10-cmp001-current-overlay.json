@@ -260,7 +260,7 @@
     "app/admin/admin.js": "e18393c4c3729bb4da08845825065dd8ee4f4b7e",
     "app/app.js": "50362541dd99a7ab828488c4c91afd265af8a57e",
     "app/commercial/commercial.css": "50f393054c9cb0559ba9c6f30dd1cf77335a23a1",
-    "app/commercial/commercial.mjs": "91f7f176b478ea23ed3c9a5c7709054f4262259b",
+    "app/commercial/commercial.mjs": "9bc96bf8178c93a69d9a4858ef719e2da9bb5d1b",
     "app/commercial/index.html": "5d54919e1ff56718696fefc7c5f045301131baa0",
     "app/config/campaign-workspace.js": "a5dbc009d84c57c4996b6cf744c977746fbfd554",
     "app/config/index.html": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8",
@@ -337,7 +337,7 @@
     "architecture/pages/viewer.page.html": "9f2d216c720c55649eab02931b59c9802b697e20",
     "package.json": "5679b4509831bf8f16af69deebd3aa653bee0b3b",
     "scripts/compile-primary-pages.mjs": "1f9444a009840880231377e073d47a1895b28a39",
-    "tests/access-buyer-grant-lifecycle.test.mjs": "fe8c4b2865302c41f9bf6eec1daecc3744dafde7",
+    "tests/access-buyer-grant-lifecycle.test.mjs": "1af0e140529c857041bd5d33c19f300826aed19e",
     "tests/admin-hierarchy-browser.cjs": "cb315ef82057367d5e12659d87f8620f069ad81c",
     "tests/admin-publication-feedback.test.cjs": "6dd8ca372216b0df0752157520b7a1871e32b2c4",
     "tests/admin-published-configuration-read.test.mjs": "863c33cc4ffaa90b1c0af5d8aac21929e93b356d",
@@ -345,7 +345,7 @@
     "tests/arc13-public-copy-authority.test.mjs": "195a6c46b4dd8cb5ce7035a7f42d5cf081f383ad",
     "tests/ci/access-confirmation-copy.test.mjs": "76fff5a84b790a87a573c2b4726553af467d5393",
     "tests/ci/access-manager-session.test.mjs": "03c2c7d4bddb9d59667cbfbf93be8d6b36a87bf5",
-    "tests/ci/access-surface-boundaries.test.mjs": "9dae40128e782ec28f4c5a0fc12fe9a762c3f739",
+    "tests/ci/access-surface-boundaries.test.mjs": "0aae85978a47056cb79f929fd24b4b10d7e04ac7",
     "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "1e7f35dccfe6c397076cbf777488370194201e73",
     "tests/ci/public-navigation-semantic-browser.mjs": "f56988937922471da263177b8ac5dbecf9fb8e42",
     "tests/ci/viewer-price-wire-contract.test.cjs": "7229e992b12ad9cc50baccc9dff7d8d6694d1429",
@@ -362,6 +362,6 @@
     "app/commercial/client-directory.mjs": "ba570d11d958adeef587b2b56fa14cf0fe29deac",
     "app/admin/campaign-admin.mjs": "32528efae6c8e64b32a692a37908b56c0b4a92fa",
     "app/core/campaign-public.js": "dbfb5077a064c89ed3ee334f19816a403ff4b7a4",
-    "app/commercial/commercial-client.mjs": "e711d980b5ccf6438bc0d0192695b6b062ccb701"
+    "app/commercial/commercial-client.mjs": "2968163df2a024d48d5f815e93f0ffd9e89e41da"
   }
 }

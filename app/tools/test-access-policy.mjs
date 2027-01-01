@@ -4,6 +4,7 @@ import {
   canManageAdministration,
   canUseConfigurator,
   canUseInternalPages,
+  isActiveConfiguratorSession,
 } from "../../netlify/access/identity-policy.mjs";
 import {
   ACCESS_COOKIE_NAME,
@@ -29,9 +30,15 @@ assert.equal(canUseInternalPages(staff), true);
 assert.equal(canUseInternalPages(buyer), false);
 assert.equal(canUseConfigurator({ user: staff }), true);
 assert.equal(canUseConfigurator({ user: buyer }), false);
-assert.equal(canUseConfigurator({ temporarySession: { id: "s1", grant_id: "g1", expires_at: "future", scope: "config" } }), true);
-assert.equal(canUseConfigurator({ temporarySession: { id: "s1", grant_id: "g1", expires_at: "future" } }), false);
-assert.equal(canUseConfigurator({ temporarySession: { id: "s1", grant_id: "g1", expires_at: "future", scope: "other" } }), false);
+assert.equal(canUseConfigurator({ temporarySession: { id: "s1", grant_id: "g1", expires_at: new Date(Date.now() + 60_000).toISOString(), scope: "config" } }), true);
+assert.equal(canUseConfigurator({ temporarySession: { id: "s1", grant_id: "g1", expires_at: new Date(Date.now() + 60_000).toISOString() } }), false);
+assert.equal(canUseConfigurator({ temporarySession: { id: "s1", grant_id: "g1", expires_at: new Date(Date.now() + 60_000).toISOString(), scope: "other" } }), false);
+const sessionAtBoundary = { id: "s1", grant_id: "g1", scope: "config", expires_at: new Date(1000) };
+assert.equal(isActiveConfiguratorSession(sessionAtBoundary, 999), true);
+assert.equal(isActiveConfiguratorSession(sessionAtBoundary, 1000), false);
+assert.equal(isActiveConfiguratorSession({ ...sessionAtBoundary, expires_at: "invalid" }, 999), false);
+assert.equal(isActiveConfiguratorSession(sessionAtBoundary, NaN), false);
+assert.equal(canUseConfigurator({ user: staff, temporarySession: { ...sessionAtBoundary, scope: "other" } }), true);
 
 const token = createOpaqueToken();
 assert.match(token, /^[A-Za-z0-9_-]{43}$/);

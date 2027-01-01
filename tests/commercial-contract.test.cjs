@@ -172,3 +172,27 @@ test("conditional clauses validate placeholders even when not selected",()=>{
   bad.sections[0].clauses.at(-1).text="{{invalid-name}}";
   assert.throws(()=>commercial.renderTemplate(bad,capture(),{id:"client",name:"Ana"},{netCents:12000}),error("unknown_template_variable"));
 });
+
+test("persisted contract documents must be structurally valid even with a matching digest", async () => {
+  const { digestJson } = require("../app/tools/v5-publication-preflight.js");
+  const issued = issue();
+  for (const mutate of [
+    document => { document.sections = null; },
+    document => { document.sections[0].clauses = null; },
+    document => { document.sections[0].clauses.push({ ...document.sections[0].clauses[0] }); },
+    document => { document.sections[0].title = ""; },
+    document => { document.revision = 0; }
+  ]) {
+    const broken = structuredClone(issued), contract = broken.contracts[0];
+    mutate(contract.document);
+    delete contract.digest;
+    contract.digest = digestJson(contract);
+    assert.equal(commercial.verifyDigest(contract), true);
+    assert.throws(() => commercial.validateNegotiation(broken), error("invalid_contract_snapshot"));
+    assert.throws(() => commercial.confirmSale(broken, { expectedRevision: 2, actorId: "seller", at,
+      contractId: "contract", saleId: "sale", idempotencyKey: "request" }), error("invalid_contract_snapshot"));
+    const store = { async getWithMetadata() { return { data: JSON.stringify(broken), etag: "etag" }; } };
+    assert.equal((await storeApi.readNegotiation(store, "neg")).kind, "invalid");
+  }
+  assert.equal(commercial.validateNegotiation(issued), true);
+});

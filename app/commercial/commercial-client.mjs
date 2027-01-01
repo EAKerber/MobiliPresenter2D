@@ -112,5 +112,33 @@ export function compareContractSnapshots(previous,current){
     const from=before.get(key)??null,to=after.get(key)??null;
     if(from!==to)changes.push({key,from,to});
   }
-  return {changes,netDifference:current.financial.netCents-previous.financial.netCents};
+  return {changes,documentChanges:compareDocumentSections(previous.document,current.document),
+    netDifference:current.financial.netCents-previous.financial.netCents};
+}
+
+/** Compare the actual rendered text stored in each immutable contract. */
+export function compareDocumentSections(previous,current){
+  function entries(document){
+    if(!Array.isArray(document?.sections)) return null;
+    const result=new Map(), sectionIds=new Set(), clauseIds=new Set();
+    for(const [index,section] of document.sections.entries()){
+      if(typeof section?.id!=="string"||typeof section.title!=="string"||!Array.isArray(section.clauses)||sectionIds.has(section.id))return null;
+      sectionIds.add(section.id);
+      result.set("section:"+section.id, "Seção "+(index+1)+" · "+section.title);
+      for(const [position,clause] of section.clauses.entries()){
+        if(typeof clause?.id!=="string"||typeof clause.text!=="string"||clauseIds.has(clause.id))return null;
+        clauseIds.add(clause.id);
+        result.set("clause:"+clause.id,"Seção "+section.id+" · posição "+(position+1)+" · "+clause.text);
+      }
+    }
+    return result;
+  }
+  const before=entries(previous),after=entries(current);
+  if(!before||!after)return [];
+  const changes=[];
+  for(const key of new Set([...before.keys(),...after.keys()])){
+    const from=before.get(key)??null,to=after.get(key)??null;
+    if(from!==to)changes.push({key,from,to});
+  }
+  return changes;
 }

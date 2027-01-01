@@ -45,6 +45,15 @@
         typeof scene.baseAsset !== "string" || !scene.baseAsset) throw new TypeError("Invalid scene canvas or base");
     const assetPath = path => typeof path === "string" && /^assets[/][A-Za-z0-9_./-]+[.](png|webp|jpe?g|svg)$/i.test(path)
       && !path.includes("..") && !path.includes("//");
+    // The renderer embeds these values in CSS url() declarations. A truthy
+    // object, broken data URL or unsafe path must never pass context validation.
+    const validMaskData = value => {
+      if (typeof value !== "string") return false;
+      const match = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(value);
+      if (!match || match[2].length % 4 !== 0) return false;
+      const signatures = { png: "iVBORw0KGgo", jpeg: "/9j/", webp: "UklGR" };
+      return match[2].startsWith(signatures[match[1]]);
+    };
     if (!assetPath(scene.baseAsset)) throw new TypeError("Invalid scene base asset");
     const entities = new Map(scene.entities.map(entity => [entity.id, entity]));
     for (const entity of scene.entities) {
@@ -54,7 +63,9 @@
           b.x < 0 || b.y < 0 || b.width <= 0 || b.height <= 0 ||
           b.x + b.width > width || b.y + b.height > height)) throw new TypeError("Invalid bounds: " + entity.id);
       for (const path of [entity.maskAsset, ...(entity.finishMaskVariants || []).map(v => v.maskAsset), ...Object.values(entity.structureMasks || {})].filter(Boolean)) {
-        if (!masks[path]) throw new TypeError("Missing scene mask: " + path);
+        if (!assetPath(path)) throw new TypeError("Invalid scene mask path: " + path);
+        if (!Object.hasOwn(masks, path)) throw new TypeError("Missing scene mask: " + path);
+        if (!validMaskData(masks[path])) throw new TypeError("Invalid scene mask data: " + path);
       }
     }
     const ids = new Set();
