@@ -70,7 +70,7 @@
     },
     "workflow": {
       "path": ".github/workflows/development-test-impact-plan.yml",
-      "blobSha": "217da16aa95c5487e6da14dd0ac55122ca3e98c0",
+      "blobSha": "900a7c4dd2b707f74cbc75082c888ca435fe83ab",
       "triggers": [
         "pull_request",
         "push"
@@ -1624,7 +1624,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
+          "blobSha": "182eaf0cb3bf14de204bfe4ea9dc9acc329aaf0e"
         }
       ],
       "tests": [
@@ -1749,7 +1749,7 @@
           "owner": "Private header owns auth revision and page epoch; a suspended document clears private data and rechecks on restore.",
           "consumer": {
             "path": "app/admin.html",
-            "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
+            "blobSha": "182eaf0cb3bf14de204bfe4ea9dc9acc329aaf0e"
           },
           "source": {
             "path": "app/core/private-navigation.js",
@@ -1924,7 +1924,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
+          "blobSha": "182eaf0cb3bf14de204bfe4ea9dc9acc329aaf0e"
         }
       ],
       "tests": [
@@ -2262,7 +2262,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
+          "blobSha": "182eaf0cb3bf14de204bfe4ea9dc9acc329aaf0e"
         }
       ],
       "tests": [
@@ -2421,7 +2421,7 @@
       "consumers": [
         {
           "path": "app/admin.html",
-          "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
+          "blobSha": "182eaf0cb3bf14de204bfe4ea9dc9acc329aaf0e"
         },
         {
           "path": "app/admin/admin.js",
@@ -2609,7 +2609,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
+          "blobSha": "182eaf0cb3bf14de204bfe4ea9dc9acc329aaf0e"
         },
         {
           "path": "app/admin/admin.js",
@@ -2750,7 +2750,7 @@
           "route": "/admin",
           "consumer": {
             "path": "app/admin.html",
-            "blobSha": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
+            "blobSha": "182eaf0cb3bf14de204bfe4ea9dc9acc329aaf0e"
           },
           "criterion": "Static bindings resolve through Admin catalog handlers",
           "assertions": [
@@ -3037,7 +3037,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-test-impact-plan.yml",
-          "blobSha": "217da16aa95c5487e6da14dd0ac55122ca3e98c0"
+          "blobSha": "900a7c4dd2b707f74cbc75082c888ca435fe83ab"
         }
       ],
       "state": "partial",
@@ -5934,7 +5934,7 @@
         "app/admin.html": "a98b5c35a1717722faeee50a47538d014cde993d"
       },
       "currentPins": {
-        "app/admin.html": "704d3cb11e9228eaac6aac3b96ff1a07d2fe328c"
+        "app/admin.html": "182eaf0cb3bf14de204bfe4ea9dc9acc329aaf0e"
       },
       "validation": "Exact index blob, static copy and core cache assertions."
     },
@@ -5997,7 +5997,7 @@
     "changes": {
       ".github/workflows/development-test-impact-plan.yml": {
         "previous": "e6e54cf88cf41b2311bafeffcbc9def89a0a469a",
-        "current": "217da16aa95c5487e6da14dd0ac55122ca3e98c0",
+        "current": "900a7c4dd2b707f74cbc75082c888ca435fe83ab",
         "baseline": "e6e54cf88cf41b2311bafeffcbc9def89a0a469a"
       },
       ".github/workflows/development-access-dto-boundary.yml": {

@@ -21,4 +21,17 @@ assert.equal(list({user:admin,query:"BRUNO"}).data.clients[0].id,"client-2");
 assert.equal(list({campaignId:"../bad"}).status,400);
 assert.equal(JSON.stringify(list().data).includes("cost"),false);
 assert.equal(list({grants:[{...grants[0],capabilities:["commercial.negotiation.write"]}]}).data.clients.length,0);
+const many={clients:Array.from({length:215},(_,i)=>({id:"client-"+String(i).padStart(3,"0"),
+  revision:1,name:"Mesmo nome",active:true,campaignIds:[i%2?"camp-3":"camp-1"]}))};
+const first=list({resources:many}).data;
+assert.equal(first.clients.length,100);
+assert.ok(first.clients.every(c=>c.campaignIds.join()==="camp-1"));
+const second=list({resources:many,after:first.nextAfter}).data;
+assert.equal(second.clients.length,8);
+assert.equal(second.nextAfter,null);
+assert.equal(new Set([...first.clients,...second.clients].map(c=>c.id)).size,108);
+assert.equal(list({resources:many,after:"client-001"}).status,409);
+assert.equal(list({resources:many,after:"../bad"}).status,400);
+assert.equal(list({resources:many,after:first.nextAfter,grants:[]}).status,409);
+assert.equal(list({resources:many,after:first.nextAfter,query:"outro"}).status,409);
 console.log("Commercial client directory scope PASS");

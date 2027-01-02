@@ -206,19 +206,22 @@ async function run(action, input, { refresh = false, contractId = null, sale = f
 $("openForm").addEventListener("submit", event => {
   event.preventDefault(); run("read", { negotiationId: field("openId") });
 });
-$("listForm").addEventListener("submit", async event => {
-  event.preventDefault();
+let listingParams = null, nextAfter = null;
+async function loadNegotiations(params, append = false) {
   if (!signedIn || busy) return;
-  const params = new URLSearchParams();
-  for (const [key, element] of [["campaignId", "filterCampaign"], ["clientId", "filterClient"], ["state", "filterState"], ["contractId", "filterContract"], ["saleId", "filterSale"]]) {
-    if (field(element)) params.set(key, field(element));
-  }
+  $("nextNegotiations").hidden = true;
   busy = true; render(); message("Buscando negociações…");
-  const list = $("negotiationList"); list.replaceChildren();
+  const list = $("negotiationList"); if (!append) list.replaceChildren();
   try {
     const response = await fetch("/api/commercial-negotiations?" + params, { credentials: "same-origin", cache: "no-store" });
+    if (response.status === 401 || response.status === 403) {
+      list.replaceChildren(); nextAfter = null;
+      throw new Error("authorization_lost");
+    }
     const data = await response.json();
     if (!response.ok || !Array.isArray(data.negotiations)) throw new Error();
+    nextAfter = typeof data.nextAfter === "string" ? data.nextAfter : null;
+    $("nextNegotiations").hidden = !nextAfter;
     for (const row of data.negotiations) {
       const item = node("li"), button = node("button", row.id + " · " + row.client.name + " · " + row.state);
       button.type = "button"; button.addEventListener("click", () => run("read", { negotiationId: row.id }));
@@ -238,8 +241,23 @@ $("listForm").addEventListener("submit", async event => {
       list.append(item);
     }
     message(data.negotiations.length ? "Negociações carregadas." : "Nenhuma negociação encontrada.");
-  } catch { message("Não foi possível listar as negociações autorizadas."); }
+  } catch { $("nextNegotiations").hidden = !nextAfter; message("Não foi possível listar as negociações autorizadas."); }
   finally { busy = false; render(); }
+}
+$("listForm").addEventListener("submit", event => {
+  event.preventDefault();
+  if (!signedIn || busy) return;
+  const params = new URLSearchParams();
+  for (const [key, element] of [["campaignId", "filterCampaign"], ["clientId", "filterClient"], ["state", "filterState"], ["contractId", "filterContract"], ["saleId", "filterSale"]]) {
+    if (field(element)) params.set(key, field(element));
+  }
+  listingParams = params.toString(); nextAfter = null;
+  loadNegotiations(params);
+});
+$("nextNegotiations").addEventListener("click", () => {
+  if (!nextAfter || listingParams === null || busy) return;
+  const params = new URLSearchParams(listingParams); params.set("after", nextAfter);
+  loadNegotiations(params, true);
 });
 $("retryCreate").addEventListener("click", () => {
   if (pendingCreate && !busy) run("create", structuredClone(pendingCreate));

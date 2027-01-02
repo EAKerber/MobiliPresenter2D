@@ -298,3 +298,32 @@ test("event actors are available to admins but never seller projections",async()
   assert.equal(adminView.data.events[0].revision,1);
   assert.equal(adminView.data.events[0].type,"created");
 });
+
+test("authorized pages remain available beyond 500 global negotiations", async () => {
+  const f = fixture(); await f.setup();
+  const created = await f.create();
+  const raw = await f.negotiationStore.getWithMetadata("negotiations/" + created.data.id);
+  const base = JSON.parse(raw.data);
+  for (let i = 0; i < 510; i++) {
+    const id = "a-" + String(i).padStart(3, "0");
+    await f.negotiationStore.setJSON("negotiations/" + id, { ...base, id, ownerSellerId: "seller-2" }, { onlyIfNew: true });
+  }
+  for (let i = 0; i < 54; i++) {
+    const id = "z-" + String(i).padStart(3, "0");
+    await f.negotiationStore.setJSON("negotiations/" + id, { ...base, id }, { onlyIfNew: true });
+  }
+  const first = await f.execute("list", seller, { campaignId: "campaign" });
+  assert.equal(first.status, 200);
+  assert.equal(first.data.negotiations.length, 50);
+  assert.equal(first.data.nextAfter, first.data.negotiations.at(-1).id);
+  const second = await f.execute("list", seller, { campaignId: "campaign", after: first.data.nextAfter });
+  assert.equal(second.data.negotiations.length, 5);
+  assert.equal(second.data.nextAfter, null);
+  const ids = [...first.data.negotiations, ...second.data.negotiations].map(row => row.id);
+  assert.equal(new Set(ids).size, 55);
+  assert.ok(ids.every(id => !id.startsWith("a-")));
+  assert.equal((await f.execute("list", seller, { after: "../invalid" })).status, 422);
+  assert.equal((await f.execute("list", { id: "unknown", roles: ["staff"] }, { after: "z-001" })).status, 403);
+  const filtered = await f.execute("list", seller, { campaignId: "other", after: first.data.nextAfter });
+  assert.deepEqual(filtered.data, { nextAfter: null, negotiations: [] });
+});

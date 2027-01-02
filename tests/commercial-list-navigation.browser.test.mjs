@@ -29,9 +29,17 @@ test("authorized list opens the requested historical contract and the sale contr
     const doc=id=>({id,issuedAt:"2027-01-01T12:00:00Z",client:{name:"Cliente"},
       document:{id:"terms",revision:1,sections:[{title:"Escopo",clauses:[{text:"Texto " + id}]}]},
       financial:{grossCents:300,discountCents:50,netCents:250}});
+    let denyNext = false;
     await page.route("**/api/commercial-negotiations*",async route=>{
       const url=new URL(route.request().url());
-      if(!url.searchParams.has("id"))return route.fulfill({json:{negotiations:[{
+      if(url.searchParams.has("after")) {
+        assert.equal(url.searchParams.get("after"),"neg-1");
+        if(denyNext) return route.fulfill({status:403,contentType:"text/plain",body:"Forbidden"});
+        return route.fulfill({json:{nextAfter:null,negotiations:[{
+          id:"neg-2",campaignId:"alpha",client:{id:"client",name:"Cliente 2"},state:"draft",contracts:[],saleId:null
+        }]}});
+      }
+      if(!url.searchParams.has("id"))return route.fulfill({json:{nextAfter:"neg-1",negotiations:[{
         id:"neg-1",campaignId:"alpha",client:{id:"client",name:"Cliente"},state:"sold",saleId:"sale-1",
         contracts:[{id:"old",issuedAt:"2027-01-01T12:00:00Z"},{id:"new",issuedAt:"2027-01-01T12:00:00Z"}]}]}});
       assert.equal(url.searchParams.get("id"),"neg-1");
@@ -43,11 +51,38 @@ test("authorized list opens the requested historical contract and the sale contr
     await page.getByText("Sess\u00e3o autenticada.").waitFor();
     await page.getByRole("button",{name:"Listar negocia\u00e7\u00f5es autorizadas"}).click();
     await page.getByText("Campanha alpha").waitFor();
+    await page.locator("#nextNegotiations").click({timeout:5000});
+    await page.getByRole("button",{name:/neg-2/}).waitFor();
+    assert.equal(await page.getByRole("button",{name:/neg-1/}).count(),1);
+    assert.equal(await page.locator("#nextNegotiations").isHidden(),true);
     await page.getByRole("button",{name:/Contrato old/}).click();
     await page.locator("#documentPreview").getByText("Texto old").waitFor();
     assert.equal(await page.locator("#contractSelect").inputValue(),"old");
     await page.getByRole("button",{name:"Venda sale-1",exact:true}).click();
     await page.locator("#documentPreview").getByText("Texto new").waitFor();
     assert.equal(await page.locator("#contractSelect").inputValue(),"new");
+    denyNext = true;
+    await page.getByRole("button",{name:"Listar negociações autorizadas"}).click();
+    await page.getByRole("button",{name:/neg-1/}).waitFor();
+    await page.locator("#nextNegotiations").click();
+    await page.getByText("Não foi possível listar as negociações autorizadas.").waitFor();
+    assert.equal(await page.getByRole("button",{name:/neg-1/}).count(),0);
+    assert.equal(await page.locator("#nextNegotiations").isHidden(),true);
+    await page.route("**/api/commercial-clients*",async route=>{
+      const url=new URL(route.request().url());
+      if(url.searchParams.has("after")){
+        assert.equal(url.searchParams.get("after"),"client-1");
+        return route.fulfill({json:{clients:[{id:"client-2",name:"Bia"}],nextAfter:null}});
+      }
+      return route.fulfill({json:{clients:[{id:"client-1",name:"Ana"}],nextAfter:"client-1"}});
+    });
+    const directory=page.locator(".client-directory").first();
+    await directory.getByRole("button",{name:"Buscar clientes"}).click();
+    await directory.getByRole("button",{name:/Ana · client-1/}).waitFor();
+    await directory.getByRole("button",{name:"Carregar mais clientes"}).click();
+    const secondClient=directory.getByRole("button",{name:/Bia · client-2/});
+    await secondClient.waitFor();
+    assert.equal(await secondClient.evaluate(el=>el===document.activeElement),true);
+    assert.equal(await directory.getByRole("button",{name:"Carregar mais clientes"}).isHidden(),true);
   }finally{await browser?.close();await new Promise(r=>server.close(r));}
 });

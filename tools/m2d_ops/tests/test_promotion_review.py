@@ -19,6 +19,9 @@ class PromotionReviewTest(unittest.TestCase):
             "evidence": [{"sha": self.candidate, "reference": "local test report"}],
             "effects": {name: "reviewed; no additional effect" for name in EFFECTS},
             "decision": {"state": "approved", "base": self.base, "candidate": self.candidate, "reviewer": "reviewer"},
+            "buildObservation": {"scope": "team", "source": "synthetic team panel",
+                                 "observedAt": "2027-01-01T12:00:00Z",
+                                 "complete": True, "maxConcurrentBuilds": 1, "active": []},
             "budget": {"cycleStart": "2027-01-01T00:00:00Z", "cycleEnd": "2027-02-01T00:00:00Z",
                        "observedAt": "2027-01-01T12:00:00Z", "usedMinutes": 100,
                        "unaccountedTeamMinutes": 0, "inFlightSeconds": [], "plannedSeconds": [30]}
@@ -75,6 +78,19 @@ class PromotionReviewTest(unittest.TestCase):
         self.assertIn("budget_unverifiable", review(self.record, self.now)["reasons"])
         self.record["budget"]["inFlightSeconds"] = []
         self.assertIn("budget_requires_review", review(self.record, "2027-01-01T13:00:01Z")["reasons"])
+
+    def test_team_capacity_must_be_complete_and_match_budget(self):
+        snapshot = self.record.pop("buildObservation")
+        self.assertIn("team_capacity_unverified", review(self.record, self.now)["reasons"])
+        self.record["buildObservation"] = {**snapshot, "complete": False}
+        self.assertIn("team_capacity_unverified", review(self.record, self.now)["reasons"])
+        self.record["buildObservation"] = {**snapshot, "scope": "project"}
+        self.assertIn("team_capacity_unverifiable", review(self.record, self.now)["reasons"])
+        self.record["buildObservation"] = {**snapshot, "active": [{
+            "id": "c" * 24, "startedAt": "2027-01-01T11:59:00Z", "estimatedRemainingSeconds": 20}]}
+        self.assertIn("team_capacity_unverifiable", review(self.record, self.now)["reasons"])
+        self.record["budget"]["inFlightSeconds"] = [20]
+        self.assertIn("team_capacity_unverified", review(self.record, self.now)["reasons"])
 
 
 if __name__ == "__main__":

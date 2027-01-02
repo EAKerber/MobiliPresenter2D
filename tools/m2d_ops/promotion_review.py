@@ -1,7 +1,8 @@
 """Offline promotion review of supplied observations. Never authorizes or executes a merge."""
 import re
 
-from build_budget import project
+import build_budget
+from ops_batch_budget_audit import audit_concurrency
 
 SHA = re.compile(r"[0-9a-f]{40}")
 EFFECTS = ("pushWorkflows", "closeWorkflows", "cleanup", "deploy", "rollback")
@@ -38,12 +39,22 @@ def review(record, now):
             and isinstance(decision.get("reviewer"), str) and bool(decision["reviewer"].strip()),
             "scoped_agreement_missing")
     try:
-        budget = project(record.get("budget"), now)
+        budget = build_budget.project(record.get("budget"), now)
         require(budget["recommendation"] == "within_budget", "budget_requires_review")
     except (ValueError, TypeError):
         budget = None
         reasons.append("budget_unverifiable")
+    concurrency = None
+    if budget is not None:
+        try:
+            concurrency = audit_concurrency(
+                {"buildObservation": record.get("buildObservation")},
+                record["budget"], budget["checkedAt"], build_budget)
+            require(concurrency["status"] == "available", "team_capacity_unverified")
+        except (ValueError, TypeError, KeyError):
+            reasons.append("team_capacity_unverifiable")
     return {"status": "review" if reasons else "record_consistent", "reasons": reasons,
+            "concurrency": concurrency,
             "budget": budget, "authority": "supplied observations only; verify live refs, gates, permission and deploy before promotion"}
 
 def check_agreement(protection, runs, ref, base, candidate):
