@@ -661,9 +661,11 @@
         "tests/commercial-service.test.mjs",
         "netlify/access/campaign-workspace-context.mjs",
         "tests/campaign-workspace-context.test.mjs",
-        "tests/campaign-configurator-policy.test.mjs"
+        "tests/campaign-configurator-policy.test.mjs",
+        "app/commercial/workspace-directory.mjs",
+        "tests/campaign-workspace-directory.test.mjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir. Authorized private campaign workspace now uses one server-resolved context without financial fields. Private discovery and hosted acceptance remain separate."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir. Authorized private campaign workspace now uses one server-resolved context without financial fields. Private discovery and hosted acceptance remain separate. Authorized workspace directory supports scoped discovery and pagination; hosted acceptance remains separate."
     },
     {
       "id": "ACE-04",
@@ -790,9 +792,11 @@
         "netlify/functions/campaign-configurator.mjs",
         "tests/campaign-configurator-policy.test.mjs",
         "netlify/access/campaign-workspace-context.mjs",
-        "tests/campaign-workspace-context.test.mjs"
+        "tests/campaign-workspace-context.test.mjs",
+        "app/commercial/workspace-directory.mjs",
+        "tests/campaign-workspace-directory.test.mjs"
       ],
-      "limitations": "Chromium local verificou seletor e aviso de saída. A prévia #1722 atestou a API sintética de duas campanhas; interação hospedada do configurador e promoção permanecem distintas. Workspace 1.1 binds the private response to the exact public campaign and scene revision. Local synthetic browser proof covers a concurrent change; hosted validation remains separate. Authorized private campaign workspace now uses one server-resolved context without financial fields. Private discovery and hosted acceptance remain separate."
+      "limitations": "Chromium local verificou seletor e aviso de saída. A prévia #1722 atestou a API sintética de duas campanhas; interação hospedada do configurador e promoção permanecem distintas. Workspace 1.1 binds the private response to the exact public campaign and scene revision. Local synthetic browser proof covers a concurrent change; hosted validation remains separate. Authorized private campaign workspace now uses one server-resolved context without financial fields. Private discovery and hosted acceptance remain separate. Authorized workspace directory supports scoped discovery and pagination; hosted acceptance remains separate."
     },
     {
       "id": "PUB-06",
@@ -826,9 +830,11 @@
         "tests/commercial-contract.test.cjs",
         "netlify/access/campaign-workspace-context.mjs",
         "tests/campaign-workspace-context.test.mjs",
-        "tests/campaign-configurator-policy.test.mjs"
+        "tests/campaign-configurator-policy.test.mjs",
+        "app/commercial/workspace-directory.mjs",
+        "tests/campaign-workspace-directory.test.mjs"
       ],
-      "limitations": "Recorte local exige uma linha de preço no escopo correto por serviço selecionado e bloqueia nova emissão incompleta. Contratos históricos permanecem legíveis. Homologação autenticada hospedada e demais condições do ID seguem pendentes. Authorized private campaign workspace now uses one server-resolved context without financial fields. Private discovery and hosted acceptance remain separate."
+      "limitations": "Recorte local exige uma linha de preço no escopo correto por serviço selecionado e bloqueia nova emissão incompleta. Contratos históricos permanecem legíveis. Homologação autenticada hospedada e demais condições do ID seguem pendentes. Authorized private campaign workspace now uses one server-resolved context without financial fields. Private discovery and hosted acceptance remain separate. Authorized workspace directory supports scoped discovery and pagination; hosted acceptance remains separate."
     },
     {
       "id": "COM-02",
@@ -850,9 +856,11 @@
         "tests/commercial-create-recovery.browser.test.mjs",
         "netlify/access/campaign-workspace-context.mjs",
         "tests/campaign-workspace-context.test.mjs",
-        "tests/campaign-configurator-policy.test.mjs"
+        "tests/campaign-configurator-policy.test.mjs",
+        "app/commercial/workspace-directory.mjs",
+        "tests/campaign-workspace-directory.test.mjs"
       ],
-      "limitations": "Recuperacao explicita da edicao do cliente verificada localmente quando a base permanece igual. Outros conflitos exigem revisao. Prova hospedada permanece pendente. Abertura de outro registro não apaga criação incerta; retry conserva a chave original, com abandono explícito. Authorized private campaign workspace now uses one server-resolved context without financial fields. Private discovery and hosted acceptance remain separate."
+      "limitations": "Recuperacao explicita da edicao do cliente verificada localmente quando a base permanece igual. Outros conflitos exigem revisao. Prova hospedada permanece pendente. Abertura de outro registro não apaga criação incerta; retry conserva a chave original, com abandono explícito. Authorized private campaign workspace now uses one server-resolved context without financial fields. Private discovery and hosted acceptance remain separate. Authorized workspace directory supports scoped discovery and pagination; hosted acceptance remains separate."
     },
     {
       "id": "COM-03",
@@ -1633,6 +1641,14 @@
       "tree": "93fdc79a33aa93e34b9576cc6d252bd3349d9768",
       "workflowsPassed": 7,
       "hosted": "16 PR workflows passed, 1 skipped. Workspace 1.1 pins the private response to the published scene and revision. No deploy requested."
+    },
+    {
+      "pr": 1745,
+      "source": "9c6f91c935a95f5c7b657f3c4b548a6c779bdf0b",
+      "development": "4d6bd1c9536916a92750f6aaff15c2f5b382f3a2",
+      "tree": "f1e918e8bce1b909ad5d1e6fb4761326fa472085",
+      "workflowsPassed": 9,
+      "hosted": "17 PR workflows passed, 1 skipped. Private workspace uses a single authorized server snapshot; no hosted acceptance or deploy requested."
     }
   ],
   "progress": {

@@ -58,6 +58,13 @@ async function verifyExplicitCampaignSelection(browser) {
     const page = await browser.newPage({ locale: "pt-BR" });
     await page.route("**/*", async route => {
       const url = new URL(route.request().url());
+      if (url.pathname === "/api/campaign-configurator") {
+        const offset = Number(url.searchParams.get("offset"));
+        return route.fulfill({ json: { ok: true, nextOffset: offset ? null : 1, workspaces: [{
+          campaignId: "private-" + offset, campaignName: "Campanha privada " + offset,
+          roomId: "room-1", unitId: null, collectionId: "kitchen", collectionRevision: 1
+        }] } });
+      }
       if (url.origin !== origin) return route.abort();
       if (url.pathname === "/api/commercial-clients") {
         assert.equal(url.searchParams.get("q"), "Cliente");
@@ -98,7 +105,7 @@ async function verifyExplicitCampaignSelection(browser) {
           .replace("</head>", '<script type="module" src="/commercial/commercial.mjs"></script></head>');
         return route.fulfill({ contentType: "text/html", body: html });
       }
-      if (/^\/commercial\/(commercial|commercial-client|selection-handoff|client-directory)\.mjs$/.test(url.pathname)) {
+      if (/^\/commercial\/(commercial|commercial-client|selection-handoff|client-directory|workspace-directory)\.mjs$/.test(url.pathname)) {
         let source = fs.readFileSync(path.join(root, "app", url.pathname), "utf8");
         if (url.pathname.endsWith("/commercial.mjs")) {
           source = source.replace('import { getUser } from "@netlify/identity";', 'const getUser = async () => ({ id: "test-user" });');
@@ -108,6 +115,12 @@ async function verifyExplicitCampaignSelection(browser) {
       return route.fulfill({ status: 200, contentType: "text/plain", body: "" });
     });
     await page.goto(origin + "/commercial/");
+    await page.getByRole("button", { name: "Listar configurações disponíveis" }).click();
+    const workspaceLink = page.getByRole("link", { name: /Campanha privada 0/ });
+    await workspaceLink.waitFor();
+    assert.match(await workspaceLink.getAttribute("href"), /campaignId=private-0.*collectionRevision=1/);
+    await page.getByRole("button", { name: "Carregar mais configurações" }).click();
+    await page.getByRole("link", { name: /Campanha privada 1/ }).waitFor();
     const directories=page.locator(".client-directory");
     assert.equal(await directories.count(),2);
     await page.locator("#editForm .client-directory").getByRole("searchbox", { name: "Buscar cliente por nome ou ID" }).fill("Cliente");
