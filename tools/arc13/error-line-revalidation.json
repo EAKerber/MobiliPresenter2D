@@ -6,7 +6,7 @@
     "app/viewer/scene-adapters.js": "3153f94a7e55016766b86bb6298a7cb2201c590ab8cde655f8312d684f7e175b",
     "app/core/published-buyer-projection.js": "d296b397e5b940132621083c631ff5f8ed754000fe20c9d2b3d425212a745497",
     "app/core/private-navigation.js": "4ea1abcc778140c7852214a0d2d50f40757d0fcfa8f873b48d736ade485c55dd",
-    "app/access/manage.js": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
+    "app/access/manage.js": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30"
   },
   "lines": {
     "app/app.js": {
@@ -152,19 +152,19 @@
       }
     },
     "app/access/manage.js": {
-      "74": {
+      "75": {
         "baselineLine": 71,
-        "text": "  if (!response.ok) throw new Error(result?.error || \"request_failed\");"
+        "text": "    const error = new Error(result?.error || \"request_failed\");"
       },
-      "79": {
+      "83": {
         "baselineLine": 76,
         "text": "    throw new Error(\"response_unconfirmed\");"
       },
-      "101": {
+      "119": {
         "baselineLine": 101,
         "text": "    if (page.nextCursor != null && (!validCursor(page.nextCursor) || page.nextCursor === cursor)) throw new Error(\"invalid_cursor\");"
       },
-      "103": {
+      "121": {
         "baselineLine": 103,
         "text": "    if (!validGrantList(grants)) throw new Error(\"duplicate_grants\");"
       }

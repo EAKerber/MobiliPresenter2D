@@ -313,9 +313,14 @@ $("confirmForm").addEventListener("submit", event => {
     contractId: current.currentContractId, idempotencyKey: key });
 });
 $("contractSelect").addEventListener("change", render);
+function preparePrintDocument() {
+  fillDocument($("printDocument"), signedIn ? selected() : null);
+}
+window.addEventListener("beforeprint", preparePrintDocument);
+window.addEventListener("afterprint", () => $("printDocument").replaceChildren());
 $("print").addEventListener("click", () => {
-  if (!selected()) return;
-  fillDocument($("printDocument"), selected());
+  if (!signedIn || !selected()) return;
+  preparePrintDocument();
   window.print();
 });
 $("clearSelection").addEventListener("click", () => { clearCommercialSelection(); staged = null; render(); });

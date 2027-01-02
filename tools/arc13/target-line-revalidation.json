@@ -6,7 +6,7 @@
     "app/core/private-navigation.js": "4ea1abcc778140c7852214a0d2d50f40757d0fcfa8f873b48d736ade485c55dd",
     "app/viewer/viewer.js": "0ec17aa861cbd4fbf611c7cfba99f7523d19c9980e24968befaff9635485344e",
     "app/index.html": "7f518177debc1a38208f6822a23adebf87ef1ca5a6811db088573ee793224642",
-    "app/access/manage.js": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
+    "app/access/manage.js": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30"
   },
   "moves": [
     [
@@ -652,21 +652,42 @@
       153,
       "property:textContent",
       "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
-      165
+      183
     ],
     [
       "app/access/manage.js",
       172,
       "property:textContent",
       "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
-      188
+      206
     ],
     [
       "app/access/manage.js",
       223,
       "property:textContent",
       "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
-      240
+      258
+    ],
+    [
+      "app/access/manage.js",
+      165,
+      "property:textContent",
+      "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
+      183
+    ],
+    [
+      "app/access/manage.js",
+      188,
+      "property:textContent",
+      "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
+      206
+    ],
+    [
+      "app/access/manage.js",
+      240,
+      "property:textContent",
+      "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
+      258
     ]
   ]
 }

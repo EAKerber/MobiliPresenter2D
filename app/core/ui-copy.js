@@ -53,6 +53,8 @@
       loading: "Carregando acessos…",
       refreshFailed: "Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.",
       signingIn: "Entrando…",
+      permissionLost: "Sem permissão para gerenciar acessos.",
+      sessionExpired: "Sessão expirada. Entre novamente.",
       loginFailed: "Não foi possível entrar. Confira seus dados e tente novamente.",
       sending: "Enviando…",
       sent: "Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.",
