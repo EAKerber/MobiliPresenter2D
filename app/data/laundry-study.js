@@ -10,10 +10,10 @@
       globalSelections: { finishId: "base-light", handleId: "none", stonePackageId: "none", serviceIds: [] } },
     entities: [
       { id: "laundry-upper", alias: "01", label: "Aéreo", kind: "module", zIndex: 1,
-        asset: "assets/laundry-study/upper.svg", maskAsset: null, alphaBounds: { x: 240, y: 75, width: 320, height: 150 },
+        asset: "assets/laundry-study/upper.svg", maskAsset: null, alphaBounds: { x: 238, y: 73, width: 324, height: 154 },
         defaultVisible: true, controllable: true, finishGroups: [] },
       { id: "laundry-base", alias: "02", label: "Bancada", kind: "module", zIndex: 2,
-        asset: "assets/laundry-study/base.svg", maskAsset: null, alphaBounds: { x: 175, y: 320, width: 450, height: 230 },
+        asset: "assets/laundry-study/base.svg", maskAsset: null, alphaBounds: { x: 173, y: 318, width: 454, height: 234 },
         defaultVisible: true, controllable: true, finishGroups: [] }
     ],
     finishGroups: [], substitutionGroups: []

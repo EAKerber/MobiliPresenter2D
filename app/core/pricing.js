@@ -102,21 +102,23 @@
     });
   }
 
-  function globalAdjustments(state, pricingRules, lightingEnabled) {
+  function globalAdjustments(state, pricingRules, visibleLightingIds = []) {
     const selected = state.globalSelections || {};
     const items = [];
-    const stoneId = selected.stonePackageId || "stone-existing";
-    items.push({ id: stoneId, scope: "stone", cents: amountCents(pricingRules, "globalAdjustment", stoneId) });
+    const stoneId = selected.stonePackageId;
+    if (typeof stoneId === "string" && stoneId.length) {
+      items.push({ id: stoneId, scope: "stone", cents: amountCents(pricingRules, "globalAdjustment", stoneId) });
+    }
     (selected.serviceIds || []).forEach((id) => items.push({
       id,
       scope: id === "stone-skirting" ? "stone" : "service",
       cents: amountCents(pricingRules, "globalAdjustment", id)
     }));
-    if (lightingEnabled) {
+    for (const id of visibleLightingIds) {
       items.push({
-        id: "lighting-08",
+        id,
         scope: "service",
-        cents: amountCents(pricingRules, "itemBase", "lighting-08")
+        cents: amountCents(pricingRules, "itemBase", id)
       });
     }
     return Object.freeze({ items: Object.freeze(items), totalCents: items.reduce((total, item) => total + item.cents, 0) });
@@ -155,9 +157,15 @@
     const requireAmount = (role, id) => {
       if (!amountRule(pricingRules, role, id)) missingPriceIds.push(role + ":" + id);
     };
-    requireAmount("globalAdjustment", selected.stonePackageId || "stone-existing");
+    if (Object.hasOwn(selected, "stonePackageId")) {
+      if (typeof selected.stonePackageId !== "string" || !selected.stonePackageId.length) {
+        missingPriceIds.push("globalAdjustment:stone-selection");
+      } else requireAmount("globalAdjustment", selected.stonePackageId);
+    }
     (selected.serviceIds || []).forEach(id => requireAmount("globalAdjustment", id));
-    if (resolvedVisibility?.["lighting-08"]?.visible) requireAmount("itemBase", "lighting-08");
+    const visibleLightingIds = scene.entities.filter(entity => entity.kind === "lighting" && visibleIds.has(entity.id))
+      .map(entity => entity.id);
+    visibleLightingIds.forEach(id => requireAmount("itemBase", id));
     if (moduleEntries.some(({ item }) => item.commercial?.handleEligible && item.commercial?.handleFrontCount > 0)) {
       requireAmount("handleChoiceTotal", globalHandleId(state));
     }
@@ -177,7 +185,7 @@
     const global = globalAdjustments(
       state,
       pricingRules,
-      Boolean(resolvedVisibility?.["lighting-08"]?.visible)
+      visibleLightingIds
     );
     const handlesByItem = handleAllocations(catalog, state, pricingRules);
     const moduleEstimates = moduleEntries.map(({ item, estimate }) => {

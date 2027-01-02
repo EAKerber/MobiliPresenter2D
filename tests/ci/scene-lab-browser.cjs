@@ -75,6 +75,38 @@ async function scenario(browser, url, viewport) {
     assert.equal(await page.locator(".finish-layer").count(), 0, "no kitchen masks leak into laundry");
     assert.equal(await page.locator(".layer-group").count(), 2);
     assert.equal(await page.locator("#controls input:checked").count(), 2);
+    // Compare study hit areas with the painted SVG pixels, including stroke edges.
+    const paintedBounds = await page.evaluate(async () => {
+      const study = window.CASA_LAUNDRY_STUDY;
+      return Promise.all(study.scene.entities.map(async entity => {
+        const image = new Image();
+        image.src = "/app/" + entity.asset;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = study.scene.canvas.width;
+        canvas.height = study.scene.canvas.height;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(image, 0, 0);
+        const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        let left = canvas.width, top = canvas.height, right = 0, bottom = 0;
+        for (let y = 0; y < canvas.height; y++) {
+          for (let x = 0; x < canvas.width; x++) {
+            if (data[(y * canvas.width + x) * 4 + 3] === 0) continue;
+            left = Math.min(left, x); top = Math.min(top, y);
+            right = Math.max(right, x + 1); bottom = Math.max(bottom, y + 1);
+          }
+        }
+        const b = entity.alphaBounds;
+        return { id: entity.id, actual: [left, top, right, bottom],
+          declared: [b.x, b.y, b.x + b.width, b.y + b.height] };
+      }));
+    });
+    for (const { id, actual, declared } of paintedBounds) {
+      assert.ok(actual[0] < actual[2] && actual[1] < actual[3], id + " has painted pixels");
+      // Allow one pixel of rasterizer variation at antialiased edges.
+      actual.forEach((edge, index) => assert.ok(Math.abs(edge - declared[index]) <= 1,
+        id + " painted bounds " + actual + " differ from declared " + declared));
+    }
     const upper = page.locator('[data-select-scene-entity="laundry-upper"]');
     const base = page.locator('[data-select-scene-entity="laundry-base"]');
     assert.equal(await upper.getAttribute("aria-pressed"), "true");

@@ -10,6 +10,7 @@ on:
       - 'netlify/plugins/**'
       - 'netlify.toml'
       - 'tests/ui-theme-contract.cjs'
+      - 'tests/test_build_front_seam_masks.py'
       - '!app/tools/test-v5-normal-save.js'
       - '.github/workflows/app-build-purity.yml'
       - 'scripts/ci/compare-clean-publish-builds.mjs'
@@ -28,6 +29,7 @@ on:
       - 'netlify/plugins/**'
       - 'netlify.toml'
       - 'tests/ui-theme-contract.cjs'
+      - 'tests/test_build_front_seam_masks.py'
       - '!app/tools/test-v5-normal-save.js'
       - '.github/workflows/app-build-purity.yml'
       - 'scripts/ci/compare-clean-publish-builds.mjs'
@@ -74,6 +76,9 @@ jobs:
           python-version: '3.12'
       - name: Install image tooling
         run: python -m pip install --disable-pip-version-check pillow
+      - name: Verify seam builder preserves equivalent approved PNG bytes
+        working-directory: source
+        run: python -m unittest discover -s tests -p test_build_front_seam_masks.py
       - name: Verify primary page source authority and trigger reachability
         if: ${{ !inputs.source_sha }}
         working-directory: source

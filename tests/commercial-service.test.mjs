@@ -180,6 +180,20 @@ test("issue re-resolves persisted selectors and rejects changed prices without w
   assert.equal(read.data.contracts.length, 0);
 });
 
+test("creation rejects a selected service without a priced row", async () => {
+  const f = fixture({ transformResolution(resolved) {
+    resolved.state.globalSelections.serviceIds = ["installation"];
+    return resolved;
+  } });
+  await f.setup();
+  const result = await f.create();
+  assert.equal(result.status, 422);
+  assert.equal(result.code, "estimate_mismatch");
+  const listed = await f.execute("list", seller, {});
+  assert.equal(listed.status, 200);
+  assert.deepEqual(listed.data.negotiations, []);
+});
+
 test("issue rejects unavailable or invalid current configuration; unchanged next-day quote remains issuable", async () => {
   const options = {};
   const f = fixture(options); await f.setup();

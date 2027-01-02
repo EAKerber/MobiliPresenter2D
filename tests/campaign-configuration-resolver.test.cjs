@@ -33,6 +33,77 @@ function fixture() {
   return { published, campaignCatalog, state, selection: { campaignId: "camp", roomId: "r" }, at: "2027-01-15T12:00:00.000Z" };
 }
 
+test("campaign estimate maps only lighting owned by the selected physical scene", () => {
+  const input = fixture();
+  const context = campaign.resolveCampaignContext(input.campaignCatalog, input.selection, input.at);
+  assert.equal(context.ok, true);
+  const pricing = globalThis.CasaModulesPricing;
+  const original = scene.entities.find(entity => entity.kind === "lighting").id;
+  const syntheticScene = structuredClone(scene);
+  syntheticScene.entities.find(entity => entity.id === original).id = "second-scene-light";
+  const visible = Object.fromEntries(Object.entries(input.state.visibilityByEntity).map(([id, value]) =>
+    [id === original ? "second-scene-light" : id, { visible: value }]));
+  visible["second-scene-light"] = { visible: true };
+  const synthetic = structuredClone(context);
+  synthetic.pricing.roles.itemBase["second-scene-light"] = { type: "amount", cents: 1234 };
+  const result = campaign.calculateCampaignEstimate(synthetic, syntheticScene, input.state, catalog, visible, pricing);
+  assert.equal(result.status, "estimate");
+  assert.equal(result.global.items.find(item => item.id === "second-scene-light")?.cents, 1234);
+  assert.equal(result.global.items.some(item => item.id === original), false);
+  delete synthetic.pricing.roles.itemBase["second-scene-light"];
+  const missing = campaign.calculateCampaignEstimate(synthetic, syntheticScene, input.state, catalog, visible, pricing);
+  assert.equal(missing.status, "unavailable");
+  assert.equal(missing.totalCents, null);
+});
+
+test("an explicitly reviewed second scene resolves through V5 without changing default authorization", () => {
+  const registry = require("../app/core/campaign-scene-bindings.js");
+  const syntheticScene = structuredClone(scene);
+  syntheticScene.id = "synthetic-second-scene";
+  syntheticScene.manifestVersion = "synthetic-second-scene@r1";
+  const definition = { sourceSceneId: "second-source", sourceSceneVersion: 2,
+    sceneId: syntheticScene.id, manifestVersion: syntheticScene.manifestVersion };
+  const sceneBindings = registry.createRegistry([definition]);
+  assert.throws(() => registry.createRegistry([definition, definition]), /Duplicate/);
+  const input = fixture();
+  Object.assign(input.campaignCatalog.collections[0], { sceneId: "second-source", sceneVersion: 2 });
+  assert.equal(resolver.resolveConfiguration(input).code, "scene_unavailable");
+  const second = resolver.createConfigurationResolver({ scene: syntheticScene, catalog, priceBook, hierarchy, sceneBindings });
+  const result = second.resolveConfiguration(input);
+  assert.equal(result.ok, true, JSON.stringify(result));
+  assert.equal(result.context.sceneId, "second-source");
+  assert.equal(result.estimate.status, "estimate");
+  const snapshot = commercial.captureConfiguration(result.context, result.state, result.estimate);
+  assert.equal(snapshot.context.sceneId, "second-source");
+  const mismatched = resolver.createConfigurationResolver({ scene, catalog, priceBook, hierarchy, sceneBindings });
+  assert.equal(mismatched.resolveConfiguration(input).code, "scene_unavailable");
+});
+
+test("one server resolver dispatches independently to reviewed scene versions", () => {
+  const secondScene = structuredClone(scene);
+  secondScene.id = "synthetic-second-scene";
+  secondScene.manifestVersion = "synthetic-second-scene@r1";
+  const resources = [
+    { sourceSceneId: "kitchen-scene", sourceSceneVersion: 1, scene, catalog, priceBook, hierarchy },
+    { sourceSceneId: "second-source", sourceSceneVersion: 2, scene: secondScene, catalog, priceBook, hierarchy }
+  ];
+  const multi = resolver.createSceneConfigurationResolver(resources);
+  assert.throws(() => resolver.createSceneConfigurationResolver([resources[0], resources[0]]), /Duplicate/);
+  const kitchen = fixture(), second = fixture();
+  Object.assign(second.campaignCatalog.collections[0], { sceneId: "second-source", sceneVersion: 2 });
+  const moduleId = second.campaignCatalog.collections[0].modules.find(m => second.state.visibilityByEntity[m.id]).id;
+  second.campaignCatalog.priceBooks[0].pricing.roles.itemBase[moduleId] = { type: "amount", cents: 12345 };
+  const first = multi.resolveConfiguration(kitchen), other = multi.resolveConfiguration(second);
+  assert.equal(first.ok, true, JSON.stringify(first));
+  assert.equal(other.ok, true, JSON.stringify(other));
+  assert.equal(other.context.sceneId, "second-source");
+  assert.equal(other.estimate.moduleEstimates.find(row => row.item.entityId === moduleId).estimate.baseCents, 12345);
+  assert.notEqual(first.estimate.moduleEstimates.find(row => row.item.entityId === moduleId).estimate.baseCents, 12345);
+  second.campaignCatalog.collections[0].sceneVersion = 3;
+  assert.equal(multi.resolveConfiguration(second).code, "scene_unavailable");
+  assert.equal(resolver.resolveConfiguration({}).ok, false);
+});
+
 test("server resolves published V5 and campaign prices, capturing source revision", () => {
   const input = fixture();
   const result = resolver.resolveConfiguration(input);
@@ -194,4 +265,47 @@ test("distinct published collections and revisions can use the same reviewed sce
   assert.ok(result.estimate.totalCents > 0);
   input.campaignCatalog.collections.find(row => row.id === second.id && row.revision === 2).sceneVersion = 999;
   assert.equal(resolver.resolveConfiguration(input).code, "scene_unavailable");
+});
+
+test("two real V5 resolutions stay isolated through commercial issuance and sale", () => {
+  const input = fixture();
+  const data = input.campaignCatalog;
+  data.campaigns.push({ ...structuredClone(data.campaigns[0]), id: "camp-b" });
+  data.developments.push({ id: "d-b", campaignId: "camp-b", addressId: "a" });
+  data.towers.push({ id: "t-b", developmentId: "d-b" });
+  data.floorPlans.push({ id: "f-b", towerId: "t-b" });
+  data.rooms.push({ id: "r-b", floorPlanId: "f-b" });
+  const book = structuredClone(data.priceBooks[0]);
+  book.campaignId = "camp-b";
+  const key = data.collections[0].modules[0].priceKey;
+  book.pricing.roles.itemBase[key].cents += 12345;
+  data.priceBooks.push(book);
+  data.bindings.push({ ...data.bindings[0], campaignId: "camp-b", roomId: "r-b" });
+  const first = resolver.resolveConfiguration(input);
+  const second = resolver.resolveConfiguration({ ...input, selection: { campaignId: "camp-b", roomId: "r-b" } });
+  assert.equal(first.ok, true, JSON.stringify(first));
+  assert.equal(second.ok, true, JSON.stringify(second));
+  const a = commercial.captureConfiguration(first.context, first.state, first.estimate);
+  const b = commercial.captureConfiguration(second.context, second.state, second.estimate);
+  assert.equal(b.totalCents - a.totalCents, 12345);
+  assert.notEqual(a.digest, b.digest);
+  const policy = { id: "policy", revision: 1, status: "approved",
+    discount: { basis: "configuration-total", maxBps: 1000 }, cost: { basis: "configuration", cents: 0 },
+    commission: { basis: "net-sale", bps: 500 }, bonus: { basis: "fixed", cents: 0 } };
+  const template = { id: "template", revision: 1, status: "approved",
+    sections: [{ id: "terms", title: "Terms", clauses: [{ id: "total", text: "{{campaignId}} {{totalBRL}}" }] }] };
+  function issue(configuration, id) {
+    const draft = commercial.createNegotiation({ id, sellerId: "seller", client: { id: "client", name: "Test" },
+      configuration, actorId: "seller", at: input.at });
+    return commercial.issueContract(draft, { expectedRevision: 1, actorId: "seller", at: input.at,
+      contractId: "contract-" + id, policy, discountBps: 500, template });
+  }
+  const issuedA = issue(a, "a"), issuedB = issue(b, "b");
+  const frozenA = structuredClone(issuedA.contracts[0]);
+  assert.equal(issuedB.contracts[0].configuration.context.campaignId, "camp-b");
+  const sold = commercial.confirmSale(issuedA, { expectedRevision: 2, actorId: "seller", at: input.at,
+    contractId: "contract-a", saleId: "sale-a", idempotencyKey: "request-a" });
+  assert.deepEqual(sold.contracts[0], frozenA);
+  assert.equal(sold.state, "sold");
+  assert.equal(resolver.resolveConfiguration({ ...input, selection: { campaignId: "camp", roomId: "r-b" } }).ok, false);
 });
