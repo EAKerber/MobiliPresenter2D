@@ -68,7 +68,8 @@ function publicCampaignContext(catalog, selection, at) {
   const campaign = projection.campaigns.find(row => row.id === resolved.campaignId);
   // Unit enrollment is explicit. A plant binding never grants a unit access.
   const binding = catalog.bindings.find(row => row.campaignId === resolved.campaignId
-    && row.roomId === resolved.roomId && row.unitId === resolved.unitId);
+    && row.roomId === resolved.roomId && row.unitId === resolved.unitId
+    && row.collectionId === resolved.collectionId && row.collectionRevision === resolved.collectionRevision);
   if (!binding || !campaign?.contexts.some(row => row.roomId === binding.roomId && row.unitId === binding.unitId
     && row.collectionId === resolved.collectionId && row.collectionRevision === resolved.collectionRevision)) {
     return { ok: false, code: "context_not_disclosed" };

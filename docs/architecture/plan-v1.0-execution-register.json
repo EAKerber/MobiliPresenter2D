@@ -487,7 +487,7 @@
       "scope": "Criar consulta e edição de campanha, hierarquia, vínculos, preços, publicação e histórico em fatias. Cada fatia depende apenas dos contratos CAM que consome. A conclusão integral inclui CAM-01 a CAM-08",
       "dependencies": "CAM pertinente a cada fatia",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/admin/admin-navigation.mjs",
         "app/admin/campaign-admin.mjs",
@@ -499,9 +499,11 @@
         "app/core/campaign-disclosure-review.js",
         "tests/campaign-disclosure-review.test.mjs",
         "tests/campaign-contract.test.cjs",
-        "tests/campaign-publication-readback.test.mjs"
+        "tests/campaign-publication-readback.test.mjs",
+        "netlify/access/campaign-catalog-handler.mjs",
+        "tests/campaign-admin-reconcile.test.mjs"
       ],
-      "limitations": "A confirmação de divulgação é exigida pelo servidor para novo escopo e a interface invalida a confirmação ao alterar o rascunho. Homologação autenticada e publicação permanecem separadas. Recuperação de publicação incerta por leitura exata validada localmente."
+      "limitations": "Consulta, edição, vínculos, preços, publicação e histórico cobrem os contratos CAM-01 a CAM-08 em development. Confirmação de divulgação e recuperação por leitura exata verificadas localmente. Homologação autenticada hospedada é separada."
     },
     {
       "id": "ADM-04",
@@ -598,7 +600,7 @@
       "scope": "Centralizar capacidade, escopo e projeção no servidor. Documentar sitemap, jornadas por perfil e matriz de ações, com navegação refletindo a autorização",
       "dependencies": "GOV-02",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "netlify/access/identity-policy.mjs",
         "app/core/commercial-assignments.js",
@@ -610,9 +612,11 @@
         "netlify/functions/commercial-access.mjs",
         "netlify/access/campaign-workspace-projection.mjs",
         "netlify/functions/campaign-configurator.mjs",
-        "tests/campaign-configurator-policy.test.mjs"
+        "tests/campaign-configurator-policy.test.mjs",
+        "docs/architecture/access-v10-matrix.md",
+        "tests/access-v10-matrix.test.mjs"
       ],
-      "limitations": "Menu comercial distingue ausência de acesso de falha de consulta e permite nova tentativa. A projeção de regras por campanha recusa entradas fora do escopo em testes locais. Matriz completa e homologação hospedada permanecem abertas."
+      "limitations": "Matriz documenta páginas, jornadas e ações; política e projeções são verificadas no servidor e a navegação reflete as permissões. Testes locais cobrem capacidades e atribuição por campanha. Homologação hospedada permanece separada."
     },
     {
       "id": "ACE-02",
@@ -664,14 +668,16 @@
       "scope": "Mapear gestão futura de grupos e permissões por e-mail, página, seção e ação. Implementar inicialmente se couber no mecanismo atual sem atrasar o essencial",
       "dependencies": "ACE-01",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "netlify/access/identity-policy.mjs",
         "app/core/commercial-assignments.js",
         "app/tools/test-access-policy.mjs",
-        "tests/commercial-service.test.mjs"
+        "tests/commercial-service.test.mjs",
+        "docs/architecture/access-v10-matrix.md",
+        "tests/access-v10-matrix.test.mjs"
       ],
-      "limitations": "Mapeamento de permissões futuras; não há gestão genérica de grupos homologada."
+      "limitations": "Mapeamento futuro por identidade, grupo, página, seção, ação e vigência documentado. O mecanismo atual usa papéis e atribuições específicas; gestão genérica por e-mail permanece futura, conforme o escopo."
     },
     {
       "id": "PUB-01",
@@ -708,15 +714,23 @@
       "scope": "Encaminhar cada móvel ao contexto correto, selecionando conjunto quando houver mais de um, preservando rota existente quando aplicável",
       "dependencies": "CAM-04, PUB-01",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/campaign-public.js",
         "app/core/public-campaign-context.js",
         "app/landing/campaign-browser.js",
         "app/viewer/public-data.js",
-        "tests/public-campaign-context.test.mjs"
+        "tests/public-campaign-context.test.mjs",
+        "app/core/campaign-contract.js",
+        "app/commercial/selection-handoff.mjs",
+        "app/config/campaign-workspace.js",
+        "netlify/functions/campaign-configurator.mjs",
+        "netlify/functions/public-campaigns.mjs",
+        "netlify/access/commercial-service.mjs",
+        "tests/pub03-multiple-collections.test.cjs",
+        "tests/ci/pub03-collections-browser.cjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Seleção explícita de coleção e revisão resolve múltiplos conjuntos no mesmo ambiente e unidade. Rotas legadas únicas preservadas, ambiguidade recusada e divulgação revalidada. Chromium local com API sintética cobre Viewer e Configurador; homologação hospedada permanece separada."
     },
     {
       "id": "PUB-04",
@@ -947,7 +961,7 @@
       "scope": "Entregar listagem e filtros de clientes, negociações, vendas e contratos entre campanhas autorizadas",
       "dependencies": "COM-02, ACE-03",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/commercial-contract.js",
         "netlify/access/commercial-service.mjs",
@@ -960,11 +974,9 @@
         "netlify/access/commercial-client-directory.mjs",
         "tests/commercial-client-directory.test.mjs",
         "tests/commercial-client-directory-ux.test.mjs",
-        "netlify/access/commercial-service.mjs",
-        "tests/commercial-service.test.mjs",
         "tests/commercial-list-navigation.browser.test.mjs"
       ],
-      "limitations": "Lista local de negociações autorizadas permite abrir contratos históricos e vendas com foco no documento. Chromium cobre seleção e leitura; homologação hospedada permanece separada."
+      "limitations": "Diretório de clientes e listagem filtrada de negociações autorizadas permitem abrir vendas e contratos históricos. Navegação verificada no Chromium e no gate da #1733. Homologação autenticada hospedada é separada."
     },
     {
       "id": "COM-11",
@@ -1466,11 +1478,18 @@
       "development": "b9b333aaee54da8d96a551e286ad359e2fdf7102",
       "workflowsPassed": 16,
       "hosted": "Prévia 6b383b1eb699993f30ed71ad (20s), SHA exato; 1 workflow ignorado. Prévia de cláusulas e revisão física verificadas localmente. Sem prova autenticada hospedada."
+    },
+    {
+      "pr": 1733,
+      "source": "45e60cf105aefffa903469bfddcc40a301bdfdb5",
+      "development": "e3debc73dd849d440448618aade77307ae532c3e",
+      "workflowsPassed": 15,
+      "hosted": "Prévia 6b385424a65ed7bb771889c5 (21s), SHA exato; 1 workflow ignorado. Navegação e referências contratuais verificadas localmente. Sem homologação autenticada hospedada."
     }
   ],
   "progress": {
-    "completed": 34,
-    "partial": 45,
+    "completed": 39,
+    "partial": 40,
     "not_started": 0,
     "blocked": 0,
     "not_applicable": 0

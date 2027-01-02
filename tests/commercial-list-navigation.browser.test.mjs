@@ -40,13 +40,13 @@ test("authorized list opens the requested historical contract and the sale contr
         contracts:[doc("old"),doc("new")],events:[]}});
     });
     await page.goto("http://127.0.0.1:"+server.address().port+"/");
-    await page.getByText("Sessão autenticada.").waitFor();
-    await page.getByRole("button",{name:"Listar negociações autorizadas"}).click();
+    await page.getByText("SessÃ£o autenticada.").waitFor();
+    await page.getByRole("button",{name:"Listar negociaÃ§Ãµes autorizadas"}).click();
     await page.getByText("Campanha alpha").waitFor();
     await page.getByRole("button",{name:/Contrato old/}).click();
     await page.locator("#documentPreview").getByText("Texto old").waitFor();
     assert.equal(await page.locator("#contractSelect").inputValue(),"old");
-    await page.getByRole("button",{name:"Venda sale-1"}).click();
+    await page.getByRole("button",{name:"Venda sale-1",exact:true}).click();
     await page.locator("#documentPreview").getByText("Texto new").waitFor();
     assert.equal(await page.locator("#contractSelect").inputValue(),"new");
   }finally{await browser?.close();await new Promise(r=>server.close(r));}

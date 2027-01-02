@@ -22,17 +22,23 @@
   }
   function selection(search) {
     const params = new URLSearchParams(search);
-    const keys = ["campaignId", "roomId", "unitId"];
+    const keys = ["campaignId", "roomId", "unitId", "collectionId", "collectionRevision"];
     if (!keys.some(key => params.has(key))) return null;
     if (keys.some(key => params.getAll(key).length > 1)) throw new TypeError("invalid_context");
     const result = { campaignId: params.get("campaignId"), roomId: params.get("roomId"), unitId: params.get("unitId") };
     if (!validId(result.campaignId) || !validId(result.roomId) ||
         (params.has("unitId") && !validId(result.unitId))) throw new TypeError("invalid_context");
+    if (params.has("collectionId") || params.has("collectionRevision")) {
+      const collectionId = params.get("collectionId"), raw = params.get("collectionRevision");
+      const collectionRevision = Number(raw);
+      if (!validId(collectionId) || !/^[1-9][0-9]*$/.test(raw || "") || !validRevision(collectionRevision)) throw new TypeError("invalid_context");
+      Object.assign(result, { collectionId, collectionRevision });
+    }
     return result;
   }
   function query(selection) {
     const params = new URLSearchParams();
-    for (const key of ["campaignId", "roomId", "unitId"]) if (selection[key] != null) params.set(key, selection[key]);
+    for (const key of ["campaignId", "roomId", "unitId", "collectionId", "collectionRevision"]) if (selection[key] != null) params.set(key, selection[key]);
     const result = params.toString();
     if (!selectionFromQuery(result)) throw new TypeError("invalid_context");
     return result;
@@ -42,6 +48,8 @@
     const binding = global.CasaCampaignSceneBindings.resolve(payload?.collectionId, payload?.collectionRevision, payload?.sceneId, payload?.sceneVersion);
     if (!payload || payload.ok !== true || !binding || !validRevision(payload.collectionRevision) ||
         !validRevision(payload.campaignRevision) || !["active", "ended", "upcoming"].includes(payload.campaignStatus) ||
+        (requested.collectionId != null && (payload.collectionId !== requested.collectionId ||
+          payload.collectionRevision !== requested.collectionRevision)) ||
         payload.campaignId !== requested.campaignId || payload.roomId !== requested.roomId ||
         (payload.unitId ?? null) !== (requested.unitId ?? null) || !scene || scene.id !== binding.sceneId ||
         scene.manifestVersion !== binding.manifestVersion || !Array.isArray(payload.modules) || !payload.modules.length) {

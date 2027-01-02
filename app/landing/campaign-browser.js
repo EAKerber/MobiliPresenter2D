@@ -30,7 +30,9 @@
     const selectedAddress = chosen?.addresses?.find(a => a.id === context?.addressId);
     address.textContent = selectedAddress ? [selectedAddress.street, selectedAddress.number, selectedAddress.city, selectedAddress.region, selectedAddress.postalCode].filter(Boolean).join(", ") : "";
     if (!context) { viewer.hidden = config.hidden = true; return; }
-    const query = api.query({ campaignId: chosen.id, roomId: context.roomId, unitId: context.unitId });
+    const alternatives = chosen.contexts.filter(c => c.roomId === context.roomId && c.unitId === context.unitId);
+    const query = api.query({ campaignId: chosen.id, roomId: context.roomId, unitId: context.unitId,
+      ...(alternatives.length > 1 ? { collectionId: context.collectionId, collectionRevision: context.collectionRevision } : {}) });
     viewer.href = "/viewer/?" + query; config.href = "/config/?" + query;
     viewer.hidden = config.hidden = false;
   }
@@ -75,7 +77,10 @@
       campaign.disabled = !records.length; rooms();
       if (currentContext) {
         const row = records.find(item => item.id === campaign.value);
-        const index = row?.contexts.findIndex(c => c.roomId === currentContext.roomId && (c.unitId ?? null) === currentContext.unitId);
+        const matches = (row?.contexts || []).map((c, i) => ({ c, i })).filter(({ c }) => c.roomId === currentContext.roomId &&
+          (c.unitId ?? null) === currentContext.unitId && (currentContext.collectionId == null ||
+          (c.collectionId === currentContext.collectionId && c.collectionRevision === currentContext.collectionRevision)));
+        const index = matches.length === 1 ? matches[0].i : -1;
         if (index >= 0) { room.value = String(index); links(); }
       }
       status.textContent = records.length ? copy.select : copy.empty;

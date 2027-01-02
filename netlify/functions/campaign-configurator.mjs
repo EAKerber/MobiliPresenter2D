@@ -22,11 +22,14 @@ import hierarchy from "../../app/data/hierarchy-defaults.js";
 export default async (request, context) => {
   if (request.method !== "GET") return jsonResponse({ error: "method_not_allowed" }, 405);
   const params = new URL(request.url).searchParams;
-  const keys = ["campaignId", "roomId", "unitId"];
+  const keys = ["campaignId", "roomId", "unitId", "collectionId", "collectionRevision"];
   if ([...params.keys()].some(key => !keys.includes(key)) || keys.some(key => params.getAll(key).length > 1)) {
     return jsonResponse({ error: "invalid_context" }, 400);
   }
-  const selection = Object.fromEntries(keys.map(key => [key, params.get(key)]));
+  let selection;
+  try { selection = campaignContext.selection(params.toString()); }
+  catch { return jsonResponse({ error: "invalid_context" }, 400); }
+  if (!selection) return jsonResponse({ error: "invalid_context" }, 400);
   if (![selection.campaignId, selection.roomId].every(value => typeof value === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(value))
     || !(selection.unitId === null || /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(selection.unitId))) {
     return jsonResponse({ error: "invalid_context" }, 400);

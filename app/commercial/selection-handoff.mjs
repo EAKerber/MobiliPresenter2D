@@ -8,6 +8,8 @@ export function normalizeSelection(value) {
   const record = item => item !== null && typeof item === "object" && !Array.isArray(item);
   if (!validId(value?.campaignId) || !validId(value?.roomId)
     || !(value.unitId == null || validId(value.unitId))
+    || ((value.collectionId != null || value.collectionRevision != null) &&
+      (!validId(value.collectionId) || !Number.isSafeInteger(value.collectionRevision) || value.collectionRevision < 1))
     || state?.schemaVersion !== "ViewerState2D 2.2" || !record(state.visibilityByEntity)
     || !record(state.globalSelections) || !record(state.localSelections?.finishByEntityId)) return null;
   const global = state.globalSelections;
@@ -15,7 +17,7 @@ export function normalizeSelection(value) {
     || !Array.isArray(global.serviceIds) || !global.serviceIds.every(validId)
     || !Object.entries(state.visibilityByEntity).every(([id, visible]) => validId(id) && typeof visible === "boolean")
     || !Object.entries(state.localSelections.finishByEntityId).every(([id, finish]) => validId(id) && validId(finish))) return null;
-  return { campaignId: value.campaignId, roomId: value.roomId, unitId: value.unitId ?? null,
+  return { campaignId: value.campaignId, roomId: value.roomId, unitId: value.unitId ?? null, ...(value.collectionId != null ? { collectionId: value.collectionId, collectionRevision: value.collectionRevision } : {}),
     state: { schemaVersion: state.schemaVersion, visibilityByEntity: { ...state.visibilityByEntity },
       globalSelections: { finishId: global.finishId, handleId: global.handleId, stonePackageId: global.stonePackageId,
         serviceIds: [...global.serviceIds] }, localSelections: { finishByEntityId: { ...state.localSelections.finishByEntityId } } } };
