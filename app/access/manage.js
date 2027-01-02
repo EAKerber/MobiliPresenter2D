@@ -61,6 +61,8 @@ async function renderUser(user) {
 }
 
 async function api(path, options = {}, expectedGrantId = null) {
+  const session = authRevision, request = grantsRevision;
+  const isCurrent = () => (options.method || "GET") !== "GET" || request === grantsRevision;
   const response = await fetch(path, {
     credentials: "same-origin",
     cache: "no-store",
@@ -68,6 +70,7 @@ async function api(path, options = {}, expectedGrantId = null) {
     headers: { "Content-Type": "application/json", ...options.headers },
   });
   const result = await response.json().catch(() => null);
+  if (!response.ok) handleAccessDenied(response.status, session, isCurrent);
   if (!response.ok) throw new Error(result?.error || "request_failed");
   const method = options.method || "GET";
   if (!result || (method === "GET" ? !validGrantList(result.grants) :
@@ -76,6 +79,20 @@ async function api(path, options = {}, expectedGrantId = null) {
     throw new Error("response_unconfirmed");
   }
   return result;
+}
+
+// An authorization failure invalidates the view and all in-flight work.
+function handleAccessDenied(status, session, isCurrent) {
+  if (session !== authRevision || !isCurrent() || ![401, 403].includes(status)) return false;
+  void renderUser(null);
+  if (status === 403) {
+    loginPanel.hidden = true;
+    deniedPanel.hidden = false;
+    loginStatus.textContent = accessCopy("permissionLost", "Sem permissão para gerenciar acessos.");
+  } else {
+    loginStatus.textContent = accessCopy("sessionExpired", "Sessão expirada. Entre novamente.");
+  }
+  return true;
 }
 
 async function refreshGrants() {

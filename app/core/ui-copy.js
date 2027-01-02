@@ -52,6 +52,8 @@
       loadFailed: "Não foi possível carregar os acessos. Verifique a configuração do serviço.",
       loading: "Carregando acessos…",
       refreshFailed: "Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.",
+      permissionLost: "Sem permissão para gerenciar acessos.",
+      sessionExpired: "Sessão expirada. Entre novamente.",
       signingIn: "Entrando…",
       loginFailed: "Não foi possível entrar. Confira seus dados e tente novamente.",
       sending: "Enviando…",

@@ -148,21 +148,21 @@ const boundedCopyTargets = {
   },
   "revoke": {
     "source": "app/access/manage.js",
-    "line": 153,
+    "line": 170,
     "sink": "property:textContent",
     "expression": "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
     "relationship": "error-to-fixed-fallback"
   },
   "list": {
     "source": "app/access/manage.js",
-    "line": 172,
+    "line": 189,
     "sink": "property:textContent",
     "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
     "relationship": "error-to-fixed-fallback"
   },
   "send": {
     "source": "app/access/manage.js",
-    "line": 223,
+    "line": 240,
     "sink": "property:textContent",
     "expression": "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
     "relationship": "error-to-fixed-fallback"
@@ -214,7 +214,7 @@ const knownErrorFallbackTargets = new Map([
   ...[52, 61].map(line => [`app/core/public-video-fullscreen.js::${line}`, [
     fixedFailure("fullscreen", "The click handler catches fullscreen errors and displays the supplied fixed failure copy."),
   ]]),
-  ...[71, 76].map(line => [`app/access/manage.js::${line}`, [
+  ...[74, 79].map(line => [`app/access/manage.js::${line}`, [
     fixedFailure("revoke", "The revoke handler reports an unconfirmed action without displaying the API error."),
     fixedFailure("list", "The refresh handler selects fixed load or refresh copy without displaying the API error."),
     fixedFailure("send", "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."),

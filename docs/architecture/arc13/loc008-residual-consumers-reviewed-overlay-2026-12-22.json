@@ -340,8 +340,8 @@
       "sha256": "4f48b68758604a631470d46257a6ac630b790493f4c3c4a6967fbc71c424df38"
     },
     "app/access/manage.js": {
-      "gitBlob": "8c905993deb39ba4387169e4be26649ac0f09c9c",
-      "sha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881"
+      "gitBlob": "d26b7ec7bbaeb1e3b82fefe3dfd9832033d87098",
+      "sha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7"
     },
     "app/admin.html": {
       "gitBlob": "4bc7d7d81b61b556be900ee97c496d2de58ca771",
@@ -419,14 +419,14 @@
     "unknown",
     "user-or-sensitive-data"
   ],
-  "expectedItemCount": 241,
+  "expectedItemCount": 243,
   "expectedCounts": {
     "aria-accessibility": 54,
     "catalog-commercial": 23,
     "decorative-symbol": 14,
     "editorial-seo": 14,
     "identifier-or-reference": 14,
-    "system-message": 38,
+    "system-message": 40,
     "ui-visible": 83,
     "unknown": 0,
     "user-or-sensitive-data": 1
@@ -1341,11 +1341,11 @@
       }
     },
     {
-      "id": "4ac0a00f23137e2a",
+      "id": "e35d42545e914fc5",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 100,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 117,
         "column": 7,
         "sink": "property:textContent",
         "expression": "accessCopy(\"empty\", \"Nenhum acesso registrado.\")",
@@ -1361,11 +1361,11 @@
       }
     },
     {
-      "id": "ee1e4990530a64a2",
+      "id": "dce5745aec71b6e9",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 109,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 126,
         "column": 7,
         "sink": "property:textContent",
         "expression": "grant.recipient_email",
@@ -1381,11 +1381,11 @@
       }
     },
     {
-      "id": "c018b922178a71f6",
+      "id": "0a434c29d8cea151",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 112,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 129,
         "column": 7,
         "sink": "property:textContent",
         "expression": "grant.revoked_at\n        ? accessCopy(\"revoked\", \"Revogado\")\n        : expired\n          ? accessCopy(\"expired\", \"Expirado\")\n        : grant.redeemed_at\n          ? accessCopy(\"redeemed\", \"Resgatado · expira {expires}\").replace(\"{expires}\", new Date(grant.expires_at).toLocaleString(\"pt-BR\"))\n          : accessCopy(\"pending\", \"Pendente · expira {expires}\").replace(\"{expires}\", new Date(grant.expires_at).toLocaleString(\"pt-BR\"))",
@@ -1401,11 +1401,11 @@
       }
     },
     {
-      "id": "73935945fa681c96",
+      "id": "f09ca1801f3ea845",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 125,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 142,
         "column": 9,
         "sink": "property:textContent",
         "expression": "accessCopy(\"revoke\", \"Revogar\")",
@@ -1421,11 +1421,11 @@
       }
     },
     {
-      "id": "f35b90bade5e80e5",
+      "id": "e82f9c8dbed77e86",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 153,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 170,
         "column": 13,
         "sink": "property:textContent",
         "expression": "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
@@ -1441,11 +1441,11 @@
       }
     },
     {
-      "id": "a1e8ec6e935f6b75",
+      "id": "4ff5d320325dce1b",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 172,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 189,
         "column": 5,
         "sink": "property:textContent",
         "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
@@ -1461,11 +1461,11 @@
       }
     },
     {
-      "id": "15500239223fc270",
+      "id": "c54202b0acfecefa",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 187,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 204,
         "column": 3,
         "sink": "property:textContent",
         "expression": "accessCopy(\"signingIn\", \"Entrando…\")",
@@ -1481,11 +1481,11 @@
       }
     },
     {
-      "id": "d6f6504201e1a6cd",
+      "id": "0bdaba32b401c5b7",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 196,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 213,
         "column": 5,
         "sink": "property:textContent",
         "expression": "accessCopy(\"loginFailed\", \"Não foi possível entrar. Confira seus dados e tente novamente.\")",
@@ -1501,11 +1501,11 @@
       }
     },
     {
-      "id": "aa0f867bd7157ddf",
+      "id": "0509cab761921abf",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 209,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 226,
         "column": 3,
         "sink": "property:textContent",
         "expression": "accessCopy(\"sending\", \"Enviando…\")",
@@ -1521,11 +1521,11 @@
       }
     },
     {
-      "id": "dda65cdc87114c83",
+      "id": "ed0d2614593c195a",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 218,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 235,
         "column": 5,
         "sink": "property:textContent",
         "expression": "accessCopy(\"sent\", \"Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.\")",
@@ -1541,11 +1541,11 @@
       }
     },
     {
-      "id": "e8bfac3a9fff699d",
+      "id": "31a4244dd33d216b",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 223,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 240,
         "column": 5,
         "sink": "property:textContent",
         "expression": "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
@@ -1561,11 +1561,11 @@
       }
     },
     {
-      "id": "2cf665c173506437",
+      "id": "e10f36d530f7aa25",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 257,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 274,
         "column": 3,
         "sink": "property:textContent",
         "expression": "loginStatus.textContent = \"\"",
@@ -5073,11 +5073,11 @@
       }
     },
     {
-      "id": "b81e23fbc9d3dd23",
+      "id": "e2c30a8bc6cc5cb7",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 147,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 164,
         "column": 13,
         "sink": "property:textContent",
         "expression": "accessCopy(\"revoked\", \"Revogado\")",
@@ -5133,11 +5133,11 @@
       }
     },
     {
-      "id": "5f4cf1680e8dbd58",
+      "id": "e52829ad8df5b8c6",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 89,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 106,
         "column": 3,
         "sink": "property:textContent",
         "expression": "accessCopy(\"loading\", \"Carregando acessos…\")",
@@ -5153,11 +5153,11 @@
       }
     },
     {
-      "id": "77752a94a872581e",
+      "id": "d0af79bc257f085d",
       "expected": {
         "source": "app/access/manage.js",
-        "sourceSha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881",
-        "line": 255,
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 272,
         "column": 3,
         "sink": "property:textContent",
         "expression": "byId(\"grantsLoadStatus\").textContent = \"\"",
@@ -5290,6 +5290,46 @@
         "classification": "ui-visible",
         "state": "reviewed",
         "rationale": "Fixed Home video recovery feedback is announced only after a failed attempt; the poster remains available for retry."
+      }
+    },
+    {
+      "id": "52caf407a444ecd7",
+      "expected": {
+        "source": "app/access/manage.js",
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 91,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "accessCopy(\"permissionLost\", \"Sem permissão para gerenciar acessos.\")",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed access-management status after authorization denial. The view is cleared and no service error text is displayed."
+      }
+    },
+    {
+      "id": "92e266a2abd7491a",
+      "expected": {
+        "source": "app/access/manage.js",
+        "sourceSha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7",
+        "line": 93,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "accessCopy(\"sessionExpired\", \"Sessão expirada. Entre novamente.\")",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed access-management status after authorization denial. The view is cleared and no service error text is displayed."
       }
     }
   ],
@@ -7847,6 +7887,81 @@
         [
           "5bc05a32dd4d43aa",
           "5bc05a32dd4d43aa"
+        ]
+      ]
+    },
+    {
+      "source": "app/access/manage.js",
+      "previous": {
+        "gitBlob": "8c905993deb39ba4387169e4be26649ac0f09c9c",
+        "sha256": "4fddaa410662673863b491da6b8849bd254adf401d6c839236bb3021574f0881"
+      },
+      "current": {
+        "gitBlob": "d26b7ec7bbaeb1e3b82fefe3dfd9832033d87098",
+        "sha256": "75ade36e1fc346884f4ce6a918c7cd2ad2838ceb9298141cf6d5dee647971ba7"
+      },
+      "selectedCount": 15,
+      "scope": "Authorization denial clears the access view. Existing reviewed sinks retain identical expressions, columns, owner and routes; source lines were mapped against the regenerated inventory. Two new fixed status messages were reviewed separately.",
+      "mappedIds": [
+        [
+          "4ac0a00f23137e2a",
+          "e35d42545e914fc5"
+        ],
+        [
+          "ee1e4990530a64a2",
+          "dce5745aec71b6e9"
+        ],
+        [
+          "c018b922178a71f6",
+          "0a434c29d8cea151"
+        ],
+        [
+          "73935945fa681c96",
+          "f09ca1801f3ea845"
+        ],
+        [
+          "f35b90bade5e80e5",
+          "e82f9c8dbed77e86"
+        ],
+        [
+          "a1e8ec6e935f6b75",
+          "4ff5d320325dce1b"
+        ],
+        [
+          "15500239223fc270",
+          "c54202b0acfecefa"
+        ],
+        [
+          "d6f6504201e1a6cd",
+          "0bdaba32b401c5b7"
+        ],
+        [
+          "aa0f867bd7157ddf",
+          "0509cab761921abf"
+        ],
+        [
+          "dda65cdc87114c83",
+          "ed0d2614593c195a"
+        ],
+        [
+          "e8bfac3a9fff699d",
+          "31a4244dd33d216b"
+        ],
+        [
+          "2cf665c173506437",
+          "e10f36d530f7aa25"
+        ],
+        [
+          "b81e23fbc9d3dd23",
+          "e2c30a8bc6cc5cb7"
+        ],
+        [
+          "5f4cf1680e8dbd58",
+          "e52829ad8df5b8c6"
+        ],
+        [
+          "77752a94a872581e",
+          "d0af79bc257f085d"
         ]
       ]
     }
