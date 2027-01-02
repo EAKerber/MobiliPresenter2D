@@ -79,6 +79,16 @@
     if (!response.ok) throw new Error("campaign_context_unavailable");
     return validate(await response.json(), requested, scene);
   }
+  async function loadScene(requested, resources, signal) {
+    const response = await global.fetch("/api/public-campaigns?" + query(requested), { cache: "no-store", credentials: "same-origin", signal });
+    if (!response.ok) throw new Error("campaign_context_unavailable");
+    const payload = await response.json();
+    const binding = global.CasaCampaignSceneBindings.resolve(payload?.collectionId, payload?.collectionRevision,
+      payload?.sceneId, payload?.sceneVersion);
+    const resolved = resources?.resolve(binding);
+    if (!resolved) throw new TypeError("unsupported_campaign_scene");
+    return { context: validate(payload, requested, resolved.scene), resources: resolved };
+  }
   function applyViewer(projection, context) {
     const allowed = new Set(context.modules.filter(module => module.status === "available").map(module => module.id));
     const modules = projection.publicModules.filter(module => allowed.has(module.id)).map(module => {
@@ -97,6 +107,6 @@
     if (finishes.length !== 1) throw new TypeError("campaign_finish_mismatch");
     return { publicModules: modules, publicState: { ...rest, availableFinishes: finishes, viewerEntities: visibility } };
   }
-  global.CasaPublicCampaignContext = Object.freeze({ WORKSPACE_SCHEMA, validateWorkspace, selection, query, validate, load, applyViewer });
+  global.CasaPublicCampaignContext = Object.freeze({ WORKSPACE_SCHEMA, validateWorkspace, selection, query, validate, load, loadScene, applyViewer });
   if (typeof module !== "undefined" && module.exports) module.exports = global.CasaPublicCampaignContext;
 })(typeof window === "undefined" ? globalThis : window);

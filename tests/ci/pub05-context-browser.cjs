@@ -31,13 +31,12 @@ async function main() {
       return route.fulfill({ contentType: "text/html", body: '<html data-campaign-context><body><section id="campaignBrowser"><form><input><button>Buscar</button></form><select data-campaign></select><select data-room></select><p data-address></p><p role="status"></p><a data-viewer hidden></a><a data-config hidden>Configurar</a></section><main class="workspace"></main></body></html>' });
     });
     await page.goto(origin + "/config/?campaignId=camp&roomId=room-a");
-    for (const file of ["app/data/scene-data.js", "app/core/campaign-scene-bindings.js",
+    for (const file of ["app/data/scene-data.js", "app/data/catalog-data.js", "app/data/mask-data.js", "app/core/campaign-scene-bindings.js",
       "app/core/public-campaign-context.js"]) await page.addScriptTag({ path: path.join(root, file) });
     // Rendering primitives are substituted; context validation, workspace and browser navigation are real.
     await page.evaluate(() => {
       const scene = window.CASA_EM_MODULOS_SCENE;
       scene.entities; // scene is immutable
-      window.CASA_EM_MODULOS_CATALOG = { modules: [{ entityId: "module-01" }] };
       window.CasaModulesCore = {
         createInitialState: () => ({ visibilityByEntity: {}, globalSelections: { serviceIds: [] } }),
         setEntityVisibility: (state, id, value) => { state.visibilityByEntity[id] = value; },
@@ -78,10 +77,9 @@ async function main() {
     await page.getByRole("link", { name: "Configurar" }).click();
     await accepted;
     // Reinitialize the real workspace for the second context in the new document.
-    for (const file of ["app/data/scene-data.js", "app/core/campaign-scene-bindings.js",
+    for (const file of ["app/data/scene-data.js", "app/data/catalog-data.js", "app/data/mask-data.js", "app/core/campaign-scene-bindings.js",
       "app/core/public-campaign-context.js"]) await page.addScriptTag({ path: path.join(root, file) });
     await page.evaluate(() => {
-      window.CASA_EM_MODULOS_CATALOG = { modules: [{ entityId: "module-01" }] };
       window.CasaModulesCore = { createInitialState: () => ({ visibilityByEntity: {}, globalSelections: { serviceIds: [] } }),
         setEntityVisibility: (s, id, v) => { s.visibilityByEntity[id] = v; }, setGlobalSelection: () => {} };
       window.CasaModulesVisibility = { resolveVisibility: () => ({}) };

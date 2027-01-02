@@ -11,9 +11,9 @@
     "designSystemMain": "5c8e494bbde4a313e32b4165d58082ced8138f8a"
   },
   "buildBudget": {
-    "observedAt": "2027-01-02T02:26:11Z",
+    "observedAt": "2027-01-02T16:30:27.470Z",
     "source": "https://app.netlify.com/teams/eakerber/builds/insights",
-    "displayedUsed": 10,
+    "displayedUsed": 14,
     "displayedAllowance": 300,
     "previousPeriodUsed": 444,
     "billingPeriodVerified": true,
@@ -44,7 +44,8 @@
       "billedIncrement": null,
       "note": "Dashboard updates hourly; displayed total does not establish the billed increment for this deploy."
     },
-    "observedConcurrent": 0
+    "observedConcurrent": 0,
+    "observationMethod": "Informado pelo usuário a partir do painel da equipe Netlify; leitura sujeita à latência do painel."
   },
   "scopeHistory": "v0.9 and amendments remain in Design System; prior reconciliation does not establish v1 implementation.",
   "items": [
@@ -298,9 +299,11 @@
         "netlify/access/campaign-workspace-projection.mjs",
         "tests/campaign-scene-lighting.test.mjs",
         "app/core/pricing.js",
-        "tests/scene-pricing-lighting.test.mjs"
+        "tests/scene-pricing-lighting.test.mjs",
+        "app/config/campaign-workspace.js",
+        "tests/campaign-scene-resources.test.mjs"
       ],
-      "limitations": "Workspace e calculo identificam iluminacao pelas entidades da cena. Precos ausentes bloqueiam a estimativa. Cenas sem selecao de pedra nao herdam o preco da cozinha. Legado preserva fallback. Testes locais cobrem IDs alternativos e regressao; lavanderia segue sem iluminacao ou preco comercial. Outras dependencias fixas ainda exigem recortes. O browser compara os limites declarados aos pixels pintados dos SVGs locais, com tolerância de um pixel; não comprova geometria física."
+      "limitations": "O configurador de campanha resolve recursos por identidade e manifesto de cena. Teste sintético usa duas cenas isoladas; a lavanderia real permanece sem autorização comercial e sem publicação."
     },
     {
       "id": "CAM-01",
@@ -1590,6 +1593,14 @@
       "tree": "bc7adc10c5e9a2f9769158925a4d848f0f403727",
       "workflowsPassed": 11,
       "hosted": "Regras padrão limitadas à cena; testes sintéticos e checks de development. Sem homologação hospedada."
+    },
+    {
+      "pr": 1742,
+      "source": "beb22eac47fa350e24b11443c4d6160458bfa1c4",
+      "development": "fbca734b6096c38492523946966b948dd429622b",
+      "tree": "ddeafbf0c3b13cd9e8d3a94a4b42324d268b3277",
+      "workflowsPassed": 12,
+      "hosted": "18 workflows de PR passaram, 1 ignorado. Sem nova publicação solicitada. Testes sintéticos locais e Chromium; homologação autenticada permanece separada."
     }
   ],
   "progress": {

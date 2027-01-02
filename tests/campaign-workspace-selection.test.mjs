@@ -37,7 +37,8 @@ async function mount(targetId) {
     selection: () => ({ campaignId: "c", roomId: "r", unitId: null }),
     query: () => "campaignId=c&roomId=r",
     validateWorkspace: value => value,
-    load: async () => ({ modules: [{ id: "module-01", status: "available" }] })
+    loadScene: async (_, registry) => ({ context: { modules: [{ id: "module-01", status: "available" }] },
+      resources: registry })
   };
   const buyer = { objects: { "module-01": { title: "Módulo" } }, canNegotiate: true,
     lightingAvailable: false, services: [{ id: "svc", title: "Serviço" }], dependencies: [],
@@ -45,6 +46,7 @@ async function mount(targetId) {
       targetId, enabled: true }] };
   const window = { CasaPublicCampaignContext: api, CASA_EM_MODULOS_SCENE: scene,
     CASA_EM_MODULOS_CATALOG: { modules: [{ entityId: "module-01" }] },
+    CASA_EM_MODULOS_MASK_DATA: {}, CasaCampaignSceneBindings: { createResourceRegistry: ([resources]) => resources },
     CasaModulesCore: core, CasaModulesConfiguration: configuration,
     CasaModulesVisibility: { resolveVisibility: () => ({}) },
     CasaModulesSceneComponent: { renderLayers() {}, renderHotspots() {}, updateHotspots() {} },

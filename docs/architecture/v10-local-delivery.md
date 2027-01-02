@@ -71,3 +71,7 @@ Foram aprovados 138 testes direcionados, a navegação comercial em Chromium e o
 A revisão local de promoção passou a exigir observação completa de capacidade da equipe e correspondência entre builds ativos e projeção. A suíte operacional passou em 63 testes sintéticos. A ferramenta continua consultiva e não acessa o painel nem executa deploy.
 
 O diretório de clientes agora permite carregar páginas além dos primeiros 100 resultados autorizados. Um cursor ausente no escopo atual exige nova busca. Testes sintéticos cobrem 215 clientes com escopos diferentes, recusa de acesso e navegação por teclado em Chromium. Sem publicação deste recorte.
+
+A #1742 integrou em development no squash fbca734b6096c38492523946966b948dd429622b, árvore ddeafbf0c3b13cd9e8d3a94a4b42324d268b3277. Os 12 workflows de push passaram. O usuário informou 14/300 minutos no painel da equipe. A produção permaneceu no deploy anterior.
+
+O configurador de campanha resolve recursos físicos por identidade e manifesto. Duas cenas sintéticas são testadas sem permitir fallback para recursos da cozinha. O estudo de lavanderia permanece fora da publicação comercial.
