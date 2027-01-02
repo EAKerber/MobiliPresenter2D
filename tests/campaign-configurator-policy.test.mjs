@@ -43,7 +43,7 @@ test("campaign configurator consumes the scoped projection and fails closed on c
     publicCampaign: { publicCampaignContext: () => ({ ok: true, modules: [{ id: "module-01", status: "available" }] }) },
     campaignContext, published: { readRawPublished: async () => ({}), inspectPublishedRaw: () => ({ kind: "valid", schema: "v5", value: { objects: { "module-01": { title: "A" } }, ...rules } }) },
     configuration: { itemRegistry: () => new Map() }, administrationV5: { SCHEMA: "v5" },
-    catalog: { services: [] }, priceBook: {}, scene: {}, hierarchy: {},
+    catalog: { services: [] }, priceBook: {}, scene: { entities: [] }, hierarchy: {},
     flow: { normalizeFlow: () => ({}), itemAvailable: () => false }
   };
   const handler = new Function(...Object.keys(bindings), source)(...Object.values(bindings));

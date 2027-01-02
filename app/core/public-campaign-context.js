@@ -11,6 +11,8 @@
     if (!record(value) || value.schemaVersion !== WORKSPACE_SCHEMA || !record(value.objects)
       || !Object.entries(value.objects).every(([id, item]) => validId(id) && record(item) && text(item.title))
       || typeof value.canNegotiate !== "boolean" || typeof value.lightingAvailable !== "boolean"
+      || (value.lightingIds !== undefined && (!Array.isArray(value.lightingIds) || !value.lightingIds.every(validId)
+        || new Set(value.lightingIds).size !== value.lightingIds.length || value.lightingAvailable !== (value.lightingIds.length > 0)))
       || !Array.isArray(value.services) || !value.services.every(item => record(item) && validId(item.id) && text(item.title))
       || !Array.isArray(value.dependencies) || !value.dependencies.every(rule => record(rule) && validId(rule.id)
         && validId(rule.dependentId) && Array.isArray(rule.requires) && rule.requires.every(validId))

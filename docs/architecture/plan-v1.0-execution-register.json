@@ -290,9 +290,11 @@
         "tests/campaign-configuration-resolver.test.cjs",
         "app/viewer/scene-adapters.js",
         "tests/fixtures/scene-lab/lab.js",
-        "tests/ci/scene-lab-browser.cjs"
+        "tests/ci/scene-lab-browser.cjs",
+        "netlify/access/campaign-workspace-projection.mjs",
+        "tests/campaign-scene-lighting.test.mjs"
       ],
-      "limitations": "Projeção pública rejeita revisão física divergente; testes cobrem cena real e estudo não publicado. Persistem dependências específicas da primeira cena a revisar por recorte."
+      "limitations": "Workspace identifica iluminacao pelas entidades da cena e valida IDs na projecao. Legado preserva fallback. Testes locais cobrem IDs alternativos e regressao; lavanderia segue sem iluminacao ou preco comercial. Outras dependencias fixas ainda exigem recortes."
     },
     {
       "id": "CAM-01",
@@ -591,7 +593,8 @@
         "tests/admin-v5-save-browser.cjs",
         "app/admin/event-draft.mjs",
         "tests/admin-event-draft.test.mjs",
-        "tests/campaign-publication-readback.test.mjs"
+        "tests/campaign-publication-readback.test.mjs",
+        "tests/campaign-access-loss.test.mjs"
       ],
       "limitations": "Recuperação de rascunho e seleção de alvos livres de eventos verificadas localmente. Homologação autenticada hospedada permanece pendente. Recuperação de publicação incerta por leitura exata validada localmente."
     },
@@ -1029,7 +1032,11 @@
       "evidence": [
         "docs/architecture/v10-local-delivery.md",
         "tools/m2d_ops/build_budget.py",
-        "tools/m2d_ops/tests/test_build_budget.py"
+        "tools/m2d_ops/tests/test_build_budget.py",
+        "tools/m2d_ops/ops_batch_budget_audit.py",
+        "tools/m2d_ops/tests/test_ops_batch_budget_audit.py",
+        "docs/architecture/ci/ops1733-1734-deploys-20270102.json",
+        "docs/architecture/ci/ops1733-1734-budget-review-20270102.md"
       ],
       "limitations": "Projeção local testada; a leitura do ciclo e consumo de toda a equipe permanece uma observação externa por lote."
     },
@@ -1042,7 +1049,11 @@
       "evidence": [
         "docs/architecture/v10-local-delivery.md",
         "tools/m2d_ops/build_budget.py",
-        "tools/m2d_ops/tests/test_build_budget.py"
+        "tools/m2d_ops/tests/test_build_budget.py",
+        "tools/m2d_ops/ops_batch_budget_audit.py",
+        "tools/m2d_ops/tests/test_ops_batch_budget_audit.py",
+        "docs/architecture/ci/ops1733-1734-deploys-20270102.json",
+        "docs/architecture/ci/ops1733-1734-budget-review-20270102.md"
       ],
       "limitations": "Estimativa e margem verificadas com entradas sintéticas; duração do deploy não comprova minutos faturados após o lote."
     },
@@ -1096,7 +1107,11 @@
         "docs/architecture/v10-local-delivery.md",
         "tools/m2d_ops/build_budget.py",
         "tools/m2d_ops/tests/test_build_budget.py",
-        "docs/architecture/inventories/v10-actions-cost-sample.json"
+        "docs/architecture/inventories/v10-actions-cost-sample.json",
+        "tools/m2d_ops/ops_batch_budget_audit.py",
+        "tools/m2d_ops/tests/test_ops_batch_budget_audit.py",
+        "docs/architecture/ci/ops1733-1734-deploys-20270102.json",
+        "docs/architecture/ci/ops1733-1734-budget-review-20270102.md"
       ],
       "limitations": "O cálculo aceita observações de concorrência e reserva; não coleta automaticamente os builds de todos os projetos."
     },
@@ -1124,7 +1139,11 @@
         "tools/m2d_ops/build_budget.py",
         "tools/m2d_ops/tests/test_build_budget.py",
         "tools/m2d_ops/promotion_review.py",
-        "tools/m2d_ops/tests/test_promotion_review.py"
+        "tools/m2d_ops/tests/test_promotion_review.py",
+        "tools/m2d_ops/ops_batch_budget_audit.py",
+        "tools/m2d_ops/tests/test_ops_batch_budget_audit.py",
+        "docs/architecture/ci/ops1733-1734-deploys-20270102.json",
+        "docs/architecture/ci/ops1733-1734-budget-review-20270102.md"
       ],
       "limitations": "A projeção e a revisão de promoção cobrem reserva e observações antigas; a concorrência da equipe deve ser conferida externamente."
     },
@@ -1248,9 +1267,12 @@
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
         "docs/architecture/inventories/v10-actions-cost-sample.json",
-        "tests/ci/workflow-inventory.test.mjs"
+        "tests/ci/workflow-inventory.test.mjs",
+        "tools/ci/gat08-local-replay.mjs",
+        "docs/architecture/ci/gat08-local-replay-20270102.json",
+        "docs/architecture/ci/gat08-local-replay-20270102.md"
       ],
-      "limitations": "Amostras por SHA medem duração de jobs, não economia causal nem minutos faturados. Falta comparação controlada antes/depois."
+      "limitations": "Replay local mediu tempo e arquivos em tres bundles; a amostra nao mede equivalencia de assercoes, navegadores, builds ou custo faturado. Comparacao pareada hospedada permanece pendente."
     },
     {
       "id": "GAT-09",
@@ -1484,7 +1506,14 @@
       "source": "45e60cf105aefffa903469bfddcc40a301bdfdb5",
       "development": "e3debc73dd849d440448618aade77307ae532c3e",
       "workflowsPassed": 15,
-      "hosted": "Prévia 6b385424a65ed7bb771889c5 (21s), SHA exato; 1 workflow ignorado. Navegação e referências contratuais verificadas localmente. Sem homologação autenticada hospedada."
+      "hosted": "Prévia 6b385424a65ed7bb771889c5 (16s), SHA exato; 1 workflow ignorado. Navegação e referências contratuais verificadas localmente. Sem homologação autenticada hospedada."
+    },
+    {
+      "pr": 1734,
+      "source": "e2ace0a66fea360fd88ffee41717c8226594665c",
+      "development": "5a0ce9234bdb54d60bf5ac7b434c3a669ea216d4",
+      "workflowsPassed": 18,
+      "hosted": "Previa 6b38593cd03642d4174587ac (16s), SHA exato; 1 workflow ignorado. Chromium local com API sintetica para selecao de colecoes. Homologacao autenticada hospedada separada."
     }
   ],
   "progress": {

@@ -1,0 +1,209 @@
+{
+  "schema": "GAT08LocalReplay/1",
+  "node": "v24.20.0",
+  "sourceHashes": {
+    "tools/ci/select-test-bundles.mjs": "248725c7fba062fbbfb9192d213f52d8a749c523310d61a81941f680a9e66f7e",
+    "tools/ci/test-impact-bundles.json": "5c8864fb13d90a06e15e6af6e1a0ac702ab4ee6b080cf1b3116550b40eec5032"
+  },
+  "cohort": [
+    "access-surface",
+    "buyer-configuration-boundary",
+    "shared-scene"
+  ],
+  "baseline": [
+    "app/viewer/scene-adapters.test.mjs",
+    "tests/access-postgres-lifecycle.test.mjs",
+    "tests/auth-first-login-recovery.test.mjs",
+    "tests/buyer-configuration-endpoint.test.mjs",
+    "tests/ci/access-dto-boundary.test.mjs",
+    "tests/ci/access-surface-boundaries.test.mjs",
+    "tests/ci/local-buyer-config-server-contract.test.mjs",
+    "tests/ci/v5-preflight-trigger-contract.test.cjs",
+    "tests/ci/viewer-price-wire-contract.test.cjs",
+    "tests/core-configuration-boundaries.test.cjs",
+    "tests/dom-v5-authority-boundary.test.cjs",
+    "tests/dom001-contract-ownership.test.cjs",
+    "tests/public-module-projection.test.cjs"
+  ],
+  "baselineRun": {
+    "files": 13,
+    "elapsedMs": 1326,
+    "status": 0
+  },
+  "results": [
+    {
+      "name": "access",
+      "paths": [
+        "netlify/access/identity-policy.mjs"
+      ],
+      "fallback": {
+        "enabled": false,
+        "reasons": []
+      },
+      "selectedBundleCount": 2,
+      "selectedFiles": [
+        "app/viewer/scene-adapters.test.mjs",
+        "tests/access-postgres-lifecycle.test.mjs",
+        "tests/auth-first-login-recovery.test.mjs",
+        "tests/buyer-configuration-endpoint.test.mjs",
+        "tests/ci/access-dto-boundary.test.mjs",
+        "tests/ci/access-surface-boundaries.test.mjs",
+        "tests/ci/local-buyer-config-server-contract.test.mjs",
+        "tests/ci/v5-preflight-trigger-contract.test.cjs",
+        "tests/core-configuration-boundaries.test.cjs",
+        "tests/dom-v5-authority-boundary.test.cjs",
+        "tests/dom001-contract-ownership.test.cjs"
+      ],
+      "omittedFromCohort": [
+        "tests/ci/viewer-price-wire-contract.test.cjs",
+        "tests/public-module-projection.test.cjs"
+      ],
+      "run": {
+        "files": 11,
+        "elapsedMs": 1007,
+        "status": 0
+      }
+    },
+    {
+      "name": "buyer",
+      "paths": [
+        "netlify/functions/buyer-configuration.mjs"
+      ],
+      "fallback": {
+        "enabled": false,
+        "reasons": []
+      },
+      "selectedBundleCount": 1,
+      "selectedFiles": [
+        "app/viewer/scene-adapters.test.mjs",
+        "tests/buyer-configuration-endpoint.test.mjs",
+        "tests/ci/local-buyer-config-server-contract.test.mjs",
+        "tests/ci/v5-preflight-trigger-contract.test.cjs",
+        "tests/core-configuration-boundaries.test.cjs",
+        "tests/dom-v5-authority-boundary.test.cjs",
+        "tests/dom001-contract-ownership.test.cjs"
+      ],
+      "omittedFromCohort": [
+        "tests/access-postgres-lifecycle.test.mjs",
+        "tests/auth-first-login-recovery.test.mjs",
+        "tests/ci/access-dto-boundary.test.mjs",
+        "tests/ci/access-surface-boundaries.test.mjs",
+        "tests/ci/viewer-price-wire-contract.test.cjs",
+        "tests/public-module-projection.test.cjs"
+      ],
+      "run": {
+        "files": 7,
+        "elapsedMs": 858,
+        "status": 0
+      }
+    },
+    {
+      "name": "scene",
+      "paths": [
+        "app/data/scene-data.js"
+      ],
+      "fallback": {
+        "enabled": false,
+        "reasons": []
+      },
+      "selectedBundleCount": 4,
+      "selectedFiles": [],
+      "omittedFromCohort": [
+        "app/viewer/scene-adapters.test.mjs",
+        "tests/access-postgres-lifecycle.test.mjs",
+        "tests/auth-first-login-recovery.test.mjs",
+        "tests/buyer-configuration-endpoint.test.mjs",
+        "tests/ci/access-dto-boundary.test.mjs",
+        "tests/ci/access-surface-boundaries.test.mjs",
+        "tests/ci/local-buyer-config-server-contract.test.mjs",
+        "tests/ci/v5-preflight-trigger-contract.test.cjs",
+        "tests/ci/viewer-price-wire-contract.test.cjs",
+        "tests/core-configuration-boundaries.test.cjs",
+        "tests/dom-v5-authority-boundary.test.cjs",
+        "tests/dom001-contract-ownership.test.cjs",
+        "tests/public-module-projection.test.cjs"
+      ],
+      "run": {
+        "files": 0,
+        "elapsedMs": 0,
+        "status": 0
+      }
+    },
+    {
+      "name": "unknown",
+      "paths": [
+        "unclassified/new-file.xyz"
+      ],
+      "fallback": {
+        "enabled": true,
+        "reasons": [
+          "unclassified-path"
+        ],
+        "policy": "Select every catalogued bundle and preserve all existing path-triggered workflows. This first version is advisory; it never skips a workflow."
+      },
+      "selectedBundleCount": 18,
+      "selectedFiles": [
+        "app/viewer/scene-adapters.test.mjs",
+        "tests/access-postgres-lifecycle.test.mjs",
+        "tests/auth-first-login-recovery.test.mjs",
+        "tests/buyer-configuration-endpoint.test.mjs",
+        "tests/ci/access-dto-boundary.test.mjs",
+        "tests/ci/access-surface-boundaries.test.mjs",
+        "tests/ci/local-buyer-config-server-contract.test.mjs",
+        "tests/ci/v5-preflight-trigger-contract.test.cjs",
+        "tests/ci/viewer-price-wire-contract.test.cjs",
+        "tests/core-configuration-boundaries.test.cjs",
+        "tests/dom-v5-authority-boundary.test.cjs",
+        "tests/dom001-contract-ownership.test.cjs",
+        "tests/public-module-projection.test.cjs"
+      ],
+      "omittedFromCohort": [],
+      "run": {
+        "files": 13,
+        "elapsedMs": 1407,
+        "status": 0
+      }
+    },
+    {
+      "name": "ci",
+      "paths": [
+        "tools/ci/select-test-bundles.mjs"
+      ],
+      "fallback": {
+        "enabled": true,
+        "reasons": [
+          "unclassified-path",
+          "test-selection-or-ci-infrastructure-changed"
+        ],
+        "policy": "Select every catalogued bundle and preserve all existing path-triggered workflows. This first version is advisory; it never skips a workflow."
+      },
+      "selectedBundleCount": 18,
+      "selectedFiles": [
+        "app/viewer/scene-adapters.test.mjs",
+        "tests/access-postgres-lifecycle.test.mjs",
+        "tests/auth-first-login-recovery.test.mjs",
+        "tests/buyer-configuration-endpoint.test.mjs",
+        "tests/ci/access-dto-boundary.test.mjs",
+        "tests/ci/access-surface-boundaries.test.mjs",
+        "tests/ci/local-buyer-config-server-contract.test.mjs",
+        "tests/ci/v5-preflight-trigger-contract.test.cjs",
+        "tests/ci/viewer-price-wire-contract.test.cjs",
+        "tests/core-configuration-boundaries.test.cjs",
+        "tests/dom-v5-authority-boundary.test.cjs",
+        "tests/dom001-contract-ownership.test.cjs",
+        "tests/public-module-projection.test.cjs"
+      ],
+      "omittedFromCohort": [],
+      "run": {
+        "files": 13,
+        "elapsedMs": 1321,
+        "status": 0
+      }
+    }
+  ],
+  "limitations": [
+    "One local run per case, fixed order; timing includes process startup and cache effects.",
+    "Only literal node --test file coverage within the stated cohort; no assertion equivalence or browser/build coverage claimed.",
+    "Selector is advisory; existing CI jobs still run. No billed-minute or causal hosted savings measured."
+  ]
+}

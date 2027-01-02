@@ -102,11 +102,11 @@
     "javascriptFilesScanned": 89,
     "inlineJavaScriptBlocksScanned": 5,
     "javascriptSinkSites": 621,
-    "javascriptTextSourceRecords": 442,
+    "javascriptTextSourceRecords": 443,
     "javascriptTextSourceRecordsActive": 303,
     "javascriptTextSourceRecordsPassedButUnused": 0,
     "javascriptTextSourceRecordsUnconsumed": 0,
-    "javascriptTextSourceRecordsNeedsFlowReview": 61,
+    "javascriptTextSourceRecordsNeedsFlowReview": 62,
     "javascriptTextSourceRecordsDiagnostic": 77,
     "javascriptTextSourceRecordsWithSinkLinks": 160,
     "javascriptTextSourceSinkLinks": 161,
@@ -135,7 +135,7 @@
       "config-default-section-label": 8,
       "config-default-stage-label": 4,
       "detail-heading": 2,
-      "error-message-source": 144,
+      "error-message-source": 145,
       "fixed-configurator-copy": 122,
       "fixed-viewer-copy": 19,
       "pricebook-disclaimer": 1,
@@ -147,8 +147,8 @@
       "video-title": 1
     },
     "excludedJavaScriptSinks": 30,
-    "javascriptStaticValues": 51,
-    "javascriptDynamicOrMixedValues": 570,
+    "javascriptStaticValues": 49,
+    "javascriptDynamicOrMixedValues": 572,
     "javascriptParseErrors": 0,
     "javascriptNotScannedSources": 0,
     "javascriptNotScannedInlineBlocks": 0,
@@ -164,7 +164,7 @@
     "exactExpressionDuplicateGroups": 106,
     "exactExpressionDuplicateOccurrences": 377,
     "exactExpressionOccurrencesBeyondFirst": 271,
-    "distinctExactStaticValues": 540,
+    "distinctExactStaticValues": 538,
     "exactStaticValueDuplicateGroups": 58,
     "exactStaticValueDuplicateOccurrences": 229,
     "exactStaticValueOccurrencesBeyondFirst": 171
@@ -11475,7 +11475,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "53e3f0eee1b06294"
     },
     {
@@ -11497,7 +11497,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "ea9db90872cb3926"
     },
     {
@@ -11521,7 +11521,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "fcebf3520a6a6a28"
     },
     {
@@ -11546,7 +11546,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "c753151ab6d27aee"
     },
     {
@@ -11570,7 +11570,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "2757fb55fc0b66ee"
     },
     {
@@ -11594,7 +11594,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "91ad0c65adf18057"
     },
     {
@@ -11618,7 +11618,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "e54a8582a5966519"
     },
     {
@@ -11642,7 +11642,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "44c1618767403899"
     },
     {
@@ -11666,7 +11666,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "63b6bc97dc78ee5c"
     },
     {
@@ -11690,7 +11690,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "fa4a3afc6a352de2"
     },
     {
@@ -11714,7 +11714,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "2c1566295dd16b06"
     },
     {
@@ -11736,7 +11736,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "e126f257f998f3f0"
     },
     {
@@ -11760,7 +11760,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "7c67c4022be5b9bd"
     },
     {
@@ -11789,7 +11789,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "cf57b77e5222a9c8"
     },
     {
@@ -11813,7 +11813,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "91d7effd091fc042"
     },
     {
@@ -11837,7 +11837,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "f9d6f04c85d255be"
     },
     {
@@ -11861,7 +11861,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "044c983d219318f1"
     },
     {
@@ -11887,7 +11887,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "2e31be6ba4c6a3bc"
     },
     {
@@ -11912,12 +11912,12 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
       "id": "f50297afb94df7c4"
     },
     {
       "source": "app/admin/campaign-admin.mjs",
-      "line": 487,
+      "line": 490,
       "column": 23,
       "kind": "javascript-sink",
       "sink": "helper:element",
@@ -11938,12 +11938,12 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
-      "id": "8b7e4f118fbed86f"
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
+      "id": "35575c572f41751b"
     },
     {
       "source": "app/admin/campaign-admin.mjs",
-      "line": 499,
+      "line": 502,
       "column": 21,
       "kind": "javascript-sink",
       "sink": "helper:element",
@@ -11964,12 +11964,12 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
-      "id": "d85ac946e5d50f91"
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
+      "id": "6c04480dc4f591ee"
     },
     {
       "source": "app/admin/campaign-admin.mjs",
-      "line": 514,
+      "line": 517,
       "column": 21,
       "kind": "javascript-sink",
       "sink": "helper:element",
@@ -11988,12 +11988,12 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
-      "id": "4f9586b500f5f9f9"
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
+      "id": "5ba5102cbd1ce622"
     },
     {
       "source": "app/admin/campaign-admin.mjs",
-      "line": 515,
+      "line": 518,
       "column": 21,
       "kind": "javascript-sink",
       "sink": "helper:element",
@@ -12012,8 +12012,8 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
-      "id": "baef41e2baa873ef"
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
+      "id": "0d6cc6691d580fd6"
     },
     {
       "source": "app/admin/commercial-assignments-admin.mjs",
@@ -18521,7 +18521,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
       "id": "e5805b29a55496f8"
     },
     {
@@ -18543,21 +18543,19 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
       "id": "6445be6d40acca88"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 46,
+      "line": 51,
       "column": 63,
       "kind": "javascript-sink",
       "sink": "property:alt",
       "attribute": "alt",
-      "expression": "\"Cena da cozinha\"",
-      "value": "Cena da cozinha",
-      "literalSegments": [
-        "Cena da cozinha"
-      ],
+      "expression": "scene.label",
+      "value": null,
+      "literalSegments": [],
       "constantCandidates": [],
       "classification": "unreviewed",
       "classificationHints": [
@@ -18567,12 +18565,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
-      "id": "5bd2cb5448312122"
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "id": "6bdc14e9611ef08a"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 77,
+      "line": 82,
       "column": 30,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -18591,12 +18589,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
-      "id": "a5021515106bbbfb"
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "id": "b11cba007aa2d8f5"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 98,
+      "line": 103,
       "column": 19,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -18615,12 +18613,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
-      "id": "ea54b2a770f07a85"
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "id": "958eaefdbd0bc0d7"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 116,
+      "line": 121,
       "column": 29,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -18641,12 +18639,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
-      "id": "b986f4f2298d5b04"
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "id": "afb3b91ec3fc68f9"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 123,
+      "line": 128,
       "column": 29,
       "kind": "javascript-sink",
       "sink": "call:createTextNode",
@@ -18663,36 +18661,37 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
-      "id": "00e14b60c9bd977c"
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "id": "43f49e327d9ab8af"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 129,
+      "line": 134,
       "column": 29,
       "kind": "javascript-sink",
       "sink": "call:createTextNode",
       "attribute": null,
-      "expression": "\"Iluminação\"",
-      "value": "Iluminação",
+      "expression": "scene.entities.find(entity => entity.id === id).label || \"Iluminação\"",
+      "value": null,
       "literalSegments": [
         "Iluminação"
       ],
       "constantCandidates": [],
       "classification": "unreviewed",
       "classificationHints": [
-        "review-consumer"
+        "review-consumer",
+        "possible-product-or-v5-content"
       ],
       "owner": "config",
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
-      "id": "d0ce98d7637a4d55"
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "id": "e83ea0292ffde6b7"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 140,
+      "line": 146,
       "column": 31,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -18713,12 +18712,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
-      "id": "6c799cda908b8cb3"
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "id": "31e64d04fc0d8dad"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 145,
+      "line": 151,
       "column": 29,
       "kind": "javascript-sink",
       "sink": "call:createTextNode",
@@ -18736,12 +18735,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
-      "id": "e2d14e212fe968bb"
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "id": "0349d84714bcdcd1"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 152,
+      "line": 158,
       "column": 9,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -18758,12 +18757,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
-      "id": "e37c33a817ea008a"
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "id": "54f66ea91a5d1426"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 163,
+      "line": 169,
       "column": 21,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -18782,8 +18781,8 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
-      "id": "e49a1a1cff5328c6"
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "id": "332d7a51979f2e8d"
     },
     {
       "source": "app/config/index.html",
@@ -42116,7 +42115,7 @@
     },
     {
       "source": "app/admin/campaign-admin.mjs",
-      "line": 468,
+      "line": 471,
       "column": 124,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -42143,57 +42142,18 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
-      "id": "1f6a1de4c7e1ca2d"
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
+      "id": "4cda4f17a61c660d"
     },
     {
       "source": "app/admin/campaign-admin.mjs",
-      "line": 541,
-      "column": 67,
+      "line": 557,
+      "column": 41,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
       "sourceRole": "error-message-source",
       "sourceBinding": "Error constructor",
-      "valuePath": "then",
-      "expression": "\"Sem permissão para gerenciar campanhas.\"",
-      "value": "Sem permissão para gerenciar campanhas.",
-      "literalSegments": [
-        "Sem permissão para gerenciar campanhas."
-      ],
-      "classification": "unreviewed",
-      "classificationHints": [
-        "source-needs-consumer-and-domain-review"
-      ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
-      "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
-      ],
-      "sourceExpression": "response.status === 403 ? \"Sem permissão para gerenciar campanhas.\" : \"Não foi possível carregar o catálogo.\"",
-      "selectionOperators": [
-        {
-          "kind": "conditional",
-          "operator": "?:",
-          "line": 541,
-          "expression": "response.status === 403 ? \"Sem permissão para gerenciar campanhas.\" : \"Não foi possível carregar o catálogo.\""
-        }
-      ],
-      "owner": "admin",
-      "routeConsumers": [
-        "/admin"
-      ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
-      "id": "35ed4a4ef7585802"
-    },
-    {
-      "source": "app/admin/campaign-admin.mjs",
-      "line": 541,
-      "column": 111,
-      "kind": "javascript-text-source",
-      "sink": "source:error-message-source",
-      "sourceRole": "error-message-source",
-      "sourceBinding": "Error constructor",
-      "valuePath": "else",
+      "valuePath": "",
       "expression": "\"Não foi possível carregar o catálogo.\"",
       "value": "Não foi possível carregar o catálogo.",
       "literalSegments": [
@@ -42208,25 +42168,18 @@
       "consumerEvidence": [
         "no bounded display flow has been linked yet; review the catch/source boundary"
       ],
-      "sourceExpression": "response.status === 403 ? \"Sem permissão para gerenciar campanhas.\" : \"Não foi possível carregar o catálogo.\"",
-      "selectionOperators": [
-        {
-          "kind": "conditional",
-          "operator": "?:",
-          "line": 541,
-          "expression": "response.status === 403 ? \"Sem permissão para gerenciar campanhas.\" : \"Não foi possível carregar o catálogo.\""
-        }
-      ],
+      "sourceExpression": "\"Não foi possível carregar o catálogo.\"",
+      "selectionOperators": [],
       "owner": "admin",
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
-      "id": "a59f343a97e01d31"
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
+      "id": "225ceb5410a56ed4"
     },
     {
       "source": "app/admin/campaign-admin.mjs",
-      "line": 543,
+      "line": 559,
       "column": 174,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -42253,12 +42206,12 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
-      "id": "bdca2109c23b0e17"
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
+      "id": "f95a251b3e17fa17"
     },
     {
       "source": "app/admin/campaign-admin.mjs",
-      "line": 560,
+      "line": 577,
       "column": 25,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -42285,12 +42238,12 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
-      "id": "433bfe7ad483c7a2"
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
+      "id": "d05249edcb11c57c"
     },
     {
       "source": "app/admin/campaign-admin.mjs",
-      "line": 590,
+      "line": 608,
       "column": 41,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -42317,12 +42270,12 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
-      "id": "4f74d816c8768bfd"
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
+      "id": "2d3dd6d91a056f2c"
     },
     {
       "source": "app/admin/campaign-admin.mjs",
-      "line": 608,
+      "line": 626,
       "column": 30,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -42349,12 +42302,12 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
-      "id": "81f6dd44039022d6"
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
+      "id": "0628bbc6ef787d5b"
     },
     {
       "source": "app/admin/campaign-admin.mjs",
-      "line": 634,
+      "line": 653,
       "column": 113,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -42381,12 +42334,12 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
-      "id": "a5270a3fcea7f506"
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
+      "id": "6c04f37907bcf895"
     },
     {
       "source": "app/admin/campaign-admin.mjs",
-      "line": 638,
+      "line": 658,
       "column": 119,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -42413,8 +42366,8 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f",
-      "id": "b87661d2096206fe"
+      "sourceSha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4",
+      "id": "7eba3f513f603f8c"
     },
     {
       "source": "app/app.js",
@@ -42650,7 +42603,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
       "id": "e8416ba5c497705e"
     },
     {
@@ -42682,7 +42635,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
       "id": "6e514db121271f66"
     },
     {
@@ -42714,8 +42667,40 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519",
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
       "id": "5e1024e0f27dae60"
+    },
+    {
+      "source": "app/config/campaign-workspace.js",
+      "line": 42,
+      "column": 25,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "Error constructor",
+      "valuePath": "",
+      "expression": "\"unsupported_lighting\"",
+      "value": "unsupported_lighting",
+      "literalSegments": [
+        "unsupported_lighting"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"unsupported_lighting\"",
+      "selectionOperators": [],
+      "owner": "config",
+      "routeConsumers": [
+        "/config/"
+      ],
+      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "id": "7eafbec00e6103f8"
     },
     {
       "source": "app/core/admin-bootstrap-retry.mjs",
@@ -43205,6 +43190,37 @@
       ],
       "sourceSha256": "0eab41427aea9684c52d8ea2b3c1f5e4019a527a7ab37f444ccf61372fed1926",
       "id": "155f7e7dd617e728"
+    },
+    {
+      "source": "app/core/campaign-configuration-resolver.js",
+      "line": 27,
+      "column": 75,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"Complete scene resources required\"",
+      "value": "Complete scene resources required",
+      "literalSegments": [
+        "Complete scene resources required"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"Complete scene resources required\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [],
+      "sourceRouteOwnership": "unresolved",
+      "sourceSha256": "90bbd9b697541611c4b40c9631c291f7bf50f98d2c38fc744da24fad1163698e",
+      "id": "c109c8093d8facb3"
     },
     {
       "source": "app/core/campaign-contract.js",
@@ -43749,7 +43765,7 @@
     },
     {
       "source": "app/core/public-campaign-context.js",
-      "line": 19,
+      "line": 21,
       "column": 27,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -43778,12 +43794,12 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "79e7f8e09f125c9de10fc7090b2de1c967e876fa55b09a614b01c9e737ecba60",
-      "id": "3329e24f085f4612"
+      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "id": "b33612eab1075cc9"
     },
     {
       "source": "app/core/public-campaign-context.js",
-      "line": 27,
+      "line": 29,
       "column": 78,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -43812,12 +43828,12 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "79e7f8e09f125c9de10fc7090b2de1c967e876fa55b09a614b01c9e737ecba60",
-      "id": "353562e4521046ff"
+      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "id": "d960420038e2ae3e"
     },
     {
       "source": "app/core/public-campaign-context.js",
-      "line": 30,
+      "line": 32,
       "column": 80,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -43846,12 +43862,12 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "79e7f8e09f125c9de10fc7090b2de1c967e876fa55b09a614b01c9e737ecba60",
-      "id": "63e1ef407ea54eae"
+      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "id": "3cd726874a992859"
     },
     {
       "source": "app/core/public-campaign-context.js",
-      "line": 34,
+      "line": 36,
       "column": 129,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -43880,12 +43896,12 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "79e7f8e09f125c9de10fc7090b2de1c967e876fa55b09a614b01c9e737ecba60",
-      "id": "e4559c17af71a11b"
+      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "id": "2a2b87068453a5d3"
     },
     {
       "source": "app/core/public-campaign-context.js",
-      "line": 43,
+      "line": 45,
       "column": 58,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -43914,12 +43930,12 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "79e7f8e09f125c9de10fc7090b2de1c967e876fa55b09a614b01c9e737ecba60",
-      "id": "e870b286fc20a446"
+      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "id": "23ab186ebdec7a71"
     },
     {
       "source": "app/core/public-campaign-context.js",
-      "line": 56,
+      "line": 58,
       "column": 27,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -43948,12 +43964,12 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "79e7f8e09f125c9de10fc7090b2de1c967e876fa55b09a614b01c9e737ecba60",
-      "id": "4677edaa35868456"
+      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "id": "45b477dc0f8508e4"
     },
     {
       "source": "app/core/public-campaign-context.js",
-      "line": 62,
+      "line": 64,
       "column": 29,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -43982,12 +43998,12 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "79e7f8e09f125c9de10fc7090b2de1c967e876fa55b09a614b01c9e737ecba60",
-      "id": "aab25deca3358d46"
+      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "id": "d690db711a7b9cc7"
     },
     {
       "source": "app/core/public-campaign-context.js",
-      "line": 67,
+      "line": 69,
       "column": 29,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44016,12 +44032,12 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "79e7f8e09f125c9de10fc7090b2de1c967e876fa55b09a614b01c9e737ecba60",
-      "id": "2ea904efde831910"
+      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "id": "7368eff02ee87b81"
     },
     {
       "source": "app/core/public-campaign-context.js",
-      "line": 77,
+      "line": 79,
       "column": 39,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44050,12 +44066,12 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "79e7f8e09f125c9de10fc7090b2de1c967e876fa55b09a614b01c9e737ecba60",
-      "id": "08e4d4f1f5476447"
+      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "id": "24fb1e77873857ad"
     },
     {
       "source": "app/core/public-campaign-context.js",
-      "line": 91,
+      "line": 93,
       "column": 179,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44084,12 +44100,12 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "79e7f8e09f125c9de10fc7090b2de1c967e876fa55b09a614b01c9e737ecba60",
-      "id": "0b99dea2c5de5d1c"
+      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "id": "9ad0517d2d603902"
     },
     {
       "source": "app/core/public-campaign-context.js",
-      "line": 95,
+      "line": 97,
       "column": 52,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44118,8 +44134,8 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "79e7f8e09f125c9de10fc7090b2de1c967e876fa55b09a614b01c9e737ecba60",
-      "id": "5685ddca0d36f4bf"
+      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "id": "32f079f752dc34f9"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -60384,7 +60400,7 @@
     },
     {
       "path": "app/admin/campaign-admin.mjs",
-      "sha256": "ce08f73cac031c87087ae7d7a8277293fe9f6b82739e448ffa4f7ebc9fb5b00f"
+      "sha256": "c39ad07e024bac610d529b16fcf32496fa00223c62cb8a427934a86e88a91bd4"
     },
     {
       "path": "app/admin/commercial-assignments-admin.mjs",
@@ -60428,7 +60444,7 @@
     },
     {
       "path": "app/config/campaign-workspace.js",
-      "sha256": "f7c9ae7bd725b728723fc010ac77c2533dfea8d5d46a165c9209e4ae97a91519"
+      "sha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4"
     },
     {
       "path": "app/config/index.html",
@@ -60452,7 +60468,7 @@
     },
     {
       "path": "app/core/campaign-configuration-resolver.js",
-      "sha256": "ec1bec4b765e48696851db6cdae5460ad07e1372440ad26ba57837a6b641b9d8"
+      "sha256": "90bbd9b697541611c4b40c9631c291f7bf50f98d2c38fc744da24fad1163698e"
     },
     {
       "path": "app/core/campaign-contract.js",
@@ -60560,7 +60576,7 @@
     },
     {
       "path": "app/core/public-campaign-context.js",
-      "sha256": "79e7f8e09f125c9de10fc7090b2de1c967e876fa55b09a614b01c9e737ecba60"
+      "sha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1"
     },
     {
       "path": "app/core/public-module-projection.js",
