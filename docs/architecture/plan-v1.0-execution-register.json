@@ -959,9 +959,12 @@
         "app/core/commercial-resources.js",
         "app/commercial/commercial.mjs",
         "tests/commercial-service.test.mjs",
-        "tests/commercial-resources.test.cjs"
+        "tests/commercial-resources.test.cjs",
+        "app/core/campaign-publication.js",
+        "netlify/access/campaign-catalog-handler.mjs",
+        "tests/campaign-publication-audit.test.mjs"
       ],
-      "limitations": "Projeção local de eventos limita dados de autoria conforme o perfil e preserva revisão e horário. Retenção e projeção hospedadas permanecem pendentes."
+      "limitations": "Eventos comerciais e projeção por perfil têm testes locais. Publicações de campanha passam a registrar autor autenticado, hora, revisão e digest na mesma escrita CAS; consulta administrativa paginada e legado sem autoria foram testados localmente. Retenção e projeção hospedadas permanecem pendentes."
     },
     {
       "id": "COM-10",
@@ -1042,7 +1045,7 @@
         "docs/architecture/ci/ops1733-1734-deploys-20270102.json",
         "docs/architecture/ci/ops1733-1734-budget-review-20270102.md"
       ],
-      "limitations": "Projeção local testada; a leitura do ciclo e consumo de toda a equipe permanece uma observação externa por lote."
+      "limitations": "Projeção e reconciliação opcional de observações da equipe testadas localmente. Ciclo e consumo faturado da equipe continuam dependendo de leitura externa."
     },
     {
       "id": "OPS-02",
@@ -1059,7 +1062,7 @@
         "docs/architecture/ci/ops1733-1734-deploys-20270102.json",
         "docs/architecture/ci/ops1733-1734-budget-review-20270102.md"
       ],
-      "limitations": "Estimativa e margem verificadas com entradas sintéticas; duração do deploy não comprova minutos faturados após o lote."
+      "limitations": "Estimativa, margem e reconciliação de observações pré/pós lote testadas com entradas sintéticas. Duração de deploy não comprova minutos faturados."
     },
     {
       "id": "OPS-03",
@@ -1117,7 +1120,7 @@
         "docs/architecture/ci/ops1733-1734-deploys-20270102.json",
         "docs/architecture/ci/ops1733-1734-budget-review-20270102.md"
       ],
-      "limitations": "O cálculo aceita observações de concorrência e reserva; não coleta automaticamente os builds de todos os projetos."
+      "limitations": "A auditoria local compara builds ativos, limites, intervalos e latência quando fornecidos. Não coleta automaticamente builds ou consumo de todos os projetos."
     },
     {
       "id": "OPS-07",
@@ -1149,7 +1152,7 @@
         "docs/architecture/ci/ops1733-1734-deploys-20270102.json",
         "docs/architecture/ci/ops1733-1734-budget-review-20270102.md"
       ],
-      "limitations": "A projeção e a revisão de promoção cobrem reserva e observações antigas; a concorrência da equipe deve ser conferida externamente."
+      "limitations": "Projeção e revisão de promoção consideram reserva, observações antigas e concorrência declarada. Ausência ou inconsistência exige revisão; capacidade real depende de leitura externa."
     },
     {
       "id": "GAT-01",
@@ -1163,7 +1166,7 @@
         "tests/ci/test-impact-selector.test.mjs",
         "tests/ci/workflow-inventory.test.mjs"
       ],
-      "limitations": "Inventário estático e testes cobrem definições do Produto; efeitos externos e definições do Design System precisam de revisão própria."
+      "limitations": "Inventário estático e testes cobrem definições do Produto. O coordenador confirmou o gate da PR #164 do Design System na árvore idêntica à main 6b736d81f2098eef80c672f13ad766895d358f0a. Essa observação cobre apenas essa integração; efeitos externos e inventário completo do Design System permanecem em revisão."
     },
     {
       "id": "GAT-02",
@@ -1177,9 +1180,12 @@
         "tests/ci/test-impact-selector.test.mjs",
         "docs/architecture/inventories/v10-actions-cost-sample.json",
         "tests/ci/workflow-inventory.test.mjs",
-        "docs/architecture/ci/gat-02-03-access-assertion-review.md"
+        "docs/architecture/ci/gat-02-03-access-assertion-review.md",
+        "docs/architecture/ci/gat-02-03-offline-projection-review.json",
+        "docs/architecture/ci/gat-02-03-offline-projection-review.md",
+        "tests/ci/gat02-03-offline-projection-review.test.cjs"
       ],
-      "limitations": "Revisao limitada das assercoes de acesso distingue recursos e efeitos. A cobertura semantica dos demais gates permanece parcial."
+      "limitations": "Revisões locais distinguem asserções de acesso e repetição do mesmo script offline. Contextos distintos de workflow e provas hospedadas ou de navegador permanecem separados; cobertura semântica integral segue parcial."
     },
     {
       "id": "GAT-03",
@@ -1193,9 +1199,12 @@
         "tests/ci/test-impact-selector.test.mjs",
         "docs/architecture/inventories/v10-actions-cost-sample.json",
         "tests/ci/workflow-inventory.test.mjs",
-        "docs/architecture/ci/gat-02-03-access-assertion-review.md"
+        "docs/architecture/ci/gat-02-03-access-assertion-review.md",
+        "docs/architecture/ci/gat-02-03-offline-projection-review.json",
+        "docs/architecture/ci/gat-02-03-offline-projection-review.md",
+        "tests/ci/gat02-03-offline-projection-review.test.cjs"
       ],
-      "limitations": "Revisao limitada das assercoes de acesso distingue recursos e efeitos. A cobertura semantica dos demais gates permanece parcial."
+      "limitations": "Revisões locais distinguem asserções de acesso e repetição do mesmo script offline. Contextos distintos de workflow e provas hospedadas ou de navegador permanecem separados; cobertura semântica integral segue parcial."
     },
     {
       "id": "GAT-04",
@@ -1385,6 +1394,13 @@
   },
   "integratedBatches": [
     {
+      "pr": 1736,
+      "source": "5b9a801341ff315d14be8bde3dad7cad55bab6e2",
+      "development": "2ee9ce69381543352b85b3c88ee7a71837548528",
+      "workflowsPassed": 30,
+      "hosted": "Prévia 6b386a7fb51f8c18326d30a8 no SHA exato; 5 workflows ignorados. Tratamento de acesso validado localmente, sem nova homologação autenticada."
+    },
+    {
       "pr": 1700,
       "source": "0ff132c1247a95278f0c0a634c2a9b6893f52f21",
       "development": "53bbc45d62d9a8aaa6c5341cb35c23a5af896e2e",
@@ -1552,6 +1568,17 @@
     "limitation": "Não comprova autenticação ou papéis reais."
   },
   "mainPromotions": [
+    {
+      "pr": 1737,
+      "source": "3d02aad059a42564bdddfe7e7aee422de2fab38a",
+      "main": "7e7c13e562c20f6157114d8b9cbbc67803582fbf",
+      "workflowsPassed": 23,
+      "preview": "6b386bbc232702239aff5e31",
+      "productionDeploy": "6b386cafa516fbad7185df28",
+      "deploySeconds": 14,
+      "verification": "Deploy de produção ready; /access/manage.js HTTP 200 com tratamento 401/403. Árvore da origem b150919780c92830253fdbdbebb7d9711c75df74 idêntica à integração. 3 workflows ignorados.",
+      "scope": "Tratamento de perda de sessão e permissão em gerenciamento de acesso, sem mudança de direitos."
+    },
     {
       "pr": 1732,
       "source": "18054722d50708b3a13d5522a1826d87b4b73b06",

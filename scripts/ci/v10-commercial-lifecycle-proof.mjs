@@ -24,7 +24,7 @@ export async function writeProof({ env, store, target = TARGET }) {
   }
   const at = "2027-01-15T12:00:00.000Z";
   const catalog = prepareCampaigns();
-  const first = await publication.publishCampaignCatalog({ store, expectedRevision: 0, catalog, disclosureApproved: true });
+  const first = await publication.publishCampaignCatalog({ actorId: "synthetic-fixture", store, expectedRevision: 0, catalog, disclosureApproved: true });
   assert.equal(first.code, "published_verified");
   const published = prepareFixture().value;
   const state = { schemaVersion: "ViewerState2D 2.2",
@@ -57,7 +57,7 @@ export async function writeProof({ env, store, target = TARGET }) {
       period: { start: "2000-01-01", end: "2100-01-31" } });
     return next;
   });
-  const race = await Promise.all(candidates.map(candidate => publication.publishCampaignCatalog({
+  const race = await Promise.all(candidates.map(candidate => publication.publishCampaignCatalog({ actorId: "synthetic-fixture",
     store, expectedRevision: 1, catalog: candidate, disclosureApproved: true
   })));
   assert.equal(race.filter(r => r.ok).length, 1, "LIFECYCLE_CAMPAIGN_CAS");

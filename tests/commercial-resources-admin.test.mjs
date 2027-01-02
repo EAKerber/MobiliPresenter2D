@@ -28,7 +28,7 @@ const catalog={schemaVersion:contract.SCHEMA,campaigns:[{id:"campaign-1",revisio
     moduleRules:{"module-01":{moduleRevision:1}}}],
   bindings:[{campaignId:"campaign-1",roomId:"room-1",unitId:null,collectionId:"collection-1",
     collectionRevision:1,priceBookRevision:1}],disclosures:[]};
-assert.equal((await campaign.publishCampaignCatalog({store:stores["campaign-catalog-v1"],expectedRevision:0,catalog})).ok,true);
+assert.equal((await campaign.publishCampaignCatalog({ actorId: "synthetic-fixture",store:stores["campaign-catalog-v1"],expectedRevision:0,catalog})).ok,true);
 let user=null;
 const handler=createCommercialResourcesHandler({getUser:async()=>user,storeFor:(_,name)=>stores[name]});
 const req=(method,body,origin="https://example.test")=>new Request("https://example.test/api/commercial-resources",{

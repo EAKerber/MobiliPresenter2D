@@ -240,29 +240,29 @@ test("publication uses conditional writes, immutable revisions and readback", as
     }
   };
   const catalog = fixture();
-  const first = await publication.publishCampaignCatalog({ store, expectedRevision: 0, catalog });
+  const first = await publication.publishCampaignCatalog({ actorId: "test-admin", store, expectedRevision: 0, catalog });
   assert.equal(first.code, "published_verified");
   assert.equal(first.value.revision, 1);
-  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 0, catalog })).code, "revision_conflict");
+  assert.equal((await publication.publishCampaignCatalog({ actorId: "test-admin", store, expectedRevision: 0, catalog })).code, "revision_conflict");
   const changed = structuredClone(catalog);
   changed.campaigns[0].changes.push({ kind: "extended", recordedAt: "2027-01-12T12:00:00.000Z",
     reason: "Extension", period: { start: "2027-01-01", end: "2027-02-10" } });
   changed.campaigns[0].revision++;
-  const second = await publication.publishCampaignCatalog({ store, expectedRevision: 1, catalog: changed });
+  const second = await publication.publishCampaignCatalog({ actorId: "test-admin", store, expectedRevision: 1, catalog: changed });
   assert.equal(second.value.revision, 2);
   assert.deepEqual(second.value.history[0].catalog, catalog);
   const tampered = structuredClone(changed);
   tampered.priceBooks[0].pricing.roles.itemBase["cabinet-v1"].cents++;
-  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 2, catalog: tampered })).code, "history_conflict");
+  assert.equal((await publication.publishCampaignCatalog({ actorId: "test-admin", store, expectedRevision: 2, catalog: tampered })).code, "history_conflict");
   const erased = structuredClone(changed);
   erased.campaigns[0].changes = [];
   erased.campaigns[0].revision++;
-  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 2, catalog: erased })).code, "history_conflict");
+  assert.equal((await publication.publishCampaignCatalog({ actorId: "test-admin", store, expectedRevision: 2, catalog: erased })).code, "history_conflict");
   assert.equal(writes, 2);
   const concurrent = structuredClone(changed);
   concurrent.campaigns[1].name = "Beta updated";
   concurrent.campaigns[1].revision++;
-  const results = await Promise.all([1, 2].map(() => publication.publishCampaignCatalog({ store, expectedRevision: 2, catalog: concurrent })));
+  const results = await Promise.all([1, 2].map(() => publication.publishCampaignCatalog({ actorId: "test-admin", store, expectedRevision: 2, catalog: concurrent })));
   assert.equal(results.filter(result => result.ok).length, 1);
   assert.equal(results.filter(result => result.code === "source_etag_conflict").length, 1);
   assert.equal((await publication.readCampaignPublication(store)).value.revision, 3);
@@ -275,11 +275,11 @@ test("publication does not retry uncertain writes or accept invalid readback", a
     async getWithMetadata() { return null; },
     async setJSON() { writes++; throw new Error("connection lost after write"); }
   };
-  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 0, catalog: fixture() })).code,
+  assert.equal((await publication.publishCampaignCatalog({ actorId: "test-admin", store, expectedRevision: 0, catalog: fixture() })).code,
     "publication_outcome_unknown");
   assert.equal(writes, 1);
   const lost = { ...store, async setJSON() { return { modified: true, etag: "new" }; } };
-  assert.equal((await publication.publishCampaignCatalog({ store: lost, expectedRevision: 0, catalog: fixture() })).code,
+  assert.equal((await publication.publishCampaignCatalog({ actorId: "test-admin", store: lost, expectedRevision: 0, catalog: fixture() })).code,
     "readback_invalid");
   assert.equal(publication.validEnvelope({ schemaVersion: publication.SCHEMA, revision: 2, history: [], catalog: fixture() }), false);
 });
@@ -295,7 +295,7 @@ test("publication rejects missing bound module prices or rules without changing 
     assert.equal(publication.validEnvelope({ schemaVersion: publication.SCHEMA, revision: 1, history: [], catalog }), true);
     let reads = 0, writes = 0;
     const store = { async getWithMetadata() { reads++; return null; }, async setJSON() { writes++; } };
-    const result = await publication.publishCampaignCatalog({ store, expectedRevision: 0, catalog });
+    const result = await publication.publishCampaignCatalog({ actorId: "test-admin", store, expectedRevision: 0, catalog });
     assert.equal(result.code, "campaign_price_coverage_missing");
     assert.equal(result.status, 422);
     assert.equal(reads + writes, 0, "incomplete publication does not touch storage");
@@ -303,7 +303,7 @@ test("publication rejects missing bound module prices or rules without changing 
   const catalog = fixture();
   catalog.priceBooks[0].pricing.roles.itemBase["cabinet-v1"].cents = 0;
   const store = { async getWithMetadata() { return null; }, async setJSON() { throw Error("write reached"); } };
-  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 0, catalog })).code,
+  assert.equal((await publication.publishCampaignCatalog({ actorId: "test-admin", store, expectedRevision: 0, catalog })).code,
     "publication_outcome_unknown", "an explicit zero amount has coverage");
 });
 
@@ -401,9 +401,9 @@ test("legacy address links remain readable in history but require explicit repai
     }
   };
   assert.equal((await publication.readCampaignPublication(store)).kind, "valid");
-  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 2, catalog: legacy })).code,
+  assert.equal((await publication.publishCampaignCatalog({ actorId: "test-admin", store, expectedRevision: 2, catalog: legacy })).code,
     "invalid_campaign_catalog");
-  const repaired = await publication.publishCampaignCatalog({ store, expectedRevision: 2, catalog: corrected });
+  const repaired = await publication.publishCampaignCatalog({ actorId: "test-admin", store, expectedRevision: 2, catalog: corrected });
   assert.equal(repaired.code, "published_verified");
   assert.deepEqual(repaired.value.history[0].catalog, legacy);
   assert.deepEqual(repaired.value.history[1].catalog, legacy);
@@ -444,7 +444,7 @@ test("first publication cannot invent a campaign revision history",async()=>{
   const catalog=fixture();catalog.campaigns[0].revision=2;
   let writes=0;
   const store={async getWithMetadata(){return null;},async setJSON(){writes++;return {modified:true,etag:"x"};}};
-  const result=await publication.publishCampaignCatalog({store,expectedRevision:0,catalog});
+  const result=await publication.publishCampaignCatalog({ actorId: "test-admin",store,expectedRevision:0,catalog});
   assert.equal(result.code,"history_conflict");assert.equal(writes,0);
 });
 
