@@ -24,10 +24,13 @@
       const response = await fetch("/api/campaign-configurator?" + api.query(selected), { credentials: "same-origin", cache: "no-store" });
       if (!response.ok) throw new Error("buyer_unavailable");
       const buyer = api.validateWorkspace(await response.json());
-      const scene = window.CASA_EM_MODULOS_SCENE;
-      const context = await api.load(selected, scene);
+      const resources = window.CasaCampaignSceneBindings.createResourceRegistry([{
+        scene: window.CASA_EM_MODULOS_SCENE, catalog: window.CASA_EM_MODULOS_CATALOG,
+        masks: window.CASA_EM_MODULOS_MASK_DATA
+      }]);
+      const { context, resources: resolved } = await api.loadScene(selected, resources);
+      const { scene, catalog, masks } = resolved;
       const allowed = new Set(context.modules.filter(item => item.status === "available").map(item => item.id));
-      const catalog = window.CASA_EM_MODULOS_CATALOG;
       const products = catalog.modules.filter(item => allowed.has(item.entityId) && buyer.objects[item.entityId]);
       if (!allowed.size || products.length !== allowed.size) throw new Error("unsupported_modules");
       const core = window.CasaModulesCore, visibility = window.CasaModulesVisibility;
@@ -52,7 +55,7 @@
       const layers = el("div"); layers.className = "campaign-layers";
       const hotspots = el("div"); hotspots.className = "scene-hotspots";
       stage.append(base, layers, hotspots); host.append(stage);
-      component.renderLayers(scene, base, layers, window.CASA_EM_MODULOS_MASK_DATA);
+      component.renderLayers(scene, base, layers, masks);
       component.renderHotspots(scene, products, hotspots);
       const list = el("fieldset"); list.append(el("legend", "Módulos disponíveis")); host.append(list);
       const controls = new Map();

@@ -41,7 +41,8 @@ test("workspace loads scene context only for the supported published DTO version
     let contextLoads = 0;
     const browser = {
     window: { CasaPublicCampaignContext: { selection: () => requested, query: () => "query",
-      validateWorkspace: api.validateWorkspace, load: async () => { contextLoads++; throw Error("stop"); } } },
+      validateWorkspace: api.validateWorkspace, loadScene: async () => { contextLoads++; throw Error("stop"); } },
+      CasaCampaignSceneBindings: {createResourceRegistry: () => ({})} },
     document: { documentElement: { hasAttribute: () => true }, createElement: () => new Element(),
       querySelector: () => ({ before() {} }) },
     location: { search: "?campaignId=alpha&roomId=room-1" },

@@ -102,11 +102,11 @@
     "javascriptFilesScanned": 89,
     "inlineJavaScriptBlocksScanned": 5,
     "javascriptSinkSites": 625,
-    "javascriptTextSourceRecords": 452,
+    "javascriptTextSourceRecords": 460,
     "javascriptTextSourceRecordsActive": 303,
     "javascriptTextSourceRecordsPassedButUnused": 0,
     "javascriptTextSourceRecordsUnconsumed": 0,
-    "javascriptTextSourceRecordsNeedsFlowReview": 71,
+    "javascriptTextSourceRecordsNeedsFlowReview": 79,
     "javascriptTextSourceRecordsDiagnostic": 77,
     "javascriptTextSourceRecordsWithSinkLinks": 160,
     "javascriptTextSourceSinkLinks": 161,
@@ -135,7 +135,7 @@
       "config-default-section-label": 8,
       "config-default-stage-label": 4,
       "detail-heading": 2,
-      "error-message-source": 154,
+      "error-message-source": 162,
       "fixed-configurator-copy": 122,
       "fixed-viewer-copy": 19,
       "pricebook-disclaimer": 1,
@@ -18645,7 +18645,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
       "id": "e5805b29a55496f8"
     },
     {
@@ -18667,12 +18667,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
       "id": "6445be6d40acca88"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 51,
+      "line": 54,
       "column": 63,
       "kind": "javascript-sink",
       "sink": "property:alt",
@@ -18689,12 +18689,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
-      "id": "6bdc14e9611ef08a"
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
+      "id": "44585d602f34f304"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 82,
+      "line": 85,
       "column": 30,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -18713,12 +18713,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
-      "id": "b11cba007aa2d8f5"
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
+      "id": "ef558158946f076f"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 103,
+      "line": 106,
       "column": 19,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -18737,12 +18737,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
-      "id": "958eaefdbd0bc0d7"
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
+      "id": "f21f7272d461575d"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 121,
+      "line": 124,
       "column": 29,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -18763,12 +18763,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
-      "id": "afb3b91ec3fc68f9"
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
+      "id": "0dc5d98cbfdd664b"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 128,
+      "line": 131,
       "column": 29,
       "kind": "javascript-sink",
       "sink": "call:createTextNode",
@@ -18785,12 +18785,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
-      "id": "43f49e327d9ab8af"
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
+      "id": "5167cbc3cd3ca2fe"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 134,
+      "line": 137,
       "column": 29,
       "kind": "javascript-sink",
       "sink": "call:createTextNode",
@@ -18810,12 +18810,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
-      "id": "e83ea0292ffde6b7"
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
+      "id": "1e126b58b2e19a8f"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 146,
+      "line": 149,
       "column": 31,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -18836,12 +18836,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
-      "id": "31e64d04fc0d8dad"
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
+      "id": "0189167b136c77b8"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 151,
+      "line": 154,
       "column": 29,
       "kind": "javascript-sink",
       "sink": "call:createTextNode",
@@ -18859,12 +18859,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
-      "id": "0349d84714bcdcd1"
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
+      "id": "70f3a611cf86efba"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 158,
+      "line": 161,
       "column": 9,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -18881,12 +18881,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
-      "id": "54f66ea91a5d1426"
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
+      "id": "9cbe2d605683fd1d"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 169,
+      "line": 172,
       "column": 21,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -18905,8 +18905,8 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
-      "id": "332d7a51979f2e8d"
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
+      "id": "6a5090c952e54584"
     },
     {
       "source": "app/config/index.html",
@@ -42759,7 +42759,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
       "id": "e8416ba5c497705e"
     },
     {
@@ -42791,12 +42791,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
       "id": "6e514db121271f66"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 32,
+      "line": 35,
       "column": 78,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -42823,12 +42823,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
-      "id": "5e1024e0f27dae60"
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
+      "id": "d99d98850cf72608"
     },
     {
       "source": "app/config/campaign-workspace.js",
-      "line": 42,
+      "line": 45,
       "column": 25,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -42855,8 +42855,8 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4",
-      "id": "7eafbec00e6103f8"
+      "sourceSha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf",
+      "id": "150e7ec616d9c858"
     },
     {
       "source": "app/core/admin-bootstrap-retry.mjs",
@@ -43537,7 +43537,7 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "cc0c1219a2f7cf29a096cf981749042f668d20cbf609762121e6e58961cf5a49",
+      "sourceSha256": "f0615befc5370c4eac716222fef1ad3189b77fcc56d696c4b94af1b6ccf7c76f",
       "id": "b33d81ed4151c45a"
     },
     {
@@ -43572,7 +43572,7 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "cc0c1219a2f7cf29a096cf981749042f668d20cbf609762121e6e58961cf5a49",
+      "sourceSha256": "f0615befc5370c4eac716222fef1ad3189b77fcc56d696c4b94af1b6ccf7c76f",
       "id": "59118d57130f4476"
     },
     {
@@ -43607,8 +43607,218 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "cc0c1219a2f7cf29a096cf981749042f668d20cbf609762121e6e58961cf5a49",
+      "sourceSha256": "f0615befc5370c4eac716222fef1ad3189b77fcc56d696c4b94af1b6ccf7c76f",
       "id": "b77ffe4288625070"
+    },
+    {
+      "source": "app/core/campaign-scene-bindings.js",
+      "line": 34,
+      "column": 58,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"Scene resources required\"",
+      "value": "Scene resources required",
+      "literalSegments": [
+        "Scene resources required"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"Scene resources required\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/admin",
+        "/config/",
+        "/viewer/"
+      ],
+      "sourceSha256": "f0615befc5370c4eac716222fef1ad3189b77fcc56d696c4b94af1b6ccf7c76f",
+      "id": "dda6a0ca3d98f5ea"
+    },
+    {
+      "source": "app/core/campaign-scene-bindings.js",
+      "line": 40,
+      "column": 90,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"Invalid scene resources\"",
+      "value": "Invalid scene resources",
+      "literalSegments": [
+        "Invalid scene resources"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"Invalid scene resources\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/admin",
+        "/config/",
+        "/viewer/"
+      ],
+      "sourceSha256": "f0615befc5370c4eac716222fef1ad3189b77fcc56d696c4b94af1b6ccf7c76f",
+      "id": "70b67c2a546d4fc0"
+    },
+    {
+      "source": "app/core/campaign-scene-bindings.js",
+      "line": 44,
+      "column": 96,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"Invalid scene catalog\"",
+      "value": "Invalid scene catalog",
+      "literalSegments": [
+        "Invalid scene catalog"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"Invalid scene catalog\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/admin",
+        "/config/",
+        "/viewer/"
+      ],
+      "sourceSha256": "f0615befc5370c4eac716222fef1ad3189b77fcc56d696c4b94af1b6ccf7c76f",
+      "id": "f2ed341cb5c76534"
+    },
+    {
+      "source": "app/core/campaign-scene-bindings.js",
+      "line": 47,
+      "column": 59,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"Incomplete scene catalog\"",
+      "value": "Incomplete scene catalog",
+      "literalSegments": [
+        "Incomplete scene catalog"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"Incomplete scene catalog\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/admin",
+        "/config/",
+        "/viewer/"
+      ],
+      "sourceSha256": "f0615befc5370c4eac716222fef1ad3189b77fcc56d696c4b94af1b6ccf7c76f",
+      "id": "c4bdc134ff31bdb3"
+    },
+    {
+      "source": "app/core/campaign-scene-bindings.js",
+      "line": 51,
+      "column": 84,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"Missing scene mask\"",
+      "value": "Missing scene mask",
+      "literalSegments": [
+        "Missing scene mask"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"Missing scene mask\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/admin",
+        "/config/",
+        "/viewer/"
+      ],
+      "sourceSha256": "f0615befc5370c4eac716222fef1ad3189b77fcc56d696c4b94af1b6ccf7c76f",
+      "id": "15307d25338477a2"
+    },
+    {
+      "source": "app/core/campaign-scene-bindings.js",
+      "line": 55,
+      "column": 51,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"Duplicate scene resources\"",
+      "value": "Duplicate scene resources",
+      "literalSegments": [
+        "Duplicate scene resources"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"Duplicate scene resources\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/admin",
+        "/config/",
+        "/viewer/"
+      ],
+      "sourceSha256": "f0615befc5370c4eac716222fef1ad3189b77fcc56d696c4b94af1b6ccf7c76f",
+      "id": "2d904d750cb334b9"
     },
     {
       "source": "app/core/commercial-store.js",
@@ -44210,7 +44420,7 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "sourceSha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf",
       "id": "b33612eab1075cc9"
     },
     {
@@ -44244,7 +44454,7 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "sourceSha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf",
       "id": "d960420038e2ae3e"
     },
     {
@@ -44278,7 +44488,7 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "sourceSha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf",
       "id": "3cd726874a992859"
     },
     {
@@ -44312,7 +44522,7 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "sourceSha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf",
       "id": "2a2b87068453a5d3"
     },
     {
@@ -44346,7 +44556,7 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "sourceSha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf",
       "id": "23ab186ebdec7a71"
     },
     {
@@ -44380,7 +44590,7 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "sourceSha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf",
       "id": "45b477dc0f8508e4"
     },
     {
@@ -44414,7 +44624,7 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "sourceSha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf",
       "id": "d690db711a7b9cc7"
     },
     {
@@ -44448,7 +44658,7 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "sourceSha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf",
       "id": "7368eff02ee87b81"
     },
     {
@@ -44482,12 +44692,80 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
+      "sourceSha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf",
       "id": "24fb1e77873857ad"
     },
     {
       "source": "app/core/public-campaign-context.js",
-      "line": 93,
+      "line": 84,
+      "column": 39,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "Error constructor",
+      "valuePath": "",
+      "expression": "\"campaign_context_unavailable\"",
+      "value": "campaign_context_unavailable",
+      "literalSegments": [
+        "campaign_context_unavailable"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"campaign_context_unavailable\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/config/",
+        "/viewer/"
+      ],
+      "sourceSha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf",
+      "id": "de97d713aec8c157"
+    },
+    {
+      "source": "app/core/public-campaign-context.js",
+      "line": 89,
+      "column": 40,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"unsupported_campaign_scene\"",
+      "value": "unsupported_campaign_scene",
+      "literalSegments": [
+        "unsupported_campaign_scene"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"unsupported_campaign_scene\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/config/",
+        "/viewer/"
+      ],
+      "sourceSha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf",
+      "id": "4dacdc0d075c7bb8"
+    },
+    {
+      "source": "app/core/public-campaign-context.js",
+      "line": 103,
       "column": 179,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44516,12 +44794,12 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
-      "id": "9ad0517d2d603902"
+      "sourceSha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf",
+      "id": "2e24ffb7ebda286f"
     },
     {
       "source": "app/core/public-campaign-context.js",
-      "line": 97,
+      "line": 107,
       "column": 52,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44550,8 +44828,8 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1",
-      "id": "32f079f752dc34f9"
+      "sourceSha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf",
+      "id": "70503670bbfacf27"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -60860,7 +61138,7 @@
     },
     {
       "path": "app/config/campaign-workspace.js",
-      "sha256": "9490d2d7cb2236341c19063352d9ca49a31342723c89c0457f7be8b38a0a47b4"
+      "sha256": "7834fcb1d0934ed16b72eb0a1ec2817f69613872280b02e3907dfa6b6a91adbf"
     },
     {
       "path": "app/config/index.html",
@@ -60904,7 +61182,7 @@
     },
     {
       "path": "app/core/campaign-scene-bindings.js",
-      "sha256": "cc0c1219a2f7cf29a096cf981749042f668d20cbf609762121e6e58961cf5a49"
+      "sha256": "f0615befc5370c4eac716222fef1ad3189b77fcc56d696c4b94af1b6ccf7c76f"
     },
     {
       "path": "app/core/commercial-assignments.js",
@@ -60992,7 +61270,7 @@
     },
     {
       "path": "app/core/public-campaign-context.js",
-      "sha256": "20aaf9ce43944cd54899a6931d9e9b75423e2dda5a6ac8dae0401f881a243ca1"
+      "sha256": "0143622b04e91c6f4b9a75cb2cf9be8a02bfa071fa721234195f71759cfd6edf"
     },
     {
       "path": "app/core/public-module-projection.js",
