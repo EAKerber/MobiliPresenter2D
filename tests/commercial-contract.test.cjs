@@ -4,7 +4,7 @@ const commercial = require("../app/core/commercial-contract.js");
 const storeApi = require("../app/core/commercial-store.js");
 
 const at = "2027-01-01T12:00:00.000Z";
-function capture() {
+function capture(changeEstimate = value => value, changeState = value => value) {
   const context = { ok: true, campaignId: "campaign-a", campaignRevision: 2, collectionId: "kitchen",
     collectionRevision: 3, sceneId: "scene", sceneVersion: 1, priceBookRevision: 4, roomId: "room", unitId: null, date: "2027-01-01", campaignStatus: "active",
     modules: [{ id: "cabinet", revision: 2, status: "available", priceKind: "base" }] };
@@ -15,7 +15,7 @@ function capture() {
     moduleEstimates: [{ item: { entityId: "cabinet" }, estimate: { status: "ready", baseCents: 10000,
       finishCents: 1000, handleCents: 200, localCents: 300, totalCents: 11500 } }],
     global: { totalCents: 500, items: [{ id: "installation", scope: "service", cents: 500 }] } };
-  return commercial.captureConfiguration(context, state, estimate);
+  return commercial.captureConfiguration(context, changeState(state), changeEstimate(estimate));
 }
 function policy() {
   return { id: "policy", revision: 2, status: "approved", discount: { basis: "configuration-total", maxBps: 1000 },
@@ -50,6 +50,55 @@ test("captures validated facts and rejects missing or inconsistent estimates", (
   assert.equal(commercial.verifyDigest(forged), false);
   assert.throws(() => commercial.calculateCommercial(forged, policy(), 0), error("invalid_configuration_snapshot"));
   assert.throws(() => commercial.captureConfiguration({ ok: false }, {}, {}), error("invalid_context"));
+});
+
+test("selected services require one correctly scoped price in new captures", () => {
+  const mismatch = error("estimate_mismatch");
+  assert.throws(() => capture(estimate => {
+    estimate.global.items = [];
+    estimate.global.totalCents = 0;
+    estimate.totalCents = 11500;
+    return estimate;
+  }), mismatch);
+  assert.throws(() => capture(estimate => {
+    estimate.global.items.push({ id: "installation", scope: "service", cents: 0 });
+    return estimate;
+  }), mismatch);
+  assert.throws(() => capture(estimate => {
+    estimate.global.items[0].scope = "stone";
+    return estimate;
+  }), mismatch);
+  const skirting = capture(estimate => {
+    estimate.global.items[0] = { id: "stone-skirting", scope: "stone", cents: 500 };
+    return estimate;
+  }, state => {
+    state.globalSelections.serviceIds = ["stone-skirting"];
+    return state;
+  });
+  assert.equal(commercial.validConfigurationSnapshot(skirting), true);
+
+  const altered = structuredClone(capture());
+  altered.globalItems[0].scope = "stone";
+  delete altered.digest;
+  altered.digest = require("../app/tools/v5-publication-preflight.js").digestJson(altered);
+  assert.equal(commercial.validConfigurationSnapshot(altered), true, "legacy snapshot remains readable");
+});
+
+test("legacy issued snapshots remain readable but cannot be issued again with incomplete prices", () => {
+  const digestJson = require("../app/tools/v5-publication-preflight.js").digestJson;
+  const redigest = value => {
+    delete value.digest;
+    value.digest = digestJson(value);
+  };
+  const legacy = structuredClone(issue());
+  legacy.configuration.globalItems[0].scope = "stone";
+  redigest(legacy.configuration);
+  legacy.contracts[0].configuration = structuredClone(legacy.configuration);
+  redigest(legacy.contracts[0]);
+  assert.doesNotThrow(() => commercial.validateNegotiation(legacy));
+  const reopened = commercial.reopenNegotiation(legacy, { expectedRevision: 2, actorId: "seller", at });
+  assert.throws(() => issue(reopened, "contract-next"), error("estimate_mismatch"));
+  assert.equal(reopened.contracts[0].digest, legacy.contracts[0].digest);
 });
 
 test("approved policy calculates integer cents with explicit basis and bounded discount", () => {

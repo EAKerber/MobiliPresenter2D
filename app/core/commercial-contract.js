@@ -38,6 +38,18 @@ function percentage(amount, rate) {
 function idList(values) {
   return Array.isArray(values) && values.every(id) && new Set(values).size === values.length;
 }
+// Every selected service must have exactly one priced row. Stone skirting
+// belongs to the stone scope in pricing.globalAdjustments.
+function validServicePrices(state, items) {
+  if (!Array.isArray(items) || !idList(state.globalSelections.serviceIds)) return false;
+  const rows = new Map();
+  for (const item of items) {
+    if (!id(item?.id) || rows.has(item.id)) return false;
+    rows.set(item.id, item);
+  }
+  return state.globalSelections.serviceIds.every(serviceId =>
+    rows.get(serviceId)?.scope === (serviceId === "stone-skirting" ? "stone" : "service"));
+}
 function idMap(value, predicate) {
   return isRecord(value) && Object.entries(value).every(([key, item]) => id(key) && predicate(item));
 }
@@ -75,6 +87,7 @@ function captureConfiguration(context, state, estimate) {
     requireValue(id(row?.id) && id(row.scope) && money(row.cents), "invalid_estimate_adjustment");
     return { id: row.id, scope: row.scope, cents: row.cents };
   });
+  requireValue(validServicePrices(state, globalItems), "estimate_mismatch");
   const globalCents = sum(globalItems.map(row => row.cents));
   requireValue(globalCents === estimate.global.totalCents
     && sum([...modules.map(row => row.totalCents), globalCents]) === estimate.totalCents, "estimate_mismatch");
@@ -248,6 +261,9 @@ function issueContract(value, { expectedRevision, actorId, at, contractId, polic
   requireValue(value?.state === "draft" && id(contractId)
     && !value.contracts.some(contract => contract.id === contractId), "contract_not_issuable");
   validateNegotiation(value);
+  // Historical contracts remain readable under their original validation.
+  // New issuance must not perpetuate an incomplete legacy price snapshot.
+  requireValue(validServicePrices(value.configuration.state, value.configuration.globalItems), "estimate_mismatch");
   requireValue(policy?.commission?.basis === "net-sale", "invalid_financial_policy");
   const financial = calculateCommercial(value.configuration, policy, discountBps);
   const document = renderTemplate(template, value.configuration, value.client, financial);

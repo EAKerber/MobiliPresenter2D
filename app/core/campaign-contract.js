@@ -265,8 +265,8 @@
   // engine. The engine addresses itemBase by entityId, while the price
   // book may use a different key. Never let unrelated item prices leak into
   // a collection through that mapping.
-  function calculateCampaignEstimate(context, scene, state, catalog, visibility, engine, metadata = {}) {
-    const binding = sceneBindings?.resolve(context?.collectionId, context?.collectionRevision, context?.sceneId, context?.sceneVersion);
+  function calculateCampaignEstimate(context, scene, state, catalog, visibility, engine, metadata = {}, bindings = sceneBindings) {
+    const binding = bindings?.resolve(context?.collectionId, context?.collectionRevision, context?.sceneId, context?.sceneVersion);
     if (!binding || scene?.id !== binding.sceneId || scene?.manifestVersion !== binding.manifestVersion) {
       return { status: "unavailable", totalCents: null, code: "collection_scene_mismatch" };
     }
@@ -283,8 +283,11 @@
     const rules = pricing.normalize(context.pricing);
     const source = rules.roles.itemBase;
     const mapped = {};
-    // Lighting is a distinct global V5 charge, outside the module collection.
-    if (source["lighting-08"]) mapped["lighting-08"] = source["lighting-08"];
+    // Lighting is a scene-owned global V5 charge outside the module
+    // collection. Never import a light belonging to a different scene.
+    for (const entity of scene.entities || []) {
+      if (entity.kind === "lighting" && Object.hasOwn(source, entity.id)) mapped[entity.id] = source[entity.id];
+    }
     for (const module of context.modules) {
       if (module.status === "available" && source[module.priceKey]) mapped[module.id] = source[module.priceKey];
     }

@@ -16,6 +16,14 @@ Consultar o painel oficial da equipe antes de qualquer lote hospedado. O painel 
 
 Usar development como buffer. Revisar o diff e os checks no SHA exato antes de promover seletivamente para main. A promoção pode iniciar um deploy de produção. Não fazer bypass, merge integral da árvore, migração de dados ou limpeza automática. Para recuperar código, reverter o commit da promoção após analisar efeitos de dados e deploy; snapshots comerciais emitidos permanecem imutáveis.
 
+## Evidências e reexecução
+
+Registrar o SHA de destino, o comando, resultado e contexto de cada verificação. Uma árvore idêntica permite reaproveitar a observação de conteúdo, preservando os SHAs de origem e integração. Isso não substitui checks exigidos no SHA de destino nem prova o comportamento de um deploy.
+
+Reexecutar os checks aplicáveis quando mudar uma fonte, contrato, consumidor, fixture, configuração de execução ou contexto relevante. A seleção de testes é consultiva. Caminhos desconhecidos, diff vazio ou mudanças na infraestrutura de CI acionam o conjunto conservador. Os workflows e checks obrigatórios permanecem vigentes.
+
+Para fontes fixadas por ARC-13, executar a pré-checagem de pins e a validação de crosswalk. Divergência exige revisão da fonte e das ocorrências antes de atualizar o pin. Preservar evidência histórica e não tratar a troca de hash como validação.
+
 ## Gates
 
 O inventário estático dos SHAs de base contém 37 workflows em main, 76 em development e 34 caminhos compartilhados. A extração não apresentou avisos de parsing. A comparação identifica gatilhos e sinais de escrita, sem provar equivalência de asserções ou proteção efetiva. Manter checks obrigatórios e seletor conservador até validar as configurações reais.
@@ -25,3 +33,23 @@ O inventário estático dos SHAs de base contém 37 workflows em main, 76 em dev
 Revisar o lote e os checks em development; validar acesso autenticado, persistência, isolamento e concorrência em ambiente hospedado; conferir os documentos originais de apoio e a matriz de componentes. Medir custo efetivo dos gates e confirmar proteções e checks exigidos. As decisões de endereço, inclusão, comissão e texto contratual estão registradas em `v10-execution-batches.md`.
 
 O lote #1700 já foi integrado em development. O recorte seguinte permanece local até a revisão dos checks. A evidência hospedada sintética do lote anterior não comprova autenticação nem concorrência do novo recorte.
+
+
+## Recorte local de verificação comercial e de cena
+
+Base de development: 4a85a84e6eb3c4f92750e5606553e72e8db08e43.
+Novas capturas e emissões exigem preço de cada serviço selecionado no escopo correto. A leitura de contratos antigos permanece preservada.
+O teste integrado resolve duas campanhas pelo V5, captura preços distintos, emite contratos e confirma uma venda sem alterar o snapshot.
+O navegador compara os limites declarados da lavanderia aos pixels dos SVGs em desktop e celular.
+A suíte de contratos do workflow v10 passou localmente com 191 testes; o laboratorio passou em 1280x900 e 390x844.
+Não houve novo deploy nem validação autenticada hospedada neste recorte.
+
+## Iluminação por cena
+
+O cálculo identifica luzes pelas entidades da cena e exige preço válido para cada luz visível. IDs de outras cenas não entram na estimativa. Os testes sintéticos cobrem múltiplas luzes e ausência de preço, sem publicar preços para a lavanderia. A suíte local passou em 197 testes. Cenas sem seleção de pedra não exigem preço de pedra; seleções explícitas inválidas bloqueiam a estimativa.
+
+## Vínculos de cena no cálculo comercial
+
+O resolvedor aceita um registro imutável de cenas revisadas fornecido pelo servidor. O registro padrão continua limitado à cozinha. O teste V5 usa uma segunda identidade sintética com geometria de referência existente, valida a captura e rejeita vínculos ausentes ou incompatíveis. A lavanderia real ainda não possui recursos comerciais aprovados.
+
+O servidor seleciona os recursos revisados por versão de cena e rejeita versões desconhecidas. Um teste exercita duas identidades sintéticas no mesmo resolvedor, com preços independentes. A cozinha permanece a única cena registrada por padrão.

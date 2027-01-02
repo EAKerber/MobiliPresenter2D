@@ -191,6 +191,8 @@
       "state": "partial",
       "evidence": [
         "app/core/scene-context.js",
+        "app/core/campaign-scene-bindings.js",
+        "tests/campaign-configuration-resolver.test.cjs",
         "app/data/laundry-study.js",
         "tests/scene-context.test.mjs",
         "app/viewer/scene-adapters.test.mjs",
@@ -202,7 +204,7 @@
         "tests/fixtures/scene-lab/lab.js",
         "tests/ci/scene-lab-browser.cjs"
       ],
-      "limitations": "Candidato local substitui revisão validada atomicamente e invalida estado/cache ativo. Laboratório e Chromium cobrem retorno e falha; segunda cena continua sem exposição comercial ou prova hospedada."
+      "limitations": "Registro de cenas revisadas aceita recursos de servidor explicitamente fornecidos; teste V5 usa identidade sintética sobre geometria existente. A segunda cena real permanece sem publicação. Candidato local substitui revisão validada atomicamente e invalida estado/cache ativo. Laboratório e Chromium cobrem retorno e falha; segunda cena continua sem exposição comercial ou prova hospedada."
     },
     {
       "id": "SCN-04",
@@ -294,9 +296,11 @@
         "tests/fixtures/scene-lab/lab.js",
         "tests/ci/scene-lab-browser.cjs",
         "netlify/access/campaign-workspace-projection.mjs",
-        "tests/campaign-scene-lighting.test.mjs"
+        "tests/campaign-scene-lighting.test.mjs",
+        "app/core/pricing.js",
+        "tests/scene-pricing-lighting.test.mjs"
       ],
-      "limitations": "Workspace identifica iluminacao pelas entidades da cena e valida IDs na projecao. Legado preserva fallback. Testes locais cobrem IDs alternativos e regressao; lavanderia segue sem iluminacao ou preco comercial. Outras dependencias fixas ainda exigem recortes."
+      "limitations": "Workspace e calculo identificam iluminacao pelas entidades da cena. Precos ausentes bloqueiam a estimativa. Cenas sem selecao de pedra nao herdam o preco da cozinha. Legado preserva fallback. Testes locais cobrem IDs alternativos e regressao; lavanderia segue sem iluminacao ou preco comercial. Outras dependencias fixas ainda exigem recortes. O browser compara os limites declarados aos pixels pintados dos SVGs locais, com tolerância de um pixel; não comprova geometria física."
     },
     {
       "id": "CAM-01",
@@ -804,9 +808,10 @@
         "app/core/commercial-resources.js",
         "app/commercial/commercial.mjs",
         "tests/commercial-service.test.mjs",
-        "tests/commercial-resources.test.cjs"
+        "tests/commercial-resources.test.cjs",
+        "tests/commercial-contract.test.cjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Recorte local exige uma linha de preço no escopo correto por serviço selecionado e bloqueia nova emissão incompleta. Contratos históricos permanecem legíveis. Homologação autenticada hospedada e demais condições do ID seguem pendentes."
     },
     {
       "id": "COM-02",
@@ -843,9 +848,10 @@
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs",
         "app/core/campaign-configuration-resolver.js",
-        "tests/campaign-configuration-resolver.test.cjs"
+        "tests/campaign-configuration-resolver.test.cjs",
+        "tests/commercial-contract.test.cjs"
       ],
-      "limitations": "Teste local cobre preços obrigatórios ausentes e cálculo de ajustes, desconto e comissão líquida. Prova hospedada permanece pendente."
+      "limitations": "Recorte local exige uma linha de preço no escopo correto por serviço selecionado e bloqueia nova emissão incompleta. Contratos históricos permanecem legíveis. Homologação autenticada hospedada e demais condições do ID seguem pendentes."
     },
     {
       "id": "COM-04",
@@ -1026,7 +1032,8 @@
         "tests/commercial-campaign-eligibility.test.cjs",
         "scripts/ci/v10-commercial-lifecycle-proof.mjs",
         "tests/ci/v10-commercial-lifecycle-proof.test.mjs",
-        "scripts/ci/v10-commercial-lifecycle-attest.mjs"
+        "scripts/ci/v10-commercial-lifecycle-attest.mjs",
+        "tests/campaign-configuration-resolver.test.cjs"
       ],
       "limitations": "Prova sintética hospedada no deploy 6b383035e0c0c827b60f09a2, SHA 6a4249ebcaaee76e7ad09705e61a54aa6d2500f8, atesta o recorte em development. Identidade e publicação em main são verificações separadas."
     },
@@ -1234,9 +1241,10 @@
         "tests/ci/test-impact-selector.test.mjs",
         "tests/ci/workflow-inventory.test.mjs",
         "scripts/check-source-crosswalk.mjs",
-        "tests/check-source-crosswalk.test.mjs"
+        "tests/check-source-crosswalk.test.mjs",
+        "docs/architecture/v10-local-delivery.md"
       ],
-      "limitations": "Pré-checagem local reutiliza pins e o teste de crosswalk existente; não atualiza fontes nem dispensa checks. Requer objetos históricos Git para a checagem completa."
+      "limitations": "Pré-checagem local reutiliza pins e o teste de crosswalk existente; não atualiza fontes nem dispensa checks. Requer objetos históricos Git para a checagem completa. Política local documentada; checks obrigatórios e homologação hospedada permanecem independentes."
     },
     {
       "id": "GAT-06",
@@ -1541,6 +1549,16 @@
       "development": "eb74fbec04f2e01db8f7d506b7ec5886cc012326",
       "workflowsPassed": 19,
       "hosted": "Previa 6b385ccd12739d2c00b1f9ec (20s), SHA exato; 1 workflow ignorado. Recursos por cena e perda de acesso ao rascunho testados localmente. Sem homologacao autenticada hospedada."
+    },
+    {
+      "pr": 1738,
+      "source": "3264acea1f6f5da8d4e635a8a441cb48b537d263",
+      "development": "4a85a84e6eb3c4f92750e5606553e72e8db08e43",
+      "workflowsPassed": 17,
+      "checksPassed": 24,
+      "checksSkipped": 6,
+      "tree": "b44533d2cb0d05396e88b639d0bde535713ece61",
+      "hosted": "Preview 6b386e4f8c537e971fb77edf (20s), SHA exato. Netlify incluído na contagem de checks; sem homologação autenticada. 17 runs Actions com sucesso e 1 ignorado no readback por commit."
     }
   ],
   "progress": {
