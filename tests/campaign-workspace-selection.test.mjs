@@ -37,6 +37,7 @@ async function mount(targetId) {
     selection: () => ({ campaignId: "c", roomId: "r", unitId: null }),
     query: () => "campaignId=c&roomId=r",
     validateWorkspace: value => value,
+    workspaceContextMatches: () => true,
     loadScene: async (_, registry) => ({ context: { modules: [{ id: "module-01", status: "available" }] },
       resources: registry })
   };

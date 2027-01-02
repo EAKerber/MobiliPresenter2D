@@ -203,9 +203,12 @@
         "tests/campaign-configuration-resolver.test.cjs",
         "app/viewer/scene-adapters.js",
         "tests/fixtures/scene-lab/lab.js",
-        "tests/ci/scene-lab-browser.cjs"
+        "tests/ci/scene-lab-browser.cjs",
+        "netlify/functions/campaign-configurator.mjs",
+        "tests/campaign-configurator-policy.test.mjs",
+        "tests/ci/pub05-context-browser.cjs"
       ],
-      "limitations": "Registro de cenas revisadas aceita recursos de servidor explicitamente fornecidos; teste V5 usa identidade sintética sobre geometria existente. A segunda cena real permanece sem publicação. O lote #1739 integrado em development substitui revisão validada atomicamente e invalida estado/cache ativo. Laboratório e Chromium cobrem retorno e falha; segunda cena continua sem exposição comercial ou prova hospedada."
+      "limitations": "Registro de cenas revisadas aceita recursos de servidor explicitamente fornecidos; teste V5 usa identidade sintética sobre geometria existente. A segunda cena real permanece sem publicação. O lote #1739 integrado em development substitui revisão validada atomicamente e invalida estado/cache ativo. Laboratório e Chromium cobrem retorno e falha; segunda cena continua sem exposição comercial ou prova hospedada. Workspace 1.1 binds the private response to the exact public campaign and scene revision. Local synthetic browser proof covers a concurrent change; hosted validation remains separate."
     },
     {
       "id": "SCN-04",
@@ -780,9 +783,11 @@
         "tests/campaign-workspace-selection.test.mjs",
         "scripts/ci/v10-access-campaign-preview-fixture.mjs",
         "scripts/ci/v10-access-campaign-preview-attest.mjs",
-        "tests/ci/v10-access-campaign-preview-fixture.test.mjs"
+        "tests/ci/v10-access-campaign-preview-fixture.test.mjs",
+        "netlify/functions/campaign-configurator.mjs",
+        "tests/campaign-configurator-policy.test.mjs"
       ],
-      "limitations": "Chromium local verificou seletor e aviso de saída. A prévia #1722 atestou a API sintética de duas campanhas; interação hospedada do configurador e promoção permanecem distintas."
+      "limitations": "Chromium local verificou seletor e aviso de saída. A prévia #1722 atestou a API sintética de duas campanhas; interação hospedada do configurador e promoção permanecem distintas. Workspace 1.1 binds the private response to the exact public campaign and scene revision. Local synthetic browser proof covers a concurrent change; hosted validation remains separate."
     },
     {
       "id": "PUB-06",
@@ -1601,6 +1606,14 @@
       "tree": "ddeafbf0c3b13cd9e8d3a94a4b42324d268b3277",
       "workflowsPassed": 12,
       "hosted": "18 workflows de PR passaram, 1 ignorado. Sem nova publicação solicitada. Testes sintéticos locais e Chromium; homologação autenticada permanece separada."
+    },
+    {
+      "pr": 1743,
+      "source": "adf73fcc4845743f1376146493eafddeee7ab3e7",
+      "development": "d86d5bc7c35dcbc95e7f0cd290d070dce31afff7",
+      "tree": "199bbb3dbdb8721a7d469b412f31d80fe0da5eed",
+      "workflowsPassed": 7,
+      "hosted": "16 PR workflows passed, 1 skipped. No deploy requested. Synthetic browser tests do not establish commercial approval of a second scene."
     }
   ],
   "progress": {

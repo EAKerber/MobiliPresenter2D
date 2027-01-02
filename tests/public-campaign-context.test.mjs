@@ -16,16 +16,26 @@ const payload = { ok: true, ...requested, campaignRevision: 2, campaignStatus: "
   modules: [{ id: "module-01", status: "available" }, { id: "module-02", status: "unavailable" }] };
 
 test("campaign workspace accepts only its published transport schema", () => {
-  const workspace = { schemaVersion: api.WORKSPACE_SCHEMA, objects: { "module-01": { title: "Aéreo" } },
+  const workspace = { schemaVersion: api.WORKSPACE_SCHEMA, context: payload, objects: { "module-01": { title: "Aéreo" } },
     canNegotiate: false, lightingAvailable: true, services: [{ id: "service", title: "Serviço" }],
     dependencies: [{ id: "dep", dependentId: "module-01", requires: [] }],
     events: [{ id: "event", triggerId: "module-01", when: "enabled", action: "set-enabled", targetId: "module-02" }] };
   assert.equal(api.validateWorkspace(workspace), workspace);
-  for (const patch of [{ schemaVersion: undefined }, { schemaVersion: "CampaignWorkspace 2.0" },
+  for (const patch of [{ schemaVersion: undefined }, { schemaVersion: "CampaignWorkspace 2.0" }, { context: null },
     { objects: [] }, { objects: { "module-01": {} } }, { services: [{}] },
     { dependencies: [{ id: "dep", dependentId: "module-01" }] }, { events: [{}] },
     { canNegotiate: "true" }, { lightingAvailable: null }]) {
     assert.throws(() => api.validateWorkspace({ ...workspace, ...patch }));
+  }
+});
+
+test("workspace and public scene must refer to the same published revision and scope", () => {
+  const workspace = { context: { ...payload } };
+  assert.equal(api.workspaceContextMatches(workspace, payload), true);
+  for (const patch of [{ campaignId: "other" }, { roomId: "other" }, { unitId: "u1" },
+    { campaignRevision: 3 }, { collectionId: "other" }, { collectionRevision: 2 },
+    { sceneId: "other" }, { sceneVersion: 2 }, { campaignRevision: undefined }]) {
+    assert.equal(api.workspaceContextMatches(workspace, { ...payload, ...patch }), false);
   }
 });
 
@@ -41,13 +51,14 @@ test("workspace loads scene context only for the supported published DTO version
     let contextLoads = 0;
     const browser = {
     window: { CasaPublicCampaignContext: { selection: () => requested, query: () => "query",
+      workspaceContextMatches: api.workspaceContextMatches,
       validateWorkspace: api.validateWorkspace, loadScene: async () => { contextLoads++; throw Error("stop"); } },
       CasaCampaignSceneBindings: {createResourceRegistry: () => ({})} },
     document: { documentElement: { hasAttribute: () => true }, createElement: () => new Element(),
       querySelector: () => ({ before() {} }) },
     location: { search: "?campaignId=alpha&roomId=room-1" },
     fetch: async () => ({ ok: true, json: async () => ({
-      schemaVersion, objects: {}, dependencies: [], events: [], services: [],
+      schemaVersion, context: payload, objects: {}, dependencies: [], events: [], services: [],
       canNegotiate: false, lightingAvailable: false
     }) })
     };
