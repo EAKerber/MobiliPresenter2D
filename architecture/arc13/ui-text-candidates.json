@@ -16,11 +16,11 @@
     },
     {
       "path": "tools/arc13/target-line-revalidation.json",
-      "sha256": "3df6b1931445aaca3e7b6b67b9b782d7767d64f8510eb9fd6db14d575bce8091"
+      "sha256": "446d89c243d9c0001fbb28d1c2190c389f061460c47ddd65fb1e15e67b8b7fb5"
     },
     {
       "path": "tools/arc13/error-line-revalidation.json",
-      "sha256": "612cd507b92a049b1da7ccb3b6579f401c40de0c53b006bc6a8c5ccc97558a05"
+      "sha256": "8afd60370bb53a85e1ca7ebc96b4510abca7004c347ab9a2628ccc88c3bab6a1"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -101,7 +101,7 @@
     "excludedHtmlOccurrences": 14,
     "javascriptFilesScanned": 89,
     "inlineJavaScriptBlocksScanned": 5,
-    "javascriptSinkSites": 621,
+    "javascriptSinkSites": 623,
     "javascriptTextSourceRecords": 443,
     "javascriptTextSourceRecordsActive": 303,
     "javascriptTextSourceRecordsPassedButUnused": 0,
@@ -110,8 +110,8 @@
     "javascriptTextSourceRecordsDiagnostic": 77,
     "javascriptTextSourceRecordsWithSinkLinks": 160,
     "javascriptTextSourceSinkLinks": 161,
-    "javascriptTextSourceRecordsWithFailureFallbacks": 57,
-    "javascriptTextSourceFailureFallbackLinks": 63,
+    "javascriptTextSourceRecordsWithFailureFallbacks": 53,
+    "javascriptTextSourceFailureFallbackLinks": 55,
     "javascriptTextSourceRoles": {
       "catalog-accessory-description": 1,
       "catalog-accessory-title": 1,
@@ -148,7 +148,7 @@
     },
     "excludedJavaScriptSinks": 30,
     "javascriptStaticValues": 49,
-    "javascriptDynamicOrMixedValues": 572,
+    "javascriptDynamicOrMixedValues": 574,
     "javascriptParseErrors": 0,
     "javascriptNotScannedSources": 0,
     "javascriptNotScannedInlineBlocks": 0,
@@ -157,10 +157,10 @@
     "unassignedRouteSites": 0,
     "primaryPageAuthoringMappedOccurrences": 447,
     "primaryPageAuthoringUnresolvedOccurrences": 0,
-    "unreviewedOccurrences": 1281,
+    "unreviewedOccurrences": 1283,
     "htmlReferenceOccurrences": 55,
     "altTextOccurrences": 40,
-    "distinctExactExpressions": 1009,
+    "distinctExactExpressions": 1011,
     "exactExpressionDuplicateGroups": 106,
     "exactExpressionDuplicateOccurrences": 377,
     "exactExpressionOccurrencesBeyondFirst": 271,
@@ -331,7 +331,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30"
     },
     {
       "source": "app/access/manage.js",
@@ -344,7 +344,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30"
     },
     {
       "source": "app/access/manage.js",
@@ -357,7 +357,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30"
     },
     {
       "source": "app/access/manage.js",
@@ -370,11 +370,11 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30"
     },
     {
       "source": "app/access/manage.js",
-      "line": 150,
+      "line": 168,
       "column": 11,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -383,11 +383,11 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30"
     },
     {
       "source": "app/access/manage.js",
-      "line": 195,
+      "line": 213,
       "column": 7,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -396,11 +396,11 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30"
     },
     {
       "source": "app/access/manage.js",
-      "line": 273,
+      "line": 291,
       "column": 45,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -409,11 +409,11 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30"
     },
     {
       "source": "app/access/manage.js",
-      "line": 275,
+      "line": 293,
       "column": 31,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -422,7 +422,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30"
     },
     {
       "source": "app/admin/admin.js",
@@ -4597,7 +4597,57 @@
     },
     {
       "source": "app/access/manage.js",
-      "line": 96,
+      "line": 95,
+      "column": 5,
+      "kind": "javascript-sink",
+      "sink": "property:textContent",
+      "attribute": "text-content",
+      "expression": "accessCopy(\"permissionLost\", \"Sem permissão para gerenciar acessos.\")",
+      "value": null,
+      "literalSegments": [
+        "permissionLost",
+        "Sem permissão para gerenciar acessos."
+      ],
+      "constantCandidates": [],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "visible-or-accessible-ui"
+      ],
+      "owner": "access",
+      "routeConsumers": [
+        "/access/manage"
+      ],
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "d4be424ac5e13d79"
+    },
+    {
+      "source": "app/access/manage.js",
+      "line": 97,
+      "column": 5,
+      "kind": "javascript-sink",
+      "sink": "property:textContent",
+      "attribute": "text-content",
+      "expression": "accessCopy(\"sessionExpired\", \"Sessão expirada. Entre novamente.\")",
+      "value": null,
+      "literalSegments": [
+        "sessionExpired",
+        "Sessão expirada. Entre novamente."
+      ],
+      "constantCandidates": [],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "visible-or-accessible-ui"
+      ],
+      "owner": "access",
+      "routeConsumers": [
+        "/access/manage"
+      ],
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "a2d577e67fc735ac"
+    },
+    {
+      "source": "app/access/manage.js",
+      "line": 114,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4617,12 +4667,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "38bf6e7e4dcbee1e"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "7548610c6a9ff3b4"
     },
     {
       "source": "app/access/manage.js",
-      "line": 112,
+      "line": 130,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4642,12 +4692,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "4962307d8dbb2fc9"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "22b447b902afb097"
     },
     {
       "source": "app/access/manage.js",
-      "line": 121,
+      "line": 139,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4664,12 +4714,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "fc8be636a4216866"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "a912274d0cd689b3"
     },
     {
       "source": "app/access/manage.js",
-      "line": 124,
+      "line": 142,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4697,12 +4747,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "6660d79e5c950e24"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "131581115f251780"
     },
     {
       "source": "app/access/manage.js",
-      "line": 137,
+      "line": 155,
       "column": 9,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4722,12 +4772,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "c2292413bec6ff0d"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "a8836bddd6ec7a1a"
     },
     {
       "source": "app/access/manage.js",
-      "line": 159,
+      "line": 177,
       "column": 13,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4747,12 +4797,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "802d9c2275bfd3e8"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "dd4f2ae07c60d137"
     },
     {
       "source": "app/access/manage.js",
-      "line": 165,
+      "line": 183,
       "column": 13,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4772,12 +4822,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "5592c06222315251"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "0d290882ca387973"
     },
     {
       "source": "app/access/manage.js",
-      "line": 188,
+      "line": 206,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4799,12 +4849,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "d078d7fbb93f8a6f"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "54e550647d8b7b4e"
     },
     {
       "source": "app/access/manage.js",
-      "line": 204,
+      "line": 222,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4824,12 +4874,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "c54202b0acfecefa"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "98543694ce3dab2c"
     },
     {
       "source": "app/access/manage.js",
-      "line": 213,
+      "line": 231,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4849,12 +4899,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "0bdaba32b401c5b7"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "d593441a1f49de2c"
     },
     {
       "source": "app/access/manage.js",
-      "line": 226,
+      "line": 244,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4874,12 +4924,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "0509cab761921abf"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "1aa5c48a9cd801b4"
     },
     {
       "source": "app/access/manage.js",
-      "line": 235,
+      "line": 253,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4899,12 +4949,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "ed0d2614593c195a"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "8f71157da5799ac8"
     },
     {
       "source": "app/access/manage.js",
-      "line": 240,
+      "line": 258,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4931,12 +4981,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "31a4244dd33d216b"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "8bcf9f89140dbfe8"
     },
     {
       "source": "app/access/manage.js",
-      "line": 273,
+      "line": 291,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4956,12 +5006,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "9632d911e6427ae5"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "fffe406734b15f1e"
     },
     {
       "source": "app/access/manage.js",
-      "line": 275,
+      "line": 293,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4981,8 +5031,8 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "b55c000fc6d2f3c1"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "f22bfddfe13765fc"
     },
     {
       "source": "app/access/static-copy.js",
@@ -16800,7 +16850,7 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "b45ecbb646dc2a4fd5eb2c1a74f614ea18aac7870fd54e0e4fedf9a209ce1277",
+      "sourceSha256": "8e15c73ef4b3d0ab8991dea34e4f5ed19867db1a064831cd56cac288bf1652c7",
       "id": "19c2880048bc4c03"
     },
     {
@@ -16827,7 +16877,7 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "b45ecbb646dc2a4fd5eb2c1a74f614ea18aac7870fd54e0e4fedf9a209ce1277",
+      "sourceSha256": "8e15c73ef4b3d0ab8991dea34e4f5ed19867db1a064831cd56cac288bf1652c7",
       "id": "b8b97f5c3ec28480"
     },
     {
@@ -16852,7 +16902,7 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "b45ecbb646dc2a4fd5eb2c1a74f614ea18aac7870fd54e0e4fedf9a209ce1277",
+      "sourceSha256": "8e15c73ef4b3d0ab8991dea34e4f5ed19867db1a064831cd56cac288bf1652c7",
       "id": "2505834012541432"
     },
     {
@@ -16881,7 +16931,7 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "b45ecbb646dc2a4fd5eb2c1a74f614ea18aac7870fd54e0e4fedf9a209ce1277",
+      "sourceSha256": "8e15c73ef4b3d0ab8991dea34e4f5ed19867db1a064831cd56cac288bf1652c7",
       "id": "02a105ca83f4e9e9"
     },
     {
@@ -16903,7 +16953,7 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "b45ecbb646dc2a4fd5eb2c1a74f614ea18aac7870fd54e0e4fedf9a209ce1277",
+      "sourceSha256": "8e15c73ef4b3d0ab8991dea34e4f5ed19867db1a064831cd56cac288bf1652c7",
       "id": "57830461dad77ac2"
     },
     {
@@ -16927,7 +16977,7 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "b45ecbb646dc2a4fd5eb2c1a74f614ea18aac7870fd54e0e4fedf9a209ce1277",
+      "sourceSha256": "8e15c73ef4b3d0ab8991dea34e4f5ed19867db1a064831cd56cac288bf1652c7",
       "id": "2c49a999519f9383"
     },
     {
@@ -16951,7 +17001,7 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "b45ecbb646dc2a4fd5eb2c1a74f614ea18aac7870fd54e0e4fedf9a209ce1277",
+      "sourceSha256": "8e15c73ef4b3d0ab8991dea34e4f5ed19867db1a064831cd56cac288bf1652c7",
       "id": "3dcba4ea7446d583"
     },
     {
@@ -16975,12 +17025,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "b45ecbb646dc2a4fd5eb2c1a74f614ea18aac7870fd54e0e4fedf9a209ce1277",
+      "sourceSha256": "8e15c73ef4b3d0ab8991dea34e4f5ed19867db1a064831cd56cac288bf1652c7",
       "id": "71ccaf57dcde42ba"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 338,
+      "line": 343,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -17000,12 +17050,12 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "b45ecbb646dc2a4fd5eb2c1a74f614ea18aac7870fd54e0e4fedf9a209ce1277",
-      "id": "deb3a0700f7a3440"
+      "sourceSha256": "8e15c73ef4b3d0ab8991dea34e4f5ed19867db1a064831cd56cac288bf1652c7",
+      "id": "14c208fa13be6265"
     },
     {
       "source": "app/commercial/commercial.mjs",
-      "line": 339,
+      "line": 344,
       "column": 13,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -17024,8 +17074,8 @@
       "routeConsumers": [
         "/commercial/"
       ],
-      "sourceSha256": "b45ecbb646dc2a4fd5eb2c1a74f614ea18aac7870fd54e0e4fedf9a209ce1277",
-      "id": "8b87aab702ad109e"
+      "sourceSha256": "8e15c73ef4b3d0ab8991dea34e4f5ed19867db1a064831cd56cac288bf1652c7",
+      "id": "53b6a9581ae4d4c5"
     },
     {
       "source": "app/commercial/index.html",
@@ -41708,8 +41758,8 @@
     },
     {
       "source": "app/access/manage.js",
-      "line": 74,
-      "column": 54,
+      "line": 75,
+      "column": 46,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
       "sourceRole": "error-message-source",
@@ -41736,7 +41786,7 @@
         {
           "kind": "logical",
           "operator": "||",
-          "line": 74,
+          "line": 75,
           "expression": "result?.error || \"request_failed\""
         }
       ],
@@ -41744,51 +41794,13 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "a65fdc19404e1c20",
-      "failureFallbackRefs": [
-        {
-          "sinkId": "5592c06222315251",
-          "source": "app/access/manage.js",
-          "line": 165,
-          "sink": "property:textContent",
-          "expression": "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
-          "routeConsumers": [
-            "/access/manage"
-          ],
-          "relationship": "error-to-fixed-fallback",
-          "evidence": "The revoke handler reports an unconfirmed action without displaying the API error."
-        },
-        {
-          "sinkId": "d078d7fbb93f8a6f",
-          "source": "app/access/manage.js",
-          "line": 188,
-          "sink": "property:textContent",
-          "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
-          "routeConsumers": [
-            "/access/manage"
-          ],
-          "relationship": "error-to-fixed-fallback",
-          "evidence": "The refresh handler selects fixed load or refresh copy without displaying the API error."
-        },
-        {
-          "sinkId": "31a4244dd33d216b",
-          "source": "app/access/manage.js",
-          "line": 240,
-          "sink": "property:textContent",
-          "expression": "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
-          "routeConsumers": [
-            "/access/manage"
-          ],
-          "relationship": "error-to-fixed-fallback",
-          "evidence": "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."
-        }
-      ],
-      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "6395181849b4cf23",
+      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
     },
     {
       "source": "app/access/manage.js",
-      "line": 79,
+      "line": 83,
       "column": 21,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -41817,51 +41829,13 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "71bd408c827b81bb",
-      "failureFallbackRefs": [
-        {
-          "sinkId": "5592c06222315251",
-          "source": "app/access/manage.js",
-          "line": 165,
-          "sink": "property:textContent",
-          "expression": "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
-          "routeConsumers": [
-            "/access/manage"
-          ],
-          "relationship": "error-to-fixed-fallback",
-          "evidence": "The revoke handler reports an unconfirmed action without displaying the API error."
-        },
-        {
-          "sinkId": "d078d7fbb93f8a6f",
-          "source": "app/access/manage.js",
-          "line": 188,
-          "sink": "property:textContent",
-          "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
-          "routeConsumers": [
-            "/access/manage"
-          ],
-          "relationship": "error-to-fixed-fallback",
-          "evidence": "The refresh handler selects fixed load or refresh copy without displaying the API error."
-        },
-        {
-          "sinkId": "31a4244dd33d216b",
-          "source": "app/access/manage.js",
-          "line": 240,
-          "sink": "property:textContent",
-          "expression": "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
-          "routeConsumers": [
-            "/access/manage"
-          ],
-          "relationship": "error-to-fixed-fallback",
-          "evidence": "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."
-        }
-      ],
-      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "a678ed956791b037",
+      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
     },
     {
       "source": "app/access/manage.js",
-      "line": 101,
+      "line": 119,
       "column": 115,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -41888,27 +41862,13 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "4bf497d1efad97ee",
-      "failureFallbackRefs": [
-        {
-          "sinkId": "d078d7fbb93f8a6f",
-          "source": "app/access/manage.js",
-          "line": 188,
-          "sink": "property:textContent",
-          "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
-          "routeConsumers": [
-            "/access/manage"
-          ],
-          "relationship": "error-to-fixed-fallback",
-          "evidence": "The refresh handler catches invalid pagination or duplicate grants and renders fixed load or refresh copy without displaying the error."
-        }
-      ],
-      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "3ceff8f9af89fbfc",
+      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
     },
     {
       "source": "app/access/manage.js",
-      "line": 103,
+      "line": 121,
       "column": 50,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -41935,23 +41895,9 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec",
-      "id": "c5e44488d7e4f541",
-      "failureFallbackRefs": [
-        {
-          "sinkId": "d078d7fbb93f8a6f",
-          "source": "app/access/manage.js",
-          "line": 188,
-          "sink": "property:textContent",
-          "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
-          "routeConsumers": [
-            "/access/manage"
-          ],
-          "relationship": "error-to-fixed-fallback",
-          "evidence": "The refresh handler catches invalid pagination or duplicate grants and renders fixed load or refresh copy without displaying the error."
-        }
-      ],
-      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
+      "sourceSha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30",
+      "id": "db198bad2c2615f6",
+      "failureFallbackLinkStatus": "declared-fallback-not-indexed"
     },
     {
       "source": "app/admin/admin.js",
@@ -60376,7 +60322,7 @@
     },
     {
       "path": "app/access/manage.js",
-      "sha256": "3c02a640804f4bad86bdeb94c9a4061c3d8f9317153a18b86faeafb2a5b415ec"
+      "sha256": "056bf9b4f8c02f15210391ada7100a0c25ce15cb14884b9a15993da290536c30"
     },
     {
       "path": "app/access/static-copy.js",
@@ -60432,7 +60378,7 @@
     },
     {
       "path": "app/commercial/commercial.mjs",
-      "sha256": "b45ecbb646dc2a4fd5eb2c1a74f614ea18aac7870fd54e0e4fedf9a209ce1277"
+      "sha256": "8e15c73ef4b3d0ab8991dea34e4f5ed19867db1a064831cd56cac288bf1652c7"
     },
     {
       "path": "app/commercial/index.html",

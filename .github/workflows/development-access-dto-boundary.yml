@@ -58,6 +58,7 @@ on:
       - 'tests/sql/md006-access-lifecycle-rollback.sql'
       - 'tests/ci/access-dto-boundary.test.mjs'
       - 'tests/access-session-browser.cjs'
+      - 'tests/access-manager-denial-browser.cjs'
       - 'tests/private-menu-logout-browser.cjs'
       - 'tests/access-grant-pagination.test.mjs'
       - 'tests/ci/access-surface-boundaries.test.mjs'
@@ -123,6 +124,7 @@ on:
       - 'tests/sql/md006-access-lifecycle-rollback.sql'
       - 'tests/ci/access-dto-boundary.test.mjs'
       - 'tests/access-session-browser.cjs'
+      - 'tests/access-manager-denial-browser.cjs'
       - 'tests/private-menu-logout-browser.cjs'
       - 'tests/access-grant-pagination.test.mjs'
       - 'tests/ci/access-surface-boundaries.test.mjs'
@@ -186,6 +188,10 @@ jobs:
         env:
           NODE_PATH: /tmp/access-session-tools/node_modules
         run: node tests/private-menu-logout-browser.cjs
+      - name: Verify access-manager permission loss in browser
+        env:
+          NODE_PATH: /tmp/access-session-tools/node_modules
+        run: node tests/access-manager-denial-browser.cjs
 
   access-postgres-lifecycle:
     runs-on: ubuntu-latest

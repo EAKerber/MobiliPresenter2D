@@ -71,7 +71,11 @@ async function api(path, options = {}, expectedGrantId = null) {
     headers: { "Content-Type": "application/json", ...options.headers },
   });
   const result = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(result?.error || "request_failed");
+  if (!response.ok) {
+    const error = new Error(result?.error || "request_failed");
+    error.status = response.status;
+    throw error;
+  }
   const method = options.method || "GET";
   if (!result || (method === "GET" ? !validGrantList(result.grants) :
       result.ok !== true || (method === "POST" && (typeof result.grantId !== "string" || !result.grantId.trim())) ||
@@ -79,6 +83,20 @@ async function api(path, options = {}, expectedGrantId = null) {
     throw new Error("response_unconfirmed");
   }
   return result;
+}
+
+// An authorization failure invalidates the whole view and all in-flight work.
+function handleAccessDenied(error, session) {
+  if (session !== authRevision || ![401, 403].includes(error?.status)) return false;
+  void renderUser(null);
+  if (error.status === 403) {
+    loginPanel.hidden = true;
+    deniedPanel.hidden = false;
+    loginStatus.textContent = accessCopy("permissionLost", "Sem permissão para gerenciar acessos.");
+  } else {
+    loginStatus.textContent = accessCopy("sessionExpired", "Sessão expirada. Entre novamente.");
+  }
+  return true;
 }
 
 async function refreshGrants(more = false) {
@@ -159,8 +177,8 @@ async function refreshGrants(more = false) {
             managerStatus.textContent = accessCopy("revoked", "Revogado");
             await refreshGrants();
             action.completed = true;
-          } catch {
-            if (session !== authRevision) return;
+          } catch (error) {
+            if (session !== authRevision || handleAccessDenied(error, session)) return;
             setFeedbackPriority(managerStatus, true);
             managerStatus.textContent = accessCopy("revokeUnconfirmed", "Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.");
             await refreshGrants();
@@ -183,8 +201,8 @@ async function refreshGrants(more = false) {
         [document.body, byId("moreGrantsButton")].includes(document.activeElement)) {
       (grantList.children[previousCount]?.querySelector("button") || byId("refreshButton")).focus();
     }
-  } catch {
-    if (!isCurrent()) return;
+  } catch (error) {
+    if (!isCurrent() || handleAccessDenied(error, session)) return;
     byId("grantsLoadStatus").textContent = grantsLoaded
       ? accessCopy("refreshFailed", "Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.")
       : accessCopy("loadFailed", "Não foi possível carregar os acessos. Verifique a configuração do serviço.");
@@ -235,7 +253,7 @@ byId("grantForm").addEventListener("submit", async (event) => {
     managerStatus.textContent = accessCopy("sent", "Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.");
     await refreshGrants();
   } catch (error) {
-    if (session !== authRevision) return;
+    if (session !== authRevision || handleAccessDenied(error, session)) return;
     setFeedbackPriority(managerStatus, true);
     managerStatus.textContent = error?.message === "access_service_not_configured"
       ? accessCopy("unavailable", "O envio ainda não está configurado neste ambiente.")

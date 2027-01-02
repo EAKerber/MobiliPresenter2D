@@ -45,7 +45,16 @@ test("historical contract comparison displays snapshot changes",async()=>{
     await page.locator("#contractComparison").waitFor({state:"visible"});
     const text=await page.locator("#contractComparison").textContent();
     assert.match(text,/c2/);assert.match(text,/Valor alterado/);assert.match(text,/Incluído/);assert.match(text,/Pagamento anterior/);assert.match(text,/Pagamento atualizado/);
+    await page.evaluate(()=>window.dispatchEvent(new Event("beforeprint")));
+    assert.match(await page.locator("#printDocument").textContent(),/Pagamento anterior/);
+    assert.doesNotMatch(await page.locator("#printDocument").textContent(),/Pagamento atualizado/);
+    await page.evaluate(()=>window.dispatchEvent(new Event("afterprint")));
+    assert.equal(await page.locator("#printDocument").textContent(),"");
     await page.locator("#contractSelect").selectOption("c2");
     await page.locator("#contractComparison").waitFor({state:"hidden"});
+    await page.evaluate(()=>window.dispatchEvent(new Event("beforeprint")));
+    assert.match(await page.locator("#printDocument").textContent(),/Pagamento atualizado/);
+    assert.doesNotMatch(await page.locator("#printDocument").textContent(),/Pagamento anterior/);
+    await page.evaluate(()=>window.dispatchEvent(new Event("afterprint")));
   }finally{await browser?.close();await new Promise(r=>server.close(r));}
 });
