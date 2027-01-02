@@ -53,3 +53,9 @@ O cálculo identifica luzes pelas entidades da cena e exige preço válido para 
 O resolvedor aceita um registro imutável de cenas revisadas fornecido pelo servidor. O registro padrão continua limitado à cozinha. O teste V5 usa uma segunda identidade sintética com geometria de referência existente, valida a captura e rejeita vínculos ausentes ou incompatíveis. A lavanderia real ainda não possui recursos comerciais aprovados.
 
 O servidor seleciona os recursos revisados por versão de cena e rejeita versões desconhecidas. Um teste exercita duas identidades sintéticas no mesmo resolvedor, com preços independentes. A cozinha permanece a única cena registrada por padrão.
+
+## Integração dos recortes de cena e inventário
+
+A PR #1739 foi integrada em development no squash `bf2d923947328a82ed2701f4e46e72cd079d7b70`, com árvore `c453a5671410ae8a4abaff3d19b6f11393eb5817` idêntica ao candidato `ae002503bed5dfe6f6adcb67041f3b087a1c5980`. Quinze workflows passaram. Não houve nova prévia solicitada nem prova autenticada hospedada deste recorte. A lavanderia permanece sem publicação comercial.
+
+No Design System, a PR #165 foi integrada em main no squash `ee3a86c7c9ccc148a501be6319da1993f8153e07`. A árvore `41608fc37c0f7568e7f7f4ff90f26e923aaa366e` corresponde ao candidato `904df20270558067fab2e05072d4c4f24dcabebe`. O inventário abrange nove workflows e distingue efeitos declarados de efeitos comprovados. A main do Produto não foi promovida.

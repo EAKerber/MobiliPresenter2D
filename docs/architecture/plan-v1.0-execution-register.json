@@ -204,7 +204,7 @@
         "tests/fixtures/scene-lab/lab.js",
         "tests/ci/scene-lab-browser.cjs"
       ],
-      "limitations": "Registro de cenas revisadas aceita recursos de servidor explicitamente fornecidos; teste V5 usa identidade sintética sobre geometria existente. A segunda cena real permanece sem publicação. Candidato local substitui revisão validada atomicamente e invalida estado/cache ativo. Laboratório e Chromium cobrem retorno e falha; segunda cena continua sem exposição comercial ou prova hospedada."
+      "limitations": "Registro de cenas revisadas aceita recursos de servidor explicitamente fornecidos; teste V5 usa identidade sintética sobre geometria existente. A segunda cena real permanece sem publicação. O lote #1739 integrado em development substitui revisão validada atomicamente e invalida estado/cache ativo. Laboratório e Chromium cobrem retorno e falha; segunda cena continua sem exposição comercial ou prova hospedada."
     },
     {
       "id": "SCN-04",
@@ -1173,7 +1173,7 @@
         "tests/ci/test-impact-selector.test.mjs",
         "tests/ci/workflow-inventory.test.mjs"
       ],
-      "limitations": "Inventário estático e testes cobrem definições do Produto. O coordenador confirmou o gate da PR #164 do Design System na árvore idêntica à main 6b736d81f2098eef80c672f13ad766895d358f0a. Essa observação cobre apenas essa integração; efeitos externos e inventário completo do Design System permanecem em revisão."
+      "limitations": "Inventários estáticos do Produto e dos nove workflows do Design System revisados. A PR #165 integra o inventário do Design System; efeitos externos, permissões efetivas e custo seguem sujeitos à verificação ao vivo."
     },
     {
       "id": "GAT-02",
@@ -1559,6 +1559,14 @@
       "checksSkipped": 6,
       "tree": "b44533d2cb0d05396e88b639d0bde535713ece61",
       "hosted": "Preview 6b386e4f8c537e971fb77edf (20s), SHA exato. Netlify incluído na contagem de checks; sem homologação autenticada. 17 runs Actions com sucesso e 1 ignorado no readback por commit."
+    },
+    {
+      "pr": 1739,
+      "source": "ae002503bed5dfe6f6adcb67041f3b087a1c5980",
+      "development": "bf2d923947328a82ed2701f4e46e72cd079d7b70",
+      "tree": "c453a5671410ae8a4abaff3d19b6f11393eb5817",
+      "workflowsPassed": 15,
+      "hosted": "Sem novo deploy solicitado. Um workflow de prova hospedada ignorado; 197 testes locais e checks no SHA da PR. Sem prova autenticada hospedada deste recorte."
     }
   ],
   "progress": {
@@ -1608,5 +1616,12 @@
       "verification": "Deploy atual ready no Netlify e CSS de foco servido em https://casaemmodulos.casa/admin/admin.css?v=admin-focus-theme-v1 (HTTP 200).",
       "scope": "Foco de teclado no Admin, sem mudança de autenticação, rotas ou dados."
     }
-  ]
+  ],
+  "designSystemWorkflowInventory": {
+    "pr": 165,
+    "source": "904df20270558067fab2e05072d4c4f24dcabebe",
+    "main": "ee3a86c7c9ccc148a501be6319da1993f8153e07",
+    "tree": "41608fc37c0f7568e7f7f4ff90f26e923aaa366e",
+    "scope": "Inventário estático dos nove workflows e classificação conservadora de efeitos. Não comprova execução, permissões efetivas ou custo."
+  }
 }
