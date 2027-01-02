@@ -8,6 +8,8 @@ on:
       - 'tools/ci/build-workflow-inventory.mjs'
       - 'tools/ci/select-test-bundles.mjs'
       - 'tools/ci/compare-offline-evidence.mjs'
+      - 'tools/ci/workflow-effects.mjs'
+      - 'tests/ci/workflow-effects.test.mjs'
       - 'tests/ci/offline-evidence-comparison.test.mjs'
       - 'tools/ci/test-impact-bundles.json'
       - 'tools/ci/tst-002-access-boundary-crosswalk.json'
@@ -74,6 +76,8 @@ jobs:
           node-version: '22'
       - name: Validate impact map, inventory evidence and historical path cases
         run: node --test tests/ci/test-impact-selector.test.mjs tests/ci/workflow-inventory.test.mjs tests/md002-arc-obligation-matrix.test.mjs tests/ci/integration-contract.test.mjs tests/css01-uncertainty-classification.test.mjs tests/ci/nav005-trigger-contract.test.cjs tests/ci/offline-evidence-comparison.test.mjs
+      - name: Review declared workflow effects
+        run: node --test tests/ci/workflow-effects.test.mjs
       - name: Verify visual evidence and fixture guards
         run: node --test tests/ci/browser-setup-contract.test.cjs
       - name: Validate operations tool when changed

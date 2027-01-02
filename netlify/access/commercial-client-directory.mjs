@@ -3,10 +3,11 @@ import { hasCapability, identityRoles } from "./identity-policy.mjs";
 const id=value=>typeof value==="string" && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(value);
 
 // Resources and grants must be loaded from private server stores.
-export function projectClientDirectory({user,grants=[],resources,campaignId="",query="",now=Date.now()}) {
+export function projectClientDirectory({user,grants=[],resources,campaignId="",query="",after="",now=Date.now()}) {
   const roles=identityRoles(user);
   if(!user?.id || (!roles.has("admin") && !roles.has("seller"))) return {ok:false,status:user?.id?403:401,code:"forbidden"};
-  if((campaignId && !id(campaignId)) || typeof query!=="string" || query.length>160) return {ok:false,status:400,code:"invalid_filter"};
+  if((campaignId && !id(campaignId)) || typeof query!=="string" || query.length>160 ||
+    typeof after!=="string" || (after && !id(after))) return {ok:false,status:400,code:"invalid_filter"};
   const allowed=campaign=>hasCapability({user,capability:"commercial.negotiation.read",sellerAssignments:grants,
     resource:{campaignId:campaign,ownerSellerId:user.id},now});
   if(campaignId && !allowed(campaignId)) return {ok:false,status:403,code:"forbidden"};
@@ -20,5 +21,10 @@ export function projectClientDirectory({user,grants=[],resources,campaignId="",q
     clients.push({id:row.id,name:row.name,campaignIds:campaigns});
   }
   clients.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")||a.id.localeCompare(b.id));
-  return {ok:true,data:{clients:clients.slice(0,100),truncated:clients.length>100}};
+  // A cursor must still identify a visible result in the current scope.
+  const index=after?clients.findIndex(row=>row.id===after):-1;
+  if(after && index<0) return {ok:false,status:409,code:"directory_changed"};
+  const page=clients.slice(index+1,index+101);
+  const nextAfter=index+1+page.length<clients.length?page[page.length-1].id:null;
+  return {ok:true,data:{clients:page,nextAfter,truncated:!!nextAfter}};
 }

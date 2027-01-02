@@ -529,6 +529,15 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, 0, -1, -1, -1, -1, -1],
     "manual primary-tab activation moves the roving tab stop to the selected tab");
   assert.equal(await primaryAdminTabs.locator('[data-admin-tab="objects"]').getAttribute("aria-selected"), "true", "object tab behavior and selection remain intact");
+  // Nested panels must expose the role and be labelled by their controlling tab.
+  for (const key of ["content", "assets"]) {
+    const tab = objectTabs.locator('[data-object-tab="' + key + '"]');
+    const panel = page.locator('[data-object-panel="' + key + '"]');
+    assert.equal(await panel.getAttribute("role"), "tabpanel");
+    assert.equal(await panel.getAttribute("tabindex"), "0");
+    assert.equal(await panel.getAttribute("aria-labelledby"), await tab.getAttribute("id"));
+    assert.equal(await tab.getAttribute("aria-controls"), await panel.getAttribute("id"));
+  }
   const objectTabButtons = objectTabs.locator('[role="tab"]');
   const contentObjectTab = objectTabs.locator('[data-object-tab="content"]');
   const assetsObjectTab = objectTabs.locator('[data-object-tab="assets"]');

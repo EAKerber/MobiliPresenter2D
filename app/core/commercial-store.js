@@ -23,21 +23,30 @@ async function readNegotiation(store, id) {
   } catch { return { kind: "invalid" }; }
 }
 
-// Listing is bounded and never returns raw blob keys to the caller. The
-// service must authorize each validated record before projecting a summary.
-async function listNegotiations(store) {
+// Read records in stable ID order. Authorization is applied by the service
+// before any cursor or summary leaves the server.
+async function* iterateNegotiations(store, { after = null } = {}) {
+  if (after !== null && !validId(after)) throw new Error("invalid_cursor");
   const listing = await store.list({ prefix: "negotiations/" });
-  if (!Array.isArray(listing?.blobs) || listing.blobs.length > 500) return { kind: "unavailable" };
+  if (!Array.isArray(listing?.blobs)) throw new Error("negotiation_listing_unavailable");
   const ids = listing.blobs.map(blob => typeof blob.key === "string" && blob.key.startsWith("negotiations/")
     ? blob.key.slice("negotiations/".length) : null);
-  if (ids.some(id => !validId(id)) || new Set(ids).size !== ids.length) return { kind: "invalid" };
-  const values = [];
-  for (let i = 0; i < ids.length; i += 12) {
-    const batch = await Promise.all(ids.slice(i, i + 12).map(id => readNegotiation(store, id)));
-    if (batch.some(current => current.kind !== "valid")) return { kind: "invalid" };
-    values.push(...batch.map(current => current.value));
+  if (ids.some(id => !validId(id)) || new Set(ids).size !== ids.length) throw new Error("negotiation_listing_invalid");
+  const remaining = ids.filter(id => after === null || id > after).sort();
+  for (let i = 0; i < remaining.length; i += 12) {
+    const batch = await Promise.all(remaining.slice(i, i + 12).map(id => readNegotiation(store, id)));
+    if (batch.some(current => current.kind !== "valid")) throw new Error("negotiation_listing_invalid");
+    for (const current of batch) yield current.value;
   }
-  return { kind: "valid", values };
+}
+
+// Compatibility helper for internal callers that need the complete list.
+async function listNegotiations(store) {
+  try {
+    const values = [];
+    for await (const value of iterateNegotiations(store)) values.push(value);
+    return { kind: "valid", values };
+  } catch { return { kind: "invalid" }; }
 }
 
 function preservesHistory(previous, next) {
@@ -72,4 +81,4 @@ async function saveNegotiation({ store, expectedRevision, negotiation }) {
   return { ok: true, status: 200, code: "negotiation_saved", value: readback.value };
 }
 
-module.exports = Object.freeze({ readNegotiation, listNegotiations, saveNegotiation });
+module.exports = Object.freeze({ readNegotiation, listNegotiations, iterateNegotiations, saveNegotiation });

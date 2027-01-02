@@ -59,3 +59,15 @@ O servidor seleciona os recursos revisados por versão de cena e rejeita versõe
 A PR #1739 foi integrada em development no squash `bf2d923947328a82ed2701f4e46e72cd079d7b70`, com árvore `c453a5671410ae8a4abaff3d19b6f11393eb5817` idêntica ao candidato `ae002503bed5dfe6f6adcb67041f3b087a1c5980`. Quinze workflows passaram. Não houve nova prévia solicitada nem prova autenticada hospedada deste recorte. A lavanderia permanece sem publicação comercial.
 
 No Design System, a PR #165 foi integrada em main no squash `ee3a86c7c9ccc148a501be6319da1993f8153e07`. A árvore `41608fc37c0f7568e7f7f4ff90f26e923aaa366e` corresponde ao candidato `904df20270558067fab2e05072d4c4f24dcabebe`. O inventário abrange nove workflows e distingue efeitos declarados de efeitos comprovados. A main do Produto não foi promovida.
+
+## Lote local de paginação, acessibilidade e efeitos de CI
+
+A #1740 integrou o registro no squash `f3158dc5bd4388cfaaca1aba16000e036a65bd44`. A #1741 integrou as regras padrão por cena em `9e12001665822ee0783d0b1738a86c798fa30e90`, com 11 workflows de push bem-sucedidos.
+
+O próximo recorte permanece local. A listagem comercial percorre registros autorizados em páginas e preserva a navegação de contratos históricos. Os painéis aninhados do Admin expõem sua relação acessível e recebem foco. A análise de workflows associa efeitos declarados às condições de execução de cada etapa. A verificação estática não comprova efeitos hospedados.
+
+Foram aprovados 138 testes direcionados, a navegação comercial em Chromium e o teste de hierarquia do Admin em Chromium. Os inventários locais foram regenerados e os vínculos de origem conferidos. Sem deploy ou homologação hospedada deste recorte.
+
+A revisão local de promoção passou a exigir observação completa de capacidade da equipe e correspondência entre builds ativos e projeção. A suíte operacional passou em 63 testes sintéticos. A ferramenta continua consultiva e não acessa o painel nem executa deploy.
+
+O diretório de clientes agora permite carregar páginas além dos primeiros 100 resultados autorizados. Um cursor ausente no escopo atual exige nova busca. Testes sintéticos cobrem 215 clientes com escopos diferentes, recusa de acesso e navegação por teclado em Chromium. Sem publicação deste recorte.

@@ -102,21 +102,27 @@ export function createCommercialService({
     try {
       let value, expectedRevision;
       if (action === "list") {
-        if (Object.keys(input).some(key => !["campaignId", "clientId", "state", "contractId", "saleId"].includes(key))
+        if (Object.keys(input).some(key => !["campaignId", "clientId", "state", "contractId", "saleId", "after"].includes(key))
           || (input.campaignId && !id(input.campaignId)) || (input.clientId && !id(input.clientId))
-          || (input.contractId !== undefined && !id(input.contractId)) || (input.saleId !== undefined && !id(input.saleId))
+          || (input.contractId !== undefined && !id(input.contractId)) || (input.saleId !== undefined && !id(input.saleId)) || (input.after !== undefined && !id(input.after))
           || (input.state && !["draft", "issued", "sold"].includes(input.state))) return failure("invalid_filter", 422);
         if (!roles.has("admin") && !grants.some(grant => can(capability, { campaignId: grant.campaignId, ownerSellerId: user.id }))) {
           return failure("forbidden", 403);
         }
-        const listing = await persistence.listNegotiations(negotiationStore);
-        if (listing.kind !== "valid") return failure("negotiation_listing_unavailable", 503);
-        const rows = listing.values.filter(row => can(capability, { campaignId: row.campaignId, ownerSellerId: row.ownerSellerId })
-          && (!input.campaignId || row.campaignId === input.campaignId) && (!input.clientId || row.client.id === input.clientId)
-          && (!input.state || row.state === input.state)
-          && (!input.contractId || row.contracts.some(contract => contract.id === input.contractId))
-          && (!input.saleId || row.sale?.id === input.saleId));
-        return { ok: true, status: 200, data: { negotiations: rows.map(row => ({ id: row.id, revision: row.revision,
+        const rows = [];
+        try {
+          for await (const row of persistence.iterateNegotiations(negotiationStore, { after: input.after ?? null })) {
+            if (!can(capability, { campaignId: row.campaignId, ownerSellerId: row.ownerSellerId })
+              || (input.campaignId && row.campaignId !== input.campaignId) || (input.clientId && row.client.id !== input.clientId)
+              || (input.state && row.state !== input.state)
+              || (input.contractId && !row.contracts.some(contract => contract.id === input.contractId))
+              || (input.saleId && row.sale?.id !== input.saleId)) continue;
+            rows.push(row);
+            if (rows.length > 50) break;
+          }
+        } catch { return failure("negotiation_listing_unavailable", 503); }
+        const nextAfter = rows.length > 50 ? rows[49].id : null;
+        return { ok: true, status: 200, data: { nextAfter, negotiations: rows.slice(0, 50).map(row => ({ id: row.id, revision: row.revision,
           campaignId: row.campaignId, client: { id: row.client.id, name: row.client.name }, state: row.state,
           contracts: row.contracts.map(contract => ({ id: contract.id, issuedAt: contract.issuedAt })),
           saleId: row.sale?.id || null })) } };

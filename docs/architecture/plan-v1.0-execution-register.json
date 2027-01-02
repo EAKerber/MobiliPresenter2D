@@ -544,9 +544,10 @@
         "tests/admin-navigation-browser.cjs",
         "app/admin/admin.css",
         "tests/admin-focus-browser.cjs",
-        ".github/workflows/admin-hierarchy-browser.yml"
+        ".github/workflows/admin-hierarchy-browser.yml",
+        "tests/admin-hierarchy-browser.cjs"
       ],
-      "limitations": "Foco de controles e abas do Admin validado em Chromium nos dois temas e publicado em main pela #1732; CSS servido confirmado. Demais variantes e cascata mantêm revisão própria."
+      "limitations": "Painéis aninhados do Admin têm associação acessível e foco verificáveis em Chromium local. Demais variantes e cascata mantêm revisão própria. Recorte ainda local."
     },
     {
       "id": "ADM-06",
@@ -990,9 +991,11 @@
         "netlify/access/commercial-client-directory.mjs",
         "tests/commercial-client-directory.test.mjs",
         "tests/commercial-client-directory-ux.test.mjs",
-        "tests/commercial-list-navigation.browser.test.mjs"
+        "tests/commercial-list-navigation.browser.test.mjs",
+        "app/core/commercial-store.js",
+        "netlify/functions/commercial-negotiations.mjs"
       ],
-      "limitations": "Diretório de clientes e listagem filtrada de negociações autorizadas permitem abrir vendas e contratos históricos. Navegação verificada no Chromium e no gate da #1733. Homologação autenticada hospedada é separada."
+      "limitations": "Diretórios locais de clientes e negociações paginam resultados autorizados. O cursor é validado novamente e a consulta reinicia se o escopo mudar. Chromium verifica navegação e foco. Homologação autenticada hospedada é separada."
     },
     {
       "id": "COM-11",
@@ -1107,9 +1110,10 @@
         "docs/architecture/v10-local-delivery.md",
         "tools/m2d_ops/build_budget.py",
         "tools/m2d_ops/tests/test_build_budget.py",
-        "tools/m2d_ops/tests/test_promotion_review.py"
+        "tools/m2d_ops/tests/test_promotion_review.py",
+        "tools/m2d_ops/promotion_review.py"
       ],
-      "limitations": "Projeção pede revisão para excesso ou medição antiga; não bloqueia builds nem verifica o painel por conta própria."
+      "limitations": "A revisão offline exige observação completa da equipe e concilia builds ativos com a projeção. A leitura real do painel e a execução de ações permanecem externas."
     },
     {
       "id": "OPS-06",
@@ -1159,7 +1163,7 @@
         "docs/architecture/ci/ops1733-1734-deploys-20270102.json",
         "docs/architecture/ci/ops1733-1734-budget-review-20270102.md"
       ],
-      "limitations": "Projeção e revisão de promoção consideram reserva, observações antigas e concorrência declarada. Ausência ou inconsistência exige revisão; capacidade real depende de leitura externa."
+      "limitations": "A revisão offline exige observação completa da equipe e concilia builds ativos com a projeção. A leitura real do painel e a execução de ações permanecem externas."
     },
     {
       "id": "GAT-01",
@@ -1257,9 +1261,11 @@
         "tools/ci/select-test-bundles.mjs",
         "tests/ci/test-impact-selector.test.mjs",
         "tests/ci/workflow-inventory.test.mjs",
-        "docs/architecture/inventories/v10-actions-cost-sample.json"
+        "docs/architecture/inventories/v10-actions-cost-sample.json",
+        "tools/ci/workflow-effects.mjs",
+        "tests/ci/workflow-effects.test.mjs"
       ],
-      "limitations": "Inventário identifica gatilhos e sinais de escrita; confirmar efeitos externos, deploy e custo antes de integrar."
+      "limitations": "Análise local associa sinais de efeitos às condições do job e step. A execução efetiva e o custo hospedado exigem verificação independente."
     },
     {
       "id": "GAT-07",
@@ -1357,9 +1363,11 @@
         "tests/ci/test-impact-selector.test.mjs",
         "tests/ci/workflow-inventory.test.mjs",
         "tools/m2d_ops/promotion_review.py",
-        "tools/m2d_ops/tests/test_promotion_review.py"
+        "tools/m2d_ops/tests/test_promotion_review.py",
+        "tools/ci/workflow-effects.mjs",
+        "tests/ci/workflow-effects.test.mjs"
       ],
-      "limitations": "Revisor local exige efeitos e recuperação declarados; a verificação da árvore, workflows e permissões efetivas continua externa."
+      "limitations": "Análise estática local identifica condições e sinais de escrita, limpeza e publicação. A revisão da árvore e os efeitos externos continuam necessários."
     }
   ],
   "localVerification": {
@@ -1567,6 +1575,21 @@
       "tree": "c453a5671410ae8a4abaff3d19b6f11393eb5817",
       "workflowsPassed": 15,
       "hosted": "Sem novo deploy solicitado. Um workflow de prova hospedada ignorado; 197 testes locais e checks no SHA da PR. Sem prova autenticada hospedada deste recorte."
+    },
+    {
+      "pr": 1740,
+      "source": "dd8ade94cf681d0e095ae13f8385b713bb9316e3",
+      "development": "f3158dc5bd4388cfaaca1aba16000e036a65bd44",
+      "workflowsPassed": 1,
+      "hosted": "Registro de evidências; sem nova publicação solicitada."
+    },
+    {
+      "pr": 1741,
+      "source": "fb0cba2b7eaf7ab4c06e6f3b02d5f2b1a4ca8b1e",
+      "development": "9e12001665822ee0783d0b1738a86c798fa30e90",
+      "tree": "bc7adc10c5e9a2f9769158925a4d848f0f403727",
+      "workflowsPassed": 11,
+      "hosted": "Regras padrão limitadas à cena; testes sintéticos e checks de development. Sem homologação hospedada."
     }
   ],
   "progress": {
