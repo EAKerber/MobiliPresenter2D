@@ -18,7 +18,7 @@ test("authorized list opens the requested historical contract and the sale contr
     .replace("</body>",'<script type="module" src="/test.js"></script></body>');
   const server=createServer((req,res)=>{
     if(req.url==="/test.js"){res.setHeader("Content-Type","text/javascript");res.end(bundle.outputFiles[0].text);}
-    else if(req.url==="/"){res.setHeader("Content-Type","text/html");res.end(html);}
+    else if(req.url==="/"){res.setHeader("Content-Type","text/html; charset=utf-8");res.end(html);}
     else{res.statusCode=404;res.end();}
   });
   await new Promise(r=>server.listen(0,"127.0.0.1",r));
@@ -40,8 +40,8 @@ test("authorized list opens the requested historical contract and the sale contr
         contracts:[doc("old"),doc("new")],events:[]}});
     });
     await page.goto("http://127.0.0.1:"+server.address().port+"/");
-    await page.getByText("SessÃ£o autenticada.").waitFor();
-    await page.getByRole("button",{name:"Listar negociaÃ§Ãµes autorizadas"}).click();
+    await page.getByText("Sess\u00e3o autenticada.").waitFor();
+    await page.getByRole("button",{name:"Listar negocia\u00e7\u00f5es autorizadas"}).click();
     await page.getByText("Campanha alpha").waitFor();
     await page.getByRole("button",{name:/Contrato old/}).click();
     await page.locator("#documentPreview").getByText("Texto old").waitFor();
