@@ -658,9 +658,12 @@
         "netlify/access/identity-policy.mjs",
         "app/core/commercial-assignments.js",
         "app/tools/test-access-policy.mjs",
-        "tests/commercial-service.test.mjs"
+        "tests/commercial-service.test.mjs",
+        "netlify/access/campaign-workspace-context.mjs",
+        "tests/campaign-workspace-context.test.mjs",
+        "tests/campaign-configurator-policy.test.mjs"
       ],
-      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir."
+      "limitations": "Recorte integrado em development 53bbc45d; conferir as provas específicas de ambiente e as lacunas do ID antes de concluir. Authorized private campaign workspace now uses one server-resolved context without financial fields. Private discovery and hosted acceptance remain separate."
     },
     {
       "id": "ACE-04",
@@ -785,9 +788,11 @@
         "scripts/ci/v10-access-campaign-preview-attest.mjs",
         "tests/ci/v10-access-campaign-preview-fixture.test.mjs",
         "netlify/functions/campaign-configurator.mjs",
-        "tests/campaign-configurator-policy.test.mjs"
+        "tests/campaign-configurator-policy.test.mjs",
+        "netlify/access/campaign-workspace-context.mjs",
+        "tests/campaign-workspace-context.test.mjs"
       ],
-      "limitations": "Chromium local verificou seletor e aviso de saída. A prévia #1722 atestou a API sintética de duas campanhas; interação hospedada do configurador e promoção permanecem distintas. Workspace 1.1 binds the private response to the exact public campaign and scene revision. Local synthetic browser proof covers a concurrent change; hosted validation remains separate."
+      "limitations": "Chromium local verificou seletor e aviso de saída. A prévia #1722 atestou a API sintética de duas campanhas; interação hospedada do configurador e promoção permanecem distintas. Workspace 1.1 binds the private response to the exact public campaign and scene revision. Local synthetic browser proof covers a concurrent change; hosted validation remains separate. Authorized private campaign workspace now uses one server-resolved context without financial fields. Private discovery and hosted acceptance remain separate."
     },
     {
       "id": "PUB-06",
@@ -818,9 +823,12 @@
         "app/commercial/commercial.mjs",
         "tests/commercial-service.test.mjs",
         "tests/commercial-resources.test.cjs",
-        "tests/commercial-contract.test.cjs"
+        "tests/commercial-contract.test.cjs",
+        "netlify/access/campaign-workspace-context.mjs",
+        "tests/campaign-workspace-context.test.mjs",
+        "tests/campaign-configurator-policy.test.mjs"
       ],
-      "limitations": "Recorte local exige uma linha de preço no escopo correto por serviço selecionado e bloqueia nova emissão incompleta. Contratos históricos permanecem legíveis. Homologação autenticada hospedada e demais condições do ID seguem pendentes."
+      "limitations": "Recorte local exige uma linha de preço no escopo correto por serviço selecionado e bloqueia nova emissão incompleta. Contratos históricos permanecem legíveis. Homologação autenticada hospedada e demais condições do ID seguem pendentes. Authorized private campaign workspace now uses one server-resolved context without financial fields. Private discovery and hosted acceptance remain separate."
     },
     {
       "id": "COM-02",
@@ -839,9 +847,12 @@
         "tests/commercial-unsaved.browser.test.mjs",
         "tests/commercial-client-recovery.test.mjs",
         "tests/commercial-client-recovery.browser.test.mjs",
-        "tests/commercial-create-recovery.browser.test.mjs"
+        "tests/commercial-create-recovery.browser.test.mjs",
+        "netlify/access/campaign-workspace-context.mjs",
+        "tests/campaign-workspace-context.test.mjs",
+        "tests/campaign-configurator-policy.test.mjs"
       ],
-      "limitations": "Recuperacao explicita da edicao do cliente verificada localmente quando a base permanece igual. Outros conflitos exigem revisao. Prova hospedada permanece pendente. Abertura de outro registro não apaga criação incerta; retry conserva a chave original, com abandono explícito."
+      "limitations": "Recuperacao explicita da edicao do cliente verificada localmente quando a base permanece igual. Outros conflitos exigem revisao. Prova hospedada permanece pendente. Abertura de outro registro não apaga criação incerta; retry conserva a chave original, com abandono explícito. Authorized private campaign workspace now uses one server-resolved context without financial fields. Private discovery and hosted acceptance remain separate."
     },
     {
       "id": "COM-03",
@@ -1614,6 +1625,14 @@
       "tree": "199bbb3dbdb8721a7d469b412f31d80fe0da5eed",
       "workflowsPassed": 7,
       "hosted": "16 PR workflows passed, 1 skipped. No deploy requested. Synthetic browser tests do not establish commercial approval of a second scene."
+    },
+    {
+      "pr": 1744,
+      "source": "7aa7229c220fc38ad62d71b23e3fc24e7583a561",
+      "development": "3d00523276aa12dce8cd5809bfbcabec213f9d57",
+      "tree": "93fdc79a33aa93e34b9576cc6d252bd3349d9768",
+      "workflowsPassed": 7,
+      "hosted": "16 PR workflows passed, 1 skipped. Workspace 1.1 pins the private response to the published scene and revision. No deploy requested."
     }
   ],
   "progress": {
@@ -1670,5 +1689,12 @@
     "main": "ee3a86c7c9ccc148a501be6319da1993f8153e07",
     "tree": "41608fc37c0f7568e7f7f4ff90f26e923aaa366e",
     "scope": "Inventário estático dos nove workflows e classificação conservadora de efeitos. Não comprova execução, permissões efetivas ou custo."
+  },
+  "designSystemGuardReview": {
+    "pr": 166,
+    "source": "7df68846500c40e59734ac524d94ccbe1aa72a59",
+    "main": "7e66b8b29c2d03e8a2d8817618fbe00b3c360457",
+    "pushPassed": 2,
+    "scope": "Workflow effect review recognizes only necessary positive guards; static review does not establish runtime permissions."
   }
 }

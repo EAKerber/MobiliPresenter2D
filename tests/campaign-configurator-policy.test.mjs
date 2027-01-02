@@ -5,6 +5,8 @@ import { projectWorkspaceRules } from "../netlify/access/campaign-workspace-proj
 import campaignContext from "../app/core/public-campaign-context.js";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { canUseCampaignConfigurator } from "../netlify/access/campaign-configurator-policy.mjs";
+import { hasCapability, identityRoles } from "../netlify/access/identity-policy.mjs";
 const temporarySession={id:"session",grant_id:"grant",expires_at:"2099-01-01",scope:"config"};
 assert.equal(canUseConfigurator({temporarySession}),true,"legacy route retains generic grant");
 assert.equal(allowed({temporarySession}),false,"generic grant cannot access a campaign");
@@ -31,6 +33,35 @@ test("campaign workspace projects only applicable rules and rejects cross-scope 
   assert.equal(projectWorkspaceRules({ ...input, events: [{ id: "event", triggerId: "module-09", targetId: "module-01" }] }), null);
 });
 
+test("private workspace authority comes from the authenticated campaign grant", async () => {
+  const source = readFileSync(new URL("../netlify/functions/campaign-configurator.mjs", import.meta.url), "utf8")
+    .replace(/^import .*;\r?$/gm, "").replace("export default async", "return async");
+  let user = null, seen = [];
+  const bindings = {
+    canUseCampaignConfigurator, hasCapability, identityRoles, getUser: async () => user,
+    privateStore: () => ({}), jsonResponse: (body, status) => new Response(JSON.stringify(body), { status }),
+    assignments: { readAssignments: async () => ({ kind: "valid", assignments: [{
+      identityId: "seller", campaignId: "alpha", active: true, capabilities: ["commercial.negotiation.write"]
+    }] }) },
+    publication: { readCampaignPublication: async () => ({ kind: "valid", value: { catalog: {} } }) },
+    published: { readRawPublished: async () => ({}) },
+    campaignContext: (await import("../app/core/public-campaign-context.js")).default,
+    resolveWorkspaceContext: (_, selection, time, canNegotiate) => { seen.push([selection.campaignId, canNegotiate]); return { ok: false }; },
+    sceneBindings: {}, configuration: {}, administrationV5: {}, catalog: {}, priceBook: {}, scene: {}, flow: {}, hierarchy: {}
+  };
+  const handler = new Function(...Object.keys(bindings), source)(...Object.values(bindings));
+  const request = campaignId => handler(new Request("https://site.test/api/campaign-configurator?campaignId=" + campaignId + "&roomId=r"), {});
+  assert.equal((await request("alpha")).status, 401);
+  user = { id: "seller", roles: ["seller"] };
+  assert.equal((await request("other")).status, 403);
+  assert.equal((await request("alpha")).status, 404);
+  user = { id: "staff", roles: ["staff"] };
+  assert.equal((await request("alpha")).status, 404);
+  user = { id: "admin", roles: ["admin"] };
+  assert.equal((await request("other")).status, 404);
+  assert.deepEqual(seen, [["alpha", true], ["alpha", false], ["other", true]]);
+});
+
 test("campaign configurator consumes the scoped projection and fails closed on cross-scope rules", async () => {
   const source = readFileSync(new URL("../netlify/functions/campaign-configurator.mjs", import.meta.url), "utf8")
     .replace(/^import .*;\r?$/gm, "").replace("export default async", "return async");
@@ -41,9 +72,9 @@ test("campaign configurator consumes the scoped projection and fails closed on c
     privateStore: () => ({}), hasCapability: () => true, identityRoles: () => new Set(["admin"]),
     jsonResponse: (body, status = 200) => new Response(JSON.stringify(body), { status }), assignments: {},
     publication: { readCampaignPublication: async () => ({ kind: "valid", value: { catalog: {} } }) },
-    publicCampaign: { publicCampaignContext: () => ({ ok: true, campaignId: "c", roomId: "r", unitId: null,
+    resolveWorkspaceContext: () => ({ ok: true, campaignId: "c", roomId: "r", unitId: null,
       campaignRevision: 1, collectionId: "collection", collectionRevision: 1, sceneId: "scene", sceneVersion: 1,
-      modules: [{ id: "module-01", status: "available" }] }) },
+      modules: [{ id: "module-01", status: "available" }] }),
     campaignContext, published: { readRawPublished: async () => ({}), inspectPublishedRaw: () => ({ kind: "valid", schema: "v5", value: { objects: { "module-01": { title: "A" } }, ...rules } }) },
     configuration: { itemRegistry: () => new Map() }, administrationV5: { SCHEMA: "v5" },
     catalog: { services: [] }, priceBook: {}, scene: { id: "scene", manifestVersion: "v1", entities: [] }, hierarchy: {},

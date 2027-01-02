@@ -6,7 +6,7 @@ import { hasCapability, identityRoles } from "../access/identity-policy.mjs";
 import { jsonResponse } from "../access/http.mjs";
 import assignments from "../../app/core/commercial-assignments.js";
 import publication from "../../app/core/campaign-publication.js";
-import publicCampaign from "../../app/core/campaign-public.js";
+import { resolveWorkspaceContext } from "../access/campaign-workspace-context.mjs";
 import campaignContext from "../../app/core/public-campaign-context.js";
 import sceneBindings from "../../app/core/campaign-scene-bindings.js";
 import published from "../../app/core/published-configuration.js";
@@ -51,7 +51,7 @@ export default async (request, context) => {
       published.readRawPublished(privateStore(context, "configurator-settings"))
     ]);
     if (campaign.kind !== "valid") return jsonResponse({ error: "context_unavailable" }, 404);
-    const resolved = publicCampaign.publicCampaignContext(campaign.value.catalog, selection, new Date().toISOString());
+    const resolved = resolveWorkspaceContext(campaign.value.catalog, selection, new Date().toISOString(), canNegotiate);
     const binding = resolved.ok && sceneBindings.resolve(resolved.collectionId, resolved.collectionRevision,
       resolved.sceneId, resolved.sceneVersion);
     if (!binding || binding.sceneId !== scene.id || binding.manifestVersion !== scene.manifestVersion) {
@@ -77,9 +77,7 @@ export default async (request, context) => {
       dependencies: inspected.value.dependencies, events: inspected.value.events });
     if (!rules) return jsonResponse({ error: "context_unavailable" }, 503);
     return jsonResponse(campaignContext.validateWorkspace({ schemaVersion: campaignContext.WORKSPACE_SCHEMA,
-      context: { campaignId: resolved.campaignId, roomId: resolved.roomId, unitId: resolved.unitId,
-        campaignRevision: resolved.campaignRevision, collectionId: resolved.collectionId,
-        collectionRevision: resolved.collectionRevision, sceneId: resolved.sceneId, sceneVersion: resolved.sceneVersion },
+      context: resolved,
       objects, canNegotiate, services, lightingAvailable, lightingIds,
       ...rules }));
   } catch { return jsonResponse({ error: "context_unavailable" }, 503); }
