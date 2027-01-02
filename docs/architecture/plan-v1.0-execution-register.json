@@ -409,7 +409,7 @@
       "scope": "Versionar e publicar campanha com referências, cobertura, revisão e conflito concorrente validados",
       "dependencies": "CAM-04 a CAM-07",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/campaign-contract.js",
         "app/core/campaign-publication.js",
@@ -421,9 +421,11 @@
         "tests/campaign-disclosure-review.test.mjs",
         "scripts/ci/v10-access-campaign-preview-attest.mjs",
         "scripts/ci/v10-commercial-lifecycle-proof.mjs",
-        "scripts/ci/v10-commercial-lifecycle-attest.mjs"
+        "scripts/ci/v10-commercial-lifecycle-attest.mjs",
+        "tests/campaign-catalog-response.test.mjs",
+        ".github/workflows/v10-campaign-commercial-contracts.yml"
       ],
-      "limitations": "CAS e conflito verificados no store sintético do deploy 6b383035e0c0c827b60f09a2. Novo candidato impede publicação sem cobertura explícita de regras e valores dos módulos vinculados. Publicação autenticada continua pendente."
+      "limitations": "Versionamento, referências, cobertura de preços, histórico imutável, CAS e readback validados em development. Handler autorizado e respostas cobertos por testes locais; CAS também atestado em store sintético hospedado. Autenticação real e produção permanecem separadas."
     },
     {
       "id": "CAM-09",
@@ -528,9 +530,11 @@
         "app/admin/commercial-assignments-admin.mjs",
         "app/admin/commercial-resources-admin.mjs",
         "tests/admin-navigation-browser.cjs",
-        "app/admin/admin.css"
+        "app/admin/admin.css",
+        "tests/admin-focus-browser.cjs",
+        ".github/workflows/admin-hierarchy-browser.yml"
       ],
-      "limitations": "Chromium local verificou foco de controles e abas nos temas claro e escuro, em desktop e móvel. A validação de cascata, variantes e foco no ambiente de destino permanece pendente."
+      "limitations": "Foco de controles e abas do Admin validado em Chromium nos dois temas e publicado em main pela #1732; CSS servido confirmado. Demais variantes e cascata mantêm revisão própria."
     },
     {
       "id": "ADM-06",
@@ -859,7 +863,7 @@
       "scope": "Editar, versionar e publicar modelos, seções e cláusulas condicionais por presença ou ausência de módulo e serviço, com IDs, ordem, prévia e autorização",
       "dependencies": "COM-01, COM-05",
       "owner": "product",
-      "state": "partial",
+      "state": "completed",
       "evidence": [
         "app/core/commercial-contract.js",
         "netlify/access/commercial-service.mjs",
@@ -873,9 +877,12 @@
         "tests/commercial-contract-compare.test.mjs",
         "tests/commercial-contract-compare.browser.test.mjs",
         "app/core/commercial-template-render.js",
-        "tests/commercial-template-preview.test.mjs"
+        "tests/commercial-template-preview.test.mjs",
+        "netlify/access/commercial-resources-handler.mjs",
+        "netlify/functions/commercial-negotiations.mjs",
+        "tests/commercial-resources-admin.test.mjs"
       ],
-      "limitations": "Prévia local de cláusulas condicionais usa o mesmo renderizador da emissão, com dados sintéticos e sem aprovação ou gravação. Testes locais cobrem presença e ausência; homologação hospedada permanece pendente."
+      "limitations": "Editor versiona, ordena, aprova e pré-visualiza cláusulas com o mesmo renderizador da emissão. Novas aprovações e emissões validam referências no catálogo da campanha lido pelo servidor. Contratos históricos preservam snapshots; homologação autenticada hospedada é separada."
     },
     {
       "id": "COM-07",
@@ -954,9 +961,10 @@
         "tests/commercial-client-directory.test.mjs",
         "tests/commercial-client-directory-ux.test.mjs",
         "netlify/access/commercial-service.mjs",
-        "tests/commercial-service.test.mjs"
+        "tests/commercial-service.test.mjs",
+        "tests/commercial-list-navigation.browser.test.mjs"
       ],
-      "limitations": "Diretório independente de clientes autorizado e filtro de negociações já existem. Permanecem pendentes a homologação hospedada e a verificação dos fluxos completos entre campanhas. Busca por referência de contrato ou venda integrada ao serviço e à tela; prova hospedada permanece pendente."
+      "limitations": "Lista local de negociações autorizadas permite abrir contratos históricos e vendas com foco no documento. Chromium cobre seleção e leitura; homologação hospedada permanece separada."
     },
     {
       "id": "COM-11",
@@ -1451,11 +1459,18 @@
       "development": "968716b78cca42c8124dcecbec9e89c66df12750",
       "workflowsPassed": 16,
       "hosted": "Prévia 6b383860dedb353b46718c4f (21s), SHA exato; 1 workflow ignorado. Laboratório e cobertura de preços testados localmente. Sem prova autenticada hospedada."
+    },
+    {
+      "pr": 1731,
+      "source": "2e16283c0076997b12b794d0899c590282a9240b",
+      "development": "b9b333aaee54da8d96a551e286ad359e2fdf7102",
+      "workflowsPassed": 16,
+      "hosted": "Prévia 6b383b1eb699993f30ed71ad (20s), SHA exato; 1 workflow ignorado. Prévia de cláusulas e revisão física verificadas localmente. Sem prova autenticada hospedada."
     }
   ],
   "progress": {
-    "completed": 32,
-    "partial": 47,
+    "completed": 34,
+    "partial": 45,
     "not_started": 0,
     "blocked": 0,
     "not_applicable": 0
@@ -1476,5 +1491,18 @@
       }
     ],
     "limitation": "Não comprova autenticação ou papéis reais."
-  }
+  },
+  "mainPromotions": [
+    {
+      "pr": 1732,
+      "source": "18054722d50708b3a13d5522a1826d87b4b73b06",
+      "main": "25698ba9c1cfe147fe5dd796bf3d2c5c0519d405",
+      "workflowsPassed": 9,
+      "preview": "6b383d449a5ef5cd0d0cbb65",
+      "productionDeploy": "6b383e18aa7882eb030e576f",
+      "deploySeconds": 13,
+      "verification": "Deploy atual ready no Netlify e CSS de foco servido em https://casaemmodulos.casa/admin/admin.css?v=admin-focus-theme-v1 (HTTP 200).",
+      "scope": "Foco de teclado no Admin, sem mudança de autenticação, rotas ou dados."
+    }
+  ]
 }

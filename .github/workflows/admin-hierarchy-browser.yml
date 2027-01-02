@@ -43,6 +43,7 @@ on:
       - 'netlify/functions/configuration.mjs'
       - 'tools/visual_evidence_receipt.py'
       - 'tests/admin-hierarchy-browser.cjs'
+      - 'tests/admin-focus-browser.cjs'
       - 'tests/ci/visual-review.cjs'
       - 'tests/ci/admin-visual-evidence-contract.test.cjs'
       - 'tools/test_visual_evidence_receipt.py'
@@ -97,6 +98,7 @@ on:
       - 'netlify/functions/configuration.mjs'
       - 'tools/visual_evidence_receipt.py'
       - 'tests/admin-hierarchy-browser.cjs'
+      - 'tests/admin-focus-browser.cjs'
       - 'tests/ci/visual-review.cjs'
       - 'tests/ci/admin-visual-evidence-contract.test.cjs'
       - 'tools/test_visual_evidence_receipt.py'
@@ -135,6 +137,10 @@ jobs:
           NODE_PATH: /tmp/admin-hierarchy-tools/node_modules
           M2D_ADMIN_CAPTURE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: node tests/admin-hierarchy-browser.cjs /tmp/admin-hierarchy-review
+      - name: Verify Admin keyboard focus in both themes
+        env:
+          NODE_PATH: /tmp/admin-hierarchy-tools/node_modules
+        run: node tests/admin-focus-browser.cjs
       - name: Test isolated Puxadores persistence
         env:
           NODE_PATH: /tmp/admin-hierarchy-tools/node_modules

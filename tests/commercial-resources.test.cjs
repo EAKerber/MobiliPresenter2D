@@ -16,7 +16,7 @@ function fixture() {
     templates: [{ id: "template", revision: 1, campaignId: "alpha", status: "approved", approval,
       sections: [{ id: "terms", title: "Terms", clauses: [
         { id: "base", text: "{{clientName}} {{totalBRL}}" },
-        { id: "install", text: "Installation", when: { kind: "service", id: "installation", present: true } }
+        { id: "install", text: "Installation", when: { kind: "service", id: "move-stone", present: true } }
       ] }] }]
   };
 }
@@ -47,14 +47,46 @@ function memoryStore() {
     }
   };
 }
+// Minimal trusted publication projection for domain tests. Production obtains
+// this object only from readCampaignPublication on the server.
+const campaignCatalog = {
+  bindings: [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 2 },
+    { campaignId: "beta", collectionId: "other", collectionRevision: 1 }],
+  collections: [
+    { id: "kitchen", revision: 2, sceneId: "kitchen-scene", sceneVersion: 1, modules: [{ id: "module-01" }] },
+    { id: "other", revision: 1, sceneId: "kitchen-scene", sceneVersion: 1, modules: [{ id: "module-02" }] }
+  ]
+};
+async function publishedCampaignStore() {
+  const publication = require("../app/core/campaign-publication.js");
+  const catalog = {
+    schemaVersion: require("../app/core/campaign-contract.js").SCHEMA,
+    campaigns: [{ id: "alpha", revision: 1, name: "Alpha", timeZone: "America/Sao_Paulo",
+      addresses: [{ id: "address", street: "Rua", number: "1", city: "Cidade", region: "SP", postalCode: "01000-000" }],
+      originalPeriod: { start: "2027-01-01", end: "2027-12-31" }, changes: [] }],
+    developments: [{ id: "development", campaignId: "alpha", addressId: "address" }],
+    towers: [{ id: "tower", developmentId: "development" }], floorPlans: [{ id: "floor", towerId: "tower" }],
+    rooms: [{ id: "room", floorPlanId: "floor" }], units: [],
+    collections: [{ id: "kitchen", revision: 2, sceneId: "kitchen-scene", sceneVersion: 1,
+      modules: [{ id: "module-01", revision: 1, priceKey: "price-1" }] }],
+    priceBooks: [{ campaignId: "alpha", collectionId: "kitchen", collectionRevision: 2, revision: 1,
+      pricing: { schemaVersion: "CommercialPricingRules 1.0", roles: { itemBase: { "price-1": { type: "amount", cents: 100 } },
+        handleChoiceTotal: {}, frontFinishAdjustment: {}, localAdjustment: {}, globalAdjustment: {} }, allocation: { handleFrontTotal: 1 } },
+      moduleRules: { "module-01": { moduleRevision: 1 } } }],
+    bindings: [{ campaignId: "alpha", roomId: "room", unitId: null, collectionId: "kitchen", collectionRevision: 2, priceBookRevision: 1 }]
+  };
+  const store = memoryStore();
+  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 0, catalog })).ok, true);
+  return store;
+}
 const save = (store, data, expectedRevision = 0, extra = {}) => resources.saveCommercialResources({
-  store, resources: data, expectedRevision, actorId: "admin", at, campaignIds: ["alpha", "beta"], ...extra
+  store, resources: data, expectedRevision, actorId: "admin", at, campaignIds: ["alpha", "beta"], campaignCatalog, ...extra
 });
 
 test("scoped resolvers derive exact policy cost from captured facts and no default values", async () => {
   const store = memoryStore(), data = fixture();
   assert.equal((await save(store, data)).ok, true);
-  const resolvers = resources.createCommercialResourceResolvers(store);
+  const resolvers = resources.createCommercialResourceResolvers(store, await publishedCampaignStore());
   assert.deepEqual(await resolvers.resolveSeller({ sellerId: "seller", campaignId: "alpha" }), { id: "seller", name: "Seller" });
   assert.equal(await resolvers.resolveSeller({ sellerId: "seller", campaignId: "beta" }), null);
   assert.equal(await resolvers.resolveClient({ clientId: "client", resource: { campaignId: "beta" } }), null);
@@ -181,4 +213,100 @@ test("draft template revisions preserve approved text until approval or retireme
   data.templates.push({ ...structuredClone(draft), revision: 5 });
   assert.equal(resources.validResources(data), true);
   assert.equal(resources.resolveTemplate(data, args), null);
+});
+test("new template approval checks references against the bound server catalog", async () => {
+  const make = (kind, id, present = true) => {
+    const data = fixture();
+    data.templates[0].sections[0].clauses[1].when = { kind, id, present };
+    return data;
+  };
+  for (const [kind, id] of [["module", "module-01"], ["service", "move-stone"],
+    ["service", "stone-skirting"], ["service", "lighting-08"]]) {
+    assert.equal((await save(memoryStore(), make(kind, id))).ok, true, id);
+  }
+  for (const [kind, id] of [["module", "module-02"], ["module", "missing"],
+    ["service", "module-01"], ["module", "move-stone"], ["service", "missing"]]) {
+    for (const present of [true, false]) {
+      assert.equal((await save(memoryStore(), make(kind, id, present))).code, "unknown_template_condition", id);
+    }
+  }
+  assert.equal((await save(memoryStore(), make("module", "module-01"), 0, { campaignCatalog: null })).code,
+    "unknown_template_condition");
+  const unmapped = structuredClone(campaignCatalog);
+  unmapped.collections[0].sceneVersion = 999;
+  assert.equal((await save(memoryStore(), make("module", "module-01"), 0, { campaignCatalog: unmapped })).code,
+    "unknown_template_condition");
+  const unbound = structuredClone(campaignCatalog);
+  unbound.bindings.shift();
+  assert.equal((await save(memoryStore(), make("service", "move-stone"), 0, { campaignCatalog: unbound })).code,
+    "unknown_template_condition");
+});
+
+test("unresolved draft and historical reads remain available without permitting new approval", async () => {
+  const store = memoryStore(), legacy = fixture();
+  legacy.templates[0].sections[0].clauses[1].when = { kind: "module", id: "legacy-missing", present: false };
+  const envelope = { schemaVersion: resources.SCHEMA, revision: 1, resources: legacy,
+    events: [{ revision: 1, actorId: "admin", at, added: [
+      ...["clients", "sellers", "policies", "templates"].flatMap(kind =>
+        legacy[kind].map(({ id, revision }) => ({ kind, id, revision })))
+    ] }] };
+  await store.setJSON("published", envelope, { onlyIfNew: true });
+  assert.equal((await resources.readCommercialResources(store)).kind, "valid");
+  assert.equal(resources.resolveTemplate(legacy, { templateId: "template", resource: { campaignId: "alpha" } }).revision, 1);
+  const next = structuredClone(legacy);
+  next.templates.push({ ...structuredClone(next.templates[0]), revision: 2, status: "draft", approval: null });
+  assert.equal((await save(store, next, 1, { campaignCatalog: null })).ok, true);
+  next.templates.push({ ...structuredClone(next.templates[1]), revision: 3, status: "approved", approval });
+  assert.equal((await save(store, next, 2)).code, "unknown_template_condition");
+  next.templates[2].sections[0].clauses[1].when.id = "module-01";
+  assert.equal((await save(store, next, 2)).ok, true);
+});
+
+test("issuance resolver rechecks legacy approvals against the current server publication", async () => {
+  const store = memoryStore(), legacy = fixture(), campaignStore = await publishedCampaignStore();
+  const args = { templateId: "template", resource: { campaignId: "alpha" } };
+  legacy.templates[0].sections[0].clauses[1].when = { kind: "module", id: "unknown", present: false };
+  const envelope = { schemaVersion: resources.SCHEMA, revision: 1, resources: legacy,
+    events: [{ revision: 1, actorId: "admin", at, added: ["clients", "sellers", "policies", "templates"]
+      .flatMap(kind => legacy[kind].map(({ id, revision }) => ({ kind, id, revision }))) }] };
+  await store.setJSON("published", envelope, { onlyIfNew: true });
+  assert.equal((await resources.readCommercialResources(store)).kind, "valid");
+  assert.equal(resources.resolveTemplate(legacy, args).revision, 1, "historical data remains readable");
+  assert.equal(await resources.createCommercialResourceResolvers(store, campaignStore).resolveTemplate(args), null);
+  assert.equal(await resources.createCommercialResourceResolvers(store).resolveTemplate(args), null);
+
+  const validStore = memoryStore(), valid = fixture();
+  valid.templates[0].sections[0].clauses[1].when = { kind: "module", id: "module-01", present: false };
+  assert.equal((await save(validStore, valid)).ok, true);
+  assert.equal((await resources.createCommercialResourceResolvers(validStore, campaignStore).resolveTemplate(args)).revision, 1);
+  assert.equal(await resources.createCommercialResourceResolvers(validStore, memoryStore()).resolveTemplate(args), null);
+  const broken = { async getWithMetadata() { throw Error("unavailable"); } };
+  await assert.rejects(resources.createCommercialResourceResolvers(validStore, broken).resolveTemplate(args));
+});
+
+test("issued contract snapshots remain valid after a legacy template becomes unresolvable", async () => {
+  const data = fixture(), args = { templateId: "template", resource: { campaignId: "alpha" } };
+  data.templates[0].sections[0].clauses[1].when = { kind: "module", id: "legacy-missing", present: false };
+  const negotiation = commercial.createNegotiation({ id: "neg", sellerId: "seller", client: { id: "client", name: "Ana" },
+    configuration: config(), actorId: "seller", at });
+  const issued = commercial.issueContract(negotiation, { expectedRevision: 1, actorId: "seller", at,
+    contractId: "contract", policy: resources.resolvePolicy(data, { resource: args.resource, negotiation }),
+    discountBps: 0, template: resources.resolveTemplate(data, args) });
+  const snapshot = structuredClone(issued.contracts[0]);
+  const store = memoryStore();
+  await store.setJSON("published", { schemaVersion: resources.SCHEMA, revision: 1, resources: data,
+    events: [{ revision: 1, actorId: "admin", at, added: ["clients", "sellers", "policies", "templates"]
+      .flatMap(kind => data[kind].map(({ id, revision }) => ({ kind, id, revision }))) }] }, { onlyIfNew: true });
+  assert.equal(await resources.createCommercialResourceResolvers(store, await publishedCampaignStore()).resolveTemplate(args), null);
+  const persistence = require("../app/core/commercial-store.js");
+  const negotiationStore = { async getWithMetadata(key) {
+    assert.equal(key, "negotiations/neg");
+    return { data: JSON.stringify(issued), etag: "legacy" };
+  } };
+  const readback = await persistence.readNegotiation(negotiationStore, "neg");
+  assert.equal(readback.kind, "valid");
+  assert.deepEqual(readback.value.contracts[0], snapshot);
+  assert.doesNotThrow(() => commercial.validateNegotiation(issued));
+  assert.equal(commercial.verifyDigest(issued.contracts[0]), true);
+  assert.deepEqual(issued.contracts[0], snapshot);
 });

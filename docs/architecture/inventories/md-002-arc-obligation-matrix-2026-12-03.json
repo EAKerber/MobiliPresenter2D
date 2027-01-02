@@ -279,7 +279,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "fe0241cccea25e6d09a4769102245b259eae4af3"
+          "blobSha": "bd98e6614eda990669142c8f3d9fb55632e22860"
         },
         "commandToken": "admin-publication-feedback.test.cjs"
       },
@@ -716,7 +716,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "fe0241cccea25e6d09a4769102245b259eae4af3"
+          "blobSha": "bd98e6614eda990669142c8f3d9fb55632e22860"
         },
         "commandToken": "tests/admin-v5-save-browser.cjs"
       },
@@ -739,7 +739,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "fe0241cccea25e6d09a4769102245b259eae4af3"
+          "blobSha": "bd98e6614eda990669142c8f3d9fb55632e22860"
         },
         "commandToken": "tests/admin-v5-save-browser.cjs"
       },
@@ -2478,7 +2478,7 @@
         },
         {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "fe0241cccea25e6d09a4769102245b259eae4af3"
+          "blobSha": "bd98e6614eda990669142c8f3d9fb55632e22860"
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
@@ -6017,7 +6017,7 @@
       },
       ".github/workflows/admin-hierarchy-browser.yml": {
         "previous": "fe35a213cf2780f13952dd87bd02acd0aaa346e3",
-        "current": "fe0241cccea25e6d09a4769102245b259eae4af3",
+        "current": "bd98e6614eda990669142c8f3d9fb55632e22860",
         "baseline": "fe35a213cf2780f13952dd87bd02acd0aaa346e3"
       },
       "tests/buyer-configuration-endpoint.test.mjs": {

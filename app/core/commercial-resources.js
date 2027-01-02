@@ -3,6 +3,10 @@
 const { readRawPublished } = require("./published-configuration.js");
 const { digestJson } = require("../tools/v5-publication-preflight.js");
 const commercial = require("./commercial-contract.js");
+const productCatalog = require("../data/catalog-data.js");
+const physicalScene = require("../data/scene-data.js");
+const sceneBindings = require("./campaign-scene-bindings.js");
+const { readCampaignPublication } = require("./campaign-publication.js");
 const SCHEMA = "CommercialResources 1.0";
 const kinds = ["clients", "sellers", "policies", "templates"];
 const id = value => typeof value === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(value);
@@ -46,6 +50,31 @@ function validTemplate(row) {
     }
   }
   return true;
+}
+
+// Approval uses the server-read campaign publication and the reviewed physical
+// scene mapping. Historical reads deliberately retain their original validation.
+function validTemplateConditionReferences(row, catalog) {
+  const conditions = row.sections.flatMap(section => section.clauses.map(clause => clause.when).filter(Boolean));
+  if (!conditions.length) return true;
+  if (!catalog || !Array.isArray(catalog.bindings) || !Array.isArray(catalog.collections)) return false;
+  const modules = new Set(), services = new Set();
+  const knownModules = new Set(productCatalog.modules.map(module => module.entityId));
+  const sceneModules = new Set(physicalScene.entities.filter(entity => entity.kind === "module").map(entity => entity.id));
+  for (const binding of catalog.bindings) {
+    if (binding.campaignId !== row.campaignId) continue;
+    const collection = catalog.collections.find(item => item.id === binding.collectionId
+      && item.revision === binding.collectionRevision);
+    if (!collection || !Array.isArray(collection.modules)) continue;
+    const scene = sceneBindings.resolve(collection.id, collection.revision, collection.sceneId, collection.sceneVersion);
+    if (!scene || scene.sceneId !== physicalScene.id || scene.manifestVersion !== physicalScene.manifestVersion) continue;
+    for (const module of collection.modules) {
+      if (knownModules.has(module.id) && sceneModules.has(module.id)) modules.add(module.id);
+    }
+    for (const service of productCatalog.services) services.add(service.id);
+    for (const entity of physicalScene.entities) if (entity.kind === "lighting") services.add(entity.id);
+  }
+  return conditions.every(condition => (condition.kind === "module" ? modules : services).has(condition.id));
 }
 
 function validPolicy(row) {
@@ -144,7 +173,7 @@ async function readCommercialResources(store) {
 
 // Only an authorized server-side administrator may call this function. The
 // campaign IDs must come from the validated server campaign publication.
-async function saveCommercialResources({ store, expectedRevision, resources, actorId, at, campaignIds }) {
+async function saveCommercialResources({ store, expectedRevision, resources, actorId, at, campaignIds, campaignCatalog }) {
   const fail = (code, status = 422) => ({ ok: false, code, status });
   if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0 || !validResources(resources)
     || !id(actorId) || !instant(at) || !ids(campaignIds)) return fail("invalid_resources");
@@ -167,6 +196,8 @@ async function saveCommercialResources({ store, expectedRevision, resources, act
       if (campaigns.some(campaignId => !campaignIds.includes(campaignId))) return fail("unknown_campaign");
       if (kind === "policies" && row.commission.basis !== "net-sale") return fail("commission_basis_not_allowed");
       if (row.status === "approved" && (row.approval.actorId !== actorId || row.approval.at !== at)) return fail("approval_actor_mismatch");
+      if (kind === "templates" && row.status === "approved" && !validTemplateConditionReferences(row, campaignCatalog))
+        return fail("unknown_template_condition");
       added.push({ kind, id: row.id, revision: row.revision });
     }
   }
@@ -227,7 +258,7 @@ function resolvePolicy(resources, { resource, negotiation }) {
     cost: { basis: "configuration", cents }, commission: structuredClone(row.commission), bonus: structuredClone(row.bonus) };
 }
 
-function createCommercialResourceResolvers(store) {
+function createCommercialResourceResolvers(store, campaignStore) {
   const load = async () => {
     const result = await readCommercialResources(store);
     return result.kind === "valid" ? result.value.resources : null;
@@ -236,7 +267,18 @@ function createCommercialResourceResolvers(store) {
     resolveSeller: async args => resolveSeller(await load(), args),
     resolveClient: async args => resolveClient(await load(), args),
     resolvePolicy: async args => resolvePolicy(await load(), args),
-    resolveTemplate: async args => resolveTemplate(await load(), args)
+    // This resolver is used for new issuance. Existing contract documents are
+    // read from their immutable snapshots and never re-resolved here.
+    resolveTemplate: async args => {
+      const template = resolveTemplate(await load(), args);
+      if (!template) return null;
+      const scoped = { ...template, campaignId: args.resource.campaignId };
+      if (validTemplateConditionReferences(scoped, null)) return template;
+      if (!campaignStore) return null;
+      const publication = await readCampaignPublication(campaignStore);
+      return publication.kind === "valid" && validTemplateConditionReferences(scoped, publication.value.catalog)
+        ? template : null;
+    }
   });
 }
 

@@ -9,6 +9,7 @@ let current = null, staged = readCommercialSelection(), busy = false, signedIn =
 const staleDrafts = new Set();
 let pendingCreate = null;
 let clientConflict = null;
+let preferredContractId = null;
 function createRequestKey() {
   if (globalThis.crypto?.randomUUID) return crypto.randomUUID();
   const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -106,8 +107,10 @@ function render() {
     option.value = contract.id;
     $("contractSelect").append(option);
   }
-  $("contractSelect").value = (current.contracts || []).some(c => c.id === previous)
-    ? previous : (current.currentContractId || current.contracts?.at(-1)?.id || "");
+  const requested = (current.contracts || []).some(c => c.id === preferredContractId) ? preferredContractId : null;
+  $("contractSelect").value = requested || ((current.contracts || []).some(c => c.id === previous)
+    ? previous : (current.currentContractId || current.contracts?.at(-1)?.id || ""));
+  preferredContractId = null;
   $("print").disabled = !selected();
   fillDocument($("documentPreview"), selected());
   const comparison = $("contractComparison");
@@ -155,7 +158,7 @@ const errors = {
   template_unavailable: "Modelo aprovado indisponível para esta campanha.",
   discount_not_allowed: "Desconto fora da política aprovada."
 };
-async function run(action, input, { refresh = false } = {}) {
+async function run(action, input, { refresh = false, contractId = null, sale = false } = {}) {
   if (busy || !signedIn) return;
   // An unrelated read cannot resolve a creation whose response was lost.
   // Retrying the original key or explicitly abandoning it is required.
@@ -163,12 +166,16 @@ async function run(action, input, { refresh = false } = {}) {
     message("Confirme a criação anterior antes de abrir outra negociação.");
     return;
   }
+  let focusDocument = false;
   busy = true; render();
   message("Aguarde…");
   try {
     const result = await api.request(action, input);
     clientConflict = null;
     current = result;
+    const requestedId = sale ? result.sale?.contractId || null : contractId;
+    focusDocument = Boolean(requestedId && result.contracts?.some(contract => contract.id === requestedId));
+    preferredContractId = focusDocument ? requestedId : null;
     uncertain = false;
     if (action === "create") { pendingCreate = null; $("retryCreate").hidden = true; }
     if (action === "revise") staleDrafts.delete(result.id);
@@ -177,7 +184,8 @@ async function run(action, input, { refresh = false } = {}) {
     }
     $("clientId").value = result.client?.id || "";
     $("openId").value = result.id;
-    message(refresh ? "Rascunho atualizado. Confira o resumo antes de emitir." : "Operação concluída.");
+    message((contractId || sale) && !focusDocument ? "O documento solicitado não está mais disponível."
+      : refresh ? "Rascunho atualizado. Confira o resumo antes de emitir." : "Operação concluída.");
   } catch (error) {
     const ambiguous = action !== "read" && (!error.status || error.status >= 500 || error.code === "invalid_response");
     if (ambiguous) uncertain = true;
@@ -190,7 +198,10 @@ async function run(action, input, { refresh = false } = {}) {
     message(ambiguous
       ? "Não foi possível confirmar o resultado. Consulte a negociação antes de repetir a operação."
       : errors[error.code] || "Não foi possível concluir. Confira os dados e tente novamente.");
-  } finally { busy = false; render(); }
+  } finally {
+    busy = false; render();
+    if (focusDocument && selected()) $("documentPreview").focus();
+  }
 }
 $("openForm").addEventListener("submit", event => {
   event.preventDefault(); run("read", { negotiationId: field("openId") });
@@ -209,10 +220,22 @@ $("listForm").addEventListener("submit", async event => {
     const data = await response.json();
     if (!response.ok || !Array.isArray(data.negotiations)) throw new Error();
     for (const row of data.negotiations) {
-      const item = node("li"), button = node("button", row.id + " · " + row.client.name + " · " + row.state
-        + (row.saleId ? " · Venda " + row.saleId : "") + " · " + row.contracts.length + " contrato(s)" );
+      const item = node("li"), button = node("button", row.id + " · " + row.client.name + " · " + row.state);
       button.type = "button"; button.addEventListener("click", () => run("read", { negotiationId: row.id }));
-      item.append(button); list.append(item);
+      item.append(button, node("p", "Campanha " + row.campaignId));
+      const documents = node("ul");
+      for (const contract of row.contracts || []) {
+        const entry = node("li"), open = node("button", "Contrato " + contract.id + " · " + new Date(contract.issuedAt).toLocaleDateString("pt-BR"));
+        open.type = "button"; open.addEventListener("click", () => run("read", { negotiationId: row.id }, { contractId: contract.id }));
+        entry.append(open); documents.append(entry);
+      }
+      if (row.saleId) {
+        const entry = node("li"), open = node("button", "Venda " + row.saleId);
+        open.type = "button"; open.addEventListener("click", () => run("read", { negotiationId: row.id }, { sale: true }));
+        entry.append(open); documents.append(entry);
+      }
+      if (documents.childElementCount) item.append(documents);
+      list.append(item);
     }
     message(data.negotiations.length ? "Negociações carregadas." : "Nenhuma negociação encontrada.");
   } catch { message("Não foi possível listar as negociações autorizadas."); }
