@@ -8,6 +8,7 @@ import assignments from "../../app/core/commercial-assignments.js";
 import publication from "../../app/core/campaign-publication.js";
 import publicCampaign from "../../app/core/campaign-public.js";
 import campaignContext from "../../app/core/public-campaign-context.js";
+import sceneBindings from "../../app/core/campaign-scene-bindings.js";
 import published from "../../app/core/published-configuration.js";
 import configuration from "../../app/core/configuration.js";
 import administrationV5 from "../../app/core/administration-v5.js";
@@ -51,6 +52,11 @@ export default async (request, context) => {
     ]);
     if (campaign.kind !== "valid") return jsonResponse({ error: "context_unavailable" }, 404);
     const resolved = publicCampaign.publicCampaignContext(campaign.value.catalog, selection, new Date().toISOString());
+    const binding = resolved.ok && sceneBindings.resolve(resolved.collectionId, resolved.collectionRevision,
+      resolved.sceneId, resolved.sceneVersion);
+    if (!binding || binding.sceneId !== scene.id || binding.manifestVersion !== scene.manifestVersion) {
+      return jsonResponse({ error: "context_unavailable" }, 404);
+    }
     const inspected = published.inspectPublishedRaw(settings, { configuration, administrationV5, catalog, priceBook, scene });
     if (!resolved.ok || inspected.kind !== "valid" || inspected.schema !== administrationV5.SCHEMA) {
       return jsonResponse({ error: "context_unavailable" }, 404);
@@ -71,6 +77,9 @@ export default async (request, context) => {
       dependencies: inspected.value.dependencies, events: inspected.value.events });
     if (!rules) return jsonResponse({ error: "context_unavailable" }, 503);
     return jsonResponse(campaignContext.validateWorkspace({ schemaVersion: campaignContext.WORKSPACE_SCHEMA,
+      context: { campaignId: resolved.campaignId, roomId: resolved.roomId, unitId: resolved.unitId,
+        campaignRevision: resolved.campaignRevision, collectionId: resolved.collectionId,
+        collectionRevision: resolved.collectionRevision, sceneId: resolved.sceneId, sceneVersion: resolved.sceneVersion },
       objects, canNegotiate, services, lightingAvailable, lightingIds,
       ...rules }));
   } catch { return jsonResponse({ error: "context_unavailable" }, 503); }

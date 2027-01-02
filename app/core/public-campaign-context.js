@@ -4,11 +4,23 @@
   // been explicitly reconciled. Prices are deliberately absent from this DTO.
   const validId = value => typeof value === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(value);
   const validRevision = value => Number.isSafeInteger(value) && value > 0;
-  const WORKSPACE_SCHEMA = "CampaignWorkspace 1.0";
+  const WORKSPACE_SCHEMA = "CampaignWorkspace 1.1";
   const record = value => value !== null && typeof value === "object" && !Array.isArray(value);
   const text = value => typeof value === "string" && value.trim().length > 0;
+  function validWorkspaceContext(value) {
+    return record(value) && validId(value.campaignId) && validId(value.roomId)
+      && (value.unitId === null || validId(value.unitId)) && validRevision(value.campaignRevision)
+      && validId(value.collectionId) && validRevision(value.collectionRevision)
+      && validId(value.sceneId) && validRevision(value.sceneVersion);
+  }
+  function workspaceContextMatches(workspace, context) {
+    const expected = workspace?.context;
+    const keys = ["campaignId", "roomId", "unitId", "campaignRevision", "collectionId", "collectionRevision", "sceneId", "sceneVersion"];
+    return validWorkspaceContext(expected) && validWorkspaceContext(context)
+      && keys.every(key => expected[key] === context[key]);
+  }
   function validateWorkspace(value) {
-    if (!record(value) || value.schemaVersion !== WORKSPACE_SCHEMA || !record(value.objects)
+    if (!record(value) || value.schemaVersion !== WORKSPACE_SCHEMA || !validWorkspaceContext(value.context) || !record(value.objects)
       || !Object.entries(value.objects).every(([id, item]) => validId(id) && record(item) && text(item.title))
       || typeof value.canNegotiate !== "boolean" || typeof value.lightingAvailable !== "boolean"
       || (value.lightingIds !== undefined && (!Array.isArray(value.lightingIds) || !value.lightingIds.every(validId)
@@ -107,6 +119,6 @@
     if (finishes.length !== 1) throw new TypeError("campaign_finish_mismatch");
     return { publicModules: modules, publicState: { ...rest, availableFinishes: finishes, viewerEntities: visibility } };
   }
-  global.CasaPublicCampaignContext = Object.freeze({ WORKSPACE_SCHEMA, validateWorkspace, selection, query, validate, load, loadScene, applyViewer });
+  global.CasaPublicCampaignContext = Object.freeze({ WORKSPACE_SCHEMA, validateWorkspace, workspaceContextMatches, selection, query, validate, load, loadScene, applyViewer });
   if (typeof module !== "undefined" && module.exports) module.exports = global.CasaPublicCampaignContext;
 })(typeof window === "undefined" ? globalThis : window);

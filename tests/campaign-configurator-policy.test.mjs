@@ -37,13 +37,16 @@ test("campaign configurator consumes the scoped projection and fails closed on c
   const rules = { dependencies: [{ id: "dep", dependentId: "module-01", requires: ["module-09"] }], events: [] };
   const bindings = {
     canUseCampaignConfigurator: () => true, projectWorkspaceRules, getUser: async () => ({ id: "admin" }),
+    sceneBindings: { resolve: () => ({ sceneId: "scene", manifestVersion: "v1" }) },
     privateStore: () => ({}), hasCapability: () => true, identityRoles: () => new Set(["admin"]),
     jsonResponse: (body, status = 200) => new Response(JSON.stringify(body), { status }), assignments: {},
     publication: { readCampaignPublication: async () => ({ kind: "valid", value: { catalog: {} } }) },
-    publicCampaign: { publicCampaignContext: () => ({ ok: true, modules: [{ id: "module-01", status: "available" }] }) },
+    publicCampaign: { publicCampaignContext: () => ({ ok: true, campaignId: "c", roomId: "r", unitId: null,
+      campaignRevision: 1, collectionId: "collection", collectionRevision: 1, sceneId: "scene", sceneVersion: 1,
+      modules: [{ id: "module-01", status: "available" }] }) },
     campaignContext, published: { readRawPublished: async () => ({}), inspectPublishedRaw: () => ({ kind: "valid", schema: "v5", value: { objects: { "module-01": { title: "A" } }, ...rules } }) },
     configuration: { itemRegistry: () => new Map() }, administrationV5: { SCHEMA: "v5" },
-    catalog: { services: [] }, priceBook: {}, scene: { entities: [] }, hierarchy: {},
+    catalog: { services: [] }, priceBook: {}, scene: { id: "scene", manifestVersion: "v1", entities: [] }, hierarchy: {},
     flow: { normalizeFlow: () => ({}), itemAvailable: () => false }
   };
   const handler = new Function(...Object.keys(bindings), source)(...Object.values(bindings));
@@ -52,5 +55,10 @@ test("campaign configurator consumes the scoped projection and fails closed on c
   rules.dependencies = [];
   const response = await request();
   assert.equal(response.status, 200);
-  assert.deepEqual((await response.json()).dependencies, []);
+  const body = await response.json();
+  assert.deepEqual(body.dependencies, []);
+  assert.equal(body.context.campaignRevision, 1);
+  assert.equal(body.context.sceneId, "scene");
+  bindings.sceneBindings.resolve = () => ({ sceneId: "other", manifestVersion: "v1" });
+  assert.equal((await request()).status, 404, "overlapping module IDs cannot authorize another scene");
 });

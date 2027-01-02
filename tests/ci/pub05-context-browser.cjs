@@ -12,6 +12,7 @@ async function main() {
   try {
     const page = await browser.newPage();
     const requests = [];
+    let changedRevision = false;
     await page.route("**/*", async route => {
       const url = new URL(route.request().url());
       if (url.origin !== origin) return route.abort();
@@ -21,12 +22,15 @@ async function main() {
           addresses: [], contexts: [{ roomId: "room-a", unitId: null }, { roomId: "room-b", unitId: "unit-b" }] }] } });
         requests.push(roomId);
         return route.fulfill({ json: { ok: true, campaignId: "camp", roomId,
-          unitId: url.searchParams.get("unitId"), campaignRevision: 1, campaignStatus: "active",
+          unitId: url.searchParams.get("unitId"), campaignRevision: changedRevision ? 2 : 1, campaignStatus: "active",
           collectionId: "kitchen", collectionRevision: 1, sceneId: "kitchen-scene", sceneVersion: 1,
           modules: [{ id: "module-01", status: "available" }] } });
       }
       if (url.pathname === "/api/campaign-configurator") return route.fulfill({ json: {
-        schemaVersion: "CampaignWorkspace 1.0", objects: { "module-01": { title: "Módulo" } },
+        schemaVersion: "CampaignWorkspace 1.1", context: { campaignId: url.searchParams.get("campaignId"),
+          roomId: url.searchParams.get("roomId"), unitId: url.searchParams.get("unitId"), campaignRevision: 1,
+          collectionId: "kitchen", collectionRevision: 1, sceneId: "kitchen-scene", sceneVersion: 1 },
+        objects: { "module-01": { title: "Módulo" } },
         canNegotiate: false, lightingAvailable: false, services: [], dependencies: [], events: [] } });
       return route.fulfill({ contentType: "text/html", body: '<html data-campaign-context><body><section id="campaignBrowser"><form><input><button>Buscar</button></form><select data-campaign></select><select data-room></select><p data-address></p><p role="status"></p><a data-viewer hidden></a><a data-config hidden>Configurar</a></section><main class="workspace"></main></body></html>' });
     });
@@ -89,6 +93,14 @@ async function main() {
     await page.addScriptTag({ path: path.join(root, "app/config/campaign-workspace.js") });
     await page.getByText("camp · room-b · unit-b").waitFor();
     assert.deepEqual(requests, ["room-a", "room-b"]);
+    changedRevision = true;
+    await page.goto(origin + "/config/?campaignId=camp&roomId=room-a");
+    for (const file of ["app/data/scene-data.js", "app/data/catalog-data.js", "app/data/mask-data.js",
+      "app/core/campaign-scene-bindings.js", "app/core/public-campaign-context.js",
+      "app/config/campaign-workspace.js"]) await page.addScriptTag({ path: path.join(root, file) });
+    await page.getByRole("alert").waitFor();
+    assert.equal(await page.getByRole("heading", { name: "Configuração da campanha" }).count(), 0,
+      "concurrent campaign revision must not render a mixed workspace");
     console.log("PUB-05 context and unsaved navigation PASS");
   } finally { await browser.close(); }
 }

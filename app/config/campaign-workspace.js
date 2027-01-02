@@ -29,6 +29,7 @@
         masks: window.CASA_EM_MODULOS_MASK_DATA
       }]);
       const { context, resources: resolved } = await api.loadScene(selected, resources);
+      if (!api.workspaceContextMatches(buyer, context)) throw new Error("campaign_context_changed");
       const { scene, catalog, masks } = resolved;
       const allowed = new Set(context.modules.filter(item => item.status === "available").map(item => item.id));
       const products = catalog.modules.filter(item => allowed.has(item.entityId) && buyer.objects[item.entityId]);
