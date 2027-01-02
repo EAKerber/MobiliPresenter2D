@@ -261,7 +261,8 @@
         "app/core/campaign-public.js",
         "tests/campaign-contract.test.cjs",
         "tools/audit-scene-baseline.mjs",
-        "tests/scene-baseline-audit.test.mjs"
+        "tests/scene-baseline-audit.test.mjs",
+        "tests/campaign-laundry-commercial-proof.test.cjs"
       ],
       "limitations": "A projeção pública exige correspondência de identidade e versão da cena física com o vínculo revisado. Auditoria local confere hashes, dimensões PNG e limites declarados contra o baseline, sem comprovar máscaras não fixadas ou geometria física. Estudo local continua sem publicação; prova hospedada permanece pendente."
     },
@@ -304,7 +305,8 @@
         "app/core/pricing.js",
         "tests/scene-pricing-lighting.test.mjs",
         "app/config/campaign-workspace.js",
-        "tests/campaign-scene-resources.test.mjs"
+        "tests/campaign-scene-resources.test.mjs",
+        "tests/campaign-laundry-commercial-proof.test.cjs"
       ],
       "limitations": "O configurador de campanha resolve recursos por identidade e manifesto de cena. Teste sintético usa duas cenas isoladas; a lavanderia real permanece sem autorização comercial e sem publicação."
     },
@@ -1641,6 +1643,14 @@
       "tree": "93fdc79a33aa93e34b9576cc6d252bd3349d9768",
       "workflowsPassed": 7,
       "hosted": "16 PR workflows passed, 1 skipped. Workspace 1.1 pins the private response to the published scene and revision. No deploy requested."
+    },
+    {
+      "pr": 1746,
+      "source": "3599b3a946555eb826dd8d6104b17c747c763724",
+      "development": "d7ace7ef97de68cf4030a5da74c5c7fd797a2c11",
+      "tree": "935b4f1814bbfdac0d7276a730d11354b3acce64",
+      "workflowsPassed": 7,
+      "hosted": "11 PR workflows passed, 1 skipped. Private workspace directory verifies server authorization and pagination; local Chromium uses synthetic data. No deploy requested."
     },
     {
       "pr": 1745,
