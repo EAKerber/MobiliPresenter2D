@@ -94,6 +94,8 @@
       return [id, { imageAsset: entity?.asset || "", detailImageAsset: entity?.asset || "", maskAsset: entity?.maskAsset || "" }];
     }));
     const moduleIds = catalog.modules.map((item) => item.entityId);
+    const entityIds = new Set([...moduleIds, ...catalog.accessories.map((item) => item.entityId)]);
+    const serviceIds = new Set(catalog.services.map((item) => item.id));
     return {
       schemaVersion: SCHEMA,
       revision: 1,
@@ -106,7 +108,7 @@
         services: catalog.services.filter((item) => item.defaultSelected).map((item) => item.id),
         finishId: catalog.options.finishes[0]?.id || "base-light",
         handleId: "none",
-        stonePackageId: "stone-existing"
+        stonePackageId: catalog.options.stonePackages[0]?.id || "none"
       },
       moduleDimensions: Object.fromEntries(catalog.modules.map((item) => [item.entityId, { ...item.dimensions.nominalMm }])),
       materials: defaultMaterials(catalog),
@@ -117,8 +119,13 @@
       ],
       handleProducts: defaultHandleProducts(catalog),
       finishes: catalog.options.finishes.map((item) => ({ id: item.id, enabled: item.status === "published", scope: "global", moduleIds: [...moduleIds] })),
-      dependencies: [{ id: "lighting-requires-supports", dependentId: "lighting-08", requires: ["module-04", "module-06"] }],
-      events: [{ id: "module-07-depth-without-fridge-side", triggerId: "module-04", when: "disabled", action: "set-depth", targetId: "module-07", valueMm: 400 }],
+      // The kitchen rules apply only to catalogs that contain their operands.
+      // A different scene must not inherit references to kitchen modules.
+      dependencies: (entityIds.has("lighting-08") || serviceIds.has("lighting-08"))
+        && entityIds.has("module-04") && entityIds.has("module-06")
+        ? [{ id: "lighting-requires-supports", dependentId: "lighting-08", requires: ["module-04", "module-06"] }] : [],
+      events: entityIds.has("module-04") && entityIds.has("module-07")
+        ? [{ id: "module-07-depth-without-fridge-side", triggerId: "module-04", when: "disabled", action: "set-depth", targetId: "module-07", valueMm: 400 }] : [],
       pricing: {
         entries: { ...legacyPricing.entries },
         handleEntries: { ...legacyPricing.handleEntries },
