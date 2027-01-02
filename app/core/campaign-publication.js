@@ -6,6 +6,13 @@ const campaign = require("./campaign-contract.js");
 const { disclosuresRequiringReview } = require("./campaign-disclosure-review.js");
 
 const SCHEMA = "CampaignPublication 1.0";
+const AUDITED_SCHEMA = "CampaignPublication 1.1";
+const AUDIT_ENTITY = "campaign-catalog:published";
+const AUDIT_TYPE = "campaign.catalog.published";
+const validActor = id => typeof id === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(id);
+const validTime = at => typeof at === "string" && Number.isFinite(Date.parse(at))
+  && new Date(at).toISOString() === at;
+const validDigest = value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
 const fail = (code, status = 422) => ({ ok: false, code, status });
 const same = (a, b) => digestJson(a) === digestJson(b);
 const bookKey = book => JSON.stringify([book.campaignId, book.collectionId, book.collectionRevision, book.revision]);
@@ -58,7 +65,7 @@ function preservesHistory(previous, candidate) {
 const validHistoricalCatalog = catalog => !campaign.validateCatalog(catalog, { allowLegacyDevelopmentAddress: true }).length;
 
 function validEnvelope(value) {
-  if (!value || value.schemaVersion !== SCHEMA || !Number.isSafeInteger(value.revision) || value.revision < 1
+  if (!value || ![SCHEMA, AUDITED_SCHEMA].includes(value.schemaVersion) || !Number.isSafeInteger(value.revision) || value.revision < 1
     || !Array.isArray(value.history) || value.history.length !== value.revision - 1
     || !validHistoricalCatalog(value.catalog)) return false;
   let previous = null;
@@ -68,7 +75,20 @@ function validEnvelope(value) {
       || (previous && !preservesHistory(previous, row.catalog))) return false;
     previous = row.catalog;
   }
-  return !previous || preservesHistory(previous, value.catalog);
+  if (previous && !preservesHistory(previous, value.catalog)) return false;
+  if (value.schemaVersion === SCHEMA) return !Object.hasOwn(value, "auditEvents") && !Object.hasOwn(value, "auditStartRevision");
+  const events = value.auditEvents, start = value.auditStartRevision;
+  if (!Number.isSafeInteger(start) || start < 1 || start > value.revision
+    || !Array.isArray(events) || events.length !== value.revision - start + 1) return false;
+  for (let i = 0; i < events.length; i++) {
+    const event = events[i], revision = value.revision - events.length + i + 1;
+    if (!event || Object.keys(event).sort().join(",") !== "actorId,at,catalogDigest,entityId,revision,type"
+      || event.entityId !== AUDIT_ENTITY || event.type !== AUDIT_TYPE || event.revision !== revision || !validActor(event.actorId) || !validTime(event.at)
+      || !validDigest(event.catalogDigest)) return false;
+    const catalog = revision === value.revision ? value.catalog : value.history[revision - 1].catalog;
+    if (digestJson(catalog) !== event.catalogDigest) return false;
+  }
+  return true;
 }
 
 // Return a single authorized snapshot. History stays inside the stored envelope.
@@ -89,6 +109,26 @@ function selectPublicationSnapshot(value, params) {
     : { ok: false, status: 404, code: "revision_not_found" };
 }
 
+// Audit is a separate, bounded administrative view. Legacy revisions have no
+// recorded actor or timestamp and are reported only as a count.
+function selectPublicationAudit(value, params) {
+  if ([...params.keys()].some(key => !["audit", "before"].includes(key))
+    || params.getAll("audit").length !== 1 || params.get("audit") !== "1"
+    || params.getAll("before").length > 1) return { ok: false, status: 400, code: "invalid_audit_query" };
+  const raw = params.get("before");
+  if (raw !== null && (!/^[1-9][0-9]*$/.test(raw) || !Number.isSafeInteger(Number(raw)))) {
+    return { ok: false, status: 400, code: "invalid_audit_query" };
+  }
+  const events = value?.auditEvents || [];
+  const eligible = [...events].reverse().filter(event => raw === null || event.revision < Number(raw));
+  const page = eligible.slice(0, 50);
+  return { ok: true, value: { revision: value?.revision || 0,
+    legacyThroughRevision: events.length ? events[0].revision - 1 : (value?.revision || 0),
+    events: page.map(event => ({ type: event.type, entityId: event.entityId, revision: event.revision,
+      actorId: event.actorId, at: event.at, catalogDigest: event.catalogDigest })),
+    nextBefore: eligible.length > page.length ? page.at(-1).revision : null } };
+}
+
 // Store is a dedicated campaign store, never the V5 configuration store.
 // Caller MUST authorize the operation server-side before invoking this API.
 // Missing storage is a distinct state, and onlyIfNew/onlyIfMatch are mandatory.
@@ -99,7 +139,12 @@ async function readCampaignPublication(store) {
   return { kind: "valid", value: raw.value, etag: raw.etag };
 }
 
-async function publishCampaignCatalog({ store, expectedRevision, catalog, disclosureApproved }) {
+async function publishCampaignCatalog({ store, expectedRevision, catalog, disclosureApproved, actorId,
+  clock = () => new Date().toISOString() }) {
+  if (!validActor(actorId)) return fail("publication_actor_required", 403);
+  let at;
+  try { at = clock(); } catch { return fail("publication_clock_unavailable", 503); }
+  if (!validTime(at)) return fail("publication_clock_unavailable", 503);
   if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0) return fail("revision_required");
   if (campaign.validateCatalog(catalog).length) return fail("invalid_campaign_catalog");
   if (!hasBoundPriceCoverage(catalog)) return fail("campaign_price_coverage_missing");
@@ -116,7 +161,11 @@ async function publishCampaignCatalog({ store, expectedRevision, catalog, disclo
   if (!Number.isSafeInteger(revision)) return fail("revision_overflow", 409);
   const history = current.kind === "valid"
     ? [...current.value.history, { revision: current.value.revision, catalog: current.value.catalog }] : [];
-  const candidate = structuredClone({ schemaVersion: SCHEMA, revision, catalog, history });
+  const auditEvents = [...(current.kind === "valid" ? current.value.auditEvents || [] : []),
+    { type: AUDIT_TYPE, entityId: AUDIT_ENTITY, revision, actorId, at, catalogDigest: digestJson(catalog) }];
+  const auditStartRevision = current.kind === "valid" && current.value.schemaVersion === AUDITED_SCHEMA
+    ? current.value.auditStartRevision : revision;
+  const candidate = structuredClone({ schemaVersion: AUDITED_SCHEMA, revision, catalog, history, auditStartRevision, auditEvents });
   let write;
   try {
     write = await store.setJSON("published", candidate, current.kind === "valid"
@@ -136,4 +185,5 @@ async function publishCampaignCatalog({ store, expectedRevision, catalog, disclo
   return { ok: true, status: 200, code: "published_verified", value: readback.value };
 }
 
-module.exports = Object.freeze({ SCHEMA, validEnvelope, preservesHistory, selectPublicationSnapshot, readCampaignPublication, publishCampaignCatalog });
+module.exports = Object.freeze({ SCHEMA, AUDITED_SCHEMA, validEnvelope, preservesHistory, selectPublicationSnapshot,
+  selectPublicationAudit, readCampaignPublication, publishCampaignCatalog });

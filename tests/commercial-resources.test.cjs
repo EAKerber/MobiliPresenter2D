@@ -76,7 +76,7 @@ async function publishedCampaignStore() {
     bindings: [{ campaignId: "alpha", roomId: "room", unitId: null, collectionId: "kitchen", collectionRevision: 2, priceBookRevision: 1 }]
   };
   const store = memoryStore();
-  assert.equal((await publication.publishCampaignCatalog({ store, expectedRevision: 0, catalog })).ok, true);
+  assert.equal((await publication.publishCampaignCatalog({ actorId: "test-admin", store, expectedRevision: 0, catalog })).ok, true);
   return store;
 }
 const save = (store, data, expectedRevision = 0, extra = {}) => resources.saveCommercialResources({

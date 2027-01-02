@@ -1,0 +1,62 @@
+{
+  "schema": "M2DGatAssertionReview/1",
+  "base": "5b9a801341ff315d14be8bde3dad7cad55bab6e2",
+  "scope": "Offline execution of the same script at the reviewed source bytes; no equivalence of entire workflows or hosted behavior.",
+  "workflows": [
+    {
+      "path": ".github/workflows/buyer-configuration-boundary.yml",
+      "job": "configuration-boundaries",
+      "context": "Administrative endpoint and Buyer DTO gate; also checks Buyer authorization and local fixture contracts.",
+      "sha256": "e1d49a02f73e92ce4a41f215f0e21ce46c6dd7cb5a1a8ff90026459a8a70287e"
+    },
+    {
+      "path": ".github/workflows/development-access-dto-boundary.yml",
+      "job": "authorization-contract",
+      "context": "Access role/session boundary gate; also checks authorization policy, grants and temporary sessions.",
+      "sha256": "51245778a28c83ccf2e1451278be64aa00a14ddcbd2e747ec19cf2f46bec691c"
+    },
+    {
+      "path": ".github/workflows/development-cp-public-dto-parity.yml",
+      "job": "parity",
+      "context": "Development public DTO parity gate; also checks historical/current DTO differences and public contracts.",
+      "sha256": "b03aa5d11a1f6894d012d6dbcb8bee9bbbc356d2d63fd33e9487b3bf490f9825"
+    }
+  ],
+  "assertions": [
+    {
+      "source": "app/tools/test-v5-endpoint-safety.js",
+      "anchors": [
+        "await assertDenied(401, \"unauthorized\");",
+        "await assertDenied(403, \"forbidden\");",
+        "assert.equal(previewOpens, 0, error + \" must not open preview storage\")",
+        "assert.equal(siteOpens, 0, error + \" must not open production storage\")"
+      ],
+      "effect": "Admin endpoint rejects unauthorized/forbidden before opening either synthetic store.",
+      "workflows": [
+        0,
+        1,
+        2
+      ],
+      "sha256": "52d1415604b8102012cf1d662489ea4d2f6bbf8a36cabb74979a0c4c5ec40d21",
+      "command": "node app/tools/test-v5-endpoint-safety.js",
+      "decision": "repeated-exact-script-assertions-only"
+    },
+    {
+      "source": "app/tools/test-published-buyer-projection.js",
+      "anchors": [
+        "assert.equal(Object.hasOwn(buyerPayload, \"source\"), false",
+        "assert.equal(Object.hasOwn(safePayload.displaySettings.objects[internalObjectId], \"adminOnlyNotes\"), false",
+        "assert.equal(Object.hasOwn(safePayload.displaySettings.objectAssets[internalAssetId], \"privateStoragePath\"), false"
+      ],
+      "effect": "Buyer projection omits raw administrative source and private fixture fields.",
+      "workflows": [
+        0,
+        1,
+        2
+      ],
+      "sha256": "155195a630aa2f4471a7b6bb6c7dfa6293c3e9d62d25c0a42d1a46b9365fd849",
+      "command": "node app/tools/test-published-buyer-projection.js",
+      "decision": "repeated-exact-script-assertions-only"
+    }
+  ]
+}
