@@ -11,7 +11,7 @@ const state = { schemaVersion: "ViewerState2D 2.2", visibilityByEntity: { M01: t
   localSelections: { finishByEntityId: {} } };
 let draft = { id: "neg-1", revision: 1, state: "draft", client: { id: "client-1", name: "Cliente sintético" },
   configuration: { context: { campaignId: "campaign-1", roomId: "room-1", unitId: null,
-    campaignRevision: 1, collectionRevision: 1, priceBookRevision: 1 },
+    campaignRevision: 1, collectionId: "kitchen", collectionRevision: 1, priceBookRevision: 1 },
     state, modules: [{ id: "M01", totalCents: 100 }], globalItems: [], totalCents: 100 }, contracts: [] };
 const writes = [];
 async function verifyExplicitCampaignSelection(browser) {
@@ -80,7 +80,7 @@ async function verifyExplicitCampaignSelection(browser) {
         if (body.action === "revise") {
           assert.equal(body.input.expectedRevision, 1);
           assert.equal(body.input.clientId, "client-1");
-          assert.deepEqual(body.input.selection, { campaignId: "campaign-1", roomId: "room-1", unitId: null, state });
+          assert.deepEqual(body.input.selection, { campaignId: "campaign-1", roomId: "room-1", unitId: null, collectionId: "kitchen", collectionRevision: 1, state });
           draft = structuredClone(draft);
           draft.revision = 2;
           draft.configuration.context.priceBookRevision = 2;
