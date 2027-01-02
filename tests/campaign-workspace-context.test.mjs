@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import campaign from "../app/core/campaign-contract.js";
 import pricing from "../app/core/pricing-contract.js";
-import { resolveWorkspaceContext } from "../netlify/access/campaign-workspace-context.mjs";
+import { resolveWorkspaceContext, listWorkspaceBindings } from "../netlify/access/campaign-workspace-context.mjs";
 import { hasCapability } from "../netlify/access/identity-policy.mjs";
 
 function fixture() {
@@ -46,4 +46,21 @@ test("private workspace requires a campaign grant and never projects financial r
   assert.equal(resolveWorkspaceContext(catalog, selection, at, false).ok, false);
   assert.equal(resolveWorkspaceContext(catalog, { ...selection, unitId: "u" }, at, true).ok, false);
   assert.equal(resolveWorkspaceContext(catalog, { ...selection, collectionId: "other", collectionRevision: 1 }, at, true).ok, false);
+});
+
+test("workspace directory filters before pagination and excludes private financial data", () => {
+  const catalog = fixture();
+  catalog.rooms.push({ id: "r2", floorPlanId: "f" });
+  catalog.bindings.push({ ...catalog.bindings[0], roomId: "r2" });
+  const first = listWorkspaceBindings(catalog, id => id === "alpha", 0, 1);
+  assert.equal(first.ok, true);
+  assert.equal(first.workspaces.length, 1);
+  assert.equal(first.nextOffset, 1);
+  const second = listWorkspaceBindings(catalog, id => id === "alpha", first.nextOffset, 1);
+  assert.equal(second.nextOffset, null);
+  assert.notEqual(first.workspaces[0].roomId, second.workspaces[0].roomId);
+  assert.deepEqual(listWorkspaceBindings(catalog, () => false).workspaces, []);
+  assert.equal(JSON.stringify(first).includes("cabinet-v1"), false);
+  assert.equal(listWorkspaceBindings(catalog, () => true, -1).ok, false);
+  assert.equal(listWorkspaceBindings(catalog, () => true, 0, 51).ok, false);
 });

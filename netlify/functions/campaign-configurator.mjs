@@ -6,7 +6,7 @@ import { hasCapability, identityRoles } from "../access/identity-policy.mjs";
 import { jsonResponse } from "../access/http.mjs";
 import assignments from "../../app/core/commercial-assignments.js";
 import publication from "../../app/core/campaign-publication.js";
-import { resolveWorkspaceContext } from "../access/campaign-workspace-context.mjs";
+import { resolveWorkspaceContext, listWorkspaceBindings } from "../access/campaign-workspace-context.mjs";
 import campaignContext from "../../app/core/public-campaign-context.js";
 import sceneBindings from "../../app/core/campaign-scene-bindings.js";
 import published from "../../app/core/published-configuration.js";
@@ -18,11 +18,43 @@ import scene from "../../app/data/scene-data.js";
 import flow from "../../app/core/flow-model.js";
 import hierarchy from "../../app/data/hierarchy-defaults.js";
 
+async function listWorkspaces(params, context) {
+  const keys = [...params.keys()];
+  if (params.get("list") !== "1" || keys.some(key => !["list", "offset"].includes(key))
+    || new Set(keys).size !== keys.length || !/^(0|[1-9][0-9]{0,8})$/.test(params.get("offset") || "0")) {
+    return jsonResponse({ error: "invalid_context" }, 400);
+  }
+  try {
+    const user = await getUser();
+    if (!user?.id) return jsonResponse({ error: "unauthorized" }, 401);
+    const roles = identityRoles(user), admin = roles.has("admin");
+    if (!admin && !roles.has("seller")) return jsonResponse({ error: "forbidden" }, 403);
+    let grants = [];
+    if (!admin) {
+      const result = await assignments.readAssignments(privateStore(context, "commercial-assignments-v1"));
+      if (result.kind !== "valid") return jsonResponse({ error: "context_unavailable" }, 503);
+      grants = result.assignments;
+      if (!Array.isArray(grants)) return jsonResponse({ error: "context_unavailable" }, 503);
+      if (!grants.some(grant => hasCapability({ user, capability: "commercial.negotiation.write",
+        resource: { campaignId: grant.campaignId, ownerSellerId: user.id }, sellerAssignments: grants }))) {
+        return jsonResponse({ error: "forbidden" }, 403);
+      }
+    }
+    const publicationResult = await publication.readCampaignPublication(privateStore(context, "campaign-catalog-v1"));
+    if (publicationResult.kind !== "valid") return jsonResponse({ error: "context_unavailable" }, 503);
+    const result = listWorkspaceBindings(publicationResult.value.catalog, campaignId => admin || hasCapability({
+      user, capability: "commercial.negotiation.write", resource: { campaignId, ownerSellerId: user.id },
+      sellerAssignments: grants }), Number(params.get("offset") || 0));
+    return result.ok ? jsonResponse(result) : jsonResponse({ error: "context_unavailable" }, 503);
+  } catch { return jsonResponse({ error: "context_unavailable" }, 503); }
+}
+
 // A contextual workspace receives only its approved module labels. It never
 // receives the legacy buyer DTO's global pricing rules.
 export default async (request, context) => {
   if (request.method !== "GET") return jsonResponse({ error: "method_not_allowed" }, 405);
   const params = new URL(request.url).searchParams;
+  if (params.has("list")) return listWorkspaces(params, context);
   const keys = ["campaignId", "roomId", "unitId", "collectionId", "collectionRevision"];
   if ([...params.keys()].some(key => !keys.includes(key)) || keys.some(key => params.getAll(key).length > 1)) {
     return jsonResponse({ error: "invalid_context" }, 400);

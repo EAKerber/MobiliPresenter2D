@@ -62,6 +62,33 @@ test("private workspace authority comes from the authenticated campaign grant", 
   assert.deepEqual(seen, [["alpha", true], ["alpha", false], ["other", true]]);
 });
 
+test("workspace directory rejects staff and limits sellers to active campaign grants", async () => {
+  const source = readFileSync(new URL("../netlify/functions/campaign-configurator.mjs", import.meta.url), "utf8")
+    .replace(/^import .*;\r?$/gm, "").replace("export default async", "return async");
+  let user = null, reads = 0;
+  const bindings = {
+    hasCapability, identityRoles, getUser: async () => user, privateStore: () => ({}),
+    jsonResponse: (body, status = 200) => new Response(JSON.stringify(body), { status }),
+    assignments: { readAssignments: async () => ({ kind: "valid", assignments: [{
+      identityId: "seller", campaignId: "alpha", active: true, capabilities: ["commercial.negotiation.write"]
+    }] }) },
+    publication: { readCampaignPublication: async () => { reads++; return { kind: "valid", value: { catalog: {} } }; } },
+    listWorkspaceBindings: (_, permitted) => ({ ok: true, workspaces: ["alpha", "beta"].filter(permitted), nextOffset: null })
+  };
+  const handler = new Function(...Object.keys(bindings), source)(...Object.values(bindings));
+  const request = (query = "list=1&offset=0") => handler(new Request("https://site.test/api/campaign-configurator?" + query), {});
+  assert.equal((await request()).status, 401);
+  user = { id: "staff", roles: ["staff"] };
+  assert.equal((await request()).status, 403);
+  assert.equal(reads, 0);
+  user = { id: "seller", roles: ["seller"] };
+  assert.deepEqual((await (await request()).json()).workspaces, ["alpha"]);
+  user = { id: "admin", roles: ["admin"] };
+  assert.deepEqual((await (await request()).json()).workspaces, ["alpha", "beta"]);
+  assert.equal((await request("list=1&offset=-1")).status, 400);
+  assert.equal((await request("list=1&offset=0&offset=1")).status, 400);
+});
+
 test("campaign configurator consumes the scoped projection and fails closed on cross-scope rules", async () => {
   const source = readFileSync(new URL("../netlify/functions/campaign-configurator.mjs", import.meta.url), "utf8")
     .replace(/^import .*;\r?$/gm, "").replace("export default async", "return async");

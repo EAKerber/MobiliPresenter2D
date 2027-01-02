@@ -234,7 +234,8 @@
         "app/core/ui-copy.js",
         "app/core/ui-theme.js",
         "app/core/private-navigation.bundle.js",
-        "app/commercial/commercial.bundle.js"
+        "app/commercial/commercial.bundle.js",
+        "app/commercial/workspace-directory.mjs"
       ]
     }
   ],
@@ -261,7 +262,7 @@
     "app/app.js": "50362541dd99a7ab828488c4c91afd265af8a57e",
     "app/commercial/commercial.css": "50f393054c9cb0559ba9c6f30dd1cf77335a23a1",
     "app/commercial/commercial.mjs": "c02d2e9affb85b2b27e54267ba544a5fa50af95c",
-    "app/commercial/index.html": "226215a8ccae6bb37b363a31e10a2ab39ebef26b",
+    "app/commercial/index.html": "a04085bc5dc1812f56286fcde304ceee1b646775",
     "app/config/campaign-workspace.js": "1f47be97e5a2ba8046d7fb45155056ac359c9cca",
     "app/config/index.html": "fd4bef59a2c4ef603d59b805cacb6061eb7179c8",
     "app/config/static-copy.js": "4828bf8c9b0ae068ad9c5e98093872ab937f3bb2",
@@ -363,6 +364,7 @@
     "app/commercial/client-directory.mjs": "95fea82cd7a2f097ffc9ebe15d86b85791182651",
     "app/admin/campaign-admin.mjs": "7389482faa7868ec97f58825a6a248fafd0d249d",
     "app/core/campaign-public.js": "8f92d44b93bde3ccb8ecab3745c99ec21d98b7c8",
-    "app/commercial/commercial-client.mjs": "2968163df2a024d48d5f815e93f0ffd9e89e41da"
+    "app/commercial/commercial-client.mjs": "2968163df2a024d48d5f815e93f0ffd9e89e41da",
+    "app/commercial/workspace-directory.mjs": "d834a3992212980e1536936f606baf741a8e6e19"
   }
 }
