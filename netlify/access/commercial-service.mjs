@@ -160,11 +160,11 @@ export function createCommercialService({
         } else if (action === "issue") {
           if (value.state !== "draft") return failure("contract_not_issuable", 409);
           if (expectedRevision !== value.revision) return failure("revision_conflict", 409);
-          const { campaignId, roomId, unitId } = value.configuration.context;
+          const { campaignId, roomId, unitId, collectionId, collectionRevision } = value.configuration.context;
           // Resolve only the persisted selectors and state. A client-supplied
           // selection or total must never influence an existing draft's issue.
           const resolved = await resolveConfiguration({ selection: {
-            campaignId, roomId, unitId, state: value.configuration.state
+            campaignId, roomId, unitId, collectionId, collectionRevision, state: value.configuration.state
           }, user, at });
           if (!resolved?.context?.ok || resolved.context.campaignId !== campaignId) {
             return failure("configuration_stale", 409);

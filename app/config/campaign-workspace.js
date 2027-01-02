@@ -158,7 +158,7 @@
           if (!validSelection) return;
           try {
             const { stageCommercialSelection } = await import("/commercial/selection-handoff.mjs");
-            stageCommercialSelection({ ...selected, state });
+            stageCommercialSelection({ ...selected, collectionId: context.collectionId, collectionRevision: context.collectionRevision, state });
             dirty = false; location.assign("/commercial/");
           } catch { status.textContent = "Não foi possível transferir a seleção. Tente novamente."; }
         });

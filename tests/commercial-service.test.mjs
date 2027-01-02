@@ -173,7 +173,8 @@ test("issue re-resolves persisted selectors and rejects changed prices without w
     templateId: "template", discountBps: 0, selection: { campaignId: "attacker", roomId: "other" } });
   assert.equal(result.status, 409);
   assert.equal(result.code, "configuration_stale");
-  assert.deepEqual(observed, { campaignId: "campaign", roomId: "room", unitId: null, state: created.data.configuration.state });
+  assert.deepEqual(observed, { campaignId: "campaign", roomId: "room", unitId: null, collectionId: "kitchen",
+    collectionRevision: 1, state: created.data.configuration.state });
   const read = await f.execute("read", seller, { negotiationId });
   assert.equal(read.data.revision, 1);
   assert.equal(read.data.contracts.length, 0);

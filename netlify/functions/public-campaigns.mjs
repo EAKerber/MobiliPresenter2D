@@ -10,7 +10,7 @@ const respond = (body, status = 200) => new Response(JSON.stringify(body), { sta
 export default async (request, context) => {
   if (request.method !== "GET") return respond({ error: "method_not_allowed" }, 405);
   const params = new URL(request.url).searchParams;
-  const allowed = new Set(["q", "campaignId", "roomId", "unitId"]);
+  const allowed = new Set(["q", "campaignId", "roomId", "unitId", "collectionId", "collectionRevision"]);
   if ([...params.keys()].some(key => !allowed.has(key) || params.getAll(key).length !== 1)) {
     return respond({ error: "invalid_query" }, 400);
   }

@@ -174,7 +174,7 @@
     function campaignOfRoom(room) {
       return developments.get(towers.get(floorPlans.get(room.floorPlanId).towerId).developmentId).campaignId;
     }
-    index(catalog.bindings, row => key(row.campaignId, row.roomId, row.unitId), "binding", row => {
+    index(catalog.bindings, row => key(row.campaignId, row.roomId, row.unitId, row.collectionId, row.collectionRevision), "binding", row => {
       const room = rooms.get(row.roomId);
       const unit = units.get(row.unitId);
       return campaigns.has(row.campaignId) && room && campaignOfRoom(room) === row.campaignId
@@ -215,9 +215,15 @@
     }
     // A floor-plan room binding does not enroll every apartment on that plan.
     // Unit access requires an explicit, independently versioned binding.
-    const binding = catalog.bindings.find(row => row.campaignId === campaign.id && row.roomId === room.id
-      && row.unitId === (unit?.id || null));
-    if (!binding) return { ok: false, code: "binding_unavailable" };
+    const explicitCollection = selection.collectionId != null || selection.collectionRevision != null;
+    if (explicitCollection && (!id(selection.collectionId) || !revision(selection.collectionRevision))) {
+      return { ok: false, code: "invalid_context" };
+    }
+    const matches = catalog.bindings.filter(row => row.campaignId === campaign.id && row.roomId === room.id
+      && row.unitId === (unit?.id || null) && (!explicitCollection ||
+        (row.collectionId === selection.collectionId && row.collectionRevision === selection.collectionRevision)));
+    if (matches.length !== 1) return { ok: false, code: matches.length ? "ambiguous_binding" : "binding_unavailable" };
+    const binding = matches[0];
     const collection = catalog.collections.find(row => row.id === binding.collectionId && row.revision === binding.collectionRevision);
     const book = catalog.priceBooks.find(row => row.campaignId === campaign.id && row.collectionId === collection.id
       && row.collectionRevision === collection.revision && row.revision === binding.priceBookRevision);
