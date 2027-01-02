@@ -28,8 +28,11 @@
         scene: window.CASA_EM_MODULOS_SCENE, catalog: window.CASA_EM_MODULOS_CATALOG,
         masks: window.CASA_EM_MODULOS_MASK_DATA
       }]);
-      const { context, resources: resolved } = await api.loadScene(selected, resources);
-      if (!api.workspaceContextMatches(buyer, context)) throw new Error("campaign_context_changed");
+      const binding = window.CasaCampaignSceneBindings.resolve(buyer.context.collectionId,
+        buyer.context.collectionRevision, buyer.context.sceneId, buyer.context.sceneVersion);
+      const resolved = resources.resolve(binding);
+      if (!resolved) throw new TypeError();
+      const context = api.validate(buyer.context, selected, resolved.scene);
       const { scene, catalog, masks } = resolved;
       const allowed = new Set(context.modules.filter(item => item.status === "available").map(item => item.id));
       const products = catalog.modules.filter(item => allowed.has(item.entityId) && buyer.objects[item.entityId]);

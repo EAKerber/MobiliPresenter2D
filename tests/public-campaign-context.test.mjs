@@ -29,16 +29,6 @@ test("campaign workspace accepts only its published transport schema", () => {
   }
 });
 
-test("workspace and public scene must refer to the same published revision and scope", () => {
-  const workspace = { context: { ...payload } };
-  assert.equal(api.workspaceContextMatches(workspace, payload), true);
-  for (const patch of [{ campaignId: "other" }, { roomId: "other" }, { unitId: "u1" },
-    { campaignRevision: 3 }, { collectionId: "other" }, { collectionRevision: 2 },
-    { sceneId: "other" }, { sceneVersion: 2 }, { campaignRevision: undefined }]) {
-    assert.equal(api.workspaceContextMatches(workspace, { ...payload, ...patch }), false);
-  }
-});
-
 test("workspace loads scene context only for the supported published DTO version", async () => {
   class Element {
     setAttribute() {}
@@ -51,9 +41,8 @@ test("workspace loads scene context only for the supported published DTO version
     let contextLoads = 0;
     const browser = {
     window: { CasaPublicCampaignContext: { selection: () => requested, query: () => "query",
-      workspaceContextMatches: api.workspaceContextMatches,
-      validateWorkspace: api.validateWorkspace, loadScene: async () => { contextLoads++; throw Error("stop"); } },
-      CasaCampaignSceneBindings: {createResourceRegistry: () => ({})} },
+      validateWorkspace: api.validateWorkspace, validate: () => { contextLoads++; throw Error("stop"); } },
+      CasaCampaignSceneBindings: { resolve: () => ({}), createResourceRegistry: () => ({ resolve: () => ({ scene }) }) } },
     document: { documentElement: { hasAttribute: () => true }, createElement: () => new Element(),
       querySelector: () => ({ before() {} }) },
     location: { search: "?campaignId=alpha&roomId=room-1" },

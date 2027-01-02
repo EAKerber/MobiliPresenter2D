@@ -37,17 +37,19 @@ async function mount(targetId) {
     selection: () => ({ campaignId: "c", roomId: "r", unitId: null }),
     query: () => "campaignId=c&roomId=r",
     validateWorkspace: value => value,
-    workspaceContextMatches: () => true,
+    validate: value => value,
     loadScene: async (_, registry) => ({ context: { modules: [{ id: "module-01", status: "available" }] },
       resources: registry })
   };
-  const buyer = { objects: { "module-01": { title: "Módulo" } }, canNegotiate: true,
+  const buyer = { context: { collectionId: "collection", collectionRevision: 1, sceneId: "scene", sceneVersion: 1,
+    modules: [{ id: "module-01", status: "available" }] }, objects: { "module-01": { title: "Módulo" } }, canNegotiate: true,
     lightingAvailable: false, services: [{ id: "svc", title: "Serviço" }], dependencies: [],
     events: [{ id: "event", triggerId: "module-01", when: "enabled", action: "set-enabled",
       targetId, enabled: true }] };
   const window = { CasaPublicCampaignContext: api, CASA_EM_MODULOS_SCENE: scene,
     CASA_EM_MODULOS_CATALOG: { modules: [{ entityId: "module-01" }] },
-    CASA_EM_MODULOS_MASK_DATA: {}, CasaCampaignSceneBindings: { createResourceRegistry: ([resources]) => resources },
+    CASA_EM_MODULOS_MASK_DATA: {}, CasaCampaignSceneBindings: { resolve: () => ({}),
+      createResourceRegistry: ([resources]) => ({ resolve: () => resources }) },
     CasaModulesCore: core, CasaModulesConfiguration: configuration,
     CasaModulesVisibility: { resolveVisibility: () => ({}) },
     CasaModulesSceneComponent: { renderLayers() {}, renderHotspots() {}, updateHotspots() {} },
