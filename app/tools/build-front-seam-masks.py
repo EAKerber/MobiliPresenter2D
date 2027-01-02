@@ -23,6 +23,18 @@ def nonzero_count(alpha: Image.Image) -> int:
     return sum(1 for value in alpha.get_flattened_data() if value)
 
 
+def save_if_pixels_changed(image: Image.Image, output: Path) -> bool:
+    # PNG compression may differ across Pillow/zlib builds. Preserve the
+    # approved bytes when the generated raster is identical.
+    if output.exists():
+        with Image.open(output) as existing:
+            existing = existing.convert("RGBA")
+            if existing.size == image.size and existing.tobytes() == image.convert("RGBA").tobytes():
+                return False
+    image.save(output)
+    return True
+
+
 def main() -> int:
     base = Image.open(BASE).convert("RGBA")
     seam = Image.open(SEAM).convert("RGBA")
@@ -39,7 +51,7 @@ def main() -> int:
 
     composite = base.copy()
     composite.putalpha(ImageChops.lighter(base.getchannel("A"), seam_alpha))
-    composite.save(OUTPUT)
+    save_if_pixels_changed(composite, OUTPUT)
 
     print(json.dumps({
         "status": "PASS",

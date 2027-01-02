@@ -102,11 +102,11 @@
     "javascriptFilesScanned": 89,
     "inlineJavaScriptBlocksScanned": 5,
     "javascriptSinkSites": 623,
-    "javascriptTextSourceRecords": 443,
+    "javascriptTextSourceRecords": 447,
     "javascriptTextSourceRecordsActive": 303,
     "javascriptTextSourceRecordsPassedButUnused": 0,
     "javascriptTextSourceRecordsUnconsumed": 0,
-    "javascriptTextSourceRecordsNeedsFlowReview": 62,
+    "javascriptTextSourceRecordsNeedsFlowReview": 66,
     "javascriptTextSourceRecordsDiagnostic": 77,
     "javascriptTextSourceRecordsWithSinkLinks": 160,
     "javascriptTextSourceSinkLinks": 161,
@@ -135,7 +135,7 @@
       "config-default-section-label": 8,
       "config-default-stage-label": 4,
       "detail-heading": 2,
-      "error-message-source": 145,
+      "error-message-source": 149,
       "fixed-configurator-copy": 122,
       "fixed-viewer-copy": 19,
       "pricebook-disclaimer": 1,
@@ -43243,8 +43243,8 @@
     },
     {
       "source": "app/core/campaign-configuration-resolver.js",
-      "line": 27,
-      "column": 75,
+      "line": 28,
+      "column": 25,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
       "sourceRole": "error-message-source",
@@ -43269,8 +43269,39 @@
       "owner": "shared-runtime",
       "routeConsumers": [],
       "sourceRouteOwnership": "unresolved",
-      "sourceSha256": "90bbd9b697541611c4b40c9631c291f7bf50f98d2c38fc744da24fad1163698e",
-      "id": "c109c8093d8facb3"
+      "sourceSha256": "5cf4c85c04cd1507ad07c9d01fb1401cc2721f7388816e3c88b1032031ab604f",
+      "id": "4766ff4ab5ff4750"
+    },
+    {
+      "source": "app/core/campaign-configuration-resolver.js",
+      "line": 100,
+      "column": 75,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"Reviewed scenes required\"",
+      "value": "Reviewed scenes required",
+      "literalSegments": [
+        "Reviewed scenes required"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"Reviewed scenes required\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [],
+      "sourceRouteOwnership": "unresolved",
+      "sourceSha256": "5cf4c85c04cd1507ad07c9d01fb1401cc2721f7388816e3c88b1032031ab604f",
+      "id": "e736da0700176052"
     },
     {
       "source": "app/core/campaign-contract.js",
@@ -43301,7 +43332,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "2c5d78ddcea00ba5c3ee15691331952f166ca471856878aed3839e4a15310e29",
+      "sourceSha256": "5ebbcdeec1010454d0db1dd0361db979bb707d1240969ef48099a6b0a34efcd7",
       "id": "bda8fd961fc92a66"
     },
     {
@@ -43333,7 +43364,7 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "2c5d78ddcea00ba5c3ee15691331952f166ca471856878aed3839e4a15310e29",
+      "sourceSha256": "5ebbcdeec1010454d0db1dd0361db979bb707d1240969ef48099a6b0a34efcd7",
       "id": "d0148e6be7c7e1f9"
     },
     {
@@ -43365,8 +43396,113 @@
       "routeConsumers": [
         "/admin"
       ],
-      "sourceSha256": "2c5d78ddcea00ba5c3ee15691331952f166ca471856878aed3839e4a15310e29",
+      "sourceSha256": "5ebbcdeec1010454d0db1dd0361db979bb707d1240969ef48099a6b0a34efcd7",
       "id": "b149757f0d3d1194"
+    },
+    {
+      "source": "app/core/campaign-scene-bindings.js",
+      "line": 12,
+      "column": 58,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"Scene definitions required\"",
+      "value": "Scene definitions required",
+      "literalSegments": [
+        "Scene definitions required"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"Scene definitions required\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/admin",
+        "/config/",
+        "/viewer/"
+      ],
+      "sourceSha256": "cc0c1219a2f7cf29a096cf981749042f668d20cbf609762121e6e58961cf5a49",
+      "id": "b33d81ed4151c45a"
+    },
+    {
+      "source": "app/core/campaign-scene-bindings.js",
+      "line": 17,
+      "column": 29,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"Invalid scene binding\"",
+      "value": "Invalid scene binding",
+      "literalSegments": [
+        "Invalid scene binding"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"Invalid scene binding\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/admin",
+        "/config/",
+        "/viewer/"
+      ],
+      "sourceSha256": "cc0c1219a2f7cf29a096cf981749042f668d20cbf609762121e6e58961cf5a49",
+      "id": "59118d57130f4476"
+    },
+    {
+      "source": "app/core/campaign-scene-bindings.js",
+      "line": 20,
+      "column": 48,
+      "kind": "javascript-text-source",
+      "sink": "source:error-message-source",
+      "sourceRole": "error-message-source",
+      "sourceBinding": "TypeError constructor",
+      "valuePath": "",
+      "expression": "\"Duplicate scene binding\"",
+      "value": "Duplicate scene binding",
+      "literalSegments": [
+        "Duplicate scene binding"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "source-needs-consumer-and-domain-review"
+      ],
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
+      "consumerEvidence": [
+        "no bounded display flow has been linked yet; review the catch/source boundary"
+      ],
+      "sourceExpression": "\"Duplicate scene binding\"",
+      "selectionOperators": [],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/admin",
+        "/config/",
+        "/viewer/"
+      ],
+      "sourceSha256": "cc0c1219a2f7cf29a096cf981749042f668d20cbf609762121e6e58961cf5a49",
+      "id": "b77ffe4288625070"
     },
     {
       "source": "app/core/configuration.js",
@@ -60518,11 +60654,11 @@
     },
     {
       "path": "app/core/campaign-configuration-resolver.js",
-      "sha256": "90bbd9b697541611c4b40c9631c291f7bf50f98d2c38fc744da24fad1163698e"
+      "sha256": "5cf4c85c04cd1507ad07c9d01fb1401cc2721f7388816e3c88b1032031ab604f"
     },
     {
       "path": "app/core/campaign-contract.js",
-      "sha256": "2c5d78ddcea00ba5c3ee15691331952f166ca471856878aed3839e4a15310e29"
+      "sha256": "5ebbcdeec1010454d0db1dd0361db979bb707d1240969ef48099a6b0a34efcd7"
     },
     {
       "path": "app/core/campaign-disclosure-review.js",
@@ -60538,7 +60674,7 @@
     },
     {
       "path": "app/core/campaign-scene-bindings.js",
-      "sha256": "c5f109ec10b5d0b64ff931cc78849d8a28af56d7808c0858559254a7dfa37a16"
+      "sha256": "cc0c1219a2f7cf29a096cf981749042f668d20cbf609762121e6e58961cf5a49"
     },
     {
       "path": "app/core/commercial-assignments.js",
@@ -60618,7 +60754,7 @@
     },
     {
       "path": "app/core/pricing.js",
-      "sha256": "7700a7fab475e2161893b4f44d449661f5fb8f4e36bec4a16904ca187e6a610a"
+      "sha256": "79cf8c6162688228ce516f020b981371517c697685ce69a318d149c3f8f10f9c"
     },
     {
       "path": "app/core/private-navigation.js",
