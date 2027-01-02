@@ -36,14 +36,19 @@
       // The scene defaults cannot authorize a module outside this campaign.
       scene.entities.filter(entity => entity.kind === "module" && entity.controllable)
         .forEach(entity => core.setEntityVisibility(state, entity.id, allowed.has(entity.id)));
-      core.setEntityVisibility(state, "lighting-08", false);
+      // Older workspace DTOs identify the kitchen light by its legacy ID.
+      const lightingIds = new Set(buyer.lightingIds ?? (buyer.lightingAvailable ? ["lighting-08"] : []));
+      if ([...lightingIds].some(id => !scene.entities.some(entity => entity.id === id && entity.kind === "lighting" && entity.controllable)))
+        throw new Error("unsupported_lighting");
+      scene.entities.filter(entity => entity.kind === "lighting" && entity.controllable)
+        .forEach(entity => core.setEntityVisibility(state, entity.id, false));
       core.setGlobalSelection(state, { serviceIds: [] });
       host.replaceChildren();
       host.append(el("h2", "Configuração da campanha"),
         el("p", selected.campaignId + " · " + selected.roomId + (selected.unitId ? " · " + selected.unitId : "")),
         el("p", "A seleção será validada e calculada no servidor ao criar a negociação."));
       const stage = el("div"); stage.className = "campaign-stage";
-      const base = el("img"); base.className = "scene-layer"; base.alt = "Cena da cozinha";
+      const base = el("img"); base.className = "scene-layer"; base.alt = scene.label;
       const layers = el("div"); layers.className = "campaign-layers";
       const hotspots = el("div"); hotspots.className = "scene-hotspots";
       stage.append(base, layers, hotspots); host.append(stage);
@@ -62,7 +67,7 @@
         validSelection = effective.globalSelections.serviceIds.every(id => serviceIds.has(id)) &&
           scene.entities.every(entity => !active(entity.id) || (
           (entity.kind !== "module" || allowed.has(entity.id))
-          && (entity.kind !== "lighting" || buyer.lightingAvailable)
+          && (entity.kind !== "lighting" || lightingIds.has(entity.id))
           && window.CasaModulesConfiguration.requirementsForEntity(scene, entity.id, buyer.dependencies).every(active)));
         layers.hidden = hotspots.hidden = !validSelection;
         if (negotiateButton) negotiateButton.disabled = !validSelection;
@@ -85,9 +90,9 @@
         if (dirty) { event.preventDefault(); event.returnValue = ""; }
       });
       function toggle(id, checked) {
-        if (!allowed.has(id) && !(id === "lighting-08" && buyer.lightingAvailable)) return;
+        if (!allowed.has(id) && !lightingIds.has(id)) return;
         const requirements = key => window.CasaModulesConfiguration.requirementsForEntity(scene, key, buyer.dependencies);
-        const permitted = key => allowed.has(key) || (key === "lighting-08" && buyer.lightingAvailable);
+        const permitted = key => allowed.has(key) || lightingIds.has(key);
         function selectRequired(key, visiting = new Set()) {
           if (visiting.has(key)) return true;
           if (!permitted(key)) return false;
@@ -123,10 +128,11 @@
         label.append(input, document.createTextNode(buyer.objects[product.entityId].title));
         list.append(label); controls.set(product.entityId, input);
       });
-      if (buyer.lightingAvailable) {
+      for (const id of lightingIds) {
         const label = el("label"), input = el("input"); input.type = "checkbox";
-        input.addEventListener("change", () => toggle("lighting-08", input.checked));
-        label.append(input, document.createTextNode("Iluminação")); list.append(label); controls.set("lighting-08", input);
+        input.addEventListener("change", () => toggle(id, input.checked));
+        label.append(input, document.createTextNode(scene.entities.find(entity => entity.id === id).label || "Iluminação"));
+        list.append(label); controls.set(id, input);
       }
       const serviceList = el("fieldset"); serviceList.append(el("legend", "Serviços adicionais"));
       for (const service of buyer.services) {

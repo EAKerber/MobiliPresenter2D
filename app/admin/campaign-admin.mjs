@@ -463,7 +463,10 @@ function initialize() {
           try {
             const response = await fetch("/api/campaign-catalog?revision=" + encodeURIComponent(requested),
               { credentials: "same-origin", cache: "no-store" });
+            if (historyView !== view) return;
+            if (clearDeniedAccess(response, Boolean(pendingPublication))) return;
             const payload = await response.json();
+            if (historyView !== view) return;
             if (!response.ok || payload.revision !== Number(requested) ||
                 contract.validateCatalog(payload.catalog, { allowLegacyDevelopmentAddress: true }).length) throw new Error("invalid");
             view.snapshot = payload.catalog; view.message = "Revisão " + requested + " (somente leitura).";
@@ -532,13 +535,26 @@ function initialize() {
     if (JSON.stringify(result).includes('"":')) errors.push("empty_key");
     return errors.map(code => errorLabels[code] || "Verifique o campo ou vínculo (" + code + ").");
   }
+  function clearDeniedAccess(response, publicationMayHaveOccurred = false) {
+    if (response.status !== 401 && response.status !== 403) return false;
+    ++epoch; busy=false;
+    historyView=null; pendingPublication=null; reviewedDisclosure=null;
+    revision=0; base=draft=null; selected=-1; kind="campaigns";
+    uncertain=conflict=confirmPublish=false; reconciliation=null;
+    notice=(response.status === 401 ? "Sessão expirada. Entre novamente para carregar o catálogo."
+      : "Sem permissão para gerenciar campanhas.")
+      + (publicationMayHaveOccurred ? " A publicação pode ter ocorrido. Confira o catálogo após entrar." : "");
+    render();
+    return true;
+  }
   async function load() {
     const current=++epoch; busy=true; notice="Carregando catálogo…"; render();
     try {
       const response=await fetch("/api/campaign-catalog",{credentials:"same-origin",cache:"no-store"});
+      if (current !== epoch || clearDeniedAccess(response, Boolean(pendingPublication))) return;
       const payload=await response.json();
       if (current !== epoch) return;
-      if (!response.ok) throw new Error(response.status === 403 ? "Sem permissão para gerenciar campanhas." : "Não foi possível carregar o catálogo.");
+      if (!response.ok) throw new Error("Não foi possível carregar o catálogo.");
       if (!Number.isSafeInteger(payload.revision) || payload.revision < 0 ||
         (payload.catalog === null ? payload.revision !== 0 : contract.validateCatalog(payload.catalog, { allowLegacyDevelopmentAddress: true }).length > 0)) throw new Error("Resposta de catálogo inválida.");
       historyView=null; revision=payload.revision; base=payload.catalog ? clone(payload.catalog) : null;
@@ -553,6 +569,7 @@ function initialize() {
     notice = "Comparando catálogo publicado…"; render();
     try {
       const response = await fetch("/api/campaign-catalog", { credentials: "same-origin", cache: "no-store" });
+      if (current !== epoch || clearDeniedAccess(response, Boolean(pendingPublication))) return;
       const payload = await response.json();
       if (current !== epoch) return;
       if (!response.ok || !Number.isSafeInteger(payload.revision) || payload.revision < revision
@@ -585,6 +602,7 @@ function initialize() {
     busy = true; notice = "Verificando publicação…"; render();
     try {
       const response = await fetch("/api/campaign-catalog", { credentials: "same-origin", cache: "no-store" });
+      if (current !== epoch || clearDeniedAccess(response, Boolean(pendingPublication))) return;
       const payload = await response.json();
       if (current !== epoch) return;
       if (!response.ok) throw new Error("unconfirmed");
@@ -624,6 +642,7 @@ function initialize() {
     try {
       const response=await fetch("/api/campaign-catalog",{method:"PUT",credentials:"same-origin",cache:"no-store",
         headers:{"Content-Type":"application/json"},body:JSON.stringify({expectedRevision:revision,catalog:candidate,disclosureApproved})});
+      if (current !== epoch || clearDeniedAccess(response)) return;
       const payload=await response.json();
       if (current !== epoch) return;
       if (response.status === 409 && ["revision_conflict", "source_etag_conflict", "readback_etag_conflict"].includes(payload.error)) { conflict=true; reconciliation=null; notice="Conflito de revisão. Compare o catálogo publicado para recuperar o rascunho."; return; }
@@ -633,6 +652,7 @@ function initialize() {
       if (rejection) { pendingPublication=null; notice=rejection; return; }
       if (!response.ok || payload.revision !== revision+1 || !equal(payload.catalog,candidate)) throw new Error("unconfirmed");
       const read=await fetch("/api/campaign-catalog",{credentials:"same-origin",cache:"no-store"});
+      if (current !== epoch || clearDeniedAccess(read, true)) return;
       const confirmed=await read.json();
       if (current !== epoch) return;
       if (!read.ok || confirmed.revision !== payload.revision || !equal(confirmed.catalog,candidate)) throw new Error("unconfirmed");
@@ -641,7 +661,7 @@ function initialize() {
     } catch { if (current === epoch) { uncertain=true; notice="Resultado da publicação não confirmado. Recarregue para verificar antes de tentar novamente."; } }
     finally { if (current === epoch) { busy=false; render(); } }
   }
-  reset = () => { ++epoch; historyView=null; pendingPublication=null; revision=0; base=draft=null; selected=-1; kind="campaigns"; busy=uncertain=conflict=confirmPublish=false; reconciliation=null; notice=""; root.replaceChildren(); };
+  reset = () => { ++epoch; historyView=null; pendingPublication=null; reviewedDisclosure=null; revision=0; base=draft=null; selected=-1; kind="campaigns"; busy=uncertain=conflict=confirmPublish=false; reconciliation=null; notice=""; root.replaceChildren(); };
   tab.addEventListener("click", () => { if (!draft && !busy) load(); });
   window.addEventListener("beforeunload", event => { if (dirty()) { event.preventDefault(); event.returnValue=""; } });
 }

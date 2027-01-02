@@ -5,10 +5,10 @@ const bindings = require("./campaign-scene-bindings.js");
 const configuration = require("./configuration.js");
 const administration = require("./administration-v5.js");
 const flow = require("./flow-model.js");
-const hierarchy = require("../data/hierarchy-defaults.js");
-const catalog = require("../data/catalog-data.js");
-const priceBook = require("../data/mock-price-book.js");
-const scene = require("../data/scene-data.js");
+const defaultHierarchy = require("../data/hierarchy-defaults.js");
+const defaultCatalog = require("../data/catalog-data.js");
+const defaultPriceBook = require("../data/mock-price-book.js");
+const defaultScene = require("../data/scene-data.js");
 const projection = require("./public-module-projection.js");
 const pricingContract = require("./pricing-contract.js");
 require("./pricing.js");
@@ -21,14 +21,18 @@ const record = value => value !== null && typeof value === "object" && !Array.is
 
 // All inputs except selection and state come from verified server publications.
 // Prices, dependencies, allowed modules and time are resolved on the server.
-function resolveConfiguration({ campaignCatalog, selection, at, state, published }) {
+// Construct only from server-owned, reviewed scene resources. Request data
+// cannot select a resource bundle or replace the physical scene registry.
+function createConfigurationResolver({ scene, catalog, priceBook, hierarchy }) {
+  if (!scene || !catalog || !priceBook || !hierarchy) throw new TypeError("Complete scene resources required");
+  function resolveConfiguration({ campaignCatalog, selection, at, state, published }) {
   try {
-    if (published?.schemaVersion !== administration.SCHEMA
-      || administration.validate(published, configuration, catalog, priceBook, scene).length) return fail("published_configuration_invalid");
     const context = campaign.resolveCampaignContext(campaignCatalog, selection, at);
     if (!context.ok) return context;
     const binding = bindings.resolve(context.collectionId, context.collectionRevision, context.sceneId, context.sceneVersion);
     if (!binding || binding.sceneId !== scene.id || binding.manifestVersion !== scene.manifestVersion) return fail("scene_unavailable");
+    if (published?.schemaVersion !== administration.SCHEMA
+      || administration.validate(published, configuration, catalog, priceBook, scene).length) return fail("published_configuration_invalid");
     const publicData = projection.project(published, catalog, scene);
     const moduleIds = new Set(publicData.modules.map(item => item.id));
     const collectionIds = new Set(context.modules.map(item => item.id));
@@ -84,6 +88,10 @@ function resolveConfiguration({ campaignCatalog, selection, at, state, published
   } catch (error) {
     return fail("configuration_unavailable");
   }
+  }
+  return Object.freeze({ resolveConfiguration });
 }
 
-module.exports = Object.freeze({ resolveConfiguration });
+const { resolveConfiguration } = createConfigurationResolver({ scene: defaultScene, catalog: defaultCatalog,
+  priceBook: defaultPriceBook, hierarchy: defaultHierarchy });
+module.exports = Object.freeze({ resolveConfiguration, createConfigurationResolver });

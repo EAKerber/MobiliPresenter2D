@@ -64,12 +64,14 @@ export default async (request, context) => {
     const normalizedFlow = flow.normalizeFlow(inspected.value, configuration.itemRegistry(catalog), hierarchy);
     const services = catalog.services.filter(item => flow.itemAvailable(normalizedFlow, item.id))
       .map(({ id, title }) => ({ id, title }));
-    const lightingAvailable = flow.itemAvailable(normalizedFlow, "lighting-08");
-    const rules = projectWorkspaceRules({ objects, services, lightingAvailable,
+    const lightingIds = scene.entities.filter(entity => entity.kind === "lighting" && entity.controllable
+      && flow.itemAvailable(normalizedFlow, entity.id)).map(entity => entity.id);
+    const lightingAvailable = lightingIds.length > 0;
+    const rules = projectWorkspaceRules({ objects, services, lightingAvailable, lightingIds,
       dependencies: inspected.value.dependencies, events: inspected.value.events });
     if (!rules) return jsonResponse({ error: "context_unavailable" }, 503);
     return jsonResponse(campaignContext.validateWorkspace({ schemaVersion: campaignContext.WORKSPACE_SCHEMA,
-      objects, canNegotiate, services, lightingAvailable,
+      objects, canNegotiate, services, lightingAvailable, lightingIds,
       ...rules }));
   } catch { return jsonResponse({ error: "context_unavailable" }, 503); }
 };
