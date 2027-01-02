@@ -57,7 +57,7 @@ return async function handler(request, context) {
         return jsonResponse({error:"unknown_collection"},422);
     }
     const result=await commercial.saveCommercialResources({store,expectedRevision:input.expectedRevision,
-      resources,actorId:user.id,at,campaignIds:choices.campaigns.map(c=>c.id)});
+      resources,actorId:user.id,at,campaignIds:choices.campaigns.map(c=>c.id),campaignCatalog:catalog});
     if (!result.ok) return jsonResponse({error:result.code},result.status);
     return jsonResponse({revision:result.value.revision,resources:result.value.resources,choices});
   } catch { return jsonResponse({error:request.method==="PUT"?"resources_outcome_unknown":"resources_unavailable"},503); }

@@ -30,7 +30,7 @@ export default async (request, context) => {
     catch { return jsonResponse({ error: "invalid_json" }, 400); }
   }
   const store = name => privateStore(context, name);
-  const resources = createResourceResolvers(store("commercial-resources-v1"));
+  const resources = createResourceResolvers(store("commercial-resources-v1"), store("campaign-catalog-v1"));
   const service = createCommercialService({
     negotiationStore: store("commercial-negotiations-v1"), assignmentStore: store("commercial-assignments-v1"),
     ...resources,
